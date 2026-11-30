@@ -1,64 +1,74 @@
-void fn_82645D88(int param_1,int param_2,__int64 param_3,__int64 param_4)
+typedef struct Tile_82645D88 {
+    unsigned int x;
+    unsigned int y;
+} Tile_82645D88;
 
+typedef union Format_82645D88 {
+    unsigned int word;
+    unsigned short half[2];
+} Format_82645D88;
+
+typedef struct Surface_82645D88 {
+    char padding[0x10];
+    unsigned __int64 flags;
+    char padding18[0x10];
+    unsigned __int64 textureFlags;
+    char padding30[0x2850];
+    Format_82645D88 format;
+    char padding2884[0x23b];
+    unsigned char tiled;
+    char padding2ac0[0x43c];
+    unsigned int textureType;
+    char padding2f00[0x470];
+    Tile_82645D88 tiles[15];
+    unsigned int offsets[15];
+    unsigned int pitch;
+    unsigned int storagePitch;
+} Surface_82645D88;
+
+static __forceinline void SetFlag(unsigned __int64 *flags)
 {
-  unsigned char bVar1;
-  unsigned int *puVar2;
-  int *piVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  
-  bVar1 = *(unsigned char *)(param_1 + 0x2abf);
-  *(unsigned char *)(param_1 + 0x2abf) = bVar1 | 0x20;
-  if (param_2 != 0) {
-    *(unsigned char *)(param_1 + 0x2abf) = bVar1 | 0x30;
-  }
-  if ((*(unsigned short *)(param_1 + 0x2880) & 3) == 0) {
-    uVar7 = 0x10;
-  }
-  else {
-    uVar7 = 8;
-    if ((*(unsigned short *)(param_1 + 0x2880) & 3) != 1) {
-      uVar5 = 0x10;
-      uVar6 = 0x28;
-      goto LAB_82645de0;
-    }
-  }
-  uVar5 = 0x20;
-  uVar6 = 0x50;
-LAB_82645de0:
-  uVar8 = (uVar5 + param_4) - 1 & ~(uVar5 - 1);
-  trapWord(6,uVar5,0);
-  if ((int)param_3 != 0) {
-    piVar3 = (int *)(param_1 + 0x33e4);
-    puVar4 = (unsigned int *)(param_1 + 0x336c);
-    do {
-      puVar2 = puVar4 + 1;
-      trapWord(6,uVar5,0);
-      puVar4 = puVar4 + 2;
-      trapWord(6,uVar7,0);
-      piVar3 = piVar3 + 1;
-      *piVar3 = (int)(*puVar4 / uVar7) * (int)((uVar8 & 0xffffffff) / uVar5) +
-                (int)(*puVar2 / uVar5);
-      param_3 = param_3 + -1;
-    } while (param_3 != 0);
-  }
-  *(int *)(param_1 + 0x3424) = (int)uVar8;
-  trapWord(6,uVar6,0);
-  *(unsigned int *)(param_1 + 0x2880) =
-       (unsigned int)((uVar8 & 0xffffffff) << 0x12) | *(unsigned int *)(param_1 + 0x2880) & 0x3ffff;
-  *(unsigned __int64 *)(param_1 + 0x10) = *(unsigned __int64 *)(param_1 + 0x10) | 0x100;
-  *(int *)(param_1 + 0x3428) = (int)(((uVar6 + param_4) - 1 & 0xffffffff) / uVar6) * (int)uVar6;
-  if (((*(unsigned char *)(param_1 + 0x2abf) & 0x20) == 0) &&
-     ((*(unsigned int *)(param_1 + 0x2efc) & 0xe0000) == 0x40000)) {
-    uVar7 = *(unsigned __int64 *)(param_1 + 0x28) & 0xfffffffffffffeff;
-  }
-  else {
-    uVar7 = *(unsigned __int64 *)(param_1 + 0x28) | 0x100;
-  }
-  *(unsigned __int64 *)(param_1 + 0x28) = uVar7;
-  return;
+    *flags |= 0x100;
 }
 
+void fn_82645D88(Surface_82645D88 *self, int mode, unsigned int count, unsigned int width)
+{
+    unsigned char tiled = self->tiled | 0x20;
+    unsigned int xBlock;
+    unsigned int yBlock;
+    unsigned int storageBlock;
+    unsigned int format;
+    unsigned int pitch;
+    unsigned int tilesAcross;
+    unsigned int i;
+
+    self->tiled = tiled;
+    if (mode)
+        self->tiled = tiled | 0x10;
+    format = self->format.half[0] & 3;
+    if (!format) {
+        yBlock = 16;
+        xBlock = 32;
+        storageBlock = 80;
+    } else if (format == 1) {
+        yBlock = 8;
+        xBlock = 32;
+        storageBlock = 80;
+    } else {
+        yBlock = 8;
+        xBlock = 16;
+        storageBlock = 40;
+    }
+    pitch = (xBlock + width - 1) & ~(xBlock - 1);
+    tilesAcross = pitch / xBlock;
+    for (i = 0; i < count; ++i)
+        self->offsets[i] = self->tiles[i].y / yBlock * tilesAcross + self->tiles[i].x / xBlock;
+
+    self->pitch = pitch;
+    self->format.word = (self->format.word & 0x3ffff) | (pitch << 18);
+    SetFlag(&self->flags);
+    self->storagePitch = (storageBlock + width - 1) / storageBlock * storageBlock;
+    self->textureFlags = !(self->tiled & 0x20) && (self->textureType & 0xe0000) == 0x40000
+                             ? self->textureFlags & ~0x100ULL
+                             : self->textureFlags | 0x100;
+}

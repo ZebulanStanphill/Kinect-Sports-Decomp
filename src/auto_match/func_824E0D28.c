@@ -1,50 +1,67 @@
-typedef unsigned char bool;
-extern int fn_824DF2E8();
-extern int fn_824DF3E0();
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Self_824DF2E8 Self_824DF2E8;
+typedef struct History_824DF3E0 History_824DF3E0;
 
+typedef struct Timer_824E0D28 {
+    int unused;
+    const float *limits;
+    int active;
+    int ending;
+    int aboveThreshold;
+    float startTime;
+    float endTime;
+    int unused1c;
+    char history[0x18];
+    float scale;
+    float elapsed;
+} Timer_824E0D28;
 
-void fn_824E0D28(double param_1,int param_2,int param_3)
+typedef struct Sample_824E0D28 {
+    char padding[0x54];
+    float sample;
+    char padding58[0xc];
+    float value;
+} Sample_824E0D28;
 
+extern void fn_824DF2E8(Self_824DF2E8 *self, float value);
+extern void fn_824DF3E0(History_824DF3E0 *self);
+
+void fn_824E0D28(Timer_824E0D28 *self, const Sample_824E0D28 *sample, float dt)
 {
-  float fVar1;
-  float *pfVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  bool bVar5;
-  
-  fn_824DF2E8((double)*(float *)(param_3 + 0x54),param_2 + 0x20);
-  *(float *)(param_2 + 0x3c) = (float)((double)*(float *)(param_2 + 0x3c) + param_1);
-  fn_824DF3E0(param_2 + 0x20);
-  pfVar2 = *(float **)(param_2 + 4);
-  bVar5 = *pfVar2 < lbl_821CA460 - *(float *)(param_3 + 100) / *(float *)(param_2 + 0x38);
-  uVar4 = (unsigned int)bVar5;
-  *(unsigned int *)(param_2 + 0x10) = uVar4;
-  uVar3 = ltcg_pool_0_0f;
-  if ((uVar4 != 0) && ((*(int *)(param_2 + 8) == 0 || (*(int *)(param_2 + 0xc) != 0)))) {
-    fVar1 = (float)((double)*(float *)(param_2 + 0x14) + param_1);
-    *(float *)(param_2 + 0x14) = fVar1;
-    if (fVar1 <= pfVar2[1]) goto LAB_824e0df8;
-    *(unsigned int *)(param_2 + 0x18) = uVar3;
-    *(unsigned int *)(param_2 + 8) = 1;
-    *(unsigned int *)(param_2 + 0xc) = 0;
-  }
-  *(unsigned int *)(param_2 + 0x14) = uVar3;
-LAB_824e0df8:
-  if (*(int *)(param_2 + 8) != 0) {
-    if (*(int *)(param_2 + 0xc) != 0) {
-      *(float *)(param_2 + 0x18) = (float)((double)*(float *)(param_2 + 0x18) + param_1);
-    }
-    if (pfVar2[2] < *(float *)(param_2 + 0x18)) {
-      *(unsigned int *)(param_2 + 0x18) = uVar3;
-      *(unsigned int *)(param_2 + 8) = 0;
-      *(unsigned int *)(param_2 + 0xc) = 0;
-    }
-  }
-  if ((!bVar5) && (*(int *)(param_2 + 8) != 0)) {
-    *(unsigned int *)(param_2 + 0xc) = 1;
-  }
-  return;
-}
+    const float *limits;
+    float threshold;
+    int above;
 
+    fn_824DF2E8((Self_824DF2E8 *)self->history, sample->sample);
+    {
+        float *elapsed = &self->elapsed;
+        *elapsed += dt;
+    }
+    fn_824DF3E0((History_824DF3E0 *)self->history);
+
+    threshold = sample->value / self->scale;
+    limits = self->limits;
+    above = 1.0f - threshold > limits[0] ? 1 : 0;
+    self->aboveThreshold = above;
+    if (above && (!self->active || self->ending)) {
+        self->startTime += dt;
+        if (self->startTime <= limits[1])
+            goto updateEnd;
+        self->endTime = 0.0f;
+        self->active = 1;
+        self->ending = 0;
+    }
+    self->startTime = 0.0f;
+
+updateEnd:
+    if (self->active) {
+        if (self->ending)
+            self->endTime += dt;
+        if (self->endTime > limits[2]) {
+            self->endTime = 0.0f;
+            self->active = 0;
+            self->ending = 0;
+        }
+    }
+    if (!above && self->active)
+        self->ending = 1;
+}

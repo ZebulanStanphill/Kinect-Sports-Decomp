@@ -1,23 +1,32 @@
-extern int fn_82D00728();
-extern unsigned int lbl_8323B46C;
+typedef struct MultiThreadCheck_82CEF998 {
+    unsigned int threadId;       /* 0x0 */
+    short markCount;             /* 0x4 */
+    unsigned short markBitStack; /* 0x6 */
+} MultiThreadCheck_82CEF998;
 
+extern void RtlEnterCriticalSection(void *section);
+extern void RtlLeaveCriticalSection(void *section);
+extern unsigned __int64 fn_82D00728(void);
+extern void *lbl_8323B46C;
 
-unsigned __int64 fn_82CEF998(int *param_1)
-
+int fn_82CEF998(MultiThreadCheck_82CEF998 *self)
 {
-  unsigned int uVar1;
-  int iVar2;
-  
-  uVar1 = lbl_8323B46C;
-  if (*param_1 != -0x2f) {
-    RtlEnterCriticalSection(lbl_8323B46C);
-    iVar2 = fn_82D00728();
-    if (*param_1 != iVar2) {
-      RtlLeaveCriticalSection(uVar1);
-      return 0;
-    }
-    RtlLeaveCriticalSection(uVar1);
-  }
-  return 1;
-}
+    int result;
+    if (self->threadId == -47) {
+        result = 1;
+    } else {
+        void *section = lbl_8323B46C;
+        unsigned int threadId;
 
+        RtlEnterCriticalSection(section);
+        threadId = (unsigned int)fn_82D00728();
+        if (self->threadId == threadId) {
+            RtlLeaveCriticalSection(section);
+            result = 1;
+        } else {
+            RtlLeaveCriticalSection(section);
+            result = 0;
+        }
+    }
+    return result;
+}

@@ -1,99 +1,91 @@
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_90;
-extern unsigned int fStack_6c;
-extern unsigned int fStack_7c;
-extern unsigned int fStack_8c;
-extern int fn_82A1DDC0();
-extern int fn_82F6A544();
-extern int fn_82F6A590();
-extern int fn_8306E7F8();
-extern int fn_8306E860();
-extern int fn_8306E888();
-extern int fn_8306EAD0();
-extern int fn_8306F520();
-extern int fn_830746F8();
-extern int fn_830748A8();
-extern int fn_83074F88();
-extern int fn_83075D30();
-extern int fn_83075D50();
-extern int fn_83075DB0();
-extern unsigned int lbl_82002AE0;
-extern float lbl_82021540;
-extern unsigned int lbl_820215A8;
-extern unsigned int lbl_820A6C50;
-extern unsigned int lbl_821AAD20;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Tracker_83075590 {
+    char pad[0x4b0];
+    char previousInput[0x1c0];
+    char pad670[0x690];
+    unsigned __int64 previousTime;
+    unsigned char initialized;
+} Tracker_83075590;
 
-void fn_83075590(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  int *param_5,int *param_6)
+typedef struct Options_83075590 {
+    int motion;
+    int angle;
+    int height;
+} Options_83075590;
 
+extern const float lbl_820215A8;
+extern const float lbl_820A6C50;
+extern unsigned __int64 fn_83075D50(void *output);
+extern float fn_8306E860(__int64 now, __int64 previous);
+extern float fn_8306E7F8(float x, float low, float high);
+extern float fn_830748A8(Tracker_83075590 *self, const void *input, void *output, float time);
+extern void fn_8306F520(void *self, void *input, void *output);
+extern void fn_83074F88(Tracker_83075590 *self, const void *input, void *output, float elapsed, float amount,
+                        const Options_83075590 *options, const int *weights);
+extern float fn_830746F8(Tracker_83075590 *self, void *output, float elapsed);
+extern void fn_83075D30(__vector4 *out, void *output, int index);
+extern int fn_8306EAD0(float *angle, __vector4 a, __vector4 b);
+extern float fn_8306E888(float x);
+extern void fn_83075DB0(void *output, float score);
+extern void *fn_82A1DDC0(void *dest, const void *source, unsigned int size);
+
+void fn_83075590(Tracker_83075590 *self, void *input, void *output, float amount,
+                 const Options_83075590 *options, const int *weights)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  int iVar3;
-  unsigned __int64 extraout_f1;
-  unsigned __int64 uVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  unsigned __int64 uVar8;
-  double dVar9;
-  float afStack_a0;
-  unsigned char auStack_90 [4];
-  float fStack_8c;
-  unsigned char auStack_80 [4];
-  float fStack_7c;
-  unsigned char auStack_70 [4];
-  float fStack_6c;
-  
-  iVar2 = fn_82F6A544();
-  uVar8 = extraout_f1;
-  uVar1 = fn_83075D50(param_3);
-  dVar6 = (double)lbl_821AAD20;
-  dVar7 = dVar6;
-  if (*(char *)(iVar2 + 0xd08) != '\0') {
-    dVar6 = (double)fn_8306E860(uVar1,*(unsigned __int64 *)(iVar2 + 0xd00));
-  }
-  dVar9 = (double)lbl_82002AE0;
-  uVar4 = fn_8306E7F8(dVar6,(double)lbl_820215A8,dVar9);
-  dVar6 = dVar9;
-  if (*param_6 == 0) {
-    fn_8306F520(iVar2,param_2,param_3);
-  }
-  else {
-    dVar9 = (double)fn_830748A8();
-  }
-  fn_83074F88(uVar4,uVar8,iVar2,param_2,param_3);
-  dVar5 = dVar6;
-  if (*param_5 != 0) {
-    dVar5 = (double)fn_830746F8(uVar4,iVar2,param_3);
-    dVar5 = (double)(float)(dVar5 * dVar9);
-  }
-  if (param_5[1] != 0) {
-    fn_83075D30(auStack_80,param_3,0xc);
-    fn_83075D30(auStack_90,param_3,0x10);
-    iVar3 = fn_8306EAD0(&afStack_a0);
-    if (iVar3 != 0) {
-      dVar9 = (double)fn_8306E888((double)afStack_a0);
-      dVar6 = (double)fn_8306E7F8((double)((float)((double)lbl_820A6C50 - dVar9) * lbl_82021540),
-                                   dVar7,dVar6);
-      dVar5 = (double)(float)(dVar6 * dVar5);
-    }
-  }
-  if (param_5[2] != 0) {
-    fn_83075D30(auStack_90,param_3,4);
-    fn_83075D30(auStack_70,param_3,8);
-    fn_83075D30(auStack_80,param_3,3);
-    if ((fStack_7c < fStack_8c) || (fStack_7c < fStack_6c)) {
-      dVar5 = dVar7;
-    }
-  }
-  fn_83075DB0(dVar5,param_3);
-  fn_82A1DDC0(iVar2 + 0x4b0,param_2,0x1c0);
-  *(unsigned __int64 *)(iVar2 + 0xd00) = uVar1;
-  *(unsigned char *)(iVar2 + 0xd08) = 1;
-  fn_82F6A590();
-  return;
-}
+    unsigned __int64 now;
+    float elapsed;
+    float weight;
+    float score;
+    __vector4 second;
+    __vector4 first;
+    __vector4 third;
+    float angle;
 
+    now = fn_83075D50(output);
+    if (self->initialized) {
+        elapsed = fn_8306E860(now, self->previousTime);
+    } else {
+        elapsed = 0.0f;
+    }
+    elapsed = fn_8306E7F8(elapsed, lbl_820215A8, 1.0f);
+    weight = 1.0f;
+    if (*weights != 0) {
+        weight = fn_830748A8(self, input, output, elapsed);
+    } else {
+        fn_8306F520(self, input, output);
+    }
+    fn_83074F88(self, input, output, elapsed, amount, options, weights);
+
+    if (options->motion != 0) {
+        score = fn_830746F8(self, output, elapsed) * weight;
+    } else {
+        score = 1.0f;
+    }
+    if (options->angle != 0) {
+        __vector4 second;
+        __vector4 first;
+
+        fn_83075D30(&first, output, 12);
+        fn_83075D30(&second, output, 16);
+        if (fn_8306EAD0(&angle, first, second) != 0) {
+            score *= fn_8306E7F8((lbl_820A6C50 - fn_8306E888(angle)) * 4.0f, 0.0f, 1.0f);
+        }
+    }
+    if (options->height != 0) {
+        __vector4 second;
+        __vector4 first;
+        __vector4 third;
+
+        fn_83075D30(&second, output, 4);
+        fn_83075D30(&third, output, 8);
+        fn_83075D30(&first, output, 3);
+        if (second.y > first.y || third.y > first.y) {
+            score = 0.0f;
+        }
+    }
+    fn_83075DB0(output, score);
+    fn_82A1DDC0(self->previousInput, input, sizeof(self->previousInput));
+    self->previousTime = now;
+    self->initialized = 1;
+}

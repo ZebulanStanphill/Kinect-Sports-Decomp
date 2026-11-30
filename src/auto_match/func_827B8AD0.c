@@ -1,71 +1,70 @@
-extern int fn_827B86F8();
+typedef struct Rect_827B8AD0 {
+    void *used;
+    char padding[0xc];
+    struct Rect_827B8AD0 *first;
+    struct Rect_827B8AD0 *second;
+    unsigned short x;
+    unsigned short y;
+    unsigned short width;
+    unsigned short height;
+} Rect_827B8AD0;
 
+typedef struct Packer_827B8AD0 {
+    unsigned int minimum;
+    char padding[0x60];
+    char pool[1];
+} Packer_827B8AD0;
 
-int * fn_827B8AD0(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,int *param_4)
+extern Rect_827B8AD0 *fn_827B86F8(void *pool, const Rect_827B8AD0 *rect);
 
+Rect_827B8AD0 *fn_827B8AD0(Packer_827B8AD0 *self, unsigned int width, unsigned int height,
+                           Rect_827B8AD0 *rect)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  short sVar4;
-  short sVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  
-  if (*param_4 == 0) {
-    if (((unsigned __int64)*(unsigned short *)(param_4 + 7) < (param_2 & 0xffffffff)) ||
-       ((unsigned __int64)*(unsigned short *)((int)param_4 + 0x1e) < (param_3 & 0xffffffff))) {
-      piVar1 = (int *)0x0;
-    }
-    else {
-      uVar7 = *(unsigned short *)(param_4 + 7) - param_2;
-      uVar6 = *(unsigned short *)((int)param_4 + 0x1e) - param_3;
-      sVar5 = (short)param_2;
-      sVar4 = (short)param_3;
-      if (((unsigned __int64)*param_1 <= (uVar7 & 0xffffffff)) ||
-         ((unsigned __int64)*param_1 <= (uVar6 & 0xffffffff))) {
-        puVar3 = param_1 + 0x19;
-        if ((uVar6 & 0xffffffff) < (uVar7 & 0xffffffff)) {
-          iVar2 = fn_827B86F8(puVar3,param_4);
-          param_4[4] = iVar2;
-          *(short *)(iVar2 + 0x18) = *(short *)(param_4 + 6) + sVar5;
-          *(short *)(param_4[4] + 0x1c) = (short)uVar7;
-          if ((unsigned __int64)*param_1 <= (uVar6 & 0xffffffff)) {
-            iVar2 = fn_827B86F8(puVar3,param_4);
-            param_4[5] = iVar2;
-            *(unsigned int *)(iVar2 + 0x10) = 0;
-            *(short *)(param_4[5] + 0x1a) = *(short *)((int)param_4 + 0x1a) + sVar4;
-            *(short *)(param_4[5] + 0x1e) = (short)uVar6;
-            *(short *)(param_4[5] + 0x1c) = sVar5;
-          }
-        }
-        else {
-          iVar2 = fn_827B86F8(puVar3,param_4);
-          param_4[4] = iVar2;
-          *(short *)(iVar2 + 0x1a) = *(short *)((int)param_4 + 0x1a) + sVar4;
-          *(short *)(param_4[4] + 0x1e) = (short)uVar6;
-          if ((unsigned __int64)*param_1 <= (uVar7 & 0xffffffff)) {
-            iVar2 = fn_827B86F8(puVar3,param_4);
-            param_4[5] = iVar2;
-            *(unsigned int *)(iVar2 + 0x10) = 0;
-            *(short *)(param_4[5] + 0x18) = *(short *)(param_4 + 6) + sVar5;
-            *(short *)(param_4[5] + 0x1c) = (short)uVar7;
-            *(short *)(param_4[5] + 0x1e) = sVar4;
-          }
-        }
-      }
-      *(short *)(param_4 + 7) = sVar5;
-      *(short *)((int)param_4 + 0x1e) = sVar4;
-      piVar1 = param_4;
-    }
-  }
-  else {
-    piVar1 = (int *)0x0;
-    if (((param_4[4] == 0) || (piVar1 = (int *)((int (*)())fn_827B8AD0)(param_1), piVar1 == (int *)0x0)) &&
-       (param_4[5] != 0)) {
-      piVar1 = (int *)((int (*)())fn_827B8AD0)(param_1,param_2,param_3);
-    }
-  }
-  return piVar1;
-}
+    Rect_827B8AD0 *result;
+    unsigned int dw;
+    unsigned int dh;
 
+    if (rect->used) {
+        result = 0;
+        if (rect->first)
+            result = fn_827B8AD0(self, width, height, rect->first);
+        if (result == 0 && rect->second)
+            result = fn_827B8AD0(self, width, height, rect->second);
+        return result;
+    }
+
+    if (width > rect->width || height > rect->height)
+        return 0;
+
+    dw = rect->width - width;
+    dh = rect->height - height;
+    if (dw >= self->minimum || dh >= self->minimum) {
+        if (dw > dh) {
+            rect->first = fn_827B86F8(self->pool, rect);
+            rect->first->x = rect->x + width;
+            rect->first->width = dw;
+            if (dh >= self->minimum) {
+                rect->second = fn_827B86F8(self->pool, rect);
+                rect->second->first = 0;
+                rect->second->y = rect->y + height;
+                rect->second->height = dh;
+                rect->second->width = width;
+            }
+        } else {
+            rect->first = fn_827B86F8(self->pool, rect);
+            rect->first->y = rect->y + height;
+            rect->first->height = dh;
+            if (dw >= self->minimum) {
+                rect->second = fn_827B86F8(self->pool, rect);
+                rect->second->first = 0;
+                rect->second->x = rect->x + width;
+                rect->second->width = dw;
+                rect->second->height = height;
+            }
+        }
+    }
+
+    rect->width = width;
+    rect->height = height;
+    return rect;
+}

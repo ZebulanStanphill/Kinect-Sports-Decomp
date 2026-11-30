@@ -1,100 +1,100 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_826824B0();
-extern int fn_826944C8();
-extern int fn_826957D0();
-extern int fn_826959C8();
-extern int fn_82696B20();
-extern int fn_82696D38();
-extern int fn_826ADE60();
-extern int fn_826B3578();
-extern int fn_826B5160();
-extern unsigned int iStack_44;
-extern unsigned int iStack_48;
+typedef struct Handler_826BFD40 {
+    int *first;
+    int *second;
+    unsigned char flags;
+} Handler_826BFD40;
 
+extern void fn_826824B0(int *object);
+extern void fn_826944C8(unsigned int address);
+extern unsigned char *fn_826957D0(int call, int index);
+extern void fn_826959C8(char *value);
+extern Handler_826BFD40 *fn_82696B20(Handler_826BFD40 *out, unsigned char *value, int context);
+extern unsigned int *fn_82696D38(unsigned int **out, char *value, int *context, int length, char flag);
+extern void fn_826ADE60(int context, const char *format, ...);
+extern int fn_826B3578(int registry, void *slot, unsigned int **name);
+extern int fn_826B5160(int registry, unsigned char *slot, int name, int handler);
 
-void fn_826BFD40(int param_1)
-
+static __forceinline void Release_826BFD40(unsigned int *ref)
 {
-  unsigned char *puVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  bool bVar6;
-  unsigned __int64 uVar7;
-  char *pcVar8;
-  unsigned char uVar9;
-  unsigned int *puStack_50;
-  unsigned int *puStack_4c;
-  struct { int first; int second; } stack_pair_48;
-
-  unsigned char bStack_40;
-  
-  puVar1 = *(unsigned char **)(param_1 + 4);
-  fn_826959C8(puVar1);
-  *puVar1 = 2;
-  puVar1[4] = 0;
-  if (*(int *)(param_1 + 0x1c) < 2) {
-    fn_826ADE60(*(unsigned int *)(param_1 + 0x18),0xffffffff8200b654);
-  }
-  else {
-    iVar2 = *(int *)(param_1 + 0x18);
-    uVar3 = *(unsigned int *)(iVar2 + 0x78);
-    uVar7 = fn_826957D0(param_1,0);
-    fn_82696D38(&puStack_50,uVar7,iVar2,0xffffffffffffffff,0);
-    pcVar8 = (char *)fn_826957D0(param_1,1);
-    if ((*pcVar8 == '\b') || (bVar6 = false, *pcVar8 == '\v')) {
-      bVar6 = true;
+    if (--ref[2] == 0) {
+        fn_826944C8((unsigned int)ref);
     }
-    if (bVar6) {
-      uVar4 = *(unsigned int *)(param_1 + 0x18);
-      uVar7 = fn_826957D0(param_1,1);
-      fn_82696B20(&stack_pair_48.first,uVar7,uVar4);
-      uVar9 = fn_826B5160(uVar3,(unsigned __int64)*(unsigned int *)(param_1 + 0x18) + 0x78,&puStack_50,&stack_pair_48.first
-                           );
-      puVar1 = *(unsigned char **)(param_1 + 4);
-      fn_826959C8(puVar1);
-      puVar1[4] = uVar9;
-      *puVar1 = 2;
-      if (((bStack_40 & 2) == 0) && (stack_pair_48.first != 0)) {
-        fn_826824B0();
-      }
-      stack_pair_48.first = 0;
-      if (((bStack_40 & 1) == 0) && (stack_pair_48.second != 0)) {
-        fn_826824B0();
-      }
-      stack_pair_48.second = 0;
-    }
-    else {
-      pcVar8 = (char *)fn_826957D0(param_1,1);
-      if (*pcVar8 == '\x01') {
-        uVar9 = fn_826B3578(uVar3,(unsigned __int64)*(unsigned int *)(param_1 + 0x18) + 0x78,&puStack_50);
-        puVar1 = *(unsigned char **)(param_1 + 4);
-        fn_826959C8(puVar1);
-        puVar1[4] = uVar9;
-        *puVar1 = 2;
-      }
-      else {
-        uVar3 = *(unsigned int *)(param_1 + 0x18);
-        uVar7 = fn_826957D0(param_1,1);
-        fn_82696D38(&puStack_4c,uVar7,uVar3,0xffffffffffffffff,0);
-        fn_826ADE60(*(unsigned int *)(param_1 + 0x18),0xffffffff8200b600,*puStack_50,*puStack_4c
-                         );
-        uVar5 = puStack_4c[2];
-        puStack_4c[2] = (int)((unsigned __int64)uVar5 - 1);
-        if ((unsigned __int64)uVar5 - 1 == 0) {
-          fn_826944C8(puStack_4c);
-        }
-      }
-    }
-    uVar5 = puStack_50[2];
-    puStack_50[2] = (int)((unsigned __int64)uVar5 - 1);
-    if ((unsigned __int64)uVar5 - 1 == 0) {
-      fn_826944C8(puStack_50);
-    }
-  }
-  return;
 }
 
+static __forceinline unsigned char IsFunction_826BFD40(unsigned char *value)
+{
+    if (*value == 8 || *value == 11) {
+        return 1;
+    }
+    return 0;
+}
+
+void fn_826BFD40(int call)
+
+{
+    unsigned char *result;
+    int context;
+    unsigned int registry;
+    unsigned int handlerContext;
+
+    char *argument;
+    unsigned char *second;
+    unsigned char success;
+    unsigned int *name;
+    unsigned int *description;
+    Handler_826BFD40 handler;
+
+    result = *(unsigned char **)(call + 4);
+    fn_826959C8((char *)result);
+    *result = 2;
+    result[4] = 0;
+    if (*(int *)(call + 0x1c) < 2) {
+        fn_826ADE60(*(unsigned int *)(call + 0x18), "Error: Too few parameters for Object.registerClass (%d)",
+                    *(int *)(call + 0x1c));
+    } else {
+        context = *(int *)(call + 0x18);
+        registry = *(unsigned int *)(context + 0x78);
+        argument = (char *)fn_826957D0(call, 0);
+        fn_82696D38(&name, argument, (int *)context, -1, 0);
+        if (IsFunction_826BFD40(fn_826957D0(call, 1))) {
+            handlerContext = *(unsigned int *)(call + 0x18);
+            fn_82696B20(&handler, fn_826957D0(call, 1), handlerContext);
+            {
+                unsigned char *slot = (unsigned char *)(*(unsigned int *)(call + 0x18) + 0x78);
+                success = fn_826B5160(registry, slot, (int)&name, (int)&handler);
+            }
+            result = *(unsigned char **)(call + 4);
+            fn_826959C8((char *)result);
+            result[4] = success;
+            *result = 2;
+            if (((handler.flags & 2) == 0) && (handler.first != 0)) {
+                fn_826824B0(handler.first);
+            }
+            handler.first = 0;
+            if (((handler.flags & 1) == 0) && (handler.second != 0)) {
+                fn_826824B0(handler.second);
+            }
+            handler.second = 0;
+        } else {
+            second = fn_826957D0(call, 1);
+            if (*second == '\x01') {
+                success = fn_826B3578(registry, (void *)(*(unsigned int *)(call + 0x18) + 0x78), &name);
+                result = *(unsigned char **)(call + 4);
+                fn_826959C8((char *)result);
+                result[4] = success;
+                *result = 2;
+            } else {
+                registry = *(unsigned int *)(call + 0x18);
+                argument = (char *)fn_826957D0(call, 1);
+                fn_82696D38(&description, argument, (int *)registry, -1, 0);
+                fn_826ADE60(
+                    *(unsigned int *)(call + 0x18),
+                    "Error: Second parameter of Object.registerClass(%s, %s) should be function or null\n",
+                    *name, *description);
+                Release_826BFD40(description);
+            }
+        }
+        Release_826BFD40(name);
+    }
+    return;
+}

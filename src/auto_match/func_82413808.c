@@ -1,86 +1,67 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int *auStack_10;
-extern unsigned int *auStack_20;
-extern unsigned int lbl_821920E0;
-extern unsigned int lbl_82192100;
-extern unsigned int lbl_82192120;
-extern V16 vectorAddFloatingPoint();
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Camera_82413808 {
+    char pad0[0x208];
+    unsigned int mode;
+    char pad20c[4];
+    __vector4 nearOffset;
+    __vector4 farOffset;
+    float limit;
+} Camera_82413808;
 
-void fn_82413808(int param_1,int param_2)
+typedef struct View_82413808 {
+    char pad0[0x1d0];
+    __vector4 first;
+    char pad1e0[16];
+    __vector4 second;
+} View_82413808;
 
+typedef struct Preset_82413808 {
+    float unused;
+    float nearOffset[3];
+    float farOffset[3];
+    float limit;
+} Preset_82413808;
+
+typedef struct Presets_82413808 {
+    char pad0[0x240];
+    Preset_82413808 presets[3];
+} Presets_82413808;
+
+extern const Presets_82413808 lbl_82191EA0;
+
+void fn_82413808(Camera_82413808 *self, const View_82413808 *view)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  int in_r0;
-  unsigned char *puVar4;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs44 [16];
-  unsigned char in_vs45 [16];
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned char auStack_20 [16];
-  unsigned char auStack_10 [16];
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x208);
-  puVar2 = (unsigned int *)(param_2 + 0x1d0U & 0xfffffff0);
-  uVar5 = puVar2[1];
-  uVar6 = puVar2[2];
-  uVar7 = puVar2[3];
-  puVar3 = (unsigned int *)((unsigned int)(auStack_10 + in_r0) & 0xfffffff0);
-  *puVar3 = *puVar2;
-  puVar3[1] = uVar5;
-  puVar3[2] = uVar6;
-  puVar3[3] = uVar7;
-  puVar2 = (unsigned int *)(param_2 + 0x1f0U & 0xfffffff0);
-  uVar5 = puVar2[1];
-  uVar6 = puVar2[2];
-  uVar7 = puVar2[3];
-  puVar4 = &lbl_821920E0;
-  puVar3 = (unsigned int *)((unsigned int)(auStack_10 + in_r0) & 0xfffffff0);
-  *puVar3 = *puVar2;
-  puVar3[1] = uVar5;
-  puVar3[2] = uVar6;
-  puVar3[3] = uVar7;
-  if (uVar1 == 0) {
-    puVar4 = &lbl_821920E0;
-  }
-  else if (uVar1 == 1) {
-    puVar4 = &lbl_82192100;
-  }
-  else if (uVar1 < 3) {
-    puVar4 = &lbl_82192120;
-  }
-  puVar2 = (unsigned int *)((unsigned int)(auStack_10 + in_r0) & 0xfffffff0);
-  uVar5 = *puVar2;
-  uVar6 = puVar2[1];
-  uVar7 = puVar2[2];
-  uVar8 = puVar2[3];
-  puVar2 = (unsigned int *)((unsigned int)(auStack_20 + in_r0) & 0xfffffff0);
-  uVar9 = *puVar2;
-  uVar10 = puVar2[1];
-  uVar11 = puVar2[2];
-  uVar12 = puVar2[3];
-  vectorAddFloatingPoint(in_vs32,in_vs44);
-  vectorAddFloatingPoint(in_vs32,in_vs45);
-  *(unsigned int *)(param_1 + 0x230) = *(unsigned int *)(puVar4 + 0x1c);
-  puVar2 = (unsigned int *)(param_1 + 0x210U & 0xfffffff0);
-  *puVar2 = uVar9;
-  puVar2[1] = uVar10;
-  puVar2[2] = uVar11;
-  puVar2[3] = uVar12;
-  puVar2 = (unsigned int *)(param_1 + 0x220U & 0xfffffff0);
-  *puVar2 = uVar5;
-  puVar2[1] = uVar6;
-  puVar2[2] = uVar7;
-  puVar2[3] = uVar8;
-  return;
-}
+    __vector4 first = view->first;
+    __vector4 origin = view->second;
+    const Preset_82413808 *preset = &lbl_82191EA0.presets[0];
+    __vector4 nearOffset;
+    __vector4 farOffset;
+    __vector4 nearPosition;
+    __vector4 farPosition;
 
+    origin.vector4_f32[0] = first.vector4_f32[0];
+    switch (self->mode) {
+    case 0:
+        preset = &lbl_82191EA0.presets[0];
+        break;
+    case 1:
+        preset = &lbl_82191EA0.presets[1];
+        break;
+    case 2:
+        preset = &lbl_82191EA0.presets[2];
+        break;
+    }
+
+    farOffset.vector4_f32[0] = preset->farOffset[0];
+    farOffset.vector4_f32[1] = preset->farOffset[1];
+    farOffset.vector4_f32[2] = preset->farOffset[2];
+    nearOffset.vector4_f32[0] = preset->nearOffset[0];
+    nearOffset.vector4_f32[1] = preset->nearOffset[1];
+    nearOffset.vector4_f32[2] = preset->nearOffset[2];
+    nearPosition = __vaddfp(origin, nearOffset);
+    farPosition = __vaddfp(origin, farOffset);
+    self->limit = preset->limit;
+    self->farOffset = farPosition;
+    self->nearOffset = nearPosition;
+}

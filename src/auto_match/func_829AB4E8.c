@@ -1,102 +1,140 @@
-extern unsigned int lbl_82005758;
+/* Adapted from IJG libjpeg 6b jdapimin.c.
+ * Copyright (C) 1994-1998, Thomas G. Lane.
+ * For conditions of distribution and use, see the accompanying IJG README.
+ */
 
+#include <stddef.h>
+#include <stdio.h>
+#define JPEG_INTERNALS
+#include "jpeg-6b/jpeglib.h"
 
-void fn_829AB4E8(int *param_1)
+typedef struct Component_829AB4E8 {
+    int id;
+    char pad04[0x50];
+} Component_829AB4E8;
 
+typedef struct Decoder_829AB4E8 {
+    struct jpeg_error_mgr *err;
+    char pad04[0x20];
+    int num_components;
+    J_COLOR_SPACE jpeg_color_space;
+    J_COLOR_SPACE out_color_space;
+    unsigned int scale_num;
+    unsigned int scale_denom;
+    double output_gamma;
+    int buffered_image;
+    int raw_data_out;
+    J_DCT_METHOD dct_method;
+    int do_fancy_upsampling;
+    int do_block_smoothing;
+    int quantize_colors;
+    J_DITHER_MODE dither_mode;
+    int two_pass_quantize;
+    int desired_number_of_colors;
+    int enable_1pass_quant;
+    int enable_external_quant;
+    int enable_2pass_quant;
+    char pad70[0x18];
+    void *colormap;
+    char pad8c[0x50];
+    Component_829AB4E8 *comp_info;
+    char pade0[0x3c];
+    int saw_JFIF_marker;
+    char pad120[8];
+    int saw_Adobe_marker;
+    unsigned char Adobe_transform;
+} Decoder_829AB4E8;
+
+void fn_829AB4E8(Decoder_829AB4E8 *cinfo)
 {
-  int iVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  
-  iVar1 = param_1[9];
-  if (iVar1 == 1) {
-    param_1[10] = 1;
-    param_1[0xb] = 1;
-    goto LAB_829ab6bc;
-  }
-  if (iVar1 != 3) {
-    if (iVar1 == 4) {
-      if ((param_1[0x4a] == 0) || (*(char *)(param_1 + 0x4b) == '\0')) {
-        param_1[10] = 4;
-        param_1[0xb] = 4;
-      }
-      else if (*(char *)(param_1 + 0x4b) == '\x02') {
-        param_1[0xb] = 4;
-        param_1[10] = 5;
-      }
-      else {
-        *(unsigned int *)(*param_1 + 0x14) = 0x72;
-        *(unsigned int *)(*param_1 + 0x18) = (unsigned int)*(unsigned char *)(param_1 + 0x4b);
-        (**(int (***)())(*param_1 + 4))(param_1,0xffffffffffffffff);
-        param_1[0xb] = 4;
-        param_1[10] = 5;
-      }
-    }
-    else {
-      param_1[10] = 0;
-      param_1[0xb] = 0;
-    }
-    goto LAB_829ab6bc;
-  }
-  if (param_1[0x47] == 0) {
-    if (param_1[0x4a] == 0) {
-      piVar2 = (int *)param_1[0x37];
-      iVar1 = *piVar2;
-      iVar3 = piVar2[0x15];
-      iVar4 = piVar2[0x2a];
-      if (iVar1 == 1) {
-        if ((iVar3 == 2) && (iVar4 == 3)) goto LAB_829ab63c;
-      }
-      else if (((iVar1 == 0x52) && (iVar3 == 0x47)) && (iVar4 == 0x42)) goto LAB_829ab664;
-      iVar5 = *param_1;
-      *(int *)(iVar5 + 0x1c) = iVar3;
-      *(int *)(iVar5 + 0x18) = iVar1;
-      *(int *)(iVar5 + 0x20) = iVar4;
-      *(unsigned int *)(*param_1 + 0x14) = 0x6f;
-      (**(int (***)())(*param_1 + 4))(param_1,1);
-      param_1[0xb] = 2;
-      param_1[10] = 3;
-      goto LAB_829ab6bc;
-    }
-    if (*(char *)(param_1 + 0x4b) == '\0') {
-LAB_829ab664:
-      param_1[10] = 2;
-      param_1[0xb] = 2;
-      goto LAB_829ab6bc;
-    }
-    if (*(char *)(param_1 + 0x4b) != '\x01') {
-      *(unsigned int *)(*param_1 + 0x14) = 0x72;
-      *(unsigned int *)(*param_1 + 0x18) = (unsigned int)*(unsigned char *)(param_1 + 0x4b);
-      (**(int (***)())(*param_1 + 4))(param_1,0xffffffffffffffff);
-      param_1[0xb] = 2;
-      param_1[10] = 3;
-      goto LAB_829ab6bc;
-    }
-  }
-LAB_829ab63c:
-  param_1[0xb] = 2;
-  param_1[10] = 3;
-LAB_829ab6bc:
-  param_1[0xc] = 1;
-  param_1[0xd] = 1;
-  param_1[0x10] = 0;
-  param_1[0x11] = 0;
-  param_1[0x12] = 0;
-  uVar6 = lbl_82005758;
-  param_1[0x13] = 1;
-  *(unsigned __int64 *)(param_1 + 0xe) = uVar6;
-  param_1[0x14] = 1;
-  param_1[0x15] = 0;
-  param_1[0x16] = 2;
-  param_1[0x17] = 0;
-  param_1[0x18] = 0x100;
-  param_1[0x22] = 0;
-  param_1[0x19] = 0;
-  param_1[0x1a] = 0;
-  param_1[0x1b] = 0;
-  return;
-}
+    /* Guess the input colorspace, and set output colorspace accordingly. */
+    /* (Wish JPEG committee had provided a real way to specify this...) */
+    /* Note application may override our guesses. */
+    switch (cinfo->num_components) {
+    case 1:
+        cinfo->jpeg_color_space = JCS_GRAYSCALE;
+        cinfo->out_color_space = JCS_GRAYSCALE;
+        break;
 
+    case 3:
+        if (cinfo->saw_JFIF_marker) {
+            cinfo->jpeg_color_space = JCS_YCbCr; /* JFIF implies YCbCr */
+        } else if (cinfo->saw_Adobe_marker) {
+            switch (cinfo->Adobe_transform) {
+            case 0:
+                cinfo->jpeg_color_space = JCS_RGB;
+                break;
+            case 1:
+                cinfo->jpeg_color_space = JCS_YCbCr;
+                break;
+            default:
+                WARNMS1(cinfo, JWRN_ADOBE_XFORM, cinfo->Adobe_transform);
+                cinfo->jpeg_color_space = JCS_YCbCr; /* assume it's YCbCr */
+                break;
+            }
+        } else {
+            /* Saw no special markers, try to guess from the component IDs */
+            int cid0 = cinfo->comp_info[0].id;
+            int cid1 = cinfo->comp_info[1].id;
+            int cid2 = cinfo->comp_info[2].id;
+
+            if (cid0 == 1 && cid1 == 2 && cid2 == 3)
+                cinfo->jpeg_color_space = JCS_YCbCr; /* assume JFIF w/out marker */
+            else if (cid0 == 82 && cid1 == 71 && cid2 == 66)
+                cinfo->jpeg_color_space = JCS_RGB; /* ASCII 'R', 'G', 'B' */
+            else {
+                TRACEMS3(cinfo, 1, JTRC_UNKNOWN_IDS, cid0, cid1, cid2);
+                cinfo->jpeg_color_space = JCS_YCbCr; /* assume it's YCbCr */
+            }
+        }
+        /* Always guess RGB is proper output colorspace. */
+        cinfo->out_color_space = JCS_RGB;
+        break;
+
+    case 4:
+        if (cinfo->saw_Adobe_marker) {
+            switch (cinfo->Adobe_transform) {
+            case 0:
+                cinfo->jpeg_color_space = JCS_CMYK;
+                break;
+            case 2:
+                cinfo->jpeg_color_space = JCS_YCCK;
+                break;
+            default:
+                WARNMS1(cinfo, JWRN_ADOBE_XFORM, cinfo->Adobe_transform);
+                cinfo->jpeg_color_space = JCS_YCCK; /* assume it's YCCK */
+                break;
+            }
+        } else {
+            /* No special markers, assume straight CMYK. */
+            cinfo->jpeg_color_space = JCS_CMYK;
+        }
+        cinfo->out_color_space = JCS_CMYK;
+        break;
+
+    default:
+        cinfo->jpeg_color_space = JCS_UNKNOWN;
+        cinfo->out_color_space = JCS_UNKNOWN;
+        break;
+    }
+
+    /* Set defaults for other decompression parameters. */
+    cinfo->scale_num = 1; /* 1:1 scaling */
+    cinfo->scale_denom = 1;
+    cinfo->output_gamma = 1.0;
+    cinfo->buffered_image = FALSE;
+    cinfo->raw_data_out = FALSE;
+    cinfo->dct_method = JDCT_DEFAULT;
+    cinfo->do_fancy_upsampling = TRUE;
+    cinfo->do_block_smoothing = TRUE;
+    cinfo->quantize_colors = FALSE;
+    /* We set these in case application only sets quantize_colors. */
+    cinfo->dither_mode = JDITHER_FS;
+    cinfo->two_pass_quantize = FALSE;
+    cinfo->desired_number_of_colors = 256;
+    cinfo->colormap = NULL;
+    /* Initialize for no mode change in buffered-image mode. */
+    cinfo->enable_1pass_quant = FALSE;
+    cinfo->enable_external_quant = FALSE;
+    cinfo->enable_2pass_quant = FALSE;
+}

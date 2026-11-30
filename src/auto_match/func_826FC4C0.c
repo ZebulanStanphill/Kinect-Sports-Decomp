@@ -1,78 +1,93 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_60;
-extern int fn_8267B890();
-extern int fn_8267BE38();
-extern int fn_8267C4F0();
-extern int fn_8268B330();
-extern int fn_8268BA10();
-extern int fn_8268C750();
-extern int fn_826F5070();
-extern int fn_826F6CC0();
-extern int fn_826F7480();
-extern unsigned int lbl_8200DD64;
-extern unsigned int lbl_831E7E64;
-extern unsigned __int64 storeWordConditionalIndexed();
+typedef struct String_826FC4C0 {
+    unsigned int tagged;
+} String_826FC4C0;
 
+typedef struct Header_826FC4C0 {
+    char pad00[0x14];
+    unsigned int flags;
+    char pad18[4];
+    struct Header_826FC4C0 *parent;
+} Header_826FC4C0;
 
-unsigned int *
-fn_826FC4C0(unsigned int *param_1,int param_2,unsigned __int64 param_3,char param_4,char param_5)
+typedef struct Input_826FC4C0 {
+    char pad00[8];
+    struct Operations_826FC4C0 *ops;
+    char pad0c[0x60];
+    Header_826FC4C0 *header;
+} Input_826FC4C0;
 
+typedef struct Operations_826FC4C0 {
+    void *(*get)(void *object);
+} Operations_826FC4C0;
+
+typedef struct Object_826FC4C0 {
+    const void *vtable;
+    int references;
+    unsigned int type;
+    int state;
+    void *resource;
+    unsigned int flags;
+    String_826FC4C0 name;
+    String_826FC4C0 path;
+    String_826FC4C0 resolved;
+    int first;
+    int count;
+} Object_826FC4C0;
+
+extern char lbl_8200DD64[];
+extern void *lbl_831E7E64;
+extern String_826FC4C0 *fn_8268B330(String_826FC4C0 *);
+extern String_826FC4C0 *fn_8268C750(String_826FC4C0 *, String_826FC4C0 *);
+extern void fn_8268BA10(String_826FC4C0 *, const String_826FC4C0 *);
+extern int fn_826F7480(Input_826FC4C0 *, void *);
+extern String_826FC4C0 *fn_826F6CC0(String_826FC4C0 *, String_826FC4C0 *);
+extern void *fn_8267B890(void *, int, int);
+extern void *fn_826F5070(void *, unsigned int, void *, unsigned int);
+extern void fn_8267C4F0(void *);
+extern void fn_8267BE38(unsigned int);
+extern long _InterlockedExchangeAdd(volatile long *, long);
+
+Object_826FC4C0 *fn_826FC4C0(Object_826FC4C0 *self, Input_826FC4C0 *input, String_826FC4C0 *path,
+                             unsigned char resolve, unsigned char special)
 {
-  unsigned int uVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  unsigned int *puVar5;
-  unsigned __int64 uVar6;
-  char in_RESERVE;
-  unsigned char bVar7;
-  unsigned int auStack_60;
-  
-  uVar4 = 0;
-  param_1[1] = 1;
-  param_1[3] = 0;
-  *param_1 = &lbl_8200DD64;
-  param_1[2] = 0x20001;
-  param_1[4] = 0;
-  fn_8268B330(param_1 + 6);
-  fn_8268C750(param_1 + 7,param_3);
-  fn_8268B330(param_1 + 8);
-  param_1[9] = 0;
-  param_1[10] = 0;
-  lVar2 = fn_8267B890(lbl_831E7E64,0x54,0);
-  if (lVar2 != 0) {
-    uVar4 = *(unsigned int *)(*(int *)(param_2 + 0x6c) + 0x14);
-    uVar3 = (*(int (**)())**(unsigned int **)(param_2 + 8))(param_2 + 8);
-    uVar4 = fn_826F5070(lVar2,uVar4,uVar3,0);
-  }
-  if (param_1[4] != 0) {
-    fn_8267C4F0();
-  }
-  param_1[4] = uVar4;
-  uVar1 = *(unsigned int *)(*(int *)(*(int *)(param_2 + 0x6c) + 0x1c) + 0x14) & 0xfffffffc;
-  param_1[5] = uVar1 | 0x10000;
-  if (param_5 != '\0') {
-    param_1[5] = uVar1 | 0x210000;
-  }
-  fn_826F7480(param_2,param_1 + 6);
-  bVar7 = (param_4 == '\0') << 1;
-  if (param_4 != '\0') {
-    uVar3 = fn_826F6CC0(&auStack_60,param_1 + 7);
-    fn_8268BA10(param_1 + 8,uVar3);
-    lVar2 = ((unsigned __int64)auStack_60 & 0xfffffffc) + 4;
-    do {
-      puVar5 = (unsigned int *)lVar2;
-      uVar6 = (unsigned __int64)*puVar5;
-      if (in_RESERVE != '\0') {
-        uVar1 = storeWordConditionalIndexed(uVar6 - 1,0,lVar2);
-        *puVar5 = uVar1;
-        bVar7 = 2;
-      }
-    } while (!(bool)(bVar7 >> 1 & 1));
-    if (uVar6 == 1) {
-      fn_8267BE38();
+    void *resource;
+    void *storage;
+    unsigned int flags;
+    {
+        int *pReferences = &self->references;
+        *pReferences = 1;
     }
-  }
-  return param_1;
+    self->type = 0x20001;
+    self->state = 0;
+    self->resource = 0;
+    self->vtable = lbl_8200DD64;
+    fn_8268B330(&self->name);
+    fn_8268C750(&self->path, path);
+    fn_8268B330(&self->resolved);
+    self->first = 0;
+    self->count = 0;
+    storage = fn_8267B890(lbl_831E7E64, 0x54, 0);
+    if (storage != 0) {
+        unsigned int attributes = input->header->flags;
+        resource = fn_826F5070(storage, attributes, input->ops->get(&input->ops), 0);
+    } else {
+        resource = 0;
+    }
+    if (self->resource != 0)
+        fn_8267C4F0(self->resource);
+    self->resource = resource;
+    flags = (input->header->parent->flags & ~3u) | 0x10000;
+    self->flags = flags;
+    if (special)
+        self->flags = flags | 0x200000;
+    fn_826F7480(input, &self->name);
+    if (resolve) {
+        String_826FC4C0 temporary;
+        unsigned int handle;
+        fn_8268BA10(&self->resolved, fn_826F6CC0(&temporary, &self->path));
+        handle = temporary.tagged & ~3u;
+        if (_InterlockedExchangeAdd((long *)(handle + 4), -1) - 1 == 0)
+            fn_8267BE38(handle);
+    }
+    return self;
 }
-

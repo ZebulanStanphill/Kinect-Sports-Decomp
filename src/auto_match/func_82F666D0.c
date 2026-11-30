@@ -1,35 +1,43 @@
-extern int fn_82F63BA0();
-extern int fn_82F665B0();
-extern int fn_82F68240();
+typedef struct Stream_82F665B0 Stream_82F665B0;
 
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern int fn_82F79578(Stream_82F665B0 *stream, const char *format, void *locale, void *args);
+extern int fn_82F665B0(int (*output)(Stream_82F665B0 *, const char *, void *, void *), char *buffer,
+                       unsigned int capacity, const char *format, void *locale, void *args);
 
-unsigned __int64
-fn_82F666D0(unsigned char *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5)
-
+int fn_82F666D0(char *buffer, unsigned int capacity, const char *format, void *locale, void *args)
 {
-  unsigned int *puVar2;
-  unsigned __int64 uVar1;
-  unsigned int uVar3;
-  
-  if ((((param_3 & 0xffffffff) == 0) || (param_1 == (unsigned char *)0x0)) ||
-     ((param_2 & 0xffffffff) == 0)) {
-    puVar2 = (unsigned int *)fn_82F68240();
-    uVar3 = 0x16;
-  }
-  else {
-    uVar1 = fn_82F665B0(0xffffffff82f79578,param_1,param_2,param_3,param_4,param_5);
-    if ((int)uVar1 < 0) {
-      *param_1 = 0;
-    }
-    if ((int)uVar1 != -2) {
-      return uVar1;
-    }
-    puVar2 = (unsigned int *)fn_82F68240();
-    uVar3 = 0x22;
-  }
-  *puVar2 = uVar3;
-  fn_82F63BA0();
-  return 0xffffffffffffffff;
-}
+    int result;
+    int *error;
+    int code;
 
+    if (format == 0) {
+        error = _errno();
+        code = 22;
+        goto failure;
+    }
+    if (buffer == 0) {
+        error = _errno();
+        code = 22;
+        goto failure;
+    }
+    if (capacity == 0) {
+        error = _errno();
+        code = 22;
+        goto failure;
+    }
+    result = fn_82F665B0(fn_82F79578, buffer, capacity, format, locale, args);
+    if (result < 0) {
+        buffer[0] = 0;
+    }
+    if (result != -2) {
+        return result;
+    }
+    error = _errno();
+    code = 34;
+failure:
+    *error = code;
+    _invalid_parameter_noinfo();
+    return -1;
+}
