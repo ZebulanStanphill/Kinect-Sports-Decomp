@@ -1,72 +1,62 @@
-extern int fn_827F9E08();
-extern int fn_82800E98();
-extern int fn_82800EC0();
-extern int fn_828114A8();
-extern unsigned int iStack_5c;
-extern unsigned int lbl_821AAD20;
+typedef struct Plane_82801600 {
+    unsigned short width;
+    float *samples;
+} Plane_82801600;
 
+typedef struct Channels_82801600 {
+    int unused;
+    int first;
+    int second;
+} Channels_82801600;
 
-void fn_82801600(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned short *param_4,
-                  float *param_5,unsigned __int64 param_6,int param_7,unsigned __int64 param_8,unsigned int param_9)
+extern unsigned int fn_827F9E08(void *self);
+extern float fn_82800E98(float t, float p, float a, float b, float q);
+extern float fn_82800EC0(float t, float p, float a, float b, float q);
+extern void fn_828114A8(void *bits, unsigned int index);
 
+void fn_82801600(void *self, float t, const Plane_82801600 *plane, float *output, void *bits,
+                 const Channels_82801600 *channels, unsigned int unused2, unsigned int width,
+                 unsigned short height)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  double dVar5;
-  double dVar6;
-  unsigned short in_stack_00000056;
-  int iStack_5c;
-  float *pfStack_58;
-  
-  uVar3 = (__int64)(int)(param_9 & 0xffff) * (__int64)(int)(unsigned int)in_stack_00000056;
-  iVar2 = fn_827F9E08();
-  if (iVar2 != 0) {
-    if (iVar2 != 1) goto LAB_8280168c;
-    pfStack_58 = (float *)(*(int *)(param_7 + 8) * (unsigned int)*param_4 * 4 + *(int *)(param_4 + 2));
-  }
-  iStack_5c = *(int *)(param_7 + 4) * (unsigned int)*param_4 * 4 + *(int *)(param_4 + 2);
-LAB_8280168c:
-  iVar2 = fn_827F9E08(param_2);
-  if (iVar2 == 0) {
-    if (uVar3 != 0) {
-      uVar4 = 0;
-      iVar2 = iStack_5c - (int)param_5;
-      dVar6 = (double)lbl_821AAD20;
-      do {
-        dVar5 = (double)fn_82800E98(param_1,dVar6,(double)*(float *)(iVar2 + (int)param_5),dVar6,
-                                      dVar6);
-        *param_5 = (float)dVar5;
-        param_5 = param_5 + 1;
-        uVar4 = uVar4 + 1 & 0xffff;
-      } while (uVar4 < uVar3);
-    }
-  }
-  else {
-    if (iVar2 != 1) {
-      return;
-    }
-    if (uVar3 != 0) {
-      uVar4 = 0;
-      iVar2 = iStack_5c - (int)pfStack_58;
-      iVar1 = (int)param_5 - (int)pfStack_58;
-      dVar6 = (double)lbl_821AAD20;
-      do {
-        dVar5 = (double)fn_82800EC0(param_1,dVar6,(double)*(float *)(iVar2 + (int)pfStack_58),
-                                      (double)*pfStack_58,dVar6);
-        *(float *)(iVar1 + (int)pfStack_58) = (float)dVar5;
-        pfStack_58 = pfStack_58 + 1;
-        uVar4 = uVar4 + 1 & 0xffff;
-      } while (uVar4 < uVar3);
-    }
-  }
-  if (((param_6 & 0xffffffff) != 0) && (uVar4 = 0, uVar3 != 0)) {
-    do {
-      fn_828114A8(param_6,uVar4);
-      uVar4 = uVar4 + 1;
-    } while ((uVar4 & 0xffffffff) < uVar3);
-  }
-  return;
-}
+    float *destination = output;
+    float *inputs[3];
+    unsigned int count = (unsigned short)width * (unsigned int)height;
+    unsigned short i;
+    unsigned int j;
 
+    switch (fn_827F9E08(self)) {
+    case 1:
+        inputs[2] = plane->samples + channels->second * plane->width;
+        /* Fall through. */
+    case 0:
+        inputs[1] = plane->samples + channels->first * plane->width;
+        break;
+    }
+
+    switch (fn_827F9E08(self)) {
+    case 0:
+        if (count != 0) {
+            i = 0;
+            do {
+                *destination++ = fn_82800E98(t, 0.0f, *inputs[1]++, 0.0f, 0.0f);
+            } while (++i < count);
+        }
+        break;
+    case 1:
+        if (count != 0) {
+            i = 0;
+            do {
+                *destination++ = fn_82800EC0(t, 0.0f, *inputs[1]++, *inputs[2]++, 0.0f);
+            } while (++i < count);
+        }
+        break;
+    default:
+        return;
+    }
+
+    if (bits != 0) {
+        for (j = 0; j < count; ++j) {
+            fn_828114A8(bits, j);
+        }
+    }
+}

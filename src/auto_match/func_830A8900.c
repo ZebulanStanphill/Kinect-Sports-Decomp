@@ -1,66 +1,68 @@
-extern int fn_82F68CC0();
-extern int fn_830A81D8();
+typedef struct Input_830A8900 {
+    int count;                   /* 0x00 */
+    float scale;                 /* 0x04 */
+    float bias;                  /* 0x08 */
+    int range[4];                /* 0x0c */
+    const unsigned int *indices; /* 0x1c */
+    void *values;                /* 0x20 */
+    const char *blocks;          /* 0x24 */
+    float bound;                 /* 0x28 */
+    int flags;                   /* 0x2c */
+} Input_830A8900;
 
+typedef struct Header_830A8900 {
+    char pad0[3];
+    unsigned char kind;   /* 0x03 */
+    unsigned short count; /* 0x04 */
+    char pad6[2];
+    int flags; /* 0x08 */
+    char padc[4];
+    int length;  /* 0x10 */
+    float bound; /* 0x14 */
+    float scale; /* 0x18 */
+    float bias;  /* 0x1c */
+} Header_830A8900;
 
-void fn_830A8900(unsigned int *param_1,unsigned __int64 param_2,unsigned int *param_3)
+extern void *memcpy(void *, const void *, unsigned int);
+extern void fn_830A81D8(int, int *, const char *, char *, char *, char *, void *, char *, int);
 
+void fn_830A8900(Input_830A8900 *input, void *context, char **output)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  __int64 lVar8;
-  unsigned int *puVar9;
-  unsigned __int64 uVar10;
-  unsigned __int64 uVar11;
-  int iVar12;
-  unsigned __int64 uVar13;
-  
-  uVar3 = *param_1;
-  uVar13 = (unsigned __int64)uVar3;
-  uVar4 = *param_3;
-  uVar1 = param_1[2];
-  uVar5 = param_1[0xb];
-  uVar2 = param_1[1];
-  uVar6 = param_1[7];
-  uVar10 = (unsigned __int64)param_1[9];
-  *(unsigned char *)(uVar4 + 3) = 0x1f;
-  *(unsigned int *)(uVar4 + 0x18) = uVar2;
-  *(unsigned int *)(uVar4 + 0x1c) = uVar1;
-  *(short *)(uVar4 + 4) = (short)uVar3;
-  *(unsigned int *)(uVar4 + 8) = uVar5;
-  lVar8 = uVar13 + 1;
-  *(unsigned int *)(uVar4 + 0x10) = (uVar3 & 0xffff) * 0x534 + 0x53 & 0xfffffff0;
-  if (lVar8 != 0) {
-    puVar7 = (unsigned int *)((uVar3 & 0xffff) * 0x4f0 + uVar4 + 0x3c);
-    puVar9 = (unsigned int *)(uVar6 - 4);
-    do {
-      puVar9 = puVar9 + 1;
-      puVar7 = puVar7 + 1;
-      *puVar7 = *puVar9;
-      lVar8 = lVar8 + -1;
-    } while (lVar8 != 0);
-  }
-  iVar12 = (unsigned int)*(unsigned short *)(uVar4 + 4) * 0x4f4 + uVar4 + 0x44;
-  uVar11 = uVar13;
-  if (0 < (int)uVar3) {
-    do {
-      fn_82F68CC0(iVar12,uVar10,0x40);
-      uVar11 = uVar11 - 1;
-      iVar12 = iVar12 + 0x40;
-      uVar10 = uVar10 + 0x40;
-    } while (uVar11 != 0);
-  }
-  *(unsigned int *)(uVar4 + 0x14) = param_1[10];
-  *(unsigned int *)(uVar4 + 8) = param_1[0xb];
-  fn_830A81D8(*param_1,param_1 + 3,param_1[9],(unsigned __int64)*param_3 + 0x20,
-                    (uVar13 + ((unsigned __int64)uVar3 & 0x1fffffff) * 8 & 0xfffffff) * 0x10 +
-                    (unsigned __int64)*param_3 + 0x20,(unsigned int)*(unsigned short *)(uVar4 + 4) * 0x4f0 + uVar4 + 0x40,
-                    param_1[8],(unsigned int)*(unsigned short *)(uVar4 + 4) * 0xf0 + uVar4 + 0x20);
-  *param_3 = *(int *)(uVar4 + 0x10) + *param_3;
-  return;
-}
+    int count = input->count;
+    Header_830A8900 *header = (Header_830A8900 *)*output;
+    float bias = input->bias;
+    unsigned short size = (unsigned short)count;
+    int flags = input->flags;
+    float scale = input->scale;
+    const unsigned int *indices = input->indices;
+    const char *blocks = input->blocks;
+    unsigned int *outIndices;
+    char *outBlocks;
+    int i;
 
+    header->kind = 31;
+    header->scale = scale;
+    header->bias = bias;
+    header->count = size;
+    header->flags = flags;
+    header->length = (size * 0x534 + 0x53) & ~15;
+
+    outIndices = (unsigned int *)((char *)header + size * 0x4f0 + 0x40);
+    for (i = 0; i < count + 1; ++i) {
+        unsigned int value = *indices++;
+        *outIndices++ = value;
+    }
+
+    outBlocks = (char *)header + header->count * 0x4f4 + 0x44;
+    for (i = 0; i < count; ++i) {
+        memcpy(outBlocks, blocks, 0x40);
+        outBlocks += 0x40;
+        blocks += 0x40;
+    }
+    header->bound = input->bound;
+    header->flags = input->flags;
+    fn_830A81D8(input->count, input->range, input->blocks, *output + 0x20, *output + count * 0x90 + 0x20,
+                (char *)header + header->count * 0x4f0 + 0x40, input->values,
+                (char *)header + header->count * 0xf0 + 0x20, count * 0x3c0);
+    *output += header->length;
+}

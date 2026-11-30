@@ -13,7 +13,7 @@ typedef struct {
 
 extern Node *fn_82A43D78(List *l);
 
-void fn_82A44370(List *l, int v)
+Node *fn_82A44370(List *l, int v)
 {
     Node *n = fn_82A43D78(l);
     if (n != 0) {
@@ -28,4 +28,5 @@ void fn_82A44370(List *l, int v)
         l->head = n;
         l->count++;
     }
+    return n;
 }

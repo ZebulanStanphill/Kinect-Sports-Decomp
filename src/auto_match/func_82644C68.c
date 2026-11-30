@@ -1,63 +1,98 @@
-extern int fn_82643B08();
-extern int fn_826441E0();
-extern int fn_82644B28();
-extern int fn_82644DF0();
-extern int fn_8264B568();
+typedef struct Device_82644C68 Device_82644C68;
 
+typedef struct Chain_82644C68 {
+    char pad00[0xc];
+    unsigned int *current; /* 0x0c */
+    unsigned int *end;     /* 0x10 */
+} Chain_82644C68;
 
-void fn_82644C68(int param_1)
+typedef struct Query_82644C68 {
+    char pad00[0x98];
+    unsigned int pending;
+} Query_82644C68;
 
+struct Device_82644C68 {
+    char pad00[0x30];
+    unsigned int *current; /* 0x30 */
+    int pad34;
+    unsigned int *end; /* 0x38 */
+    char pad3C[0x2a80];
+    unsigned char flags; /* 0x2abc */
+    unsigned char mode;  /* 0x2abd */
+    char pad2abe[0x9a2];
+    unsigned int chained; /* 0x3460 */
+    char pad3464[0x9c];
+    Chain_82644C68 chain; /* 0x3500 */
+    char pad3514[0x8c];
+    Query_82644C68 *query; /* 0x35a0 */
+    char pad35a4[0x10];
+    unsigned int *packets; /* 0x35b4 */
+    unsigned int *limit;   /* 0x35b8 */
+    char pad35bc[0x568];
+    unsigned int *start; /* 0x3b24 */
+};
+
+extern unsigned int *fn_82643B08(Chain_82644C68 *chain);
+extern void fn_826441E0(int self, int mode);
+extern int *fn_82644B28(int self, int address);
+extern unsigned int *fn_82644DF0(Device_82644C68 *self, unsigned int *next, unsigned int address, int count,
+                                 int mode, Chain_82644C68 *chain, int flags);
+extern unsigned int *fn_8264B568(Device_82644C68 *device);
+
+static __forceinline unsigned int EncodeAddress(const unsigned int *address)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar4;
-  __int64 lVar3;
-  int iVar5;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x3b24);
-  iVar5 = *(int *)(param_1 + 0x30) + 4;
-  if ((*(unsigned char *)(param_1 + 0x2abd) & 0x20) == 0) {
-    if ((*(unsigned char *)(param_1 + 0x2abc) & 0x80) == 0) {
-      if (*(int *)(param_1 + 0x3460) == 0) {
-        lVar3 = fn_82644B28(param_1,*(int *)(param_1 + 0x30));
-        iVar5 = fn_82644DF0(param_1,lVar3 + 4,
-                                  ((uVar1 >> 0x14) + 0x200 & 0x1000) + (uVar1 & 0x1fffffff),
-                                  (int)((int)(lVar3 + 4) - uVar1) >> 2,0,param_1 + 0x3500,0);
-      }
-      else {
-        uVar2 = (int)(iVar5 - uVar1) >> 2;
-        if (uVar2 != 0) {
-          puVar4 = *(unsigned int **)(param_1 + 0x350c);
-          if (*(unsigned int **)(param_1 + 0x3510) < puVar4 + 2) {
-            puVar4 = (unsigned int *)fn_82643B08(param_1 + 0x3500);
-          }
-          puVar4[1] = ((uVar1 >> 0x14) + 0x200 & 0x1000) + (uVar1 & 0x1fffffff);
-          *puVar4 = uVar2 | 0x81000000;
-          *(unsigned int **)(param_1 + 0x350c) = puVar4 + 2;
-        }
-      }
-    }
-    else if (((*(int *)(param_1 + 0x35a0) != 0) &&
-             (*(int *)(*(int *)(param_1 + 0x35a0) + 0x98) == 0)) &&
-            (uVar2 = (int)(iVar5 - uVar1) >> 2, uVar2 != 0)) {
-      puVar4 = *(unsigned int **)(param_1 + 0x35b4);
-      if (*(unsigned int **)(param_1 + 0x35b8) <= puVar4) {
-        puVar4 = (unsigned int *)fn_8264B568(param_1);
-      }
-      *puVar4 = uVar2 | 0x81000000;
-      puVar4[1] = ((uVar1 >> 0x14) + 0x200 & 0x1000) + (uVar1 & 0x1fffffff);
-      *(unsigned int **)(param_1 + 0x35b4) = puVar4 + 2;
-    }
-  }
-  if (*(unsigned int *)(param_1 + 0x38) < (iVar5 + 0x1fU & 0xffffffe0)) {
-    *(int *)(param_1 + 0x30) = iVar5 + -4;
-    fn_826441E0(param_1,0);
-  }
-  else {
-    uVar1 = iVar5 + 0x1fU & 0xffffffe0;
-    *(unsigned int *)(param_1 + 0x3b24) = uVar1;
-    *(unsigned int *)(param_1 + 0x30) = uVar1 - 4;
-  }
-  return;
+    unsigned int bits = (unsigned int)address;
+    return ((bits >> 20) + 0x200 & 0x1000) + (bits & 0x1fffffff);
 }
 
+static __forceinline unsigned int *AcquirePacket(Chain_82644C68 *chain)
+{
+    unsigned int *current = chain->current;
+    if (current + 2 > chain->end) {
+        current = fn_82643B08(chain);
+    }
+    return current;
+}
+
+void fn_82644C68(Device_82644C68 *self)
+{
+    unsigned int *next = self->current + 1;
+    unsigned int *start = self->start;
+
+    if (!(self->mode & 0x20)) {
+        if (self->flags & 0x80) {
+            if (self->query != 0 && self->query->pending == 0) {
+                int count = next - start;
+                if (count != 0) {
+                    unsigned int *packet = self->packets;
+                    if (packet >= self->limit) {
+                        packet = fn_8264B568(self);
+                    }
+                    packet[0] = count | 0x81000000;
+                    packet[1] = EncodeAddress(start);
+                    self->packets = packet + 2;
+                }
+            }
+        } else if (self->chained) {
+            unsigned int address = EncodeAddress(start);
+            int count = next - start;
+            if (count != 0) {
+                unsigned int *packet = AcquirePacket(&self->chain);
+                packet[1] = address;
+                packet[0] = count | 0x81000000;
+                self->chain.current = packet + 2;
+            }
+        } else {
+            unsigned int *last = (unsigned int *)fn_82644B28((int)self, (int)(next - 1)) + 1;
+            next = fn_82644DF0(self, last, EncodeAddress(start), last - start, 0, &self->chain, 0);
+        }
+    }
+    if ((unsigned int *)(((unsigned int)next + 31) & ~31U) > self->end) {
+        self->current = next - 1;
+        fn_826441E0((int)self, 0);
+    } else {
+        unsigned int *aligned = (unsigned int *)(((unsigned int)next + 31) & ~31U);
+        self->start = aligned;
+        self->current = aligned - 1;
+    }
+}

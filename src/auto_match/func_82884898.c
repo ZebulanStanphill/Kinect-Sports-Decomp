@@ -1,64 +1,76 @@
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_b0;
-extern unsigned int *auStack_b8;
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_d0;
-extern int fn_828802F8();
-extern int fn_82880C60();
-extern int fn_82881A08();
-extern int fn_828846A0();
-extern int XNetInAddrToXnAddr();
-extern int socket();
-extern int ioctlsocket();
-extern int bind();
-extern int WSAGetLastError();
-extern unsigned int lbl_831599F0;
+extern void *memset(void *, int, unsigned int);
+
+typedef struct SocketAddress_82884898 {
+    short family;
+    unsigned short port;
+    unsigned int address;
+    char pad08[8];
+} SocketAddress_82884898;
+
+typedef struct Tree_82884898 {
+    int pad;
+    void *head;
+    unsigned int size;
+} Tree_82884898;
+
+extern Tree_82884898 lbl_83212A00;
 extern unsigned int lbl_832129F4;
-extern unsigned int lbl_83212A08;
-extern unsigned int uStack_c8;
+extern int lbl_831599F0;
+extern int XNetInAddrToXnAddr(unsigned int address, void *xnaddr, void *xnkid);
+extern int socket(int family, int type, int protocol);
+extern int WSAGetLastError(void);
+extern int ioctlsocket(int handle, unsigned int command, unsigned int *mode);
+extern int bind(int handle, const SocketAddress_82884898 *address, int size);
+extern int fn_82880C60(unsigned int *handle, const unsigned char *xnaddr, int key);
+extern int fn_82881A08(void);
+extern unsigned int *fn_828802F8(unsigned int *session, const SocketAddress_82884898 *socketAddress,
+                                 const void *xnaddr, const void *xnkid, unsigned char enabled);
+extern void fn_828846A0(int *session, int id);
 
-
-unsigned __int64 fn_82884898(unsigned int *param_1)
-
+int fn_82884898(unsigned int *address)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar3;
-  unsigned char auStack_d0 [8];
-  unsigned __int64 uStack_c8;
-  unsigned int auStack_c0 [2];
-  unsigned char auStack_b8 [8];
-  unsigned char auStack_b0 [48];
-  unsigned char auStack_80 [96];
-  
-  uVar3 = 0xffffffffffffffff;
-  iVar2 = XNetInAddrToXnAddr(*param_1,auStack_b0,auStack_b8);
-  if (((iVar2 == 0) && (uVar3 = fn_82880C60(param_1,auStack_b0,auStack_b8), (int)uVar3 < 0))
-     && (uVar3 = 0xffffffffffffffff, lbl_83212A08 < lbl_832129F4)) {
-    if (lbl_831599F0 == 0xffffffff) {
-      uVar1 = socket(2,2,0xfe);
-      lbl_831599F0 = (unsigned int)uVar1;
-      if (lbl_831599F0 == 0xffffffff) {
-        WSAGetLastError();
-        uVar1 = (unsigned __int64)lbl_831599F0;
-      }
-      auStack_c0[0] = 1;
-      iVar2 = ioctlsocket(uVar1,0xffffffff8004667e,auStack_c0);
-      if (iVar2 == -1) {
-        WSAGetLastError();
-      }
-      uVar3 = bind(lbl_831599F0,auStack_d0,0x10);
-      if ((int)uVar3 == -1) {
-        uVar3 = WSAGetLastError();
-      }
-    }
-    uVar3 = fn_82881A08(uVar3);
-    if (-1 < (int)uVar3) {
-      uStack_c8 = 0;
-      fn_828802F8(auStack_80,auStack_d0,auStack_b0,auStack_b8,1);
-      fn_828846A0(auStack_80,uVar3);
-    }
-  }
-  return uVar3;
-}
+    SocketAddress_82884898 endpoint;
+    unsigned int nonblocking;
+    unsigned char xnkid[8];
+    unsigned char xnaddr[0x24];
+    unsigned int session[20];
+    int id = -1;
 
+    if (XNetInAddrToXnAddr(*address, xnaddr, xnkid) == 0) {
+        id = fn_82880C60(address, xnaddr, (int)xnkid);
+        if (id < 0) {
+            id = -1;
+            if (lbl_83212A00.size < lbl_832129F4) {
+                if (lbl_831599F0 == -1) {
+                    int handle;
+                    lbl_831599F0 = socket(2, 2, 0xfe);
+                    if (lbl_831599F0 == -1) {
+                        WSAGetLastError();
+                    }
+                    handle = lbl_831599F0;
+                    nonblocking = 1;
+                    if (ioctlsocket(handle, 0x8004667e, &nonblocking) == -1) {
+                        WSAGetLastError();
+                    }
+                    endpoint.family = 2;
+                    endpoint.address = 0;
+                    endpoint.port = 1000;
+                    if (bind(lbl_831599F0, &endpoint, sizeof(endpoint)) == -1) {
+                        WSAGetLastError();
+                    }
+                }
+                id = fn_82881A08();
+                if (id >= 0) {
+                    memset(&endpoint, 0, sizeof(endpoint));
+
+                    endpoint.address = *address;
+                    endpoint.family = 2;
+                    endpoint.port = 1000;
+                    fn_828802F8(session, &endpoint, xnaddr, xnkid, 1);
+                    fn_828846A0((int *)session, id);
+                }
+            }
+        }
+    }
+    return id;
+}

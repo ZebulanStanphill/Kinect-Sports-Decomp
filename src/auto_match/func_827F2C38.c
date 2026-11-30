@@ -1,48 +1,53 @@
-extern int fn_827F2A90();
-extern int fn_827F2B98();
-extern int fn_827F46E8();
-extern int fn_827F5C20();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
+typedef struct Queue_827F2C38 {
+    char pad0[4];
+    int format; /* 0x04 */
+    char pad8[0x18];
+    void *items[4];       /* 0x20 */
+    void *transitions[4]; /* 0x30 */
+    char pad40[0x10];
+    unsigned char pending; /* 0x50 */
+    char pad51[2];
+    unsigned char tail; /* 0x53 */
+    unsigned char head; /* 0x54 */
+    char pad55[3];
+    int flags;              /* 0x58 */
+    unsigned short channel; /* 0x5c */
+    char pad5e[0x96];
+    float elapsed;  /* 0xf4 */
+    float position; /* 0xf8 */
+    char padfc[0x10];
+    int options; /* 0x10c */
+} Queue_827F2C38;
 
+extern void fn_827F2A90(Queue_827F2C38 *);
+extern void fn_827F2B98(int);
+extern void *fn_827F46E8(unsigned __int64);
+extern void *fn_827F5C20(void *, void *, Queue_827F2C38 *, void *, Queue_827F2C38 *, int, float, float, float,
+                         int, int, unsigned short, int, int);
 
-void fn_827F2C38(double param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
-
+void fn_827F2C38(Queue_827F2C38 *self, void *item, float duration, void *source, int mode)
 {
-  unsigned char bVar1;
-  float fVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  double dVar5;
-  
-  fVar2 = lbl_821AAD20;
-  dVar5 = (double)lbl_821AAD20;
-  *(float *)(param_2 + 0xf4) = lbl_821AAD20;
-  *(float *)(param_2 + 0xf8) = fVar2;
-  if (dVar5 < param_1) {
-    uVar3 = fn_827F46E8(0xe8);
-    if ((uVar3 & 0xffffffff) == 0) {
-      uVar4 = 0;
+    self->elapsed = 0.0f;
+    self->position = 0.0f;
+    if (!(duration > 0.0f)) {
+        fn_827F2B98((int)self);
+    } else {
+        void *mem = fn_827F46E8(0xe8);
+        void *transition;
+        if (mem != 0) {
+            transition = fn_827F5C20(mem, source, self, item, self, self->format, 0.0f, 1.0f, duration, 0,
+                                     self->flags, self->channel, self->options, mode);
+        } else {
+            transition = 0;
+        }
+        self->transitions[self->tail] = transition;
+        self->tail = (self->tail + 1) & 3;
+        if (self->tail == self->head) {
+            fn_827F2A90(self);
+            self->head = (self->head + 1) & 3;
+        }
     }
-    else {
-      uVar4 = fn_827F5C20(dVar5,(double)lbl_82002AE0,param_1,uVar3,param_5,param_2,param_3,
-                                param_2,*(unsigned int *)(param_2 + 4));
-    }
-    *(unsigned int *)((*(unsigned char *)(param_2 + 0x53) + 0xc) * 4 + param_2) = uVar4;
-    bVar1 = *(char *)(param_2 + 0x53) + 1U & 3;
-    *(unsigned char *)(param_2 + 0x53) = bVar1;
-    if (bVar1 == *(unsigned char *)(param_2 + 0x54)) {
-      fn_827F2A90(param_2);
-      *(unsigned char *)(param_2 + 0x54) = *(char *)(param_2 + 0x54) + 1U & 3;
-    }
-  }
-  else {
-    fn_827F2B98();
-  }
-  *(int *)((*(unsigned char *)(param_2 + 0x53) + 8) * 4 + param_2) = (int)param_3;
-  *(unsigned int *)((*(unsigned char *)(param_2 + 0x53) + 0xc) * 4 + param_2) = 0;
-  *(unsigned char *)(param_2 + 0x50) = 1;
-  return;
+    self->items[self->tail] = item;
+    self->transitions[self->tail] = 0;
+    self->pending = 1;
 }
-

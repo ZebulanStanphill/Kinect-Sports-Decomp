@@ -1,30 +1,41 @@
-extern int fn_82640058();
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Device_825D4E20 {
+    char pad00[8];
+    unsigned __int64 dirtyLow;  /* 0x0008 */
+    unsigned __int64 dirtyHigh; /* 0x0010 */
+    char pad18[0x17b8];
+    float constants[4]; /* 0x17d0 */
+    char pad17e0[0x10fc];
+    unsigned int renderBits : 28; /* 0x28dc */
+    unsigned int modeBits : 4;
+    char pad28e0[0x624];
+    unsigned int mode; /* 0x2f04 */
+    char pad2f08[0x240];
+    void *shader; /* 0x3148 */
+} Device_825D4E20;
 
+extern void fn_82640058(Device_825D4E20 *device, unsigned int slot, unsigned int stride, const void *data,
+                        unsigned int count);
 
-void fn_825D4E20(int param_1,unsigned __int64 param_2)
-
+static __forceinline void MarkDirty(unsigned __int64 *flags, unsigned __int64 bit)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  
-  *(unsigned int *)(param_1 + 0x2f04) = 7;
-  *(unsigned int *)(param_1 + 0x28dc) =
-       *(unsigned int *)(param_1 + 0x28dc) & 0xfffffff0 | -(unsigned int)(*(int *)(param_1 + 0x3148) != 0) & 7;
-  uVar2 = ltcg_pool_0_0f;
-  *(unsigned __int64 *)(param_1 + 0x10) = *(unsigned __int64 *)(param_1 + 0x10) | 0x2000000000;
-  uVar1 = lbl_821CA460;
-  *(unsigned int *)(param_1 + 0x17d0) = uVar2;
-  *(unsigned int *)(param_1 + 0x17d4) = uVar1;
-  *(unsigned int *)(param_1 + 0x17d8) = uVar2;
-  *(unsigned int *)(param_1 + 0x17dc) = uVar2;
-  *(unsigned __int64 *)(param_1 + 8) = *(unsigned __int64 *)(param_1 + 8) | 0x4000000000000000;
-  fn_82640058(param_1,0xd,4,param_2,0x1c);
-  *(unsigned int *)(param_1 + 0x2f04) = 0xf;
-  *(unsigned int *)(param_1 + 0x28dc) =
-       *(unsigned int *)(param_1 + 0x28dc) & 0xfffffff0 | -(unsigned int)(*(int *)(param_1 + 0x3148) != 0) & 0xf;
-  *(unsigned __int64 *)(param_1 + 0x10) = *(unsigned __int64 *)(param_1 + 0x10) | 0x2000000000;
-  return;
+    *flags |= bit;
 }
 
+static __forceinline void SetMode(Device_825D4E20 *device, unsigned int mode)
+{
+    device->mode = mode;
+    device->modeBits = device->shader ? mode : 0;
+    MarkDirty(&device->dirtyHigh, 1ULL << 37);
+}
+
+void fn_825D4E20(Device_825D4E20 *device, const void *data)
+{
+    SetMode(device, 7);
+    device->constants[0] = 0.0f;
+    device->constants[1] = 1.0f;
+    device->constants[2] = 0.0f;
+    device->constants[3] = 0.0f;
+    MarkDirty(&device->dirtyLow, 1ULL << 62);
+    fn_82640058(device, 13, 4, data, 28);
+    SetMode(device, 15);
+}

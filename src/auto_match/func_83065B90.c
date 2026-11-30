@@ -1,6 +1,6 @@
-extern void (**lbl_83265080)(void);
+extern void *(**lbl_83265080)(unsigned int);
 
-void fn_83065B90(void)
+void *fn_83065B90(unsigned int size)
 {
-  (*lbl_83265080)();
+  return (*lbl_83265080)(size);
 }

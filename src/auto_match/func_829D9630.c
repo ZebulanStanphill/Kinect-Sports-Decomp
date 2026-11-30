@@ -1,81 +1,98 @@
-extern int fn_829D4038();
-extern int fn_829D7480();
-extern int fn_829D76B8();
-extern int SetEvent();
-extern unsigned int lbl_832179FC;
+typedef struct _RTL_CRITICAL_SECTION RTL_CRITICAL_SECTION;
 
+typedef struct Request_829D9630 {
+    char pad0[4];
+    unsigned int flags; /* 0x04 */
+} Request_829D9630;
 
-void fn_829D9630(int param_1)
+typedef struct Entry_829D9630 {
+    int (*callback)(void *, int *);
+    void *context;
+    int type;         /* 0x08 */
+    unsigned int key; /* 0x0c */
+    char pad10[0xc];
+} Entry_829D9630;
 
+typedef struct Connection_829D9630 {
+    char pad0[0x1c];
+    unsigned int key; /* 0x1c */
+    char pad20[0x38];
+} Connection_829D9630;
+
+extern char *lbl_832179FC;
+extern void RtlEnterCriticalSection(RTL_CRITICAL_SECTION *);
+extern void RtlLeaveCriticalSection(RTL_CRITICAL_SECTION *);
+extern int SetEvent(void *);
+extern int fn_829D7480(Request_829D9630 *, void *);
+extern void fn_829D76B8(void *, Request_829D9630 *, int);
+extern void fn_829D4038(char *, Connection_829D9630 *, int);
+
+static __forceinline Connection_829D9630 *FindConnection(char *state, unsigned int key)
 {
-  int iVar2;
-  __int64 lVar1;
-  int iVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  int iVar7;
-  int iVar8;
-  
-  uVar6 = 0;
-  if (*(int *)(lbl_832179FC + 0x8f404) != 0) {
-    iVar8 = 0;
-    do {
-      iVar2 = iVar8 + lbl_832179FC;
-      iVar3 = *(int *)(iVar2 + 0x8f414);
-      iVar7 = *(int *)(iVar2 + 0x8f410);
-      iVar2 = (**(int (***)())(iVar2 + 0x8f408))(*(unsigned int *)(iVar2 + 0x8f40c),iVar2 + 0x8f410);
-      if (iVar2 == 0) {
-        if (iVar7 == 0) {
-LAB_829d9700:
-          iVar7 = lbl_832179FC + 0x24980;
-          RtlEnterCriticalSection(iVar7);
-          uVar5 = 0;
-          piVar4 = (int *)(lbl_832179FC + 0x8bc);
-          do {
-            if (*piVar4 == iVar3) {
-              iVar3 = uVar5 * 0x58 + lbl_832179FC + 0x8a0;
-              goto LAB_829d9738;
-            }
-            uVar5 = uVar5 + 1;
-            piVar4 = piVar4 + 0x16;
-          } while (uVar5 < 2);
-          iVar3 = 0;
-LAB_829d9738:
-          if (iVar3 != 0) {
-            fn_829D4038(lbl_832179FC,iVar3,2);
-          }
-          RtlLeaveCriticalSection(iVar7);
+
+    unsigned int i;
+    for (i = 0; i < 2; ++i) {
+        if (((Connection_829D9630 *)(state + 0x8a0))[i].key == key) {
+            return (Connection_829D9630 *)(state + i * 0x58 + 0x8a0);
         }
-        else if (iVar7 == 2) {
-          if (*(unsigned int *)(*(int *)(lbl_832179FC + 0x8f4d8) + 0xf4a10) < 200) goto LAB_829d9700;
-          lVar1 = fn_829D7480(param_1);
-          if (-1 < lVar1) {
-            *(unsigned int *)(param_1 + 4) = *(unsigned int *)(param_1 + 4) & 0xfffffffe;
-          }
-          fn_829D76B8(0,param_1);
-        }
-      }
-      uVar6 = uVar6 + 1;
-      iVar8 = iVar8 + 0x1c;
-    } while (uVar6 < *(unsigned int *)(lbl_832179FC + 0x8f404));
-  }
-  iVar8 = lbl_832179FC + 0x24980;
-  RtlEnterCriticalSection(iVar8);
-  if (*(char *)(lbl_832179FC + 0x24977) != '\0') {
-    uVar6 = 0;
-    piVar4 = (int *)(lbl_832179FC + 0x9a8);
-    do {
-      if ((piVar4[-0x16] != 0) && (*piVar4 == 2)) goto LAB_829d97d4;
-      uVar6 = uVar6 + 1;
-      piVar4 = piVar4 + 0x18;
-    } while (uVar6 < 2);
-    *(char *)(lbl_832179FC + 0x24977) = '\0';
-    SetEvent(*(unsigned int *)(lbl_832179FC + 0x8f4c0));
-  }
-LAB_829d97d4:
-  RtlLeaveCriticalSection(iVar8);
-  *(unsigned int *)(lbl_832179FC + 0x8f404) = 0;
-  return;
+    }
+    return 0;
 }
 
+void fn_829D9630(Request_829D9630 *request)
+{
+    unsigned int i;
+    RTL_CRITICAL_SECTION *lock;
+    char *state;
+
+    for (i = 0; i < *(unsigned int *)(lbl_832179FC + 0x8f404); ++i) {
+        Entry_829D9630 *entry = &((Entry_829D9630 *)(lbl_832179FC + 0x8f408))[i];
+        unsigned int key = entry->key;
+        int type = entry->type;
+        if (entry->callback(entry->context, &entry->type) != 0) {
+            continue;
+        }
+        if (type == 0) {
+            goto close;
+        }
+        if (type == 2) {
+            void *context = *(void **)(lbl_832179FC + 0x8f4d8);
+            if (*(unsigned int *)((char *)context + 0xf4a10) >= 200) {
+                int result = fn_829D7480(request, context);
+                if (result >= 0) {
+                    request->flags &= ~1u;
+                }
+                fn_829D76B8(0, request, result);
+                continue;
+            }
+        close:
+            lock = (RTL_CRITICAL_SECTION *)(lbl_832179FC + 0x24980);
+            RtlEnterCriticalSection(lock);
+            state = lbl_832179FC;
+            {
+                Connection_829D9630 *connection = FindConnection(state, key);
+                if (connection != 0) {
+                    fn_829D4038(state, connection, 2);
+                }
+            }
+            RtlLeaveCriticalSection(lock);
+        }
+    }
+
+    lock = (RTL_CRITICAL_SECTION *)(lbl_832179FC + 0x24980);
+    RtlEnterCriticalSection(lock);
+    state = lbl_832179FC;
+    if (state[0x24977] != 0) {
+        for (i = 0; i < 2; ++i) {
+            int *slot = (int *)(state + 0x9a8 + i * 0x60);
+            if (slot[-22] != 0 && slot[0] == 2) {
+                goto release;
+            }
+        }
+        state[0x24977] = 0;
+        SetEvent(*(void **)(lbl_832179FC + 0x8f4c0));
+    }
+release:
+    RtlLeaveCriticalSection(lock);
+    *(unsigned int *)(lbl_832179FC + 0x8f404) = 0;
+}

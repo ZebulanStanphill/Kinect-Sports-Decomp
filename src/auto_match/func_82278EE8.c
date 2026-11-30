@@ -1,83 +1,104 @@
-extern unsigned int *auStack_a0;
-extern int fn_82273C88();
-extern int fn_82273CD8();
-extern int fn_82526C10();
-extern int fn_82526C70();
-extern int fn_82528EE0();
-extern int fn_82672C20();
-extern int fn_82F63108();
-extern unsigned int iStack_a8;
-extern unsigned int uStack_ac;
-extern unsigned int uStack_b0;
+typedef struct Formatter_82278EE8 Formatter_82278EE8;
 
+typedef struct FormatterVtable_82278EE8 {
+    void (*destroy)(Formatter_82278EE8 *);
+    void (*format)(Formatter_82278EE8 *, int, const char *, unsigned short *, int);
+} FormatterVtable_82278EE8;
 
-void fn_82278EE8(int param_1,unsigned int param_2,unsigned __int64 param_3)
+struct Formatter_82278EE8 {
+    FormatterVtable_82278EE8 *vtable;
+};
 
+typedef struct Callback_82278EE8 {
+    int storage[4];
+    Formatter_82278EE8 *formatter;
+} Callback_82278EE8;
+
+typedef struct Display_82278EE8 {
+    char pad0[8];
+    void *movie; /* 0x08 */
+    char padc[0xc];
+    char path[0x8c];           /* 0x18 */
+    unsigned short top[64];    /* 0xa4 */
+    unsigned short middle[64]; /* 0x124 */
+    unsigned short bottom[64]; /* 0x1a4 */
+    char pad224[0x3c];
+    Callback_82278EE8 callback; /* 0x260 */
+} Display_82278EE8;
+
+typedef struct Argument_82278EE8 {
+    unsigned int state[2];
+    unsigned short *text;
+} Argument_82278EE8;
+
+extern void fn_82273C88(unsigned int *);
+extern void fn_82273CD8(unsigned int *, unsigned int);
+extern void fn_82526C10(char *, int, char *);
+extern int fn_82526C70(char *, int, const char *, ...);
+extern int fn_82528EE0(unsigned short *, int, const unsigned short *, ...);
+extern void fn_82672C20(void *, const char *, Argument_82278EE8 *, int);
+extern __declspec(noreturn) void fn_82F63108(void);
+
+static __forceinline unsigned short *CallFormatter(Display_82278EE8 *self, const char *text, int offset)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  struct { unsigned int first; unsigned int second; } stack_pair_b0;
-
-  int iStack_a8;
-  unsigned char auStack_a0 [160];
-  
-  stack_pair_b0.first = 0;
-  stack_pair_b0.second = 0;
-  fn_82526C70(auStack_a0,0x80,param_1 + 0x18);
-  if (param_2 == 0) {
-    if (*(int *)(param_1 + 0x270) == 0) {
-      fn_82528EE0(param_1 + 0xa4,0x40,0xffffffff821a7c80,param_3);
-    }
-    else {
-      if (*(int *)(param_1 + 0x270) == 0) {
-                    /* WARNING: Subroutine does not return */
+    Callback_82278EE8 *callback = &self->callback;
+    unsigned short *out;
+    if (callback->formatter == 0) {
         fn_82F63108();
-      }
-      (**(int (***)())(**(int **)(param_1 + 0x270) + 4))
-                (*(int **)(param_1 + 0x270),0,param_3,param_1 + 0xa4,0x40);
     }
-    iVar2 = param_1 + 0xa4;
-    fn_82273CD8(&stack_pair_b0.first,5);
-    uVar1 = 0xffffffff821a818c;
-  }
-  else if (param_2 == 1) {
-    if (*(int *)(param_1 + 0x270) == 0) {
-      fn_82528EE0(param_1 + 0x124,0x40,0xffffffff821a7c80,param_3);
-    }
-    else {
-      if (*(int *)(param_1 + 0x270) == 0) {
-                    /* WARNING: Subroutine does not return */
-        fn_82F63108();
-      }
-      (**(int (***)())(**(int **)(param_1 + 0x270) + 4))
-                (*(int **)(param_1 + 0x270),0,param_3,param_1 + 0x124,0x40);
-    }
-    iVar2 = param_1 + 0x124;
-    fn_82273CD8(&stack_pair_b0.first,5);
-    uVar1 = 0xffffffff821a8198;
-  }
-  else {
-    if (2 < param_2) goto LAB_822790bc;
-    if (*(int *)(param_1 + 0x270) == 0) {
-      fn_82528EE0(param_1 + 0x1a4,0x40,0xffffffff821a7c80,param_3);
-    }
-    else {
-      if (*(int *)(param_1 + 0x270) == 0) {
-                    /* WARNING: Subroutine does not return */
-        fn_82F63108();
-      }
-      (**(int (***)())(**(int **)(param_1 + 0x270) + 4))
-                (*(int **)(param_1 + 0x270),0,param_3,param_1 + 0x1a4,0x40);
-    }
-    iVar2 = param_1 + 0x1a4;
-    fn_82273CD8(&stack_pair_b0.first,5);
-    uVar1 = 0xffffffff821a81a8;
-  }
-  iStack_a8 = iVar2;
-  fn_82526C10(auStack_a0,0x80,uVar1);
-LAB_822790bc:
-  fn_82672C20(*(unsigned int *)(param_1 + 8),auStack_a0,&stack_pair_b0.first,1);
-  fn_82273C88(&stack_pair_b0.first);
-  return;
+    out = (unsigned short *)((char *)self + offset);
+    callback->formatter->vtable->format(callback->formatter, 0, text, out, 64);
+    return out;
 }
 
+void fn_82278EE8(Display_82278EE8 *self, unsigned int line, const char *text)
+{
+    Argument_82278EE8 argument;
+    char path[128];
+    unsigned short *buffer;
+    char *suffix;
+
+    argument.state[0] = 0;
+    argument.state[1] = 0;
+    fn_82526C70(path, sizeof(path), self->path);
+    switch (line) {
+    case 2:
+        if (self->callback.formatter != 0) {
+            buffer = CallFormatter(self, text, 0x1a4);
+        } else {
+            buffer = self->bottom;
+            fn_82528EE0(buffer, 64, L"%hs", text);
+        }
+        fn_82273CD8(argument.state, 5);
+        suffix = ".SetBottomText";
+        break;
+    case 1:
+        if (self->callback.formatter != 0) {
+            buffer = CallFormatter(self, text, 0x124);
+        } else {
+            buffer = self->middle;
+            fn_82528EE0(buffer, 64, L"%hs", text);
+        }
+        fn_82273CD8(argument.state, 5);
+        suffix = ".SetMiddleText";
+        break;
+    case 0:
+        if (self->callback.formatter != 0) {
+            buffer = CallFormatter(self, text, 0xa4);
+        } else {
+            buffer = self->top;
+            fn_82528EE0(buffer, 64, L"%hs", text);
+        }
+        fn_82273CD8(argument.state, 5);
+        suffix = ".SetTopText";
+        break;
+    default:
+        goto invoke;
+    }
+    argument.text = buffer;
+    fn_82526C10(path, sizeof(path), suffix);
+
+invoke:
+    fn_82672C20(self->movie, path, &argument, 1);
+    fn_82273C88(argument.state);
+}

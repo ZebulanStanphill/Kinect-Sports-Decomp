@@ -1,129 +1,123 @@
-#define true 1
-extern unsigned int *auStack_d0;
-extern int fn_82809CB0();
-extern int fn_82F65FE0();
-extern int fn_82F6A53C();
-extern int fn_82F6A588();
-extern int fn_8305D680();
-extern int fn_8305D6A0();
-extern int fn_8305D6B8();
-extern int fn_83065B90();
-extern int fn_83065BA8();
-extern int fn_83066690();
-extern int fn_830666A8();
-extern int fn_83066810();
-extern unsigned int lbl_8200133C;
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
+typedef struct Point_83068F30 {
+    float coordinates[3];
+    int polygon;
+} Point_83068F30;
 
+typedef struct Node_83068F30 {
+    int pad0;
+    struct Node_83068F30 *next; /* 0x04 */
+    char pad8[8];
+    int polygon[1]; /* 0x10 */
+} Node_83068F30;
 
-void fn_83068F30(unsigned __int64 param_1,unsigned __int64 param_2,float *param_3,unsigned __int64 param_4)
+typedef struct Mesh_83068F30 {
+    Node_83068F30 *head;
+    int pad4;
+    int count; /* 0x08 */
+} Mesh_83068F30;
 
+extern void *fn_83065B90(unsigned int);
+extern void fn_83065BA8(void *);
+extern void fn_8305D6B8(int, Point_83068F30 *);
+extern unsigned int fn_8305D680(int);
+extern int fn_8305D6A0(int, int);
+extern float fn_82809CB0(float);
+extern void fn_82F65FE0(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
+extern int fn_83068B78(const void *, const void *);
+extern int fn_83068BA8(const void *, const void *);
+extern int fn_83068BD8(const void *, const void *);
+extern void fn_83066690(float *, float, float, float, float);
+extern void fn_830666A8(unsigned int *, unsigned int *);
+extern int fn_83066810(float *, int, float, unsigned char *);
+
+int fn_83068F30(Mesh_83068F30 *mesh, void *context, const float *epsilon, float *out)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  int iVar10;
-  unsigned __int64 uVar11;
-  __int64 lVar12;
-  __int64 lVar13;
-  int iVar14;
-  double dVar15;
-  double dVar16;
-  double dVar17;
-  double dVar18;
-  double dVar19;
-  double dVar20;
-  double dVar21;
-  double dVar22;
-  unsigned char auStack_d0 [1];
-  
-  piVar3 = (int *)fn_82F6A53C();
-  uVar1 = piVar3[2];
-  iVar10 = -1;
-  uVar9 = 0xffffffffffffffff;
-  iVar4 = fn_83065B90(uVar1 << 4);
-  iVar14 = iVar4;
-  for (iVar5 = *piVar3; iVar5 != 0; iVar5 = *(int *)(iVar5 + 4)) {
-    fn_8305D6B8(iVar5 + 0x10,iVar14);
-    *(int *)(iVar14 + 0xc) = iVar5 + 0x10;
-    iVar14 = iVar14 + 0x10;
-  }
-  uVar8 = ((int)uVar1 >> 1) + (unsigned int)((int)uVar1 < 0 && (uVar1 & 1) != 0);
-  uVar11 = 0;
-  dVar17 = (double)lbl_8200133C;
-  dVar18 = (double)lbl_82002AE0;
-  dVar20 = (double)lbl_821AAD20;
-  do {
-    if ((uVar11 & 0xffffffff) == 0) {
-      uVar7 = 0xffffffff83068b78;
-LAB_83069000:
-      fn_82F65FE0(iVar4,uVar1,0x10,uVar7);
-    }
-    else {
-      if ((uVar11 & 0xffffffff) == 1) {
-        uVar7 = 0xffffffff83068ba8;
-        goto LAB_83069000;
-      }
-      if ((uVar11 & 0xffffffff) < 3) {
-        uVar7 = 0xffffffff83068bd8;
-        goto LAB_83069000;
-      }
-    }
-    uVar2 = *(unsigned int *)(uVar8 * 0x10 + iVar4 + 0xc);
-    lVar12 = -1;
-    lVar13 = 0;
-    dVar19 = (double)*(float *)((int)((((unsigned __int64)uVar8 & 0x3fffffff) * 4 + uVar11 & 0xffffffff) <<
-                                     2) + iVar4);
-    dVar16 = dVar17;
-    dVar22 = dVar17;
-    iVar5 = fn_8305D680(uVar2);
-    if (0 < iVar5) {
-      do {
-        iVar5 = fn_8305D6A0(uVar2,lVar13);
-        dVar21 = (double)*(float *)(iVar5 + (int)((uVar11 & 0xffffffff) << 2));
-        dVar15 = (double)fn_82809CB0((double)(float)(dVar21 - dVar19));
-        if (((int)lVar12 == -1) || (dVar15 < dVar16)) {
-          lVar12 = lVar13;
-          dVar16 = dVar15;
-          dVar22 = dVar21;
-        }
-        lVar13 = lVar13 + 1;
-        iVar5 = fn_8305D680(uVar2);
-      } while ((int)lVar13 < iVar5);
-    }
-    dVar16 = dVar18;
-    dVar19 = dVar20;
-    dVar15 = dVar20;
-    if ((((uVar11 & 0xffffffff) == 0) ||
-        (dVar16 = dVar20, dVar19 = dVar18, (uVar11 & 0xffffffff) == 1)) ||
-       (dVar19 = dVar20, dVar15 = dVar18, (uVar11 & 0xffffffff) < 3)) {
-      fn_83066690(dVar16,dVar19,dVar15,-dVar22,auStack_d0);
-    }
-    iVar14 = 0;
-    for (iVar5 = *piVar3; iVar5 != 0; iVar5 = *(int *)(iVar5 + 4)) {
-      iVar6 = fn_83066810((double)*param_3,auStack_d0,iVar5 + 0x10);
-      if ((iVar6 != 1) && (iVar6 != 2)) {
-        iVar14 = iVar14 + 1;
-      }
-    }
-    if (((int)uVar9 == -1) || (iVar14 < iVar10)) {
-      fn_830666A8(param_4,auStack_d0);
-      uVar9 = uVar11;
-      iVar10 = iVar14;
-    }
-    uVar11 = uVar11 + 1;
-    if (2 < (int)uVar11) {
-      fn_83065BA8(iVar4);
-      fn_82F6A588(1);
-      return;
-    }
-  } while( true );
-}
+    int count = mesh->count;
+    int bestCost = -1;
+    int bestAxis = -1;
+    Point_83068F30 *points = (Point_83068F30 *)fn_83065B90(count * sizeof(Point_83068F30));
+    Point_83068F30 *point;
+    Node_83068F30 *node;
+    Point_83068F30 *median;
+    int axis;
+    int medianIndex;
+    float plane[6];
 
+    node = mesh->head;
+    if (node != 0) {
+        point = points;
+        do {
+            int polygon = (int)node->polygon;
+            fn_8305D6B8(polygon, point);
+            point->polygon = polygon;
+            ++point;
+            node = node->next;
+        } while (node != 0);
+    }
+
+    medianIndex = count / 2;
+    median = &points[medianIndex];
+    for (axis = 0; axis < 3; ++axis) {
+        int polygon;
+        int closest;
+        int i;
+        int cost;
+        float reference;
+        float distance;
+        float near;
+
+        switch ((unsigned int)axis) {
+        case 2:
+            fn_82F65FE0(points, count, sizeof(*points), fn_83068BD8);
+            break;
+        case 1:
+            fn_82F65FE0(points, count, sizeof(*points), fn_83068BA8);
+            break;
+        case 0:
+            fn_82F65FE0(points, count, sizeof(*points), fn_83068B78);
+            break;
+        }
+
+        polygon = median->polygon;
+        near = -1.0f;
+        closest = -1;
+        distance = -1.0f;
+        reference = ((float *)points)[medianIndex * 4 + axis];
+        for (i = 0; i < (int)fn_8305D680(polygon); ++i) {
+            float vertex = ((const float *)fn_8305D6A0(polygon, i))[axis];
+            float error = fn_82809CB0(vertex - reference);
+            if (closest == -1 || error < distance) {
+                near = vertex;
+                closest = i;
+                distance = error;
+            }
+        }
+
+        switch ((unsigned int)axis) {
+        case 2:
+            fn_83066690(plane, 0.0f, 0.0f, 1.0f, -near);
+            break;
+        case 1:
+            fn_83066690(plane, 0.0f, 1.0f, 0.0f, -near);
+            break;
+        case 0:
+            fn_83066690(plane, 1.0f, 0.0f, 0.0f, -near);
+            break;
+        }
+
+        cost = 0;
+        for (node = mesh->head; node != 0; node = node->next) {
+            int side = fn_83066810(plane, (int)node->polygon, *epsilon, 0);
+            if (side != 1 && side != 2) {
+                ++cost;
+            }
+        }
+        if (bestAxis == -1 || cost < bestCost) {
+            bestCost = cost;
+            bestAxis = axis;
+            fn_830666A8((unsigned int *)out, (unsigned int *)plane);
+        }
+    }
+    fn_83065BA8(points);
+    return 1;
+}
