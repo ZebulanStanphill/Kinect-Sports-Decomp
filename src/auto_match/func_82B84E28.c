@@ -1,75 +1,108 @@
-extern int fn_8265C990();
-extern int fn_82ABDF50();
-extern int fn_82ABE8C8();
-extern int fn_82AE7308();
-extern int fn_82F68CC0();
-extern int fn_82F691F0();
+typedef struct Entry_82B84E28 {
+    int first;
+    unsigned int flags; /* 0x04 */
+    char padding[0x10];
+    int pending;         /* 0x18 */
+    unsigned int linked; /* 0x1c */
+    char tail[8];
+} Entry_82B84E28;
 
+typedef struct FreeNode_82AE60E8 {
+    struct FreeNode_82AE60E8 *next;
+} FreeNode_82AE60E8;
 
-__int64 fn_82B84E28(int param_1,unsigned __int64 param_2,unsigned int param_3)
+typedef struct Pool_82AE60E8 {
+    FreeNode_82AE60E8 *free[0x23];
+    unsigned int end; /* 0x8c */
+    unsigned int cur; /* 0x90 */
+} Pool_82AE60E8;
 
+typedef struct Object_82B84E28 {
+    char padding[0xc];
+    Entry_82B84E28 *entries; /* 0x0c */
+    unsigned int count;      /* 0x10 */
+    unsigned int capacity;   /* 0x14 */
+    char padding18[0x32c - 0x18];
+    Pool_82AE60E8 pool; /* 0x32c */
+} Object_82B84E28;
+
+typedef struct LargeBlock_82B84E28 {
+    unsigned int next;
+    unsigned int prev;
+} LargeBlock_82B84E28;
+
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void *memset(void *dst, int value, unsigned int size);
+extern void *fn_82ABDF50(Pool_82AE60E8 *pool, unsigned int size);
+extern void *fn_82ABE8C8(Pool_82AE60E8 *pool, unsigned int size);
+extern void fn_8265C990(void *block, unsigned int flags);
+extern void fn_82AE7308(Object_82B84E28 *self, int index);
+
+static __forceinline void *Alloc(Pool_82AE60E8 *pool, unsigned int size)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  __int64 lVar7;
-  unsigned int uVar8;
-  int iVar9;
-  __int64 lVar10;
-  
-  uVar6 = *(unsigned int *)(param_1 + 0x10);
-  lVar7 = (unsigned __int64)uVar6 + 1;
-  uVar5 = lVar7 * 0x28;
-  iVar9 = param_1 + 0x32c;
-  if ((uVar5 & 0xffffffff) < 0x85) {
-    uVar4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x3bc);
-    if (((*(unsigned int *)(param_1 + 0x3b8) - uVar4) + 0x1000 & 0xffffffff) < (uVar5 & 0xffffffff)) {
-      iVar3 = (int)((((uVar5 & 0xffffffff) >> 2) - 1 & 0xffffffff) << 2);
-      puVar1 = *(unsigned int **)(iVar3 + iVar9);
-      if (puVar1 != (unsigned int *)0x0) {
-        *(unsigned int *)(iVar3 + iVar9) = *puVar1;
-                    /* WARNING: Subroutine does not return */
-        fn_82F691F0(puVar1,0,uVar5);
-      }
-      uVar4 = fn_82ABDF50(iVar9);
+    FreeNode_82AE60E8 *node;
+    void *result;
+    int idx;
+
+    if (pool->end - pool->cur + 0x1000 >= size) {
+        result = (void *)pool->cur;
+        pool->cur += size;
+    } else {
+        idx = (size >> 2) - 1;
+        node = pool->free[idx];
+        if (node != 0) {
+            pool->free[idx] = node->next;
+            memset(node, 0, size);
+            result = node;
+        } else {
+            result = fn_82ABDF50(pool, size);
+        }
     }
-    else {
-      *(unsigned int *)(param_1 + 0x3bc) = *(unsigned int *)(param_1 + 0x3bc) + (int)uVar5;
-    }
-  }
-  else {
-    uVar4 = fn_82ABE8C8(iVar9);
-  }
-  lVar10 = (unsigned __int64)uVar6 * 0x28 + uVar4;
-  fn_82F68CC0(uVar4,*(unsigned int *)(param_1 + 0xc));
-  fn_82F68CC0(lVar10,param_2,0x28);
-  puVar1 = *(unsigned int **)(param_1 + 0xc);
-  uVar6 = *(int *)(param_1 + 0x14) * 0x28;
-  if (uVar6 < 0x85) {
-    iVar3 = ((uVar6 >> 2) - 1) * 4;
-    *puVar1 = *(unsigned int *)(iVar3 + iVar9);
-    *(unsigned int **)(iVar3 + iVar9) = puVar1;
-  }
-  else {
-    puVar2 = (unsigned int *)((unsigned int)(puVar1 + -3) & 0xfffffffe);
-    *(unsigned int *)(puVar2[1] & 0xfffffffe) = *puVar2;
-    *(unsigned int *)(*puVar2 & 0xfffffffe) = puVar2[1];
-    fn_8265C990(puVar1 + -3,0x618d0000);
-  }
-  uVar8 = (unsigned int)lVar7;
-  *(unsigned int *)(param_1 + 0x10) = uVar8;
-  *(int *)(param_1 + 0xc) = (int)uVar4;
-  *(unsigned int *)(param_1 + 0x14) = uVar8;
-  iVar9 = (int)lVar10;
-  *(unsigned int *)(iVar9 + 0x18) = 0;
-  *(unsigned int *)(iVar9 + 4) = (param_3 & 7) << 4 | *(unsigned int *)(iVar9 + 4) & 0xffffff8f;
-  if (*(int *)(iVar9 + 0x1c) != 0) {
-    *(unsigned int *)(iVar9 + 0x1c) = 0;
-    fn_82AE7308(param_1,(iVar9 - *(int *)(param_1 + 0xc)) / 0x28);
-  }
-  return lVar10;
+    return result;
 }
 
+Entry_82B84E28 *fn_82B84E28(Object_82B84E28 *self, const Entry_82B84E28 *entry, unsigned int mode)
+{
+    unsigned int count = self->count;
+    unsigned int newCount = count + 1;
+    unsigned int size = newCount * sizeof(*entry);
+    Pool_82AE60E8 *pool = &self->pool;
+    Entry_82B84E28 *entries;
+    Entry_82B84E28 *added;
+    unsigned int oldSize;
+    FreeNode_82AE60E8 *old;
+
+    if (size > 0x84) {
+        entries = (Entry_82B84E28 *)fn_82ABE8C8(pool, size);
+    } else {
+        entries = (Entry_82B84E28 *)Alloc(pool, size);
+    }
+    added = &entries[count];
+    memcpy(entries, self->entries, count * sizeof(*entry));
+    memcpy(added, entry, sizeof(*entry));
+
+    oldSize = self->capacity * sizeof(*entry);
+    old = (FreeNode_82AE60E8 *)self->entries;
+    if (oldSize > 0x84) {
+        char *allocation = (char *)old - 0xc;
+        LargeBlock_82B84E28 *links = (LargeBlock_82B84E28 *)((unsigned int)allocation & ~1u);
+        *(unsigned int *)(links->prev & ~1u) = links->next;
+        *(unsigned int *)(links->next & ~1u) = links->prev;
+        fn_8265C990(allocation, 0x618d0000);
+    } else {
+        unsigned int index = (oldSize >> 2) - 1;
+        old->next = pool->free[index];
+        pool->free[index] = old;
+    }
+
+    self->entries = entries;
+    self->count = newCount;
+    self->capacity = newCount;
+    added->pending = 0;
+    added->flags = (added->flags & ~0x70u) | ((mode & 7) << 4);
+    if (added->linked != 0) {
+        added->linked = 0;
+        fn_82AE7308(self, added - self->entries);
+    }
+    return added;
+}

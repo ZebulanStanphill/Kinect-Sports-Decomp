@@ -1,43 +1,78 @@
-extern unsigned int *auStack_6c;
-extern int fn_82645110();
-extern int fn_826453A0();
-extern int fn_82651080();
-extern int memset();
-extern int VdQueryVideoMode();
+typedef struct Device_826517A0 {
+    char pad00[0x30];
+    unsigned int *write;
+    char pad34[4];
+    unsigned int *limit;
+    char pad3c[0x2abd - 0x3c];
+    unsigned char debugFlags;
+    char pad2abe[0x54f8 - 0x2abe];
+    unsigned int flags;
+    char pad54fc[0x5588 - 0x54fc];
+    unsigned int width;
+    unsigned int height;
+    unsigned int format;
+    unsigned int address;
+    unsigned int stride;
+    unsigned int options;
+    char mode[1];
+} Device_826517A0;
 
+typedef struct DebugRequest_826517A0 {
+    int command;
+    unsigned int fields[5];
+    void *result;
+} DebugRequest_826517A0;
 
-void fn_826517A0(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-                  unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+typedef struct Monitor_826517A0 {
+    void *slots[6];
+    void (*Request)(int code, DebugRequest_826517A0 *request);
+} Monitor_826517A0;
 
+extern Monitor_826517A0 **__imp_KeDebugMonitorData;
+extern void VdQueryVideoMode(void *mode);
+extern void *memset(void *dst, int value, unsigned int size);
+extern void fn_82650FE0(Device_826517A0 *device);
+extern unsigned int fn_82645110(int device);
+extern unsigned int *fn_826453A0(int device, unsigned int *write, unsigned int flags,
+                                 void (*callback)(Device_826517A0 *), void *data);
+extern void *fn_82651080(Device_826517A0 *device, unsigned int address, unsigned int width,
+                         unsigned int height, unsigned int format, unsigned int stride, unsigned int options);
+
+void fn_826517A0(Device_826517A0 *device, unsigned int flags, unsigned int debug, unsigned int address,
+                 unsigned int width, unsigned int height, unsigned int format, unsigned int stride,
+                 unsigned int options)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned int in_stack_00000054;
-  unsigned char auStack_6c [108];
-  
-  *(int *)(param_1 + 0x5588) = (int)param_5;
-  *(int *)(param_1 + 0x558c) = (int)param_6;
-  *(int *)(param_1 + 0x5590) = (int)param_7;
-  *(int *)(param_1 + 0x5594) = (int)param_4;
-  *(int *)(param_1 + 0x5598) = (int)param_8;
-  *(unsigned int *)(param_1 + 0x559c) = in_stack_00000054;
-  if ((param_2 & 8) != 0) {
-    VdQueryVideoMode(param_1 + 0x55a0);
-  }
-  if ((*(unsigned int *)(param_1 + 0x54f8) & 0x40000000) != 0) {
-    if ((param_3 != 0) || ((*(unsigned char *)(param_1 + 0x2abd) & 2) != 0)) {
-                    /* WARNING: Subroutine does not return */
-      memset(auStack_6c,0,0x18);
-    }
-    uVar1 = fn_82651080(param_1,param_4,param_5,param_6,param_7,param_8,in_stack_00000054);
-    uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x30);
-    if (*(unsigned int *)(param_1 + 0x38) < uVar3) {
-      uVar3 = fn_82645110(param_1);
-    }
-    uVar2 = fn_826453A0(param_1,uVar3,0,0xffffffff82650fe0,uVar1);
-    *(unsigned int *)(param_1 + 0x30) = uVar2;
-  }
-  return;
-}
+    void *result;
+    unsigned int *write;
 
+    device->width = width;
+    device->height = height;
+    device->format = format;
+    device->address = address;
+    device->stride = stride;
+    device->options = options;
+    if (flags & 8) {
+        VdQueryVideoMode(device->mode);
+    }
+    if (device->flags & 0x40000000) {
+        if (debug == 0 && !(device->debugFlags & 2)) {
+            result = fn_82651080(device, address, width, height, format, stride, options);
+        } else {
+            DebugRequest_826517A0 request;
+            Monitor_826517A0 *monitor;
+
+            memset(request.fields, 0, sizeof(request) - sizeof(request.command));
+            request.command = debug != 0 ? 5 : 4;
+            monitor = *__imp_KeDebugMonitorData;
+            if (monitor != 0) {
+                monitor->Request(0x5c, &request);
+            }
+            result = request.result;
+        }
+        write = device->write;
+        if (write > device->limit) {
+            write = (unsigned int *)fn_82645110((int)device);
+        }
+        device->write = fn_826453A0((int)device, write, 0, fn_82650FE0, result);
+    }
+}

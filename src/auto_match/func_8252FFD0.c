@@ -1,52 +1,71 @@
-extern unsigned int lbl_8218EC10;
-extern unsigned int lbl_821955C0;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_8327F844;
-extern unsigned int lbl_83296810;
-extern unsigned int lbl_83296814;
+typedef struct Fade_8252FFD0 {
+    unsigned char active; /* 0x00 */
+    float duration;       /* 0x04 */
+    float rateY;          /* 0x08 */
+    float rateX;          /* 0x0c */
+    float y;              /* 0x10 */
+    float x;              /* 0x14 */
+    float targetY;        /* 0x18 */
+    float targetX;        /* 0x1c */
+    int mode;             /* 0x20 */
+    float from;           /* 0x24 */
+    float to;             /* 0x28 */
+} Fade_8252FFD0;
 
+typedef struct Manager_8252FFD0 {
+    char pad00[0x40];
+    Fade_8252FFD0 fades[2]; /* 0x40 */
+} Manager_8252FFD0;
 
-void fn_8252FFD0(double param_1,double param_2,double param_3)
+typedef struct Player_8252FFD0 {
+    char pad00[0x58];
+    float targetX; /* 0x58 */
+    float targetY; /* 0x5c */
+    char pad60[0x68 - 0x60];
+} Player_8252FFD0;
 
+typedef struct Players_8252FFD0 {
+    Player_8252FFD0 players[2];
+} Players_8252FFD0;
+
+extern Manager_8252FFD0 *lbl_8327F844;
+extern Players_8252FFD0 lbl_832967B8;
+extern double __fsel(double a, double b, double c);
+
+static __forceinline float Multiply(float value, float scale)
 {
-  unsigned int uVar1;
-  float fVar2;
-  int iVar3;
-  int in_r6;
-  int iVar4;
-  int iVar5;
-  
-  iVar3 = lbl_8327F844;
-  fVar2 = ltcg_pool_0_0f;
-  if (in_r6 < 0) {
-    return;
-  }
-  if (1 < in_r6) {
-    return;
-  }
-  iVar5 = in_r6 * 0x2c + lbl_8327F844;
-  if ((*(char *)(iVar5 + 0x40) != '\0') && (ltcg_pool_0_0f < *(float *)(iVar5 + 0x4c))) {
-    return;
-  }
-  *(float *)(iVar5 + 0x54) = ltcg_pool_0_0f;
-  *(float *)(iVar5 + 0x50) = fVar2;
-  *(unsigned char *)(iVar5 + 0x40) = 1;
-  fVar2 = lbl_821CA460;
-  iVar4 = in_r6 * 0x68;
-  if ((float)(param_1 - (double)lbl_8218EC10) < 0.0) {
-    param_1 = lbl_821955C0;
-  }
-  *(float *)(iVar5 + 0x44) = (float)param_1;
-  fVar2 = fVar2 / (float)param_1;
-  *(float *)(iVar5 + 0x4c) = *(float *)(&lbl_83296810 + iVar4) * fVar2;
-  *(float *)(iVar5 + 0x48) = *(float *)(&lbl_83296814 + iVar4) * fVar2;
-  *(float *)(iVar5 + 100) = (float)param_2;
-  *(float *)(iVar5 + 0x68) = (float)param_3;
-  *(unsigned int *)(iVar5 + 0x5c) = *(unsigned int *)(&lbl_83296810 + iVar4);
-  uVar1 = *(unsigned int *)(&lbl_83296814 + iVar4);
-  *(unsigned int *)(iVar5 + 0x60) = 1;
-  *(unsigned int *)((in_r6 + 2) * 0x2c + iVar3) = uVar1;
-  return;
+    return value * scale;
 }
 
+void fn_8252FFD0(float duration, float from, float to, int index)
+{
+    Manager_8252FFD0 *manager;
+    float scale;
+    float clamped;
+    double delta;
+
+    if (index < 0) {
+        return;
+    }
+    if (index >= 2) {
+        return;
+    }
+    manager = lbl_8327F844;
+    if (manager->fades[index].active && manager->fades[index].rateX > 0.0f) {
+        return;
+    }
+    manager->fades[index].x = 0.0f;
+    manager->fades[index].y = 0.0f;
+    manager->fades[index].active = 1;
+    delta = duration - 0.00001f;
+    clamped = (float)__fsel(delta, duration, (double)0.00001f);
+    manager->fades[index].duration = clamped;
+    scale = 1.0f / clamped;
+    manager->fades[index].rateX = Multiply(lbl_832967B8.players[index].targetX, scale);
+    manager->fades[index].rateY = Multiply(lbl_832967B8.players[index].targetY, scale);
+    manager->fades[index].from = from;
+    manager->fades[index].to = to;
+    manager->fades[index].targetX = lbl_832967B8.players[index].targetX;
+    manager->fades[index].targetY = lbl_832967B8.players[index].targetY;
+    manager->fades[index].mode = 1;
+}

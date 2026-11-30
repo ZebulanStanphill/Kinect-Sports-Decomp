@@ -1,83 +1,82 @@
-typedef unsigned char bool;
-extern int fn_82F65350();
-extern int fn_82FA5190();
-extern int fn_8300E6B8();
-extern int fn_8300EA70();
-extern unsigned int lbl_831BC768;
-extern unsigned int *uStack_1c;
-extern unsigned int *uStack_20;
-extern unsigned int *uStack_24;
-extern unsigned int uStack_28;
+typedef struct Entry_8300E790 {
+    char reserved[8];
+    unsigned short weight;
+} Entry_8300E790;
 
+typedef struct Choices_8300E790 {
+    Entry_8300E790 **begin;
+    Entry_8300E790 **end;
+    Entry_8300E790 **capacity;
+    unsigned int certainCount;
+    unsigned int zeroCount;
+    unsigned int totalWeight;
+} Choices_8300E790;
 
-int fn_8300E790(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+typedef struct Table_8300E790 {
+    unsigned int reserved;
+    void *data;
+} Table_8300E790;
 
+extern void *lbl_831BC768;
+extern unsigned int fn_82F65350(void);
+extern void fn_82FA5190(void *heap, void *memory);
+extern void fn_8300E6B8(Table_8300E790 *self, void *data, const void *key, const void *filter,
+                        Choices_8300E790 *choices);
+extern void fn_8300EA70(Choices_8300E790 *choices);
+
+static __forceinline void ReleaseChoices(Choices_8300E790 *choices)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  int *piStack_30;
-  int *piStack_2c;
-  unsigned int uStack_28;
-  unsigned int uStack_24;
-  unsigned int uStack_20;
-  unsigned int uStack_1c;
-  
-  piStack_30 = (int *)0x0;
-  piStack_2c = (int *)0x0;
-  uStack_28 = 0;
-  uStack_24 = 0;
-  uStack_20 = 0;
-  uStack_1c = 0;
-  fn_8300E6B8(param_1,*(unsigned int *)(param_1 + 4),param_2,param_3,&piStack_30);
-  if (piStack_2c != piStack_30) {
-    if (uStack_24 == 0) {
-      if (uStack_20 < (unsigned int)((int)piStack_2c - (int)piStack_30 >> 2)) {
-        uVar2 = fn_82F65350();
-        trapWord(6,(unsigned __int64)uStack_1c,0);
-        uVar2 = uVar2 - (uVar2 / uStack_1c) * uStack_1c;
-        for (piVar5 = piStack_30; piVar5 != piStack_2c; piVar5 = piVar5 + 1) {
-          iVar4 = *piVar5;
-          if (uVar2 < *(unsigned short *)(iVar4 + 8)) goto LAB_8300e874;
-          uVar2 = uVar2 - *(unsigned short *)(iVar4 + 8);
-        }
-      }
-      else {
-        uVar2 = fn_82F65350();
-        trapWord(6,(unsigned __int64)uStack_20,0);
-        iVar4 = uVar2 - (uVar2 / uStack_20) * uStack_20;
-        for (piVar5 = piStack_30; piVar5 != piStack_2c; piVar5 = piVar5 + 1) {
-          iVar3 = *piVar5;
-          if ((*(short *)(iVar3 + 8) == 0) && (bVar1 = iVar4 == 0, iVar4 = iVar4 + -1, bVar1)) {
-            fn_8300EA70(&piStack_30);
-            return iVar3;
-          }
-        }
-      }
+    if (choices->begin != 0) {
+        choices->end = choices->begin;
+        fn_82FA5190(lbl_831BC768, choices->begin);
     }
-    else {
-      uVar2 = fn_82F65350();
-      trapWord(6,(unsigned __int64)uStack_24,0);
-      iVar3 = uVar2 - (uVar2 / uStack_24) * uStack_24;
-      for (piVar5 = piStack_30; piVar5 != piStack_2c; piVar5 = piVar5 + 1) {
-        iVar4 = *piVar5;
-        if ((*(short *)(iVar4 + 8) == 100) && (bVar1 = iVar3 == 0, iVar3 = iVar3 + -1, bVar1)) {
-LAB_8300e874:
-          if (piStack_30 != (int *)0x0) {
-            piStack_2c = piStack_30;
-            fn_82FA5190(lbl_831BC768);
-          }
-          return iVar4;
-        }
-      }
-    }
-  }
-  if (piStack_30 != (int *)0x0) {
-    piStack_2c = piStack_30;
-    fn_82FA5190(lbl_831BC768);
-  }
-  return 0;
 }
 
+Entry_8300E790 *fn_8300E790(Table_8300E790 *self, const void *key, const void *filter)
+{
+    Choices_8300E790 choices;
+    Entry_8300E790 **slot;
+    Entry_8300E790 *selected;
+    unsigned int index;
+
+    choices.begin = 0;
+    choices.end = 0;
+    choices.capacity = 0;
+    choices.certainCount = 0;
+    choices.zeroCount = 0;
+    choices.totalWeight = 0;
+    fn_8300E6B8(self, self->data, key, filter, &choices);
+    if (choices.end != choices.begin) {
+        if (choices.certainCount != 0) {
+            index = fn_82F65350() % choices.certainCount;
+            for (slot = choices.begin; slot != choices.end; ++slot) {
+                selected = *slot;
+                if (selected->weight == 100 && index-- == 0) {
+                    ReleaseChoices(&choices);
+                    return selected;
+                }
+            }
+        } else if ((unsigned int)(choices.end - choices.begin) > choices.zeroCount) {
+            index = fn_82F65350() % choices.totalWeight;
+            for (slot = choices.begin; slot != choices.end; ++slot) {
+                selected = *slot;
+                if (index < selected->weight) {
+                    ReleaseChoices(&choices);
+                    return selected;
+                }
+                index -= selected->weight;
+            }
+        } else {
+            index = fn_82F65350() % choices.zeroCount;
+            for (slot = choices.begin; slot != choices.end; ++slot) {
+                selected = *slot;
+                if (selected->weight == 0 && index-- == 0) {
+                    fn_8300EA70(&choices);
+                    return selected;
+                }
+            }
+        }
+    }
+    ReleaseChoices(&choices);
+    return 0;
+}

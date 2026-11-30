@@ -1,81 +1,74 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_70;
-extern unsigned int fStack_74;
-extern unsigned int fStack_78;
-extern unsigned int fStack_7c;
-extern unsigned int fStack_80;
-extern unsigned int fStack_84;
-extern unsigned int fStack_88;
-extern unsigned int fStack_8c;
-extern unsigned int fStack_90;
-extern int fn_8268CC00();
-extern int fn_8268D280();
-extern int fn_8269A2C8();
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_8200571C;
-extern unsigned int lbl_821AAD20;
+typedef struct Matrix_826FA080 {
+    float values[8];
+} Matrix_826FA080;
 
+typedef struct Rect_826FA080 {
+    float left;
+    float top;
+    float right;
+    float bottom;
+} Rect_826FA080;
 
-bool fn_826FA080(unsigned __int64 param_1,int *param_2,int *param_3)
+typedef struct Object_826FA080 Object_826FA080;
 
+typedef struct VTable_826FA080 {
+    void (*reserved[53])(void);
+    Rect_826FA080 *(*bounds)(Rect_826FA080 *result, Object_826FA080 *self);
+} VTable_826FA080;
+
+struct Object_826FA080 {
+    const VTable_826FA080 *vtable;
+};
+
+extern void fn_8268CC00(Matrix_826FA080 *matrix);
+extern void fn_8269A2C8(Object_826FA080 *object, Matrix_826FA080 *matrix);
+extern void fn_8268D280(const Matrix_826FA080 *matrix, Rect_826FA080 *out, const Rect_826FA080 *in);
+double __fsel(double test, double nonnegative, double negative);
+
+static __forceinline float Magnitude(float value)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  unsigned __int64 uVar4;
-  double dVar5;
-  float fStack_90;
-  float fStack_8c;
-  float fStack_88;
-  float fStack_84;
-  float fStack_80;
-  float fStack_7c;
-  float fStack_78;
-  float fStack_74;
-  unsigned char auStack_70 [16];
-  unsigned char auStack_60 [32];
-  unsigned char auStack_40 [40];
-  
-  fn_8268CC00(auStack_60);
-  fn_8269A2C8(param_2,auStack_60);
-  fn_8268CC00(auStack_40);
-  fn_8269A2C8(param_3,auStack_40);
-  uVar4 = (**(int (***)())(*param_2 + 0xd4))(auStack_70,param_2);
-  dVar5 = (double)lbl_821AAD20;
-  fStack_90 = lbl_821AAD20;
-  fStack_8c = lbl_821AAD20;
-  fStack_88 = lbl_821AAD20;
-  fStack_84 = lbl_821AAD20;
-  fn_8268D280(auStack_60,&fStack_90,uVar4);
-  uVar4 = (**(int (***)())(*param_3 + 0xd4))(auStack_70,param_3);
-  fStack_80 = (float)dVar5;
-  fStack_7c = (float)dVar5;
-  fStack_78 = (float)dVar5;
-  fStack_74 = (float)dVar5;
-  fn_8268D280(auStack_40,&fStack_80,uVar4);
-  fVar1 = fStack_8c - fStack_7c;
-  fVar2 = (fStack_84 + fStack_8c) * lbl_82002C5C;
-  fVar3 = (fStack_74 + fStack_7c) * lbl_82002C5C;
-  if (fVar1 < 0.0) {
-    fVar1 = -fVar1;
-  }
-  if (lbl_8200571C < fVar1) {
-    fStack_84 = fStack_84 - fStack_74;
-    if (fStack_84 < 0.0) {
-      fStack_84 = -fStack_84;
-    }
-    if (lbl_8200571C < fStack_84) {
-      fVar1 = fVar2 - fVar3;
-      if (fVar1 < 0.0) {
-        fVar1 = -fVar1;
-      }
-      if (lbl_8200571C < fVar1) {
-        return fVar2 < fVar3;
-      }
-    }
-  }
-  return (fStack_88 + fStack_90) * lbl_82002C5C < (fStack_78 + fStack_80) * lbl_82002C5C;
+    return (float)__fsel(value, value, -value);
 }
 
+unsigned char fn_826FA080(void *context, Object_826FA080 *a, Object_826FA080 *b)
+{
+    Rect_826FA080 aBounds;
+    Rect_826FA080 bBounds;
+    Rect_826FA080 bounds;
+    Matrix_826FA080 aMatrix;
+    Matrix_826FA080 bMatrix;
+    const Rect_826FA080 *local;
+    float aY;
+    float bY;
+    float aX;
+    float bX;
+    int less;
+
+    fn_8268CC00(&aMatrix);
+    fn_8269A2C8(a, &aMatrix);
+    fn_8268CC00(&bMatrix);
+    fn_8269A2C8(b, &bMatrix);
+    local = a->vtable->bounds(&bounds, a);
+    aBounds.left = 0.0f;
+    aBounds.top = 0.0f;
+    aBounds.right = 0.0f;
+    aBounds.bottom = 0.0f;
+    fn_8268D280(&aMatrix, &aBounds, local);
+    local = b->vtable->bounds(&bounds, b);
+    bBounds.left = 0.0f;
+    bBounds.top = 0.0f;
+    bBounds.right = 0.0f;
+    bBounds.bottom = 0.0f;
+    fn_8268D280(&bMatrix, &bBounds, local);
+    aY = (aBounds.top + aBounds.bottom) * 0.5f;
+    bY = (bBounds.top + bBounds.bottom) * 0.5f;
+    aX = (aBounds.left + aBounds.right) * 0.5f;
+    bX = (bBounds.left + bBounds.right) * 0.5f;
+    if (Magnitude(aBounds.top - bBounds.top) > 20.0f && Magnitude(aBounds.bottom - bBounds.bottom) > 20.0f &&
+        Magnitude(aY - bY) > 20.0f) {
+        less = aY < bY;
+    } else {
+        less = aX < bX;
+    }
+    return (unsigned char)less;
+}

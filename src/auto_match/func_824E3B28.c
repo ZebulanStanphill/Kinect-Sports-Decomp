@@ -1,103 +1,132 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_30;
-extern unsigned int fStack_28;
-extern int fn_8225C590();
-extern int fn_82274768();
-extern int fn_82275128();
-extern int fn_8234FC08();
-extern int fn_8249ABC0();
-extern int fn_8249B450();
-extern int fn_8249BDC0();
-extern int fn_824E3740();
-extern int fn_82512A48();
-extern int fn_8251E0B8();
-extern int fn_8258C000();
-extern int fn_8258D680();
-extern int fn_8265CA20();
-extern int fn_82F4E760();
-extern int fn_82F4EC18();
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int stack0x00000000;
-extern V16 loadVectorLeftIndexed128();
+#include "xdk/vectorintrinsics.h"
+#include <math.h>
+#include <string.h>
 
+typedef struct Session_8258D680 Session_8258D680;
 
-void fn_824E3B28(int param_1)
+typedef union TextStorage_824E3B28 {
+    char inlineText[16];
+    const char *heapText;
+} TextStorage_824E3B28;
 
+typedef struct Text_824E3B28 {
+    TextStorage_824E3B28 storage;
+    unsigned int length;
+    unsigned int capacity;
+} Text_824E3B28;
+
+typedef struct Resource_824E3B28 {
+    int pad00;
+    void *buffer; /* 0x04 */
+    int size;     /* 0x08 */
+} Resource_824E3B28;
+
+typedef struct Resources_824E3B28 {
+    char pad00[0x10];
+    Resource_824E3B28 resource;
+} Resources_824E3B28;
+
+typedef struct Owner_824E3B28 {
+    char pad00[0x30c];
+    int state; /* 0x30c */
+    char pad310[0xa40];
+    Text_824E3B28 *text;           /* 0xd50 */
+    Resources_824E3B28 *resources; /* 0xd54 */
+} Owner_824E3B28;
+
+typedef struct Client_824E3B28 {
+    char pad00[0x0c];
+    int references;
+} Client_824E3B28;
+
+typedef struct Bounds_824E3B28 {
+    float minimum[2];
+    float maximum[2];
+} Bounds_824E3B28;
+
+typedef struct S_8249B450 {
+    char pad00[8];
+    int state;
+    char pad0c[0x1c];
+    float elapsed;
+    char pad2c[0x44];
+    int active;
+    char pad74[0x78];
+    Bounds_824E3B28 *bounds;
+} S_8249B450;
+
+typedef struct Cache_824E3B28 {
+    char pad00[0x5c];
+    unsigned int id;
+    char pad60[0x10];
+    int active;
+} Cache_824E3B28;
+
+extern void *fn_8258C000(void);
+extern void fn_8258D680(Session_8258D680 *);
+extern void fn_8251E0B8(int *, int);
+extern void fn_8234FC08(int);
+extern void fn_8265CA20(void *);
+extern void *fn_82275128(void);
+extern void fn_82274768(int);
+extern Client_824E3B28 *fn_824E3740(void);
+extern void fn_82F4EC18(void);
+extern void *fn_8249ABC0(void);
+extern void fn_8249BDC0(int, int);
+extern void fn_8249B450(S_8249B450 *);
+extern int fn_82F4E760(float, float, unsigned int);
+extern Cache_824E3B28 *fn_8225C590(void);
+extern void fn_82512A48(unsigned int);
+
+static __forceinline void ReleaseResource(Resource_824E3B28 *resource)
 {
-  char cVar1;
-  char *pcVar2;
-  int iVar3;
-  float *pfVar4;
-  unsigned __int64 in_r0;
-  int iVar5;
-  char *pcVar6;
-  __int64 lVar7;
-  double dVar8;
-  float in_register_00010000;
-  float in_ACC;
-  float in_register_00010008;
-  float in_vr0;
-  float in_register_00010440;
-  float in_register_00010444;
-  float in_register_00010448;
-  float in_vr68;
-  unsigned char auStack_30 [8];
-  float fStack_28;
-  
-  pcVar2 = *(char **)(param_1 + 0xd50);
-  if (0xf < *(unsigned int *)(pcVar2 + 0x14)) {
-    pcVar2 = *(char **)pcVar2;
-  }
-  pcVar6 = pcVar2;
-  if (pcVar2 != (char *)0x0) {
-    do {
-      cVar1 = *pcVar6;
-      pcVar6 = pcVar6 + 1;
-    } while (cVar1 != '\0');
-    if ((int)pcVar6 - (int)pcVar2 != 1) {
-      fn_8258C000();
-      fn_8258D680();
+    void *buffer = resource->buffer;
+    if (buffer != 0) {
+        fn_8234FC08((int)buffer);
+        fn_8265CA20(buffer);
+        resource->buffer = 0;
+        resource->size = 0;
     }
-  }
-  fn_8251E0B8(param_1 + 0x30c,0);
-  iVar5 = *(int *)(param_1 + 0xd54);
-  iVar3 = *(int *)(iVar5 + 0x14);
-  if (iVar3 != 0) {
-    fn_8234FC08(iVar3);
-    fn_8265CA20(iVar3);
-    *(unsigned int *)(iVar5 + 0x14) = 0;
-    *(unsigned int *)(iVar5 + 0x18) = 0;
-  }
-  fn_82275128();
-  fn_82274768();
-  iVar5 = fn_824E3740();
-  lVar7 = (unsigned __int64)*(unsigned int *)(iVar5 + 0xc) - 1;
-  *(int *)(iVar5 + 0xc) = (int)lVar7;
-  if (lVar7 == 0) {
-    fn_82F4EC18();
-  }
-  iVar5 = fn_8249ABC0();
-  if ((0 < *(int *)(iVar5 + 8)) && (*(int *)(iVar5 + 8) < 4)) {
-    fn_8249BDC0(iVar5,1);
-  }
-  fn_8249B450(iVar5);
-  dVar8 = (double)ltcg_pool_0_0f;
-  *(float *)(iVar5 + 0x28) = ltcg_pool_0_0f;
-  loadVectorLeftIndexed128(in_r0,ZEXT48(&stack0x00000000) - 0x40);
-  pfVar4 = (float *)((unsigned int)(auStack_30 + (int)in_r0) & 0xfffffff0);
-  *pfVar4 = in_register_00010440 * in_register_00010000;
-  pfVar4[1] = in_register_00010444 * in_ACC;
-  pfVar4[2] = in_register_00010448 * in_register_00010008;
-  pfVar4[3] = in_vr68 * in_vr0;
-  fn_82F4E760(dVar8,ABS((double)fStack_28));
-  *(unsigned int *)(iVar5 + 0x70) = 0;
-  iVar5 = fn_8225C590();
-  if (*(int *)(iVar5 + 0x5c) != 0) {
-    fn_82512A48();
-    *(unsigned int *)(iVar5 + 0x5c) = 0;
-  }
-  *(unsigned int *)(iVar5 + 0x70) = 0;
-  return;
 }
 
+void fn_824E3B28(Owner_824E3B28 *self)
+{
+    Text_824E3B28 *text = self->text;
+    const char *name = text->storage.inlineText;
+    Client_824E3B28 *client;
+    S_8249B450 *settings;
+    Cache_824E3B28 *cache;
+    float extent;
+    __vector4 axes;
+
+    if (text->capacity >= 16) {
+        name = text->storage.heapText;
+    }
+    if (name != 0 && strlen(name) != 0) {
+        fn_8258D680(fn_8258C000());
+    }
+    fn_8251E0B8(&self->state, 0);
+    ReleaseResource(&self->resources->resource);
+    fn_82274768((int)fn_82275128());
+    client = fn_824E3740();
+    if (--client->references == 0) {
+        fn_82F4EC18();
+    }
+    settings = fn_8249ABC0();
+    if (settings->state > 0 && settings->state <= 3) {
+        fn_8249BDC0((int)settings, 1);
+    }
+    fn_8249B450(settings);
+    settings->elapsed = 0.0f;
+    extent = fabsf((settings->bounds->minimum[1] - settings->bounds->maximum[1]) * 0.5f +
+                   settings->bounds->maximum[1]);
+    axes = __vmulfp(__VMXGetReg(68), __vspltw(__lvlx(&extent, 0), 0));
+    fn_82F4E760(0.0f, fabsf(axes.vector4_f32[2]), 8);
+    settings->active = 0;
+    cache = fn_8225C590();
+    if (cache->id != 0) {
+        fn_82512A48(cache->id);
+        cache->id = 0;
+    }
+    cache->active = 0;
+}

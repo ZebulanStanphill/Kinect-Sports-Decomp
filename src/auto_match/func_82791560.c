@@ -1,28 +1,27 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Reader_82791560 {
+    const unsigned short *current;
+    const unsigned short *next;
+    const unsigned short *end;
+    unsigned int character;
+    unsigned char expandEntities;
+} Reader_82791560;
 
-void fn_82791560(unsigned int *param_1)
+extern unsigned int fn_82790A58(unsigned int *reader);
 
+void fn_82791560(Reader_82791560 *reader)
 {
-  unsigned short uVar1;
-  unsigned short *puVar2;
-  bool bVar3;
-  
-  puVar2 = (unsigned short *)param_1[1];
-  *param_1 = puVar2;
-  if ((*(char *)(param_1 + 4) == '\0') || (bVar3 = true, *puVar2 != 0x26)) {
-    bVar3 = false;
-  }
-  if (bVar3) {
-    fn_82790A58();
-    return;
-  }
-  if ((unsigned short *)param_1[2] <= puVar2) {
-    return;
-  }
-  uVar1 = *puVar2;
-  param_1[1] = puVar2 + 1;
-  param_1[3] = (unsigned int)uVar1;
-  return;
+    const unsigned short *next = reader->next;
+    unsigned char expand = reader->expandEntities;
+    unsigned char entity;
+    unsigned int character;
+
+    reader->current = next;
+    entity = expand && *next == '&';
+    if (entity) {
+        fn_82790A58((unsigned int *)reader);
+    } else if (next < reader->end) {
+        character = *next;
+        reader->next = next + 1;
+        reader->character = character;
+    }
 }

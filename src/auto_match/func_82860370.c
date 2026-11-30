@@ -1,110 +1,110 @@
-extern unsigned int *auStack_68;
-extern unsigned int *auStack_74;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_c8;
-extern unsigned int *auStack_cc;
-extern unsigned int fStack_a8;
-extern unsigned int fStack_ac;
-extern unsigned int fStack_b0;
-extern int fn_827E9B80();
-extern int fn_8280AD30();
-extern int fn_82810280();
-extern int fn_82810328();
-extern int fn_8285A808();
-extern int fn_8285A830();
-extern int fn_8285A980();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
+typedef struct Vec3_827E9B80 {
+    float x;
+    float y;
+    float z;
+} Vec3_827E9B80;
 
+typedef struct Cell_82860370 Cell_82860370;
 
-unsigned __int64
-fn_82860370(int param_1,unsigned __int64 param_2,unsigned char *param_3,unsigned __int64 param_4,int param_5)
+typedef struct Portal_82860370 {
+    char pad00[0x14];
+    char *vertices;       /* 0x14 */
+    unsigned short count; /* 0x18 */
+    short pad1a;
+    Vec3_827E9B80 normals[2]; /* 0x1c */
+    Cell_82860370 *cells[2];  /* 0x34 */
+} Portal_82860370;
 
+struct Cell_82860370 {
+    char pad00[0x30];
+    Portal_82860370 **portals; /* 0x30 */
+    unsigned short count;      /* 0x34 */
+};
+
+typedef struct Instance_82860370 {
+    char pad00[0x10];
+    float inverse[16]; /* 0x10 */
+    float matrix[16];  /* 0x50 */
+    char pad90[4];
+    void *transform; /* 0x94 */
+} Instance_82860370;
+
+typedef struct Scene_82860370 {
+    char pad00[0x2c];
+    unsigned int format; /* 0x2c */
+    float scale;         /* 0x30 */
+} Scene_82860370;
+
+extern Instance_82860370 *fn_8285A808(Scene_82860370 *scene, void *handle);
+extern unsigned int fn_8285A830(int scene, int handle);
+extern void fn_8280AD30(float *matrix, float *point, float *out);
+extern void fn_82810328(const Vec3_827E9B80 *a, const Vec3_827E9B80 *b, Vec3_827E9B80 *out);
+extern float fn_82810280(const Vec3_827E9B80 *a, const Vec3_827E9B80 *b);
+extern void fn_8285A980(char *data, unsigned short count, unsigned int format, float scale, int index,
+                        Vec3_827E9B80 *out);
+extern int fn_827E9B80(const Vec3_827E9B80 *origin, const Vec3_827E9B80 *start, const Vec3_827E9B80 *vertex0,
+                       const Vec3_827E9B80 *vertex1, const Vec3_827E9B80 *vertex2, const Vec3_827E9B80 *end,
+                       float maxT, float *hitT, float *hitU, float *hitV);
+
+static __forceinline float PortalDot(const Vec3_827E9B80 *direction, Portal_82860370 *portal,
+                                     Cell_82860370 *cell)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  unsigned short uVar6;
-  int iVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  unsigned char auStack_cc [4];
-  unsigned char auStack_c8 [8];
-  unsigned char auStack_c0 [16];
-  struct { float first; float second; } stack_pair_b0;
-
-  float fStack_a8;
-  unsigned char auStack_a0 [16];
-  unsigned char auStack_90 [16];
-  unsigned char auStack_80 [12];
-  unsigned char auStack_74 [12];
-  unsigned char auStack_68 [1];
-  
-  dVar10 = (double)lbl_821AAD20;
-  stack_pair_b0.first = lbl_821AAD20;
-  stack_pair_b0.second = lbl_821AAD20;
-  fStack_a8 = lbl_821AAD20;
-  iVar2 = fn_8285A808();
-  piVar3 = (int *)fn_8285A830(param_1,param_2);
-  if (*(int *)(iVar2 + 0x94) == 0) {
-    fn_82810328(param_4,param_3,auStack_c0);
-  }
-  else {
-    fn_8280AD30(iVar2 + 0x50,param_3,auStack_a0);
-    fn_8280AD30(iVar2 + 0x10,param_4,auStack_90);
-    fn_82810328(auStack_90,auStack_a0,auStack_c0);
-    param_3 = auStack_a0;
-  }
-  iVar2 = 0;
-  if (*(short *)(*piVar3 + 0x34) != 0) {
-    iVar7 = 0;
-    dVar9 = (double)lbl_82002AE0;
-    do {
-      iVar1 = *(int *)(*(int *)(*piVar3 + 0x30) + iVar7);
-      if ((param_5 == 0) ||
-         ((param_5 != *(int *)(iVar1 + 0x34) && (param_5 != *(int *)(iVar1 + 0x38))))) {
-        iVar5 = iVar1 + 0x1c;
-        if (*piVar3 != *(int *)(iVar1 + 0x34)) {
-          iVar5 = iVar1 + 0x28;
-        }
-        dVar8 = (double)fn_82810280(auStack_c0,iVar5);
-        if (dVar8 < dVar10) {
-          fn_8285A980((double)*(float *)(param_1 + 0x30),*(unsigned int *)(iVar1 + 0x14),
-                            *(unsigned short *)(iVar1 + 0x18),*(unsigned int *)(param_1 + 0x2c));
-          uVar6 = *(unsigned short *)(iVar1 + 0x18);
-          iVar5 = 2;
-          if (2 < uVar6) {
-            do {
-              fn_8285A980((double)*(float *)(param_1 + 0x30),*(unsigned int *)(iVar1 + 0x14),
-                                uVar6,*(unsigned int *)(param_1 + 0x2c));
-              fn_8285A980((double)*(float *)(param_1 + 0x30),*(unsigned int *)(iVar1 + 0x14),
-                                *(unsigned short *)(iVar1 + 0x18),*(unsigned int *)(param_1 + 0x2c));
-              iVar4 = fn_827E9B80(dVar9,param_3,auStack_c0,auStack_80,auStack_74,auStack_68,
-                                      &stack_pair_b0.first,auStack_cc,auStack_c8);
-              if (iVar4 != 0) {
-                iVar2 = *(int *)(iVar1 + 0x34);
-                if (*piVar3 == iVar2) {
-                  iVar2 = *(int *)(iVar1 + 0x38);
-                }
-                *piVar3 = iVar2;
-                return 1;
-              }
-              uVar6 = *(unsigned short *)(iVar1 + 0x18);
-              iVar5 = iVar5 + 1;
-            } while (iVar5 < (int)(unsigned int)uVar6);
-          }
-        }
-      }
-      iVar2 = iVar2 + 1;
-      iVar7 = iVar7 + 4;
-    } while (iVar2 < (int)(unsigned int)*(unsigned short *)(*piVar3 + 0x34));
-  }
-  return 0;
+    if (cell == portal->cells[0]) {
+        return fn_82810280(direction, &portal->normals[0]);
+    }
+    return fn_82810280(direction, &portal->normals[1]);
 }
 
+int fn_82860370(Scene_82860370 *scene, void *handle, Vec3_827E9B80 *origin, Vec3_827E9B80 *target,
+                Cell_82860370 *exclude)
+{
+    float hitV;
+    float hitU;
+    float hitT;
+    Vec3_827E9B80 direction;
+    Vec3_827E9B80 lineEnd = {0.0f, 0.0f, 0.0f};
+    Vec3_827E9B80 localOrigin;
+    Vec3_827E9B80 localTarget;
+    Vec3_827E9B80 vertices[3];
+    Vec3_827E9B80 *start = &localOrigin;
+    Instance_82860370 *instance;
+    Cell_82860370 **cell;
+    int i;
+
+    instance = fn_8285A808(scene, handle);
+    cell = (Cell_82860370 **)fn_8285A830((int)scene, (int)handle);
+    if (instance->transform != 0) {
+        fn_8280AD30(instance->matrix, &origin->x, &localOrigin.x);
+        fn_8280AD30(instance->inverse, &target->x, &localTarget.x);
+        fn_82810328(&localTarget, &localOrigin, &direction);
+    } else {
+        fn_82810328(target, origin, &direction);
+        start = origin;
+    }
+    for (i = 0; i < (*cell)->count; ++i) {
+        Portal_82860370 *portal = (*cell)->portals[i];
+        int j;
+
+        if (exclude != 0 && (exclude == portal->cells[0] || exclude == portal->cells[1])) {
+            continue;
+        }
+        if (PortalDot(&direction, portal, *cell) < 0.0f) {
+            fn_8285A980(portal->vertices, portal->count, scene->format, scene->scale, 0, &vertices[0]);
+            for (j = 2; j < portal->count; ++j) {
+                fn_8285A980(portal->vertices, portal->count, scene->format, scene->scale, j - 1,
+                            &vertices[1]);
+                fn_8285A980(portal->vertices, portal->count, scene->format, scene->scale, j, &vertices[2]);
+                if (fn_827E9B80(start, &direction, &vertices[0], &vertices[1], &vertices[2], &lineEnd, 1.0f,
+                                &hitT, &hitU, &hitV)) {
+                    Cell_82860370 *next = portal->cells[0];
+                    if (*cell == next) {
+                        next = portal->cells[1];
+                    }
+                    *cell = next;
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
