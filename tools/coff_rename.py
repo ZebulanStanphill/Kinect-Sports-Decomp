@@ -20,8 +20,16 @@ literal's name that no source can spell (e.g. "real_1_0f": "__real@3f800000").
 Only symbol names change: the symbol table entries keep their index, so
 relocations follow them. Each OLD must be a symbol of the object, and NEW
 must not already be one. Regular and /bigobj objects are supported.
+
+NEW may end in an offset, "lbl_831CF2C0": "lbl_831CEF7C+0x344" (or -0x...): the
+source names a place inside a symbol of symbols.txt, where the split object has
+that symbol and no addend. The symbol is renamed and the offset is added to
+every relocation on it, as cl writes an addend (REFHI: the field's high half and
+its PAIR's low half; REFLO and ADDR32: the field), so objdiff sees the same
+symbol and scripts/check_addends.py the same address.
 """
 import os
+import re
 import struct
 import sys
 from typing import Dict, List, Tuple
@@ -91,6 +99,57 @@ def rename(data: bytes, mapping: Dict[str, str], strict: bool = True) -> bytes:
     return bytes(out) + bytes(table) + data[strtab + strsize:]
 
 
+OFFSET = re.compile(r"^(.+?)([+-])0x([0-9A-Fa-f]+)$")
+
+
+def shift_relocations(data: bytes, shifts: Dict[str, int]) -> bytes:
+    """Return a copy of the object with an addend added to every relocation on the
+    named symbols: shifts = {symbol name: addend}."""
+    out = bytearray(data)
+    symptr, nsym, recsize = layout(data)
+    if recsize == 20:
+        (nsec,) = struct.unpack_from("<I", data, 44)
+        sechdr = 56
+    else:
+        (nsec,) = struct.unpack_from("<H", data, 2)
+        sechdr = 20 + struct.unpack_from("<H", data, 16)[0]
+    wanted = {(o - symptr) // recsize: shifts[name] for o, name in symbols(data) if name in shifts}
+    for k in range(nsec):
+        h = sechdr + 40 * k
+        raw, relptr = struct.unpack_from("<II", data, h + 20)
+        (nrel,) = struct.unpack_from("<H", data, h + 32)
+        first = 0
+        if nrel == 0xFFFF and struct.unpack_from("<I", data, h + 36)[0] & 0x01000000:
+            nrel, first = struct.unpack_from("<I", data, relptr)[0], 1
+        for j in range(first, nrel):
+            r = relptr + 10 * j
+            off, si, typ = struct.unpack_from("<IIH", data, r)
+            add = wanted.get(si) if typ != 0x12 else None  # a PAIR's "symbol" is a displacement
+            if not add:
+                continue
+            at = raw + off
+            (word,) = struct.unpack_from(">I", out, at)
+            if typ == 0x10:  # REFHI, followed by its PAIR
+                pair = r + 10
+                has_pair = j + 1 < nrel and struct.unpack_from("<H", data, pair + 8)[0] == 0x12
+                low = struct.unpack_from("<I", data, pair + 4)[0] & 0xFFFF if has_pair else 0
+                total = ((word & 0xFFFF) << 16) + (low - 0x10000 if low & 0x8000 else low) + add
+                low = total & 0xFFFF
+                high = ((total - (low - 0x10000 if low & 0x8000 else low)) >> 16) & 0xFFFF
+                struct.pack_into(">I", out, at, (word & 0xFFFF0000) | high)
+                if has_pair:
+                    struct.pack_into("<I", out, pair + 4, low)
+                elif low:
+                    raise SystemExit(f"REFHI without a PAIR at {off:#x}: cannot carry the addend {add:#x}")
+            elif typ == 0x11:  # REFLO
+                struct.pack_into(">I", out, at, (word & 0xFFFF0000) | ((word + add) & 0xFFFF))
+            elif typ == 0x2:  # ADDR32
+                struct.pack_into(">I", out, at, (word + add) & 0xFFFFFFFF)
+            else:
+                raise SystemExit(f"relocation type {typ:#x} at {off:#x} cannot take an addend")
+    return bytes(out)
+
+
 def main(argv: List[str]) -> int:
     if len(argv) < 3 or any("=" not in a for a in argv[2:]):
         print(__doc__.split("\n\n")[0], file=sys.stderr)
@@ -100,6 +159,14 @@ def main(argv: List[str]) -> int:
     with open(src, "rb") as f:
         data = f.read()
     try:
+        shifts = {}
+        for old, new in list(mapping.items()):
+            m = OFFSET.match(new)
+            if m:
+                shifts[old] = int(m.group(3), 16) * (-1 if m.group(2) == "-" else 1)
+                mapping[old] = m.group(1)
+        if shifts:
+            data = shift_relocations(data, shifts)
         result = rename(data, mapping)
     except SystemExit as e:
         print(f"{src}: {e}", file=sys.stderr)
