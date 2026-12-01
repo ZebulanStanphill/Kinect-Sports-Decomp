@@ -260,16 +260,50 @@ class Listing:
         self.labels: Dict[str, Dict[str, int]] = {}  # function: {code label: offset}
 
 
-def parse_db(text: str) -> bytes:
-    """Bytes of a DB operand list such as "'?', 0c0H, 00H"."""
-    out = bytearray()
-    for tok in re.findall(r"'(?:[^']|'')*'|[0-9a-fA-F]+H?", text.split(";")[0]):
+DB_TOKEN = re.compile(r"'(?:[^']|'')*'|;|[0-9][0-9a-fA-F]*[Hh]|[0-9]+|[A-Za-z_]\w*|[()?]")
+
+
+def parse_db(text):
+    """Bytes of a DB operand list such as "'?', 0c0H, 00H".
+
+    A ';' starts a comment only outside a quoted string (a literal such as 'installed; Mouse.hide'
+    keeps its ';'). "N DUP (v, ...)" repeats its list N times; '?' (uninitialised) counts as 0."""
+    def value(tok):
         if tok.startswith("'"):
-            out += tok[1:-1].replace("''", "'").encode("latin-1")
-        elif tok[-1] in "Hh":
-            out.append(int(tok[:-1], 16) & 0xFF)
-        else:
-            out.append(int(tok) & 0xFF)
+            return tok[1:-1].replace("''", "'").encode("latin-1")
+        if tok == "?":
+            return b"\0"
+        if tok[-1] in "Hh":
+            return bytes([int(tok[:-1], 16) & 0xFF])
+        if tok.isdigit():
+            return bytes([int(tok) & 0xFF])
+        return None  # a word that is not data
+
+    toks = []
+    for tok in DB_TOKEN.findall(text):
+        if tok == ";":
+            break
+        toks.append(tok)
+    out = bytearray()
+    i = 0
+    while i < len(toks):
+        tok = toks[i]
+        if tok.upper() == "DUP" and i >= 1 and i + 1 < len(toks) and toks[i + 1] == "(":
+            count = toks[i - 1]
+            count = int(count[:-1], 16) if count[-1] in "Hh" else int(count) if count.isdigit() else 1
+            del out[-1:]  # the count was appended as a byte
+            j = i + 2
+            item = bytearray()
+            while j < len(toks) and toks[j] != ")":
+                item += value(toks[j]) or b""
+                j += 1
+            out += bytes(item) * count
+            i = j + 1
+            continue
+        v = value(tok) if tok not in "()" else None
+        if v is not None:
+            out += v
+        i += 1
     return bytes(out)
 
 
