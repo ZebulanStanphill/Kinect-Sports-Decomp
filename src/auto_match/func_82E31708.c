@@ -1,77 +1,90 @@
-extern int fn_82E2D718();
-extern int fn_82E2D8C0();
-extern int fn_82E2FCE0();
-extern int fn_82E30080();
-extern int fn_82E309D0();
-extern int fn_82E625B0();
-extern int fn_82E62630();
+typedef struct Interface_82E31708 Interface_82E31708;
 
+typedef struct InterfaceMethods_82E31708 {
+    int (*query)(Interface_82E31708 *self, const void *iid, Interface_82E31708 **out);
+    unsigned int (*addRef)(Interface_82E31708 *self);
+    unsigned int (*release)(Interface_82E31708 *self);
+    void (*reserved)(void);
+    int (*getService)(Interface_82E31708 *self, const void *iid, unsigned int index,
+                      Interface_82E31708 **out);
+} InterfaceMethods_82E31708;
 
-__int64 fn_82E31708(int param_1,unsigned int *param_2)
+struct Interface_82E31708 {
+    InterfaceMethods_82E31708 *methods;
+};
 
+typedef struct Source_82E31708 {
+    char pad00[0x1e0];
+    unsigned __int64 duration;
+} Source_82E31708;
+
+extern const char lbl_82154C18[];
+extern const char lbl_82154AA8[];
+extern int fn_82E2D8C0(Source_82E31708 *self, Interface_82E31708 *source, int *available);
+extern int fn_82E309D0(Source_82E31708 *self, Interface_82E31708 *source);
+extern int fn_82E2FCE0(Source_82E31708 *self, Interface_82E31708 *source);
+extern int fn_82E30080(Source_82E31708 *self, Interface_82E31708 *source);
+extern int fn_82E2D718(Source_82E31708 *self, Interface_82E31708 *source);
+extern int fn_82E625B0(Interface_82E31708 *self, unsigned __int64 *duration);
+extern int fn_82E62630(Interface_82E31708 *self, unsigned __int64 *startTime);
+
+int fn_82E31708(Source_82E31708 *self, Interface_82E31708 *source)
 {
-  int *piVar1;
-  __int64 lVar2;
-  int *piVar3;
-  unsigned __int64 *puVar4;
-  int *piStack_50;
-  int *piStack_4c;
-  int aiStack_48 [2];
-  __int64 alStack_40;
-  
-  piStack_4c = (int *)0x0;
-  piStack_50 = (int *)0x0;
-  aiStack_48[0] = 0;
-  lVar2 = fn_82E2D8C0(param_1,param_2,aiStack_48);
-  piVar3 = piStack_50;
-  if (-1 < lVar2) {
-    if (aiStack_48[0] == 0) {
-      lVar2 = 1;
-    }
-    else {
-      lVar2 = fn_82E309D0(param_1,param_2);
-      piVar3 = piStack_50;
-      if ((((-1 < lVar2) &&
-           (lVar2 = fn_82E2FCE0(param_1,param_2), piVar3 = piStack_50, -1 < lVar2)) &&
-          (lVar2 = fn_82E30080(param_1,param_2), piVar3 = piStack_50, -1 < lVar2)) &&
-         (((lVar2 = fn_82E2D718(param_1,param_2), piVar3 = piStack_50, -1 < lVar2 &&
-           (lVar2 = (**(int (***)())*param_2)(param_2,0xffffffff82154c18,&piStack_4c),
-           piVar3 = piStack_50, -1 < lVar2)) &&
-          (lVar2 = (**(int (***)())(*piStack_4c + 0x10))(piStack_4c,0xffffffff82154aa8,0,&piStack_50),
-          piVar1 = piStack_50, piVar3 = piStack_50, -1 < lVar2)))) {
-        if (piStack_50 == (int *)0x0) {
-          lVar2 = -0x3ff2c945;
-          piVar3 = (int *)0x0;
-        }
-        else {
-          puVar4 = (unsigned __int64 *)(param_1 + 0x1e0);
-          lVar2 = fn_82E625B0(piStack_50,puVar4);
-          piVar3 = piStack_50;
-          if (-1 < lVar2) {
-            alStack_40 = 0;
-            lVar2 = fn_82E62630(piVar1,&alStack_40);
-            piVar3 = piStack_50;
-            if (-1 < lVar2) {
-              if (*puVar4 < (unsigned __int64)(alStack_40 * 10000)) {
-                *puVar4 = 0;
-              }
-              else {
-                *puVar4 = *puVar4 + alStack_40 * -10000;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  if (piStack_4c != (int *)0x0) {
-    (**(int (***)())(*piStack_4c + 8))(piStack_4c);
-    piStack_4c = (int *)0x0;
-    piVar3 = piStack_50;
-  }
-  if (piVar3 != (int *)0x0) {
-    (**(int (***)())(*piVar3 + 8))();
-  }
-  return lVar2;
-}
+    Interface_82E31708 *provider = 0;
+    Interface_82E31708 *service = 0;
+    int available = 0;
+    unsigned __int64 startTime;
+    unsigned __int64 *duration;
+    Interface_82E31708 *stream;
+    int result;
+    unsigned __int64 time;
 
+    result = fn_82E2D8C0(self, source, &available);
+    if (result < 0)
+        goto done;
+    if (!available) {
+        result = 1;
+        goto done;
+    }
+    if ((result = fn_82E309D0(self, source)) < 0)
+        goto done;
+    if ((result = fn_82E2FCE0(self, source)) < 0)
+        goto done;
+    if ((result = fn_82E30080(self, source)) < 0)
+        goto done;
+    if ((result = fn_82E2D718(self, source)) < 0)
+        goto done;
+    if ((result = source->methods->query(source, lbl_82154C18, &provider)) < 0)
+        goto done;
+    if ((result = provider->methods->getService(provider, lbl_82154AA8, 0, &service)) < 0)
+        goto done;
+    stream = service;
+    if (!service) {
+        result = (int)0xc00d36bb;
+        goto release;
+    }
+
+    duration = &self->duration;
+    if ((result = fn_82E625B0(service, duration)) < 0)
+        goto done;
+    startTime = 0;
+    if ((result = fn_82E62630(stream, &startTime)) < 0)
+        goto done;
+    time = startTime * 10000;
+    if (*duration >= time)
+        *duration -= time;
+    else
+        *duration = 0;
+
+done:
+    stream = service;
+release:
+    if (provider) {
+        provider->methods->release(provider);
+        stream = service;
+        provider = 0;
+    }
+    if (stream)
+        stream->methods->release(stream);
+    return result;
+}

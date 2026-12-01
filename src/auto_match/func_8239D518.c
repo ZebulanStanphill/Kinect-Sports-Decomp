@@ -1,70 +1,76 @@
-void fn_8239D518(int param_1,int param_2)
+typedef struct Score_8239D518 {
+    char pad00[0x10];
+    unsigned int best; /* 0x10 */
+    char pad14[0x18];
+    unsigned int wins; /* 0x2c */
+    char pad30[0x2c];
+    unsigned int losses; /* 0x5c */
+    unsigned int rounds; /* 0x60 */
+    char pad64[0x4c];
+} Score_8239D518;
 
+typedef struct Round_8239D518 {
+    char pad00[8];
+    unsigned int count;
+} Round_8239D518;
+
+typedef struct Team_8239D518 {
+    Round_8239D518 **rounds;
+    char pad04[0xc];
+    unsigned int active;
+} Team_8239D518;
+
+typedef struct Teams_8239D518 {
+    Team_8239D518 **teams;
+} Teams_8239D518;
+
+typedef struct Match_8239D518 Match_8239D518;
+
+typedef struct MatchMethods_8239D518 {
+    void (*reserved[15])(void);
+    unsigned int (*getScore)(Match_8239D518 *self);
+} MatchMethods_8239D518;
+
+struct Match_8239D518 {
+    MatchMethods_8239D518 *methods;
+    char pad04[8];
+    int winner;
+};
+
+typedef struct Game_8239D518 {
+    char pad00[8];
+    Teams_8239D518 *teams;
+    char pad0C[0x16c];
+    int disabled;
+    char pad17C[0x164];
+    Match_8239D518 *match;
+    char pad2E4[0x5f0];
+    Score_8239D518 scores[4];
+} Game_8239D518;
+
+void fn_8239D518(Game_8239D518 *self, int winner)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  unsigned int uVar10;
-  __int64 lVar11;
-  
-  if (*(int *)(param_1 + 0x178) == 0) {
-    iVar9 = param_1 + 0x8d4;
-    iVar7 = 0;
-    iVar3 = param_2 * 2;
-    lVar11 = 2;
-    do {
-      iVar4 = iVar3 + iVar7;
-      iVar7 = iVar7 + 1;
-      iVar4 = iVar4 * 0xb0 + iVar9;
-      *(int *)(iVar4 + 0x60) = *(int *)(iVar4 + 0x60) + 1;
-      lVar11 = lVar11 + -1;
-    } while (lVar11 != 0);
-    iVar4 = 0;
-    iVar7 = (unsigned int)(param_2 == 0) * 2;
-    lVar11 = 2;
-    do {
-      iVar8 = iVar7 + iVar4;
-      iVar4 = iVar4 + 1;
-      iVar8 = iVar8 * 0xb0 + iVar9;
-      *(int *)(iVar8 + 0x5c) = *(int *)(iVar8 + 0x5c) + 1;
-      lVar11 = lVar11 + -1;
-    } while (lVar11 != 0);
-    iVar4 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x3c))();
-    if ((iVar4 == 0) && (*(int *)(*(int *)(param_1 + 0x2e0) + 0xc) == param_2)) {
-      iVar4 = 0;
-      lVar11 = 2;
-      do {
-        iVar8 = iVar3 + iVar4;
-        iVar4 = iVar4 + 1;
-        iVar8 = iVar8 * 0xb0 + iVar9;
-        *(int *)(iVar8 + 0x2c) = *(int *)(iVar8 + 0x2c) + 1;
-        lVar11 = lVar11 + -1;
-      } while (lVar11 != 0);
-    }
-    uVar10 = 0;
-    piVar2 = *(int **)(**(int **)(param_1 + 8) + param_2 * 4);
-    if (*(int *)(*(int *)(piVar2[4] * 4 + *piVar2) + 8) != 0) {
-      do {
-        iVar9 = (iVar3 + uVar10) * 0xb0 + param_1;
-        uVar1 = *(unsigned int *)(iVar9 + 0x8e4);
-        uVar5 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x3c))();
-        if (uVar1 < uVar5) {
-          uVar6 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x3c))();
-          *(unsigned int *)(iVar9 + 0x8e4) = uVar6;
-          uVar6 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x3c))();
-          *(unsigned int *)((iVar7 + uVar10) * 0xb0 + param_1 + 0x8e4) = uVar6;
-        }
-        uVar10 = uVar10 + 1;
-        piVar2 = *(int **)(**(int **)(param_1 + 8) + param_2 * 4);
-      } while (uVar10 < *(unsigned int *)(*(int *)(piVar2[4] * 4 + *piVar2) + 8));
-    }
-  }
-  return;
-}
+    if (!self->disabled) {
+        unsigned int player;
+        int other = winner == 0;
+        Score_8239D518 *scores = self->scores;
 
+        for (player = 0; player < 2; ++player)
+            ++scores[winner * 2 + player].rounds;
+        for (player = 0; player < 2; ++player)
+            ++scores[other * 2 + player].losses;
+        if (self->match->methods->getScore(self->match) == 0 && self->match->winner == winner) {
+            for (player = 0; player < 2; ++player)
+                ++scores[winner * 2 + player].wins;
+        }
+        for (player = 0;
+             player < self->teams->teams[winner]->rounds[self->teams->teams[winner]->active]->count;
+             ++player) {
+            unsigned int best = self->scores[winner * 2 + player].best;
+            if (self->match->methods->getScore(self->match) > best) {
+                self->scores[winner * 2 + player].best = self->match->methods->getScore(self->match);
+                self->scores[other * 2 + player].best = self->match->methods->getScore(self->match);
+            }
+        }
+    }
+}

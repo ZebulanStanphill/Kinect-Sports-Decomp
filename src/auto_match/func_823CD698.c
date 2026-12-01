@@ -1,46 +1,77 @@
-extern int fn_82369668();
-extern int fn_8236A360();
-extern int fn_8236A6E8();
-extern int fn_823C4C00();
-extern int fn_823CDF08();
-extern int fn_823D7F10();
-extern int fn_824FE498();
-extern unsigned int ltcg_pool_0_0f;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Player_823CD698 {
+    char pad000[0x50];
+    __vector4 position;
+    char pad060[0xbd0 - 0x60];
+    __vector4 direction;
+} Player_823CD698;
 
-void fn_823CD698(int param_1,int *param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned __int64 param_5
-                  ,unsigned __int64 param_6,int param_7)
+typedef struct Counter_823CD698 {
+    char pad00[0x44];
+    int attempts;
+    int hits;
+    char pad4C[0x38];
+} Counter_823CD698;
 
+typedef struct Pair_823CD698 {
+    int first;
+    int second;
+} Pair_823CD698;
+
+typedef struct Owner_823CD698 {
+    char pad000[0x41c];
+    int state;
+    int second;
+    int first;
+    float elapsed;
+    char pad42C[0x90];
+    Counter_823CD698 *counters;
+    char pad4C0[0x950];
+    Player_823CD698 *player;
+} Owner_823CD698;
+
+extern void fn_824FE498(Player_823CD698 *);
+extern void fn_823CDF08(Owner_823CD698 *, int, int, int, char *, unsigned int, int, __vector4, unsigned char);
+extern void fn_823D7F10(Owner_823CD698 *, const Pair_823CD698 *);
+extern void fn_8236A6E8(Owner_823CD698 *, int, __vector4, __vector4);
+extern void fn_8236A360(Owner_823CD698 *, int, __vector4, __vector4);
+extern void fn_82369668(Owner_823CD698 *, int, int);
+extern void fn_823C4C00(Owner_823CD698 *, int);
+
+void fn_823CD698(Owner_823CD698 *self, const Pair_823CD698 *pair, unsigned int id, char *name, int kind,
+                 int flags, int mode)
 {
-  int iVar1;
-  
-  fn_824FE498(*(unsigned int *)(param_1 + 0xe10));
-  fn_823CDF08(param_1,*param_2,param_2[1],param_5,param_4,param_3,param_6,0);
-  fn_823D7F10(param_1,param_2);
-  if (param_7 == 0) {
-    iVar1 = param_2[1] * 0x84 + *(int *)(param_1 + 0x4bc);
-    *(int *)(iVar1 + 0x44) = *(int *)(iVar1 + 0x44) + 1;
-    iVar1 = param_2[1] * 0x84 + *(int *)(param_1 + 0x4bc);
-    *(int *)(iVar1 + 0x48) = *(int *)(iVar1 + 0x48) + 1;
-    fn_8236A6E8(param_1,8);
-    fn_8236A360(param_1,8);
-    iVar1 = *param_2;
-    if (((*(int *)(param_1 + 0x41c) != 5) || (param_2[1] != *(int *)(param_1 + 0x420))) ||
-       (iVar1 != *(int *)(param_1 + 0x420))) {
-      *(int *)(param_1 + 0x420) = param_2[1];
-      *(int *)(param_1 + 0x424) = iVar1;
-      *(unsigned int *)(param_1 + 0x41c) = 5;
-      *(unsigned int *)(param_1 + 0x428) = ltcg_pool_0_0f;
-    }
-    fn_823C4C00(param_1,param_2[1]);
-    return;
-  }
-  if (param_7 != 2) {
-    return;
-  }
-  fn_8236A6E8(param_1,8);
-  fn_8236A360(param_1,8);
-  fn_82369668(param_1,param_2[1],*param_2);
-  return;
-}
+    __vector4 position;
+    __vector4 direction;
+    int first;
+    int second;
 
+    fn_824FE498(self->player);
+    fn_823CDF08(self, pair->first, pair->second, kind, name, id, flags, self->player->position, 0);
+    fn_823D7F10(self, pair);
+    position = self->player->position;
+    direction = self->player->direction;
+
+    if (mode != 0) {
+        if (mode == 2) {
+            fn_8236A6E8(self, 8, position, direction);
+            fn_8236A360(self, 8, position, direction);
+            fn_82369668(self, pair->second, pair->first);
+        }
+    } else {
+        ++self->counters[pair->second].attempts;
+        ++self->counters[pair->second].hits;
+        fn_8236A6E8(self, 8, position, direction);
+        fn_8236A360(self, 8, position, direction);
+        first = pair->first;
+        second = pair->second;
+        if (self->state != 5 || second != self->second || first != self->second) {
+            self->second = second;
+            self->first = first;
+            self->state = 5;
+            self->elapsed = 0.0f;
+        }
+        fn_823C4C00(self, pair->second);
+    }
+}

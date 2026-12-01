@@ -1,44 +1,83 @@
-extern int fn_82693108();
-extern int fn_82693208();
-extern int fn_8270AA60();
-extern unsigned int lbl_831F129C;
+typedef struct Segment_82691128 Segment_82691128;
+typedef struct Heap_82691128 Heap_82691128;
 
+typedef struct HeapMethods_82691128 {
+    void (*reserved)(void);
+    Segment_82691128 *(*allocate)(Heap_82691128 *self, unsigned int size, unsigned int alignment);
+    void (*release)(Heap_82691128 *self, Segment_82691128 *ptr, unsigned int size, unsigned int alignment);
+} HeapMethods_82691128;
 
-unsigned int * fn_82691128(unsigned int *param_1,unsigned __int64 param_2)
+struct Heap_82691128 {
+    HeapMethods_82691128 *methods;
+};
 
+struct Segment_82691128 {
+    Segment_82691128 *next;
+    Segment_82691128 *prev;
+    unsigned int size;
+    unsigned short type;
+    unsigned short flags;
+    int count;
+    int reserved;
+    unsigned int usable;
+    void *data;
+};
+
+typedef struct List_82691128 {
+    Segment_82691128 *next;
+    Segment_82691128 *prev;
+} List_82691128;
+
+static __forceinline void LinkSegment(List_82691128 *list, Segment_82691128 *segment)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  char cVar3;
-  int iVar4;
-  
-  puVar2 = (unsigned int *)(**(int (***)())(*(int *)*param_1 + 4))((int *)*param_1,param_2,0x1000);
-  if (puVar2 != (unsigned int *)0x0) {
-    iVar4 = (int)param_2;
-    puVar2[2] = iVar4;
-    puVar2[4] = 0;
-    *(unsigned short *)(puVar2 + 3) = 8;
-    *(unsigned short *)((int)puVar2 + 0xe) = 0xc;
-    puVar2[5] = 0;
-    puVar2[6] = 0;
-    puVar2[7] = 0;
-    cVar3 = fn_82693108(lbl_831F129C,puVar2,param_2);
-    if (cVar3 != '\0') {
-      fn_82693208(lbl_831F129C,puVar2,param_2,puVar2);
-      uVar1 = ((unsigned int)(((unsigned __int64)((unsigned int)(param_1[5] + iVar4) >> (param_1[4] & 0x3f)) + 0x1f &
-                      0xffffffff) >> 3) & 0x1ffffffc) + 0x2f & 0xfffffff0;
-      puVar2[6] = iVar4 - uVar1;
-      puVar2[7] = uVar1 + (int)puVar2;
-      puVar2[1] = param_1[3];
-      *puVar2 = param_1 + 2;
-      *(unsigned int **)param_1[3] = puVar2;
-      param_1[3] = puVar2;
-      fn_8270AA60(param_1 + 4,puVar2);
-      param_1[0x6a] = param_1[0x6a] + puVar2[2];
-      return puVar2;
-    }
-    (**(int (***)())(*(int *)*param_1 + 8))();
-  }
-  return (unsigned int *)0x0;
+    segment->prev = list->prev;
+    segment->next = (Segment_82691128 *)list;
+    list->prev->next = segment;
+    list->prev = segment;
 }
 
+typedef struct Allocator_82691128 {
+    Heap_82691128 *heap;
+    char pad04[4];
+    List_82691128 list;
+    unsigned int shift;
+    unsigned int rounding;
+    char pad18[0x190];
+    unsigned int total;
+} Allocator_82691128;
+
+extern void *lbl_831F129C;
+extern unsigned char fn_82693108(void *map, Segment_82691128 *segment, unsigned int size);
+extern void fn_82693208(void *map, Segment_82691128 *segment, unsigned int size, Segment_82691128 *value);
+extern void fn_8270AA60(void *bins, Segment_82691128 *segment);
+
+Segment_82691128 *fn_82691128(Allocator_82691128 *self, unsigned int size)
+{
+    Segment_82691128 *segment = self->heap->methods->allocate(self->heap, size, 4096);
+    unsigned int offset;
+
+    if (segment) {
+        segment->size = size;
+        segment->count = 0;
+        segment->type = 8;
+        segment->flags = 12;
+        segment->reserved = 0;
+        segment->usable = 0;
+        segment->data = 0;
+
+        if (!fn_82693108(lbl_831F129C, segment, size)) {
+            self->heap->methods->release(self->heap, segment, size, 4096);
+        } else {
+            fn_82693208(lbl_831F129C, segment, size, segment);
+            offset = ((self->rounding + size) >> self->shift) + 31;
+            offset = ((offset >> 5) * 4 + sizeof(*segment) + 15) & ~15U;
+            segment->usable = size - offset;
+            segment->data = (unsigned char *)segment + offset;
+            LinkSegment(&self->list, segment);
+            fn_8270AA60(&self->shift, segment);
+            self->total += segment->size;
+            return segment;
+        }
+    }
+    return 0;
+}

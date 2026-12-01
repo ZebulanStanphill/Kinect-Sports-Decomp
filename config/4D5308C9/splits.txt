@@ -49088,7 +49088,7 @@ auto_match/func_82605028.c:
 	.pdata      start:0x821F2200 end:0x821F2208
 	.text       start:0x82605028 end:0x826050B8
 
-auto_match/func_826050B8.c:
+auto_match/func_826050B8.cpp:
 	.pdata      start:0x821F2208 end:0x821F2210
 	.text       start:0x826050B8 end:0x82605258
 

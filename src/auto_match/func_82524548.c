@@ -1,90 +1,106 @@
-extern int fn_82524770();
-extern int fn_825260E0();
-extern int fn_82526260();
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82A1F198();
-extern int fn_82A1F238();
-extern int fn_82A81CC0();
-extern int fn_82A82160();
-extern int fn_82F691F0();
-extern unsigned int uStack_40;
+#include <string.h>
 
+typedef struct Owner_82524770 {
+    char pad000[0x1c0];
+    int status;
+    unsigned char request[0x1c];
+    char nameA[0x3e8];
+    char nameB[0x3ec];
+    int useA;
+    char pad9B8[0x10];
+    int configured;
+    unsigned int readyA;
+    char pad9D0[0x18];
+    unsigned int denyA;
+    unsigned int allowA;
+    unsigned int readyB;
+    char pad9F4[0x18];
+    unsigned int denyB;
+    unsigned int allowB;
+    char padA14[4];
+    void *buffer;
+    void *assets;
+    int cached;
+    char padA24[0xe0];
+    void *oldBuffer;
+    void *oldAssets;
+    int stage;
+    int oldCached;
+} Owner_82524770;
 
-unsigned __int64 fn_82524548(int param_1)
+extern int fn_82524770(Owner_82524770 *);
+extern int fn_825260E0(const char *, int *, int *);
+extern void fn_82526260(const char *, void *, void *);
+extern void *fn_8265C940(unsigned int, unsigned int);
+extern void fn_8265C990(void *, unsigned int);
+extern void *fn_82A1F198(unsigned int, int, unsigned int, unsigned int);
+extern void fn_82A1F238(void *);
+extern unsigned char fn_82A81CC0(const char *);
+extern int fn_82A82160(unsigned int, void *, void *);
+extern unsigned int fn_82A821B0(void *, unsigned int, unsigned int, unsigned int, void *, unsigned int,
+                                void *, void *);
 
+int fn_82524548(Owner_82524770 *self)
 {
-  unsigned int uVar1;
-  int iVar3;
-  char cVar5;
-  unsigned __int64 uVar2;
-  unsigned int uVar4;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  unsigned int uStack_40;
-  int aiStack_3c [15];
-  
-  if (*(int *)(param_1 + 0xb10) == 0) {
-    if (*(int *)(param_1 + 0xb04) != 0) {
-      fn_8265C990(*(int *)(param_1 + 0xb04),0x21006000);
-      *(unsigned int *)(param_1 + 0xb04) = 0;
-    }
-    if (*(int *)(param_1 + 0xb08) != 0) {
-      fn_82A1F238();
-      *(unsigned int *)(param_1 + 0xb08) = 0;
-    }
-  }
-  else if ((*(int *)(param_1 + 0xb04) != 0) && (*(int *)(param_1 + 0xb08) != 0)) {
-    iVar3 = param_1 + 0x1e0;
-    if (*(int *)(param_1 + 0x9b4) != 1) {
-      iVar3 = param_1 + 0x5c8;
-    }
-    fn_82526260(iVar3);
-  }
-  puVar7 = (unsigned int *)(param_1 + 0xa18);
-  *(unsigned int *)(param_1 + 0xb0c) = 2;
-  *(unsigned int *)(param_1 + 0xb04) = *(unsigned int *)(param_1 + 0xa18);
-  *(unsigned int *)(param_1 + 0xb08) = *(unsigned int *)(param_1 + 0xa1c);
-  *(unsigned int *)(param_1 + 0xb10) = *(unsigned int *)(param_1 + 0xa20);
-  if (*(int *)(param_1 + 0x9c8) == 0) {
-    iVar3 = param_1 + 0x1e0;
-    if (*(int *)(param_1 + 0x9b4) != 1) {
-      iVar3 = param_1 + 0x5c8;
-    }
-    iVar3 = fn_825260E0(iVar3,puVar7,(unsigned int *)(param_1 + 0xa1c));
-    if (iVar3 != 0) {
-      *(unsigned int *)(param_1 + 0xa20) = 1;
-      fn_82524770(param_1);
-      return 0;
-    }
-  }
-  *(unsigned int *)(param_1 + 0x1c0) = 2;
-  if (((*(int *)(param_1 + 0x9b4) == 1) && (*(int *)(param_1 + 0x9cc) != 0)) &&
-     (*(int *)(param_1 + 0x9f0) != 0)) {
-    cVar5 = fn_82A81CC0(param_1 + 0x1e0);
-    if (cVar5 == '\x01') {
-      uVar1 = *(unsigned int *)(param_1 + 0x9e8);
-      uVar6 = *(unsigned int *)(param_1 + 0x9ec);
-    }
-    else {
-      uVar1 = *(unsigned int *)(param_1 + 0xa0c);
-      uVar6 = *(unsigned int *)(param_1 + 0xa10);
-    }
-    uVar6 = ~uVar1 & 0x93f | uVar6;
-  }
-  else {
-    uVar6 = 0xfff;
-  }
-  uVar2 = fn_82A82160(uVar6 & 0xffff,&uStack_40,aiStack_3c);
-  if ((int)uVar2 < 0) {
-    return uVar2;
-  }
-  uVar4 = fn_8265C940(uStack_40,0x21006000);
-  *puVar7 = uVar4;
-  uVar4 = fn_82A1F198(aiStack_3c[0] + 0xfffU & 0xfffff000,0xffffffffffffffff,0x1000,4);
-  *(unsigned int *)(param_1 + 0xa1c) = uVar4;
-  *(unsigned int *)(param_1 + 0xa20) = 0;
-                    /* WARNING: Subroutine does not return */
-  fn_82F691F0(*puVar7,0,uStack_40);
-}
+    unsigned int assetBytes;
+    unsigned int bytes;
+    unsigned int alignedBytes;
+    unsigned int flags;
+    unsigned int deny;
+    unsigned int allow;
+    int status;
 
+    if (self->oldCached) {
+        if (self->oldBuffer && self->oldAssets) {
+            fn_82526260(self->useA == 1 ? self->nameA : self->nameB, self->oldBuffer, self->oldAssets);
+        }
+    } else {
+        if (self->oldBuffer) {
+            fn_8265C990(self->oldBuffer, 0x21006000);
+            self->oldBuffer = 0;
+        }
+        if (self->oldAssets) {
+            fn_82A1F238(self->oldAssets);
+            self->oldAssets = 0;
+        }
+    }
+
+    self->stage = 2;
+    self->oldBuffer = self->buffer;
+    self->oldAssets = self->assets;
+    self->oldCached = self->cached;
+    if (self->configured == 0 && fn_825260E0(self->useA == 1 ? self->nameA : self->nameB,
+                                             (int *)&self->buffer, (int *)&self->assets)) {
+        self->cached = 1;
+        fn_82524770(self);
+        return 0;
+    }
+    self->status = 2;
+    if (self->useA == 1 && self->readyA > 0 && self->readyB > 0) {
+        if (fn_82A81CC0(self->nameA) == 1) {
+            deny = self->denyA;
+            allow = self->allowA;
+        } else {
+            deny = self->denyB;
+            allow = self->allowB;
+        }
+        flags = (~deny & 0x93f) | allow;
+    } else {
+        flags = 0xfff;
+    }
+    flags = (unsigned short)flags;
+    status = fn_82A82160(flags, &bytes, &assetBytes);
+    if (status < 0) {
+        return status;
+    }
+    alignedBytes = (assetBytes + 0xfff) & ~0xfff;
+    self->buffer = fn_8265C940(bytes, 0x21006000);
+    self->assets = fn_82A1F198(alignedBytes, -1, 0x1000, 4);
+    self->cached = 0;
+    memset(self->buffer, 0, bytes);
+    memset(self->assets, 0, alignedBytes);
+    memset(self->request, 0, sizeof(self->request));
+    fn_82A821B0(self->useA == 1 ? self->nameA : self->nameB, flags, 0, bytes, self->buffer, alignedBytes,
+                self->assets, self->request);
+    return 0;
+}
