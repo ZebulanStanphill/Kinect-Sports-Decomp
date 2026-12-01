@@ -1,19 +1,30 @@
-unsigned __int64 fn_82E7ECB8(unsigned short *param_1,int *param_2)
+typedef struct PropVariant_82E7ED68 {
+    unsigned short vt;
+    unsigned short reserved[3];
 
+    union {
+        void *pointer;
+
+        struct {
+            unsigned int count;
+            char *elems;
+        } ca;
+    } u; /* 0x8 */
+} PropVariant_82E7ED68;
+
+int fn_82E7ECB8(const PropVariant_82E7ED68 *pv, unsigned int *size)
 {
-  int iVar1;
-  
-  if ((param_1 != (unsigned short *)0x0) && (param_2 != (int *)0x0)) {
-    switch(*param_1 & 0xfff) {
+    int hr = 0;
+    unsigned int width;
+    if (pv == 0)
+        return 0x80004003;
+    if (size == 0)
+        return 0x80004003;
+    switch (pv->vt & 0xfff) {
     case 0:
     case 1:
-      iVar1 = 0;
-      break;
-    case 2:
-    case 0xb:
-    case 0x12:
-      iVar1 = 2;
-      break;
+        width = 0;
+        break;
     case 3:
     case 4:
     case 8:
@@ -25,8 +36,17 @@ unsigned __int64 fn_82E7ECB8(unsigned short *param_1,int *param_2)
     case 0x17:
     case 0x1e:
     case 0x1f:
-      iVar1 = 4;
-      break;
+        width = 4;
+        break;
+    case 2:
+    case 0xb:
+    case 0x12:
+        width = 2;
+        break;
+    case 0x10:
+    case 0x11:
+        width = 1;
+        break;
     case 5:
     case 6:
     case 7:
@@ -34,21 +54,17 @@ unsigned __int64 fn_82E7ECB8(unsigned short *param_1,int *param_2)
     case 0x15:
     case 0x40:
     case 0x41:
-      iVar1 = 8;
-      break;
+        width = 8;
+        break;
     case 0xc:
     case 0x48:
-      iVar1 = (-(unsigned int)((*param_1 & 0x1000) != 0) & 0xc) + 4;
-      break;
+        width = (pv->vt & 0x1000) ? 0x10 : 4;
+        break;
     default:
-      return 0xffffffffc00d36e8;
-    case 0x10:
-    case 0x11:
-      iVar1 = 1;
+        hr = 0xc00d36e8;
+        break;
     }
-    *param_2 = iVar1;
-    return 0;
-  }
-  return 0xffffffff80004003;
+    if (hr >= 0)
+        *size = width;
+    return hr;
 }
-

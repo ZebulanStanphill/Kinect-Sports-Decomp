@@ -1,39 +1,33 @@
-extern unsigned int *auStack_20;
-extern int fn_82E48D78();
-extern int fn_82E50BE8();
+struct Com_82E48FA0;
+typedef struct ComVt_82E48FA0 {
+    void *query;
+    void *addRef;
+    void (*Release)(struct Com_82E48FA0 *);
+} ComVt_82E48FA0;
+typedef struct Com_82E48FA0 {
+    ComVt_82E48FA0 *vt;
+} Com_82E48FA0;
 
+extern void *fn_82E50BE8(unsigned int, int, int, int, int);
+extern Com_82E48FA0 *fn_82E48D78(void *mem, int *hr);
 
-unsigned __int64 fn_82E48FA0(unsigned int *param_1)
-
+int fn_82E48FA0(Com_82E48FA0 **out)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  int *piVar3;
-  unsigned int auStack_20 [2];
-  
-  if (param_1 == (unsigned int *)0x0) {
-    uVar1 = 0xffffffff80070057;
-  }
-  else {
-    uVar1 = 0;
-    auStack_20[0] = 0;
-    uVar2 = fn_82E50BE8(0x78,0,0,0,0);
-    if ((uVar2 & 0xffffffff) == 0) {
-      piVar3 = (int *)0x0;
-    }
-    else {
-      piVar3 = (int *)fn_82E48D78(uVar2,auStack_20);
-      uVar1 = (unsigned __int64)auStack_20[0];
-    }
-    *param_1 = piVar3;
-    if (piVar3 == (int *)0x0) {
-      uVar1 = 0xffffffff8007000e;
-    }
-    if (((int)uVar1 < 0) && (piVar3 != (int *)0x0)) {
-      (**(int (***)())(*piVar3 + 8))();
-      *param_1 = 0;
-    }
-  }
-  return uVar1;
-}
+    Com_82E48FA0 *o;
+    void *mem;
+    int hr;
 
+    if (out == 0)
+        return 0x80070057;
+    hr = 0;
+    mem = fn_82E50BE8(0x78, 0, 0, 0, 0);
+    o = mem ? fn_82E48D78(mem, &hr) : 0;
+    *out = o;
+    if (o == 0)
+        hr = 0x8007000e;
+    if (hr < 0 && o != 0) {
+        o->vt->Release(o);
+        *out = 0;
+    }
+    return hr;
+}

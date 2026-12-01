@@ -1,69 +1,103 @@
-extern int fn_8280AC48();
-extern int fn_8280CB70();
-extern int fn_82810360();
-extern int fn_8285A808();
-extern int fn_8285A830();
-extern int fn_8285CF40();
-extern int fn_82861370();
-extern int fn_82F68CC0();
-extern int fn_8306BA08();
-extern int iRam832115a8;
-extern unsigned int lbl_83211400;
-extern unsigned int lbl_83211404;
-extern unsigned int lbl_8321157C;
-extern unsigned int lbl_83211580;
-extern unsigned int lbl_83211584;
-extern unsigned int lbl_8321158C;
-extern unsigned int lbl_83211590;
-extern unsigned int lbl_83211594;
-extern unsigned int lbl_83211598;
-extern unsigned int lbl_8321159C;
-extern unsigned int lbl_832115A0;
-extern unsigned int lbl_832115A4;
-extern unsigned int lbl_832115A5;
-extern unsigned int lbl_832115A6;
+#include <string.h>
 
+typedef float Matrix_8285D080[4][4];
 
-void fn_8285D080(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+typedef struct Camera_8285D080 {
+    Matrix_8285D080 view;             /* 0x000 */
+    Matrix_8285D080 projection;       /* 0x040 */
+    Matrix_8285D080 world;            /* 0x080 */
+    const Matrix_8285D080 *parent;    /* 0x0c0 */
+    const Matrix_8285D080 *transform; /* 0x0c4 */
+    char frustum[0xc0];               /* 0x0c8 */
+    char planes[0x60];                /* 0x188 */
+    unsigned int position[3];         /* 0x1e8 */
+    char pad1f4[0x20c - 0x1f4];
+    char halfSize[8];    /* 0x20c */
+    char centre[0x18];   /* 0x214 */
+    char viewport[0x10]; /* 0x22c */
+    const void *key;     /* 0x23c */
+    int mode;            /* 0x240 */
+    float time;          /* 0x244 */
+    char pad248[4];
+    int bounds[5];         /* 0x24c */
+    int layer;             /* 0x260 */
+    unsigned char dirty;   /* 0x264 */
+    unsigned char active;  /* 0x265 */
+    unsigned char clipped; /* 0x266 */
+    void *state;           /* 0x268 */
+} Camera_8285D080;
 
+typedef struct Owner_8285D080 {
+    char pad00[0x2c];
+    int mode;   /* 0x2c */
+    float time; /* 0x30 */
+    char pad34[0x6c - 0x34];
+    char state[4]; /* 0x6c */
+} Owner_8285D080;
+
+typedef struct Node_8285D080 {
+    char pad00[0x10];
+    Matrix_8285D080 transform; /* 0x10 */
+    char pad50[0x94 - 0x50];
+    const Matrix_8285D080 *parent; /* 0x94 */
+    char pad98[4];
+    int bounds[5]; /* 0x9c */
+} Node_8285D080;
+
+typedef struct Layer_8285D080 {
+    char pad00[4];
+    unsigned int position[3]; /* 0x04 */
+    char pad10[0x2c - 0x10];
+    int layer; /* 0x2c */
+} Layer_8285D080;
+
+extern Camera_8285D080 lbl_83211340;
+extern Node_8285D080 *fn_8285A808(Owner_8285D080 *, const void *);
+extern Layer_8285D080 *fn_8285A830(Owner_8285D080 *, const void *);
+extern void fn_82810360(unsigned int *, unsigned int *);
+extern void fn_8280AC48(const float (*)[4], float (*)[4]);
+extern void fn_8280CB70(const Matrix_8285D080 *, const Matrix_8285D080 *, Matrix_8285D080 *);
+extern void fn_82861370(const float *, void *, void *);
+extern void fn_8306BA08(void *, void *);
+extern void fn_8285CF40(const void *, const float *, void *, void *, void *);
+
+void fn_8285D080(Owner_8285D080 *self, const void *key, const void *rect, const float (*projection)[4],
+                 const float (*view)[4], const float (*world)[4], const float *clip, const void *frustum)
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar1 = fn_8285A808();
-  iVar2 = fn_8285A830(param_1,param_2);
-  fn_82810360(iVar2 + 4,0xffffffff83211528);
-  lbl_8321157C = (unsigned int)param_2;
-  lbl_83211580 = *(unsigned int *)(param_1 + 0x2c);
-  lbl_83211584 = *(unsigned int *)(param_1 + 0x30);
-  lbl_8321158C = *(unsigned int *)(iVar1 + 0x9c);
-  lbl_83211590 = *(unsigned int *)(iVar1 + 0xa0);
-  lbl_83211594 = *(unsigned int *)(iVar1 + 0xa4);
-  lbl_83211598 = *(unsigned int *)(iVar1 + 0xa8);
-  lbl_8321159C = *(unsigned int *)(iVar1 + 0xac);
-  lbl_832115A0 = *(unsigned int *)(iVar2 + 0x2c);
-  lbl_832115A5 = 1;
-  lbl_832115A6 = 0;
-  lbl_83211400 = 0;
-  lbl_83211404 = 0;
-  fn_8280AC48(param_5,0xffffffff83211340);
-  fn_8280AC48(param_4,0xffffffff83211380);
-  if (*(int *)(iVar1 + 0x94) == 0) {
-    fn_82F68CC0(0xffffffff83211408,param_8,0xa8);
-  }
-  else {
-    lbl_83211400 = *(int *)(iVar1 + 0x94);
-    lbl_83211404 = iVar1 + 0x10;
-    fn_8280CB70(0xffffffff83211340,*(unsigned int *)(iVar1 + 0x94),0xffffffff83211340);
-    fn_8280CB70(iVar1 + 0x10,0xffffffff83211380,0xffffffff83211380);
-    fn_82861370(param_7,0xffffffff83211380,0xffffffff83211408);
-  }
-  fn_8280AC48(param_6,0xffffffff832113c0);
-  fn_8306BA08(0xffffffff83211408,0xffffffff832114c8);
-  fn_8285CF40(param_3,param_7,0xffffffff8321154c,0xffffffff83211554,0xffffffff8321156c);
-  lbl_832115A4 = 1;
-  iRam832115a8 = param_1 + 0x6c;
-  return;
-}
+    int layerIndex;
+    Node_8285D080 *node = fn_8285A808(self, key);
+    Layer_8285D080 *layer = fn_8285A830(self, key);
+    Camera_8285D080 *camera = &lbl_83211340;
 
+    fn_82810360(layer->position, camera->position);
+    camera->key = key;
+    camera->mode = self->mode;
+    camera->time = self->time;
+    camera->bounds[0] = node->bounds[0];
+    camera->bounds[1] = node->bounds[1];
+    camera->bounds[2] = node->bounds[2];
+    camera->bounds[3] = node->bounds[3];
+    camera->bounds[4] = node->bounds[4];
+    layerIndex = layer->layer;
+    camera->active = 1;
+    camera->clipped = 0;
+    camera->parent = 0;
+    camera->transform = 0;
+    camera->layer = layerIndex;
+    fn_8280AC48(view, camera->view);
+    fn_8280AC48(projection, camera->projection);
+    if (node->parent != 0) {
+        camera->parent = node->parent;
+        camera->transform = &node->transform;
+        fn_8280CB70(&camera->view, node->parent, &camera->view);
+        fn_8280CB70(&node->transform, &camera->projection, &camera->projection);
+        fn_82861370(clip, &camera->projection, camera->frustum);
+    } else {
+        memcpy(camera->frustum, frustum, 0xa8);
+    }
+    fn_8280AC48(world, camera->world);
+    fn_8306BA08(camera->frustum, camera->planes);
+    fn_8285CF40(rect, clip, camera->halfSize, camera->centre, camera->viewport);
+    camera->dirty = 1;
+    camera->state = self->state;
+}

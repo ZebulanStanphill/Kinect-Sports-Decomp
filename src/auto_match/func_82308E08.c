@@ -26,7 +26,7 @@ static __forceinline void Invoke_82308E08(Func_82308E08 *f)
     }
     f->impl->vt->call(f->impl);
 }
-int fn_82308E08(Obj_82308E08 *o)
+unsigned char fn_82308E08(Obj_82308E08 *o)
 {
     if (o->a.impl != 0) {
         Invoke_82308E08(&o->a);

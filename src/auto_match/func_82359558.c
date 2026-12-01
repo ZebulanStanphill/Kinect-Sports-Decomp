@@ -1,45 +1,59 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_822ABA88();
+typedef struct Map_82359558 {
+    void *alloc;
+    void *head;
+    unsigned int size; /* 0x8 */
+} Map_82359558;
 
+typedef struct Entry_82359558 {
+    char pad0[0x24];
+    unsigned int id; /* 0x24 */
+} Entry_82359558;
 
-int fn_82359558(int param_1,int param_2)
+typedef struct Group_82359558 {
+    Map_82359558 **maps; /* 0x0 */
+    char pad4[0x10 - 0x4];
+    unsigned int current; /* 0x10 */
+} Group_82359558;
 
+typedef struct GroupList_82359558 {
+    Group_82359558 **begin;
+    Group_82359558 **end;
+} GroupList_82359558;
+
+typedef struct Owner_82359558 {
+    char pad0[0x8];
+    GroupList_82359558 *groups; /* 0x8 */
+} Owner_82359558;
+
+extern unsigned int fn_822ABA88(Map_82359558 *map, unsigned int key);
+
+static __forceinline int GroupCount(const GroupList_82359558 *groups)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  int iVar9;
-  
-  if (param_2 != 0) {
-    puVar1 = *(unsigned int **)(param_1 + 8);
-    uVar8 = ZEXT48(puVar1);
-    iVar9 = 0;
-    if ((puVar1[1] - *puVar1 & 0xfffffffc) != 0) {
-      uVar5 = (unsigned __int64)*puVar1;
-      do {
-        uVar4 = 0;
-        uVar2 = *(unsigned int *)(((int *)*(int *)uVar5)[4] * 4 + *(int *)*(int *)uVar5);
-        uVar7 = (unsigned __int64)uVar2;
-        uVar6 = (unsigned __int64)*(unsigned int *)(uVar2 + 8);
-        if (uVar6 != 0) {
-          do {
-            iVar3 = fn_822ABA88(uVar7);
-            if ((*(int *)(iVar3 + 0x24) != 0) && (*(int *)(iVar3 + 0x24) == param_2)) {
-              return iVar3;
-            }
-            uVar4 = uVar4 + 1;
-          } while ((uVar4 & 0xffffffff) < (uVar6 & 0xffffffff));
-        }
-        iVar9 = iVar9 + 1;
-        uVar5 = uVar5 + 4;
-      } while (iVar9 < ((int *)uVar8)[1] - *(int *)uVar8 >> 2);
-    }
-  }
-  return 0;
+    return groups->end - groups->begin;
 }
 
+Entry_82359558 *fn_82359558(Owner_82359558 *self, unsigned int id)
+{
+    if (id != 0) {
+        GroupList_82359558 *groups = self->groups;
+        Group_82359558 **groupIt;
+        int i = 0;
+        if (GroupCount(groups) > 0) {
+            groupIt = self->groups->begin;
+            do {
+                Group_82359558 *group = *groupIt;
+                Map_82359558 *map = group->maps[group->current];
+                unsigned int size = map->size;
+                unsigned int key;
+                for (key = 0; key < size; key++) {
+                    Entry_82359558 *entry = (Entry_82359558 *)fn_822ABA88(map, key);
+                    if (entry->id != 0 && entry->id == id)
+                        return entry;
+                }
+                ++i;
+                ++groupIt;
+            } while (i < GroupCount(self->groups));
+        }
+    }
+    return 0;
+}

@@ -1,125 +1,178 @@
-extern int fn_82AB15D0();
-extern int fn_82B6EA60();
+typedef struct OpCode_82B76540 {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int control : 13;
+    unsigned int code : 16;
+} OpCode_82B76540;
 
+typedef union Register_82B76540 {
+    unsigned int word;
 
-unsigned int * fn_82B76540(int param_1,unsigned short *param_2,unsigned int *param_3,unsigned int *param_4)
+    struct {
+        unsigned int header : 8;
+        unsigned int relativeAddress : 1;
+        unsigned int modifierPresent : 1;
+        unsigned int registerType : 6;
+        unsigned int registerNum : 16;
+    } bits;
+} Register_82B76540;
 
+typedef union DestinationRegister_82B76540 {
+    unsigned int word;
+
+    struct {
+        unsigned short flags;
+        unsigned short number;
+    } half;
+} DestinationRegister_82B76540;
+
+typedef struct Destination_82B76540 {
+    unsigned short flags;             /* 0x00 */
+    unsigned short code;              /* 0x02 */
+    DestinationRegister_82B76540 reg; /* 0x04 */
+} Destination_82B76540;
+
+typedef struct Sampler_82B76540 {
+    unsigned int registerType; /* 0x00 */
+    unsigned int x;            /* 0x04 */
+    unsigned int y;            /* 0x08 */
+    unsigned int z;            /* 0x0c */
+    unsigned int w;            /* 0x10 */
+    unsigned int projected;    /* 0x14 */
+    unsigned int comparison;   /* 0x18 */
+} Sampler_82B76540;
+
+typedef struct Shader_82B76540 {
+    char pad00[0x3090];
+    Sampler_82B76540 samplers[20]; /* 0x3090 */
+    char pad32c0[0x41a0 - 0x32c0];
+    int symbolTable[64][64]; /* 0x41a0 */
+} Shader_82B76540;
+
+typedef struct Converter_82B76540 {
+    char pad00[0x1c];
+    Shader_82B76540 *shader; /* 0x1c */
+} Converter_82B76540;
+
+typedef struct SourceModifier_82B76540 {
+    unsigned int reserved : 16;
+    unsigned int negateW : 1;
+    unsigned int swizzleW : 3;
+    unsigned int negateZ : 1;
+    unsigned int swizzleZ : 3;
+    unsigned int negateY : 1;
+    unsigned int swizzleY : 3;
+    unsigned int negateX : 1;
+    unsigned int swizzleX : 3;
+} SourceModifier_82B76540;
+
+extern unsigned int fn_82B6EA60(Converter_82B76540 *converter);
+extern void fn_82AB15D0(void *obj, const char *format, const char *condition, const char *file, int line);
+
+unsigned int *fn_82B76540(Converter_82B76540 *converter, const Destination_82B76540 *instruction,
+                          unsigned int *out, unsigned int *emitted)
 {
-  unsigned short uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar10;
-  unsigned int *puVar11;
-  int iVar12;
-  
-  iVar2 = *(int *)(param_1 + 0x1c);
-  uVar1 = *param_2;
-  uVar3 = *(unsigned int *)(param_2 + 2) & 0xffff;
-  uVar6 = 0;
-  uVar4 = (unsigned __int64)uVar1 & 0x1fff;
-  if (*(int *)(((*(unsigned int *)(param_2 + 2) >> 10 & 0xfc0) + uVar3 + 0x1068) * 4 + iVar2) == -1) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820daa10,0xffffffff820da3b8,0x2f07);
-  }
-  if (*(int *)(((param_2[2] & 0x3f) * 0x40 + uVar3 + 0x1068) * 4 + iVar2) == -0x11111112) {
-    uVar6 = fn_82B6EA60(param_1);
-    uVar5 = (unsigned __int64)uVar1 & 3;
-    puVar11 = param_3 + 2;
-    *(unsigned int *)(((param_2[2] & 0x3f) * 0x40 + uVar3 + 0x1068) * 4 + iVar2) = uVar6;
-    *(unsigned short *)((int)param_3 + 2) = 0x41;
-    *param_3 = *param_3 & 0xe000ffff;
-    *(short *)((int)param_3 + 6) = (short)uVar6;
-    param_3[1] = param_3[1] & 0xff00ffff | 0x40000;
-    *(unsigned short *)((int)param_3 + 10) = 0;
-    *puVar11 = *puVar11 & 0xff00ffff | 0x410000;
-    *(unsigned char *)puVar11 = 1;
-    puVar11 = param_3 + 3;
-    if (uVar5 == 1) {
-      uVar10 = *puVar11 & 0xfffffff8;
-    }
-    else {
-      uVar10 = *puVar11 & 0xfffffff8 | 1;
-    }
-    uVar7 = uVar4 >> 2 & 3;
-    *puVar11 = uVar10;
-    if (uVar7 == 1) {
-      uVar10 = uVar10 & 0xffffff8f;
-    }
-    else {
-      uVar10 = uVar10 & 0xffffff8f | 0x10;
-    }
-    uVar8 = uVar4 >> 4 & 3;
-    *puVar11 = uVar10;
-    if (uVar8 == 1) {
-      uVar10 = uVar10 & 0xfffff8ff;
-    }
-    else {
-      uVar10 = uVar10 & 0xfffff8ff | 0x100;
-    }
-    *puVar11 = uVar10;
-    uVar9 = uVar4 >> 6 & 3;
-    if (uVar9 == 1) {
-      uVar10 = *puVar11 & 0xffff8fff;
-    }
-    else {
-      uVar10 = *puVar11 & 0xffff8fff | 0x1000;
-    }
-    *puVar11 = uVar10;
-    puVar11 = param_3 + 4;
-    *(unsigned short *)((int)param_3 + 0x12) = 0;
-    *puVar11 = *puVar11 & 0xff00ffff | 0x410000;
-    *(unsigned char *)puVar11 = 1;
-    puVar11 = param_3 + 5;
-    if (uVar5 == 1) {
-      uVar10 = *puVar11 & 0xfffffff8;
-    }
-    else {
-      uVar10 = *puVar11 & 0xfffffff8 | 1;
-    }
-    *puVar11 = uVar10;
-    if (uVar7 == 1) {
-      uVar10 = uVar10 & 0xffffff8f;
-    }
-    else {
-      uVar10 = uVar10 & 0xffffff8f | 0x10;
-    }
-    *puVar11 = uVar10;
-    if (uVar8 == 1) {
-      uVar10 = uVar10 & 0xfffff8ff;
-    }
-    else {
-      uVar10 = uVar10 & 0xfffff8ff | 0x100;
-    }
-    *puVar11 = uVar10;
-    if (uVar9 == 1) {
-      uVar10 = uVar10 & 0xffff8fff;
-    }
-    else {
-      uVar10 = uVar10 & 0xffff8fff | 0x1000;
-    }
-    *puVar11 = uVar10;
-    param_3 = param_3 + 6;
-    uVar6 = 1;
-  }
-  uVar3 = *(unsigned int *)(((param_2[2] & 0x3f) * 0x40 + uVar3 + 0x1068) * 4 + iVar2);
-  if (0x13 < uVar3) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da9e4,0xffffffff820da3b8,0x2f93);
-  }
-  iVar12 = uVar3 * 0x1c + iVar2;
-  uVar10 = (unsigned int)uVar4;
-  *(unsigned int *)(iVar12 + 0x30a8) = uVar10 >> 9 & 1;
-  *(unsigned int *)(iVar12 + 0x3094) = uVar10 & 3;
-  *(unsigned int *)(iVar12 + 0x3098) = uVar10 >> 2 & 3;
-  *(unsigned int *)(iVar12 + 0x309c) = uVar10 >> 4 & 3;
-  *(unsigned int *)(iVar12 + 0x30a4) = uVar10 >> 8 & 1;
-  *(unsigned int *)(iVar12 + 0x30a0) = uVar10 >> 6 & 3;
-  *(unsigned int *)((uVar3 + 0x1bc) * 0x1c + iVar2) = param_2[2] & 0x3f;
-  *param_4 = uVar6;
-  return param_3;
-}
+    const char *file = "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm"
+                       "\\translator\\xltconvert.cpp";
+    const char *format = "Assertion failed: %s (%s:%u)";
+    unsigned int token = instruction->reg.word;
+    Shader_82B76540 *shader = converter->shader;
+    unsigned int flags = instruction->flags & 0x1fff;
+    unsigned int registerNum = token & 0xffff;
+    unsigned int mapped;
+    unsigned int generated = 0;
 
+    if (shader->symbolTable[(token >> 16) & 0x3f][registerNum] == -1) {
+        fn_82AB15D0(0, format,
+                    "pCtxAssm->symTable[pILInst->dst.bits.register_type][dstRegnum] != XLT_SYM_UNDEF", file,
+                    0x2f07);
+    }
+    if ((unsigned int)shader->symbolTable[instruction->reg.half.flags & 0x3f][registerNum] == 0xeeeeeeee) {
+        unsigned int temporary = fn_82B6EA60(converter);
+        unsigned int x = flags & 3;
+        unsigned int y;
+        unsigned int z;
+        unsigned int w;
+
+        shader->symbolTable[instruction->reg.half.flags & 0x3f][registerNum] = temporary;
+        ((OpCode_82B76540 *)out)->code = 0x41;
+        ((OpCode_82B76540 *)out)->control = 0;
+        ++out;
+        ((Register_82B76540 *)out)->bits.registerNum = temporary;
+        ((Register_82B76540 *)out)->bits.registerType = 4;
+        ((Register_82B76540 *)out)->bits.modifierPresent = 0;
+        ((Register_82B76540 *)out)->bits.relativeAddress = 0;
+        ++out;
+        ((Register_82B76540 *)out)->bits.registerNum = 0;
+        ((Register_82B76540 *)out)->bits.registerType = 1;
+        ((Register_82B76540 *)out)->bits.modifierPresent = 1;
+        ((Register_82B76540 *)out)->bits.relativeAddress = 0;
+        ((Register_82B76540 *)out)->bits.header = 1;
+        ++out;
+        if (x == 1) {
+            ((SourceModifier_82B76540 *)out)->swizzleX = 0;
+        } else {
+            ((SourceModifier_82B76540 *)out)->swizzleX = 1;
+        }
+        y = (flags >> 2) & 3;
+        if (y == 1) {
+            ((SourceModifier_82B76540 *)out)->swizzleY = 0;
+        } else {
+            ((SourceModifier_82B76540 *)out)->swizzleY = 1;
+        }
+        z = (flags >> 4) & 3;
+        if (z == 1) {
+            ((SourceModifier_82B76540 *)out)->swizzleZ = 0;
+        } else {
+            ((SourceModifier_82B76540 *)out)->swizzleZ = 1;
+        }
+        w = (flags >> 6) & 3;
+        if (w == 1) {
+            ((SourceModifier_82B76540 *)out)->swizzleW = 0;
+        } else {
+            ((SourceModifier_82B76540 *)out)->swizzleW = 1;
+        }
+        ++out;
+        ((Register_82B76540 *)out)->bits.registerNum = 0;
+        ((Register_82B76540 *)out)->bits.registerType = 1;
+        ((Register_82B76540 *)out)->bits.modifierPresent = 1;
+        ((Register_82B76540 *)out)->bits.relativeAddress = 0;
+        ((Register_82B76540 *)out)->bits.header = 1;
+        ++out;
+        if (x == 1) {
+            ((SourceModifier_82B76540 *)out)->swizzleX = 0;
+        } else {
+            ((SourceModifier_82B76540 *)out)->swizzleX = 1;
+        }
+        if (y == 1) {
+            ((SourceModifier_82B76540 *)out)->swizzleY = 0;
+        } else {
+            ((SourceModifier_82B76540 *)out)->swizzleY = 1;
+        }
+        if (z == 1) {
+            ((SourceModifier_82B76540 *)out)->swizzleZ = 0;
+        } else {
+            ((SourceModifier_82B76540 *)out)->swizzleZ = 1;
+        }
+        if (w == 1) {
+            ((SourceModifier_82B76540 *)out)->swizzleW = 0;
+        } else {
+            ((SourceModifier_82B76540 *)out)->swizzleW = 1;
+        }
+        ++out;
+        generated = 1;
+    }
+    mapped = shader->symbolTable[instruction->reg.half.flags & 0x3f][registerNum];
+    if (mapped >= 20) {
+        fn_82AB15D0(0, format, "mapped_dst < XLT_MAX_TEXTURE_SAMPLERS", file, 0x2f93);
+    }
+    shader->samplers[mapped].comparison = (flags >> 9) & 1;
+    shader->samplers[mapped].x = flags & 3;
+    shader->samplers[mapped].y = (flags >> 2) & 3;
+    shader->samplers[mapped].z = (flags >> 4) & 3;
+    shader->samplers[mapped].w = (flags >> 6) & 3;
+    shader->samplers[mapped].projected = (flags >> 8) & 1;
+    shader->samplers[mapped].registerType = instruction->reg.half.flags & 0x3f;
+    *emitted = generated;
+    return out;
+}

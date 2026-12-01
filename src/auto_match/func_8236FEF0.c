@@ -1,24 +1,36 @@
-extern unsigned int *auStack_2c;
-extern int fn_82359200();
-extern int fn_82359558();
-extern unsigned int lbl_82191FC8;
-extern unsigned int uStack_30;
+typedef struct Info_8236FEF0 {
+    char pad0[0x40];
+    unsigned int kind;
+} Info_8236FEF0;
 
+typedef struct Obj_8236FEF0 Obj_8236FEF0;
+typedef struct ObjVt_8236FEF0 {
+    void *slots[0x1c];
+    void (*getRange)(Obj_8236FEF0 *self, int *a, int *b);   /* 0x70 */
+} ObjVt_8236FEF0;
 
-void fn_8236FEF0(int *param_1,unsigned __int64 param_2)
+struct Obj_8236FEF0 {
+    ObjVt_8236FEF0 *vt;
+    char pad0[0x9c];
+    Info_8236FEF0 *info;   /* 0xa0 */
+};
 
+extern const float lbl_82191EA0[0xd0];
+extern int fn_82359558(Obj_8236FEF0 *self, int v);
+extern void fn_82359108(Obj_8236FEF0 *self, int a, int b, float f, void *arg);
+extern void fn_82359200(Obj_8236FEF0 *self, float f, void *arg);
+
+void fn_8236FEF0(Obj_8236FEF0 *self, void *arg)
 {
-  unsigned int uStack_30;
-  unsigned int auStack_2c [11];
-  
-  if ((param_1[0x28] != 0) && (*(int *)(param_1[0x28] + 0x40) == 1)) {
-    fn_82359200((double)lbl_82191FC8,param_1,param_2,param_2);
-    return;
-  }
-  auStack_2c[0] = 0;
-  uStack_30 = 0;
-  (**(int (***)())(*param_1 + 0x70))(param_1,auStack_2c,&uStack_30);
-                    /* WARNING: Subroutine does not return */
-  fn_82359558((double)lbl_82191FC8,param_1,uStack_30);
-}
+    int a;
+    int b;
 
+    if ((int)self->info != 0 && self->info->kind == 1) {
+        fn_82359200(self, lbl_82191EA0[0x4a], arg);
+    } else {
+        a = 0;
+        b = 0;
+        self->vt->getRange(self, &a, &b);
+        fn_82359108(self, fn_82359558(self, a), fn_82359558(self, b), lbl_82191EA0[0x4a], arg);
+    }
+}

@@ -1,88 +1,132 @@
-extern int fn_82B6EA60();
+typedef struct OpCode_82B755B0 {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int control : 13;
+    unsigned int code : 16;
+} OpCode_82B755B0;
 
+typedef union Register_82B755B0 {
+    unsigned int word;
 
-unsigned int * fn_82B755B0(unsigned __int64 param_1,unsigned int *param_2,unsigned int *param_3,unsigned int *param_4,unsigned short param_5
-                    ,unsigned int *param_6)
+    struct {
+        unsigned int header : 8;
+        unsigned int relativeAddress : 1;
+        unsigned int modifierPresent : 1;
+        unsigned int registerType : 6;
+        unsigned int registerNum : 16;
+    } bits;
+} Register_82B755B0;
 
+typedef union SourceModifier_82B755B0 {
+    unsigned int word;
+
+    struct {
+        unsigned int other : 16;
+        unsigned int negateW : 1;
+        unsigned int swizzleW : 3;
+        unsigned int negateZ : 1;
+        unsigned int swizzleZ : 3;
+        unsigned int negateY : 1;
+        unsigned int swizzleY : 3;
+        unsigned int negateX : 1;
+        unsigned int swizzleX : 3;
+    } bits;
+} SourceModifier_82B755B0;
+
+typedef struct Converter_82B755B0 Converter_82B755B0;
+extern unsigned int fn_82B6EA60(Converter_82B755B0 *converter);
+
+unsigned int *fn_82B755B0(Converter_82B755B0 *converter, const Register_82B755B0 *source,
+                          const SourceModifier_82B755B0 *modifier, const unsigned int *relative,
+                          unsigned int registerNum, unsigned int *out)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned short uVar5;
-  unsigned int *puVar6;
-  unsigned int *puVar7;
-  
-  uVar5 = fn_82B6EA60();
-  *(unsigned short *)((int)param_6 + 2) = 0xd;
-  *param_6 = *param_6 & 0xe000ffff | 0x20000;
-  *(unsigned short *)((int)param_6 + 6) = param_5;
-  puVar6 = param_6 + 2;
-  param_6[1] = param_6[1] & 0xff00ffff | 0x40000;
-  *(short *)((int)param_6 + 10) = (short)*param_2;
-  uVar1 = *puVar6;
-  uVar2 = *param_2;
-  *puVar6 = uVar1 & 0xffc0ffff | uVar2 & 0x3f0000;
-  *puVar6 = uVar1 & 0xff40ffff | uVar2 & 0x3f0000 | *param_2 & 0x800000 | 0x400000;
-  puVar6 = param_6 + 3;
-  uVar2 = *puVar6;
-  uVar3 = *param_3 & 7;
-  *puVar6 = uVar2 & 0xfffffff8 | uVar3;
-  uVar4 = *param_3 & 0x70;
-  *puVar6 = uVar2 & 0xffffff88 | uVar3 | uVar4;
-  uVar1 = *param_3;
-  *puVar6 = uVar2 & 0xfffff888 | uVar3 | uVar4 | uVar1 & 0x700;
-  *puVar6 = uVar2 & 0xffff8888 | uVar3 | uVar4 | uVar1 & 0x700 | *param_3 & 0x7000;
-  puVar6 = param_6 + 4;
-  if ((*param_2 & 0x800000) != 0) {
-    *puVar6 = *param_4;
-    puVar6 = param_6 + 5;
-  }
-  *(unsigned short *)((int)puVar6 + 2) = 0;
-  *puVar6 = *puVar6 & 0xff00ffff | 0x410000;
-  *(unsigned char *)puVar6 = 1;
-  puVar6[1] = puVar6[1] & 0xffff9999 | 0x1111;
-  puVar7 = puVar6 + 2;
-  *(unsigned short *)((int)puVar6 + 10) = 0;
-  *puVar7 = *puVar7 & 0xff00ffff | 0x410000;
-  *(unsigned char *)puVar7 = 1;
-  puVar6[3] = puVar6[3] & 0xffffbbbb | 0x3333;
-  *(unsigned short *)((int)puVar6 + 0x12) = 0x56;
-  puVar6[4] = puVar6[4] & 0xe000ffff;
-  *(unsigned short *)((int)puVar6 + 0x16) = uVar5;
-  puVar6[5] = puVar6[5] & 0xff00ffff | 0x40000;
-  puVar7 = puVar6 + 6;
-  *(short *)((int)puVar6 + 0x1a) = (short)*param_2;
-  uVar1 = *puVar7;
-  uVar2 = *param_2;
-  *puVar7 = uVar1 & 0xffc0ffff | uVar2 & 0x3f0000;
-  *puVar7 = uVar1 & 0xff40ffff | uVar2 & 0x3f0000 | *param_2 & 0x800000 | 0x400000;
-  puVar7 = puVar6 + 7;
-  uVar2 = *puVar7;
-  uVar3 = *param_3 & 7;
-  *puVar7 = uVar2 & 0xfffffff8 | uVar3;
-  uVar4 = *param_3 & 0x70;
-  *puVar7 = uVar2 & 0xffffff88 | uVar3 | uVar4;
-  uVar1 = *param_3;
-  *puVar7 = uVar2 & 0xfffff888 | uVar3 | uVar4 | uVar1 & 0x700;
-  *puVar7 = uVar2 & 0xffff8888 | uVar3 | uVar4 | uVar1 & 0x700 | *param_3 & 0x7000;
-  puVar7 = puVar6 + 8;
-  if ((*param_2 & 0x800000) != 0) {
-    *puVar7 = *param_4;
-    puVar7 = puVar6 + 9;
-  }
-  *(unsigned short *)((int)puVar7 + 2) = 0;
-  *puVar7 = *puVar7 & 0xff00ffff | 0x410000;
-  *(unsigned char *)puVar7 = 1;
-  puVar7[1] = puVar7[1] & 0xffff8888;
-  *(unsigned short *)((int)puVar7 + 10) = 0x49;
-  puVar7[2] = puVar7[2] & 0xe000ffff;
-  *(unsigned short *)((int)puVar7 + 0xe) = param_5;
-  puVar7[3] = puVar7[3] & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)puVar7 + 0x12) = param_5;
-  puVar7[4] = puVar7[4] & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)puVar7 + 0x16) = uVar5;
-  puVar7[5] = puVar7[5] & 0xff00ffff | 0x40000;
-  return puVar7 + 6;
-}
+    unsigned int temporary = fn_82B6EA60(converter);
 
+    ((OpCode_82B755B0 *)out)->code = 0xd;
+    ((OpCode_82B755B0 *)out)->control = 2;
+    ++out;
+    ((Register_82B755B0 *)out)->bits.registerNum = registerNum;
+    ((Register_82B755B0 *)out)->bits.registerType = 4;
+    ((Register_82B755B0 *)out)->bits.modifierPresent = 0;
+    ((Register_82B755B0 *)out)->bits.relativeAddress = 0;
+    ++out;
+    ((Register_82B755B0 *)out)->bits.registerNum = source->bits.registerNum;
+    ((Register_82B755B0 *)out)->bits.registerType = source->bits.registerType;
+    ((Register_82B755B0 *)out)->bits.relativeAddress = source->bits.relativeAddress;
+    ((Register_82B755B0 *)out)->bits.modifierPresent = 1;
+    ++out;
+    ((SourceModifier_82B755B0 *)out)->bits.swizzleX = modifier->bits.swizzleX;
+    ((SourceModifier_82B755B0 *)out)->bits.swizzleY = modifier->bits.swizzleY;
+    ((SourceModifier_82B755B0 *)out)->bits.swizzleZ = modifier->bits.swizzleZ;
+    ((SourceModifier_82B755B0 *)out)->bits.swizzleW = modifier->bits.swizzleW;
+    ++out;
+    if (source->bits.relativeAddress) {
+        *out = *relative;
+        ++out;
+    }
+    ((Register_82B755B0 *)out)->bits.registerNum = 0;
+    ((Register_82B755B0 *)out)->bits.registerType = 1;
+    ((Register_82B755B0 *)out)->bits.modifierPresent = 1;
+    ((Register_82B755B0 *)out)->bits.relativeAddress = 0;
+    ((Register_82B755B0 *)out)->bits.header = 1;
+    ++out;
+    *out = (*out & 0xffff9999) | 0x1111;
+    ++out;
+    ((Register_82B755B0 *)out)->bits.registerNum = 0;
+    ((Register_82B755B0 *)out)->bits.registerType = 1;
+    ((Register_82B755B0 *)out)->bits.modifierPresent = 1;
+    ((Register_82B755B0 *)out)->bits.relativeAddress = 0;
+    ((Register_82B755B0 *)out)->bits.header = 1;
+    ++out;
+    *out = (*out & 0xffffbbbb) | 0x3333;
+    ++out;
+    ((OpCode_82B755B0 *)out)->code = 0x56;
+    ((OpCode_82B755B0 *)out)->control = 0;
+    ++out;
+    ((Register_82B755B0 *)out)->bits.registerNum = temporary;
+    ((Register_82B755B0 *)out)->bits.registerType = 4;
+    ((Register_82B755B0 *)out)->bits.modifierPresent = 0;
+    ((Register_82B755B0 *)out)->bits.relativeAddress = 0;
+    ++out;
+    ((Register_82B755B0 *)out)->bits.registerNum = source->bits.registerNum;
+    ((Register_82B755B0 *)out)->bits.registerType = source->bits.registerType;
+    ((Register_82B755B0 *)out)->bits.relativeAddress = source->bits.relativeAddress;
+    ((Register_82B755B0 *)out)->bits.modifierPresent = 1;
+    ++out;
+    ((SourceModifier_82B755B0 *)out)->bits.swizzleX = modifier->bits.swizzleX;
+    ((SourceModifier_82B755B0 *)out)->bits.swizzleY = modifier->bits.swizzleY;
+    ((SourceModifier_82B755B0 *)out)->bits.swizzleZ = modifier->bits.swizzleZ;
+    ((SourceModifier_82B755B0 *)out)->bits.swizzleW = modifier->bits.swizzleW;
+    ++out;
+    if (source->bits.relativeAddress) {
+        *out = *relative;
+        ++out;
+    }
+    ((Register_82B755B0 *)out)->bits.registerNum = 0;
+    ((Register_82B755B0 *)out)->bits.registerType = 1;
+    ((Register_82B755B0 *)out)->bits.modifierPresent = 1;
+    ((Register_82B755B0 *)out)->bits.relativeAddress = 0;
+    ((Register_82B755B0 *)out)->bits.header = 1;
+    ++out;
+    *out &= 0xffff8888;
+    ++out;
+    ((OpCode_82B755B0 *)out)->code = 0x49;
+    ((OpCode_82B755B0 *)out)->control = 0;
+    ++out;
+    ((Register_82B755B0 *)out)->bits.registerNum = registerNum;
+    ((Register_82B755B0 *)out)->bits.registerType = 4;
+    ((Register_82B755B0 *)out)->bits.modifierPresent = 0;
+    ((Register_82B755B0 *)out)->bits.relativeAddress = 0;
+    ++out;
+    ((Register_82B755B0 *)out)->bits.registerNum = registerNum;
+    ((Register_82B755B0 *)out)->bits.registerType = 4;
+    ((Register_82B755B0 *)out)->bits.modifierPresent = 0;
+    ((Register_82B755B0 *)out)->bits.relativeAddress = 0;
+    ++out;
+    ((Register_82B755B0 *)out)->bits.registerNum = temporary;
+    ((Register_82B755B0 *)out)->bits.registerType = 4;
+    ((Register_82B755B0 *)out)->bits.modifierPresent = 0;
+    ((Register_82B755B0 *)out)->bits.relativeAddress = 0;
+    ++out;
+    return out;
+}

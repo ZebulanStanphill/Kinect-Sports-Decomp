@@ -1,70 +1,111 @@
-extern int fn_82AB15D0();
-extern int fn_82B7F8E0();
+typedef struct OpCode_82B74CD0 {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int control : 13;
+    unsigned int code : 16;
+} OpCode_82B74CD0;
 
+typedef union Register_82B74CD0 {
+    unsigned int word;
 
-unsigned int * fn_82B74CD0(int param_1,int param_2,int param_3,unsigned int *param_4)
+    struct {
+        unsigned int header : 8;
+        unsigned int relativeAddress : 1;
+        unsigned int modifierPresent : 1;
+        unsigned int registerType : 6;
+        unsigned int registerNum : 16;
+    } bits;
+} Register_82B74CD0;
 
+typedef struct Shader_82B74CD0 {
+    int type;
+    char pad04[0x5aa4];
+    unsigned int nextConstant; /* 0x5aa8 */
+} Shader_82B74CD0;
+
+typedef struct CompiledProgram_82B7F8E0 CompiledProgram_82B7F8E0;
+
+typedef struct Converter_82B74CD0 {
+    char pad00[0x10];
+    CompiledProgram_82B7F8E0 *program;
+    char pad14[8];
+    Shader_82B74CD0 *shader;
+} Converter_82B74CD0;
+
+typedef struct Constant_82B74CD0 {
+    char pad00[0x34];
+    float value[4];
+    char pad44[0xc];
+    unsigned int address;
+} Constant_82B74CD0;
+
+typedef struct Operand_82B74CD0 {
+    unsigned int pad00;
+    Register_82B74CD0 token;
+    unsigned int pad08;
+    unsigned int relative;
+} Operand_82B74CD0;
+
+extern int fn_82B7F8E0(CompiledProgram_82B7F8E0 *program, int shaderType, int constant, int component,
+                       float value);
+extern void fn_82AB15D0(void *obj, const char *format, const char *condition, const char *file, int line);
+
+unsigned int *fn_82B74CD0(Converter_82B74CD0 *self, const Constant_82B74CD0 *constant,
+                          const Operand_82B74CD0 *source, unsigned int *out)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  __int64 lVar7;
-  
-  uVar1 = *(unsigned int *)(*(int *)(param_1 + 0x1c) + 0x5aa8);
-  lVar7 = 0x1e - (unsigned __int64)uVar1;
-  *(unsigned int *)(*(int *)(param_1 + 0x1c) + 0x5aa8) = uVar1 + 1;
-  iVar3 = fn_82B7F8E0((double)*(float *)(param_2 + 0x34),*(unsigned int *)(param_1 + 0x10),
-                            **(unsigned int **)(param_1 + 0x1c),lVar7,0);
-  if (iVar3 != 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da8d4,0xffffffff820da3b8,0x22c1);
-  }
-  iVar3 = fn_82B7F8E0((double)*(float *)(param_2 + 0x38),*(unsigned int *)(param_1 + 0x10),
-                            **(unsigned int **)(param_1 + 0x1c),lVar7,1);
-  if (iVar3 != 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da8d4,0xffffffff820da3b8,0x22c7);
-  }
-  iVar3 = fn_82B7F8E0((double)*(float *)(param_2 + 0x3c),*(unsigned int *)(param_1 + 0x10),
-                            **(unsigned int **)(param_1 + 0x1c),lVar7,2);
-  if (iVar3 != 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da8d4,0xffffffff820da3b8,0x22cd);
-  }
-  iVar3 = fn_82B7F8E0((double)*(float *)(param_2 + 0x40),*(unsigned int *)(param_1 + 0x10),
-                            **(unsigned int **)(param_1 + 0x1c),lVar7,3);
-  if (iVar3 != 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da8d4,0xffffffff820da3b8,0x22d3);
-  }
-  *(unsigned short *)((int)param_4 + 2) = 0x40;
-  *param_4 = *param_4 & 0xe000ffff;
-  puVar5 = param_4 + 2;
-  *(short *)((int)param_4 + 6) = (short)*(unsigned int *)(param_3 + 4);
-  uVar1 = param_4[1];
-  uVar2 = *(unsigned int *)(param_3 + 4) & 0x3f0000;
-  param_4[1] = uVar1 & 0xffc0ffff | uVar2;
-  param_4[1] = uVar1 & 0xff00ffff | uVar2 | *(unsigned int *)(param_3 + 4) & 0x800000;
-  if ((*(unsigned int *)(param_3 + 4) & 0x800000) != 0) {
-    *puVar5 = *(unsigned int *)(param_3 + 0xc);
-    puVar5 = param_4 + 3;
-  }
-  *(short *)((int)puVar5 + 2) = (short)*(unsigned int *)(param_2 + 0x50);
-  *puVar5 = *puVar5 & 0xff00ffff | 0x40000;
-  puVar4 = puVar5 + 1;
-  *(short *)((int)puVar5 + 6) = (short)lVar7;
-  *puVar4 = *puVar4 & 0xff00ffff | 0x10000;
-  *(unsigned char *)puVar4 = 1;
-  puVar6 = puVar5 + 2;
-  puVar4 = puVar5 + 3;
-  *(short *)((int)puVar5 + 10) = (short)*(unsigned int *)(param_3 + 4);
-  uVar1 = *puVar6;
-  uVar2 = *(unsigned int *)(param_3 + 4) & 0x3f0000;
-  *puVar6 = uVar1 & 0xffc0ffff | uVar2;
-  *puVar6 = uVar1 & 0xff00ffff | uVar2 | *(unsigned int *)(param_3 + 4) & 0x800000;
-  if ((*(unsigned int *)(param_3 + 4) & 0x800000) != 0) {
-    *puVar4 = *(unsigned int *)(param_3 + 0xc);
-    puVar4 = puVar5 + 4;
-  }
-  return puVar4;
-}
+    const char *file = "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm"
+                       "\\translator\\xltconvert.cpp";
+    const char *condition = "sRet == E_SSM_OK";
+    const char *format = "Assertion failed: %s (%s:%u)";
+    Shader_82B74CD0 *shader = self->shader;
+    int slot = 30 - shader->nextConstant;
 
+    ++shader->nextConstant;
+
+    if (fn_82B7F8E0(self->program, self->shader->type, slot, 0, constant->value[0]) != 0) {
+        fn_82AB15D0(0, format, condition, file, 8897);
+    }
+    if (fn_82B7F8E0(self->program, self->shader->type, slot, 1, constant->value[1]) != 0) {
+        fn_82AB15D0(0, format, condition, file, 8903);
+    }
+    if (fn_82B7F8E0(self->program, self->shader->type, slot, 2, constant->value[2]) != 0) {
+        fn_82AB15D0(0, format, condition, file, 8909);
+    }
+    if (fn_82B7F8E0(self->program, self->shader->type, slot, 3, constant->value[3]) != 0) {
+        fn_82AB15D0(0, format, condition, file, 8915);
+    }
+
+    ((OpCode_82B74CD0 *)out)->code = 64;
+    ((OpCode_82B74CD0 *)out)->control = 0;
+    ++out;
+    ((Register_82B74CD0 *)out)->bits.registerNum = source->token.bits.registerNum;
+    ((Register_82B74CD0 *)out)->bits.registerType = source->token.bits.registerType;
+    ((Register_82B74CD0 *)out)->bits.relativeAddress = source->token.bits.relativeAddress;
+    ((Register_82B74CD0 *)out)->bits.modifierPresent = 0;
+    ++out;
+    if (source->token.bits.relativeAddress) {
+        *out = source->relative;
+        ++out;
+    }
+    ((Register_82B74CD0 *)out)->bits.registerNum = constant->address;
+    ((Register_82B74CD0 *)out)->bits.registerType = 4;
+    ((Register_82B74CD0 *)out)->bits.modifierPresent = 0;
+    ((Register_82B74CD0 *)out)->bits.relativeAddress = 0;
+    ++out;
+    ((Register_82B74CD0 *)out)->bits.registerNum = slot;
+    ((Register_82B74CD0 *)out)->bits.registerType = 1;
+    ((Register_82B74CD0 *)out)->bits.modifierPresent = 0;
+    ((Register_82B74CD0 *)out)->bits.relativeAddress = 0;
+    ((Register_82B74CD0 *)out)->bits.header = 1;
+    ++out;
+    ((Register_82B74CD0 *)out)->bits.registerNum = source->token.bits.registerNum;
+    ((Register_82B74CD0 *)out)->bits.registerType = source->token.bits.registerType;
+    ((Register_82B74CD0 *)out)->bits.relativeAddress = source->token.bits.relativeAddress;
+    ((Register_82B74CD0 *)out)->bits.modifierPresent = 0;
+    ++out;
+    if (source->token.bits.relativeAddress) {
+        *out = source->relative;
+        ++out;
+    }
+    return out;
+}

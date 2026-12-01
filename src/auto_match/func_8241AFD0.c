@@ -1,157 +1,129 @@
-extern unsigned int *auStack_90;
-extern int fn_8235F928();
-extern int fn_8235FA10();
-extern int fn_82526C70();
-extern int fn_82536070();
-extern int fn_82536590();
-extern int fn_82F68B7C();
-extern unsigned int lbl_82196582;
+typedef struct Player_8241AFD0 Player_8241AFD0;
 
+typedef struct Context_8241AFD0 {
+    char pad00[0x730];
+    int ready; /* 0x730 */
+    char pad734[0x7bc - 0x734];
+    unsigned int limit;  /* 0x7bc */
+    unsigned int cutoff; /* 0x7c0 */
+    char pad7c4[0xc0c - 0x7c4];
+    int enabled; /* 0xc0c */
+    char padc10[0xcb8 - 0xc10];
+    int initialized; /* 0xcb8 */
+    char padcbc[0xd90 - 0xcbc];
+    unsigned int timer; /* 0xd90 */
+    char padd94[0xffc - 0xd94];
+    char fallback[0x40]; /* 0xffc */
+    char pad103c[0x10bc - 0x103c];
+    char seven[0x40];        /* 0x10bc */
+    char above[0x40];        /* 0x10fc */
+    char below[0x40];        /* 0x113c */
+    char ten[0x40];          /* 0x117c */
+    char tenAlternate[0x40]; /* 0x11bc */
+    char alternate[0x40];    /* 0x11fc */
+    char regular[0x40];      /* 0x123c */
+    char pad127c[0x2b20 - 0x127c];
+    Player_8241AFD0 *active; /* 0x2b20 */
+} Context_8241AFD0;
 
-void fn_8241AFD0(int *param_1,int param_2,unsigned int param_3,int param_4)
+struct Player_8241AFD0 {
+    Context_8241AFD0 *context;
+    char pad04[0x258 - 4];
+    unsigned int value; /* 0x258 */
+    char pad25c[0x28c - 0x25c];
+    int mode; /* 0x28c */
+};
 
+extern char lbl_82196582[1];
+extern void fn_8235F928(char *, char *, int);
+extern void fn_8235FA10(char *, char *, int);
+extern unsigned char fn_82536590(unsigned int *, int);
+
+void fn_8241AFD0(Player_8241AFD0 *self, int event, unsigned int value, int force)
 {
-  char cVar1;
-  int iVar2;
-  unsigned char *puVar3;
-  char *pcVar4;
-  char *pcVar5;
-  unsigned char auStack_90 [128];
-  
-  if ((param_2 != 9) && (iVar2 = *param_1, *(unsigned int *)(iVar2 + 0x7c0) <= param_3)) {
-    if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-      return;
-    }
-    pcVar4 = (char *)(iVar2 + 0xffc);
-    goto fn_8235FA10;
-  }
-  switch(param_2) {
-  case 1:
-    return;
-  case 2:
-    iVar2 = *param_1;
-    if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-      return;
-    }
-    pcVar4 = "";
-    break;
-  case 3:
-    iVar2 = *param_1;
-    if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-      return;
-    }
-    pcVar4 = "";
-    break;
-  default:
-    iVar2 = *param_1;
-    if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-      return;
-    }
-    if (*(int *)(iVar2 + 0xc0c) == 0) {
-      return;
-    }
-    if (*(int *)(iVar2 + 0xcb8) == 0) {
-      return;
-    }
-    if (*(int *)(iVar2 + 0x730) == 0) {
-      return;
-    }
-    fn_82F68B7C(iVar2 + 0xd90,0);
-    return;
-  case 6:
-    iVar2 = *param_1;
-    if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-      return;
-    }
-    pcVar4 = "";
-    break;
-  case 7:
-    iVar2 = *param_1;
-    if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-      return;
-    }
-    pcVar4 = (char *)(iVar2 + 0x10bc);
-    break;
-  case 8:
-    iVar2 = *param_1;
-    if (*(unsigned int *)(iVar2 + 0x7bc) < (unsigned int)param_1[0x96]) {
-      if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-        return;
-      }
-      puVar3 = (unsigned char *)(iVar2 + 0x10fc);
-    }
-    else {
-      if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-        return;
-      }
-      puVar3 = (unsigned char *)(iVar2 + 0x113c);
-    }
-    goto fn_8235F928;
-  case 9:
-    iVar2 = *param_1;
-    if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-      return;
-    }
-    puVar3 = &lbl_82196582;
-fn_8235F928:
-    fn_82F68B7C(iVar2,puVar3);
-    return;
-  case 10:
-    if ((param_1[0xa3] != 6) && (param_1[0xa3] != 7)) {
-      iVar2 = *param_1;
-      if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-        return;
-      }
-      puVar3 = (unsigned char *)(iVar2 + 0x117c);
-      goto fn_8235F928;
-    }
-    iVar2 = *param_1;
-    if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-      return;
-    }
-    pcVar4 = (char *)(iVar2 + 0x11bc);
-    break;
-  case 0xb:
-  case 0xd:
-    if ((param_1[0xa3] == 6) || (param_1[0xa3] == 7)) {
-      iVar2 = *param_1;
-      if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-        return;
-      }
-      pcVar4 = (char *)(iVar2 + 0x11fc);
-    }
-    else {
-      iVar2 = *param_1;
-      if (param_1 != *(int **)(iVar2 + 0x2b20)) {
-        return;
-      }
-      pcVar4 = (char *)(iVar2 + 0x123c);
-    }
-  }
-fn_8235FA10:
-  if (((*(int *)(iVar2 + 0x2b80) == 0) && (*(int *)(iVar2 + 0x2b84) == 0)) || (param_4 != 0)) {
-    if ((*(int *)(iVar2 + 0xc0c) != 0) && (pcVar5 = pcVar4, *(int *)(iVar2 + 0xcb8) != 0)) {
-      do {
-        cVar1 = *pcVar5;
-        pcVar5 = pcVar5 + 1;
-      } while (cVar1 != '\0');
-      if ((int)pcVar5 - (int)pcVar4 == 1) {
-        if (*(int *)(iVar2 + 0x2b98) == 3) {
-          pcVar4 = (char *)(iVar2 + 0xf7c);
+    Context_8241AFD0 *context;
+    if (event != 9 && value >= self->context->cutoff) {
+        context = self->context;
+        if (self == context->active) {
+            fn_8235FA10((char *)context, context->fallback, force);
         }
-        else if (*(int *)(iVar2 + 0x2b98) == 4) {
-          pcVar4 = (char *)(iVar2 + 0xfbc);
-        }
-        else {
-          pcVar4 = (char *)(iVar2 + 0xf3c);
-        }
-      }
-      fn_82526C70(auStack_90,0x80,0xffffffff821b26d0,iVar2 + 0xebc,pcVar4);
-      fn_82536070(iVar2 + 0xe3c,auStack_90);
-      fn_82536590(iVar2 + 0xd6c,0);
+        return;
     }
-    *(unsigned int *)(iVar2 + 0x2b80) = 1;
-  }
-  return;
+    switch (event) {
+    case 2:
+        context = self->context;
+        if (self == context->active) {
+            fn_8235FA10((char *)context, lbl_82196582, force);
+        }
+        break;
+    case 3:
+        context = self->context;
+        if (self == context->active) {
+            fn_8235FA10((char *)context, lbl_82196582, force);
+        }
+        break;
+    case 6:
+        context = self->context;
+        if (self == context->active) {
+            fn_8235FA10((char *)context, lbl_82196582, force);
+        }
+        break;
+    case 7:
+        context = self->context;
+        if (self == context->active) {
+            fn_8235FA10((char *)context, context->seven, force);
+        }
+        break;
+    case 8:
+        context = self->context;
+        if (self->value > context->limit) {
+            if (self == context->active) {
+                fn_8235F928((char *)context, context->above, force);
+            }
+        } else if (self == context->active) {
+            fn_8235F928((char *)context, context->below, force);
+        }
+        break;
+    case 9:
+        context = self->context;
+        if (self == context->active) {
+            fn_8235F928((char *)context, lbl_82196582, force);
+        }
+        break;
+    case 10:
+        if (self->mode == 6 || self->mode == 7) {
+            context = self->context;
+            if (self == context->active) {
+                fn_8235FA10((char *)context, context->tenAlternate, force);
+            }
+        } else {
+            context = self->context;
+            if (self == context->active) {
+                fn_8235F928((char *)context, context->ten, force);
+            }
+        }
+        break;
+    case 11:
+    case 13:
+        if (self->mode == 6 || self->mode == 7) {
+            context = self->context;
+            if (self == context->active) {
+                fn_8235FA10((char *)context, context->alternate, force);
+            }
+        } else {
+            context = self->context;
+            if (self == context->active) {
+                fn_8235FA10((char *)context, context->regular, force);
+            }
+        }
+        break;
+    default:
+        context = self->context;
+        if (self == context->active && context->enabled && context->initialized && context->ready) {
+            fn_82536590(&context->timer, 0);
+        }
+        break;
+    case 1:
+        return;
+    }
 }
-

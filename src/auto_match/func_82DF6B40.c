@@ -1,20 +1,31 @@
-extern int fn_82CE4040();
-extern int fn_82CE5410();
-extern int fn_82DB9F80();
-extern unsigned int stack0x0000001c;
-extern unsigned int uStack0000001c;
+typedef struct Entity_82DF6B40 Entity_82DF6B40;
 
+typedef struct EntityArray_82DF6B40 {
+    Entity_82DF6B40 **data;        /* 0x00 */
+    int size;                      /* 0x04 */
+    unsigned int capacityAndFlags; /* 0x08 */
+} EntityArray_82DF6B40;
 
-void fn_82DF6B40(__int64 param_1,unsigned __int64 param_2)
+typedef struct ChainInstance_82DF6B40 {
+    char pad0[0x38];
+    EntityArray_82DF6B40 m_chainedEntities; /* 0x38 */
+} ChainInstance_82DF6B40;
 
+typedef struct MemoryRouter_82DF6B40 {
+    char pad0[0x10];
+    int heap; /* 0x10 */
+} MemoryRouter_82DF6B40;
+
+extern MemoryRouter_82DF6B40 *fn_82CE5410(void);
+extern void fn_82DB9F80(EntityArray_82DF6B40 *array, int heap, int index, int numToRemove,
+                        Entity_82DF6B40 **items, int numToInsert);
+extern void fn_82CE4040(Entity_82DF6B40 *entity);
+
+void fn_82DF6B40(ChainInstance_82DF6B40 *chain, Entity_82DF6B40 *entity)
 {
-  int iVar1;
-  unsigned int uStack0000001c;
-  
-  uStack0000001c = (unsigned int)param_2;
-  iVar1 = fn_82CE5410();
-  fn_82DB9F80(param_1 + 0x38,*(unsigned int *)(iVar1 + 0x10),0,0,&stack0x0000001c,1);
-  fn_82CE4040(param_2);
-  return;
+    Entity_82DF6B40 *originalEntity;
+    MemoryRouter_82DF6B40 *router = fn_82CE5410();
+    originalEntity = entity;
+    fn_82DB9F80(&chain->m_chainedEntities, router->heap, 0, 0, &entity, 1);
+    fn_82CE4040(originalEntity);
 }
-

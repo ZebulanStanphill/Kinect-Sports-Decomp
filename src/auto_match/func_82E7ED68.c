@@ -1,54 +1,48 @@
-extern int fn_82E7EC68();
-extern int fn_82E7ECB8();
-extern unsigned int uStack_10;
+typedef struct PropVariant_82E7ED68 {
+    unsigned short vt;
+    unsigned short reserved[3];
 
+    union {
+        void *pointer;
 
-unsigned __int64 fn_82E7ED68(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int *param_3)
+        struct {
+            unsigned int count;
+            char *elems;
+        } ca;
+    } u; /* 0x8 */
+} PropVariant_82E7ED68;
 
+int fn_82E7EC68(const PropVariant_82E7ED68 *pv, unsigned int *count);
+int fn_82E7ECB8(const PropVariant_82E7ED68 *pv, unsigned int *size);
+
+int fn_82E7ED68(const PropVariant_82E7ED68 *pv, unsigned int index, void **out)
 {
-  unsigned short uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned short *puVar4;
-  unsigned int uStack_10;
-  int aiStack_c;
-  
-  uStack_10 = 0;
-  aiStack_c = 0;
-  uVar2 = 0;
-  if (param_3 == (unsigned int *)0x0) {
-    return 0xffffffff80004003;
-  }
-  puVar4 = (unsigned short *)param_1;
-  if ((*puVar4 & 0x1000) == 0) {
-    if ((param_2 & 0xffffffff) == 0) {
-      uVar1 = *puVar4 & 0xfff;
-      if ((uVar1 == 0xc) || (uVar1 == 0x48)) {
-        puVar4 = *(unsigned short **)(puVar4 + 4);
-      }
-      else {
-        puVar4 = puVar4 + 4;
-      }
-LAB_82e7ee28:
-      *param_3 = puVar4;
-      return uVar2;
+    unsigned int count = 0;
+    unsigned int size = 0;
+    int hr = 0;
+    void *p;
+    if (out == 0)
+        return 0x80004003;
+    if (!(pv->vt & 0x1000)) {
+        int vt;
+        if (index != 0)
+            return 0x80070057;
+        vt = pv->vt & 0xfff;
+        if (vt == 0xc || vt == 0x48)
+            p = pv->u.pointer;
+        else
+            p = (void *)&pv->u;
+    } else {
+        hr = fn_82E7EC68(pv, &count);
+        if (hr < 0)
+            return hr;
+        if (count <= index)
+            return 0x80070057;
+        hr = fn_82E7ECB8(pv, &size);
+        if (hr < 0)
+            return hr;
+        p = pv->u.ca.elems + size * index;
     }
-  }
-  else {
-    uVar2 = fn_82E7EC68(param_1,&uStack_10);
-    iVar3 = (int)param_2;
-    if ((int)uVar2 < 0) {
-      return uVar2;
-    }
-    if ((param_2 & 0xffffffff) < (unsigned __int64)uStack_10) {
-      uVar2 = fn_82E7ECB8(param_1,&aiStack_c);
-      if ((int)uVar2 < 0) {
-        return uVar2;
-      }
-      puVar4 = (unsigned short *)(aiStack_c * iVar3 + *(int *)((int)param_1 + 0xc));
-      goto LAB_82e7ee28;
-    }
-  }
-  return 0xffffffff80070057;
+    *out = p;
+    return hr;
 }
-

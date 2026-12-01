@@ -1,28 +1,23 @@
-extern unsigned int *auStack_1c;
-extern int fn_82E7ECB8();
-extern int fn_82E7ED68();
-extern int fn_82F68CC0();
-extern unsigned int uStack_20;
+typedef struct PropVariant_82E7F868 PropVariant_82E7F868;
 
+int fn_82E7ED68(const PropVariant_82E7F868 *pv, unsigned int index, void **out);
+int fn_82E7ECB8(const PropVariant_82E7F868 *pv, unsigned int *size);
+void *memcpy(void *dst, const void *src, unsigned int n);
 
-__int64 fn_82E7F868(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+int fn_82E7F868(const PropVariant_82E7F868 *pv, unsigned int index, const void *src)
 {
-  __int64 lVar1;
-  unsigned int uStack_20;
-  unsigned int auStack_1c [3];
-  
-  auStack_1c[0] = 0;
-  uStack_20 = 0;
-  if ((param_3 & 0xffffffff) == 0) {
-    lVar1 = -0x7fffbffd;
-  }
-  else {
-    lVar1 = fn_82E7ED68(param_1,param_2,auStack_1c,param_3);
-    if ((-1 < lVar1) && (lVar1 = fn_82E7ECB8(param_1,&uStack_20), -1 < lVar1)) {
-      fn_82F68CC0(auStack_1c[0],param_3,uStack_20);
+    void *data = 0;
+    unsigned int size = 0;
+    int hr;
+    if (src == 0) {
+        hr = 0x80004003;
+    } else {
+        hr = fn_82E7ED68(pv, index, &data);
+        if (hr >= 0) {
+            hr = fn_82E7ECB8(pv, &size);
+            if (hr >= 0)
+                memcpy(data, src, size);
+        }
     }
-  }
-  return lVar1;
+    return hr;
 }
-
