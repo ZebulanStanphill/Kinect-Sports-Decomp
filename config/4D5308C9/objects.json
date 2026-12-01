@@ -11103,10 +11103,16 @@
         ]
       },
       "auto_match/func_82266628.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/QVMXReserve"
+        ],
+        "ltcg_units": [],
+        "pool_aliases": {
+          "lbl_831CF2C0": "lbl_831CEF7C+0x344"
+        },
+        "ltcg_pool": true
       },
       "auto_match/func_82266990.c": {
         "status": "NonMatching",
@@ -278862,7 +278868,7 @@
         ]
       },
       "auto_match/func_82F6D6A0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
