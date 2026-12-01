@@ -1,92 +1,119 @@
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_cc;
-extern int fn_8267B890();
-extern int fn_8267BED0();
-extern int fn_8267C498();
-extern int fn_826EB5F0();
-extern int fn_826EE248();
-extern int fn_826EE368();
-extern int fn_826EEFE8();
-extern int fn_8275FD10();
-extern int fn_82760648();
-extern int fn_82760B00();
-extern int fn_827629D8();
-extern int fn_82783F98();
-extern int fn_827840E8();
-extern int fn_827842B8();
-extern unsigned int lbl_82002C28;
-extern unsigned int lbl_8200571C;
-extern float lbl_82021534;
-extern unsigned int lbl_831E7E64;
-extern unsigned int uStack_d0;
+typedef struct Iter_82763388 {
+    unsigned char pad[0x20];
+    unsigned char state; /* 0x20 */
+    unsigned char rest[0x4f];
+} Iter_82763388;
 
+typedef struct Style_82763388 {
+    char pad0[0x10];
+    float width;          /* 0x10 */
+    unsigned int flags14; /* 0x14 */
+    char pad18[4];
+    unsigned int flags1c; /* 0x1c */
+} Style_82763388;
 
-void fn_82763388(double param_1,unsigned __int64 param_2,int *param_3,unsigned __int64 param_4,int param_5)
+typedef struct Shape_82763388 Shape_82763388;
 
+typedef struct ShapeVtbl_82763388 {
+    void *slots[9];
+    void *(*GetFill)(Shape_82763388 *self, int *count); /* 0x24 */
+} ShapeVtbl_82763388;
+
+struct Shape_82763388 {
+    ShapeVtbl_82763388 *vtbl; /* 0x00 */
+    float position[7];        /* 0x04 */
+    void *mesh;               /* 0x20 */
+    unsigned char flags;      /* 0x24 */
+};
+
+typedef struct Tessellator_82763388 {
+    char pad0[8];
+    unsigned char path[0x3ac]; /* 0x08 */
+} Tessellator_82763388;
+
+extern void *lbl_831E7E64;
+extern const float lbl_82021534;
+extern void *fn_8267B890(void *heap, unsigned int size, int flags);
+extern Tessellator_82763388 *fn_826EEFE8(void *memory, void *heap);
+extern void *fn_8267BED0(void *owner, int size, int *id);
+extern void *fn_826EE248(void *memory, float scale, float width, int closed, int unused);
+extern void fn_827842B8(unsigned char *path);
+extern void fn_82783F98(unsigned char *path, float width);
+extern void fn_826EB5F0(void *mesh, const float *position, float time);
+extern void fn_82760648(Iter_82763388 *it, Shape_82763388 *shape);
+extern void fn_827840E8(unsigned char *path, float tolerance);
+extern void fn_826EE368(void *mesh, unsigned char *path, void *fill, int count, int unused,
+                        Style_82763388 *style);
+extern void fn_8275FD10(Iter_82763388 *it);
+extern void fn_82760B00(Iter_82763388 *it);
+extern void fn_827629D8(Iter_82763388 *it, unsigned char *path);
+extern void fn_8267C498(Tessellator_82763388 *object);
+
+static __forceinline unsigned char HasOutline(Style_82763388 *style)
 {
-  unsigned __int64 uVar1;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar2;
-  double dVar5;
-  double dVar6;
-  unsigned int uStack_d0;
-  unsigned int auStack_cc [3];
-  unsigned char auStack_c0 [32];
-  char cStack_a0;
-  
-  if (param_3[8] == 0) {
-    uVar1 = fn_8267B890(lbl_831E7E64,0x3b4,0);
-    if ((uVar1 & 0xffffffff) == 0) {
-      iVar3 = 0;
-    }
-    else {
-      iVar3 = fn_826EEFE8(uVar1,lbl_831E7E64);
-    }
-    auStack_cc[0] = 0x83;
-    dVar6 = (double)(float)((double)lbl_8200571C / param_1);
-    dVar5 = (double)((float)((double)*(float *)(param_5 + 0x10) * dVar6) * lbl_82021534);
-    iVar4 = fn_8267BED0(param_3,0x70,auStack_cc);
-    if (iVar4 == 0) {
-      iVar4 = 0;
-    }
-    else {
-      iVar4 = fn_826EE248(dVar6,dVar5);
-    }
-    param_3[8] = iVar4;
-    iVar4 = iVar3 + 8;
-    fn_827842B8(iVar4);
-    fn_82783F98(dVar5,iVar4);
-    *(unsigned char *)(iVar3 + 0x4c) = *(unsigned char *)(param_3 + 9) >> 3 & 1;
-    if ((*(unsigned char *)(param_3 + 9) & 0x10) != 0) {
-      fn_826EB5F0(param_2,param_3[8],param_3 + 1);
-    }
-    fn_82760648(auStack_c0,param_3);
-    uStack_d0 = 0;
-    uVar2 = (**(int (***)())(*param_3 + 0x24))(param_3,&uStack_d0);
-    dVar6 = (double)lbl_82002C28;
-    while (cStack_a0 != '\x01') {
-      if (cStack_a0 == '\x02') {
-        fn_827840E8((double)(float)(dVar5 * dVar6),iVar4);
-        fn_826EE368(param_3[8],iVar4,uVar2,uStack_d0,0,param_5);
-        fn_827842B8(iVar4);
-        if (cStack_a0 != '\x01') {
-          if (cStack_a0 == '\x02') {
-            fn_8275FD10();
-          }
-          else {
-            fn_82760B00(auStack_c0);
-          }
-        }
-      }
-      else {
-        fn_827629D8(auStack_c0,iVar4);
-      }
-    }
-    fn_827840E8((double)(float)(dVar5 * dVar6),iVar4);
-    fn_826EE368(param_3[8],iVar4,uVar2,uStack_d0,0,param_5);
-    fn_8267C498(iVar3);
-  }
-  return;
+    return (style->flags14 & 0x10) && (style->flags1c & 0x100);
 }
 
+static __forceinline void Advance(Iter_82763388 *it)
+{
+    if (it->state != 1) {
+        if (it->state == 2) {
+            fn_8275FD10(it);
+        } else {
+            fn_82760B00(it);
+        }
+    }
+}
+
+void fn_82763388(Shape_82763388 *self, float scale, Style_82763388 *style, float time)
+{
+    unsigned char closed;
+    void *memory;
+    Tessellator_82763388 *tessellator;
+    int id;
+    float unitScale;
+    float width;
+    unsigned char *path;
+    Iter_82763388 it;
+    int count;
+    void *fill;
+
+    if (self->mesh != 0) {
+        return;
+    }
+    closed = HasOutline(style) && ((unsigned char)((style->flags1c >> 9) & 1) || !(self->flags & 1));
+    memory = fn_8267B890(lbl_831E7E64, 0x3b4, 0);
+    if (memory != 0) {
+        tessellator = fn_826EEFE8(memory, lbl_831E7E64);
+    } else {
+        tessellator = 0;
+    }
+    id = 0x83;
+    unitScale = 20.0f / scale;
+    width = (style->width * unitScale) * lbl_82021534;
+    memory = fn_8267BED0(self, 0x70, &id);
+    self->mesh = memory != 0 ? fn_826EE248(memory, unitScale, width, !closed, 0) : 0;
+    path = tessellator->path;
+    fn_827842B8(path);
+    fn_82783F98(path, width);
+    path[0x44] = (self->flags >> 3) & 1;
+    if (self->flags & 0x10) {
+        fn_826EB5F0(self->mesh, self->position, time);
+    }
+    fn_82760648(&it, self);
+    count = 0;
+    fill = self->vtbl->GetFill(self, &count);
+    while (it.state != 1) {
+        if (it.state == 2) {
+            fn_827840E8(path, width * 0.25f);
+            fn_826EE368(self->mesh, path, fill, count, 0, style);
+            fn_827842B8(path);
+            Advance(&it);
+        } else {
+            fn_827629D8(&it, path);
+        }
+    }
+    fn_827840E8(path, width * 0.25f);
+    fn_826EE368(self->mesh, path, fill, count, 0, style);
+    fn_8267C498(tessellator);
+}

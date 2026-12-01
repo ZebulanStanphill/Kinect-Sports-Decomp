@@ -1,83 +1,131 @@
-extern int fn_82B6EA60();
+/* IL tokens; the first bit-field is the most significant one on this target. */
+typedef struct OpCode_82B72FC8 {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int secModifierPresent : 1;
+    unsigned int control : 12;
+    unsigned int code : 16;
+} OpCode_82B72FC8;
 
+typedef struct Register_82B72FC8 {
+    unsigned int header : 8;
+    unsigned int relativeAddress : 1;
+    unsigned int modifierPresent : 1;
+    unsigned int registerType : 6;
+    unsigned int registerNum : 16;
+} Register_82B72FC8;
 
-unsigned int * fn_82B72FC8(unsigned __int64 param_1,int param_2,unsigned int *param_3)
+typedef struct DestinationModifier_82B72FC8 {
+    unsigned int reserved : 19;
+    unsigned int shiftScale : 4;
+    unsigned int clamp : 1;
+    unsigned int maskW : 2;
+    unsigned int maskZ : 2;
+    unsigned int maskY : 2;
+    unsigned int maskX : 2;
+} DestinationModifier_82B72FC8;
 
+typedef struct Instruction_82B72FC8 {
+    unsigned int opcode;              /* 0x00 */
+    Register_82B72FC8 destination;    /* 0x04 */
+    unsigned int destinationModifier; /* 0x08 */
+    unsigned int destinationRelative; /* 0x0C */
+    Register_82B72FC8 source[2];      /* 0x10 */
+    unsigned int pad18;
+    unsigned int sourceModifier[2]; /* 0x1C */
+    unsigned int pad24;
+    unsigned int sourceRelative[2]; /* 0x28 */
+} Instruction_82B72FC8;
+
+extern unsigned int fn_82B6EA60(void *context);
+
+unsigned int *fn_82B72FC8(void *context, Instruction_82B72FC8 *instruction, unsigned int *out)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned short uVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  
-  uVar4 = fn_82B6EA60();
-  *(unsigned short *)((int)param_3 + 2) = 0x3c;
-  *param_3 = *param_3 & 0xe000ffff;
-  *(unsigned short *)((int)param_3 + 6) = uVar4;
-  puVar5 = param_3 + 2;
-  param_3[1] = param_3[1] & 0xff00ffff | 0x40000;
-  *(short *)((int)param_3 + 10) = (short)*(unsigned int *)(param_2 + 0x10);
-  uVar1 = *puVar5;
-  uVar2 = *(unsigned int *)(param_2 + 0x10) & 0x3f0000;
-  *puVar5 = uVar1 & 0xffc0ffff | uVar2;
-  uVar3 = *(unsigned int *)(param_2 + 0x10) & 0x800000;
-  *puVar5 = uVar1 & 0xff40ffff | uVar2 | uVar3;
-  *puVar5 = uVar1 & 0xff00ffff | uVar2 | uVar3 | *(unsigned int *)(param_2 + 0x10) & 0x400000;
-  puVar5 = param_3 + 3;
-  if ((*(unsigned int *)(param_2 + 0x10) & 0x400000) != 0) {
-    *puVar5 = *(unsigned int *)(param_2 + 0x1c);
-    puVar5 = param_3 + 4;
-  }
-  if ((*(unsigned int *)(param_2 + 0x10) & 0x800000) != 0) {
-    *puVar5 = *(unsigned int *)(param_2 + 0x28);
-    puVar5 = puVar5 + 1;
-  }
-  *(unsigned short *)((int)puVar5 + 2) = 0x49;
-  *puVar5 = *puVar5 & 0xe000ffff;
-  *(unsigned short *)((int)puVar5 + 6) = uVar4;
-  puVar5[1] = puVar5[1] & 0xff00ffff | 0x440000;
-  puVar5[2] = puVar5[2] & 0xffffe000 | 0x40;
-  *(unsigned short *)((int)puVar5 + 0xe) = uVar4;
-  puVar5[3] = puVar5[3] & 0xff00ffff | 0x40000;
-  puVar6 = puVar5 + 4;
-  *(short *)((int)puVar5 + 0x12) = (short)*(unsigned int *)(param_2 + 0x14);
-  uVar1 = *puVar6;
-  uVar2 = *(unsigned int *)(param_2 + 0x14) & 0x3f0000;
-  *puVar6 = uVar1 & 0xffc0ffff | uVar2;
-  uVar3 = *(unsigned int *)(param_2 + 0x14) & 0x800000;
-  *puVar6 = uVar1 & 0xff40ffff | uVar2 | uVar3;
-  *puVar6 = uVar1 & 0xff00ffff | uVar2 | uVar3 | *(unsigned int *)(param_2 + 0x14) & 0x400000;
-  puVar6 = puVar5 + 5;
-  if ((*(unsigned int *)(param_2 + 0x14) & 0x400000) != 0) {
-    *puVar6 = *(unsigned int *)(param_2 + 0x20);
-    puVar6 = puVar5 + 6;
-  }
-  if ((*(unsigned int *)(param_2 + 0x14) & 0x800000) != 0) {
-    *puVar6 = *(unsigned int *)(param_2 + 0x2c);
-    puVar6 = puVar6 + 1;
-  }
-  *(unsigned short *)((int)puVar6 + 2) = 0x2d;
-  *puVar6 = *puVar6 & 0xe000ffff;
-  puVar5 = puVar6 + 1;
-  *(short *)((int)puVar6 + 6) = (short)*(unsigned int *)(param_2 + 4);
-  uVar1 = *puVar5;
-  uVar2 = *(unsigned int *)(param_2 + 4) & 0x3f0000;
-  *puVar5 = uVar1 & 0xffc0ffff | uVar2;
-  uVar3 = *(unsigned int *)(param_2 + 4) & 0x800000;
-  *puVar5 = uVar1 & 0xff40ffff | uVar2 | uVar3;
-  *puVar5 = uVar1 & 0xff00ffff | uVar2 | uVar3 | *(unsigned int *)(param_2 + 4) & 0x400000;
-  puVar5 = puVar6 + 2;
-  if ((*(unsigned int *)(param_2 + 4) & 0x400000) != 0) {
-    *puVar5 = *(unsigned int *)(param_2 + 8);
-    puVar5 = puVar6 + 3;
-  }
-  if ((*(unsigned int *)(param_2 + 4) & 0x800000) != 0) {
-    *puVar5 = *(unsigned int *)(param_2 + 0xc);
-    puVar5 = puVar5 + 1;
-  }
-  *(unsigned short *)((int)puVar5 + 2) = uVar4;
-  *puVar5 = *puVar5 & 0xff00ffff | 0x40000;
-  return puVar5 + 1;
-}
+    unsigned short temp;
+    Register_82B72FC8 *destination;
 
+    temp = fn_82B6EA60(context);
+
+    ((OpCode_82B72FC8 *)out)->code = 0x3c;
+    ((OpCode_82B72FC8 *)out)->control = 0;
+    ((OpCode_82B72FC8 *)out)->secModifierPresent = 0;
+    out++;
+    ((Register_82B72FC8 *)out)->registerNum = temp;
+    ((Register_82B72FC8 *)out)->registerType = 4;
+    ((Register_82B72FC8 *)out)->modifierPresent = 0;
+    ((Register_82B72FC8 *)out)->relativeAddress = 0;
+    out++;
+    ((Register_82B72FC8 *)out)->registerNum = instruction->source[0].registerNum;
+    ((Register_82B72FC8 *)out)->registerType = instruction->source[0].registerType;
+    ((Register_82B72FC8 *)out)->relativeAddress = instruction->source[0].relativeAddress;
+    ((Register_82B72FC8 *)out)->modifierPresent = instruction->source[0].modifierPresent;
+    out++;
+    if (instruction->source[0].modifierPresent) {
+        *out = instruction->sourceModifier[0];
+        out++;
+    }
+    if (instruction->source[0].relativeAddress) {
+        *out = instruction->sourceRelative[0];
+        out++;
+    }
+
+    ((OpCode_82B72FC8 *)out)->code = 0x49;
+    ((OpCode_82B72FC8 *)out)->control = 0;
+    ((OpCode_82B72FC8 *)out)->secModifierPresent = 0;
+    out++;
+    ((Register_82B72FC8 *)out)->registerNum = temp;
+    ((Register_82B72FC8 *)out)->registerType = 4;
+    ((Register_82B72FC8 *)out)->modifierPresent = 1;
+    ((Register_82B72FC8 *)out)->relativeAddress = 0;
+    out++;
+    ((DestinationModifier_82B72FC8 *)out)->maskX = 0;
+    ((DestinationModifier_82B72FC8 *)out)->maskY = 0;
+    ((DestinationModifier_82B72FC8 *)out)->maskZ = 0;
+    ((DestinationModifier_82B72FC8 *)out)->maskW = 1;
+    ((DestinationModifier_82B72FC8 *)out)->clamp = 0;
+    ((DestinationModifier_82B72FC8 *)out)->shiftScale = 0;
+    out++;
+    ((Register_82B72FC8 *)out)->registerNum = temp;
+    ((Register_82B72FC8 *)out)->registerType = 4;
+    ((Register_82B72FC8 *)out)->modifierPresent = 0;
+    ((Register_82B72FC8 *)out)->relativeAddress = 0;
+    out++;
+    ((Register_82B72FC8 *)out)->registerNum = instruction->source[1].registerNum;
+    ((Register_82B72FC8 *)out)->registerType = instruction->source[1].registerType;
+    ((Register_82B72FC8 *)out)->relativeAddress = instruction->source[1].relativeAddress;
+    ((Register_82B72FC8 *)out)->modifierPresent = instruction->source[1].modifierPresent;
+    out++;
+    if (instruction->source[1].modifierPresent) {
+        *out = instruction->sourceModifier[1];
+        out++;
+    }
+    if (instruction->source[1].relativeAddress) {
+        *out = instruction->sourceRelative[1];
+        out++;
+    }
+
+    ((OpCode_82B72FC8 *)out)->code = 0x2d;
+    ((OpCode_82B72FC8 *)out)->control = 0;
+    ((OpCode_82B72FC8 *)out)->secModifierPresent = 0;
+    out++;
+    destination = &instruction->destination;
+    ((Register_82B72FC8 *)out)->registerNum = destination->registerNum;
+    ((Register_82B72FC8 *)out)->registerType = destination->registerType;
+    ((Register_82B72FC8 *)out)->relativeAddress = destination->relativeAddress;
+    ((Register_82B72FC8 *)out)->modifierPresent = destination->modifierPresent;
+    out++;
+    if (destination->modifierPresent) {
+        *out = instruction->destinationModifier;
+        out++;
+    }
+    if (destination->relativeAddress) {
+        *out = instruction->destinationRelative;
+        out++;
+    }
+    ((Register_82B72FC8 *)out)->registerNum = temp;
+    ((Register_82B72FC8 *)out)->registerType = 4;
+    ((Register_82B72FC8 *)out)->relativeAddress = 0;
+    ((Register_82B72FC8 *)out)->modifierPresent = 0;
+    out++;
+    return out;
+}

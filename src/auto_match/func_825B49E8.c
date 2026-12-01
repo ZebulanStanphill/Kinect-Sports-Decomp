@@ -1,66 +1,72 @@
-extern int fn_825B47E8();
-extern int fn_8280A620();
-extern int fn_828114A8();
+typedef struct Block_825B49E8 Block_825B49E8;
 
+struct Block_825B49E8 {
+    Block_825B49E8 *prev; /* 0x00 */
+    Block_825B49E8 *next; /* 0x04 */
+};
 
-unsigned __int64 fn_825B49E8(unsigned int *param_1,unsigned __int64 param_2)
+typedef struct Level_825B49E8 {
+    int count;             /* 0x00 */
+    Block_825B49E8 *head;  /* 0x04 */
+    unsigned char *bitmap; /* 0x08 */
+} Level_825B49E8;
 
+typedef struct BuddyHeap_825B49E8 {
+    unsigned int levelCount; /* 0x00 */
+    char pad4[8];
+    char *base;        /* 0x0C */
+    unsigned int used; /* 0x10 */
+    char pad14[4];
+    int allocations;        /* 0x18 */
+    Level_825B49E8 *levels; /* 0x1C */
+} BuddyHeap_825B49E8;
+
+extern unsigned int fn_8280A620(unsigned int size);
+extern void fn_828114A8(unsigned char *bits, unsigned int index);
+extern void fn_825B47E8(Level_825B49E8 *level, Block_825B49E8 *block);
+
+Block_825B49E8 *fn_825B49E8(BuddyHeap_825B49E8 *self, unsigned int size)
 {
-  unsigned int *puVar1;
-  int *piVar2;
-  unsigned int uVar4;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  
-  param_1[6] = param_1[6] + 1;
-  uVar4 = fn_8280A620(param_2);
-  if (uVar4 < 0x1000) {
-    uVar4 = 0x1000;
-  }
-  uVar7 = 0x1f - LZCOUNT(uVar4 >> 0xc);
-  uVar5 = uVar7;
-  if ((uVar7 & 0xffffffff) < (unsigned __int64)*param_1) {
-    lVar6 = uVar7 * 0xc;
-    do {
-      if (*(int *)((int)lVar6 + param_1[7] + 4) != 0) break;
-      uVar5 = uVar5 + 1;
-      lVar6 = lVar6 + 0xc;
-    } while ((uVar5 & 0xffffffff) < (unsigned __int64)*param_1);
-  }
-  if ((uVar5 & 0xffffffff) < (unsigned __int64)*param_1) {
-    lVar6 = uVar5 * 0xc;
-    piVar2 = (int *)((int)lVar6 + param_1[7]);
-    uVar3 = (unsigned __int64)(unsigned int)piVar2[1];
-    puVar1 = *(unsigned int **)(piVar2[1] + 4);
-    piVar2[1] = (int)puVar1;
-    if (puVar1 != (unsigned int *)0x0) {
-      *puVar1 = 0;
-    }
-    *piVar2 = *piVar2 + -1;
-    uVar10 = (unsigned __int64)(unsigned int)(0x1000 << ((unsigned int)uVar5 & 0x3f));
-    uVar9 = (uVar3 - param_1[3] & 0xffffffff) / uVar10;
-    if ((uVar7 & 0xffffffff) < (uVar5 & 0xffffffff)) {
-      lVar8 = uVar5 - uVar7;
-      do {
-        fn_828114A8(*(unsigned int *)((int)lVar6 + param_1[7] + 8),uVar9);
-        uVar10 = uVar10 >> 1;
-        uVar9 = (uVar9 & 0x7fffffff) << 1;
-        fn_825B47E8(lVar6 + (unsigned __int64)param_1[7] + -0xc,uVar3 + uVar10);
-        lVar8 = lVar8 + -1;
-        lVar6 = lVar6 + -0xc;
-      } while (lVar8 != 0);
-    }
-    fn_828114A8(*(unsigned int *)((int)uVar7 * 0xc + param_1[7] + 8),uVar9);
-    param_1[4] = param_1[4] + uVar4;
-  }
-  else {
-    uVar3 = 0;
-  }
-  return uVar3;
-}
+    unsigned int rounded;
+    unsigned int level;
+    unsigned int i;
+    unsigned int index;
+    Level_825B49E8 *found;
+    Block_825B49E8 *block;
+    Block_825B49E8 *next;
 
+    self->allocations++;
+    rounded = fn_8280A620(size);
+    if (rounded < 0x1000) {
+        rounded = 0x1000;
+    }
+    level = 31 - _CountLeadingZeros(rounded >> 12);
+    for (i = level; i < self->levelCount; i++) {
+        if (self->levels[i].head != 0) {
+            break;
+        }
+    }
+    if (i >= self->levelCount) {
+        return 0;
+    }
+    found = &self->levels[i];
+    block = found->head;
+    next = block->next;
+    found->head = next;
+    if (next != 0) {
+        next->prev = 0;
+    }
+    found->count--;
+    /* The original reuses the parameter for the size of the split block. */
+    size = 0x1000 << i;
+    index = (unsigned int)((char *)block - self->base) / size;
+    for (; i > level; i--) {
+        fn_828114A8(self->levels[i].bitmap, index);
+        size >>= 1;
+        index <<= 1;
+        fn_825B47E8(&self->levels[i - 1], (Block_825B49E8 *)((char *)block + size));
+    }
+    fn_828114A8(self->levels[level].bitmap, index);
+    self->used += rounded;
+    return block;
+}

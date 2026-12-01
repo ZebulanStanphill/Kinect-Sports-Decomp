@@ -1,68 +1,86 @@
-extern int fn_8268CC00();
-extern unsigned int lbl_8200E82C;
-extern unsigned int lbl_821AAD20;
+typedef struct Matrix_8270E3B0 {
+    float m[6];
+} Matrix_8270E3B0;
 
+typedef struct Rect_8270E3B0 {
+    int left;
+    int top;
+    int right;
+    int bottom;
+} Rect_8270E3B0;
 
-unsigned int *
-fn_8270E3B0(double param_1,unsigned int *param_2,unsigned int *param_3,unsigned int *param_4,
-             unsigned int *param_5,unsigned __int64 param_6,unsigned int *param_7)
+typedef struct Color_8270E3B0 {
+    float r;
+    float g;
+    float b;
+    float a;
+} Color_8270E3B0;
 
+typedef struct Object_8270E3B0 {
+    void *vtbl;                   /* 0x000 */
+    int refCount;                 /* 0x004 */
+    Rect_8270E3B0 bounds;         /* 0x008 */
+    Matrix_8270E3B0 matrix;       /* 0x018 */
+    Matrix_8270E3B0 parentMatrix; /* 0x030 */
+    float alpha;                  /* 0x048 */
+    Color_8270E3B0 color;         /* 0x04c */
+    unsigned char dirty;          /* 0x05c */
+    Color_8270E3B0 extra;         /* 0x060 */
+    Matrix_8270E3B0 worldMatrix;  /* 0x070 */
+    Matrix_8270E3B0 stack[9];     /* 0x088 */
+    int unk160;                   /* 0x160 */
+    int unk164;                   /* 0x164 */
+    int unk168;                   /* 0x168 */
+} Object_8270E3B0;
+
+extern char lbl_8200E82C[];
+extern void fn_8268CC00(Matrix_8270E3B0 *m);
+
+static __forceinline void CopyMatrix(Matrix_8270E3B0 *dst, const Matrix_8270E3B0 *src)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  __int64 lVar5;
-  
-  param_2[1] = 1;
-  *param_2 = &lbl_8200E82C;
-  fn_8268CC00(param_2 + 6);
-  fn_8268CC00(param_2 + 0xc);
-  uVar1 = lbl_821AAD20;
-  param_2[0x13] = lbl_821AAD20;
-  param_2[0x14] = uVar1;
-  param_2[0x15] = uVar1;
-  param_2[0x16] = uVar1;
-  param_2[0x18] = uVar1;
-  param_2[0x19] = uVar1;
-  param_2[0x1a] = uVar1;
-  param_2[0x1b] = uVar1;
-  fn_8268CC00(param_2 + 0x1c);
-  puVar4 = param_2 + 0x22;
-  lVar5 = 8;
-  do {
-    fn_8268CC00(puVar4);
-    lVar5 = lVar5 + -1;
-    puVar4 = puVar4 + 6;
-  } while (-1 < lVar5);
-  param_2[0x58] = 0;
-  param_2[0x59] = 0;
-  param_2[0x5a] = 0;
-  param_2[2] = *param_3;
-  param_2[3] = param_3[1];
-  param_2[4] = param_3[2];
-  param_2[5] = param_3[3];
-  param_2[6] = *param_4;
-  param_2[7] = param_4[1];
-  param_2[8] = param_4[2];
-  param_2[9] = param_4[3];
-  param_2[10] = param_4[4];
-  param_2[0xb] = param_4[5];
-  param_2[0xc] = *param_5;
-  param_2[0xd] = param_5[1];
-  param_2[0xe] = param_5[2];
-  param_2[0xf] = param_5[3];
-  param_2[0x10] = param_5[4];
-  param_2[0x11] = param_5[5];
-  param_2[0x12] = (float)param_1;
-  uVar1 = param_7[3];
-  uVar2 = param_7[2];
-  uVar3 = param_7[1];
-  param_2[0x13] = *param_7;
-  param_2[0x14] = uVar3;
-  param_2[0x15] = uVar2;
-  param_2[0x16] = uVar1;
-  *(unsigned char *)(param_2 + 0x17) = 0;
-  return param_2;
+    dst->m[0] = src->m[0];
+    dst->m[1] = src->m[1];
+    dst->m[2] = src->m[2];
+    dst->m[3] = src->m[3];
+    dst->m[4] = src->m[4];
+    dst->m[5] = src->m[5];
 }
 
+static __forceinline void SetColor(Color_8270E3B0 *dst, float r, float g, float b, float a)
+{
+    dst->r = r;
+    dst->g = g;
+    dst->b = b;
+    dst->a = a;
+}
+
+Object_8270E3B0 *fn_8270E3B0(Object_8270E3B0 *self, const Rect_8270E3B0 *bounds,
+                             const Matrix_8270E3B0 *matrix, const Matrix_8270E3B0 *parentMatrix, float alpha,
+                             const Color_8270E3B0 *color)
+{
+    int i;
+    Matrix_8270E3B0 *stackMatrix;
+
+    self->refCount = 1;
+    self->vtbl = lbl_8200E82C;
+    fn_8268CC00(&self->matrix);
+    fn_8268CC00(&self->parentMatrix);
+    SetColor(&self->color, 0.0f, 0.0f, 0.0f, 0.0f);
+    SetColor(&self->extra, 0.0f, 0.0f, 0.0f, 0.0f);
+    fn_8268CC00(&self->worldMatrix);
+    stackMatrix = self->stack;
+    for (i = 8; i >= 0; i--) {
+        fn_8268CC00(stackMatrix);
+        stackMatrix++;
+    }
+    self->unk160 = 0;
+    self->unk164 = 0;
+    self->unk168 = 0;
+    self->bounds = *bounds;
+    CopyMatrix(&self->matrix, matrix);
+    CopyMatrix(&self->parentMatrix, parentMatrix);
+    self->alpha = alpha;
+    SetColor(&self->color, color->r, color->g, color->b, color->a);
+    self->dirty = 0;
+    return self;
+}

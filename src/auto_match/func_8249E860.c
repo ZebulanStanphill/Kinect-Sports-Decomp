@@ -1,159 +1,120 @@
-typedef unsigned char bool;
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int *auStack_40;
-extern int fn_82F4DA20();
-extern int fn_82F4EBE8();
-extern int fn_82F4ECF8();
-extern int fn_82F50D98();
-extern int fn_82F52188();
-extern V16 vectorCompareEqualToFloatingPoint();
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Skeleton_8249E860 Skeleton_8249E860;
 
-void fn_8249E860(int param_1)
+typedef struct SkeletonVt_8249E860 {
+    void *slot0;
+    int (*IsTracked)(Skeleton_8249E860 *self); /* 0x04 */
+} SkeletonVt_8249E860;
 
+struct Skeleton_8249E860 {
+    SkeletonVt_8249E860 *vt;
+};
+
+typedef struct Player_8249E860 {
+    char pad0[0x20];
+    int index; /* 0x20 */
+} Player_8249E860;
+
+typedef struct Override_8249E860 {
+    int enabled; /* 0x00 */
+    int valid;   /* 0x04 */
+    char pad8[0x14];
+} Override_8249E860;
+
+typedef struct Profile_8249E860 {
+    char pad0[0x34];
+    int hand; /* 0x34 */
+    char pad38[0x188];
+} Profile_8249E860;
+
+typedef struct Tracker_8249E860 {
+    char pad0[4];
+    Player_8249E860 *first;  /* 0x004 */
+    Player_8249E860 *second; /* 0x008 */
+    Player_8249E860 *active; /* 0x00C */
+    char pad10[8];
+    int hasPosition; /* 0x018 */
+    int pairValid;   /* 0x01C */
+    char pad20[0x20];
+    __vector4 position;       /* 0x040 */
+    __vector4 firstPosition;  /* 0x050 */
+    __vector4 secondPosition; /* 0x060 */
+    char pad70[0x20];
+    __vector4 overridePosition[2]; /* 0x090 */
+    char padB0[0x10];
+    int hand; /* 0x0C0 */
+    char padC4[4];
+    int playerCount; /* 0x0C8 */
+    char padCC[0x38];
+    Override_8249E860 overrides[2]; /* 0x104 */
+} Tracker_8249E860;
+
+extern Skeleton_8249E860 *fn_82F4EBE8(int index);
+extern __vector4 *fn_82F52188(__vector4 *out, Skeleton_8249E860 *skeleton, int mode);
+extern Profile_8249E860 *fn_82F4DA20(int kind);
+extern void *fn_82F50D98(Skeleton_8249E860 *skeleton);
+extern int fn_82F4ECF8(void *user);
+
+static __forceinline Skeleton_8249E860 *GetSkeleton(int index)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  int in_r0;
-  int *piVar5;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 uVar4;
-  unsigned char bVar8;
-  unsigned char in_vs44 [16];
-  unsigned char in_vs45 [16];
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned char auStack_40 [64];
-  
-  if (*(int *)(*(int *)(param_1 + 0xc) + 0x20) < 0) {
-    piVar5 = (int *)0x0;
-  }
-  else {
-    piVar5 = (int *)fn_82F4EBE8();
-  }
-  bVar8 = 0;
-  if ((piVar5 != (int *)0x0) && (iVar6 = (**(int (***)())(*piVar5 + 4))(piVar5), iVar6 != 0)) {
-    fn_82F52188(auStack_40,piVar5,1);
-    puVar1 = (unsigned int *)((unsigned int)(auStack_40 + in_r0) & 0xfffffff0);
-    uVar9 = *puVar1;
-    uVar10 = puVar1[1];
-    uVar11 = puVar1[2];
-    uVar12 = puVar1[3];
-    vectorCompareEqualToFloatingPoint(in_vs44,in_vs45);
-    if (!(bool)(bVar8 >> 3 & 1)) {
-      *(unsigned int *)(param_1 + 0x18) = 1;
-      puVar1 = (unsigned int *)(param_1 + 0x40U & 0xfffffff0);
-      *puVar1 = uVar9;
-      puVar1[1] = uVar10;
-      puVar1[2] = uVar11;
-      puVar1[3] = uVar12;
-      iVar6 = fn_82F4DA20(2);
-      fn_82F50D98(piVar5);
-      iVar7 = fn_82F4ECF8();
-      *(unsigned int *)(param_1 + 0xc0) = *(unsigned int *)(iVar7 * 0x1c0 + iVar6 + 0x34);
+    if (index >= 0) {
+        return fn_82F4EBE8(index);
     }
-  }
-  if (*(int *)(param_1 + 200) < 2) goto LAB_8249ea80;
-  if (*(int *)(*(int *)(param_1 + 4) + 0x20) < 0) {
-    iVar6 = 0;
-  }
-  else {
-    iVar6 = fn_82F4EBE8();
-  }
-  if (iVar6 == 0) goto LAB_8249ea80;
-  if (*(int *)(*(int *)(param_1 + 8) + 0x20) < 0) {
-    iVar6 = 0;
-  }
-  else {
-    iVar6 = fn_82F4EBE8();
-  }
-  if (iVar6 == 0) goto LAB_8249ea80;
-  iVar6 = *(int *)(*(int *)(param_1 + 4) + 0x20);
-  iVar7 = *(int *)(*(int *)(param_1 + 8) + 0x20);
-  *(unsigned int *)(param_1 + 0x1c) = 0;
-  if (iVar6 < 0) {
-    return;
-  }
-  if (1 < iVar6) {
-    return;
-  }
-  if (iVar7 < 0) {
-    return;
-  }
-  if (1 < iVar7) {
-    return;
-  }
-  *(unsigned int *)(param_1 + 0x1c) = 1;
-  iVar2 = iVar6 * 0x1c + param_1;
-  if (*(int *)(iVar2 + 0x104) == 0) {
-    if (*(int *)(*(int *)(param_1 + 4) + 0x20) < 0) {
-      uVar4 = 0;
-    }
-    else {
-      uVar4 = fn_82F4EBE8();
-    }
-    iVar6 = fn_82F52188(auStack_40,uVar4,1);
-    puVar1 = (unsigned int *)(in_r0 + iVar6 & 0xfffffff0);
-    uVar9 = *puVar1;
-    uVar10 = puVar1[1];
-    uVar11 = puVar1[2];
-    uVar12 = puVar1[3];
-LAB_8249ea0c:
-    puVar1 = (unsigned int *)(param_1 + 0x50U & 0xfffffff0);
-    *puVar1 = uVar9;
-    puVar1[1] = uVar10;
-    puVar1[2] = uVar11;
-    puVar1[3] = uVar12;
-  }
-  else {
-    if (*(int *)(iVar2 + 0x108) != 0) {
-      puVar1 = (unsigned int *)((iVar6 + 9) * 0x10 + param_1 & 0xfffffff0);
-      uVar9 = *puVar1;
-      uVar10 = puVar1[1];
-      uVar11 = puVar1[2];
-      uVar12 = puVar1[3];
-      goto LAB_8249ea0c;
-    }
-    *(unsigned int *)(param_1 + 0x1c) = 0;
-  }
-  iVar6 = iVar7 * 0x1c + param_1;
-  if (*(int *)(iVar6 + 0x104) == 0) {
-    if (*(int *)(*(int *)(param_1 + 8) + 0x20) < 0) {
-      uVar4 = 0;
-    }
-    else {
-      uVar4 = fn_82F4EBE8();
-    }
-    iVar6 = fn_82F52188(auStack_40,uVar4,1);
-    puVar1 = (unsigned int *)(in_r0 + iVar6 & 0xfffffff0);
-    uVar9 = puVar1[1];
-    uVar10 = puVar1[2];
-    uVar11 = puVar1[3];
-    puVar3 = (unsigned int *)(param_1 + 0x60U & 0xfffffff0);
-    *puVar3 = *puVar1;
-    puVar3[1] = uVar9;
-    puVar3[2] = uVar10;
-    puVar3[3] = uVar11;
-    return;
-  }
-  if (*(int *)(iVar6 + 0x108) != 0) {
-    puVar1 = (unsigned int *)((iVar7 + 9) * 0x10 + param_1 & 0xfffffff0);
-    uVar9 = puVar1[1];
-    uVar10 = puVar1[2];
-    uVar11 = puVar1[3];
-    puVar3 = (unsigned int *)(param_1 + 0x50U & 0xfffffff0);
-    *puVar3 = *puVar1;
-    puVar3[1] = uVar9;
-    puVar3[2] = uVar10;
-    puVar3[3] = uVar11;
-    return;
-  }
-LAB_8249ea80:
-  *(unsigned int *)(param_1 + 0x1c) = 0;
-  return;
+    return 0;
 }
 
+void fn_8249E860(Tracker_8249E860 *self)
+{
+    Skeleton_8249E860 *skeleton;
+    Profile_8249E860 *profiles;
+    Override_8249E860 *override;
+    int firstIndex;
+    int secondIndex;
+    unsigned int compare;
+    __vector4 position;
+
+    skeleton = GetSkeleton(self->active->index);
+    if (skeleton != 0 && skeleton->vt->IsTracked(skeleton) != 0) {
+        fn_82F52188(&position, skeleton, 1);
+        __vcmpeqfpR(__vpermwi(position, 24), __vpermwi(__VMXGetReg(77), 24), &compare);
+        if ((compare & 0x80) == 0) {
+            self->hasPosition = 1;
+            self->position = position;
+            profiles = fn_82F4DA20(2);
+            self->hand = profiles[fn_82F4ECF8(fn_82F50D98(skeleton))].hand;
+        }
+    }
+    if (self->playerCount > 1 && GetSkeleton(self->first->index) != 0 &&
+        GetSkeleton(self->second->index) != 0) {
+        firstIndex = self->first->index;
+        secondIndex = self->second->index;
+        self->pairValid = 0;
+        if (firstIndex < 0 || firstIndex >= 2 || secondIndex < 0 || secondIndex >= 2) {
+            return;
+        }
+        self->pairValid = 1;
+        override = &self->overrides[firstIndex];
+        if (override->enabled != 0) {
+            if (override->valid != 0) {
+                self->firstPosition = self->overridePosition[firstIndex];
+            } else {
+                self->pairValid = 0;
+            }
+        } else {
+            self->firstPosition = *fn_82F52188(&position, GetSkeleton(self->first->index), 1);
+        }
+        override = &self->overrides[secondIndex];
+        if (override->enabled != 0) {
+            if (override->valid != 0) {
+                /* The original stores the second override at 0x50 as well. */
+                self->firstPosition = self->overridePosition[secondIndex];
+                return;
+            }
+        } else {
+            self->secondPosition = *fn_82F52188(&position, GetSkeleton(self->second->index), 1);
+            return;
+        }
+    }
+    self->pairValid = 0;
+}

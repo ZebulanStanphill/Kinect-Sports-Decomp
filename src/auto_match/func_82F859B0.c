@@ -1,98 +1,76 @@
-#define true 1
-extern unsigned int *auStack_3c;
-extern int fn_82A2B528();
-extern int __iob_func();
-extern int fn_82F70748();
-extern int fn_82F7C468();
-extern int fn_82F85978();
-extern int fn_82F88C00();
-extern unsigned int iStack_40;
-extern unsigned int lbl_831BBF60;
-extern unsigned int lbl_8329F620;
+typedef struct Stream_82F859B0 {
+    char *ptr;      /* 0x00 */
+    int count;      /* 0x04 */
+    char *base;     /* 0x08 */
+    int flags;      /* 0x0c */
+    int handle;     /* 0x10 */
+    int charBuffer; /* 0x14 */
+    int bufferSize; /* 0x18 */
+    char *tempName; /* 0x1c */
+} Stream_82F859B0;
 
+typedef struct HandleInfo_82F859B0 {
+    int osHandle;         /* 0x00 */
+    unsigned char osFile; /* 0x04 */
+    char pad5[0x23];
+    unsigned char textMode : 7; /* 0x28 */
+    unsigned char unicode : 1;
+    char pad29[0x1f];
+} HandleInfo_82F859B0;
 
-unsigned __int64 fn_82F859B0(unsigned __int64 param_1,int *param_2)
+extern Stream_82F859B0 *__iob_func(void);
+extern void fn_82A2B528(const unsigned short *text);
+extern int fn_82F7C468(Stream_82F859B0 *stream);
+extern int fn_82F85978(int *size, char *buffer, unsigned int bufferSize, unsigned short ch);
+extern int fn_82F70748(int ch, Stream_82F859B0 *stream);
+extern int fn_82F88C00(int ch, Stream_82F859B0 *stream);
+extern HandleInfo_82F859B0 *lbl_8329F620[];
+extern HandleInfo_82F859B0 lbl_831BBF60;
 
+static __forceinline HandleInfo_82F859B0 *GetHandleInfo(Stream_82F859B0 *stream)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned char *puVar3;
-  unsigned char *puVar4;
-  int iStack_40;
-  unsigned char auStack_3c [60];
-  
-  iVar1 = __iob_func();
-  if ((param_2 == (int *)(iVar1 + 0x20)) ||
-     (iVar1 = __iob_func(), param_2 == (int *)(iVar1 + 0x40))) {
-    iStack_40 = (unsigned int)(unsigned short)param_1 << 0x10;
-    fn_82A2B528(&iStack_40);
-  }
-  else {
-    if ((param_2[3] & 0x40U) == 0) {
-      iVar1 = fn_82F7C468(param_2);
-      puVar4 = &lbl_831BBF60;
-      puVar3 = puVar4;
-      if ((iVar1 != -1) && (iVar1 = fn_82F7C468(param_2), iVar1 != -2)) {
-        iVar1 = fn_82F7C468(param_2);
-        uVar2 = fn_82F7C468(param_2);
-        puVar3 = (unsigned char *)((uVar2 & 0x1f) * 0x48 + (&lbl_8329F620)[iVar1 >> 5]);
-      }
-      if ((puVar3[0x28] & 0xfe) != 4) {
-        iVar1 = fn_82F7C468(param_2);
-        puVar3 = puVar4;
-        if ((iVar1 != -1) && (iVar1 = fn_82F7C468(param_2), iVar1 != -2)) {
-          iVar1 = fn_82F7C468(param_2);
-          uVar2 = fn_82F7C468(param_2);
-          puVar3 = (unsigned char *)((uVar2 & 0x1f) * 0x48 + (&lbl_8329F620)[iVar1 >> 5]);
-        }
-        if ((puVar3[0x28] & 0xfe) != 2) {
-          iVar1 = fn_82F7C468(param_2);
-          if ((iVar1 != -1) && (iVar1 = fn_82F7C468(param_2), iVar1 != -2)) {
-            iVar1 = fn_82F7C468(param_2);
-            uVar2 = fn_82F7C468(param_2);
-            puVar4 = (unsigned char *)((uVar2 & 0x1f) * 0x48 + (&lbl_8329F620)[iVar1 >> 5]);
-          }
-          if ((puVar4[4] & 0x80) != 0) {
-            iVar1 = fn_82F85978(&iStack_40,auStack_3c,5,param_1);
-            if (iVar1 == 0) {
-              iVar1 = 0;
-              if (iStack_40 < 1) {
-                return param_1;
-              }
-              while( true ) {
-                uVar2 = param_2[1];
-                param_2[1] = (int)((unsigned __int64)uVar2 - 1);
-                if ((__int64)((unsigned __int64)uVar2 - 1) < 0) {
-                  uVar2 = fn_82F70748(auStack_3c[iVar1],param_2);
-                }
-                else {
-                  *(unsigned char *)*param_2 = auStack_3c[iVar1];
-                  uVar2 = (unsigned int)*(unsigned char *)*param_2;
-                  *param_2 = (int)((unsigned char *)*param_2 + 1);
-                }
-                if (uVar2 == 0xffffffff) break;
-                iVar1 = iVar1 + 1;
-                if (iStack_40 <= iVar1) {
-                  return param_1;
-                }
-              }
-            }
-            return 0xffffffffffffffff;
-          }
-        }
-      }
+    if (fn_82F7C468(stream) != -1 && fn_82F7C468(stream) != -2) {
+        return &lbl_8329F620[fn_82F7C468(stream) >> 5][fn_82F7C468(stream) & 0x1f];
     }
-    uVar2 = param_2[1];
-    param_2[1] = (int)((unsigned __int64)uVar2 - 2);
-    if ((__int64)((unsigned __int64)uVar2 - 2) < 0) {
-      param_1 = fn_82F88C00(param_1 & 0xffff,param_2);
-      param_1 = param_1 & 0xffff;
-    }
-    else {
-      *(unsigned short *)*param_2 = (unsigned short)param_1;
-      *param_2 = *param_2 + 2;
-    }
-  }
-  return param_1;
+    return &lbl_831BBF60;
 }
 
+unsigned short fn_82F859B0(unsigned short ch, Stream_82F859B0 *stream)
+{
+    if (stream == &__iob_func()[1] || stream == &__iob_func()[2]) {
+        unsigned short text[2];
+
+        text[0] = ch;
+        text[1] = 0;
+        fn_82A2B528(text);
+    } else if ((stream->flags & 0x40) == 0 && GetHandleInfo(stream)->textMode != 2 &&
+               GetHandleInfo(stream)->textMode != 1 && (GetHandleInfo(stream)->osFile & 0x80) != 0) {
+        int size;
+        char bytes[5];
+        int i;
+        int result;
+
+        if (fn_82F85978(&size, bytes, 5, ch) != 0) {
+            return 0xffff;
+        }
+        for (i = 0; i < size; i++) {
+            if (--stream->count >= 0) {
+                *stream->ptr = bytes[i];
+                result = (unsigned char)*stream->ptr++;
+            } else {
+                result = fn_82F70748(bytes[i], stream);
+            }
+            if (result == -1) {
+                return 0xffff;
+            }
+        }
+    } else {
+        if ((stream->count -= 2) >= 0) {
+            *(unsigned short *)stream->ptr = ch;
+            stream->ptr += 2;
+        } else {
+            return fn_82F88C00(ch, stream);
+        }
+    }
+    return ch;
+}

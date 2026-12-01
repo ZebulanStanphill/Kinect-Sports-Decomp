@@ -1,90 +1,90 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8225C590();
-extern int fn_8225DA18();
-extern int fn_82286080();
-extern int fn_82289258();
-extern int fn_823AB470();
-extern int fn_82512508();
-extern int fn_828EA610();
+typedef struct Settings_82289D50 {
+    char pad0[0x18B8];
+    int liveMode; /* 0x18B8 */
+    char pad18BC[4];
+    int matchType; /* 0x18C0 */
+} Settings_82289D50;
 
+typedef struct Game_82289D50 {
+    char pad0[0x604];
+    int nextScreen; /* 0x604 */
+    char pad608[0xA0];
+    int primaryIsGuest; /* 0x6A8 */
+    int primaryIndex;   /* 0x6AC */
+    char pad6B0[0x38];
+    int secondaryMode;  /* 0x6E8 */
+    int secondaryIndex; /* 0x6EC */
+    char pad6F0[0xB00];
+    Settings_82289D50 *settings; /* 0x11F0 */
+} Game_82289D50;
 
-void fn_82289D50(int param_1)
+typedef struct Task_82289D50 {
+    int unk0;
+    unsigned int state;  /* 0x04 */
+    Game_82289D50 *game; /* 0x08 */
+} Task_82289D50;
 
+extern char lbl_82196344[];
+extern char lbl_82196582[];
+extern unsigned int fn_8225C590(void);
+extern unsigned int fn_8225DA18(unsigned int profiles, unsigned int index);
+extern unsigned char fn_82512508(unsigned int player);
+extern unsigned char fn_828EA610(unsigned int player);
+extern int fn_823AB470(unsigned int player);
+extern int fn_82286080(unsigned int player);
+extern void fn_8228ADA0(void);
+extern void fn_82289258(Game_82289D50 *game, const char *titleKey, const char *textKey, const char *yesKey,
+                        const char *noKey, void (*callback)(void), void *arg);
+
+static __forceinline unsigned char IsGold(unsigned int player)
 {
-  int iVar1;
-  bool bVar2;
-  bool bVar3;
-  bool bVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  char cVar9;
-  int iVar8;
-  __int64 lVar7;
-  unsigned int uVar10;
-  
-  iVar1 = *(int *)(param_1 + 8);
-  if (*(int *)(param_1 + 4) == 0) {
-    uVar10 = 8;
-LAB_82289eb4:
-    *(unsigned int *)(iVar1 + 0x604) = uVar10;
-  }
-  else {
-    if (*(int *)(param_1 + 4) != 1) {
-      return;
-    }
-    uVar5 = fn_8225C590();
-    bVar3 = false;
-    bVar4 = false;
-    if (*(int *)(iVar1 + 0x6a8) == 0) {
-      uVar6 = fn_8225DA18(uVar5,*(unsigned int *)(iVar1 + 0x6ac));
-      cVar9 = fn_82512508();
-      if ((cVar9 != '\0') && (cVar9 = fn_828EA610(uVar6), cVar9 == '\0')) {
-        bVar3 = true;
-        if ((uVar6 & 0xffffffff) == 0) {
-LAB_82289dd4:
-          bVar2 = false;
-        }
-        else {
-          iVar8 = fn_823AB470(uVar6);
-          bVar2 = true;
-          if (iVar8 != 2) goto LAB_82289dd4;
-        }
-        if (bVar2) {
-          bVar4 = true;
-        }
-      }
-    }
-    iVar8 = 0;
-    if ((*(int *)(*(int *)(iVar1 + 0x11f0) + 0x18b8) == 1) && (*(int *)(iVar1 + 0x6e8) == 0)) {
-      fn_8225DA18(uVar5,*(unsigned int *)(iVar1 + 0x6ec));
-      lVar7 = fn_82286080();
-      iVar8 = (int)(lVar7 + -1) - ((int)lVar7 + -2 + (unsigned int)(lVar7 + -1 == 0));
-    }
-    if (bVar3) {
-      if (bVar4) {
-        if ((*(int *)(iVar1 + 0x6e8) == 4) || (*(int *)(*(int *)(iVar1 + 0x11f0) + 0x18c0) != 3)) {
-          if (iVar8 == 0) {
-            uVar10 = 9;
-          }
-          else {
-            uVar10 = 0xd;
-          }
-        }
-        else {
-          uVar10 = 0xc;
-        }
-        goto LAB_82289eb4;
-      }
-      uVar5 = 0xffffffff821a9654;
-    }
-    else {
-      uVar5 = 0xffffffff821a95fc;
-    }
-    fn_82289258(iVar1,0xffffffff821a9610,uVar5,0xffffffff82196344,0xffffffff82196582,
-                  0xffffffff8228ada0,0);
-  }
-  return;
+    return player != 0 && fn_823AB470(player) == 2;
 }
 
+void fn_82289D50(Task_82289D50 *self)
+{
+    Game_82289D50 *game = self->game;
+    unsigned int profiles;
+    unsigned int player;
+    int connected;
+    int gold;
+    int secondaryBlocked;
+
+    switch (self->state) {
+    case 0:
+        game->nextScreen = 8;
+        break;
+    case 1:
+        profiles = fn_8225C590();
+        connected = 0;
+        gold = 0;
+        if (game->primaryIsGuest == 0) {
+            player = fn_8225DA18(profiles, game->primaryIndex);
+            if (fn_82512508(player) && !fn_828EA610(player)) {
+                connected = 1;
+                if (IsGold(player)) {
+                    gold = 1;
+                }
+            }
+        }
+        secondaryBlocked = 0;
+        if (game->settings->liveMode == 1 && game->secondaryMode == 0) {
+            secondaryBlocked = fn_82286080(fn_8225DA18(profiles, game->secondaryIndex)) != 1;
+        }
+        if (!connected) {
+            fn_82289258(game, "cantPlayXboxLive", "notGoldOrConneted", lbl_82196344, lbl_82196582,
+                        fn_8228ADA0, 0);
+        } else if (!gold) {
+            fn_82289258(game, "cantPlayXboxLive", "notGold", lbl_82196344, lbl_82196582, fn_8228ADA0, 0);
+        } else {
+            if (game->secondaryMode != 4 && game->settings->matchType == 3) {
+                game->nextScreen = 0xC;
+            } else if (secondaryBlocked) {
+                game->nextScreen = 0xD;
+            } else {
+                game->nextScreen = 9;
+            }
+        }
+        break;
+    }
+}

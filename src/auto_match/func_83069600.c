@@ -1,74 +1,124 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82F691F0();
-extern int fn_83062E18();
-extern int fn_83065890();
-extern int fn_83065B90();
-extern int fn_83065BA8();
-extern int fn_830677A0();
-extern int fn_830678C8();
-extern int fn_830679A8();
-extern unsigned int iStack_48;
-extern unsigned int lbl_8217E890;
+typedef struct Leaf_83069600 Leaf_83069600;
+typedef struct Iterator_83069600 Iterator_83069600;
 
+typedef struct Region_83069600 {
+    char pad0[0x38];
+    int id; /* 0x38 */
+} Region_83069600;
 
-void fn_83069600(int param_1,unsigned int *param_2,unsigned __int64 param_3)
+typedef struct Face_83069600 {
+    char pad0[0x28];
+    Region_83069600 *region; /* 0x28 */
+} Face_83069600;
 
+typedef struct Link_83069600 {
+    char pad0[4];
+    struct Link_83069600 *next; /* 0x04 */
+    char pad8[8];
+    Face_83069600 *face; /* 0x10 */
+} Link_83069600;
+
+typedef struct LinkList_83069600 {
+    char pad0[0x10];
+    Link_83069600 *first; /* 0x10 */
+} LinkList_83069600;
+
+struct Leaf_83069600 {
+    char pad0[0x38];
+    int id; /* 0x38 */
+    char pad3c[4];
+    LinkList_83069600 *links; /* 0x40 */
+};
+
+typedef struct IteratorVtbl_83069600 {
+    void *slot0;
+    Leaf_83069600 *(*Next)(Iterator_83069600 *self, Leaf_83069600 *current); /* 0x4 */
+} IteratorVtbl_83069600;
+
+struct Iterator_83069600 {
+    IteratorVtbl_83069600 *vtable; /* 0x0 */
+    int pad4;
+    Leaf_83069600 *current; /* 0x8 */
+};
+
+typedef struct Tree_83069600 {
+    char pad0[0xdc];
+    int total; /* 0xdc */
+} Tree_83069600;
+
+extern IteratorVtbl_83069600 lbl_8217E890;
+extern int *fn_83065B90(unsigned int size);
+extern void fn_83065BA8(void *memory);
+extern void fn_830677A0(void *progress, int total, const char *text);
+extern void fn_830679A8(void *progress, Leaf_83069600 *leaf);
+extern void fn_830678C8(void *progress);
+extern void *fn_83062E18(Tree_83069600 *tree);
+extern void fn_83065890(Iterator_83069600 *iterator, void *root);
+extern void *memset(void *dst, int value, unsigned int size);
+
+void fn_83069600(Tree_83069600 *tree, unsigned int *nextId, void *progress)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  bool bVar4;
-  int iVar5;
-  __int64 lVar6;
-  unsigned char **appuStack_50 [2];
-  int iStack_48;
-  
-  lVar6 = ((unsigned __int64)*param_2 + 1 & 0x3fffffff) << 2;
-  uVar2 = fn_83065B90(lVar6);
-  iStack_48 = 0;
-  appuStack_50[0] = &lbl_8217E890;
-  if ((param_3 & 0xffffffff) != 0) {
-    fn_830677A0(param_3,*(unsigned int *)(param_1 + 0xdc),0xffffffff8217eafc);
-  }
-  uVar3 = fn_83062E18(param_1);
-  fn_83065890(appuStack_50,uVar3);
-  do {
-    if (iStack_48 == 0) {
-      if ((param_3 & 0xffffffff) != 0) {
-        fn_830678C8(param_3);
-      }
-      fn_83065BA8(uVar2);
-      return;
-    }
-    if (*(int *)(iStack_48 + 0x38) == 0) {
-      if (*(int *)(iStack_48 + 0x40) == 0) {
-        uVar1 = *param_2;
-        *param_2 = uVar1 + 1;
-        *(unsigned int *)(iStack_48 + 0x38) = uVar1 + 1;
-      }
-      else {
-        iVar5 = *(int *)(*(int *)(iStack_48 + 0x40) + 0x10);
-        bVar4 = false;
-        uVar1 = *(unsigned int *)(*(int *)(*(int *)(iVar5 + 0x10) + 0x28) + 0x38);
-        do {
-          iVar5 = *(int *)(iVar5 + 4);
-          if (iVar5 == 0) goto LAB_830696dc;
-        } while (*(unsigned int *)(*(int *)(*(int *)(iVar5 + 0x10) + 0x28) + 0x38) == uVar1);
-        bVar4 = true;
-LAB_830696dc:
-        if (bVar4) {
-                    /* WARNING: Subroutine does not return */
-          fn_82F691F0(uVar2,0,lVar6);
-        }
-        *(unsigned int *)(iStack_48 + 0x38) = uVar1;
-      }
-    }
-    if ((param_3 & 0xffffffff) != 0) {
-      fn_830679A8(param_3,iStack_48);
-    }
-    iStack_48 = (*(int (**)())appuStack_50[0][1])(appuStack_50,iStack_48);
-  } while( true );
-}
+    int count = *nextId + 1;
+    unsigned int size = count * 4;
+    int *votes = fn_83065B90(size);
+    Iterator_83069600 iterator;
+    Leaf_83069600 *leaf;
+    Link_83069600 *link;
+    int id;
+    unsigned char mixed;
+    LinkList_83069600 *links;
+    int best;
+    int bestId;
+    int i;
 
+    iterator.current = 0;
+    iterator.vtable = &lbl_8217E890;
+    if (progress != 0) {
+        fn_830677A0(progress, tree->total, "Assigning orphaned leaf IDs");
+    }
+    fn_83065890(&iterator, fn_83062E18(tree));
+    while (iterator.current != 0) {
+        leaf = iterator.current;
+        if (leaf->id == 0) {
+            links = leaf->links;
+            if (links != 0) {
+                link = links->first;
+                mixed = 0;
+                id = link->face->region->id;
+                while ((link = link->next) != 0) {
+                    if (link->face->region->id != id) {
+                        mixed = 1;
+                        break;
+                    }
+                }
+                if (mixed) {
+                    memset(votes, 0, size);
+                    for (link = links->first; link != 0; link = link->next) {
+                        votes[link->face->region->id]++;
+                    }
+                    best = -1;
+                    bestId = -1;
+                    for (i = 1; i < count; i++) {
+                        if (votes[i] > best) {
+                            best = votes[i];
+                            bestId = i;
+                        }
+                    }
+                    leaf->id = bestId;
+                } else {
+                    leaf->id = id;
+                }
+            } else {
+                leaf->id = ++*nextId;
+            }
+        }
+        if (progress != 0) {
+            fn_830679A8(progress, iterator.current);
+        }
+        iterator.current = iterator.vtable->Next(&iterator, iterator.current);
+    }
+    if (progress != 0) {
+        fn_830678C8(progress);
+    }
+    fn_83065BA8(votes);
+}

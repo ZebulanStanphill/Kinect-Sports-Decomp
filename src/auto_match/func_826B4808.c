@@ -1,112 +1,155 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_80;
-extern int fn_826944C8();
-extern int fn_82695DA0();
-extern int fn_82696330();
-extern int fn_82696AD0();
-extern int fn_82697210();
-extern int fn_826A73F8();
-extern int fn_826A9138();
-extern int fn_826ADE60();
-extern int fn_826B1B88();
-extern int fn_826B3E08();
-extern unsigned int iStack_7c;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
+typedef struct StringNode_826B4808 {
+    const char *text;   /* 0x00 */
+    int unk04;          /* 0x04 */
+    int refCount;       /* 0x08 */
+    unsigned int flags; /* 0x0C */
+} StringNode_826B4808;
 
+typedef struct Value_826B4808 {
+    unsigned char type; /* 0x00 */
+    char pad1[0xF];
+} Value_826B4808;
 
-unsigned __int64
-fn_826B4808(int *param_1,int *param_2,unsigned __int64 param_3,unsigned __int64 param_4,char param_5)
+typedef struct Environment_826B4808 {
+    char pad0[8];
+    int refCount; /* 0x08 */
+} Environment_826B4808;
 
+typedef struct Lookup_826B4808 {
+    StringNode_826B4808 **name; /* 0x00 */
+    Value_826B4808 *value;      /* 0x04 */
+    int arg;                    /* 0x08 */
+    int unk0C;                  /* 0x0C */
+    Value_826B4808 *target;     /* 0x10 */
+    int unk14;                  /* 0x14 */
+} Lookup_826B4808;
+
+typedef struct Path_826B4808 {
+    int data[6];
+} Path_826B4808;
+
+typedef struct State_826B4808 {
+    char pad0[0xB00];
+    unsigned int flags; /* 0xB00 */
+} State_826B4808;
+
+typedef struct StateSource_826B4808 StateSource_826B4808;
+
+typedef struct StateSourceVtbl_826B4808 {
+    void *slots[16];
+    State_826B4808 *(*GetState)(StateSource_826B4808 *self); /* 0x40 */
+} StateSourceVtbl_826B4808;
+
+struct StateSource_826B4808 {
+    StateSourceVtbl_826B4808 *vtbl;
+};
+
+typedef struct Holder_826B4808 {
+    char pad0[8];
+    Environment_826B4808 *environment; /* 0x08 */
+} Holder_826B4808;
+
+typedef struct Movie_826B4808 Movie_826B4808;
+
+typedef struct MovieVtbl_826B4808 {
+    void *slot0;
+    unsigned char (*IsVerbose)(Movie_826B4808 *self); /* 0x04 */
+} MovieVtbl_826B4808;
+
+struct Movie_826B4808 {
+    MovieVtbl_826B4808 *vtbl; /* 0x00 */
+    char pad4[0x70];
+    StateSource_826B4808 *stateSource; /* 0x74 */
+    Holder_826B4808 *holder;           /* 0x78 */
+};
+
+typedef struct Target_826B4808 Target_826B4808;
+
+typedef struct TargetVtbl_826B4808 {
+    void *slots[3];
+    void (*SetMember)(Target_826B4808 *self, Movie_826B4808 *movie, Environment_826B4808 **environment,
+                      int path, unsigned char *flag); /* 0x0C */
+} TargetVtbl_826B4808;
+
+struct Target_826B4808 {
+    TargetVtbl_826B4808 *vtbl;
+};
+
+extern int fn_82695DA0(Path_826B4808 *out, int path);
+extern void fn_82697210(StringNode_826B4808 **out, int path, Movie_826B4808 *movie);
+extern void fn_82696330(void *value);
+extern void fn_826A9138(Movie_826B4808 *self, const char *format, ...);
+extern void fn_826944C8(void *node);
+extern unsigned char fn_826A73F8(StringNode_826B4808 **name);
+extern void fn_826B3E08(Movie_826B4808 *self, Lookup_826B4808 *lookup, int flags,
+                        Environment_826B4808 **environment);
+extern Target_826B4808 *fn_82696AD0(Value_826B4808 *value, Movie_826B4808 *movie);
+extern void fn_826ADE60(Movie_826B4808 *self, const char *format, ...);
+extern void fn_826B1B88(Movie_826B4808 *self, StringNode_826B4808 **name, int path, int arg);
+
+static __forceinline void Release(void *object, int *refCount)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  int iVar4;
-  unsigned __int64 uVar3;
-  char cVar6;
-  int *piVar5;
-  __int64 lVar7;
-  unsigned char auStack_80 [4];
-  int iStack_7c;
-  unsigned int *apuStack_78 [2];
-  char acStack_70 [16];
-  unsigned char auStack_60 [16];
-  int *piStack_50;
-  unsigned char *puStack_4c;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  char *pcStack_40;
-  unsigned int uStack_3c;
-  
-  iVar4 = (**(int (***)())(*(int *)param_1[0x1d] + 0x40))();
-  if ((*(unsigned int *)(iVar4 + 0xb00) >> 2 & 1) != 0) {
-    uVar3 = fn_82695DA0(&piStack_50,param_3);
-    fn_82697210(apuStack_78,uVar3,param_1);
-    fn_82696330(&piStack_50);
-    fn_826A9138(param_1,0xffffffff82007ae4,*(unsigned int *)*param_2,*apuStack_78[0]);
-    uVar1 = apuStack_78[0][2];
-    apuStack_78[0][2] = (int)((unsigned __int64)uVar1 - 1);
-    if ((unsigned __int64)uVar1 - 1 == 0) {
-      fn_826944C8(apuStack_78[0]);
+    if (--*refCount == 0) {
+        fn_826944C8(object);
     }
-  }
-  if (((*(unsigned int *)(*param_2 + 0xc) >> 0x19 & 1) == 0) &&
-     (cVar6 = fn_826A73F8(param_2), cVar6 != '\0')) {
-    puStack_4c = auStack_60;
-    acStack_70[0] = '\0';
-    pcStack_40 = acStack_70;
-    uStack_48 = (unsigned int)param_4;
-    iStack_7c = *(int *)(param_1[0x1e] + 8);
-    *(int *)(iStack_7c + 8) = *(int *)(iStack_7c + 8) + 1;
-    uStack_44 = 0;
-    uStack_3c = 0;
-    auStack_60[0] = 0;
-    piStack_50 = param_2;
-    fn_826B3E08(param_1,&piStack_50,0,&iStack_7c);
-    if ((acStack_70[0] == '\0') || (bVar2 = false, acStack_70[0] == '\n')) {
-      bVar2 = true;
-    }
-    if (bVar2) {
-      if (param_5 != '\0') {
-        cVar6 = (**(int (***)())(*param_1 + 4))(param_1);
-        if (cVar6 != '\0') {
-          fn_826ADE60(param_1,0xffffffff82007aac,*(unsigned int *)*param_2);
-        }
-      }
-    }
-    else {
-      piVar5 = (int *)fn_82696AD0(acStack_70,param_1);
-      if (piVar5 != (int *)0x0) {
-        auStack_80[0] = 0;
-        (**(int (***)())(*piVar5 + 0xc))(piVar5,param_1,&iStack_7c,param_3,auStack_80);
-        fn_82696330(auStack_60);
-        lVar7 = (unsigned __int64)*(unsigned int *)(iStack_7c + 8) - 1;
-        *(int *)(iStack_7c + 8) = (int)lVar7;
-        if (lVar7 == 0) {
-          fn_826944C8(iStack_7c);
-        }
-        fn_82696330(acStack_70);
-        goto LAB_826b4a30;
-      }
-    }
-    fn_82696330(auStack_60);
-    lVar7 = (unsigned __int64)*(unsigned int *)(iStack_7c + 8) - 1;
-    *(int *)(iStack_7c + 8) = (int)lVar7;
-    if (lVar7 == 0) {
-      fn_826944C8(iStack_7c);
-    }
-    fn_82696330(acStack_70);
-    uVar3 = 0;
-  }
-  else {
-    fn_826B1B88(param_1,param_2,param_3,param_4);
-LAB_826b4a30:
-    uVar3 = 1;
-  }
-  return uVar3;
 }
 
+static __forceinline unsigned char IsUnset(Value_826B4808 *value)
+{
+    return value->type == 0 || value->type == 10;
+}
+
+int fn_826B4808(Movie_826B4808 *self, StringNode_826B4808 **name, int path, int arg, unsigned char logErrors)
+{
+    StringNode_826B4808 *pathText;
+
+    if ((unsigned char)((self->stateSource->vtbl->GetState(self->stateSource)->flags >> 2) & 1)) {
+        Path_826B4808 temp;
+
+        fn_82697210(&pathText, fn_82695DA0(&temp, path), self);
+        fn_82696330(&temp);
+        fn_826A9138(self, "-------------- %s = %s\n", (*name)->text, pathText->text);
+        Release(pathText, &pathText->refCount);
+    }
+    if ((unsigned char)(((*name)->flags >> 25) & 1) || !fn_826A73F8(name)) {
+        fn_826B1B88(self, name, path, arg);
+        return 1;
+    }
+    {
+        Environment_826B4808 *environment;
+        Value_826B4808 target;
+        Value_826B4808 value;
+        Lookup_826B4808 lookup;
+
+        lookup.name = name;
+        target.type = 0;
+        lookup.value = &value;
+        lookup.arg = arg;
+        environment = self->holder->environment;
+        environment->refCount++;
+        lookup.unk0C = 0;
+        lookup.target = &target;
+        lookup.unk14 = 0;
+        value.type = 0;
+        fn_826B3E08(self, &lookup, 0, &environment);
+        if (!IsUnset(&target)) {
+            Target_826B4808 *object = fn_82696AD0(&target, self);
+
+            if (object != 0) {
+                unsigned char flag = 0;
+
+                object->vtbl->SetMember(object, self, &environment, path, &flag);
+                fn_82696330(&value);
+                Release(environment, &environment->refCount);
+                fn_82696330(&target);
+                return 1;
+            }
+        } else if (logErrors && self->vtbl->IsVerbose(self)) {
+            fn_826ADE60(self, "Error: SetVariable failed: can't resolve the path \"%s\"\n", (*name)->text);
+        }
+        fn_82696330(&value);
+        Release(environment, &environment->refCount);
+        fn_82696330(&target);
+        return 0;
+    }
+}

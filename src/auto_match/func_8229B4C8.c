@@ -1,71 +1,77 @@
-extern unsigned int *auStack_250;
-extern unsigned int *auStack_450;
-extern unsigned int *auStack_650;
-extern unsigned int *auStack_690;
-extern unsigned int *auStack_6d0;
-extern unsigned int *auStack_710;
-extern int fn_82297868();
-extern int fn_8229B6C8();
-extern int fn_8229C8C8();
-extern int fn_8229C9C0();
-extern int fn_8229CCA8();
-extern int fn_82358FD8();
-extern int fn_82528EE0();
-extern int fn_82F64CE0();
-extern unsigned int lbl_821916F4;
+/* Shows the "get ready" caption for a team game (red, blue or both teams), the optional objective with
+   its two scores, then starts the caption timer. */
+typedef struct WString_8229B4C8 {
+    union {
+        unsigned short buf[8];
+        unsigned short *ptr;
+    } bx; /* 0x00 */
 
+    unsigned int size; /* 0x10 */
+    unsigned int res;  /* 0x14 */
+    char alval;        /* 0x18 */
+} WString_8229B4C8;
 
-void fn_8229B4C8(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,int param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8,
-                  unsigned __int64 param_9,unsigned __int64 param_10)
+typedef struct Caption_8229B4C8 {
+    char pad0[0xc];
+    int busy; /* 0x0c */
+    char pad10[0x4c - 0x10];
+    int strings; /* 0x4c */
+    char pad50[0x70 - 0x50];
+    WString_8229B4C8 line1; /* 0x70 */
+    WString_8229B4C8 line2; /* 0x8c */
+} Caption_8229B4C8;
 
+extern unsigned short lbl_820E975C[];
+
+extern void fn_82297868(WString_8229B4C8 *s, const unsigned short *text, unsigned int length);
+extern unsigned int fn_82F64CE0(const unsigned short *text);
+extern int fn_82A1E1A0(const unsigned short *text);
+extern void fn_82358FD8(int strings, unsigned short *buf, int size, const char *key);
+extern int fn_82528EE0(unsigned short *buf, int size, const unsigned short *fmt, ...);
+extern void fn_8229C9C0(Caption_8229B4C8 *self, int type, const unsigned short *a, const unsigned short *b,
+                        const unsigned short *c, const unsigned short *d);
+extern void fn_8229C8C8(Caption_8229B4C8 *self, int type, const unsigned short *a, const unsigned short *b,
+                        const unsigned short *c);
+extern void fn_8229CCA8(Caption_8229B4C8 *self, const unsigned short *title, const unsigned short *objective,
+                        int arg1, int arg2, const unsigned short *score1, int arg3,
+                        const unsigned short *score2);
+extern void fn_8229B6C8(Caption_8229B4C8 *self, float duration, float delay, int arg);
+
+static __forceinline void AssignText(WString_8229B4C8 *s, const unsigned short *text)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned int in_stack_00000054;
-  unsigned char auStack_710 [64];
-  unsigned char auStack_6d0 [64];
-  unsigned char auStack_690 [64];
-  unsigned char auStack_650 [512];
-  unsigned char auStack_450 [512];
-  unsigned char auStack_250 [592];
-  
-  if (*(int *)(param_4 + 0xc) == 0) {
-    *(int *)(param_4 + 0x4c) = (int)param_5;
-    fn_82358FD8(param_5,auStack_650,0x100,0xffffffff821aafa4);
-    uVar1 = fn_82F64CE0(auStack_650);
-    fn_82297868(param_4 + 0x70,auStack_650,uVar1);
-    if ((int)param_6 == 4) {
-      fn_82358FD8(*(unsigned int *)(param_4 + 0x4c),auStack_450,0x100,0xffffffff821aaf6c);
-      fn_82358FD8(*(unsigned int *)(param_4 + 0x4c),auStack_250,0x100,0xffffffff821aaf58);
-      uVar1 = fn_82F64CE0(auStack_650);
-      fn_82297868(param_4 + 0x8c,auStack_650,uVar1);
-      fn_8229C9C0(param_4,4,auStack_450,auStack_650,auStack_250,auStack_650);
-    }
-    else {
-      if ((int)param_6 == 2) {
-        uVar1 = 0xffffffff821aaf6c;
-      }
-      else {
-        uVar1 = 0xffffffff821aaf58;
-      }
-      fn_82358FD8(*(unsigned int *)(param_4 + 0x4c),auStack_450,0x100,uVar1);
-      uVar3 = param_8;
-      if ((param_8 & 0xffffffff) == 0) {
-        uVar3 = 0xffffffff820e975c;
-      }
-      fn_8229C8C8(param_4,param_6,auStack_450,auStack_650,uVar3);
-    }
-    if (((param_8 & 0xffffffff) != 0) && (iVar2 = thunk_FUN_82f64ce0(param_8), 0 < iVar2)) {
-      fn_82358FD8(*(unsigned int *)(param_4 + 0x4c),auStack_710,0x20,0xffffffff821a8344);
-      fn_82528EE0(param_2,auStack_6d0,0x20,0xffffffff821a8518,param_2);
-      fn_82528EE0(param_3,auStack_690,0x20,0xffffffff821a8518,param_3);
-      fn_8229CCA8(param_4,auStack_710,param_8,param_9,param_10,auStack_6d0,in_stack_00000054,
-                      auStack_690);
-    }
-    fn_8229B6C8((double)lbl_821916F4,param_1,param_4);
-  }
-  return;
+    fn_82297868(s, text, fn_82F64CE0(text));
 }
 
+void fn_8229B4C8(Caption_8229B4C8 *self, int strings, int team, float delay, const unsigned short *objective,
+                 int arg1, int arg2, float score1, int arg3, float score2, int arg)
+{
+    unsigned short caption[0x100];
+    unsigned short red[0x100];
+    unsigned short blue[0x100];
+    unsigned short title[0x20];
+    unsigned short scoreText1[0x20];
+    unsigned short scoreText2[0x20];
+
+    if (self->busy != 0) {
+        return;
+    }
+    self->strings = strings;
+    fn_82358FD8(strings, caption, 0x100, "caption_getready");
+    AssignText(&self->line1, caption);
+    if (team == 4) {
+        fn_82358FD8(self->strings, red, 0x100, "caption_redteam");
+        fn_82358FD8(self->strings, blue, 0x100, "caption_blueteam");
+        AssignText(&self->line2, caption);
+        fn_8229C9C0(self, 4, red, caption, blue, caption);
+    } else {
+        fn_82358FD8(self->strings, red, 0x100, team == 2 ? "caption_redteam" : "caption_blueteam");
+        fn_8229C8C8(self, team, red, caption, objective ? objective : lbl_820E975C);
+    }
+    if (objective != 0 && fn_82A1E1A0(objective) > 0) {
+        fn_82358FD8(self->strings, title, 0x20, "resultslabel_objectiveTitle");
+        fn_82528EE0(scoreText1, 0x20, L"%.0f", score1);
+        fn_82528EE0(scoreText2, 0x20, L"%.0f", score2);
+        fn_8229CCA8(self, title, objective, arg1, arg2, scoreText1, arg3, scoreText2);
+    }
+    fn_8229B6C8(self, 4.5f, delay, arg);
+}

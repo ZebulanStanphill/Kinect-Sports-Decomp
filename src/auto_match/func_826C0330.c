@@ -1,107 +1,177 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_48;
-extern int fn_82694D70();
-extern int fn_826959C8();
-extern int fn_82695FA0();
-extern int fn_826964E0();
-extern int fn_82696588();
-extern int fn_82696BC8();
-extern int fn_826A8E58();
-extern int fn_826BF0F8();
-extern int fn_826BF258();
-extern unsigned int iStack_54;
-extern unsigned int iStack_5c;
-extern unsigned int uStack_50;
+typedef struct Value_826C0330 {
+    unsigned char type; /* 0x00 */
+    char pad1[7];
+} Value_826C0330;
 
+typedef struct Entry_826C0330 {
+    char pad0[0x18];
+    Value_826C0330 value; /* 0x18 */
+} Entry_826C0330;
 
-unsigned __int64 fn_826C0330(int param_1,int *param_2,int *param_3,unsigned char *param_4)
+typedef struct Table_826C0330 {
+    Entry_826C0330 *entries;
+} Table_826C0330;
 
+typedef struct Iterator_826C0330 {
+    Table_826C0330 *table;
+    int index;
+} Iterator_826C0330;
+
+typedef struct StringNode_826C0330 {
+    char pad0[4];
+    unsigned int lowercase; /* 0x04 */
+} StringNode_826C0330;
+
+typedef struct String_826C0330 {
+    StringNode_826C0330 *node;
+} String_826C0330;
+
+typedef struct NoCaseKey_826C0330 {
+    String_826C0330 *name;
+} NoCaseKey_826C0330;
+
+typedef struct Context_826C0330 {
+    char pad0[0x134];
+    StringNode_826C0330 *thisName; /* 0x134 */
+    char pad138[0x144 - 0x138];
+    StringNode_826C0330 *superName; /* 0x144 */
+} Context_826C0330;
+
+typedef struct Environment_826C0330 {
+    Context_826C0330 *context; /* 0x00 */
+    unsigned char version;     /* 0x04 */
+} Environment_826C0330;
+
+typedef struct Object_826C0330 Object_826C0330;
+
+typedef struct ObjectVtbl_826C0330 {
+    void *slots[11];
+    int (*GetMember)(Object_826C0330 *self, Environment_826C0330 *env, String_826C0330 *name,
+                     Value_826C0330 *result); /* 0x2c */
+} ObjectVtbl_826C0330;
+
+struct Object_826C0330 {
+    ObjectVtbl_826C0330 *vtbl;
+};
+
+typedef struct Scope_826C0330 {
+    char pad0[0x10];
+    Object_826C0330 object;      /* 0x10 */
+    struct Scope_826C0330 *next; /* 0x14 */
+    Table_826C0330 *members;     /* 0x18 */
+    void *prototype;             /* 0x1c */
+} Scope_826C0330;
+
+extern void fn_82694D70(StringNode_826C0330 *node);
+extern void fn_826959C8(Value_826C0330 *value);
+extern void fn_82695FA0(Value_826C0330 *value, Value_826C0330 *source);
+extern void fn_826964E0(Value_826C0330 *value, void **prototype);
+extern void fn_82696588(Value_826C0330 *value, void **prototype);
+extern void fn_82696BC8(Value_826C0330 *value, Scope_826C0330 *scope);
+extern unsigned char fn_826A8E58(Iterator_826C0330 *a, Iterator_826C0330 *b);
+extern Iterator_826C0330 *fn_826BF0F8(Iterator_826C0330 *out, Table_826C0330 **table, String_826C0330 *name);
+extern Iterator_826C0330 *fn_826BF258(Iterator_826C0330 *out, Table_826C0330 **table,
+                                      NoCaseKey_826C0330 *key);
+
+int fn_826C0330(Object_826C0330 *self, Environment_826C0330 *env, String_826C0330 *name,
+                Value_826C0330 *result)
 {
-  int *piVar1;
-  bool bVar2;
-  unsigned __int64 uVar3;
-  char cVar4;
-  int iVar5;
-  int iVar6;
-  int *piStack_60;
-  int iStack_5c;
-  int *piStack_58;
-  int iStack_54;
-  unsigned __int64 uStack_50;
-  unsigned char auStack_48 [72];
-  
-  iVar6 = param_1 + -0x10;
-  bVar2 = false;
-  if (*(unsigned char *)(param_2 + 1) < 7) {
-    if (*(int *)(*param_3 + 4) == 0) {
-      fn_82694D70();
-    }
-    piStack_60 = param_3;
-    if (*(int *)(*param_3 + 4) == 0) {
-      fn_82694D70();
-    }
-    for (; iVar6 != 0; iVar6 = *(int *)(iVar6 + 0x14)) {
-      if (*(int *)(*(int *)(*param_2 + 0x134) + 4) == *(int *)(*param_3 + 4)) goto LAB_826c0424;
-      if (*(int *)(*(int *)(*param_2 + 0x144) + 4) == *(int *)(*param_3 + 4)) goto LAB_826c044c;
-      fn_826BF258(&piStack_58,iVar6 + 0x18,&piStack_60);
-      uStack_50 = 0;
-      cVar4 = fn_826A8E58(auStack_48,&uStack_50);
-      piVar1 = piStack_58;
-      iStack_5c = iStack_54;
-      if (cVar4 == '\0') {
-LAB_826c0470:
-        iVar5 = iStack_5c * 0x20 + *piVar1;
-        if ((*(char *)(iVar5 + 0x18) == '\n') && (iVar6 != param_1 + -0x10)) {
-          uVar3 = (**(int (***)())(*(int *)(iVar6 + 0x10) + 0x2c))(iVar6 + 0x10,param_2,param_3,param_4)
-          ;
-          return uVar3;
-        }
-        fn_82695FA0(param_4,iVar5 + 0x18);
-        return 1;
-      }
-      if ((!bVar2) && (*(int *)(iVar6 + 0x1c) != 0)) {
-        fn_82696588(param_4,iVar6 + 0x1c);
-        bVar2 = true;
-      }
-    }
-  }
-  else {
-    for (; iVar6 != 0; iVar6 = *(int *)(iVar6 + 0x14)) {
-      if (*param_3 == *(int *)(*param_2 + 0x134)) goto LAB_826c0424;
-      if (*param_3 == *(int *)(*param_2 + 0x144)) goto LAB_826c044c;
-      fn_826BF0F8(&piStack_60,iVar6 + 0x18,param_3);
-      piStack_58 = (int *)0x0;
-      iStack_54 = 0;
-      uStack_50 = CONCAT44(piStack_60,iStack_5c);
-      cVar4 = fn_826A8E58(&uStack_50,&piStack_58);
-      piVar1 = piStack_60;
-      if (cVar4 == '\0') goto LAB_826c0470;
-      if ((!bVar2) && (*(int *)(iVar6 + 0x1c) != 0)) {
-        fn_82696588(param_4,iVar6 + 0x1c);
-        bVar2 = true;
-      }
-    }
-  }
-  return 0;
-LAB_826c0424:
-  iVar5 = 0;
-  if (*(int *)(iVar6 + 0x14) != 0) {
-    fn_82696BC8(param_4);
-    return 1;
-  }
-  goto LAB_826c043c;
-LAB_826c044c:
-  iVar5 = iVar6 + 0x1c;
-  if (*(int *)(iVar6 + 0x1c) != 0) {
-    fn_826964E0();
-    return 1;
-  }
-LAB_826c043c:
-  fn_826959C8(param_4,iVar5);
-  *param_4 = 0;
-  return 1;
-}
+    Scope_826C0330 *scope = (Scope_826C0330 *)((char *)self - 0x10);
+    unsigned char found = 0;
 
+    if (env->version > 6) {
+        for (; scope != 0; scope = scope->next) {
+            Iterator_826C0330 it;
+            Iterator_826C0330 end;
+            Iterator_826C0330 copy;
+
+            if (name->node == env->context->thisName) {
+                if (scope->next != 0) {
+                    fn_82696BC8(result, scope->next);
+                } else {
+                    fn_826959C8(result);
+                    result->type = 0;
+                }
+                return 1;
+            }
+            if (name->node == env->context->superName) {
+                if (scope->prototype != 0) {
+                    fn_826964E0(result, &scope->prototype);
+                } else {
+                    fn_826959C8(result);
+                    result->type = 0;
+                }
+                return 1;
+            }
+            fn_826BF0F8(&it, &scope->members, name);
+            end.table = 0;
+            end.index = 0;
+            copy = it;
+            if (!fn_826A8E58(&copy, &end)) {
+                Value_826C0330 *value = &it.table->entries[it.index].value;
+
+                if (value->type == 10 && scope != (Scope_826C0330 *)((char *)self - 0x10)) {
+                    return scope->object.vtbl->GetMember(&scope->object, env, name, result);
+                }
+                fn_82695FA0(result, value);
+                return 1;
+            }
+            if (!found && scope->prototype != 0) {
+                fn_82696588(result, &scope->prototype);
+                found = 1;
+            }
+        }
+    } else {
+        NoCaseKey_826C0330 key;
+
+        if (name->node->lowercase == 0) {
+            fn_82694D70(name->node);
+        }
+        key.name = name;
+        if (name->node->lowercase == 0) {
+            fn_82694D70(name->node);
+        }
+        for (; scope != 0; scope = scope->next) {
+            Iterator_826C0330 it;
+            Iterator_826C0330 end;
+            Iterator_826C0330 copy;
+
+            if (env->context->thisName->lowercase == name->node->lowercase) {
+                if (scope->next != 0) {
+                    fn_82696BC8(result, scope->next);
+                } else {
+                    fn_826959C8(result);
+                    result->type = 0;
+                }
+                return 1;
+            }
+            if (env->context->superName->lowercase == name->node->lowercase) {
+                if (scope->prototype != 0) {
+                    fn_826964E0(result, &scope->prototype);
+                } else {
+                    fn_826959C8(result);
+                    result->type = 0;
+                }
+                return 1;
+            }
+            fn_826BF258(&it, &scope->members, &key);
+            end.table = 0;
+            end.index = 0;
+            copy = it;
+            if (!fn_826A8E58(&copy, &end)) {
+                Value_826C0330 *value = &it.table->entries[it.index].value;
+
+                if (value->type == 10 && scope != (Scope_826C0330 *)((char *)self - 0x10)) {
+                    return scope->object.vtbl->GetMember(&scope->object, env, name, result);
+                }
+                fn_82695FA0(result, value);
+                return 1;
+            }
+            if (!found && scope->prototype != 0) {
+                fn_82696588(result, &scope->prototype);
+                found = 1;
+            }
+        }
+    }
+    return 0;
+}

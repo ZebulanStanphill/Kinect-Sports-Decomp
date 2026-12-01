@@ -1,59 +1,44 @@
-unsigned __int64 fn_828E9DB8(unsigned int *param_1,unsigned __int64 param_2,unsigned int param_3)
+typedef struct Writer_828E9DB8 {
+    unsigned int bitPos;   /* 0x0 */
+    unsigned int pos;      /* 0x4 */
+    unsigned char *buffer; /* 0x8 */
+    unsigned int capacity; /* 0xc */
+} Writer_828E9DB8;
 
+int fn_828E9DB8(Writer_828E9DB8 *writer, unsigned int value, int bits)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar7;
-  
-  uVar2 = 1;
-  if (param_3 == 0) {
-    return uVar2;
-  }
-  uVar3 = *param_1;
-  uVar6 = param_1[1];
-  if (param_1[3] < (uVar3 + param_3 + 7 >> 3) + uVar6) {
-    uVar2 = 0;
-  }
-  else {
-    if ((uVar3 != 0) && (7 < uVar3 + param_3)) {
-      uVar5 = 8 - uVar3;
-      uVar4 = (1 << (uVar5 & 0x3f)) - 1;
-      param_3 = param_3 - uVar5;
-      uVar1 = (unsigned int)param_2;
-      *(unsigned char *)(param_1[2] + uVar6) =
-           *(unsigned char *)(param_1[2] + uVar6) & ~(unsigned char)(uVar4 << (uVar3 & 0x3f));
-      param_2 = (unsigned __int64)(uVar1 >> (uVar5 & 0x3f));
-      *(unsigned char *)(param_1[2] + param_1[1]) =
-           (unsigned char)((uVar4 & uVar1) << (*param_1 & 0x3f)) | *(unsigned char *)(param_1[2] + param_1[1]);
-      *param_1 = 0;
-      param_1[1] = param_1[1] + 1;
-    }
-    uVar3 = (unsigned int)param_2;
-    if (7 < (int)param_3) {
-      uVar7 = (unsigned __int64)(param_3 >> 3);
-      param_3 = param_3 - (param_3 & 0xfffffff8);
-      do {
-        uVar3 = (unsigned int)((param_2 & 0xffffffff) >> 8);
-        *(char *)(param_1[2] + param_1[1]) = (char)param_2;
-        param_1[1] = param_1[1] + 1;
-        uVar7 = uVar7 - 1;
-        param_2 = (param_2 & 0xffffffff) >> 8;
-      } while (uVar7 != 0);
-    }
-    if (0 < (int)param_3) {
-      uVar6 = (1 << (param_3 & 0x3f)) - 1;
-      *(unsigned char *)(param_1[2] + param_1[1]) =
-           *(unsigned char *)(param_1[2] + param_1[1]) & ~(unsigned char)(uVar6 << (*param_1 & 0x3f));
-      *(unsigned char *)(param_1[2] + param_1[1]) =
-           (unsigned char)((uVar6 & uVar3) << (*param_1 & 0x3f)) | *(unsigned char *)(param_1[2] + param_1[1]);
-      *param_1 = *param_1 + param_3;
-      return uVar2;
-    }
-  }
-  return uVar2;
-}
+    Writer_828E9DB8 *self = writer;
+    int ok = 1;
+    unsigned int shift;
+    unsigned int mask;
 
+    if (bits == 0) {
+        return ok;
+    }
+    if (((self->bitPos + bits + 7) >> 3) + self->pos <= self->capacity) {
+        if (self->bitPos != 0 && self->bitPos + bits >= 8) {
+            shift = 8 - self->bitPos;
+            mask = (1 << shift) - 1;
+            bits -= shift;
+            self->buffer[self->pos] &= ~(mask << self->bitPos);
+            self->buffer[self->pos] |= (mask & value) << writer->bitPos;
+            value >>= shift;
+            self->bitPos = 0;
+            self->pos++;
+        }
+        while (bits >= 8) {
+            self->buffer[self->pos++] = (unsigned char)value;
+            value >>= 8;
+            bits -= 8;
+        }
+        if (bits > 0) {
+            mask = (1 << bits) - 1;
+            self->buffer[self->pos] &= ~(mask << self->bitPos);
+            self->buffer[self->pos] |= (mask & value) << self->bitPos;
+            self->bitPos += bits;
+        }
+    } else {
+        ok = 0;
+    }
+    return ok;
+}

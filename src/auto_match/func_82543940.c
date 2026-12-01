@@ -1,82 +1,77 @@
-extern int fn_82542200();
-extern int fn_826310E0();
-extern int fn_8263A120();
-extern int fn_82640A98();
+typedef struct Matrix_82543940 {
+    float m[16];
+} Matrix_82543940;
 
+typedef struct DrawInfo_82543940 {
+    void *vertexBuffer;        /* 0x00 */
+    int primitivesPerInstance; /* 0x04 */
+} DrawInfo_82543940;
 
-void fn_82543940(unsigned int *param_1,unsigned int *param_2)
+typedef struct Batcher_82543940 {
+    void *device; /* 0x00 */
+    char pad4[0x2C];
+    int currentBatch; /* 0x30 */
+    char pad34[8];
+    int useConstants;               /* 0x3C */
+    int verticesPerInstance;        /* 0x40 */
+    int batchSize;                  /* 0x44 */
+    int batchCount;                 /* 0x48 */
+    int remainder;                  /* 0x4C */
+    Matrix_82543940 instances[682]; /* 0x50 */
+    char padAAD0[0x10C];
+    int vertexTotal; /* 0xABDC */
+    int drawTotal;   /* 0xABE0 */
+} Batcher_82543940;
 
+extern void fn_8263A120(void *device, void *vertexBuffer);
+extern void fn_82542200(Batcher_82543940 *self, Matrix_82543940 *instances, int index);
+extern void fn_82640A98(void *device, int type, int start, int base, int count);
+extern void fn_826310E0(void *device, unsigned int start, const void *src, unsigned int count,
+                        unsigned __int64 mask);
+
+static __forceinline void SetConstants(void *device, unsigned int start, const void *src, unsigned int count)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar5;
-  unsigned __int64 uVar6;
-  int iVar8;
-  __int64 lVar7;
-  
-  param_1[10999] = param_1[0x10] * param_2[1] + param_1[10999];
-  param_1[11000] =
-       param_1[11000] +
-       (int)((-(unsigned __int64)(unsigned int)param_1[0x13] & ~(unsigned __int64)(unsigned int)param_1[0x13] & 0xffffffff) >>
-            0x1f) + param_1[0x12];
-  iVar8 = 0;
-  fn_8263A120(*param_1,*param_2);
-  if (param_1[0xf] == 0) {
-    lVar7 = 0;
-    if (0 < (int)param_1[0x12]) {
-      do {
-        fn_82542200(param_1,param_1 + 0x14,lVar7);
-        fn_82640A98(*param_1,4,0,0,(__int64)(int)param_2[1] * (__int64)(int)param_1[0x11]);
-        lVar7 = lVar7 + 1;
-      } while ((int)lVar7 < (int)param_1[0x12]);
-    }
-  }
-  else {
-    iVar3 = 0;
-    if (0 < (int)param_1[0x12]) {
-      do {
-        uVar4 = (unsigned __int64)(unsigned int)param_1[0x11];
-        if ((param_1[0xc] != iVar8) && (param_1[0xc] = iVar8, 0 < (int)param_1[0x11])) {
-          uVar6 = 0x85;
-          puVar5 = param_1 + iVar8 * 0x10 + 0x14;
-          do {
-            uVar2 = (uVar6 & 0xffffffff) >> 2;
-            fn_826310E0(*param_1,uVar6,puVar5,3,
-                         (unsigned __int64)
-                         (-0x8000000000000000 >> (((uVar6 + 2 & 0xffffffff) >> 2) - uVar2 & 0x7f))
-                         >> (uVar2 & 0x7f));
-            uVar4 = uVar4 - 1;
-            puVar5 = puVar5 + 0x10;
-            uVar6 = uVar6 + 3;
-          } while (uVar4 != 0);
-        }
-        fn_82640A98(*param_1,4,0,0,(__int64)(int)param_2[1] * (__int64)(int)param_1[0x11]);
-        iVar8 = iVar8 + param_1[0x11];
-        iVar3 = iVar3 + 1;
-      } while (iVar3 < (int)param_1[0x12]);
-    }
-    uVar1 = param_1[0x13];
-    uVar4 = (unsigned __int64)uVar1;
-    if (0 < (int)uVar1) {
-      if ((param_1[0xc] != iVar8) && (param_1[0xc] = iVar8, 0 < (int)uVar1)) {
-        uVar6 = 0x85;
-        puVar5 = param_1 + iVar8 * 0x10 + 0x14;
-        do {
-          uVar2 = (uVar6 & 0xffffffff) >> 2;
-          fn_826310E0(*param_1,uVar6,puVar5,3,
-                       (unsigned __int64)
-                       (-0x8000000000000000 >> (((uVar6 + 2 & 0xffffffff) >> 2) - uVar2 & 0x7f)) >>
-                       (uVar2 & 0x7f));
-          uVar4 = uVar4 - 1;
-          puVar5 = puVar5 + 0x10;
-          uVar6 = uVar6 + 3;
-        } while (uVar4 != 0);
-      }
-      fn_82640A98(*param_1,4,0,0,(__int64)(int)param_1[0x13] * (__int64)(int)param_2[1]);
-    }
-  }
-  return;
+    unsigned int first = start >> 2;
+    unsigned int last = (start + count - 1) >> 2;
+
+    fn_826310E0(device, start, src, count,
+                (unsigned __int64)((__int64)0x8000000000000000ULL >> (last - first)) >> first);
 }
 
+static __forceinline void UploadInstances(Batcher_82543940 *self, int first, int count)
+{
+    int i;
+
+    if (self->currentBatch != first) {
+        self->currentBatch = first;
+        for (i = 0; i < count; i++) {
+            SetConstants(self->device, 0x85 + i * 3, &self->instances[first + i], 3);
+        }
+    }
+}
+
+void fn_82543940(Batcher_82543940 *self, DrawInfo_82543940 *draw)
+{
+    int first = 0;
+    int i;
+
+    self->vertexTotal += self->verticesPerInstance * draw->primitivesPerInstance;
+    self->drawTotal = self->drawTotal + (self->remainder > 0) + self->batchCount;
+    fn_8263A120(self->device, draw->vertexBuffer);
+    if (self->useConstants != 0) {
+        for (i = 0; i < self->batchCount; i++) {
+            UploadInstances(self, first, self->batchSize);
+            fn_82640A98(self->device, 4, 0, 0, draw->primitivesPerInstance * self->batchSize);
+            first += self->batchSize;
+        }
+        if (self->remainder > 0) {
+            UploadInstances(self, first, self->remainder);
+            fn_82640A98(self->device, 4, 0, 0, self->remainder * draw->primitivesPerInstance);
+        }
+    } else {
+        for (i = 0; i < self->batchCount; i++) {
+            fn_82542200(self, self->instances, i);
+            fn_82640A98(self->device, 4, 0, 0, draw->primitivesPerInstance * self->batchSize);
+        }
+    }
+}

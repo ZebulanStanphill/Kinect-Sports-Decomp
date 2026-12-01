@@ -1,77 +1,99 @@
-extern int fn_8267B648();
-extern int fn_8267BC00();
-extern int fn_826912E0();
-extern int fn_826913D8();
-extern int fn_82692630();
-extern int memcpy();
+#include <string.h>
 
+typedef struct Options_8267C0B8 {
+    unsigned int flags;    /* 0x00 */
+    int param1;            /* 0x04 */
+    int param2;            /* 0x08 */
+    int param3;            /* 0x0C */
+    int param4;            /* 0x10 */
+    int param5;            /* 0x14 */
+    int unk18;             /* 0x18 */
+    unsigned int parentId; /* 0x1C */
+} Options_8267C0B8;
 
-int fn_8267C0B8(__int64 param_1,char *param_2,unsigned int param_3,unsigned int *param_4)
+typedef struct Context_8267C0B8 {
+    char pad0[0x1F6];
+    unsigned char ready; /* 0x1F6 */
+} Context_8267C0B8;
 
+typedef struct Entry_8267C0B8 {
+    char pad0[8];
+    unsigned int size;        /* 0x08 */
+    int refCount;             /* 0x0C */
+    int unk10;                /* 0x10 */
+    int unk14;                /* 0x14 */
+    Options_8267C0B8 options; /* 0x18 */
+    int userData;             /* 0x38 */
+    char *name;               /* 0x3C */
+    char pad40[0x24];
+    unsigned char notFlag0; /* 0x64 */
+    unsigned char notFlag4; /* 0x65 */
+    char pad66[2];
+    Context_8267C0B8 *context; /* 0x68 */
+    int unk6C;                 /* 0x6C */
+    char inner[0x228];         /* 0x70 */
+    char nameBuffer[1];        /* 0x298 */
+} Entry_8267C0B8;
+
+typedef struct Manager_8267C0B8 {
+    char pad0[0x118];
+    char pool[0x1AC]; /* 0x118 */
+    char lock[0x1C];  /* 0x2C4 */
+} Manager_8267C0B8;
+
+extern void RtlEnterCriticalSection(void *section);
+extern void RtlLeaveCriticalSection(void *section);
+extern Entry_8267C0B8 *fn_826912E0(void *pool, unsigned int size);
+extern void fn_826913D8(void *pool, void *block, unsigned int size);
+extern Entry_8267C0B8 *fn_8267BC00(Entry_8267C0B8 *entry);
+extern int fn_8267B648(Manager_8267C0B8 *self, unsigned int id);
+extern Context_8267C0B8 *fn_82692630(void *inner, int parent, Entry_8267C0B8 *entry, int flags, int param1,
+                                     int param2, int param3, int param4, int param5);
+
+Entry_8267C0B8 *fn_8267C0B8(Manager_8267C0B8 *self, const char *name, int userData, Options_8267C0B8 *options)
 {
-  char cVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  __int64 lVar7;
-  int iVar9;
-  unsigned __int64 uVar8;
-  int iVar10;
-  char *pcVar11;
-  unsigned __int64 uVar12;
-  
-  RtlEnterCriticalSection(param_1 + 0x2c4);
-  RtlLeaveCriticalSection(param_1 + 0x2c4);
-  pcVar11 = param_2;
-  do {
-    cVar1 = *pcVar11;
-    pcVar11 = pcVar11 + 1;
-  } while (cVar1 != '\0');
-  uVar6 = (unsigned int)(pcVar11 + (0x2a7 - (int)param_2)) & 0xfffffff0;
-  lVar7 = fn_826912E0(param_1 + 0x118,uVar6);
-  if (lVar7 != 0) {
-    uVar12 = 0;
-    if ((*param_4 & 2) != 0) {
-      uVar12 = 0x10;
-    }
-    if ((*param_4 & 4) == 0) {
-      uVar12 = uVar12 | 0x20;
-    }
-    iVar9 = fn_8267BC00(lVar7);
-    if (lVar7 + 0x70 == 0) {
-      iVar10 = 0;
-    }
-    else {
-      uVar2 = param_4[4];
-      uVar3 = param_4[3];
-      uVar4 = param_4[2];
-      uVar5 = param_4[1];
-      uVar8 = fn_8267B648(param_1,param_4[7]);
-      iVar10 = fn_82692630(lVar7 + 0x70,uVar8,iVar9,uVar12,uVar5,uVar4,uVar3,uVar2);
-    }
-    if (*(char *)(iVar10 + 0x1f6) != '\0') {
-      *(unsigned int *)(iVar9 + 8) = uVar6;
-      *(unsigned int *)(iVar9 + 0xc) = 1;
-      *(unsigned int *)(iVar9 + 0x14) = 0;
-      memcpy(iVar9 + 0x18,param_4,0x20);
-      *(unsigned int *)(iVar9 + 0x38) = param_3;
-      *(int *)(iVar9 + 0x3c) = (int)(lVar7 + 0x298);
-      *(unsigned char *)(iVar9 + 100) = ~(unsigned char)*param_4 & 1;
-      uVar6 = *param_4;
-      *(int *)(iVar9 + 0x68) = iVar10;
-      *(unsigned char *)(iVar9 + 0x65) = (unsigned char)((~(unsigned __int64)uVar6 & 0xffffffff) >> 4) & 1;
-      pcVar11 = param_2;
-      do {
-        cVar1 = *pcVar11;
-        pcVar11 = pcVar11 + 1;
-      } while (cVar1 != '\0');
-      memcpy(lVar7 + 0x298,param_2,(int)pcVar11 - (int)param_2);
-      return iVar9;
-    }
-    fn_826913D8(param_1 + 0x118,lVar7,uVar6);
-  }
-  return 0;
-}
+    unsigned int size;
+    Entry_8267C0B8 *block;
+    Entry_8267C0B8 *entry;
+    Context_8267C0B8 *context;
+    void *inner;
+    int flags;
 
+    RtlEnterCriticalSection(self->lock);
+    RtlLeaveCriticalSection(self->lock);
+    size = (strlen(name) + 0x2A8) & ~0xF;
+    block = fn_826912E0(self->pool, size);
+    if (block == 0) {
+        return 0;
+    }
+    flags = 0;
+    if (options->flags & 2) {
+        flags = 0x10;
+    }
+    if ((options->flags & 4) == 0) {
+        flags |= 0x20;
+    }
+    entry = fn_8267BC00(block);
+    inner = block->inner;
+    if (inner != 0) {
+        context = fn_82692630(inner, fn_8267B648(self, options->parentId), entry, flags, options->param1,
+                              options->param2, options->param3, options->param4, options->param5);
+    } else {
+        context = 0;
+    }
+    if (context->ready == 0) {
+        fn_826913D8(self->pool, block, size);
+        return 0;
+    }
+    entry->size = size;
+    entry->refCount = 1;
+    entry->unk14 = 0;
+    memcpy(&entry->options, options, sizeof(Options_8267C0B8));
+    entry->userData = userData;
+    entry->name = block->nameBuffer;
+    entry->notFlag0 = ~options->flags & 1;
+    entry->notFlag4 = (~options->flags >> 4) & 1;
+    entry->context = context;
+    memcpy(block->nameBuffer, name, strlen(name) + 1);
+    return entry;
+}

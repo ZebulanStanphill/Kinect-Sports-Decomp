@@ -1,68 +1,69 @@
-typedef unsigned char bool;
-extern int fn_82CA8498();
-extern int fn_82CAAA10();
+typedef struct Macroblock_82C84080 {
+    unsigned int flags; /* 0x00 */
+    char pad4[0x14];
+} Macroblock_82C84080;
 
+typedef struct Decoder_82C84080 {
+    char pad0[0x88];
+    unsigned int mbWidth;  /* 0x88 */
+    unsigned int mbHeight; /* 0x8c */
+    char pad90[0xcc - 0x90];
+    int lumaStride;   /* 0xcc */
+    int chromaStride; /* 0xd0 */
+    int width;        /* 0xd4 */
+    int height;       /* 0xd8 */
+    char paddc[0xe4 - 0xdc];
+    int lumaRowBytes;   /* 0xe4 */
+    int chromaRowBytes; /* 0xe8 */
+    int lumaOffset;     /* 0xec */
+    char padf0[0x110 - 0xf0];
+    Macroblock_82C84080 *macroblocks; /* 0x110 */
+    char pad114[0x50c8 - 0x114];
+    int fieldA; /* 0x50c8 */
+    int fieldB; /* 0x50cc */
+} Decoder_82C84080;
 
-void fn_82C84080(int param_1,int param_2)
+extern void fn_82CA8498(Decoder_82C84080 *decoder, int mode);
+extern void fn_82CAAA10(Decoder_82C84080 *decoder);
 
+void fn_82C84080(Decoder_82C84080 *decoder, int interlaced)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  bool bVar5;
-  bool bVar6;
-  unsigned int uVar7;
-  int iVar8;
-  unsigned int *puVar9;
-  unsigned int uVar10;
-  
-  if (param_2 == 0) {
-    fn_82CA8498(param_1,0);
-    fn_82CAAA10(param_1);
-  }
-  else {
-    iVar1 = *(int *)(param_1 + 0xd4);
-    iVar2 = *(int *)(param_1 + 0xd8);
-    fn_82CA8498(param_1,2);
-    fn_82CAAA10(param_1);
-    iVar3 = *(int *)(param_1 + 0xcc);
-    *(int *)(param_1 + 0xd4) = iVar1 >> 1;
-    *(int *)(param_1 + 0xd8) = iVar2 >> 1;
-    *(int *)(param_1 + 0xe4) = iVar3 << 5;
-    *(int *)(param_1 + 0xec) = iVar3 * 0x10 + -8;
-    *(int *)(param_1 + 0xe8) = *(int *)(param_1 + 0xd0) << 4;
-    *(int *)(param_1 + 0xcc) = iVar3 << 1;
-    *(int *)(param_1 + 0xd0) = *(int *)(param_1 + 0xd0) << 1;
-    if ((*(int *)(param_1 + 0x50c8) != 0) && (*(int *)(param_1 + 0x50cc) != 0)) {
-      iVar1 = *(int *)(param_1 + 0x8c);
-      iVar8 = 0;
-      iVar2 = *(int *)(param_1 + 0x88);
-      uVar7 = 0;
-      iVar3 = *(int *)(param_1 + 0x110);
-      if (iVar1 != 0) {
-        do {
-          uVar10 = 0;
-          if (*(int *)(param_1 + 0x88) != 0) {
-            puVar9 = (unsigned int *)(iVar8 * 0x18 + iVar2 * iVar1 * 0x18 + iVar3 + -0x18);
-            do {
-              iVar8 = iVar8 + 1;
-              puVar4 = puVar9 + 6;
-              bVar6 = *(int *)(param_1 + 0x88) - 1U == uVar10;
-              bVar5 = uVar10 == 0;
-              uVar10 = uVar10 + 1;
-              puVar9 = puVar9 + 6;
-              *puVar9 = (unsigned int)((((unsigned __int64)LZCOUNT((*(int *)(param_1 + 0x8c) + -1) - uVar7) >> 4 &
-                                 2 | (unsigned __int64)bVar6) << 2 |
-                               (unsigned __int64)bVar5 | (unsigned __int64)LZCOUNT(uVar7) >> 4 & 2) << 0xc) |
-                        *puVar4 & 0xffff0fff;
-            } while (uVar10 < *(unsigned int *)(param_1 + 0x88));
-          }
-          uVar7 = uVar7 + 1;
-        } while (uVar7 < *(unsigned int *)(param_1 + 0x8c));
-      }
-    }
-  }
-  return;
-}
+    int width;
+    int height;
+    int lumaStride;
+    unsigned int index;
+    unsigned int x;
+    unsigned int y;
+    Macroblock_82C84080 *second;
+    unsigned int edges;
 
+    if (interlaced != 0) {
+        width = decoder->width >> 1;
+        height = decoder->height >> 1;
+        fn_82CA8498(decoder, 2);
+        fn_82CAAA10(decoder);
+        lumaStride = decoder->lumaStride;
+        decoder->width = width;
+        decoder->height = height;
+        decoder->lumaRowBytes = lumaStride << 5;
+        decoder->lumaOffset = (lumaStride << 4) - 8;
+        decoder->chromaRowBytes = decoder->chromaStride << 4;
+        decoder->lumaStride = lumaStride << 1;
+        decoder->chromaStride = decoder->chromaStride << 1;
+        if (decoder->fieldA != 0 && decoder->fieldB != 0) {
+            index = 0;
+            second = decoder->macroblocks + decoder->mbWidth * decoder->mbHeight;
+            for (y = 0; y < decoder->mbHeight; y++) {
+                for (x = 0; x < decoder->mbWidth; x++) {
+                    edges = ((x == 0) | ((y == 0) << 1)) & 0xf;
+                    edges |= (((y == decoder->mbHeight - 1) << 1) | (x == decoder->mbWidth - 1)) << 2;
+                    second[index].flags = (second[index].flags & 0xffff0fff) | (edges << 12);
+                    index++;
+                }
+            }
+        }
+    } else {
+        fn_82CA8498(decoder, 0);
+        fn_82CAAA10(decoder);
+    }
+}
