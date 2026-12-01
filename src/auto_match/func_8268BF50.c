@@ -1,75 +1,47 @@
-extern int fn_8267BE38();
-extern int fn_8268B120();
-extern int fn_8268B1F0();
-extern int fn_8268BB68();
-extern int fn_826BD078();
-extern unsigned int lbl_831E7E64;
-extern unsigned int stack0x00000014;
-extern unsigned int uStack00000014;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+typedef struct StringBuffer_8268BF50 {
+    char *data;                 /* 0x00 */
+    unsigned int size;          /* 0x04 */
+    unsigned int bufferSize;    /* 0x08 */
+    unsigned int growSize;      /* 0x0c */
+    unsigned char lengthIsSize; /* 0x10 */
+    void *heap;                 /* 0x14 */
+} StringBuffer_8268BF50;
 
+extern void *lbl_831E7E64;
+extern unsigned int fn_826BD078(const char **text);
+extern void fn_8268B120(StringBuffer_8268BF50 *buffer, unsigned int c);
+extern void fn_8268B1F0(StringBuffer_8268BF50 *buffer, const char *text, int length);
+extern void fn_8268BB68(void *out, StringBuffer_8268BF50 *buffer);
+extern void fn_8267BE38(void *block);
 
-void fn_8268BF50(unsigned int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+void fn_8268BF50(const char *text, int unused, void *out)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned int uStack00000014;
-  int aiStack_50 [4];
-  unsigned char uStack_40;
-  unsigned int uStack_3c;
-  
-  aiStack_50[1] = 0;
-  aiStack_50[2] = 0;
-  aiStack_50[0] = 0;
-  aiStack_50[3] = 0x200;
-  uStack_40 = 0;
-  uStack_3c = lbl_831E7E64;
-  uStack00000014 = param_1;
-  uVar1 = fn_826BD078(&stack0x00000014);
-  iVar4 = 0;
-  if ((uVar1 & 0xffffffff) != 0) {
-    do {
-      uVar2 = 0xffffffff82005c40;
-      if ((uVar1 & 0xffffffff) == 0x3c) {
-LAB_8268bfe4:
-        uVar3 = 4;
-LAB_8268c020:
-        fn_8268B1F0(aiStack_50,uVar2,uVar3);
-      }
-      else {
-        if ((uVar1 & 0xffffffff) == 0x3e) {
-          uVar2 = 0xffffffff82005c48;
-          goto LAB_8268bfe4;
-        }
-        uVar2 = 0xffffffff82005c50;
-        if ((uVar1 & 0xffffffff) == 0x22) {
-LAB_8268c008:
-          uVar3 = 6;
-          goto LAB_8268c020;
-        }
-        if ((uVar1 & 0xffffffff) == 0x27) {
-          uVar2 = 0xffffffff82005c58;
-          goto LAB_8268c008;
-        }
-        if ((uVar1 & 0xffffffff) == 0x26) {
-          uVar3 = 5;
-          uVar2 = 0xffffffff82005c60;
-          goto LAB_8268c020;
-        }
-        fn_8268B120(aiStack_50,uVar1);
-      }
-      uVar1 = fn_826BD078(&stack0x00000014);
-      iVar4 = aiStack_50[0];
-    } while ((uVar1 & 0xffffffff) != 0);
-  }
-  fn_8268BB68(param_3,aiStack_50);
-  if (iVar4 != 0) {
-    fn_8267BE38(iVar4);
-  }
-  return;
-}
+    StringBuffer_8268BF50 buffer;
+    unsigned int c;
 
+    buffer.data = 0;
+    buffer.size = 0;
+    buffer.bufferSize = 0;
+    buffer.growSize = 0x200;
+    buffer.lengthIsSize = 0;
+    buffer.heap = lbl_831E7E64;
+    while ((c = fn_826BD078(&text)) != 0) {
+        if (c == '<') {
+            fn_8268B1F0(&buffer, "&lt;", 4);
+        } else if (c == '>') {
+            fn_8268B1F0(&buffer, "&gt;", 4);
+        } else if (c == '"') {
+            fn_8268B1F0(&buffer, "&quot;", 6);
+        } else if (c == '\'') {
+            fn_8268B1F0(&buffer, "&apos;", 6);
+        } else if (c == '&') {
+            fn_8268B1F0(&buffer, "&amp;", 5);
+        } else {
+            fn_8268B120(&buffer, c);
+        }
+    }
+    fn_8268BB68(out, &buffer);
+    if (buffer.data != 0) {
+        fn_8267BE38(buffer.data);
+    }
+}

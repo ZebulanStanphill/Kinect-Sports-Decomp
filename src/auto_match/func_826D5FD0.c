@@ -1,82 +1,78 @@
-extern unsigned int *auStack_38;
-extern int fn_82683F88();
-extern int fn_8268ACE8();
-extern int fn_826CD8A8();
-extern int fn_826D2840();
+#include <string.h>
 
+typedef struct StringData_826D5FD0 {
+    unsigned int size; /* 0x0 */
+    int refCount;      /* 0x4 */
+    char text[1];      /* 0x8 */
+} StringData_826D5FD0;
 
-void fn_826D5FD0(int param_1,unsigned int *param_2,unsigned __int64 param_3)
+/* The low two bits of the data pointer are flags. */
+typedef struct String_826D5FD0 {
+    unsigned int data;
+} String_826D5FD0;
 
+typedef struct FrameRef_826D5FD0 {
+    const String_826D5FD0 *name; /* 0x0 */
+    const unsigned int *frame;   /* 0x4 */
+} FrameRef_826D5FD0;
+
+typedef struct Timeline_826D5FD0 {
+    char pad00[0x14];
+    void *namedFrames; /* 0x14 */
+    char pad18[4];
+    unsigned int loadingFrame; /* 0x1c */
+    char pad20[0x14];
+    unsigned char buttonFrames; /* 0x34 */
+} Timeline_826D5FD0;
+
+typedef struct Log_826D5FD0 {
+    char pad00[0xc];
+    char channel[1]; /* 0x0c */
+} Log_826D5FD0;
+
+extern int fn_826CD8A8(void *table, const String_826D5FD0 *name, unsigned int *frame);
+extern void fn_82683F88(void *log, const char *format, ...);
+extern unsigned int fn_8268ACE8(const String_826D5FD0 *name);
+extern void fn_826D2840(void *table, void *heap, FrameRef_826D5FD0 *entry);
+
+static __forceinline const char *ToCStr(const String_826D5FD0 *string)
 {
-  char cVar1;
-  char cVar3;
-  int iVar2;
-  char *pcVar4;
-  char *pcVar5;
-  char *pcVar6;
-  unsigned char bVar7;
-  int iVar8;
-  unsigned int *puStack_40;
-  unsigned int *puStack_3c;
-  unsigned int auStack_38 [14];
-  
-  iVar8 = param_1 + 0x14;
-  puStack_40 = (unsigned int *)0x0;
-  cVar3 = fn_826CD8A8(iVar8,param_2,&puStack_40);
-  if ((cVar3 == '\x01') && ((param_3 & 0xffffffff) != 0)) {
-    fn_82683F88(param_3 + 0xc,0xffffffff8200c458,*(unsigned int *)(param_1 + 0x1c),
-                      ((unsigned __int64)*param_2 & 0xfffffffc) + 8,puStack_40);
-  }
-  iVar2 = fn_8268ACE8(param_2);
-  if (iVar2 != 0) {
-    pcVar6 = (char *)((*param_2 & 0xfffffffc) + 8);
-    if (*pcVar6 == '_') {
-      pcVar4 = "_up";
-      pcVar5 = pcVar6;
-      do {
-        cVar3 = *pcVar5;
-        cVar1 = *pcVar4;
-        if (cVar3 == '\0') break;
-        pcVar5 = pcVar5 + 1;
-        pcVar4 = pcVar4 + 1;
-      } while (cVar3 == cVar1);
-      if (cVar3 == cVar1) {
-        bVar7 = *(unsigned char *)(param_1 + 0x34) | 1;
-      }
-      else {
-        pcVar4 = "_down";
-        pcVar5 = pcVar6;
-        do {
-          cVar3 = *pcVar5;
-          cVar1 = *pcVar4;
-          if (cVar3 == '\0') break;
-          pcVar5 = pcVar5 + 1;
-          pcVar4 = pcVar4 + 1;
-        } while (cVar3 == cVar1);
-        if (cVar3 == cVar1) {
-          bVar7 = *(unsigned char *)(param_1 + 0x34) | 2;
-        }
-        else {
-          pcVar5 = "_over";
-          do {
-            cVar3 = *pcVar6;
-            cVar1 = *pcVar5;
-            if (cVar3 == '\0') break;
-            pcVar6 = pcVar6 + 1;
-            pcVar5 = pcVar5 + 1;
-          } while (cVar3 == cVar1);
-          if (cVar3 != cVar1) goto LAB_826d6128;
-          bVar7 = *(unsigned char *)(param_1 + 0x34) | 4;
-        }
-      }
-      *(unsigned char *)(param_1 + 0x34) = bVar7;
-    }
-  }
-LAB_826d6128:
-  auStack_38[0] = *(unsigned int *)(param_1 + 0x1c);
-  puStack_3c = auStack_38;
-  puStack_40 = param_2;
-  fn_826D2840(iVar8,iVar8,&puStack_40);
-  return;
+    return ((StringData_826D5FD0 *)(string->data & ~3))->text;
 }
 
+void fn_826D5FD0(Timeline_826D5FD0 *self, const String_826D5FD0 *name, Log_826D5FD0 *log)
+{
+    void *namedFrames = &self->namedFrames;
+    unsigned int frame;
+
+    {
+        unsigned int existing = 0;
+
+        if ((unsigned char)fn_826CD8A8(namedFrames, name, &existing) == 1 && log != 0) {
+            fn_82683F88(log->channel,
+                        "AddFrameName(%d, '%s') -- frame name already assigned to frame %d; overriding\n",
+                        self->loadingFrame, ToCStr(name), existing);
+        }
+    }
+    if (fn_8268ACE8(name) != 0) {
+        const char *text = ToCStr(name);
+
+        if (text[0] == '_') {
+            if (strcmp(text, "_up") == 0) {
+                self->buttonFrames |= 1;
+            } else if (strcmp(text, "_down") == 0) {
+                self->buttonFrames |= 2;
+            } else if (strcmp(text, "_over") == 0) {
+                self->buttonFrames |= 4;
+            }
+        }
+    }
+    {
+        FrameRef_826D5FD0 entry;
+
+        frame = self->loadingFrame;
+        entry.name = name;
+        entry.frame = &frame;
+        fn_826D2840(namedFrames, namedFrames, &entry);
+    }
+}

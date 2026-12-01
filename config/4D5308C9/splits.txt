@@ -140279,7 +140279,7 @@ auto_match/func_82CFDB58.cpp:
 	.pdata      start:0x82216280 end:0x82216288
 	.text       start:0x82CFDB58 end:0x82CFDC88
 
-auto_match/func_82CFDC88.c:
+auto_match/func_82CFDC88.cpp:
 	.pdata      start:0x82216288 end:0x82216290
 	.text       start:0x82CFDC88 end:0x82CFDF44
 
