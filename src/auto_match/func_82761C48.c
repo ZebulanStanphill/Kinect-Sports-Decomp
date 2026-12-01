@@ -1,107 +1,97 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_cc;
-extern int fn_8275E130();
-extern int fn_8275E498();
-extern int fn_8275FD58();
-extern int fn_82760648();
-extern unsigned int iStack_a0;
-extern unsigned int iStack_d8;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_c0;
-extern unsigned int uStack_c4;
-extern unsigned int uStack_c8;
-extern unsigned int uStack_dc;
-extern unsigned int uStack_e0;
+typedef struct Shape_82761C48 Shape_82761C48;
 
+typedef struct ShapeVtable_82761C48 {
+    void (*reserved[17])(void);
+    void (*getDimensions)(Shape_82761C48 *, int *, int *);
+} ShapeVtable_82761C48;
 
-unsigned __int64 fn_82761C48(int *param_1)
+struct Shape_82761C48 {
+    const ShapeVtable_82761C48 *vtable;
+};
 
+typedef struct Path_82761C48 {
+    char pad00[0x14];
+    int properties[3];    /* 0x14 */
+    unsigned char opcode; /* 0x20 */
+    char pad21[0x53];
+} Path_82761C48;
+
+typedef struct Cursor_82761C48 {
+    Path_82761C48 *path; /* 0x0 */
+    int state;           /* 0x4 */
+} Cursor_82761C48;
+
+typedef struct Coordinates_82761C48 {
+    float x;
+    float y;
+} Coordinates_82761C48;
+
+typedef struct Points_82761C48 {
+    float values[4];    /* 0x0 */
+    unsigned int count; /* 0x10 */
+} Points_82761C48;
+
+extern Path_82761C48 *fn_82760648(Path_82761C48 *, Shape_82761C48 *);
+extern Cursor_82761C48 *fn_8275FD58(Cursor_82761C48 *, Path_82761C48 *);
+extern void fn_8275E130(Cursor_82761C48 *, float *, float *);
+extern void fn_8275E498(Cursor_82761C48 *, Points_82761C48 *);
+
+static __forceinline unsigned int HashBytes(unsigned int hash, const void *data, unsigned int count)
 {
-  bool bVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned char *pbVar4;
-  __int64 lVar5;
-  unsigned char bStack_e1;
-  unsigned int uStack_e0;
-  unsigned int uStack_dc;
-  int iStack_d8;
-  unsigned char abStack_d1 [5];
-  unsigned char auStack_cc [3];
-  unsigned char bStack_c9;
-  unsigned int uStack_c8;
-  unsigned int uStack_c4;
-  unsigned int uStack_c0;
-  unsigned char abStack_b0 [16];
-  int iStack_a0;
-  unsigned char auStack_90 [20];
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  char cStack_70;
-  
-  uStack_dc = 0;
-  uStack_e0 = 0;
-  (**(int (***)())(*param_1 + 0x44))(param_1,&uStack_dc,&uStack_e0);
-  uVar3 = 0x1505;
-  lVar5 = 4;
-  iVar2 = 4;
-  do {
-    uVar3 = (unsigned __int64)*(unsigned char *)((int)&uStack_e0 + iVar2 + 3) ^ uVar3 * 0x21;
-    lVar5 = lVar5 + -1;
-    iVar2 = iVar2 + -1;
-  } while (lVar5 != 0);
-  lVar5 = 4;
-  iVar2 = 4;
-  do {
-    uVar3 = (unsigned __int64)(&bStack_e1)[iVar2] ^ uVar3 * 0x21;
-    lVar5 = lVar5 + -1;
-    iVar2 = iVar2 + -1;
-  } while (lVar5 != 0);
-  fn_82760648(auStack_90,param_1);
-  while (cStack_70 != '\x01') {
-    uStack_c8 = uStack_7c;
-    lVar5 = 0xc;
-    uStack_c4 = uStack_78;
-    uStack_c0 = uStack_74;
-    iVar2 = 0xc;
+    const unsigned char *bytes = (const unsigned char *)data;
+
     do {
-      uVar3 = (unsigned __int64)(&bStack_c9)[iVar2] ^ uVar3 * 0x21;
-      lVar5 = lVar5 + -1;
-      iVar2 = iVar2 + -1;
-    } while (lVar5 != 0);
-    fn_8275FD58(&iStack_d8,auStack_90);
-    fn_8275E130(&iStack_d8,abStack_d1 + 1,auStack_cc);
-    lVar5 = 8;
-    iVar2 = 8;
-    do {
-      uVar3 = (unsigned __int64)abStack_d1[iVar2] ^ uVar3 * 0x21;
-      lVar5 = lVar5 + -1;
-      iVar2 = iVar2 + -1;
-    } while (lVar5 != 0);
-    while( true ) {
-      if ((*(unsigned char *)(iStack_d8 + 0x20) == 1) ||
-         (bVar1 = false, (*(unsigned char *)(iStack_d8 + 0x20) & 0x80) == 0)) {
-        bVar1 = true;
-      }
-      if (bVar1) break;
-      fn_8275E498(&iStack_d8,abStack_b0);
-      iVar2 = iStack_a0 * 4;
-      if (iVar2 != 0) {
-        pbVar4 = abStack_b0 + iVar2;
-        do {
-          pbVar4 = pbVar4 + -1;
-          uVar3 = uVar3 * 0x21 ^ (unsigned __int64)*pbVar4;
-          iVar2 = iVar2 + -1;
-        } while (iVar2 != 0);
-      }
-    }
-  }
-  return uVar3;
+        --count;
+        hash = bytes[count] ^ (hash * 33);
+    } while (count != 0);
+    return hash;
 }
 
+unsigned int fn_82761C48(Shape_82761C48 *self)
+{
+    int second;
+    int first;
+    Cursor_82761C48 cursor;
+    Coordinates_82761C48 origin;
+    int properties[3];
+    Points_82761C48 points;
+    Path_82761C48 path;
+    unsigned int hash;
+
+    first = 0;
+    second = 0;
+    self->vtable->getDimensions(self, &first, &second);
+    hash = HashBytes(5381, &first, sizeof(first));
+    hash = HashBytes(hash, &second, sizeof(second));
+    fn_82760648(&path, self);
+    while (path.opcode != 1) {
+        unsigned char end;
+
+        properties[0] = path.properties[0];
+        properties[1] = path.properties[1];
+        properties[2] = path.properties[2];
+        hash = HashBytes(hash, properties, sizeof(properties));
+        fn_8275FD58(&cursor, &path);
+        fn_8275E130(&cursor, &origin.x, &origin.y);
+        hash = HashBytes(hash, &origin, sizeof(origin));
+        for (;;) {
+            unsigned int count;
+            const unsigned char *bytes;
+
+            end = cursor.path->opcode == 1 || (cursor.path->opcode & 0x80) == 0;
+            if (end) {
+                break;
+            }
+            fn_8275E498(&cursor, &points);
+            count = points.count * sizeof(float);
+            if (count != 0) {
+                unsigned int i;
+                bytes = (const unsigned char *)points.values + count;
+                for (i = count; i != 0; --i) {
+                    hash = (hash * 33) ^ *--bytes;
+                }
+            }
+        }
+    }
+    return hash;
+}

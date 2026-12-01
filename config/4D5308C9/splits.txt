@@ -66561,7 +66561,7 @@ auto_match/func_82703F48.c:
 	.pdata      start:0x821F9248 end:0x821F9250
 	.text       start:0x82703F48 end:0x82703FE0
 
-auto_match/func_82703FE0.c:
+auto_match/func_82703FE0.cpp:
 	.pdata      start:0x821F9250 end:0x821F9258
 	.text       start:0x82703FE0 end:0x82704230
 

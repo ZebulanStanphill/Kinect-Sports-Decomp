@@ -1,101 +1,72 @@
-extern unsigned int *auStack_140;
-extern unsigned int *auStack_150;
-extern unsigned int *auStack_b0;
-extern unsigned int *auStack_c0;
-extern int fn_82575FA8();
-extern int XMemSet();
-extern unsigned int lbl_82192734;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_7d;
-extern unsigned int uStack_80;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Effects_82575FA8 Effects_82575FA8;
 
-void fn_82560100(double param_1,int param_2,unsigned __int64 param_3,int param_4,unsigned __int64 param_5,
-                  int param_6,unsigned __int64 param_7)
+typedef struct Desc_82560100 {
+    __vector4 position;  /* 0x0 */
+    __vector4 direction; /* 0x10 */
+    char pad20[0x70];
+    __vector4 position2;  /* 0x90 */
+    __vector4 direction2; /* 0xa0 */
+    char padb0[0x20];
+    unsigned char flagA; /* 0xd0 */
+    char padd1[2];
+    unsigned char flagC; /* 0xd3 */
+    char padd4[0x14];
+    int index;          /* 0xe8 */
+    int extra;          /* 0xec */
+    unsigned int color; /* 0xf0 */
+    char padf4[0xc];
+} Desc_82560100;
 
+typedef struct Owner_82560100 {
+    char pad0[0x828];
+    float scale; /* 0x828 */
+    char pad82c[0x110];
+    Effects_82575FA8 *effects; /* 0x93c */
+} Owner_82560100;
+
+extern const float lbl_82192730[7];
+extern void *XMemSet(void *, int, unsigned int);
+extern void *fn_82575FA8(Effects_82575FA8 *, unsigned int *, void *, int, int, float, int, float, int, int);
+
+void *fn_82560100(Owner_82560100 *self, unsigned int *name, const __vector4 *position, float factor,
+                  const __vector4 *direction, int id, int options, int extra)
 {
-  unsigned int *puVar1;
-  int in_r0;
-  double dVar2;
-  double dVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int in_register_00010480;
-  unsigned int in_register_00010484;
-  unsigned int in_register_00010488;
-  unsigned int in_vr72;
-  unsigned char auStack_150 [16];
-  unsigned char auStack_140 [128];
-  unsigned char auStack_c0 [16];
-  unsigned char auStack_b0 [48];
-  unsigned char uStack_80;
-  unsigned char uStack_7d;
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  
-  dVar3 = (double)*(float *)(param_2 + 0x828);
-  XMemSet(auStack_150,0,0x100);
-  puVar1 = (unsigned int *)(in_r0 + param_4 & 0xfffffff0);
-  uVar4 = *puVar1;
-  uVar5 = puVar1[1];
-  uVar6 = puVar1[2];
-  uVar7 = puVar1[3];
-  uStack_60 = 0xfeeb1e0;
-  uStack_80 = 1;
-  puVar1 = (unsigned int *)((unsigned int)(auStack_c0 + in_r0) & 0xfffffff0);
-  *puVar1 = uVar4;
-  puVar1[1] = uVar5;
-  puVar1[2] = uVar6;
-  puVar1[3] = uVar7;
-  puVar1 = (unsigned int *)((unsigned int)(auStack_150 + in_r0) & 0xfffffff0);
-  *puVar1 = uVar4;
-  puVar1[1] = uVar5;
-  puVar1[2] = uVar6;
-  puVar1[3] = uVar7;
-  if (param_6 == 0) {
-    puVar1 = (unsigned int *)((unsigned int)(auStack_b0 + in_r0) & 0xfffffff0);
-    *puVar1 = in_register_00010480;
-    puVar1[1] = in_register_00010484;
-    puVar1[2] = in_register_00010488;
-    puVar1[3] = in_vr72;
-    puVar1 = (unsigned int *)((unsigned int)(auStack_140 + in_r0) & 0xfffffff0);
-    *puVar1 = in_register_00010480;
-    puVar1[1] = in_register_00010484;
-    puVar1[2] = in_register_00010488;
-    puVar1[3] = in_vr72;
-  }
-  else {
-    puVar1 = (unsigned int *)(in_r0 + param_6 & 0xfffffff0);
-    uVar4 = *puVar1;
-    uVar5 = puVar1[1];
-    uVar6 = puVar1[2];
-    uVar7 = puVar1[3];
-    puVar1 = (unsigned int *)((unsigned int)(auStack_b0 + in_r0) & 0xfffffff0);
-    *puVar1 = uVar4;
-    puVar1[1] = uVar5;
-    puVar1[2] = uVar6;
-    puVar1[3] = uVar7;
-    puVar1 = (unsigned int *)((unsigned int)(auStack_140 + in_r0) & 0xfffffff0);
-    *puVar1 = uVar4;
-    puVar1[1] = uVar5;
-    puVar1[2] = uVar6;
-    puVar1[3] = uVar7;
-  }
-  uStack_64 = 0;
-  uStack_68 = 0xffffffff;
-  uStack_7d = 0;
-  dVar2 = param_1;
-  if (param_1 == (double)ltcg_pool_0_0f) {
-    dVar2 = (double)lbl_82192734;
-  }
-  fn_82575FA8(dVar3,dVar2,*(unsigned int *)(param_2 + 0x93c),param_3,auStack_150,
-                    param_1 == (double)lbl_82192734,0,1,param_7);
-  return;
-}
+    float scale = self->scale;
+    Desc_82560100 desc;
+    __vector4 value;
+    Effects_82575FA8 *effects;
+    float duration;
+    int isDefault;
 
+    XMemSet(&desc, 0, sizeof(desc));
+    value = *position;
+    desc.color = 0x0feeb1e0;
+    desc.flagA = 1;
+    desc.position2 = value;
+    desc.position = value;
+    if (direction != 0) {
+        value = *direction;
+        desc.direction2 = value;
+        desc.direction = value;
+    } else {
+        desc.direction2 = __VMXGetReg(72);
+        desc.direction = __VMXGetReg(72);
+    }
+    effects = self->effects;
+    desc.extra = 0;
+    desc.index = -1;
+    desc.flagC = 0;
+    if (factor == 0.0f) {
+        duration = lbl_82192730[1];
+    } else {
+        duration = factor;
+    }
+    if (factor == lbl_82192730[1]) {
+        isDefault = 1;
+    } else {
+        isDefault = 0;
+    }
+    return fn_82575FA8(effects, name, &desc, isDefault, 0, scale, id, duration, options, extra);
+}
