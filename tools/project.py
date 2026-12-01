@@ -69,6 +69,9 @@ class Object:
             # code in reverse link order, so they recreate the original's constant pool
             # lbl_821954B0 (__pool@_0) and its constant homes before the unit is compiled.
             # The unit also needs "pool_aliases": {"__pool@_0": "lbl_821954B0"}
+            # "vars": the unit's source reads a home as a variable (it has the line
+            # #include "pool_homes.c" and reads e.g. lbl_8218E8E8[0]): src/pools is on its
+            # include path and pool_homes.c is not linked a second time
             "ltcg_pool": None,
             "mw_version": None,
             # {compiled symbol: original symbol}: renamed in the unit's object after
@@ -1099,18 +1102,23 @@ def generate_build_ninja(
                     "cflags": unit_cflags(other),
                 })
                 implicit.append(other.src_path)
+            home_vars = obj.options.get("ltcg_pool") == "vars"
             if obj.options.get("ltcg_pool"):
                 # the pool primers are not units of the game: plain sources of the repository
                 for pool_name in ("pool_homes_ext.c", "pool_homes.c", "pool_821954B0_2.c", "pool_821954B0.c"):
                     pool_src = Path(config.src_dir) / "pools" / pool_name
                     if not pool_src.exists():
                         sys.exit(f"{obj.name}: ltcg_pool needs {pool_src} (km/pools/make_primer.py writes it)")
+                    implicit.append(pool_src)
+                    if home_vars and pool_name == "pool_homes.c":
+                        continue  # the unit's own source includes it
                     others.append({
                         "name": f"pools/{pool_name}",
                         "source": pool_src.as_posix(),
                         "cflags": ["/nologo", "/c", "/TC", "/O1"],
                     })
-                    implicit.append(pool_src)
+            if home_vars:
+                all_cflags = [*all_cflags, f"/I{(Path(config.src_dir) / 'pools').as_posix()}"]
             compilers_dir = config.compilers()
             spec = {
                 "wrapper": str(config.ltcg_wrapper) if config.ltcg_wrapper else None,
