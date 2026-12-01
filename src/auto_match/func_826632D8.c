@@ -1,56 +1,46 @@
-extern unsigned int *auStack_70;
-extern int fn_82663428();
-extern int fn_82663470();
-extern int fn_826634A0();
-extern int fn_8266C340();
-extern int fn_82A2A378();
-extern unsigned int iStack_18;
-extern unsigned int uStack0000001e;
-extern unsigned int uStack00000026;
-extern unsigned int uStack0000002c;
-extern unsigned int uStack00000034;
-extern unsigned int uStack0000003c;
-extern unsigned int uStack00000046;
+#include <stddef.h>
 
+typedef struct Cultures_826632D8 {
+    unsigned short language; /* 0x00 */
+    unsigned short region;   /* 0x02 */
+    char name[0x1c];         /* 0x04 */
+    char locale[0x1c];       /* 0x20 */
+    char suffix[0x1c];       /* 0x3c */
+    unsigned short flags;    /* 0x58 */
+} Cultures_826632D8;
 
-unsigned short *
-fn_826632D8(unsigned short *param_1,unsigned short param_2,unsigned short param_3,unsigned int param_4,
-             unsigned int param_5,unsigned int param_6,unsigned short param_7)
+extern void fn_82663428(void *);
+extern void fn_82663470(void *, const char *);
+extern void fn_826634A0(void *, const char *);
+extern void fn_8266C340(const wchar_t *, ...);
+extern int fn_82A2A378(unsigned int, unsigned int, const unsigned short *, int, char *, int, const char *,
+                       int *);
 
+Cultures_826632D8 *fn_826632D8(Cultures_826632D8 *self, unsigned short language, unsigned short region,
+                               const unsigned short *name, const char *locale, const unsigned short *suffix,
+                               unsigned short flags)
 {
-  unsigned short *puStack00000014;
-  unsigned short uStack0000001e;
-  unsigned short uStack00000026;
-  unsigned int uStack0000002c;
-  unsigned int uStack00000034;
-  unsigned int uStack0000003c;
-  unsigned short uStack00000046;
-  unsigned char auStack_70 [88];
-  int iStack_18;
-  
-  *param_1 = param_2;
-  param_1[1] = param_3;
-  puStack00000014 = param_1;
-  uStack0000001e = param_2;
-  uStack00000026 = param_3;
-  uStack0000002c = param_4;
-  uStack00000034 = param_5;
-  uStack0000003c = param_6;
-  uStack00000046 = param_7;
-  fn_82663428(param_1 + 2);
-  fn_826634A0(puStack00000014 + 0x10,uStack00000034);
-  fn_82663428(puStack00000014 + 0x1e);
-  puStack00000014[0x2c] = uStack00000046;
-  iStack_18 = fn_82A2A378(0,0,uStack0000002c,0xffffffffffffffff,auStack_70,0x55,0,0);
-  if (iStack_18 < 1) {
-    fn_8266C340(0xffffffff820015c0,0xffffffff82001d38,0x4e,0xffffffff82001940);
-  }
-  fn_82663470(puStack00000014 + 2,auStack_70);
-  iStack_18 = fn_82A2A378(0,0,uStack0000003c,0xffffffffffffffff,auStack_70,0x55,0,0);
-  if (iStack_18 < 1) {
-    fn_8266C340(0xffffffff820015c0,0xffffffff82001d38,0x53,0xffffffff82001940);
-  }
-  fn_82663470(puStack00000014 + 0x1e,auStack_70);
-  return puStack00000014;
-}
+    char buffer[88];
 
+    self->language = language;
+    self->region = region;
+    fn_82663428(self->name);
+    fn_826634A0(self->locale, locale);
+    fn_82663428(self->suffix);
+    self->flags = flags;
+    {
+        int converted = fn_82A2A378(0, 0, name, -1, buffer, 85, 0, 0);
+        if (converted <= 0) {
+            fn_8266C340(L"Assert failed. File: %s. Line: %d. Condition: %s",
+                        L"d:\\work\\external\\xlip\\1.0\\XLipCultures.h", 78, L"iRet > 0");
+        }
+        fn_82663470(self->name, buffer);
+        converted = fn_82A2A378(0, 0, suffix, -1, buffer, 85, 0, 0);
+        if (converted <= 0) {
+            fn_8266C340(L"Assert failed. File: %s. Line: %d. Condition: %s",
+                        L"d:\\work\\external\\xlip\\1.0\\XLipCultures.h", 83, L"iRet > 0");
+        }
+    }
+    fn_82663470(self->suffix, buffer);
+    return self;
+}

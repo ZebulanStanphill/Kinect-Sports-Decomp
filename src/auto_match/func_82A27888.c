@@ -1,76 +1,87 @@
-extern int fn_82A26800();
-extern int fn_82A27010();
-extern unsigned int stack0x0000003c;
-extern unsigned int uStack0000003c;
+typedef struct Entry_82A27888 {
+    unsigned short length;
+    unsigned short previousLength;
+    unsigned char index;
+    unsigned char flags;
+} Entry_82A27888;
 
+typedef struct Segment_82A27888 {
+    Entry_82A27888 entry;
+    unsigned char pad06[0xa];
+    unsigned int signature;
+    unsigned int flags;
+    void *heap;
+    unsigned int pad1c;
+    unsigned int base;
+    int pages;
+    unsigned int first;
+    unsigned int end;
+    int uncommittedPages;
+    unsigned char pad34[0xc];
+    Entry_82A27888 *last;
+} Segment_82A27888;
 
-unsigned __int64
-RtlpInitializeHeapSegment(unsigned short *param_1,unsigned short *param_2,unsigned char param_3,unsigned int param_4,
-             unsigned short *param_5,unsigned int param_6,unsigned int param_7)
+typedef struct Heap_82A27888 {
+    Entry_82A27888 entry;
+    unsigned char pad06[0x5a];
+    Segment_82A27888 *segments[16];
+    unsigned char padA0[0x4f0];
+    unsigned int allocationFlags;
+} Heap_82A27888;
 
+extern int NtAllocateVirtualMemory(unsigned int *, unsigned int *, unsigned int, unsigned int, unsigned int);
+extern void fn_82A26800(Segment_82A27888 *, unsigned int, unsigned int);
+extern void fn_82A27010(Heap_82A27888 *, Entry_82A27888 *, int);
+
+unsigned char RtlpInitializeHeapSegment(Heap_82A27888 *heap, Segment_82A27888 *segment, unsigned char index,
+                                        unsigned int flags, unsigned int base, unsigned int committedEnd,
+                                        unsigned int reserveEnd)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned short uVar6;
-  int iVar7;
-  unsigned int uStack0000003c;
-  int aiStack_60;
-  
-  uVar4 = param_7 - (int)param_5;
-  uVar1 = (int)param_2 + 0x57U & 0xfffffff0;
-  iVar7 = ((int)uVar4 >> 0x10) + (unsigned int)((int)uVar4 < 0 && (uVar4 & 0xffff) != 0);
-  if (param_1 == param_5) {
-    uVar6 = *param_1;
-  }
-  else {
-    uVar6 = 0;
-  }
-  if (uVar1 + 0x10 < param_6) {
-LAB_82a27940:
-    param_7 = param_7 - param_6;
-    param_2[1] = uVar6;
-    *param_2 = (short)((int)(uVar1 - (int)param_2) >> 4);
-    *(unsigned char *)(param_2 + 2) = param_3;
-    *(unsigned int *)(param_2 + 10) = param_4;
-    uVar5 = (__int64)((int)param_7 >> 0x10) +
-            (unsigned __int64)((int)param_7 < 0 && (param_7 & 0xffff) != 0);
-    *(unsigned short **)(param_2 + 0xc) = param_1;
-    *(unsigned short **)(param_2 + 0x10) = param_5;
-    *(unsigned int *)(param_2 + 0x14) = uVar1;
-    *(unsigned char *)((int)param_2 + 5) = 1;
-    *(unsigned int *)(param_2 + 8) = 0xffeeffee;
-    *(unsigned short **)(param_2 + 0x16) = param_5 + iVar7 * 0x8000;
-    *(int *)(param_2 + 0x12) = iVar7;
-    *(int *)(param_2 + 0x18) = (int)uVar5;
-    uStack0000003c = param_6;
-    if (uVar5 != 0) {
-      fn_82A26800(param_2,param_6,(uVar5 & 0xffff) << 0x10);
-    }
-    *(unsigned short **)(param_1 + (param_3 + 0x18) * 2) = param_2;
-    uVar6 = *param_2;
-    *(unsigned char *)(uVar1 + 5) = 0x10;
-    *(unsigned int *)(param_2 + 0x20) = uVar1;
-    *(unsigned char *)(uVar1 + 4) = param_3;
-    *(unsigned short *)(uVar1 + 2) = uVar6;
-    fn_82A27010(param_1,uVar1,(int)(uStack0000003c - uVar1) >> 4);
-    uVar2 = 1;
-  }
-  else {
-    if (uVar1 + 0x10 < param_7) {
-      aiStack_60 = (uVar1 - param_6) + 0x10;
-      uStack0000003c = param_6;
-      iVar3 = NtAllocateVirtualMemory
-                        (&stack0x0000003c,&aiStack_60,0x60001000,4,*(unsigned int *)(param_1 + 0x2c8));
-      if (-1 < iVar3) {
-        param_6 = aiStack_60 + uStack0000003c;
-        goto LAB_82a27940;
-      }
-    }
-    uVar2 = 0;
-  }
-  return uVar2;
-}
+    unsigned int size;
+    int pages = (int)(reserveEnd - base) / 0x10000;
+    unsigned int first = ((unsigned int)segment + 0x57) & ~15u;
+    unsigned short previousLength;
+    unsigned short length;
+    int uncommittedPages;
+    Entry_82A27888 *entry;
 
+    if ((unsigned int)heap == base)
+        previousLength = heap->entry.length;
+    else
+        previousLength = 0;
+
+    length = (unsigned short)((int)(first - (unsigned int)segment) >> 4);
+    if (first + 16 >= committedEnd) {
+        if (first + 16 >= reserveEnd)
+            return 0;
+        size = first - committedEnd + 16;
+        if (NtAllocateVirtualMemory(&committedEnd, &size, 0x60001000, 4, heap->allocationFlags) < 0)
+            return 0;
+        committedEnd += size;
+    }
+    uncommittedPages = (int)(reserveEnd - committedEnd) / 0x10000;
+    segment->entry.previousLength = previousLength;
+    segment->entry.length = length;
+    segment->entry.index = index;
+    segment->flags = flags;
+    segment->heap = heap;
+    segment->base = base;
+    segment->first = first;
+    segment->entry.flags = 1;
+    segment->signature = 0xffeeffee;
+    segment->end = base + pages * 0x10000;
+    segment->pages = pages;
+    segment->uncommittedPages = uncommittedPages;
+    if (uncommittedPages)
+        fn_82A26800(segment, committedEnd, uncommittedPages * 0x10000);
+
+    heap->segments[index] = segment;
+    entry = (Entry_82A27888 *)first;
+    length = segment->entry.length;
+    entry->flags = 0x10;
+    segment->last = entry;
+    entry->index = index;
+    entry->previousLength = length;
+    fn_82A27010(heap, entry, (int)(committedEnd - first) >> 4);
+    return 1;
+}

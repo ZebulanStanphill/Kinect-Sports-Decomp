@@ -1,93 +1,120 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_50;
-extern int fn_8275E130();
-extern int fn_8275E198();
-extern int fn_8275FD10();
-extern int fn_8275FD58();
-extern int fn_82760B00();
-extern int fn_82F68CC0();
-extern unsigned int uStack_30;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+#include <string.h>
 
+typedef struct Picture_82762178 {
+    char pad00[0x20];
+    unsigned char state;
+} Picture_82762178;
 
-__int64 fn_82762178(int param_1,unsigned int *param_2)
+typedef struct Handle_82762178 {
+    Picture_82762178 *picture;
+    int state;
+} Handle_82762178;
 
+typedef union ExtentsTail_82762178 {
+    struct {
+        float right;
+        float bottom;
+        unsigned char flags;
+    } geometry;
+
+    unsigned int words[3];
+} ExtentsTail_82762178;
+
+typedef struct Extents_82762178 {
+    float left;
+    float top;
+    ExtentsTail_82762178 tail;
+} Extents_82762178;
+
+typedef struct Value_82762178 {
+    int tag;
+    Extents_82762178 extents;
+} Value_82762178;
+
+typedef struct Source_82762178 {
+    char pad00[0x14];
+    unsigned int sizes[3];
+    unsigned char state;
+    char pad21[0x53];
+} Source_82762178;
+
+typedef struct View_82762178 {
+    char pad00[8];
+    Source_82762178 source;
+    Handle_82762178 handle;
+    Value_82762178 value;
+} View_82762178;
+
+extern void fn_8275E130(Handle_82762178 *, float *, float *);
+extern void fn_8275E198(Handle_82762178 *, Extents_82762178 *, unsigned char);
+extern void fn_8275FD10(Source_82762178 *);
+extern Handle_82762178 *fn_8275FD58(Handle_82762178 *, Source_82762178 *);
+extern void fn_82760B00(Source_82762178 *);
+
+static __forceinline unsigned char IsSimple(const Handle_82762178 *handle)
 {
-  unsigned char bVar1;
-  int iVar2;
-  bool bVar3;
-  unsigned int *puVar4;
-  unsigned int uVar6;
-  __int64 lVar5;
-  unsigned char auStack_50 [16];
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  unsigned char uStack_30;
-  
-  puVar4 = (unsigned int *)(param_1 + 0x84);
-  fn_82F68CC0(param_2,puVar4,0x18);
-  iVar2 = *(int *)(param_1 + 0x84);
-  if (iVar2 == 0) {
-LAB_827621bc:
-    bVar1 = *(unsigned char *)(*(int *)(param_1 + 0x7c) + 0x20);
-    if (bVar1 == 1) {
-LAB_827621dc:
-      bVar3 = true;
+    unsigned char state = handle->picture->state;
+    if (state == 1 || (state & 0x80) == 0) {
+        return 1;
     }
-    else {
-      bVar3 = false;
-      if ((bVar1 & 0x80) == 0) goto LAB_827621dc;
-    }
-    if (!bVar3) {
-      fn_8275E198(param_1 + 0x7c,&uStack_40,0);
-      *puVar4 = 3;
-      *(unsigned int *)(param_1 + 0x88) = uStack_40;
-      *(unsigned int *)(param_1 + 0x8c) = uStack_3c;
-      *(unsigned int *)(param_1 + 0x90) = uStack_38;
-      *(unsigned int *)(param_1 + 0x94) = uStack_34;
-      *(unsigned char *)(param_1 + 0x98) = uStack_30;
-      goto LAB_827622c4;
-    }
-    uVar6 = 2;
-  }
-  else {
-    if (iVar2 != 2) {
-      if (iVar2 != 3) goto LAB_827622c4;
-      goto LAB_827621bc;
-    }
-    if (*(char *)(param_1 + 0x28) != '\x01') {
-      if (*(char *)(param_1 + 0x28) == '\x02') {
-        if (*(char *)(param_1 + 0x28) != '\x01') {
-          if (*(char *)(param_1 + 0x28) == '\x02') {
-            fn_8275FD10();
-          }
-          else {
-            fn_82760B00(param_1 + 8);
-          }
-        }
-      }
-      *puVar4 = 0;
-      *(unsigned int *)(param_1 + 0x90) = *(unsigned int *)(param_1 + 0x1c);
-      *(unsigned int *)(param_1 + 0x94) = *(unsigned int *)(param_1 + 0x20);
-      *(unsigned int *)(param_1 + 0x98) = *(unsigned int *)(param_1 + 0x24);
-      puVar4 = (unsigned int *)fn_8275FD58(auStack_50,param_1 + 8);
-      *(unsigned int *)(param_1 + 0x7c) = *puVar4;
-      *(unsigned int *)(param_1 + 0x80) = puVar4[1];
-      fn_8275E130(param_1 + 0x7c,param_1 + 0x88,param_1 + 0x8c);
-      goto LAB_827622c4;
-    }
-    uVar6 = 4;
-  }
-  *puVar4 = uVar6;
-LAB_827622c4:
-  lVar5 = (unsigned __int64)*param_2 - 4;
-  return lVar5 - (((unsigned __int64)*param_2 - 5) + (unsigned __int64)(lVar5 == 0));
+    return 0;
 }
 
+static __forceinline void Update(Source_82762178 *source)
+{
+    if (source->state != 1) {
+        if (source->state == 2) {
+            fn_8275FD10(source);
+        } else {
+            fn_82760B00(source);
+        }
+    }
+}
+
+static __forceinline void CopySizes(unsigned int *out, const unsigned int *sizes)
+{
+    out[0] = sizes[0];
+    out[1] = sizes[1];
+    out[2] = sizes[2];
+}
+
+int fn_82762178(View_82762178 *self, Value_82762178 *out)
+{
+    Value_82762178 *value = &self->value;
+    Handle_82762178 handle;
+    Extents_82762178 extents;
+    int tag;
+
+    memcpy(out, value, sizeof(*out));
+    tag = value->tag;
+    switch (tag) {
+    case 0:
+    case 3:
+        if (IsSimple(&self->handle)) {
+            value->tag = 2;
+        } else {
+            fn_8275E198(&self->handle, &extents, 0);
+            value->tag = 3;
+            self->value.extents.left = extents.left;
+            self->value.extents.top = extents.top;
+            self->value.extents.tail.geometry.right = extents.tail.geometry.right;
+            self->value.extents.tail.geometry.bottom = extents.tail.geometry.bottom;
+            self->value.extents.tail.geometry.flags = extents.tail.geometry.flags;
+        }
+        break;
+    case 2:
+        if (self->source.state == 1) {
+            value->tag = 4;
+        } else {
+            if (self->source.state == 2) {
+                Update(&self->source);
+            }
+            value->tag = 0;
+            CopySizes(self->value.extents.tail.words, self->source.sizes);
+            self->handle = *fn_8275FD58(&handle, &self->source);
+            fn_8275E130(&self->handle, &self->value.extents.left, &self->value.extents.top);
+        }
+        break;
+    }
+    return out->tag != 4;
+}

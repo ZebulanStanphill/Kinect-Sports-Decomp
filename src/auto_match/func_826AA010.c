@@ -1,107 +1,88 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82693A98();
-extern int fn_82693B08();
-extern int fn_826944C8();
-extern int fn_826949A8();
-extern int fn_82696D38();
-extern int fn_826972E0();
-extern int fn_826A98D8();
-extern unsigned int iStack_4c;
-extern unsigned int lbl_82005758;
+typedef struct StringNode_826AA010 {
+    const char *text;
+    void *manager;
+    int refCount;
+} StringNode_826AA010;
 
+typedef struct Character_826AA010 Character_826AA010;
 
-__int64 fn_826AA010(unsigned __int64 param_1,int param_2,char *param_3,unsigned int *param_4,int *param_5
-                      )
+typedef struct Vtable_826AA010 {
+    void *reserved[71];
+    unsigned char (*findIndex)(Character_826AA010 *, const char *, int *, int);
+} Vtable_826AA010;
 
+struct Character_826AA010 {
+    const Vtable_826AA010 *vtable;
+};
+
+typedef struct Environment_826AA010 {
+    char pad00[0x74];
+    Character_826AA010 *target;
+} Environment_826AA010;
+
+typedef struct Value_826AA010 {
+    unsigned char type;
+} Value_826AA010;
+
+extern void fn_82696D38(StringNode_826AA010 **, const Value_826AA010 *, Environment_826AA010 *, int, int);
+extern unsigned int fn_82693A98(StringNode_826AA010 **);
+extern unsigned int fn_82693B08(StringNode_826AA010 **, int);
+extern StringNode_826AA010 **fn_826949A8(StringNode_826AA010 **, StringNode_826AA010 **, int, int);
+extern Character_826AA010 *fn_826A98D8(Environment_826AA010 *, StringNode_826AA010 **, unsigned int);
+extern void fn_826944C8(StringNode_826AA010 *);
+extern double fn_826972E0(const Value_826AA010 *, Environment_826AA010 *);
+
+static __forceinline void Release(StringNode_826AA010 *node)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  bool bVar3;
-  __int64 lVar4;
-  int iVar5;
-  int *piVar6;
-  int *piVar7;
-  char cVar8;
-  __int64 lVar9;
-  __int64 lVar10;
-  __int64 lVar11;
-  double dVar12;
-  unsigned int *puStack_50;
-  int iStack_4c;
-  int aiStack_48 [18];
-  
-  cVar8 = *param_3;
-  piVar6 = *(int **)(param_2 + 0x74);
-  lVar10 = 0;
-  if (cVar8 == '\x05') {
-    fn_82696D38(&puStack_50,param_3,param_2,0xffffffffffffffff,0);
-    lVar4 = fn_82693A98(&puStack_50);
-    lVar11 = 0;
-    if (0 < lVar4) {
-      do {
-        iVar5 = fn_82693B08(&puStack_50,lVar11);
-        if (iVar5 == 0x3a) {
-          fn_826949A8(&iStack_4c,&puStack_50,0,lVar11);
-          piVar6 = (int *)fn_826A98D8(param_2,&iStack_4c,0);
-          if (piVar6 != (int *)0x0) {
-            if ((int)lVar11 < (int)lVar4) {
-              piVar7 = (int *)fn_826949A8(aiStack_48,&puStack_50,lVar11 + 1,lVar4 + 1);
-              puVar1 = (unsigned int *)*piVar7;
-              puVar1[2] = puVar1[2] + 1;
-              uVar2 = puStack_50[2];
-              puStack_50[2] = (int)((unsigned __int64)uVar2 - 1);
-              if ((unsigned __int64)uVar2 - 1 == 0) {
-                fn_826944C8(puStack_50);
-              }
-              lVar4 = (unsigned __int64)*(unsigned int *)(aiStack_48[0] + 8) - 1;
-              *(int *)(aiStack_48[0] + 8) = (int)lVar4;
-              puStack_50 = puVar1;
-              if (lVar4 == 0) {
-                fn_826944C8(aiStack_48[0]);
-              }
-              lVar4 = (unsigned __int64)*(unsigned int *)(iStack_4c + 8) - 1;
-              *(int *)(iStack_4c + 8) = (int)lVar4;
-              if (lVar4 == 0) {
-                fn_826944C8(iStack_4c);
-              }
-              break;
-            }
-            piVar6 = (int *)0x0;
-          }
-          lVar9 = (unsigned __int64)*(unsigned int *)(iStack_4c + 8) - 1;
-          *(int *)(iStack_4c + 8) = (int)lVar9;
-          if (lVar9 == 0) {
-            fn_826944C8(iStack_4c);
-          }
-        }
-        lVar11 = lVar11 + 1;
-      } while ((int)lVar11 < (int)lVar4);
-    }
-    if ((piVar6 != (int *)0x0) &&
-       (cVar8 = (**(int (***)())(*piVar6 + 0x11c))(piVar6,*puStack_50,param_5,1), cVar8 != '\0')) {
-      lVar10 = 1;
-    }
-    uVar2 = puStack_50[2];
-    puStack_50[2] = (int)((unsigned __int64)uVar2 - 1);
-    if ((unsigned __int64)uVar2 - 1 == 0) {
-      fn_826944C8(puStack_50);
-    }
-  }
-  else if (cVar8 != '\x06') {
-    if ((cVar8 == '\x03') || (bVar3 = false, cVar8 == '\x04')) {
-      bVar3 = true;
-    }
-    if (bVar3) {
-      dVar12 = (double)fn_826972E0(param_3,param_2);
-      lVar10 = 1;
-      *param_5 = (int)(dVar12 - lbl_82005758);
-    }
-  }
-  if ((lVar10 != 0) && (param_4 != (unsigned int *)0x0)) {
-    *param_4 = piVar6;
-  }
-  return lVar10;
+    if (--node->refCount == 0)
+        fn_826944C8(node);
 }
 
+unsigned char fn_826AA010(void *self, Environment_826AA010 *environment, const Value_826AA010 *value,
+                          Character_826AA010 **owner, int *index)
+{
+    unsigned char type = value->type;
+    Character_826AA010 *target = environment->target;
+    unsigned char success = 0;
+
+    if (type == 5) {
+        StringNode_826AA010 *name;
+        int length;
+        int i;
+        fn_82696D38(&name, value, environment, -1, 0);
+        length = fn_82693A98(&name);
+        for (i = 0; i < length; ++i) {
+            if (fn_82693B08(&name, i) == ':') {
+                StringNode_826AA010 *path;
+                fn_826949A8(&path, &name, 0, i);
+                target = fn_826A98D8(environment, &path, 0);
+                if (target != 0) {
+                    if (i < length) {
+                        StringNode_826AA010 *suffix;
+                        StringNode_826AA010 *newName = *fn_826949A8(&suffix, &name, i + 1, length + 1);
+                        ++newName->refCount;
+                        Release(name);
+                        name = newName;
+                        Release(suffix);
+                        Release(path);
+                        break;
+                    }
+                    target = 0;
+                }
+                Release(path);
+            }
+        }
+        if (target != 0 && target->vtable->findIndex(target, name->text, index, 1))
+            success = 1;
+        Release(name);
+    } else if (type != 6) {
+        unsigned char numeric = type == 3 || type == 4;
+        if (numeric) {
+            *index = (int)(fn_826972E0(value, environment) - 1.0);
+            success = 1;
+        }
+    }
+    if (success && owner != 0)
+        *owner = target;
+    return success;
+}

@@ -1,115 +1,108 @@
-#define true 1
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_48;
-extern unsigned int *auStack_50;
-extern int fn_82681898();
-extern int fn_82693A98();
-extern int fn_826944C8();
-extern int fn_82695468();
-extern int fn_826954C0();
-extern int fn_826957D0();
-extern int fn_82696D38();
-extern int fn_826972E0();
-extern int fn_8269A1F0();
-extern int fn_826BD078();
-extern unsigned int lbl_8200E890;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
+typedef struct String_8270FF08 {
+    const char *text;
+    int link;
+    int refs;
+} String_8270FF08;
 
+typedef struct Receiver_8270FF08 {
+    char pad00[0x30];
+    String_8270FF08 *string;
+} Receiver_8270FF08;
 
-void fn_8270FF08(int param_1)
+typedef struct Call_8270FF08 {
+    int pad00;
+    void *result;
+    char *receiver;
+    char pad0c[0xc];
+    void *context;
+    int arguments;
+} Call_8270FF08;
 
+extern const double lbl_8200E890;
+extern const char lbl_82005EA4[];
+extern unsigned char fn_82695468(Call_8270FF08 *, int);
+extern void fn_826954C0(Call_8270FF08 *, const char *, int, int);
+extern void fn_82681898(void *, double);
+extern void fn_8269A1F0(void *, unsigned int);
+extern void *fn_826957D0(Call_8270FF08 *, unsigned int);
+extern String_8270FF08 **fn_82696D38(String_8270FF08 **, void *, void *, int, char);
+extern unsigned int fn_82693A98(String_8270FF08 **);
+extern unsigned int fn_826BD078(const char **);
+extern double fn_826972E0(void *, void *);
+extern void fn_826944C8(unsigned int);
+
+static __forceinline void Release(String_8270FF08 *string)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  char cVar8;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  __int64 lVar9;
-  __int64 lVar10;
-  double dVar11;
-  unsigned int *puStack_60;
-  unsigned int *puStack_5c;
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  unsigned int auStack_50 [2];
-  unsigned __int64 auStack_48;
-  
-  cVar8 = fn_82695468(param_1,8);
-  if (cVar8 == '\0') {
-    fn_826954C0(param_1,0xffffffff82005ea4,0,0);
-  }
-  else {
-    iVar4 = *(int *)(param_1 + 8) + -0x10;
-    if (*(int *)(param_1 + 8) == 0) {
-      iVar4 = 0;
+    if (--string->refs == 0) {
+        fn_826944C8((unsigned int)string);
     }
-    if (*(int *)(param_1 + 0x1c) < 1) {
-      fn_82681898(lbl_8200E890,*(unsigned int *)(param_1 + 4));
-    }
-    else {
-      puStack_5c = *(unsigned int **)(iVar4 + 0x30);
-      puStack_5c[2] = puStack_5c[2] + 1;
-      uVar1 = *(unsigned int *)(param_1 + 0x18);
-      uVar3 = fn_826957D0(param_1,0);
-      fn_82696D38(&puStack_60,uVar3,uVar1,0xffffffffffffffff,0);
-      iVar4 = fn_82693A98(&puStack_60);
-      if (iVar4 == 0) {
-        auStack_48 = fn_82693A98(&puStack_5c);
-        auStack_48 = auStack_48 & 0xffffffff;
-        fn_82681898((double)auStack_48,*(unsigned int *)(param_1 + 4));
-      }
-      else {
-        iVar4 = 0x7ffffff;
-        uStack_58 = *puStack_5c;
-        uStack_54 = *puStack_60;
-        if (1 < *(int *)(param_1 + 0x1c)) {
-          uVar1 = *(unsigned int *)(param_1 + 0x18);
-          uVar3 = fn_826957D0(param_1,1);
-          dVar11 = (double)fn_826972E0(uVar3,uVar1);
-          iVar4 = (int)dVar11;
-          auStack_48 = (unsigned __int64)iVar4;
-        }
-        iVar5 = fn_826BD078(&uStack_54);
-        lVar9 = -1;
-        lVar10 = 0;
-        while( true ) {
-          iVar7 = fn_826BD078(&uStack_58);
-          if (iVar7 == 0) break;
-          if (((int)lVar10 <= iVar4) && (iVar7 == iVar5)) {
-            auStack_50[0] = uStack_58;
-            auStack_48 = CONCAT44(uStack_54,((unsigned int)(auStack_48)));
-            do {
-              iVar7 = fn_826BD078(auStack_50);
-              iVar6 = fn_826BD078(&auStack_48);
-              if (iVar7 == 0) break;
-              if (iVar6 == 0) goto LAB_827100a8;
-            } while (iVar7 == iVar6);
-            if (iVar6 == 0) {
-LAB_827100a8:
-              lVar9 = lVar10;
-            }
-            if (iVar7 == 0) break;
-          }
-          lVar10 = lVar10 + 1;
-        }
-        fn_8269A1F0(*(unsigned int *)(param_1 + 4),lVar9);
-      }
-      uVar2 = puStack_60[2];
-      puStack_60[2] = (int)((unsigned __int64)uVar2 - 1);
-      if ((unsigned __int64)uVar2 - 1 == 0) {
-        fn_826944C8(puStack_60);
-      }
-      uVar2 = puStack_5c[2];
-      puStack_5c[2] = (int)((unsigned __int64)uVar2 - 1);
-      if ((unsigned __int64)uVar2 - 1 == 0) {
-        fn_826944C8(puStack_5c);
-      }
-    }
-  }
-  return;
 }
 
+void fn_8270FF08(Call_8270FF08 *self)
+{
+    String_8270FF08 *needle;
+    String_8270FF08 *text;
+    Receiver_8270FF08 *receiver;
+    void *context;
+    void *arg;
+    const char *textCursor;
+    const char *needleCursor;
+    unsigned int c;
+    unsigned int n;
+    unsigned int first;
+    int limit;
+    int index;
+    int result;
+
+    if (!fn_82695468(self, 8)) {
+        fn_826954C0(self, lbl_82005EA4, 0, 0);
+        return;
+    }
+    receiver = self->receiver ? (Receiver_8270FF08 *)(self->receiver - 0x10) : 0;
+    if (self->arguments < 1) {
+        fn_82681898(self->result, lbl_8200E890);
+        return;
+    }
+    text = receiver->string;
+    ++text->refs;
+    context = self->context;
+    arg = fn_826957D0(self, 0);
+    fn_82696D38(&needle, arg, context, -1, 0);
+    if (fn_82693A98(&needle) == 0) {
+        fn_82681898(self->result, (double)fn_82693A98(&text));
+        Release(needle);
+        Release(text);
+    } else {
+        limit = 0x7ffffff;
+        textCursor = text->text;
+        needleCursor = needle->text;
+        if (self->arguments > 1) {
+            context = self->context;
+            limit = (int)fn_826972E0(fn_826957D0(self, 1), context);
+        }
+        first = fn_826BD078(&needleCursor);
+        result = -1;
+        for (index = 0; (c = fn_826BD078(&textCursor)) != 0; ++index) {
+            if (index <= limit && c == first) {
+                const char *candidate = textCursor;
+                const char *pattern = needleCursor;
+                for (;;) {
+                    c = fn_826BD078(&candidate);
+                    n = fn_826BD078(&pattern);
+                    if (c == 0 || n == 0 || c != n) {
+                        break;
+                    }
+                }
+                if (n == 0) {
+                    result = index;
+                }
+                if (c == 0) {
+                    break;
+                }
+            }
+        }
+        fn_8269A1F0(self->result, result);
+        Release(needle);
+        Release(text);
+    }
+}

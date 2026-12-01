@@ -1,105 +1,106 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_7c;
-extern int fn_82526A20();
-extern int fn_82526C70();
-extern int fn_82569CF8();
-extern int fn_82837BA0();
-extern int fn_82839198();
-extern int fn_8284DF78();
-extern int fn_82851760();
-extern int fn_82851858();
-extern int iRam83282204;
-extern int iRam8328220c;
-extern unsigned int iStack_80;
-extern unsigned int uRam83282208;
+typedef struct SharedTexture_825B4F08 {
+    char pad00[0x10];
+    void *texture;
+} SharedTexture_825B4F08;
 
+typedef struct Entry_82569CF8 {
+    char pad00[0x14];
+    SharedTexture_825B4F08 *shared;
+    char pad18[8];
+} Entry_82569CF8;
 
-unsigned char fn_825B4F08(int *param_1,int param_2)
+typedef struct Program_82839198 {
+    char pad00[0x28];
+    void **textures;
+    unsigned int count;
+} Program_82839198;
 
+typedef struct Instruction_825B4F08 {
+    int pad00;
+    Program_82839198 *program;
+    char pad08[0x18];
+} Instruction_825B4F08;
+
+typedef struct Material_825B4F08 {
+    char pad00[0x1c];
+    unsigned int textureCount;
+    char pad20[0x78];
+    void **textures;
+    char pad9c[0x8c];
+    Instruction_825B4F08 *instructions;
+    unsigned int instructionCount;
+} Material_825B4F08;
+
+typedef struct CacheEntry_825B4F08 {
+    char pad00[0x14];
+    void *texture;
+} CacheEntry_825B4F08;
+
+typedef struct Cache_825B4F08 {
+    int pad00;
+    CacheEntry_825B4F08 *entry;
+    int index;
+    int refs;
+} Cache_825B4F08;
+
+extern Cache_825B4F08 lbl_83282200;
+extern char lbl_82196582[];
+extern int fn_82526C70(char *, int, const char *, ...);
+extern int fn_82526A20(const char *, const char *);
+extern unsigned char fn_82569CF8(void *, Entry_82569CF8 *);
+extern int fn_82837BA0(const char *, void *);
+extern int fn_82839198(void *, Program_82839198 *);
+extern void *fn_8284DF78(Material_825B4F08 *, unsigned int);
+extern int fn_82851760(char *, void *, int, void *);
+extern void fn_82851858(void *, void *);
+
+unsigned char fn_825B4F08(Material_825B4F08 **self, Entry_82569CF8 *entries)
 {
-  bool bVar1;
-  unsigned __int64 uVar2;
-  char cVar4;
-  int iVar3;
-  unsigned int uVar5;
-  unsigned char bVar6;
-  unsigned int uVar7;
-  int *piVar8;
-  unsigned int uVar9;
-  int iVar10;
-  int iVar11;
-  unsigned __int64 uVar12;
-  int iStack_80;
-  unsigned int auStack_7c [3];
-  unsigned char auStack_70 [112];
-  
-  iVar3 = *param_1;
-  bVar6 = 1;
-  uVar12 = 0;
-  if (*(int *)(iVar3 + 0x1c) != 0) {
-    iVar10 = 0;
-    piVar8 = (int *)(param_2 + 0x14);
-    do {
-      if (*(int *)(*(int *)(iVar3 + 0x98) + iVar10) == 0) {
-        if (*piVar8 == 0) {
-          iStack_80 = 0;
-          fn_82526C70(auStack_70,0x20,0xffffffff821c8460,uVar12);
-          iVar3 = fn_82851760(*param_1,auStack_70,0,auStack_7c);
-          if (iVar3 != 0) {
-            fn_82851858(auStack_7c[0],&iStack_80);
-          }
-          if ((iStack_80 != 0) && (iVar3 = fn_82526A20(iStack_80,0xffffffff821c8450), iVar3 == 0))
-          {
-            bVar1 = iRam8328220c == 0;
-            iRam8328220c = iRam8328220c + 1;
-            if (bVar1) {
-              uRam83282208 = 0xffffffff;
-            }
-            uVar5 = *(unsigned int *)(iRam83282204 + 0x14);
-            goto LAB_825b5024;
-          }
-        }
-        else {
-          uVar2 = fn_8284DF78(iVar3,uVar12);
-          cVar4 = fn_82569CF8(uVar2,piVar8 + -5);
-          bVar6 = -(cVar4 != '\0') & bVar6;
-          if (*piVar8 != 0) {
-            uVar5 = *(unsigned int *)(*piVar8 + 0x10);
-LAB_825b5024:
-            *(unsigned int *)(*(int *)(*param_1 + 0x98) + iVar10) = uVar5;
-          }
-        }
-      }
-      iVar3 = *param_1;
-      uVar12 = uVar12 + 1;
-      piVar8 = piVar8 + 8;
-      iVar10 = iVar10 + 4;
-    } while ((uVar12 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar3 + 0x1c));
-  }
-  uVar7 = 0;
-  if (*(int *)(iVar3 + 300) != 0) {
-    iVar10 = 0;
-    do {
-      if (*(int *)(*(int *)(iVar3 + 0x128) + iVar10 + 4) != 0) {
-        fn_82839198(0);
-        iVar3 = *(int *)(*(int *)(*param_1 + 0x128) + iVar10 + 4);
-        if ((*(int *)(iVar3 + 0x28) != 0) && (uVar9 = 0, *(int *)(iVar3 + 0x2c) != 0)) {
-          iVar11 = 0;
-          do {
-            if (*(int *)(iVar11 + *(int *)(iVar3 + 0x28)) != 0) {
-              fn_82837BA0(0xffffffff82196582);
-            }
-            uVar9 = uVar9 + 1;
-            iVar11 = iVar11 + 4;
-          } while (uVar9 < *(unsigned int *)(iVar3 + 0x2c));
-        }
-      }
-      iVar3 = *param_1;
-      uVar7 = uVar7 + 1;
-      iVar10 = iVar10 + 0x20;
-    } while (uVar7 < *(unsigned int *)(iVar3 + 300));
-  }
-  return bVar6;
-}
+    unsigned char success = 1;
+    unsigned int i;
+    unsigned int j;
+    const char *name;
+    void *property;
+    char key[32];
 
+    for (i = 0; i < (*self)->textureCount; ++i) {
+        if ((*self)->textures[i] == 0) {
+            if (entries[i].shared != 0) {
+                if (fn_82569CF8(fn_8284DF78(*self, i), &entries[i]) == 0) {
+                    success = 0;
+                }
+                if (entries[i].shared != 0) {
+                    (*self)->textures[i] = entries[i].shared->texture;
+                }
+            } else {
+                name = 0;
+                fn_82526C70(key, sizeof(key), "texturefile%d", i);
+                if (fn_82851760((char *)*self, key, 0, &property)) {
+                    fn_82851858(property, &name);
+                }
+                if (name != 0 && fn_82526A20(name, "EnvMapShared") == 0) {
+                    if (lbl_83282200.refs++ == 0) {
+                        lbl_83282200.index = -1;
+                    }
+                    (*self)->textures[i] = lbl_83282200.entry->texture;
+                }
+            }
+        }
+    }
+    for (i = 0; i < (*self)->instructionCount; ++i) {
+        Program_82839198 *program = (*self)->instructions[i].program;
+        if (program != 0) {
+            fn_82839198(0, program);
+            program = (*self)->instructions[i].program;
+            if (program->textures != 0) {
+                for (j = 0; j < program->count; ++j) {
+                    void *texturesElem = program->textures[j];
+                    if (texturesElem != 0) {
+                        fn_82837BA0(lbl_82196582, texturesElem);
+                    }
+                }
+            }
+        }
+    }
+    return success;
+}
