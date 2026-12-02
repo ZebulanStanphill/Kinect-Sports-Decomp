@@ -1,113 +1,150 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_40;
-extern int fn_82FAB9C0();
-extern int fn_83004F10();
-extern int fn_83004FC0();
-extern int fn_83016C90();
-extern int fn_8301A448();
-extern int fn_8303BB18();
-extern int fn_8303BBF0();
-extern unsigned int iStack_38;
-extern unsigned int lbl_832642E0;
-extern unsigned int lbl_832642EC;
+typedef void (*VFunc_8303BCB0)();
 
+typedef struct Node_8303BCB0 {
+    VFunc_8303BCB0 *vt;
+    unsigned int pad04[2];
+    unsigned int id; /* 0x0c */
+} Node_8303BCB0;
 
-unsigned __int64 fn_8303BCB0(int param_1,int param_2)
+typedef struct Link_8303BCB0 {
+    struct Link_8303BCB0 *next;
+    unsigned int id;
+} Link_8303BCB0;
 
+typedef struct ParamObj_8303BCB0 {
+    unsigned int pad00;
+    Link_8303BCB0 **head;
+} ParamObj_8303BCB0;
+
+typedef struct Event_8303BCB0 {
+    char pad00[0x34];
+    ParamObj_8303BCB0 *obj;
+} Event_8303BCB0;
+
+typedef struct Action_8303BCB0 {
+    VFunc_8303BCB0 *vt;
+    unsigned int pad04[3];
+    unsigned int targetId;     /* 0x10 */
+    unsigned int actionType;   /* 0x14 */
+    unsigned int pad18;        /* 0x18 */
+    unsigned int *exceptBegin; /* 0x1c */
+    unsigned int *exceptEnd;   /* 0x20 */
+    unsigned int pad24;        /* 0x24 */
+    unsigned char flag28;      /* 0x28 */
+    unsigned char pad29[3];
+    unsigned int param2c; /* 0x2c */
+} Action_8303BCB0;
+
+typedef struct MapItem_8303BCB0 {
+    unsigned int pad00;
+    void *listPtr;
+} MapItem_8303BCB0;
+
+typedef struct MapNode_8303BCB0 {
+    struct MapNode_8303BCB0 *next;
+    unsigned int key;
+    MapItem_8303BCB0 *item;
+} MapNode_8303BCB0;
+
+typedef struct MapIter_8303BCB0 {
+    MapNode_8303BCB0 **table;
+    unsigned int bucket;
+    MapNode_8303BCB0 *node;
+} MapIter_8303BCB0;
+
+extern char *lbl_832642E0;
+extern char *lbl_832642EC;
+
+extern Node_8303BCB0 *fn_82FAB9C0(void *map, unsigned int id);
+extern void fn_83004F10(Node_8303BCB0 *node, unsigned int a, unsigned int b, ParamObj_8303BCB0 *obj,
+                        int flag);
+extern void fn_83004FC0(Node_8303BCB0 *node, unsigned int param, ParamObj_8303BCB0 *obj);
+extern void fn_83016C90(MapIter_8303BCB0 *iter, void *map);
+extern void fn_8301A448(MapIter_8303BCB0 *iter);
+extern void fn_8303BB18(Action_8303BCB0 *action, void *list);
+extern void fn_8303BBF0(Action_8303BCB0 *action, void *list);
+
+int fn_8303BCB0(Action_8303BCB0 *action, Event_8303BCB0 *evt)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  bool bVar6;
-  int *piVar7;
-  unsigned char auStack_40 [8];
-  int iStack_38;
-  
-  iVar1 = *(int *)(param_2 + 0x34);
-  uVar3 = *(unsigned int *)(param_1 + 0x14) >> 8;
-  if (uVar3 < 0x80022) {
-    if (uVar3 == 0x80021) {
-      if (*(unsigned int **)(iVar1 + 4) != (unsigned int *)0x0) {
-        for (puVar2 = (unsigned int *)**(unsigned int **)(iVar1 + 4); puVar2 != (unsigned int *)0x0;
-            puVar2 = (unsigned int *)*puVar2) {
-          piVar4 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,puVar2[1]);
-          if (piVar4 != (int *)0x0) {
-            fn_83004FC0(piVar4,*(unsigned int *)(param_1 + 0x2c),iVar1);
-            (**(int (***)())(*piVar4 + 8))(piVar4);
-          }
-        }
-      }
-    }
-    else if (uVar3 < 0x80012) {
-      if (uVar3 < 0x80010) {
-        if (((0x7000f < uVar3) && (uVar3 < 0x70012)) &&
-           (piVar4 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,
-                                              *(unsigned int *)(param_1 + 0x10)), piVar4 != (int *)0x0
-           )) {
-          if (*(char *)(param_1 + 0x28) == '\0') {
-            uVar5 = 0;
-          }
-          else {
-            uVar5 = *(unsigned int *)(param_1 + 0x2c);
-          }
-          fn_83004F10(piVar4,uVar5,*(unsigned int *)(param_1 + 0x2c),iVar1,0);
-          (**(int (***)())(*piVar4 + 8))(piVar4);
-        }
-      }
-      else {
-        piVar4 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,
-                                          *(unsigned int *)(param_1 + 0x10));
-        if (piVar4 != (int *)0x0) {
-          fn_83004FC0(piVar4,*(unsigned int *)(param_1 + 0x2c),iVar1);
-          (**(int (***)())(*piVar4 + 8))(piVar4);
-        }
-      }
-    }
-    else if (uVar3 == 0x80020) {
-      fn_8303BB18(param_1,(unsigned __int64)lbl_832642EC + 4);
-      fn_83016C90(auStack_40,(unsigned __int64)lbl_832642EC + 0x24);
-      while (iStack_38 != 0) {
-        fn_8303BB18(param_1,*(unsigned int *)(*(int *)(iStack_38 + 8) + 4));
-        fn_8301A448(auStack_40);
-      }
-    }
-  }
-  else if ((unsigned __int64)uVar3 - 0x80040 == 0) {
-    fn_8303BBF0(param_1,(unsigned __int64)lbl_832642EC + 4);
-    fn_83016C90(auStack_40,(unsigned __int64)lbl_832642EC + 0x24);
-    while (iStack_38 != 0) {
-      fn_8303BBF0(param_1,*(unsigned int *)(*(int *)(iStack_38 + 8) + 4));
-      fn_8301A448(auStack_40);
-    }
-  }
-  else if ((((unsigned __int64)uVar3 - 0x80040 & 0xffffffff) == 1) &&
-          (*(unsigned int **)(iVar1 + 4) != (unsigned int *)0x0)) {
-    for (puVar2 = (unsigned int *)**(unsigned int **)(iVar1 + 4); puVar2 != (unsigned int *)0x0;
-        puVar2 = (unsigned int *)*puVar2) {
-      piVar4 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,puVar2[1]);
-      if (piVar4 != (int *)0x0) {
-        piVar7 = *(int **)(param_1 + 0x1c);
-        bVar6 = false;
-        if (piVar7 != *(int **)(param_1 + 0x20)) {
-          do {
-            if (*piVar7 == piVar4[3]) {
-              bVar6 = true;
-              break;
-            }
-            piVar7 = piVar7 + 1;
-          } while (piVar7 != *(int **)(param_1 + 0x20));
-        }
-        if (!bVar6) {
-          fn_83004FC0(piVar4,*(unsigned int *)(param_1 + 0x2c),0);
-        }
-        (**(int (***)())(*piVar4 + 8))(piVar4);
-      }
-    }
-  }
-  return 1;
-}
+    ParamObj_8303BCB0 *obj = evt->obj;
+    Node_8303BCB0 *node;
+    Link_8303BCB0 **head;
+    Link_8303BCB0 *link;
+    MapIter_8303BCB0 iter;
 
+    switch ((int)(action->actionType >> 8)) {
+    case 0x70010:
+    case 0x70011:
+        node = fn_82FAB9C0(lbl_832642E0 + 4, action->targetId);
+        if (node != 0) {
+            fn_83004F10(node, action->flag28 != 0 ? action->param2c : 0, action->param2c, obj, 0);
+            node->vt[2](node);
+        }
+        break;
+
+    case 0x80010:
+    case 0x80011:
+        node = fn_82FAB9C0(lbl_832642E0 + 4, action->targetId);
+        if (node != 0) {
+            fn_83004FC0(node, action->param2c, obj);
+            node->vt[2](node);
+        }
+        break;
+
+    case 0x80020:
+        fn_8303BB18(action, lbl_832642EC + 4);
+        fn_83016C90(&iter, lbl_832642EC + 0x24);
+        while (iter.node != 0) {
+            fn_8303BB18(action, iter.node->item->listPtr);
+            fn_8301A448(&iter);
+        }
+        break;
+
+    case 0x80021:
+        head = obj->head;
+        if (head != 0) {
+            for (link = *head; link != 0; link = link->next) {
+                node = fn_82FAB9C0(lbl_832642E0 + 4, link->id);
+                if (node != 0) {
+                    fn_83004FC0(node, action->param2c, obj);
+                    node->vt[2](node);
+                }
+            }
+        }
+        break;
+
+    case 0x80040:
+        fn_8303BBF0(action, lbl_832642EC + 4);
+        fn_83016C90(&iter, lbl_832642EC + 0x24);
+        while (iter.node != 0) {
+            fn_8303BBF0(action, iter.node->item->listPtr);
+            fn_8301A448(&iter);
+        }
+        break;
+
+    case 0x80041:
+        head = obj->head;
+        if (head != 0) {
+            for (link = *head; link != 0; link = link->next) {
+                node = fn_82FAB9C0(lbl_832642E0 + 4, link->id);
+                if (node != 0) {
+                    unsigned int *it = action->exceptBegin;
+                    unsigned char found = 0;
+                    for (; it != action->exceptEnd; ++it) {
+                        if (*it == node->id) {
+                            found = 1;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        fn_83004FC0(node, action->param2c, 0);
+                    }
+                    node->vt[2](node);
+                }
+            }
+        }
+        break;
+    }
+
+    return 1;
+}

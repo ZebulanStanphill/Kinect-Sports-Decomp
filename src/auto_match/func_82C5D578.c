@@ -1,141 +1,61 @@
-extern int fn_82C4E5E8();
+typedef struct Reader_82C5D578 {
+    unsigned __int64 cache;
+    int available;
+} Reader_82C5D578;
 
+typedef struct Decoder_82C5D578 {
+    unsigned char pad00[0x54];
+    Reader_82C5D578 *reader; /* 0x54 */
+    unsigned char pad58[0x56bc];
+    int f_5714; /* 0x5714 */
+} Decoder_82C5D578;
 
-char fn_82C5D578(int param_1)
+extern void fn_82C4E5E8(Reader_82C5D578 *reader);
 
+static __forceinline unsigned int ReadBits(Reader_82C5D578 *reader, unsigned int remaining)
 {
-  unsigned __int64 *puVar1;
-  int iVar2;
-  char cVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  
-  puVar1 = *(unsigned __int64 **)(param_1 + 0x54);
-  uVar8 = 1;
-  lVar6 = 0;
-  uVar4 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-  uVar5 = uVar4 + 0x10;
-  if ((uVar5 & 0xffffffff) == 0) {
-    do {
-      if ((uVar5 & 0xffffffff) == 0) break;
-      uVar8 = uVar8 - uVar5;
-      *(int *)(puVar1 + 1) = (int)(uVar4 - uVar5);
-      lVar6 = (unsigned __int64)(unsigned int)((int)(*puVar1 >> (0x40 - uVar5 & 0x7f)) << ((unsigned int)uVar8 & 0x3f)) +
-              lVar6;
-      *puVar1 = *puVar1 << (uVar5 & 0x7f);
-      if ((__int64)(uVar4 - uVar5) < 0) {
-        fn_82C4E5E8(puVar1);
-      }
-      uVar4 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-      uVar5 = uVar4 + 0x10;
-    } while ((uVar5 & 0xffffffff) < (uVar8 & 0xffffffff));
-  }
-  uVar5 = *puVar1;
-  *(int *)(puVar1 + 1) = (int)(uVar4 - uVar8);
-  *puVar1 = uVar5 << (uVar8 & 0x7f);
-  if ((__int64)(uVar4 - uVar8) < 0) {
-    fn_82C4E5E8(puVar1);
-  }
-  if (((uVar5 >> (0x40 - uVar8 & 0x7f) & 0xffffffff) + lVar6 & 0xffffffff) == 0) {
-    cVar3 = '\x01';
-  }
-  else {
-    puVar1 = *(unsigned __int64 **)(param_1 + 0x54);
-    uVar8 = 1;
-    lVar6 = 0;
-    uVar4 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-    uVar5 = uVar4 + 0x10;
-    if ((uVar5 & 0xffffffff) == 0) {
-      do {
-        if ((uVar5 & 0xffffffff) == 0) break;
-        uVar8 = uVar8 - uVar5;
-        *(int *)(puVar1 + 1) = (int)(uVar4 - uVar5);
-        lVar6 = (unsigned __int64)(unsigned int)((int)(*puVar1 >> (0x40 - uVar5 & 0x7f)) << ((unsigned int)uVar8 & 0x3f)) +
-                lVar6;
-        *puVar1 = *puVar1 << (uVar5 & 0x7f);
-        if ((__int64)(uVar4 - uVar5) < 0) {
-          fn_82C4E5E8(puVar1);
+    unsigned int value = 0;
+    int available = reader->available;
+    unsigned int take = available + 16;
+
+    while (remaining > take && take != 0) {
+        unsigned int part = (unsigned int)(reader->cache >> (64 - take));
+        remaining -= take;
+        available -= take;
+        reader->available = available;
+        value += part << remaining;
+        reader->cache <<= take;
+        if (available < 0) {
+            fn_82C4E5E8(reader);
         }
-        uVar4 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-        uVar5 = uVar4 + 0x10;
-      } while ((uVar5 & 0xffffffff) < (uVar8 & 0xffffffff));
+        available = reader->available;
+        take = available + 16;
     }
-    uVar5 = *puVar1;
-    *(int *)(puVar1 + 1) = (int)(uVar4 - uVar8);
-    *puVar1 = uVar5 << (uVar8 & 0x7f);
-    if ((__int64)(uVar4 - uVar8) < 0) {
-      fn_82C4E5E8(puVar1);
+
+    value += (unsigned int)(reader->cache >> (64 - remaining));
+    available -= remaining;
+    reader->available = available;
+    reader->cache <<= remaining;
+    if (available < 0) {
+        fn_82C4E5E8(reader);
     }
-    if (((uVar5 >> (0x40 - uVar8 & 0x7f) & 0xffffffff) + lVar6 & 0xffffffff) == 0) {
-      cVar3 = '\x02';
-    }
-    else {
-      puVar1 = *(unsigned __int64 **)(param_1 + 0x54);
-      uVar8 = 1;
-      lVar6 = 0;
-      uVar4 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-      uVar5 = uVar4 + 0x10;
-      if ((uVar5 & 0xffffffff) == 0) {
-        do {
-          if ((uVar5 & 0xffffffff) == 0) break;
-          uVar8 = uVar8 - uVar5;
-          *(int *)(puVar1 + 1) = (int)(uVar4 - uVar5);
-          lVar6 = (unsigned __int64)(unsigned int)((int)(*puVar1 >> (0x40 - uVar5 & 0x7f)) << ((unsigned int)uVar8 & 0x3f))
-                  + lVar6;
-          *puVar1 = *puVar1 << (uVar5 & 0x7f);
-          if ((__int64)(uVar4 - uVar5) < 0) {
-            fn_82C4E5E8(puVar1);
-          }
-          uVar4 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-          uVar5 = uVar4 + 0x10;
-        } while ((uVar5 & 0xffffffff) < (uVar8 & 0xffffffff));
-      }
-      uVar5 = *puVar1;
-      *(int *)(puVar1 + 1) = (int)(uVar4 - uVar8);
-      *puVar1 = uVar5 << (uVar8 & 0x7f);
-      if ((__int64)(uVar4 - uVar8) < 0) {
-        fn_82C4E5E8(puVar1);
-      }
-      if (((uVar5 >> (0x40 - uVar8 & 0x7f) & 0xffffffff) + lVar6 & 0xffffffff) == 0) {
-        cVar3 = '\0';
-        *(unsigned int *)(param_1 + 0x5714) = 1;
-      }
-      else {
-        puVar1 = *(unsigned __int64 **)(param_1 + 0x54);
-        uVar8 = 1;
-        iVar7 = 0;
-        uVar4 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-        uVar5 = uVar4 + 0x10;
-        iVar2 = 0;
-        if ((uVar5 & 0xffffffff) == 0) {
-          do {
-            iVar7 = iVar2;
-            if ((uVar5 & 0xffffffff) == 0) break;
-            uVar8 = uVar8 - uVar5;
-            *(int *)(puVar1 + 1) = (int)(uVar4 - uVar5);
-            iVar7 = ((int)(*puVar1 >> (0x40 - uVar5 & 0x7f)) << ((unsigned int)uVar8 & 0x3f)) + iVar7;
-            *puVar1 = *puVar1 << (uVar5 & 0x7f);
-            if ((__int64)(uVar4 - uVar5) < 0) {
-              fn_82C4E5E8(puVar1);
-            }
-            uVar4 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-            uVar5 = uVar4 + 0x10;
-            iVar2 = iVar7;
-          } while ((uVar5 & 0xffffffff) < (uVar8 & 0xffffffff));
-        }
-        uVar5 = *puVar1;
-        *(int *)(puVar1 + 1) = (int)(uVar4 - uVar8);
-        *puVar1 = uVar5 << (uVar8 & 0x7f);
-        if ((__int64)(uVar4 - uVar8) < 0) {
-          fn_82C4E5E8(puVar1);
-        }
-        cVar3 = ((int)(uVar5 >> (0x40 - uVar8 & 0x7f)) + iVar7 != 0) + '\x04';
-      }
-    }
-  }
-  return cVar3;
+    return value;
 }
 
+int fn_82C5D578(Decoder_82C5D578 *decoder)
+{
+    if (ReadBits(decoder->reader, 1) == 0) {
+        return 1;
+    }
+    if (ReadBits(decoder->reader, 1) == 0) {
+        return 2;
+    }
+    if (ReadBits(decoder->reader, 1) == 0) {
+        decoder->f_5714 = 1;
+        return 0;
+    }
+    if (ReadBits(decoder->reader, 1) == 0) {
+        return 4;
+    }
+    return 5;
+}
