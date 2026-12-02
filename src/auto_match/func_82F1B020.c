@@ -1,94 +1,67 @@
-extern unsigned int *auStack_4c;
-extern int fn_82F2A8A8();
-extern int fn_82F2A9C8();
-extern int fn_82F2AC28();
-extern unsigned int uStack_50;
+typedef struct Coder_82F1B020 {
+    char pad0[0x4e14];
+    void *tables[12];    /* 0x4e14 */
+    int longTableIndex;  /* 0x4e44 */
+    int shortTableIndex; /* 0x4e48 */
+    int f4e4c;           /* 0x4e4c */
+    void *dcTableShort;  /* 0x4e50 */
+    void *dcTableLong;   /* 0x4e54 */
+    char pad4e58[0x2144];
+    int interShortBits; /* 0x6f9c */
+    int interLongBits;  /* 0x6fa0 */
+    int intraShortBits; /* 0x6fa4 */
+    int intraLongBits;  /* 0x6fa8 */
+} Coder_82F1B020;
 
+extern int fn_82F2A8A8(Coder_82F1B020 *coder, int second, int first, void *table, int *stateA, int *stateB);
+extern int fn_82F2A9C8(Coder_82F1B020 *coder, int second, int first, void *table, int *stateA, int *stateB);
+extern int fn_82F2AC28(Coder_82F1B020 *coder, int value, void *table, int escape, int arg);
 
-void fn_82F1B020(int param_1,unsigned short *param_2,short *param_3,unsigned __int64 param_4,int param_5,
-                  int param_6)
-
+void fn_82F1B020(Coder_82F1B020 *coder, short *values, short *count, int arg, int mode, int intra)
 {
-  unsigned short *puVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned short *puVar5;
-  unsigned int uStack_50;
-  unsigned int auStack_4c;
-  
-  iVar3 = 0;
-  auStack_4c = 0;
-  uStack_50 = 0;
-  if (param_6 == 0) {
-    iVar4 = 0;
-    if (0 < (__int64)*param_3 + -2) {
-      puVar5 = param_2 + -2;
-      iVar4 = 0;
-      do {
-        puVar1 = puVar5 + 3;
-        puVar5 = puVar5 + 2;
-        iVar2 = fn_82F2A8A8(param_1,*puVar1,*puVar5,
-                             *(unsigned int *)((*(int *)(param_1 + 0x4e44) + 0x1385) * 4 + param_1),
-                             &auStack_4c,&uStack_50);
-        iVar3 = iVar3 + 2;
-        iVar4 = iVar2 + iVar4;
-      } while (iVar3 < *param_3 + -2);
-    }
-    iVar3 = fn_82F2A9C8(param_1,(param_2 + iVar3)[1],param_2[iVar3],
-                              *(unsigned int *)((*(int *)(param_1 + 0x4e44) + 5000) * 4 + param_1),
-                              &auStack_4c,&uStack_50);
-    if (param_5 < 4) {
-      *(int *)(param_1 + 0x6f9c) = *(int *)(param_1 + 0x6f9c) + iVar3 + iVar4;
-    }
-    else {
-      *(int *)(param_1 + 0x6fa0) = *(int *)(param_1 + 0x6fa0) + iVar3 + iVar4;
-    }
-  }
-  else if (param_5 < 4) {
-    iVar3 = fn_82F2AC28(param_1,*param_2,*(unsigned int *)(param_1 + 0x4e50),0x77,param_4);
-    if (2 < *param_3) {
-      iVar4 = 2;
-      puVar5 = param_2;
-      if (2 < *param_3 + -2) {
-        do {
-          iVar2 = fn_82F2A8A8(param_1,puVar5[3],puVar5[2],
-                               *(unsigned int *)((*(int *)(param_1 + 0x4e48) + 0x138b) * 4 + param_1),
-                               &auStack_4c,&uStack_50);
-          iVar4 = iVar4 + 2;
-          iVar3 = iVar2 + iVar3;
-          puVar5 = puVar5 + 2;
-        } while (iVar4 < *param_3 + -2);
-      }
-      iVar4 = fn_82F2A8A8(param_1,(param_2 + iVar4)[1],param_2[iVar4],
-                           *(unsigned int *)((*(int *)(param_1 + 0x4e48) + 0x138e) * 4 + param_1),
-                           &auStack_4c,&uStack_50);
-      iVar3 = iVar4 + iVar3;
-    }
-    *(int *)(param_1 + 0x6fa4) = iVar3 + *(int *)(param_1 + 0x6fa4);
-  }
-  else {
-    iVar3 = fn_82F2AC28(param_1,*param_2,*(unsigned int *)(param_1 + 0x4e54),0x77,param_4);
-    if (2 < *param_3) {
-      iVar4 = 2;
-      puVar5 = param_2;
-      if (2 < *param_3 + -2) {
-        do {
-          iVar2 = fn_82F2A8A8(param_1,puVar5[3],puVar5[2],
-                               *(unsigned int *)((*(int *)(param_1 + 0x4e44) + 0x1385) * 4 + param_1),
-                               &auStack_4c,&uStack_50);
-          iVar4 = iVar4 + 2;
-          iVar3 = iVar2 + iVar3;
-          puVar5 = puVar5 + 2;
-        } while (iVar4 < *param_3 + -2);
-      }
-      iVar4 = fn_82F2A8A8(param_1,(param_2 + iVar4)[1],param_2[iVar4],
-                           *(unsigned int *)((*(int *)(param_1 + 0x4e44) + 5000) * 4 + param_1),
-                           &auStack_4c,&uStack_50);
-      iVar3 = iVar4 + iVar3;
-    }
-    *(int *)(param_1 + 0x6fa8) = *(int *)(param_1 + 0x6fa8) + iVar3;
-  }
-  return;
-}
+    int bits;
+    int stateB;
+    int stateA;
+    int i;
 
+    i = 0;
+    stateA = 0;
+    stateB = 0;
+    if (intra == 0) {
+        bits = 0;
+        for (i = 0; i < *count - 2; i += 2) {
+            bits += fn_82F2A8A8(coder, values[i + 1], values[i], coder->tables[coder->longTableIndex],
+                                &stateA, &stateB);
+        }
+        bits += fn_82F2A9C8(coder, values[i + 1], values[i], coder->tables[coder->longTableIndex + 3],
+                            &stateA, &stateB);
+        if (mode < 4) {
+            coder->interShortBits += bits;
+        } else {
+            coder->interLongBits += bits;
+        }
+    } else if (mode < 4) {
+        bits = fn_82F2AC28(coder, values[0], coder->dcTableShort, 0x77, arg);
+        if (*count > 2) {
+            for (i = 2; i < *count - 2; i += 2) {
+                short second = values[i + 1];
+                bits += fn_82F2A8A8(coder, second, values[i], coder->tables[coder->shortTableIndex + 6],
+                                    &stateA, &stateB);
+            }
+            bits += fn_82F2A8A8(coder, values[i + 1], values[i], coder->tables[coder->shortTableIndex + 9],
+                                &stateA, &stateB);
+        }
+        coder->intraShortBits += bits;
+    } else {
+        bits = fn_82F2AC28(coder, values[0], coder->dcTableLong, 0x77, arg);
+        if (*count > 2) {
+            for (i = 2; i < *count - 2; i += 2) {
+                bits += fn_82F2A8A8(coder, values[i + 1], values[i], coder->tables[coder->longTableIndex],
+                                    &stateA, &stateB);
+            }
+            bits += fn_82F2A8A8(coder, values[i + 1], values[i], coder->tables[coder->longTableIndex + 3],
+                                &stateA, &stateB);
+        }
+        coder->intraLongBits += bits;
+    }
+}
