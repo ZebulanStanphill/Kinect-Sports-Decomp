@@ -1,137 +1,109 @@
-#define true 1
-extern int fn_82C4E5E8();
+typedef struct Reader_830CEA08 {
+    unsigned __int64 cache;
+    int available;
+} Reader_830CEA08;
 
+typedef struct Decoder_830CEA08 {
+    Reader_830CEA08 *reader;
+    unsigned char pad04[0x30];
+    unsigned short width;
+    unsigned char pad36[0x526];
+    int modeA;
+    unsigned char pad560[0xd4];
+    int modeB;
+    int skipBits;
+} Decoder_830CEA08;
 
-unsigned __int64 fn_830CEA08(int *param_1,int param_2)
+extern void fn_82C4E5E8(Reader_830CEA08 *reader);
 
+static __forceinline int ReadBits(Reader_830CEA08 *reader, unsigned int remaining)
 {
-  unsigned __int64 *puVar1;
-  unsigned int uVar2;
-  __int64 *plVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  int iVar9;
-  
-  puVar1 = (unsigned __int64 *)*param_1;
-  uVar2 = param_1[0x18e];
-  uVar7 = (unsigned __int64)uVar2;
-  uVar8 = 9;
-  iVar9 = 0;
-  uVar5 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-  uVar6 = uVar5 + 0x10;
-  iVar4 = 0;
-  if ((uVar6 & 0xffffffff) < 9) {
-    do {
-      iVar9 = iVar4;
-      if ((uVar6 & 0xffffffff) == 0) break;
-      uVar8 = uVar8 - uVar6;
-      *(int *)(puVar1 + 1) = (int)(uVar5 - uVar6);
-      iVar9 = ((int)(*puVar1 >> (0x40 - uVar6 & 0x7f)) << ((unsigned int)uVar8 & 0x3f)) + iVar9;
-      *puVar1 = *puVar1 << (uVar6 & 0x7f);
-      if ((__int64)(uVar5 - uVar6) < 0) {
-        fn_82C4E5E8(puVar1);
-      }
-      uVar5 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-      uVar6 = uVar5 + 0x10;
-      iVar4 = iVar9;
-    } while ((uVar6 & 0xffffffff) < (uVar8 & 0xffffffff));
-  }
-  *(int *)(puVar1 + 1) = (int)(uVar5 - uVar8);
-  iVar9 = (int)(*puVar1 >> (0x40 - uVar8 & 0x7f)) + iVar9;
-  *puVar1 = *puVar1 << (uVar8 & 0x7f);
-  if ((__int64)(uVar5 - uVar8) < 0) {
-    fn_82C4E5E8(puVar1);
-  }
-  if ((param_1[0x18d] == 1) && (param_1[0x157] == 1)) {
-    if (iVar9 != (unsigned int)(*(unsigned short *)(param_1 + 0xd) >> 1) + param_2) {
-      return 1;
-    }
-  }
-  else if (iVar9 != param_2) {
-    return 1;
-  }
-  puVar1 = (unsigned __int64 *)*param_1;
-  uVar8 = 1;
-  iVar9 = 0;
-  uVar5 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-  uVar6 = uVar5 + 0x10;
-  iVar4 = 0;
-  if ((uVar6 & 0xffffffff) == 0) {
-    do {
-      iVar9 = iVar4;
-      if ((uVar6 & 0xffffffff) == 0) break;
-      uVar8 = uVar8 - uVar6;
-      *(int *)(puVar1 + 1) = (int)(uVar5 - uVar6);
-      iVar9 = ((int)(*puVar1 >> (0x40 - uVar6 & 0x7f)) << ((unsigned int)uVar8 & 0x3f)) + iVar9;
-      *puVar1 = *puVar1 << (uVar6 & 0x7f);
-      if ((__int64)(uVar5 - uVar6) < 0) {
-        fn_82C4E5E8(puVar1);
-      }
-      uVar5 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-      uVar6 = uVar5 + 0x10;
-      iVar4 = iVar9;
-    } while ((uVar6 & 0xffffffff) < (uVar8 & 0xffffffff));
-  }
-  uVar6 = *puVar1;
-  *(int *)(puVar1 + 1) = (int)(uVar5 - uVar8);
-  *puVar1 = uVar6 << (uVar8 & 0x7f);
-  if ((__int64)(uVar5 - uVar8) < 0) {
-    fn_82C4E5E8(puVar1);
-  }
-  if (((int)(uVar6 >> (0x40 - uVar8 & 0x7f)) + iVar9 != 0) && (0 < (int)uVar2)) {
-    while( true ) {
-      plVar3 = (__int64 *)*param_1;
-      uVar5 = (unsigned __int64)*(unsigned int *)(plVar3 + 1);
-      uVar6 = uVar5 + 0x10;
-      if ((int)uVar7 < 0x21) break;
-      uVar7 = uVar7 - 0x20;
-      uVar8 = 0x20;
-      if ((uVar6 & 0xffffffff) < 0x20) {
-        do {
-          if ((uVar6 & 0xffffffff) == 0) break;
-          uVar8 = uVar8 - uVar6;
-          *plVar3 = *plVar3 << (uVar6 & 0x7f);
-          *(int *)(plVar3 + 1) = (int)(uVar5 - uVar6);
-          if ((__int64)(uVar5 - uVar6) < 0) {
-            fn_82C4E5E8(plVar3);
-          }
-          uVar5 = (unsigned __int64)*(unsigned int *)(plVar3 + 1);
-          uVar6 = uVar5 + 0x10;
-        } while ((uVar6 & 0xffffffff) < (uVar8 & 0xffffffff));
-      }
-      *plVar3 = *plVar3 << (uVar8 & 0x7f);
-      *(int *)(plVar3 + 1) = (int)(uVar5 - uVar8);
-      if ((__int64)(uVar5 - uVar8) < 0) {
-        fn_82C4E5E8(plVar3);
-      }
-      if ((int)uVar7 < 1) {
+    unsigned int value = 0;
+    int available = reader->available;
+    unsigned int take = available + 16;
+
+    if (remaining > 32 || remaining == 0) {
         return 0;
-      }
     }
-    if (((uVar7 & 0xffffffff) < 0x21) && ((uVar7 & 0xffffffff) != 0)) {
-      if ((uVar6 & 0xffffffff) < (uVar7 & 0xffffffff)) {
-        do {
-          if ((uVar6 & 0xffffffff) == 0) break;
-          uVar7 = uVar7 - uVar6;
-          *plVar3 = *plVar3 << (uVar6 & 0x7f);
-          *(int *)(plVar3 + 1) = (int)(uVar5 - uVar6);
-          if ((__int64)(uVar5 - uVar6) < 0) {
-            fn_82C4E5E8(plVar3);
-          }
-          uVar5 = (unsigned __int64)*(unsigned int *)(plVar3 + 1);
-          uVar6 = uVar5 + 0x10;
-        } while ((uVar6 & 0xffffffff) < (uVar7 & 0xffffffff));
-      }
-      *plVar3 = *plVar3 << (uVar7 & 0x7f);
-      *(int *)(plVar3 + 1) = (int)(uVar5 - uVar7);
-      if ((__int64)(uVar5 - uVar7) < 0) {
-        fn_82C4E5E8(plVar3);
-      }
+
+    while (remaining > take && take != 0) {
+        unsigned int part = (unsigned int)(reader->cache >> (64 - take));
+        remaining -= take;
+        available -= take;
+        reader->available = available;
+        value += part << remaining;
+        reader->cache <<= take;
+        if (available < 0) {
+            fn_82C4E5E8(reader);
+        }
+        available = reader->available;
+        take = available + 16;
     }
-  }
-  return 0;
+
+    value += (unsigned int)(reader->cache >> (64 - remaining));
+    available -= remaining;
+    reader->available = available;
+    reader->cache <<= remaining;
+    if (available < 0) {
+        fn_82C4E5E8(reader);
+    }
+    return value;
 }
 
+static __forceinline void SkipBits(Reader_830CEA08 *reader, unsigned int remaining)
+{
+    int available = reader->available;
+    unsigned int take = available + 16;
+
+    if (remaining > 32 || remaining == 0) {
+        return;
+    }
+
+    while (remaining > take && take != 0) {
+        remaining -= take;
+        available -= take;
+        reader->cache <<= take;
+        reader->available = available;
+        if (available < 0) {
+            fn_82C4E5E8(reader);
+        }
+        available = reader->available;
+        take = available + 16;
+    }
+
+    available -= remaining;
+    reader->cache <<= remaining;
+    reader->available = available;
+    if (available < 0) {
+        fn_82C4E5E8(reader);
+    }
+}
+
+int fn_830CEA08(Decoder_830CEA08 *decoder, int expected)
+{
+    int skip = decoder->skipBits;
+    int val = ReadBits(decoder->reader, 9);
+
+    if (decoder->modeB == 1 && decoder->modeA == 1) {
+        if (val != (decoder->width >> 1) + expected) {
+            return 1;
+        }
+    } else {
+        if (val != expected) {
+            return 1;
+        }
+    }
+
+    if (ReadBits(decoder->reader, 1) != 0) {
+        while (skip > 0) {
+            if (skip > 32) {
+                skip -= 32;
+                SkipBits(decoder->reader, 32);
+            } else {
+                SkipBits(decoder->reader, skip);
+                break;
+            }
+        }
+    }
+    return 0;
+}

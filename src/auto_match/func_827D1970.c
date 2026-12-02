@@ -1,100 +1,117 @@
-extern unsigned int lbl_8200D8C0;
-extern unsigned int lbl_82017F10;
-extern unsigned int lbl_82017F14;
-extern unsigned int lbl_82017F18;
+#define JPEG_INTERNALS
+#include "jpeg-6b/jinclude.h"
+#include "jpeg-6b/jpeglib.h"
+#include "jpeg-6b/jdct.h"
 
+#ifdef DCT_FLOAT_SUPPORTED
 
-void fn_827D1970(int param_1)
+GLOBAL(void)
 
+fn_827D1970(FAST_FLOAT *data)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float fVar13;
-  float fVar14;
-  float fVar15;
-  float *pfVar16;
-  __int64 lVar17;
-  
-  fVar15 = lbl_82017F18;
-  fVar14 = lbl_82017F14;
-  fVar13 = lbl_82017F10;
-  fVar12 = lbl_8200D8C0;
-  pfVar16 = (float *)(param_1 + -4);
-  lVar17 = 8;
-  do {
-    fVar1 = pfVar16[2] - pfVar16[7];
-    fVar2 = pfVar16[2] + pfVar16[7];
-    fVar3 = pfVar16[3] - pfVar16[6];
-    fVar4 = pfVar16[6] + pfVar16[3];
-    fVar9 = pfVar16[4] + pfVar16[5];
-    fVar6 = pfVar16[1] - pfVar16[8];
-    fVar10 = pfVar16[1] + pfVar16[8];
-    fVar7 = (pfVar16[4] - pfVar16[5]) + fVar3;
-    fVar8 = fVar4 + fVar2;
-    fVar5 = fVar1 + fVar6;
-    fVar11 = fVar10 - fVar9;
-    fVar9 = fVar9 + fVar10;
-    fVar1 = (fVar3 + fVar1) * fVar12;
-    pfVar16[1] = fVar8 + fVar9;
-    pfVar16[5] = fVar9 - fVar8;
-    fVar3 = fVar1 + fVar6;
-    fVar6 = fVar6 - fVar1;
-    fVar1 = (fVar7 - fVar5) * fVar14;
-    fVar2 = ((fVar2 - fVar4) + fVar11) * fVar12;
-    fVar4 = fVar7 * fVar15 + fVar1;
-    fVar1 = fVar5 * fVar13 + fVar1;
-    pfVar16[3] = fVar2 + fVar11;
-    pfVar16[7] = fVar11 - fVar2;
-    pfVar16[6] = fVar6 + fVar4;
-    pfVar16[4] = fVar6 - fVar4;
-    pfVar16[2] = fVar3 + fVar1;
-    pfVar16 = pfVar16 + 8;
-    *pfVar16 = fVar3 - fVar1;
-    lVar17 = lVar17 + -1;
-  } while (lVar17 != 0);
-  pfVar16 = (float *)(param_1 + 0xdc);
-  lVar17 = 8;
-  do {
-    fVar1 = pfVar16[-0x2f] - pfVar16[-7];
-    fVar2 = pfVar16[-0x2f] + pfVar16[-7];
-    fVar3 = pfVar16[-0x27] - pfVar16[-0xf];
-    fVar4 = pfVar16[-0xf] + pfVar16[-0x27];
-    fVar9 = pfVar16[-0x1f] + pfVar16[-0x17];
-    fVar6 = pfVar16[-0x37] - pfVar16[1];
-    fVar10 = pfVar16[-0x37] + pfVar16[1];
-    fVar7 = (pfVar16[-0x1f] - pfVar16[-0x17]) + fVar3;
-    fVar8 = fVar4 + fVar2;
-    fVar5 = fVar1 + fVar6;
-    fVar11 = fVar10 - fVar9;
-    fVar9 = fVar9 + fVar10;
-    fVar1 = (fVar3 + fVar1) * fVar12;
-    pfVar16[-0x37] = fVar8 + fVar9;
-    pfVar16[-0x17] = fVar9 - fVar8;
-    fVar3 = fVar1 + fVar6;
-    fVar6 = fVar6 - fVar1;
-    fVar1 = (fVar7 - fVar5) * fVar14;
-    fVar2 = ((fVar2 - fVar4) + fVar11) * fVar12;
-    fVar4 = fVar7 * fVar15 + fVar1;
-    fVar1 = fVar5 * fVar13 + fVar1;
-    pfVar16[-0x27] = fVar2 + fVar11;
-    pfVar16[-7] = fVar11 - fVar2;
-    pfVar16[-0xf] = fVar6 + fVar4;
-    pfVar16[-0x1f] = fVar6 - fVar4;
-    pfVar16[-0x2f] = fVar3 + fVar1;
-    pfVar16 = pfVar16 + 1;
-    *pfVar16 = fVar3 - fVar1;
-    lVar17 = lVar17 + -1;
-  } while (lVar17 != 0);
-  return;
+    FAST_FLOAT tmp0, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7;
+    FAST_FLOAT tmp10, tmp11, tmp12, tmp13;
+    FAST_FLOAT z1, z2, z3, z4, z5, z11, z13;
+    FAST_FLOAT *dataptr;
+    int ctr;
+
+    /* Pass 1: process rows. */
+
+    dataptr = data;
+    for (ctr = DCTSIZE - 1; ctr >= 0; ctr--) {
+        tmp0 = dataptr[0] + dataptr[7];
+        tmp7 = dataptr[0] - dataptr[7];
+        tmp1 = dataptr[1] + dataptr[6];
+        tmp6 = dataptr[1] - dataptr[6];
+        tmp2 = dataptr[2] + dataptr[5];
+        tmp5 = dataptr[2] - dataptr[5];
+        tmp3 = dataptr[3] + dataptr[4];
+        tmp4 = dataptr[3] - dataptr[4];
+
+        /* Even part */
+
+        tmp10 = tmp0 + tmp3;
+        tmp13 = tmp0 - tmp3;
+        tmp11 = tmp1 + tmp2;
+        tmp12 = tmp1 - tmp2;
+
+        dataptr[0] = tmp10 + tmp11;
+        dataptr[4] = tmp10 - tmp11;
+
+        z1 = (tmp12 + tmp13) * ((FAST_FLOAT)0.707106781);
+        dataptr[2] = tmp13 + z1;
+        dataptr[6] = tmp13 - z1;
+
+        /* Odd part */
+
+        tmp10 = tmp4 + tmp5;
+        tmp11 = tmp5 + tmp6;
+        tmp12 = tmp6 + tmp7;
+
+        z5 = (tmp10 - tmp12) * ((FAST_FLOAT)0.382683433);
+        z2 = ((FAST_FLOAT)0.541196100) * tmp10 + z5;
+        z4 = ((FAST_FLOAT)1.306562965) * tmp12 + z5;
+        z3 = tmp11 * ((FAST_FLOAT)0.707106781);
+
+        z11 = tmp7 + z3;
+        z13 = tmp7 - z3;
+
+        dataptr[5] = z13 + z2;
+        dataptr[3] = z13 - z2;
+        dataptr[1] = z11 + z4;
+        dataptr[7] = z11 - z4;
+
+        dataptr += DCTSIZE;
+    }
+
+    /* Pass 2: process columns. */
+
+    dataptr = data;
+    for (ctr = DCTSIZE - 1; ctr >= 0; ctr--) {
+        tmp0 = dataptr[DCTSIZE * 0] + dataptr[DCTSIZE * 7];
+        tmp7 = dataptr[DCTSIZE * 0] - dataptr[DCTSIZE * 7];
+        tmp1 = dataptr[DCTSIZE * 1] + dataptr[DCTSIZE * 6];
+        tmp6 = dataptr[DCTSIZE * 1] - dataptr[DCTSIZE * 6];
+        tmp2 = dataptr[DCTSIZE * 2] + dataptr[DCTSIZE * 5];
+        tmp5 = dataptr[DCTSIZE * 2] - dataptr[DCTSIZE * 5];
+        tmp3 = dataptr[DCTSIZE * 3] + dataptr[DCTSIZE * 4];
+        tmp4 = dataptr[DCTSIZE * 3] - dataptr[DCTSIZE * 4];
+
+        /* Even part */
+
+        tmp10 = tmp0 + tmp3;
+        tmp13 = tmp0 - tmp3;
+        tmp11 = tmp1 + tmp2;
+        tmp12 = tmp1 - tmp2;
+
+        dataptr[DCTSIZE * 0] = tmp10 + tmp11;
+        dataptr[DCTSIZE * 4] = tmp10 - tmp11;
+
+        z1 = (tmp12 + tmp13) * ((FAST_FLOAT)0.707106781);
+        dataptr[DCTSIZE * 2] = tmp13 + z1;
+        dataptr[DCTSIZE * 6] = tmp13 - z1;
+
+        /* Odd part */
+
+        tmp10 = tmp4 + tmp5;
+        tmp11 = tmp5 + tmp6;
+        tmp12 = tmp6 + tmp7;
+
+        z5 = (tmp10 - tmp12) * ((FAST_FLOAT)0.382683433);
+        z2 = ((FAST_FLOAT)0.541196100) * tmp10 + z5;
+        z4 = ((FAST_FLOAT)1.306562965) * tmp12 + z5;
+        z3 = tmp11 * ((FAST_FLOAT)0.707106781);
+
+        z11 = tmp7 + z3;
+        z13 = tmp7 - z3;
+
+        dataptr[DCTSIZE * 5] = z13 + z2;
+        dataptr[DCTSIZE * 3] = z13 - z2;
+        dataptr[DCTSIZE * 1] = z11 + z4;
+        dataptr[DCTSIZE * 7] = z11 - z4;
+
+        dataptr++;
+    }
 }
 
+#endif

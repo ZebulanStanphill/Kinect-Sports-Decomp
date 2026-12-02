@@ -18377,10 +18377,15 @@
       },
       "auto_match/func_822B9AB0.c": "MISSING",
       "auto_match/func_822B9E88.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/QVMXReserve"
+        ],
+        "pool_aliases": {
+          "__real@00000000": "ltcg_pool_0_0f",
+          "__real@3f000000": "lbl_8218E8E8"
+        }
       },
       "auto_match/func_822BA2C0.c": {
         "status": "Matching",
@@ -75608,7 +75613,7 @@
         ]
       },
       "auto_match/func_825D5B08.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -90213,7 +90218,7 @@
         ]
       },
       "auto_match/func_826800F0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -123486,10 +123491,19 @@
         ]
       },
       "auto_match/func_827D1970.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/Ox",
+          "/Os",
+          "/GF",
+          "/fp:precise"
+        ],
+        "pool_aliases": {
+          "__real@3ec3ef15": "lbl_82017F14",
+          "__real@3f0a8bd4": "lbl_82017F18",
+          "__real@3f3504f3": "lbl_8200D8C0",
+          "__real@3fa73d75": "lbl_82017F10"
+        }
       },
       "zlib-1.2.3/inflate.c": {
         "status": "Matching",
@@ -190876,7 +190890,7 @@
         ]
       },
       "auto_match/func_82A9B498.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -193271,7 +193285,7 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/ssmstatecompiler/func_82ABA458.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -312879,7 +312893,7 @@
         ]
       },
       "auto_match/func_830CEA08.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
