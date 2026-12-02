@@ -1,59 +1,64 @@
-extern unsigned int *auStack_40;
-extern int fn_82230110();
-extern int fn_82230218();
-extern int fn_82238E28();
-extern int fn_82238E90();
-extern int fn_82238EE8();
-extern int fn_82238F80();
-extern int fn_825154B8();
-extern int fn_82515570();
-extern int fn_82516318();
-extern int fn_8265CA20();
-extern int fn_82F63EC8();
-extern unsigned int lbl_831D0EE0;
-extern unsigned int lbl_83282970;
-extern unsigned int lbl_83282974;
-extern unsigned int lbl_83282984;
-extern unsigned int lbl_83282988;
-extern unsigned int lbl_83282990;
-extern unsigned int lbl_83282994;
-extern unsigned int lbl_83282998;
-extern unsigned int lbl_8328299C;
-extern unsigned int lbl_832829A0;
-extern unsigned int lbl_832829A4;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
+/* Static initialiser of the Table Tennis game-mode registration entry: copies the name string into the
+   entry (inlined std::string copy, out-of-line assign fn_82230218), fills the callback table,
+   registers the entry with the fn_825154B8 registry and destroys the temporary string. */
+typedef struct {
+    union {
+        char buf[16];
+        char *ptr;
+    } u;
 
+    unsigned size;
+    unsigned cap;
+    int alloc;
+} Str_83107FB0;
+
+typedef struct {
+    int mode;
+    Str_83107FB0 s;
+    void *f20;
+    void *f24;
+    void *f28;
+    void *f2c;
+    void *f30;
+    void *f34;
+} G_83107FB0;
+
+extern G_83107FB0 lbl_83282970;
+extern char lbl_831D0EE0[];
+extern void fn_82230110(Str_83107FB0 *, const char *);
+extern void fn_82230218(Str_83107FB0 *, Str_83107FB0 *, unsigned, unsigned);
+extern void fn_82238E28(void);
+extern void fn_82238E90(void);
+extern void fn_82238EE8(void);
+extern void fn_82238F80(void);
+extern void fn_82516318(void);
+extern void *fn_825154B8(void);
+extern void fn_82515570(void *, G_83107FB0 *);
+extern void fn_8265CA20(void *);
+extern void fn_8313A4F0(void);
+extern int atexit(void (*)(void));
 
 void fn_83107FB0(void)
-
 {
-  unsigned __int64 uVar1;
-  unsigned int auStack_40 [4];
-  unsigned int uStack_30;
-  unsigned int uStack_2c;
-  
-  fn_82230110(auStack_40,0xffffffff821972cc);
-  lbl_83282970 = 2;
-  lbl_83282988 = 0xf;
-  lbl_83282984 = 0;
-  lbl_83282974 = 0;
-  fn_82230218(0xffffffff83282974,auStack_40,0,0xffffffffffffffff,0xffffffff83280000,2,0,0);
-  lbl_83282990 = fn_82238E28;
-  lbl_832829A4 = &lbl_831D0EE0;
-  lbl_83282994 = fn_82238E90;
-  lbl_83282998 = fn_82516318;
-  lbl_8328299C = fn_82238EE8;
-  lbl_832829A0 = fn_82238F80;
-  uVar1 = fn_825154B8();
-  fn_82515570(uVar1,0xffffffff83282970);
-  if (0xf < uStack_2c) {
-    fn_8265CA20(auStack_40[0]);
-  }
-  uStack_30 = 0;
-  auStack_40[0] = auStack_40[0] & 0xffffff;
-  uStack_2c = 0xf;
-  fn_82F63EC8(0xffffffff8313a4f0);
-  return;
+    Str_83107FB0 tmp;
+    fn_82230110(&tmp, "Table Tennis");
+    lbl_83282970.s.cap = 0xf;
+    lbl_83282970.s.size = 0;
+    lbl_83282970.s.u.buf[0] = 0;
+    lbl_83282970.mode = 2;
+    fn_82230218(&lbl_83282970.s, &tmp, 0, 0xffffffff);
+    lbl_83282970.f20 = fn_82238E28;
+    lbl_83282970.f24 = fn_82238E90;
+    lbl_83282970.f28 = fn_82516318;
+    lbl_83282970.f2c = fn_82238EE8;
+    lbl_83282970.f30 = fn_82238F80;
+    lbl_83282970.f34 = lbl_831D0EE0;
+    fn_82515570(fn_825154B8(), &lbl_83282970);
+    if (tmp.cap >= 0x10) {
+        fn_8265CA20(tmp.u.ptr);
+    }
+    tmp.size = 0;
+    tmp.u.buf[0] = 0;
+    tmp.cap = 0xf;
+    atexit(fn_8313A4F0);
 }
-

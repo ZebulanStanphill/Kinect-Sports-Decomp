@@ -1,55 +1,46 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_828A0B28();
-extern int fn_828A1C38();
-extern int fn_828ACC40();
-extern int fn_828AD110();
+typedef struct Ref_828AD4A0 {
+    void *ptr;
+} Ref_828AD4A0;
 
+typedef struct Obj_828AD4A0 {
+    char pad0[0x8c];
+    Ref_828AD4A0 ref; /* 0x8c */
+    char pad90[0xa0 - 0x90];
+    int state; /* 0xa0 */
+    char padA4[0x2cc - 0xa4];
+    char src[4]; /* 0x2cc */
+} Obj_828AD4A0;
 
-__int64 fn_828AD4A0(int param_1)
+extern unsigned char fn_828A0B28(Obj_828AD4A0 *p);
+extern void fn_828A1C38(Ref_828AD4A0 *r);
+extern unsigned char fn_828ACC40(Obj_828AD4A0 *p);
+extern Ref_828AD4A0 *fn_828AD110(Ref_828AD4A0 *out, void *src);
 
+static __forceinline void Ref_move_828AD4A0(Ref_828AD4A0 *dst, Ref_828AD4A0 *src)
 {
-  bool bVar1;
-  int iVar2;
-  char cVar3;
-  __int64 lVar4;
-  int *piVar5;
-  int aiStack_30 [1];
-  
-  if ((*(int *)(param_1 + 0xa0) != 0) || (bVar1 = true, *(int *)(param_1 + 0x8c) != 0)) {
-    bVar1 = false;
-  }
-  if (bVar1) {
-    cVar3 = fn_828A0B28(param_1);
-    bVar1 = true;
-    if (cVar3 != '\x01') goto LAB_828ad4f4;
-  }
-  else {
-LAB_828ad4f4:
-    bVar1 = false;
-  }
-  if (bVar1) {
-    cVar3 = fn_828ACC40(param_1);
-    lVar4 = 1;
-    if (cVar3 != '\0') goto LAB_828ad520;
-  }
-  lVar4 = 0;
-LAB_828ad520:
-  if (lVar4 != 0) {
-    fn_828AD110(aiStack_30,param_1 + 0x2cc);
-    iVar2 = aiStack_30[0];
-    piVar5 = (int *)(param_1 + 0x8c);
-    if (piVar5 != aiStack_30) {
-      aiStack_30[0] = 0;
-      if (iVar2 != *piVar5) {
-        fn_828A1C38(piVar5);
-        *piVar5 = iVar2;
-      }
+    if (dst != src) {
+        void *v = src->ptr;
+        src->ptr = 0;
+        if (v != dst->ptr) {
+            fn_828A1C38(dst);
+            dst->ptr = v;
+        }
     }
-    fn_828A1C38(aiStack_30);
-    *(unsigned int *)(param_1 + 0xa0) = 1;
-  }
-  return lVar4;
 }
 
+unsigned char fn_828AD4A0(Obj_828AD4A0 *p)
+{
+    unsigned char ok;
+    Ref_828AD4A0 tmp;
+
+    ok = (p->state == 0 && p->ref.ptr == 0);
+    ok = (ok && fn_828A0B28(p) == 1);
+    ok = (ok && fn_828ACC40(p) != 0);
+    if (ok) {
+        fn_828AD110(&tmp, p->src);
+        Ref_move_828AD4A0(&p->ref, &tmp);
+        fn_828A1C38(&tmp);
+        p->state = 1;
+    }
+    return ok;
+}

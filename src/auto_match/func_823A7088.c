@@ -1,61 +1,96 @@
-extern unsigned int *auStack_70;
-extern int fn_822315A0();
-extern int fn_822D79D8();
-extern int fn_822D7FE0();
-extern int fn_8265C9E0();
-extern int fn_828E2B28();
-extern int fn_828E9D40();
-extern int fn_828E9D90();
-extern unsigned int iStack_28;
-extern unsigned int iStack_7c;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_68;
-extern unsigned int uStack_80;
+struct If_823A7088;
 
+typedef struct {
+    void *s0;
+    void (*f1)(struct If_823A7088 *, void *);
+    void *s2, *s3;
+    void (*f4)(struct If_823A7088 *, void *, void *);
+    void (*f5)(struct If_823A7088 *, void *, void *);
+} Vt_823A7088;
 
-void fn_823A7088(int *param_1,unsigned __int64 param_2)
+typedef struct If_823A7088 {
+    Vt_823A7088 *vt;
+} If_823A7088;
 
+typedef struct {
+    int pad[4];
+    If_823A7088 *g;
+} Sub2_823A7088;
+
+typedef struct {
+    char pad0[0x38];
+    Sub2_823A7088 s2;
+    char pad1[0x68 - 0x4c];
+    If_823A7088 *h;
+} Sub_823A7088;
+
+typedef struct {
+    char pad[0x28];
+    Sub_823A7088 sub;
+} Obj_823A7088;
+
+typedef struct {
+    Obj_823A7088 *o;
+} Param_823A7088;
+
+typedef struct {
+    void *first;
+    void *second;
+} Pair_823A7088;
+
+typedef struct {
+    int pad0[2];
+    int kind;
+    char pad1[0x44 - 0xc];
+    int a44;
+    void *a48;
+} Buf_823A7088;
+
+extern void fn_822315A0(void *);
+extern void fn_822D79D8(Pair_823A7088 *, void *);
+extern void *fn_822D7FE0(void *);
+extern void *fn_8265C9E0(unsigned int);
+extern void fn_828E2B28(void *, Pair_823A7088 *);
+extern void fn_828E9D40(void *);
+extern void fn_828E9D90(void *);
+
+static __forceinline void Notify_823A7088(Sub2_823A7088 *t, void *buf)
 {
-  int iVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  struct { unsigned int first; int second; } stack_pair_80;
-
-  unsigned char auStack_70 [8];
-  unsigned int uStack_68;
-  unsigned int uStack_2c;
-  int iStack_28;
-  
-  iVar1 = *param_1;
-  iVar3 = fn_8265C9E0(0x28);
-  if (iVar3 == 0) {
-    uVar2 = 0;
-  }
-  else {
-    uVar2 = fn_822D7FE0();
-  }
-  stack_pair_80.first = 0;
-  stack_pair_80.second = 0;
-  fn_822D79D8(&stack_pair_80.first,uVar2);
-  (**(int (***)())(**(int **)(iVar1 + 0x90) + 0x10))(*(int **)(iVar1 + 0x90),stack_pair_80.first,param_2);
-  if (*(int *)(iVar1 + 0x70) != 0) {
-    fn_828E9D90(stack_pair_80.first);
-    fn_828E9D40(stack_pair_80.first);
-    uStack_2c = 0;
-    iStack_28 = 0;
-    uStack_68 = 2;
-    (**(int (***)())(**(int **)(iVar1 + 0x90) + 0x14))(*(int **)(iVar1 + 0x90),stack_pair_80.first,auStack_70);
-    if (*(int *)(iVar1 + 0x70) != 0) {
-      (**(int (***)())(**(int **)(iVar1 + 0x70) + 4))(*(int **)(iVar1 + 0x70),auStack_70);
-    }
-    if (iStack_28 != 0) {
-      fn_822315A0();
-    }
-  }
-  fn_828E2B28(iVar1 + 0x28,&stack_pair_80.first);
-  if (stack_pair_80.second != 0) {
-    fn_822315A0();
-  }
-  return;
+    if (t->g != 0)
+        t->g->vt->f1(t->g, buf);
 }
 
+void fn_823A7088(Param_823A7088 *p, void *arg)
+{
+    Obj_823A7088 *o = p->o;
+    Sub_823A7088 *s = &o->sub;
+    void *mem;
+    void *v;
+    Pair_823A7088 pr;
+    Buf_823A7088 buf;
+    mem = fn_8265C9E0(0x28);
+    if (mem != 0)
+        v = fn_822D7FE0(mem);
+    else
+        v = 0;
+    pr.first = 0;
+    pr.second = 0;
+    fn_822D79D8(&pr, v);
+    s->h->vt->f4(s->h, pr.first, arg);
+    if (s->s2.g != 0) {
+        Sub2_823A7088 *t;
+        fn_828E9D90(pr.first);
+        fn_828E9D40(pr.first);
+        buf.a44 = 0;
+        buf.a48 = 0;
+        buf.kind = 2;
+        t = &s->s2;
+        s->h->vt->f5(s->h, pr.first, &buf);
+        Notify_823A7088(t, &buf);
+        if (buf.a48 != 0)
+            fn_822315A0(buf.a48);
+    }
+    fn_828E2B28(s, &pr);
+    if (pr.second != 0)
+        fn_822315A0(pr.second);
+}

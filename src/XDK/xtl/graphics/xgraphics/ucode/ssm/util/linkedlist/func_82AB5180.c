@@ -1,43 +1,55 @@
-extern int fn_82AB15D0();
-extern int fn_82AB4C70();
-extern int fn_82AB5008();
-extern int fn_82B6B230();
+extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char *file, int line);
 
+#define LL_PATH "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\"
+#define LL_FILE "util\\linkedlist.cpp"
+#define LL_FMT "Assertion failed: %s (%s:%u)"
+#define LL_ASSERT(e, n) ((e) ? (void)0 : fn_82AB15D0(0, LL_FMT, #e, LL_PATH LL_FILE, n))
 
-unsigned int fn_82AB5180(int param_1,unsigned __int64 param_2)
+#define SSM_NULL 0
 
+typedef struct ListItem_82AB5180 {
+    void *data;
+    struct ListItem_82AB5180 *pPrev;
+    struct ListItem_82AB5180 *pNext;
+    void *unkC;
+    void *pObj;
+} ListItem_82AB5180;
+
+typedef struct UList_82AB5180 {
+    void *pMemMgr;
+    void *unk4;
+    void *unk8;
+    void *unkC;
+    ListItem_82AB5180 *pSentinel;
+    unsigned int size;
+    ListItem_82AB5180 *pCurrent;
+    unsigned int valid;
+} UList_82AB5180;
+
+extern ListItem_82AB5180 *fn_82AB5008(ListItem_82AB5180 *pHead, ListItem_82AB5180 *pSentinel, void *key);
+extern ListItem_82AB5180 *fn_82AB4C70(ListItem_82AB5180 *pItem);
+extern void fn_82B6B230(void *pool, void *pItem);
+
+void *fn_82AB5180(UList_82AB5180 *pUList, void *key)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  
-  if (param_1 == 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d69f4,0xffffffff820d68b0,0x2f7);
-  }
-  if (*(int *)(param_1 + 0x10) == 0) {
-    iVar2 = 0;
-  }
-  else {
-    iVar2 = *(int *)(*(int *)(param_1 + 0x10) + 8);
-    if (iVar2 != 0) goto LAB_82ab5204;
-  }
-  fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6a20,0xffffffff820d68b0,0x2fd);
-LAB_82ab5204:
-  iVar2 = fn_82AB5008(iVar2,*(unsigned int *)(param_1 + 0x10),param_2);
-  if (iVar2 == 0) {
-    iVar2 = *(int *)(param_1 + 0x10);
-  }
-  uVar1 = *(unsigned int *)(iVar2 + 0x10);
-  if (iVar2 != *(int *)(param_1 + 0x10)) {
-    puVar3 = (unsigned int *)fn_82AB4C70();
-    if (puVar3 == *(unsigned int **)(param_1 + 0x18)) {
-      *(unsigned int *)(param_1 + 0x18) = *(unsigned int *)(param_1 + 0x10);
-    }
-    if (puVar3 != (unsigned int *)0x0) {
-      fn_82B6B230(*puVar3);
-    }
-    *(int *)(param_1 + 0x14) = *(int *)(param_1 + 0x14) + -1;
-  }
-  return uVar1;
-}
+    ListItem_82AB5180 *pHead;
+    ListItem_82AB5180 *pItem;
+    void *pObj;
 
+    LL_ASSERT(pUList, 0x2f7);
+    pHead = !pUList->pSentinel ? SSM_NULL : pUList->pSentinel->pNext;
+    LL_ASSERT(pHead, 0x2fd);
+    pItem = fn_82AB5008(pHead, pUList->pSentinel, key);
+    if (!pItem)
+        pItem = pUList->pSentinel;
+    pObj = pItem->pObj;
+    if (pItem != pUList->pSentinel) {
+        pItem = fn_82AB4C70(pItem);
+        if (pItem == pUList->pCurrent)
+            pUList->pCurrent = pUList->pSentinel;
+        if (pItem)
+            fn_82B6B230(pItem->data, pItem);
+        pUList->size--;
+    }
+    return pObj;
+}

@@ -1,33 +1,40 @@
-extern int _blkmov();
-extern int fn_8305B988();
-extern int fn_8305BB28();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_8217E368;
-extern unsigned int lbl_8217E36C;
+typedef struct Target_83058100 {
+    char pad00[8];
+    float f8;
+    float fC;
+    char pad10[0x20];
+    float f30;
+    float f34;
+    char pad38[0xe44 - 0x38];
+    float weights[1];
+} Target_83058100;
 
+typedef struct Params_83058100 {
+    unsigned int x;
+    int pad04;
+    Target_83058100 *target;
+    unsigned int sub[1];
+} Params_83058100;
 
-void fn_83058100(unsigned int *param_1)
+extern int fn_8305B988(unsigned int *sub, double x);
+extern int fn_8305BB28(unsigned int *sub, double x);
+extern float lbl_8217E368;
+extern float lbl_8217E36C;
 
+void fn_83058100(Params_83058100 *p)
 {
-  unsigned int uVar1;
-  int iVar2;
-  float *pfVar3;
-  unsigned int *puVar4;
-  
-  puVar4 = param_1 + 3;
-  *(unsigned int *)(param_1[2] + 0xc) = lbl_8217E36C;
-  iVar2 = fn_8305BB28((double)*param_1,puVar4);
-  *(float *)(param_1[2] + 8) = (float)(__int64)iVar2;
-  *(unsigned int *)(param_1[2] + 0x30) = lbl_8217E368;
-  iVar2 = fn_8305B988((double)*param_1,puVar4);
-  *(float *)(param_1[2] + 0x34) = (float)(__int64)iVar2;
-  iVar2 = fn_8305B988((double)*param_1,puVar4);
-  uVar1 = param_1[2];
-  pfVar3 = (float *)(uVar1 + 0xe44);
-  if (0 < iVar2) {
-    *pfVar3 = lbl_82002AE0 / (float)(__int64)iVar2;
-    _blkmov(uVar1 + 0xe48,pfVar3,iVar2 * 4 + -4);
-  }
-  return;
+    int n;
+    int i;
+    float *w;
+    float v;
+    p->target->fC = lbl_8217E36C;
+    p->target->f8 = (float)fn_8305BB28(p->sub, (double)p->x);
+    p->target->f30 = lbl_8217E368;
+    p->target->f34 = (float)fn_8305B988(p->sub, (double)p->x);
+    n = fn_8305B988(p->sub, (double)p->x);
+    w = p->target->weights;
+    v = 1.0f / (float)n;
+    for (i = 0; i < n; i++) {
+        w[i] = v;
+    }
 }
-

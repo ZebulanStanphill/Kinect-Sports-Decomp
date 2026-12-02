@@ -1,35 +1,46 @@
-extern int fn_82AB15D0();
-extern int fn_82AB4A28();
+extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char *file, int line);
 
-
-void fn_82AB5B20(unsigned int *param_1,unsigned __int64 param_2)
-
+static __forceinline void ReportAssertion(int condition, const char *expr, int line)
 {
-  unsigned __int64 uVar1;
-  
-  if (param_1 == (unsigned int *)0x0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6ab4,0xffffffff820d68b0,0x8b4);
-  }
-  if ((param_2 & 0xffffffff) == 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6a64,0xffffffff820d68b0,0x8b5);
-  }
-  if (param_1[4] != 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6a9c,0xffffffff820d68b0,0x8b8);
-  }
-  if (param_1[5] != 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6a88,0xffffffff820d68b0,0x8b9);
-  }
-  *param_1 = (int)param_2;
-  uVar1 = fn_82AB4A28(param_2);
-  param_1[4] = (int)uVar1;
-  if ((uVar1 & 0xffffffff) == 0) {
-    fn_82AB15D0(uVar1,0xffffffff820d2ea4,0xffffffff820d6a74,0xffffffff820d68b0,0x8c2);
-  }
-  *(unsigned int *)(param_1[4] + 0xc) = 0;
-  *(unsigned int *)(param_1[4] + 8) = param_1[4];
-  *(unsigned int *)(param_1[4] + 4) = param_1[4];
-  param_1[5] = 0;
-  param_1[6] = 1;
-  return;
+    if (!condition) {
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", expr,
+                    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics"
+                    "\\ucode\\ssm\\util\\linkedlist.cpp",
+                    line);
+    }
 }
 
+#define LL_ASSERT(e, line) ReportAssertion((e) != 0, #e, line)
+
+typedef struct ListNode_82AB5B20 {
+    int data;
+    struct ListNode_82AB5B20 *next;
+    struct ListNode_82AB5B20 *prev;
+    void *unkC;
+} ListNode_82AB5B20;
+
+typedef struct IntList_82AB5B20 {
+    void *pMemMgr;
+    unsigned int unk4[3];
+    ListNode_82AB5B20 *pSentinel;
+    unsigned int size;
+    unsigned int valid;
+} IntList_82AB5B20;
+
+extern ListNode_82AB5B20 *fn_82AB4A28(void *pMemMgr);
+
+void fn_82AB5B20(IntList_82AB5B20 *pIntList, void *pMemMgr)
+{
+    LL_ASSERT(pIntList, 0x8b4);
+    LL_ASSERT(pMemMgr, 0x8b5);
+    LL_ASSERT(!pIntList->pSentinel, 0x8b8);
+    LL_ASSERT(pIntList->size == 0, 0x8b9);
+    pIntList->pMemMgr = pMemMgr;
+    pIntList->pSentinel = fn_82AB4A28(pMemMgr);
+    LL_ASSERT(pIntList->pSentinel, 0x8c2);
+    pIntList->pSentinel->unkC = 0;
+    pIntList->pSentinel->prev = pIntList->pSentinel;
+    pIntList->pSentinel->next = pIntList->pSentinel;
+    pIntList->size = 0;
+    pIntList->valid = 1;
+}

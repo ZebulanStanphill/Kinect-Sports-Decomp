@@ -1,37 +1,59 @@
-extern int fn_8278FFF0();
-extern unsigned int lbl_821AAD20;
+typedef struct {
+    int type;
+    int a;
+    int b;
+} Item_827A63C8;
 
+typedef struct {
+    Item_827A63C8 *data;
+    unsigned int count;
+} ItemVec_827A63C8;
 
-void fn_827A63C8(unsigned __int64 param_1,int *param_2,int *param_3)
+typedef struct {
+    char pad0[0x12];
+    unsigned short value;
+    unsigned short reserved;
+    unsigned short flags;
+} Sub_827A63C8;
 
+typedef struct {
+    char pad0[0x2c];
+    Sub_827A63C8 sub;
+} Obj_827A63C8;
+
+typedef struct {
+    Obj_827A63C8 **data;
+    unsigned int count;
+} ObjVec_827A63C8;
+
+extern int fn_8278FFF0(float *out, int a, int b);
+
+void fn_827A63C8(int unused, ObjVec_827A63C8 *objs, ItemVec_827A63C8 *items)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int *piVar4;
-  double dVar5;
-  float afStack_20;
-  
-  iVar3 = 0;
-  if ((*(int *)*param_3 == 2) && (iVar3 = 1, (unsigned int)param_3[1] < 2)) {
-    return;
-  }
-  piVar4 = (int *)*param_3 + iVar3 * 3;
-  if (*piVar4 == 3) {
-    dVar5 = (double)lbl_821AAD20;
-    afStack_20 = lbl_821AAD20;
-    fn_8278FFF0(&afStack_20,piVar4[1],piVar4[2]);
-    if (((double)afStack_20 != dVar5) && (uVar2 = 0, param_2[1] != 0)) {
-      iVar3 = 0;
-      do {
-        uVar2 = uVar2 + 1;
-        iVar1 = *(int *)(*param_2 + iVar3);
-        iVar3 = iVar3 + 4;
-        *(short *)(iVar1 + 0x3e) = (short)(__int64)afStack_20;
-        *(unsigned short *)(iVar1 + 0x42) = *(unsigned short *)(iVar1 + 0x42) | 0x10;
-      } while (uVar2 < (unsigned int)param_2[1]);
-    }
-  }
-  return;
-}
+    int idx = 0;
+    Item_827A63C8 *it;
 
+    if (items->data[0].type == 2) {
+        idx = 1;
+        if (items->count < 2) {
+            return;
+        }
+    }
+    it = &items->data[idx];
+    if (it->type == 3) {
+        float v;
+        {
+            float f = 0.0f;
+            fn_8278FFF0(&f, it->a, it->b);
+            v = f;
+        }
+        if (v != 0.0f) {
+            unsigned int i;
+            for (i = 0; i < objs->count; i++) {
+                Sub_827A63C8 *s = &objs->data[i]->sub;
+                s->value = (unsigned short)(unsigned int)v;
+                s->flags |= 0x10;
+            }
+        }
+    }
+}

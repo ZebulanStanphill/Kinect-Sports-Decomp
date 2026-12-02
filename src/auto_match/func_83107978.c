@@ -1,59 +1,64 @@
-extern unsigned int *auStack_40;
-extern int fn_82230110();
-extern int fn_82230218();
-extern int fn_82238E28();
-extern int fn_82238E90();
-extern int fn_82238EE8();
-extern int fn_82238F80();
-extern int fn_825154B8();
-extern int fn_82515570();
-extern int fn_82516318();
-extern int fn_8265CA20();
-extern int fn_82F63EC8();
-extern unsigned int lbl_831D0ED0;
-extern unsigned int lbl_83282660;
-extern unsigned int lbl_83282664;
-extern unsigned int lbl_83282674;
-extern unsigned int lbl_83282678;
-extern unsigned int lbl_83282680;
-extern unsigned int lbl_83282684;
-extern unsigned int lbl_83282688;
-extern unsigned int lbl_8328268C;
-extern unsigned int lbl_83282690;
-extern unsigned int lbl_83282694;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
+/* Static initialiser of the VolleyBall game-mode registration entry: copies the name string into the
+   entry (inlined std::string copy, out-of-line assign fn_82230218), fills the callback table,
+   registers the entry with the fn_825154B8 registry and destroys the temporary string. */
+typedef struct {
+    union {
+        char buf[16];
+        char *ptr;
+    } u;
 
+    unsigned size;
+    unsigned cap;
+    int alloc;
+} Str_83107978;
+
+typedef struct {
+    int mode;
+    Str_83107978 s;
+    void *f20;
+    void *f24;
+    void *f28;
+    void *f2c;
+    void *f30;
+    void *f34;
+} G_83107978;
+
+extern G_83107978 lbl_83282660;
+extern char lbl_831D0ED0[];
+extern void fn_82230110(Str_83107978 *, const char *);
+extern void fn_82230218(Str_83107978 *, Str_83107978 *, unsigned, unsigned);
+extern void fn_82238E28(void);
+extern void fn_82238E90(void);
+extern void fn_82238EE8(void);
+extern void fn_82238F80(void);
+extern void fn_82516318(void);
+extern void *fn_825154B8(void);
+extern void fn_82515570(void *, G_83107978 *);
+extern void fn_8265CA20(void *);
+extern void fn_8313A2D8(void);
+extern int atexit(void (*)(void));
 
 void fn_83107978(void)
-
 {
-  unsigned __int64 uVar1;
-  unsigned int auStack_40 [4];
-  unsigned int uStack_30;
-  unsigned int uStack_2c;
-  
-  fn_82230110(auStack_40,0xffffffff82196778);
-  lbl_83282660 = 4;
-  lbl_83282678 = 0xf;
-  lbl_83282674 = 0;
-  lbl_83282664 = 0;
-  fn_82230218(0xffffffff83282664,auStack_40,0,0xffffffffffffffff,0xffffffff83280000,4,0,0);
-  lbl_83282680 = fn_82238E28;
-  lbl_83282694 = &lbl_831D0ED0;
-  lbl_83282684 = fn_82238E90;
-  lbl_83282688 = fn_82516318;
-  lbl_8328268C = fn_82238EE8;
-  lbl_83282690 = fn_82238F80;
-  uVar1 = fn_825154B8();
-  fn_82515570(uVar1,0xffffffff83282660);
-  if (0xf < uStack_2c) {
-    fn_8265CA20(auStack_40[0]);
-  }
-  uStack_30 = 0;
-  auStack_40[0] = auStack_40[0] & 0xffffff;
-  uStack_2c = 0xf;
-  fn_82F63EC8(0xffffffff8313a2d8);
-  return;
+    Str_83107978 tmp;
+    fn_82230110(&tmp, "VolleyBall");
+    lbl_83282660.s.cap = 0xf;
+    lbl_83282660.s.size = 0;
+    lbl_83282660.s.u.buf[0] = 0;
+    lbl_83282660.mode = 4;
+    fn_82230218(&lbl_83282660.s, &tmp, 0, 0xffffffff);
+    lbl_83282660.f20 = fn_82238E28;
+    lbl_83282660.f24 = fn_82238E90;
+    lbl_83282660.f28 = fn_82516318;
+    lbl_83282660.f2c = fn_82238EE8;
+    lbl_83282660.f30 = fn_82238F80;
+    lbl_83282660.f34 = lbl_831D0ED0;
+    fn_82515570(fn_825154B8(), &lbl_83282660);
+    if (tmp.cap >= 0x10) {
+        fn_8265CA20(tmp.u.ptr);
+    }
+    tmp.size = 0;
+    tmp.u.buf[0] = 0;
+    tmp.cap = 0xf;
+    atexit(fn_8313A2D8);
 }
-

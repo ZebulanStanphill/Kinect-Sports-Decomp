@@ -1,49 +1,28 @@
-#define true 1
-extern int fn_82F919B8();
-extern int fn_82F92208();
-extern int fn_82F93688();
-extern int fn_82F953B8();
+typedef struct Node_82F934C0 Node_82F934C0;
 
+typedef struct Iter_82F934C0 {
+    void *cont;
+    Node_82F934C0 *ptr;
+} Iter_82F934C0;
 
-void fn_82F934C0(int *param_1)
+extern char *fn_82F919B8(Node_82F934C0 *);
+extern Node_82F934C0 **fn_82F953B8(Node_82F934C0 *);
+extern Node_82F934C0 **fn_82F92208(Node_82F934C0 *);
+extern Node_82F934C0 *fn_82F93688(Node_82F934C0 *);
+extern void __debugbreak(void);
 
+void fn_82F934C0(Iter_82F934C0 *it)
 {
-  unsigned __int64 in_r0;
-  char *pcVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  int *piVar4;
-  int *piVar5;
-  int *piStack00000014;
-  
-  if (*param_1 == 0) {
-    trapWord(0x1f,in_r0,0x16);
-  }
-  piStack00000014 = param_1;
-  pcVar1 = (char *)fn_82F919B8(param_1[1]);
-  if (*pcVar1 == '\0') {
-    puVar2 = (unsigned int *)fn_82F953B8(piStack00000014[1]);
-    pcVar1 = (char *)fn_82F919B8(*puVar2);
-    if (*pcVar1 == '\0') {
-      puVar2 = (unsigned int *)fn_82F953B8(piStack00000014[1]);
-      iVar3 = fn_82F93688(*puVar2);
-      piStack00000014[1] = iVar3;
+    if (!it->cont)
+        __debugbreak();
+    if (*fn_82F919B8(it->ptr) != 0)
+        __debugbreak();
+    else if (*fn_82F919B8(*fn_82F953B8(it->ptr)) == 0) {
+        it->ptr = fn_82F93688(*fn_82F953B8(it->ptr));
+    } else {
+        Node_82F934C0 *pnode;
+        while (*fn_82F919B8(pnode = *fn_82F92208(it->ptr)) == 0 && it->ptr == *fn_82F953B8(pnode))
+            it->ptr = pnode;
+        it->ptr = pnode;
     }
-    else {
-      while( true ) {
-        piVar4 = (int *)fn_82F92208(piStack00000014[1]);
-        iVar3 = *piVar4;
-        pcVar1 = (char *)fn_82F919B8(iVar3);
-        piVar4 = piStack00000014;
-        if ((*pcVar1 != '\0') || (piVar5 = (int *)fn_82F953B8(iVar3), piVar4[1] != *piVar5)) break;
-        piStack00000014[1] = iVar3;
-      }
-      piStack00000014[1] = iVar3;
-    }
-  }
-  else {
-    trapWord(0x1f,in_r0,0x16);
-  }
-  return;
 }
-
