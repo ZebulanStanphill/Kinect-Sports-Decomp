@@ -270840,7 +270840,13 @@
           "/O1"
         ]
       },
-      "auto_match/func_82EF0468.c": "MISSING",
+      "auto_match/func_82EF0468.c": {
+        "status": "Matching",
+        "extra_cflags": [
+          "/O1",
+          "/Oi"
+        ]
+      },
       "auto_match/func_82EF0770.c": {
         "status": "Matching",
         "extra_cflags": [
