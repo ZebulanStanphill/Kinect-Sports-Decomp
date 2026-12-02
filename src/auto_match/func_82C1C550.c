@@ -1,115 +1,145 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_70;
-extern int fn_82A529D0();
-extern int fn_82A6C8E8();
-extern int fn_82A6CC90();
-extern int fn_82C17460();
-extern int fn_82C17708();
-extern int fn_82C18048();
+typedef struct {
+    unsigned char pad0[0x48];
+    int f48;
+    unsigned char pad4c[0x1c4 - 0x4c];
+    int f1c4;
+    unsigned char pad1c8[0x334 - 0x1c8];
+    int f334;
+} Ctx_82C1C550;
 
+typedef struct {
+    Ctx_82C1C550 *ctx;
+    unsigned char pad4[0xe0 - 4];
+    unsigned int stream[1];
+    unsigned char pade4[0xf4 - 0xe4];
+    unsigned int f0f4;
+    unsigned int f0f8;
+    unsigned int f0fc;
+    unsigned char pad100[0x12c - 0x100];
+    int f12c;
+    unsigned char pad130[0x150 - 0x130];
+    int f150;
+    unsigned char pad154[0x2b4 - 0x154];
+    int f2b4;
+    int f2b8;
+    int f2bc;
+    int f2c0;
+} Dec_82C1C550;
 
-unsigned __int64 fn_82C1C550(int *param_1,unsigned int *param_2,int *param_3,int *param_4)
+extern int fn_82A529D0(Dec_82C1C550 *);
+extern int fn_82C17708(Dec_82C1C550 *, unsigned short *, int);
+extern int fn_82C18048(Dec_82C1C550 *, int);
+extern void fn_82A6C8E8(void *);
+extern int fn_82A6CC90(void *);
+extern void fn_82C17460(Dec_82C1C550 *);
 
+int fn_82C1C550(Dec_82C1C550 *p, unsigned int *out_samples, int *out_state, int *out_bytes)
 {
-  bool bVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned short auStack_70 [56];
-  
-  uVar5 = 0;
-  if ((((param_1 == (int *)0x0) || (iVar2 = *param_1, iVar2 == 0)) || (param_2 == (unsigned int *)0x0)) ||
-     (param_3 == (int *)0x0)) {
-    uVar5 = 0xffffffff80070057;
-  }
-  else {
-    if (param_1[0xad] == 2) {
-      param_1[0xad] = 0;
-      *param_2 = 0;
-      if (*(int *)(iVar2 + 0x48) == 2) goto LAB_82c1c7b8;
-      if (*(int *)(iVar2 + 0x334) == 1) {
-        param_1[0xae] = 0;
-      }
-      if (param_1[0xae] == 0) {
-LAB_82c1c6b4:
-        auStack_70[0] = 0;
-        uVar5 = fn_82C17708(param_1,auStack_70,0);
-        *param_2 = (unsigned int)auStack_70[0];
-        if (*(int *)(*param_1 + 0x1c4) != param_1[0x54]) {
-          uVar3 = fn_82C18048(param_1);
-          *param_2 = uVar3;
-        }
-        if ((uVar5 & 0xffffffff) == 0x80040002) {
-          fn_82C17460(param_1);
-          uVar5 = 0;
-          goto LAB_82c1c7b8;
-        }
-        if ((int)uVar5 == 4) {
-          param_1[0xae] = 1;
-          *(unsigned int *)(iVar2 + 0x48) = 6;
-          if ((param_1[0xb0] != 0) && (param_4 != (int *)0x0)) {
-            uVar3 = fn_82A6CC90(param_1 + 0x38);
-            *param_4 = (param_1[0x3f] - param_1[0x3d]) -
-                       (((int)uVar3 >> 3) + (unsigned int)((int)uVar3 < 0 && (uVar3 & 7) != 0));
-          }
-          goto LAB_82c1c7b8;
-        }
-        if ((uVar5 & 0xffffffff) != 0x80040004) {
-          *(unsigned int *)(iVar2 + 0x48) = 7;
-          if (-1 < (int)uVar5) goto LAB_82c1c7b8;
-          goto LAB_82c1c7ac;
-        }
-        if ((param_1[0x4b] != 0) && (param_1[0xb0] == 0)) {
-          param_1[0xad] = 0;
-          uVar5 = 0;
-          goto LAB_82c1c7b8;
-        }
-      }
-      else {
-        iVar4 = 0;
-        if ((param_1[0xb0] != 0) && (param_1[0x38] != 0)) {
-          fn_82A6C8E8(param_1 + 0x38);
-        }
-        uVar5 = fn_82A529D0(param_1);
-        while ((uVar5 & 0xffffffff) == 0x80040002) {
-          fn_82C17460(param_1);
-          bVar1 = 1000000 < iVar4;
-          iVar4 = iVar4 + 1;
-          if (bVar1) goto LAB_82c1c660;
-          uVar5 = fn_82A529D0(param_1);
-        }
-        if ((uVar5 & 0xffffffff) != 0x80040004) {
-          if ((int)uVar5 < 0) goto LAB_82c1c7ac;
-          param_1[0xae] = 0;
-          goto LAB_82c1c6b4;
-        }
-LAB_82c1c660:
-        if ((param_1[0x4b] != 0) && (param_1[0xb0] == 0)) {
-          param_1[0xad] = 0;
-          uVar5 = 0;
-          goto LAB_82c1c7b8;
-        }
-      }
-      uVar5 = 0;
-      param_1[0xad] = ((unsigned int)LZCOUNT(param_1[0x38]) >> 5 ^ 1) + 1;
-      goto LAB_82c1c7b8;
-    }
-    uVar5 = 0xffffffff8004000a;
-  }
-LAB_82c1c7ac:
-  if (param_1 == (int *)0x0) {
-    return uVar5;
-  }
-  param_1[0xad] = 0;
-LAB_82c1c7b8:
-  if ((((param_1[0xb0] != 0) || (*(int *)(*param_1 + 0x334) != 0)) && (param_1[0xae] != 0)) &&
-     (param_1[0xad] == 2)) {
-    param_1[0xad] = ((unsigned int)LZCOUNT(param_1[0x38]) >> 5 ^ 1) + 1;
-  }
-  if (param_3 != (int *)0x0) {
-    *param_3 = param_1[0xad];
-  }
-  return uVar5;
-}
+    int hr = 0;
+    Ctx_82C1C550 *c;
+    unsigned short samples;
 
+    if (p == 0 || (c = p->ctx) == 0 || out_samples == 0 || out_state == 0) {
+        hr = (int)0x80070057;
+        goto err;
+    }
+
+    if (p->f2b4 != 2) {
+        hr = (int)0x8004000a;
+        goto err;
+    }
+
+    p->f2b4 = 0;
+    *out_samples = 0;
+    if (c->f48 == 2) {
+        goto done;
+    }
+
+    if (c->f334 == 1) {
+        p->f2b8 = 0;
+    }
+
+    if (p->f2b8 != 0) {
+        int i = 0;
+        if (p->f2c0 != 0 && p->stream[0] != 0) {
+            fn_82A6C8E8(p->stream);
+        }
+        hr = fn_82A529D0(p);
+        while (hr == 0x80040002) {
+            fn_82C17460(p);
+            if (i++ > 1000000) {
+                goto check_eof;
+            }
+            hr = fn_82A529D0(p);
+        }
+        if (hr == 0x80040004) {
+            int st;
+        check_eof:
+            if (p->f12c != 0 && p->f2c0 == 0) {
+                st = 0;
+            } else {
+            set_state:
+                st = (p->stream[0] != 0) ? 2 : 1;
+            }
+            p->f2b4 = st;
+            hr = 0;
+            goto done;
+        }
+        if (hr < 0) {
+            goto err;
+        }
+        p->f2b8 = 0;
+    }
+
+    samples = 0;
+    hr = fn_82C17708(p, &samples, 0);
+    *out_samples = (unsigned int)samples;
+    if (p->ctx->f1c4 != p->f150) {
+        *out_samples = (unsigned int)fn_82C18048(p, samples);
+    }
+    if (hr == 0x80040002) {
+        fn_82C17460(p);
+        hr = 0;
+        goto done;
+    }
+    if (hr == 4) {
+        p->f2b8 = 1;
+        c->f48 = 6;
+        if (p->f2c0 != 0 && out_bytes != 0) {
+            *out_bytes = (int)(p->f0fc - p->f0f4) - (fn_82A6CC90(p->stream) / 8);
+        }
+        goto done;
+    }
+    if (hr == 0x80040004) {
+        int st2;
+        if (p->f12c != 0 && p->f2c0 == 0) {
+            st2 = 0;
+        } else {
+            st2 = (p->stream[0] != 0) ? 2 : 1;
+        }
+        p->f2b4 = st2;
+        hr = 0;
+        goto done;
+    }
+    c->f48 = 7;
+    if (hr >= 0) {
+        goto done;
+    } else {
+        goto err;
+    }
+
+err:
+    if (p != 0) {
+        p->f2b4 = 0;
+    done:
+        if ((p->f2c0 != 0 || p->ctx->f334 != 0) && p->f2b8 != 0 && p->f2b4 == 2) {
+            p->f2b4 = (p->stream[0] != 0) ? 2 : 1;
+        }
+        if (out_state != 0) {
+            *out_state = p->f2b4;
+            return hr;
+        }
+        return hr;
+    }
+    return hr;
+}

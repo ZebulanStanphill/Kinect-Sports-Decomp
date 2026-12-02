@@ -1,130 +1,137 @@
-#define true 1
-extern int fn_82A6D200();
-extern int fn_82A75588();
-extern int fn_82A75DF8();
-extern int fn_82C30370();
-extern unsigned int iStack_60;
-extern unsigned int uStack_5c;
+typedef struct Elem_82C39C10 {
+    char pad0[0xc];
+    char *bits;
+    char pad1[4];
+    int *vals;
+    char pad2[0xc];
+    int w24;
+    int w28;
+} Elem_82C39C10;
 
+typedef struct Ctx_82C39C10 {
+    char pad0[0x22];
+    unsigned short count;
+    char pad1[0x108 - 0x24];
+    int w108;
+    int w10c;
+    char pad2[0x130 - 0x110];
+    int w130;
+    int *pairs;
+    char pad3[4];
+    char pad4[0x140 - 0x13c];
+    char *elems;
+    char pad5[0x190 - 0x144];
+    int w190;
+    int w194;
+} Ctx_82C39C10;
 
-unsigned __int64 fn_82C39C10(int *param_1)
+typedef struct Dec_82C39C10 {
+    Ctx_82C39C10 *ctx;
+    char pad0[0x24];
+    int state;
+    char pad1[0x96 - 0x2c];
+    short idx;
+    short pos;
+    char pad2[0xe0 - 0x9a];
+    char reader[1];
+} Dec_82C39C10;
 
+extern int fn_82C30370(void *reader, int nbits, int *out);
+extern int fn_82A6D200(void *reader, int v);
+extern int fn_82A75588(void *reader, int n);
+extern int fn_82A75DF8(void *table, void *reader, int *a, int *b, int c);
+extern char lbl_820EF740[];
+
+int fn_82C39C10(Dec_82C39C10 *d)
 {
-  int iVar1;
-  char *pcVar2;
-  int iVar3;
-  unsigned char *pbVar4;
-  int *piVar5;
-  unsigned __int64 uVar6;
-  short sVar7;
-  int *piVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  int iStack_60;
-  unsigned int uStack_5c;
-  int aiStack_58;
-  
-  iVar1 = *param_1;
-  uVar6 = 0;
-  if (param_1[10] == 6) {
-    if ((int)*(short *)((int)param_1 + 0x96) < (int)(unsigned int)*(unsigned short *)(iVar1 + 0x22)) {
-      do {
-        iVar9 = *(short *)((int)param_1 + 0x96) * 0x6f0 + *(int *)(iVar1 + 0x140);
-        uVar6 = fn_82A75588(param_1 + 0x38,
-                                  (unsigned __int64)*(unsigned int *)(iVar1 + 0x130) -
-                                  (unsigned __int64)*(unsigned int *)(iVar1 + 400));
-        if ((int)uVar6 < 0) {
-          return uVar6;
+    Ctx_82C39C10 *c = d->ctx;
+    short *pi = &d->idx;
+    short *pp = &d->pos;
+    int hr = 0;
+    int tmp;
+    int a, b;
+    switch (d->state) {
+    case 6:
+        while (d->idx < c->count) {
+            Elem_82C39C10 *e = (Elem_82C39C10 *)(c->elems + d->idx * 0x6f0);
+            hr = fn_82A75588(d->reader, c->w130 - c->w190);
+            if (hr < 0) {
+                return hr;
+            }
+            if (e->w28 != 0) {
+                unsigned char *bits = (unsigned char *)e->bits;
+                short pos;
+                *bits = 0;
+                e->w24 = c->w194 - c->w108;
+                for (;;) {
+                    int *pr;
+                    int lo, hi;
+                    pos = d->pos;
+                    pr = c->pairs + pos;
+                    lo = c->w194 > pr[0] ? c->w194 : pr[0];
+                    if (lo >= c->w10c) {
+                        break;
+                    }
+                    hi = c->w10c < pr[1] ? c->w10c : pr[1];
+                    hr = fn_82C30370(d->reader, 1, &tmp);
+                    if (hr < 0) {
+                        return hr;
+                    }
+                    bits[d->pos] = (char)tmp;
+                    if (bits[d->pos] != 0) {
+                        *bits = *bits + 1;
+                    } else {
+                        e->w24 = (e->w24 - lo) + hi;
+                    }
+                    d->pos = d->pos + 1;
+                }
+                if (pos < c->w130) {
+                    bits[pos] = 0;
+                }
+            } else {
+                e->w24 = 0;
+            }
+            *pp = (short)c->w190;
+            d->idx = d->idx + 1;
         }
-        if (*(int *)(iVar9 + 0x28) == 0) {
-          *(unsigned int *)(iVar9 + 0x24) = 0;
+        d->state = 7;
+        *pi = 0;
+        *pp = 0;
+    case 7:
+        while (d->idx < c->count) {
+            Elem_82C39C10 *e = (Elem_82C39C10 *)(c->elems + d->idx * 0x6f0);
+            if (e->w28 != 0) {
+                unsigned char *bits = (unsigned char *)e->bits;
+                int *vals = e->vals;
+                if (*bits != 0) {
+                    if (d->pos == 0) {
+                        hr = fn_82C30370(d->reader, 7, &tmp);
+                        if (hr < 0) {
+                            return hr;
+                        }
+                        *vals = tmp - 0x13;
+                        d->pos = d->pos + 1;
+                    }
+                    while (d->pos < (short)*bits) {
+                        hr = fn_82A75DF8(lbl_820EF740, d->reader, &a, &b, 0);
+                        if (hr < 0) {
+                            return hr;
+                        }
+                        hr = fn_82A6D200(d->reader, a);
+                        if (hr < 0) {
+                            return hr;
+                        }
+                        vals[d->pos] = vals[d->pos - 1] + b - 0x12;
+                        d->pos = d->pos + 1;
+                    }
+                }
+            }
+            *pp = 0;
+            d->idx = d->idx + 1;
         }
-        else {
-          pcVar2 = *(char **)(iVar9 + 0xc);
-          *pcVar2 = '\0';
-          *(int *)(iVar9 + 0x24) = *(int *)(iVar1 + 0x194) - *(int *)(iVar1 + 0x108);
-          while( true ) {
-            sVar7 = *(short *)(param_1 + 0x26);
-            piVar8 = (int *)(sVar7 * 4 + *(int *)(iVar1 + 0x134));
-            iVar11 = *piVar8;
-            iVar10 = *(int *)(iVar1 + 0x194);
-            if (*(int *)(iVar1 + 0x194) <= iVar11) {
-              iVar10 = iVar11;
-            }
-            iVar11 = *(int *)(iVar1 + 0x10c);
-            if (iVar11 <= iVar10) break;
-            iVar3 = piVar8[1];
-            if (iVar3 <= iVar11) {
-              iVar11 = iVar3;
-            }
-            uVar6 = fn_82C30370(param_1 + 0x38,1,&iStack_60);
-            if ((int)uVar6 < 0) {
-              return uVar6;
-            }
-            pcVar2[*(short *)(param_1 + 0x26)] = (char)iStack_60;
-            if (pcVar2[*(short *)(param_1 + 0x26)] == '\0') {
-              *(int *)(iVar9 + 0x24) = (*(int *)(iVar9 + 0x24) - iVar10) + iVar11;
-            }
-            else {
-              *pcVar2 = *pcVar2 + '\x01';
-            }
-            *(short *)(param_1 + 0x26) = *(short *)(param_1 + 0x26) + 1;
-          }
-          if ((int)sVar7 < *(int *)(iVar1 + 0x130)) {
-            pcVar2[sVar7] = '\0';
-          }
-        }
-        *(short *)(param_1 + 0x26) = (short)*(unsigned int *)(iVar1 + 400);
-        sVar7 = *(short *)((int)param_1 + 0x96) + 1;
-        *(short *)((int)param_1 + 0x96) = sVar7;
-      } while ((int)sVar7 < (int)(unsigned int)*(unsigned short *)(iVar1 + 0x22));
+        break;
+    default:
+        return 0;
     }
-    param_1[10] = 7;
-    *(unsigned short *)((int)param_1 + 0x96) = 0;
-    *(unsigned short *)(param_1 + 0x26) = 0;
-  }
-  else if (param_1[10] != 7) {
-    return 0;
-  }
-  if ((int)*(short *)((int)param_1 + 0x96) < (int)(unsigned int)*(unsigned short *)(iVar1 + 0x22)) {
-    do {
-      iVar9 = *(short *)((int)param_1 + 0x96) * 0x6f0 + *(int *)(iVar1 + 0x140);
-      if (*(int *)(iVar9 + 0x28) != 0) {
-        pbVar4 = *(unsigned char **)(iVar9 + 0xc);
-        piVar8 = *(int **)(iVar9 + 0x14);
-        if (*pbVar4 != 0) {
-          if (*(short *)(param_1 + 0x26) == 0) {
-            uVar6 = fn_82C30370(param_1 + 0x38,7,&iStack_60);
-            if ((int)uVar6 < 0) {
-              return uVar6;
-            }
-            *piVar8 = iStack_60 + -0x13;
-            *(short *)(param_1 + 0x26) = *(short *)(param_1 + 0x26) + 1;
-          }
-          if (*(short *)(param_1 + 0x26) < (short)(unsigned short)*pbVar4) {
-            do {
-              uVar6 = fn_82A75DF8(0xffffffff820ef740,param_1 + 0x38,&uStack_5c,&aiStack_58,0);
-              if ((int)uVar6 < 0) {
-                return uVar6;
-              }
-              uVar6 = fn_82A6D200(param_1 + 0x38,uStack_5c);
-              if ((int)uVar6 < 0) {
-                return uVar6;
-              }
-              piVar5 = piVar8 + *(short *)(param_1 + 0x26);
-              *piVar5 = piVar5[-1] + aiStack_58 + -0x12;
-              sVar7 = *(short *)(param_1 + 0x26);
-              *(short *)(param_1 + 0x26) = sVar7 + 1;
-            } while ((short)(sVar7 + 1) < (short)(unsigned short)*pbVar4);
-          }
-        }
-      }
-      *(unsigned short *)(param_1 + 0x26) = 0;
-      sVar7 = *(short *)((int)param_1 + 0x96) + 1;
-      *(short *)((int)param_1 + 0x96) = sVar7;
-    } while ((int)sVar7 < (int)(unsigned int)*(unsigned short *)(iVar1 + 0x22));
-  }
-  return uVar6;
+    return hr;
 }
-

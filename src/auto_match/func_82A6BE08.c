@@ -1,103 +1,91 @@
-extern int cos();
-extern int fn_82F64F30();
-extern int fn_82F6A520();
-extern int fn_82F6A56C();
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_82005758;
-extern unsigned int lbl_82021540;
-extern unsigned int lbl_8315F7E0;
-extern unsigned int lbl_8315F7E4;
-extern unsigned int lbl_8315F7EC;
-extern unsigned int lbl_8315F7F4;
-extern unsigned int lbl_8315F800;
-extern unsigned int lbl_8315F80C;
-extern unsigned int lbl_8315F818;
-extern unsigned int lbl_8315F828;
-extern unsigned int lbl_8315F838;
-extern unsigned int lbl_8315F848;
-extern unsigned int lbl_8315F858;
-extern unsigned int lbl_8315F86C;
-extern unsigned int lbl_8315F880;
-extern unsigned int lbl_8315F894;
-extern unsigned int lbl_8315F8A8;
-extern unsigned int lbl_8315F8BC;
-extern unsigned int lbl_8315F8D4;
-extern unsigned int lbl_8315F8EC;
-extern unsigned int lbl_8315F904;
-extern unsigned int lbl_8315F91C;
-extern unsigned int lbl_8315F934;
+extern double cos(double);
+extern double sqrt(double);
+extern double fn_82F64F30(double);
 
+typedef struct {
+    unsigned char pad0[0x22];
+    unsigned short count;
+    unsigned char pad24[0x3c - 0x24];
+    int f3c;
+    unsigned char pad40[0x224 - 0x40];
+    float ***mats;
+} Ctx_82A6BE08;
 
-/* WARNING: Removing unreachable block (ram,0x82a6c074) */
+typedef struct {
+    float m1[1][1];
+    float m2[2][2];
+    float m3[3][3];
+    float m4[4][4];
+    float m5[5][5];
+    float m6[6][6];
+} MatTab_82A6BE08;
 
-void fn_82A6BE08(void)
+extern MatTab_82A6BE08 lbl_8315F7E0;
 
+int fn_82A6BE08(Ctx_82A6BE08 *c)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  double dVar4;
-  double dVar5;
-  unsigned __int64 uVar6;
-  double dVar7;
-  
-  iVar1 = fn_82F6A520();
-  if ((2 < *(int *)(iVar1 + 0x3c)) && (uVar2 = 1, *(short *)(iVar1 + 0x22) != 0)) {
-    dVar7 = (double)lbl_82002C5C;
-    dVar5 = (double)lbl_82021540;
-    uVar6 = lbl_82005758;
-    do {
-      iVar3 = (int)uVar2;
-      if ((uVar2 & 0xffffffff) < 7) {
-        if (iVar3 != 0) {
-          if (uVar2 == 1) {
-            **(unsigned int **)(*(int *)(iVar1 + 0x224) + 4) = &lbl_8315F7E0;
-          }
-          else if (uVar2 == 2) {
-            **(unsigned int **)(*(int *)(iVar1 + 0x224) + 8) = &lbl_8315F7E4;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 8) + 4) = &lbl_8315F7EC;
-          }
-          else if (uVar2 == 3) {
-            **(unsigned int **)(*(int *)(iVar1 + 0x224) + 0xc) = &lbl_8315F7F4;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0xc) + 4) = &lbl_8315F800;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0xc) + 8) = &lbl_8315F80C;
-          }
-          else if (uVar2 == 4) {
-            **(unsigned int **)(*(int *)(iVar1 + 0x224) + 0x10) = &lbl_8315F818;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x10) + 4) = &lbl_8315F828;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x10) + 8) = &lbl_8315F838;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x10) + 0xc) = &lbl_8315F848;
-          }
-          else if (uVar2 == 5) {
-            **(unsigned int **)(*(int *)(iVar1 + 0x224) + 0x14) = &lbl_8315F858;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x14) + 4) = &lbl_8315F86C;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x14) + 8) = &lbl_8315F880;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x14) + 0xc) = &lbl_8315F894;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x14) + 0x10) = &lbl_8315F8A8;
-          }
-          else {
-            **(unsigned int **)(*(int *)(iVar1 + 0x224) + 0x18) = &lbl_8315F8BC;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x18) + 4) = &lbl_8315F8D4;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x18) + 8) = &lbl_8315F8EC;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x18) + 0xc) = &lbl_8315F904;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x18) + 0x10) = &lbl_8315F91C;
-            *(unsigned char **)(*(int *)(*(int *)(iVar1 + 0x224) + 0x18) + 0x14) = &lbl_8315F934;
-          }
+    int n;
+    if (c->f3c >= 3) {
+        for (n = 1; n <= c->count; n++) {
+            switch (n) {
+            case 0:
+                break;
+            case 1:
+                c->mats[1][0] = lbl_8315F7E0.m1[0];
+                break;
+            case 2:
+                c->mats[2][0] = lbl_8315F7E0.m2[0];
+                c->mats[2][1] = lbl_8315F7E0.m2[1];
+                break;
+            case 3:
+                c->mats[3][0] = lbl_8315F7E0.m3[0];
+                c->mats[3][1] = lbl_8315F7E0.m3[1];
+                c->mats[3][2] = lbl_8315F7E0.m3[2];
+                break;
+            case 4:
+                c->mats[4][0] = lbl_8315F7E0.m4[0];
+                c->mats[4][1] = lbl_8315F7E0.m4[1];
+                c->mats[4][2] = lbl_8315F7E0.m4[2];
+                c->mats[4][3] = lbl_8315F7E0.m4[3];
+                break;
+            case 5:
+                c->mats[5][0] = lbl_8315F7E0.m5[0];
+                c->mats[5][1] = lbl_8315F7E0.m5[1];
+                c->mats[5][2] = lbl_8315F7E0.m5[2];
+                c->mats[5][3] = lbl_8315F7E0.m5[3];
+                c->mats[5][4] = lbl_8315F7E0.m5[4];
+                break;
+            case 6:
+                c->mats[6][0] = lbl_8315F7E0.m6[0];
+                c->mats[6][1] = lbl_8315F7E0.m6[1];
+                c->mats[6][2] = lbl_8315F7E0.m6[2];
+                c->mats[6][3] = lbl_8315F7E0.m6[3];
+                c->mats[6][4] = lbl_8315F7E0.m6[4];
+                c->mats[6][5] = lbl_8315F7E0.m6[5];
+                break;
+            default: {
+                float **mat = c->mats[n];
+                float pi = (float)fn_82F64F30(1.0) * 4.0f;
+                int i = 0;
+                if (i < n) {
+                    do {
+                        float row_scale = (i == 0 ? 1.0f / (float)sqrt(2.0) : 1.0f) *
+                                          (float)sqrt((double)(2.0f / (float)n));
+                        int j = 0;
+                        do {
+                            float val = (float)cos((double)((((float)j + 0.5f) * (float)i * pi) / (float)n)) *
+                                        row_scale;
+                            int q = (int)((val < 0.0f ? val - 0.0625f : val + 0.0625f) * 8.0f);
+                            mat[j][i] = (float)q * 0.125f;
+                            j++;
+                        } while (j < n);
+                        i++;
+                    } while (i < n);
+                }
+                break;
+            }
+            }
         }
-      }
-      else {
-        dVar4 = (double)fn_82F64F30(uVar6);
-        if (0 < iVar3) {
-                    /* WARNING: Subroutine does not return */
-          cos((double)(((float)(dVar7 + 0.0) * 0.0 *
-                                     (float)((double)(float)dVar4 * dVar5)) / (float)(__int64)iVar3
-                                    ));
-        }
-      }
-      uVar2 = uVar2 + 1;
-    } while ((int)uVar2 <= (int)(unsigned int)*(unsigned short *)(iVar1 + 0x22));
-  }
-  fn_82F6A56C(0);
-  return;
+    }
+    return 0;
 }
-
