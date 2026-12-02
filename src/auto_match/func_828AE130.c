@@ -1,87 +1,79 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_828ACC40();
-extern int fn_828AD0F8();
-extern int fn_828AD488();
-extern int fn_828ADCE8();
-extern int fn_828B2DE8();
-extern int fn_828B8F40();
-extern int fn_828B9250();
-extern int fn_828D0F50();
+typedef struct Request_828AE130 {
+    char pad000[0x8];
+    int pending; /* 0x8 */
+} Request_828AE130;
 
+typedef struct Session_828AE130 {
+    char pad000[0x8c];
+    Request_828AE130 *request; /* 0x8c */
+} Session_828AE130;
 
-unsigned __int64
-fn_828AE130(int param_1,int *param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-             unsigned __int64 param_6)
+typedef struct Config_828AE130 {
+    char pad000[0x64];
+    unsigned char flag64; /* 0x64 */
+} Config_828AE130;
 
+typedef struct Peer_828AE130 {
+    char pad000[0x4];
+    unsigned char state; /* 0x4 */
+} Peer_828AE130;
+
+extern unsigned char fn_828AD0F8(Session_828AE130 *self);
+extern unsigned char fn_828AD488(Session_828AE130 *self);
+extern unsigned char fn_828ACC40(Session_828AE130 *self);
+extern unsigned char fn_828B9250(Config_828AE130 *config);
+extern unsigned int fn_828B8F40(Config_828AE130 *config);
+extern unsigned int fn_828B2DE8(Config_828AE130 *config);
+extern unsigned int fn_828D0F50(Config_828AE130 *config);
+extern unsigned char fn_828ADCE8(Session_828AE130 *self, unsigned int kind, unsigned int minimum,
+                                 unsigned int maximum, unsigned int arg5, unsigned int arg6,
+                                 unsigned int arg7, unsigned int arg8, unsigned char flag9,
+                                 unsigned char flag10, unsigned char flag11, unsigned char flag12,
+                                 unsigned char flag13, unsigned char flag14, unsigned char flag15,
+                                 unsigned char flag16, unsigned char flag17, unsigned char flag18,
+                                 Peer_828AE130 *peer, unsigned char flag20, unsigned char flag21,
+                                 unsigned char flag22);
+
+unsigned char fn_828AE130(Session_828AE130 *self, Config_828AE130 **configPtr, unsigned int kind,
+                          unsigned int minimum, unsigned int maximum, unsigned int arg5, unsigned char flag12,
+                          unsigned char flag13, unsigned char flag14, unsigned char flag15,
+                          unsigned char flag16, unsigned char flag17, unsigned char flag18,
+                          Peer_828AE130 *peer, unsigned char flag20, unsigned char flag21,
+                          unsigned char flag22)
 {
-  int iVar1;
-  bool bVar2;
-  char cVar6;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int in_stack_0000007c;
-  
-  cVar6 = fn_828AD0F8();
-  if (cVar6 == '\0') {
-    cVar6 = fn_828AD488(param_1);
-    bVar2 = false;
-    if (cVar6 != '\0') goto LAB_828ae184;
-  }
-  else {
-LAB_828ae184:
-    bVar2 = true;
-  }
-  if (bVar2) {
-    cVar6 = fn_828ACC40(param_1);
-    bVar2 = true;
-    if (cVar6 != '\0') goto LAB_828ae1b0;
-  }
-  bVar2 = false;
-LAB_828ae1b0:
-  if ((!bVar2) || (bVar2 = true, *(int *)(param_1 + 0x8c) == 0)) {
-    bVar2 = false;
-  }
-  if ((!bVar2) || (bVar2 = true, *(int *)(*(int *)(param_1 + 0x8c) + 8) != 0)) {
-    bVar2 = false;
-  }
-  if ((!bVar2) || (bVar2 = true, (param_4 & 0xffffffff) == 0)) {
-    bVar2 = false;
-  }
-  if ((!bVar2) || (bVar2 = true, (param_5 & 0xffffffff) == 0)) {
-    bVar2 = false;
-  }
-  if ((!bVar2) || (bVar2 = true, (param_5 & 0xffffffff) < (param_4 & 0xffffffff))) {
-    bVar2 = false;
-  }
-  if ((!bVar2) || (bVar2 = true, *(char *)(in_stack_0000007c + 4) != '\x01')) {
-    bVar2 = false;
-  }
-  cVar6 = fn_828AD488(param_1);
-  if (cVar6 == '\0') {
-    cVar6 = fn_828AD0F8(param_1);
-    if (cVar6 == '\0') {
-      return 0;
-    }
-    if (*(char *)(*param_2 + 100) == '\0') {
-      return 0;
-    }
-  }
-  else if (*(char *)(*param_2 + 100) != '\0') {
-    return 0;
-  }
-  fn_828B9250();
-  fn_828AD0F8(param_1);
-  if (!bVar2) {
-    return 0;
-  }
-  iVar1 = *param_2;
-  uVar3 = fn_828D0F50(iVar1);
-  uVar4 = fn_828B2DE8(iVar1);
-  uVar5 = fn_828B8F40(iVar1);
-  uVar3 = fn_828ADCE8(param_1,param_3,param_4,param_5,param_6,uVar5,uVar4,uVar3);
-  return uVar3;
-}
+    unsigned char ok;
+    unsigned char flag9;
+    unsigned char flag10;
+    Config_828AE130 *config;
 
+    ok = fn_828AD0F8(self) || fn_828AD488(self);
+    ok = ok && fn_828ACC40(self);
+    ok = ok && self->request != 0;
+    ok = ok && self->request->pending == 0;
+    ok = ok && minimum != 0;
+    ok = ok && maximum != 0;
+    ok = ok && maximum >= minimum;
+    ok = ok && peer->state == 1;
+
+    if (fn_828AD488(self)) {
+        if ((*configPtr)->flag64 != 0) {
+            return 0;
+        }
+    } else if (!fn_828AD0F8(self) || (*configPtr)->flag64 == 0) {
+        return 0;
+    }
+
+    flag9 = fn_828B9250(*configPtr);
+    flag10 = 0;
+    if (fn_828AD0F8(self)) {
+        flag10 = !flag9;
+    }
+
+    if (ok) {
+        config = *configPtr;
+        return fn_828ADCE8(self, kind, minimum, maximum, arg5, fn_828B8F40(config), fn_828B2DE8(config),
+                           fn_828D0F50(config), flag9, flag10, config->flag64, flag12, flag13, flag14, flag15,
+                           flag16, flag17, flag18, peer, flag20, flag21, flag22);
+    }
+    return 0;
+}

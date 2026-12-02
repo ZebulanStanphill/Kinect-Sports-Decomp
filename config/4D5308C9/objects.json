@@ -47572,11 +47572,16 @@
           "/O1"
         ]
       },
-      "auto_match/func_82450AE0.c": {
-        "status": "NonMatching",
+      "auto_match/func_82450AE0.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/d2inlS200"
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "??$_Unguarded_partition@PAU?$pair@IH@std@@ULess_82450AE0@@@std@@YA?AU?$pair@PAU?$pair@IH@std@@PAU12@@0@PAU?$pair@IH@0@0ULess_82450AE0@@@Z": "fn_82450AE0"
+        }
       },
       "auto_match/func_82450DD0.c": {
         "status": "NonMatching",
@@ -114936,8 +114941,8 @@
           "/O1"
         ]
       },
-      "auto_match/func_8275FA28.c": {
-        "status": "NonMatching",
+      "auto_match/func_8275FA28.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -115409,8 +115414,8 @@
           "/O1"
         ]
       },
-      "auto_match/func_82763C60.c": {
-        "status": "NonMatching",
+      "auto_match/func_82763C60.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -143525,7 +143530,7 @@
         ]
       },
       "auto_match/func_82855CA8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -157382,7 +157387,7 @@
         ]
       },
       "auto_match/func_828AE130.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -174898,7 +174903,7 @@
         ]
       },
       "auto_match/func_829C34E0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -179045,9 +179050,9 @@
         ]
       },
       "auto_match/func_829F7AB8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O2"
         ]
       },
       "auto_match/func_829F7D28.c": {

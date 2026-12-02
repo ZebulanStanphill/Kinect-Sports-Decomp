@@ -1,158 +1,214 @@
-extern unsigned int *auStack_104;
-extern unsigned int *auStack_194;
+typedef short JCOEF;
+typedef short ISLOW_MULT_TYPE;
+typedef unsigned char JSAMPLE;
+typedef JSAMPLE *JSAMPROW;
+typedef JSAMPROW *JSAMPARRAY;
+typedef unsigned int JDIMENSION;
 
+typedef struct Decompress_829C34E0 {
+    char pad0[0x148];
+    JSAMPLE *sample_range_limit; /* 0x148 */
+} Decompress_829C34E0;
 
-void fn_829C34E0(int param_1,int param_2,int param_3,int *param_4,int param_5)
+typedef struct Component_829C34E0 {
+    char pad0[0x50];
+    void *dct_table; /* 0x50 */
+} Component_829C34E0;
 
+#define DCTSIZE 8
+#define DCTSIZE2 64
+#define CONST_BITS 13
+#define PASS1_BITS 2
+#define RANGE_MASK 1023
+
+#define FIX_0_298631336 ((int)2446)
+#define FIX_0_390180644 ((int)3196)
+#define FIX_0_541196100 ((int)4433)
+#define FIX_0_765366865 ((int)6270)
+#define FIX_0_899976223 ((int)7373)
+#define FIX_1_175875602 ((int)9633)
+#define FIX_1_501321110 ((int)12299)
+#define FIX_1_847759065 ((int)15137)
+#define FIX_1_961570560 ((int)16069)
+#define FIX_2_053119869 ((int)16819)
+#define FIX_2_562915447 ((int)20995)
+#define FIX_3_072711026 ((int)25172)
+
+#define ONE ((int)1)
+#define DEQUANTIZE(coef, quantval) (((ISLOW_MULT_TYPE)(coef)) * (quantval))
+#define MULTIPLY(var, const) ((var) * (const))
+#define DESCALE(x, n) (((x) + (ONE << ((n) - 1))) >> (n))
+
+void fn_829C34E0(Decompress_829C34E0 *cinfo, Component_829C34E0 *compptr, JCOEF *coef_block,
+                 JSAMPARRAY output_buf, JDIMENSION output_col)
 {
-  int iVar1;
-  int iVar2;
-  unsigned char uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned char *puVar8;
-  unsigned char *puVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  int iVar17;
-  int iVar18;
-  int iVar19;
-  __int64 lVar20;
-  unsigned char auStack_194 [20];
-  int aiStack_180 [16];
-  int aiStack_140 [8];
-  int aiStack_120 [7];
-  unsigned char auStack_104 [4];
-  int aiStack_100 [8];
-  int aiStack_e0 [8];
-  int aiStack_c0 [8];
-  int aiStack_a0 [40];
-  
-  param_3 = param_3 + 0x2e;
-  iVar6 = *(int *)(param_1 + 0x148) + 0x80;
-  iVar7 = *(int *)(param_2 + 0x50) + 0xe;
-  puVar8 = auStack_104;
-  lVar20 = 8;
-  do {
-    if ((((*(short *)(param_3 + -0x1e) == 0) && (*(short *)(param_3 + -0xe) == 0)) &&
-        (*(short *)(param_3 + 2) == 0)) &&
-       (((*(short *)(param_3 + 0x12) == 0 && (*(short *)(param_3 + 0x22) == 0)) &&
-        ((*(short *)(param_3 + 0x32) == 0 && (*(short *)(param_3 + 0x42) == 0)))))) {
-      iVar15 = (int)*(short *)(iVar7 + -0xe) * (int)*(short *)(param_3 + -0x2e) * 4;
-      *(int *)(puVar8 + -0x7c) = iVar15;
-      *(int *)(puVar8 + -0x5c) = iVar15;
-      *(int *)(puVar8 + -0x3c) = iVar15;
-      *(int *)(puVar8 + -0x1c) = iVar15;
-      *(int *)(puVar8 + 4) = iVar15;
-      *(int *)(puVar8 + 0x24) = iVar15;
-      *(int *)(puVar8 + 0x44) = iVar15;
-      *(int *)(puVar8 + 100) = iVar15;
-    }
-    else {
-      iVar15 = (int)*(short *)(iVar7 + 0x12) * (int)*(short *)(param_3 + -0xe);
-      iVar1 = (int)*(short *)(iVar7 + 2) * (int)*(short *)(param_3 + -0x1e);
-      iVar19 = (int)*(short *)(iVar7 + 0x62) * (int)*(short *)(param_3 + 0x42);
-      iVar18 = (int)*(short *)(iVar7 + 0x42) * (int)*(short *)(param_3 + 0x22);
-      iVar4 = (int)*(short *)(iVar7 + 0x22) * (int)*(short *)(param_3 + 2);
-      iVar13 = (int)*(short *)(iVar7 + 0x52) * (int)*(short *)(param_3 + 0x32);
-      iVar14 = (int)*(short *)(iVar7 + -0xe) * (int)*(short *)(param_3 + -0x2e);
-      iVar5 = (int)*(short *)(iVar7 + 0x32) * (int)*(short *)(param_3 + 0x12);
-      iVar17 = (iVar18 + iVar1 + iVar19 + iVar4) * 0x25a1;
-      iVar12 = (iVar13 + iVar15) * 0x1151;
-      iVar11 = iVar17 + (iVar18 + iVar1) * -0xc7c;
-      iVar2 = iVar15 * 0x187e + iVar12;
-      iVar16 = (iVar5 + iVar14) * 0x2000;
-      iVar10 = (iVar19 + iVar1) * -0x1ccd;
-      iVar15 = iVar16 + iVar2;
-      iVar16 = iVar16 - iVar2;
-      iVar1 = iVar1 * 0x300b + iVar11 + iVar10;
-      iVar17 = iVar17 + (iVar19 + iVar4) * -0x3ec5;
-      iVar12 = iVar12 + iVar13 * -0x3b21;
-      iVar14 = (iVar14 - iVar5) * 0x2000;
-      iVar13 = (iVar18 + iVar4) * -0x5203;
-      iVar5 = iVar14 + iVar12;
-      iVar14 = iVar14 - iVar12;
-      *(int *)(puVar8 + -0x7c) = iVar15 + iVar1 + 0x400 >> 0xb;
-      iVar2 = iVar19 * 0x98e + iVar10 + iVar17;
-      iVar19 = iVar18 * 0x41b3 + iVar11 + iVar13;
-      iVar13 = iVar4 * 0x6254 + iVar17 + iVar13;
-      *(int *)(puVar8 + 100) = (iVar15 - iVar1) + 0x400 >> 0xb;
-      *(int *)(puVar8 + -0x5c) = iVar5 + iVar13 + 0x400 >> 0xb;
-      *(int *)(puVar8 + 0x44) = (iVar5 - iVar13) + 0x400 >> 0xb;
-      *(int *)(puVar8 + -0x3c) = iVar14 + iVar19 + 0x400 >> 0xb;
-      *(int *)(puVar8 + 0x24) = (iVar14 - iVar19) + 0x400 >> 0xb;
-      *(int *)(puVar8 + -0x1c) = iVar16 + iVar2 + 0x400 >> 0xb;
-      *(int *)(puVar8 + 4) = (iVar16 - iVar2) + 0x400 >> 0xb;
-    }
-    puVar8 = puVar8 + 4;
-    param_3 = param_3 + 2;
-    iVar7 = iVar7 + 2;
-    lVar20 = lVar20 + -1;
-  } while (lVar20 != 0);
-  puVar8 = auStack_194;
-  lVar20 = 8;
-  do {
-    iVar7 = *(int *)(puVar8 + 0x18);
-    puVar9 = (unsigned char *)(*param_4 + param_5);
-    if ((((iVar7 == 0) && (*(int *)(puVar8 + 0x1c) == 0)) &&
-        ((*(int *)(puVar8 + 0x20) == 0 &&
-         (((*(int *)(puVar8 + 0x24) == 0 && (*(int *)(puVar8 + 0x28) == 0)) &&
-          (*(int *)(puVar8 + 0x2c) == 0)))))) && (*(int *)(puVar8 + 0x30) == 0)) {
-      uVar3 = *(unsigned char *)((*(int *)(puVar8 + 0x14) + 0x10 >> 5 & 0x3ffU) + iVar6);
-      *puVar9 = uVar3;
-      puVar9[1] = uVar3;
-      puVar9[2] = uVar3;
-      puVar9[3] = uVar3;
-      puVar9[5] = uVar3;
-      puVar9[6] = uVar3;
-      puVar9[7] = uVar3;
-    }
-    else {
-      iVar15 = *(int *)(puVar8 + 0x30);
-      iVar1 = *(int *)(puVar8 + 0x28);
-      iVar2 = *(int *)(puVar8 + 0x2c);
-      iVar19 = *(int *)(puVar8 + 0x24);
-      iVar12 = *(int *)(puVar8 + 0x14);
-      iVar4 = *(int *)(puVar8 + 0x20);
-      iVar10 = (iVar1 + iVar7 + iVar15 + iVar4) * 0x25a1;
-      iVar18 = (iVar2 + *(int *)(puVar8 + 0x1c)) * 0x1151;
-      iVar13 = iVar10 + (iVar1 + iVar7) * -0xc7c;
-      iVar17 = *(int *)(puVar8 + 0x1c) * 0x187e + iVar18;
-      iVar5 = (iVar12 + iVar19) * 0x2000;
-      iVar14 = (iVar15 + iVar7) * -0x1ccd;
-      iVar11 = iVar5 - iVar17;
-      iVar5 = iVar5 + iVar17;
-      iVar17 = iVar7 * 0x300b + iVar13 + iVar14;
-      iVar10 = iVar10 + (iVar15 + iVar4) * -0x3ec5;
-      *puVar9 = *(unsigned char *)((iVar5 + iVar17 + 0x20000 >> 0x12 & 0x3ffU) + iVar6);
-      iVar16 = (iVar1 + iVar4) * -0x5203;
-      iVar19 = (iVar12 - iVar19) * 0x2000;
-      iVar18 = iVar18 + iVar2 * -0x3b21;
-      iVar2 = iVar4 * 0x6254 + iVar10 + iVar16;
-      iVar7 = iVar19 + iVar18;
-      puVar9[7] = *(unsigned char *)(((iVar5 - iVar17) + 0x20000 >> 0x12 & 0x3ffU) + iVar6);
-      iVar19 = iVar19 - iVar18;
-      iVar16 = iVar1 * 0x41b3 + iVar13 + iVar16;
-      puVar9[1] = *(unsigned char *)((iVar7 + iVar2 + 0x20000 >> 0x12 & 0x3ffU) + iVar6);
-      puVar9[6] = *(unsigned char *)(((iVar7 - iVar2) + 0x20000 >> 0x12 & 0x3ffU) + iVar6);
-      iVar10 = iVar15 * 0x98e + iVar14 + iVar10;
-      puVar9[2] = *(unsigned char *)((iVar19 + iVar16 + 0x20000 >> 0x12 & 0x3ffU) + iVar6);
-      puVar9[5] = *(unsigned char *)(((iVar19 - iVar16) + 0x20000 >> 0x12 & 0x3ffU) + iVar6);
-      puVar9[3] = *(unsigned char *)((iVar11 + iVar10 + 0x20000 >> 0x12 & 0x3ffU) + iVar6);
-      uVar3 = *(unsigned char *)(((iVar11 - iVar10) + 0x20000 >> 0x12 & 0x3ffU) + iVar6);
-    }
-    puVar8 = puVar8 + 0x20;
-    puVar9[4] = uVar3;
-    param_4 = param_4 + 1;
-    lVar20 = lVar20 + -1;
-  } while (lVar20 != 0);
-  return;
-}
+    int tmp0, tmp1, tmp2, tmp3;
+    int tmp10, tmp11, tmp12, tmp13;
+    int z1, z2, z3, z4, z5;
+    JCOEF *inptr;
+    ISLOW_MULT_TYPE *quantptr;
+    int *wsptr;
+    JSAMPROW outptr;
+    JSAMPLE *range_limit = cinfo->sample_range_limit + 128;
+    int ctr;
+    int workspace[DCTSIZE2];
 
+    inptr = coef_block;
+    quantptr = (ISLOW_MULT_TYPE *)compptr->dct_table;
+    wsptr = workspace;
+    for (ctr = DCTSIZE; ctr > 0; ctr--) {
+        if (inptr[DCTSIZE * 1] == 0 && inptr[DCTSIZE * 2] == 0 && inptr[DCTSIZE * 3] == 0 &&
+            inptr[DCTSIZE * 4] == 0 && inptr[DCTSIZE * 5] == 0 && inptr[DCTSIZE * 6] == 0 &&
+            inptr[DCTSIZE * 7] == 0) {
+            int dcval = DEQUANTIZE(inptr[DCTSIZE * 0], quantptr[DCTSIZE * 0]) << PASS1_BITS;
+
+            wsptr[DCTSIZE * 0] = dcval;
+            wsptr[DCTSIZE * 1] = dcval;
+            wsptr[DCTSIZE * 2] = dcval;
+            wsptr[DCTSIZE * 3] = dcval;
+            wsptr[DCTSIZE * 4] = dcval;
+            wsptr[DCTSIZE * 5] = dcval;
+            wsptr[DCTSIZE * 6] = dcval;
+            wsptr[DCTSIZE * 7] = dcval;
+
+            inptr++;
+            quantptr++;
+            wsptr++;
+            continue;
+        }
+
+        z2 = DEQUANTIZE(inptr[DCTSIZE * 2], quantptr[DCTSIZE * 2]);
+        z3 = DEQUANTIZE(inptr[DCTSIZE * 6], quantptr[DCTSIZE * 6]);
+
+        z1 = MULTIPLY(z2 + z3, FIX_0_541196100);
+        tmp2 = z1 + MULTIPLY(z3, -FIX_1_847759065);
+        tmp3 = z1 + MULTIPLY(z2, FIX_0_765366865);
+
+        z2 = DEQUANTIZE(inptr[DCTSIZE * 0], quantptr[DCTSIZE * 0]);
+        z3 = DEQUANTIZE(inptr[DCTSIZE * 4], quantptr[DCTSIZE * 4]);
+
+        tmp0 = (z2 + z3) << CONST_BITS;
+        tmp1 = (z2 - z3) << CONST_BITS;
+
+        tmp10 = tmp0 + tmp3;
+        tmp13 = tmp0 - tmp3;
+        tmp11 = tmp1 + tmp2;
+        tmp12 = tmp1 - tmp2;
+
+        tmp0 = DEQUANTIZE(inptr[DCTSIZE * 7], quantptr[DCTSIZE * 7]);
+        tmp1 = DEQUANTIZE(inptr[DCTSIZE * 5], quantptr[DCTSIZE * 5]);
+        tmp2 = DEQUANTIZE(inptr[DCTSIZE * 3], quantptr[DCTSIZE * 3]);
+        tmp3 = DEQUANTIZE(inptr[DCTSIZE * 1], quantptr[DCTSIZE * 1]);
+
+        z1 = tmp0 + tmp3;
+        z2 = tmp1 + tmp2;
+        z3 = tmp0 + tmp2;
+        z4 = tmp1 + tmp3;
+        z5 = MULTIPLY(z3 + z4, FIX_1_175875602);
+
+        tmp0 = MULTIPLY(tmp0, FIX_0_298631336);
+        tmp1 = MULTIPLY(tmp1, FIX_2_053119869);
+        tmp2 = MULTIPLY(tmp2, FIX_3_072711026);
+        tmp3 = MULTIPLY(tmp3, FIX_1_501321110);
+        z1 = MULTIPLY(z1, -FIX_0_899976223);
+        z2 = MULTIPLY(z2, -FIX_2_562915447);
+        z3 = MULTIPLY(z3, -FIX_1_961570560);
+        z4 = MULTIPLY(z4, -FIX_0_390180644);
+
+        z3 += z5;
+        z4 += z5;
+
+        tmp0 += z1 + z3;
+        tmp1 += z2 + z4;
+        tmp2 += z2 + z3;
+        tmp3 += z1 + z4;
+
+        wsptr[DCTSIZE * 0] = (int)DESCALE(tmp10 + tmp3, CONST_BITS - PASS1_BITS);
+        wsptr[DCTSIZE * 7] = (int)DESCALE(tmp10 - tmp3, CONST_BITS - PASS1_BITS);
+        wsptr[DCTSIZE * 1] = (int)DESCALE(tmp11 + tmp2, CONST_BITS - PASS1_BITS);
+        wsptr[DCTSIZE * 6] = (int)DESCALE(tmp11 - tmp2, CONST_BITS - PASS1_BITS);
+        wsptr[DCTSIZE * 2] = (int)DESCALE(tmp12 + tmp1, CONST_BITS - PASS1_BITS);
+        wsptr[DCTSIZE * 5] = (int)DESCALE(tmp12 - tmp1, CONST_BITS - PASS1_BITS);
+        wsptr[DCTSIZE * 3] = (int)DESCALE(tmp13 + tmp0, CONST_BITS - PASS1_BITS);
+        wsptr[DCTSIZE * 4] = (int)DESCALE(tmp13 - tmp0, CONST_BITS - PASS1_BITS);
+
+        inptr++;
+        quantptr++;
+        wsptr++;
+    }
+
+    wsptr = workspace;
+    for (ctr = 0; ctr < DCTSIZE; ctr++) {
+        outptr = output_buf[ctr] + output_col;
+        if (wsptr[1] == 0 && wsptr[2] == 0 && wsptr[3] == 0 && wsptr[4] == 0 && wsptr[5] == 0 &&
+            wsptr[6] == 0 && wsptr[7] == 0) {
+            JSAMPLE dcval = range_limit[(int)DESCALE((int)wsptr[0], PASS1_BITS + 3) & RANGE_MASK];
+
+            outptr[0] = dcval;
+            outptr[1] = dcval;
+            outptr[2] = dcval;
+            outptr[3] = dcval;
+            outptr[4] = dcval;
+            outptr[5] = dcval;
+            outptr[6] = dcval;
+            outptr[7] = dcval;
+
+            wsptr += DCTSIZE;
+            continue;
+        }
+
+        z2 = (int)wsptr[2];
+        z3 = (int)wsptr[6];
+
+        z1 = MULTIPLY(z2 + z3, FIX_0_541196100);
+        tmp2 = z1 + MULTIPLY(z3, -FIX_1_847759065);
+        tmp3 = z1 + MULTIPLY(z2, FIX_0_765366865);
+
+        tmp0 = ((int)wsptr[0] + (int)wsptr[4]) << CONST_BITS;
+        tmp1 = ((int)wsptr[0] - (int)wsptr[4]) << CONST_BITS;
+
+        tmp10 = tmp0 + tmp3;
+        tmp13 = tmp0 - tmp3;
+        tmp11 = tmp1 + tmp2;
+        tmp12 = tmp1 - tmp2;
+
+        tmp0 = (int)wsptr[7];
+        tmp1 = (int)wsptr[5];
+        tmp2 = (int)wsptr[3];
+        tmp3 = (int)wsptr[1];
+
+        z1 = tmp0 + tmp3;
+        z2 = tmp1 + tmp2;
+        z3 = tmp0 + tmp2;
+        z4 = tmp1 + tmp3;
+        z5 = MULTIPLY(z3 + z4, FIX_1_175875602);
+
+        tmp0 = MULTIPLY(tmp0, FIX_0_298631336);
+        tmp1 = MULTIPLY(tmp1, FIX_2_053119869);
+        tmp2 = MULTIPLY(tmp2, FIX_3_072711026);
+        tmp3 = MULTIPLY(tmp3, FIX_1_501321110);
+        z1 = MULTIPLY(z1, -FIX_0_899976223);
+        z2 = MULTIPLY(z2, -FIX_2_562915447);
+        z3 = MULTIPLY(z3, -FIX_1_961570560);
+        z4 = MULTIPLY(z4, -FIX_0_390180644);
+
+        z3 += z5;
+        z4 += z5;
+
+        tmp0 += z1 + z3;
+        tmp1 += z2 + z4;
+        tmp2 += z2 + z3;
+        tmp3 += z1 + z4;
+
+        outptr[0] = range_limit[(int)DESCALE(tmp10 + tmp3, CONST_BITS + PASS1_BITS + 3) & RANGE_MASK];
+        outptr[7] = range_limit[(int)DESCALE(tmp10 - tmp3, CONST_BITS + PASS1_BITS + 3) & RANGE_MASK];
+        outptr[1] = range_limit[(int)DESCALE(tmp11 + tmp2, CONST_BITS + PASS1_BITS + 3) & RANGE_MASK];
+        outptr[6] = range_limit[(int)DESCALE(tmp11 - tmp2, CONST_BITS + PASS1_BITS + 3) & RANGE_MASK];
+        outptr[2] = range_limit[(int)DESCALE(tmp12 + tmp1, CONST_BITS + PASS1_BITS + 3) & RANGE_MASK];
+        outptr[5] = range_limit[(int)DESCALE(tmp12 - tmp1, CONST_BITS + PASS1_BITS + 3) & RANGE_MASK];
+        outptr[3] = range_limit[(int)DESCALE(tmp13 + tmp0, CONST_BITS + PASS1_BITS + 3) & RANGE_MASK];
+        outptr[4] = range_limit[(int)DESCALE(tmp13 - tmp0, CONST_BITS + PASS1_BITS + 3) & RANGE_MASK];
+
+        wsptr += DCTSIZE;
+    }
+}
