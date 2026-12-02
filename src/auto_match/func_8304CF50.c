@@ -1,247 +1,188 @@
-#define true 1
-extern int fn_82FAB9C0();
-extern int fn_83016C90();
-extern int fn_8301A448();
-extern int fn_8304CD90();
-extern int fn_8304CE70();
-extern unsigned int iStack_40;
-extern unsigned int lbl_832642E0;
-extern unsigned int lbl_832642EC;
-extern unsigned int uStack_3c;
+typedef void (*VFunc_8304CF50)();
 
+typedef struct Node_8304CF50 {
+    VFunc_8304CF50 *vt;
+} Node_8304CF50;
 
-unsigned __int64 fn_8304CF50(int *param_1,int param_2)
+typedef struct Link_8304CF50 {
+    struct Link_8304CF50 *next;
+    unsigned int id;
+} Link_8304CF50;
 
+typedef struct ParamObj_8304CF50 {
+    unsigned int pad00;
+    Link_8304CF50 **head;
+} ParamObj_8304CF50;
+
+typedef struct Event_8304CF50 {
+    char pad00[0x34];
+    ParamObj_8304CF50 *obj;
+} Event_8304CF50;
+
+typedef struct Action_8304CF50 {
+    VFunc_8304CF50 *vt;
+    unsigned int pad04[3];
+    unsigned int targetId;
+    unsigned int actionType;
+} Action_8304CF50;
+
+typedef struct MapItem_8304CF50 {
+    unsigned int pad00;
+    void *listPtr;
+} MapItem_8304CF50;
+
+typedef struct MapNode_8304CF50 {
+    struct MapNode_8304CF50 *next;
+    unsigned int key;
+    MapItem_8304CF50 *item;
+} MapNode_8304CF50;
+
+typedef struct MapIter_8304CF50 {
+    MapNode_8304CF50 **table;
+    unsigned int bucket;
+    MapNode_8304CF50 *node;
+} MapIter_8304CF50;
+
+extern char *lbl_832642E0;
+extern char *lbl_832642EC;
+
+extern Node_8304CF50 *fn_82FAB9C0(void *map, unsigned int id);
+extern void fn_83016C90(MapIter_8304CF50 *iter, void *map);
+extern void fn_8301A448(MapIter_8304CF50 *iter);
+extern void fn_8304CD90(Action_8304CF50 *action, void *list);
+extern void fn_8304CE70(Action_8304CF50 *action, void *list);
+
+static __forceinline void AdvanceIter(MapIter_8304CF50 *it)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  struct { int first; unsigned int second; } stack_pair_40;
-
-  int *piStack_38;
-  
-  uVar2 = (unsigned int)param_1[5] >> 8;
-  if (uVar2 < 0xb021) {
-    if (uVar2 == 0xb020) {
-LAB_8304d030:
-      fn_8304CD90(param_1,(unsigned __int64)lbl_832642EC + 4);
-      fn_83016C90(&stack_pair_40.first,(unsigned __int64)lbl_832642EC + 0x24);
-      if (piStack_38 == (int *)0x0) {
-        return 1;
-      }
-      do {
-        do {
-          fn_8304CD90(param_1,*(unsigned int *)(piStack_38[2] + 4));
-          piStack_38 = (int *)*piStack_38;
-        } while (piStack_38 != (int *)0x0);
-        do {
-          stack_pair_40.second = stack_pair_40.second + 1;
-          if (0xc0 < stack_pair_40.second) {
-            if (piStack_38 == (int *)0x0) {
-              return 1;
-            }
-            break;
-          }
-          piStack_38 = *(int **)(stack_pair_40.second * 4 + stack_pair_40.first);
-        } while (piStack_38 == (int *)0x0);
-      } while( true );
-    }
-    if (uVar2 < 0x9011) {
-      if (uVar2 != 0x9010) {
-        if (uVar2 < 0x7022) {
-          if (uVar2 == 0x7021) goto LAB_8304d418;
-          if (0x7010 < uVar2) {
-            if (uVar2 == 0x7011) goto LAB_8304d1dc;
-            if (uVar2 != 0x7020) {
-              return 1;
-            }
-            goto LAB_8304d030;
-          }
-          if (uVar2 == 0x7010) goto LAB_8304d398;
-          if (uVar2 == 0x6010) goto LAB_8304d338;
-          if (uVar2 != 0x6011) {
-            return 1;
-          }
+    it->node = it->node->next;
+    while (it->node == 0) {
+        if (++it->bucket >= 0xc1) {
+            return;
         }
-        else {
-          if (uVar2 < 0x8011) {
-            if (uVar2 == 0x8010) {
-LAB_8304d338:
-              piVar3 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,param_1[4]);
-              if (piVar3 != (int *)0x0) {
-                (**(int (***)())(*param_1 + 0x38))(param_1,piVar3);
-                (**(int (***)())(*piVar3 + 8))(piVar3);
-                return 1;
-              }
-              return 1;
-            }
-            if (uVar2 == 0x7040) goto LAB_8304d140;
-            if (uVar2 != 0x7041) {
-              return 1;
-            }
-            goto LAB_8304d4b8;
-          }
-          if (uVar2 != 0x8011) {
-            return 1;
-          }
-        }
-LAB_8304cfc4:
-        piVar3 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,param_1[4]);
-        if (piVar3 != (int *)0x0) {
-          (**(int (***)())(*param_1 + 0x34))(param_1,piVar3,*(unsigned int *)(param_2 + 0x34));
-          (**(int (***)())(*piVar3 + 8))(piVar3);
-          return 1;
-        }
-        return 1;
-      }
-LAB_8304d398:
-      piVar3 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,param_1[4]);
-      if (piVar3 != (int *)0x0) {
-        (**(int (***)())(*param_1 + 0x40))(param_1,piVar3);
-        (**(int (***)())(*piVar3 + 8))(piVar3);
-        return 1;
-      }
-      return 1;
+        it->node = it->table[it->bucket];
     }
-    if (uVar2 < 0x9042) {
-      if (uVar2 == 0x9041) goto LAB_8304d4b8;
-      if (0x9021 < uVar2) {
-        if (uVar2 != 0x9040) {
-          return 1;
-        }
-        goto LAB_8304d140;
-      }
-      if (uVar2 == 0x9021) goto LAB_8304d418;
-      if (uVar2 != 0x9011) {
-        if (uVar2 != 0x9020) {
-          return 1;
-        }
-        goto LAB_8304d030;
-      }
-    }
-    else {
-      if (uVar2 < 0xb011) {
-        if (uVar2 != 0xb010) {
-          if (uVar2 == 0xa010) goto LAB_8304d338;
-          if (uVar2 != 0xa011) {
-            return 1;
-          }
-          goto LAB_8304cfc4;
-        }
-        goto LAB_8304d398;
-      }
-      if (uVar2 != 0xb011) {
-        return 1;
-      }
-    }
-LAB_8304d1dc:
-    piVar3 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,param_1[4]);
-    if (piVar3 != (int *)0x0) {
-      (**(int (***)())(*param_1 + 0x3c))(param_1,piVar3,*(unsigned int *)(param_2 + 0x34));
-      (**(int (***)())(*piVar3 + 8))(piVar3);
-      return 1;
-    }
-    return 1;
-  }
-  if (uVar2 < 0xd041) {
-    if (uVar2 != 0xd040) {
-      if (0xc011 < uVar2) {
-        if (0xd020 < uVar2) {
-          if (uVar2 != 0xd021) {
-            return 1;
-          }
-LAB_8304d418:
-          puVar1 = *(unsigned int **)(*(int *)(param_2 + 0x34) + 4);
-          if (puVar1 != (unsigned int *)0x0) {
-            for (puVar1 = (unsigned int *)*puVar1; puVar1 != (unsigned int *)0x0;
-                puVar1 = (unsigned int *)*puVar1) {
-              piVar3 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,puVar1[1]);
-              if (piVar3 != (int *)0x0) {
-                (**(int (***)())(*param_1 + 0x3c))(param_1,piVar3,*(unsigned int *)(param_2 + 0x34));
-                (**(int (***)())(*piVar3 + 8))(piVar3);
-              }
-            }
-            return 1;
-          }
-          return 1;
-        }
-        if (uVar2 != 0xd020) {
-          if (uVar2 == 0xd010) goto LAB_8304d398;
-          if (uVar2 != 0xd011) {
-            return 1;
-          }
-          goto LAB_8304d1dc;
-        }
-        goto LAB_8304d030;
-      }
-      if (uVar2 == 0xc011) goto LAB_8304cfc4;
-      if (0xb041 < uVar2) {
-        if (uVar2 != 0xc010) {
-          return 1;
-        }
-        goto LAB_8304d338;
-      }
-      if (uVar2 == 0xb041) goto LAB_8304d4b8;
-      if (uVar2 == 0xb021) goto LAB_8304d418;
-      if (uVar2 != 0xb040) {
-        return 1;
-      }
-    }
-LAB_8304d140:
-    fn_8304CE70(param_1,(unsigned __int64)lbl_832642EC + 4);
-    fn_83016C90(&stack_pair_40.first,(unsigned __int64)lbl_832642EC + 0x24);
-    while (piStack_38 != (int *)0x0) {
-      fn_8304CE70(param_1,*(unsigned int *)(piStack_38[2] + 4));
-      fn_8301A448(&stack_pair_40.first);
-    }
-    return 1;
-  }
-  if (uVar2 < 0xf012) {
-    if (uVar2 == 0xf011) goto LAB_8304d1dc;
-    if (0xe011 < uVar2) {
-      if (uVar2 != 0xf010) {
-        return 1;
-      }
-      goto LAB_8304d398;
-    }
-    if (uVar2 == 0xe011) goto LAB_8304cfc4;
-    if (uVar2 != 0xd041) {
-      if (uVar2 != 0xe010) {
-        return 1;
-      }
-      goto LAB_8304d338;
-    }
-  }
-  else {
-    if (uVar2 < 0xf041) {
-      if (uVar2 != 0xf040) {
-        if (uVar2 != 0xf020) {
-          if (uVar2 != 0xf021) {
-            return 1;
-          }
-          goto LAB_8304d418;
-        }
-        goto LAB_8304d030;
-      }
-      goto LAB_8304d140;
-    }
-    if (uVar2 != 0xf041) {
-      return 1;
-    }
-  }
-LAB_8304d4b8:
-  puVar1 = *(unsigned int **)(*(int *)(param_2 + 0x34) + 4);
-  if (puVar1 == (unsigned int *)0x0) {
-    return 1;
-  }
-  for (puVar1 = (unsigned int *)*puVar1; puVar1 != (unsigned int *)0x0; puVar1 = (unsigned int *)*puVar1)
-  {
-    piVar3 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,puVar1[1]);
-    if (piVar3 != (int *)0x0) {
-      (**(int (***)())(*param_1 + 0x48))(param_1,piVar3,*(unsigned int *)(param_2 + 0x34));
-      (**(int (***)())(*piVar3 + 8))(piVar3);
-    }
-  }
-  return 1;
 }
 
+int fn_8304CF50(Action_8304CF50 *action, Event_8304CF50 *evt)
+{
+    Node_8304CF50 *node;
+    Link_8304CF50 **head;
+    Link_8304CF50 *link;
+    MapIter_8304CF50 iter;
+
+    switch ((int)(action->actionType >> 8)) {
+    case 0x6011:
+    case 0x8011:
+    case 0xa011:
+    case 0xc011:
+    case 0xe011:
+        node = fn_82FAB9C0(lbl_832642E0 + 4, action->targetId);
+        if (node != 0) {
+            action->vt[13](action, node, evt->obj);
+            node->vt[2](node);
+        }
+        break;
+
+    case 0x6010:
+    case 0x8010:
+    case 0xa010:
+    case 0xc010:
+    case 0xe010:
+        node = fn_82FAB9C0(lbl_832642E0 + 4, action->targetId);
+        if (node != 0) {
+            action->vt[14](action, node);
+            node->vt[2](node);
+        }
+        break;
+
+    case 0x7011:
+    case 0x9011:
+    case 0xb011:
+    case 0xd011:
+    case 0xf011:
+        node = fn_82FAB9C0(lbl_832642E0 + 4, action->targetId);
+        if (node != 0) {
+            action->vt[15](action, node, evt->obj);
+            node->vt[2](node);
+        }
+        break;
+
+    case 0x7010:
+    case 0x9010:
+    case 0xb010:
+    case 0xd010:
+    case 0xf010:
+        node = fn_82FAB9C0(lbl_832642E0 + 4, action->targetId);
+        if (node != 0) {
+            action->vt[16](action, node);
+            node->vt[2](node);
+        }
+        break;
+
+    case 0x7020:
+    case 0x9020:
+    case 0xb020:
+    case 0xd020:
+    case 0xf020: {
+        fn_8304CD90(action, lbl_832642EC + 4);
+        fn_83016C90(&iter, lbl_832642EC + 0x24);
+        if (iter.node != 0) {
+            MapIter_8304CF50 it = iter;
+            do {
+                fn_8304CD90(action, it.node->item->listPtr);
+                AdvanceIter(&it);
+            } while (it.node != 0);
+        }
+        break;
+    }
+
+    case 0x7040:
+    case 0x9040:
+    case 0xb040:
+    case 0xd040:
+    case 0xf040:
+        fn_8304CE70(action, lbl_832642EC + 4);
+        fn_83016C90(&iter, lbl_832642EC + 0x24);
+        while (iter.node != 0) {
+            fn_8304CE70(action, iter.node->item->listPtr);
+            fn_8301A448(&iter);
+        }
+        break;
+
+    case 0x7021:
+    case 0x9021:
+    case 0xb021:
+    case 0xd021:
+    case 0xf021:
+        head = evt->obj->head;
+        if (head != 0) {
+            for (link = *head; link != 0; link = link->next) {
+                node = fn_82FAB9C0(lbl_832642E0 + 4, link->id);
+                if (node != 0) {
+                    action->vt[15](action, node, evt->obj);
+                    node->vt[2](node);
+                }
+            }
+        }
+        break;
+
+    case 0x7041:
+    case 0x9041:
+    case 0xb041:
+    case 0xd041:
+    case 0xf041:
+        head = evt->obj->head;
+        if (head != 0) {
+            for (link = *head; link != 0; link = link->next) {
+                node = fn_82FAB9C0(lbl_832642E0 + 4, link->id);
+                if (node != 0) {
+                    action->vt[18](action, node, evt->obj);
+                    node->vt[2](node);
+                }
+            }
+        }
+        break;
+    }
+
+    return 1;
+}
