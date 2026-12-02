@@ -115330,7 +115330,7 @@ auto_match/func_82A51260.c:
 	.pdata      start:0x8220C5B8 end:0x8220C5C0
 	.text       start:0x82A51260 end:0x82A512B4
 
-auto_match/func_82A512B8.c:
+auto_match/func_82A512B8.cpp:
 	.text       start:0x82A512B8 end:0x82A5137C
 
 auto_match/func_82A51380.c:

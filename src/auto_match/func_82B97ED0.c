@@ -1,36 +1,48 @@
-extern int fn_828F0E38();
-extern int fn_82B8FD40();
-extern int fn_82B90110();
-extern unsigned int lbl_82002AE0;
+typedef struct Vec4_82B97ED0 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Vec4_82B97ED0;
 
+typedef struct Obj_82B97ED0 {
+    int pad0[4];
+    int flag10; /* 0x10 */
+    int pad14;
+    int flag18; /* 0x18 */
+    int pad1c;
+    unsigned int base; /* 0x20 */
+    int pad24[15];
+    int strideX; /* 0x60 */
+    int strideY; /* 0x64 */
+    int count;   /* 0x68 */
+} Obj_82B97ED0;
 
-void fn_82B97ED0(int param_1,int param_2,int param_3,int param_4)
+extern void fn_828F0E38(Vec4_82B97ED0 *out, int n, unsigned int src, int a, int b);
+extern void fn_82B8FD40(Obj_82B97ED0 *o, Vec4_82B97ED0 *out);
+extern void fn_82B90110(Obj_82B97ED0 *o, Vec4_82B97ED0 *out);
 
+void fn_82B97ED0(Obj_82B97ED0 *o, int x, int y, Vec4_82B97ED0 *out)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  double dVar3;
-  
-  uVar2 = (__int64)*(int *)(param_1 + 0x60) * (__int64)param_2 +
-          (__int64)*(int *)(param_1 + 100) * (__int64)param_3 +
-          (unsigned __int64)*(unsigned int *)(param_1 + 0x20);
-  uVar1 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x68) & 0x3fffffff) * 4 + uVar2;
-  if ((uVar2 & 0xffffffff) < (uVar1 & 0xffffffff)) {
-    dVar3 = (double)lbl_82002AE0;
-    do {
-      fn_828F0E38(param_4,4,uVar2,2,2);
-      uVar2 = uVar2 + 4;
-      *(float *)(param_4 + 0xc) = (float)dVar3;
-      *(float *)(param_4 + 8) = (float)dVar3;
-      param_4 = param_4 + 0x10;
-    } while ((uVar2 & 0xffffffff) < (uVar1 & 0xffffffff));
-  }
-  if (*(int *)(param_1 + 0x18) != 0) {
-    fn_82B8FD40(param_1,param_4 + *(int *)(param_1 + 0x68) * -0x10);
-  }
-  if (*(int *)(param_1 + 0x10) != 0) {
-    fn_82B90110(param_1,param_4 + *(int *)(param_1 + 0x68) * -0x10);
-  }
-  return;
-}
+    unsigned int p;
+    unsigned int end;
 
+    p = o->strideX * x + o->strideY * y + o->base;
+    end = o->count * 4 + p;
+    if (p < end) {
+        float v = 1.0f;
+        do {
+            fn_828F0E38(out, 4, p, 2, 2);
+            p += 4;
+            out->w = v;
+            out->z = v;
+            out++;
+        } while (p < end);
+    }
+    if (o->flag18 != 0) {
+        fn_82B8FD40(o, out - o->count);
+    }
+    if (o->flag10 != 0) {
+        fn_82B90110(o, out - o->count);
+    }
+}

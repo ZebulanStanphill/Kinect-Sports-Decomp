@@ -1,30 +1,22 @@
-extern int fn_8225F670();
-extern int fn_8225FCE8();
-extern int fn_8225FDE0();
-extern int fn_82E1CAD0();
-extern int fn_82E1CB88();
-extern int fn_82E1CCA8();
+#include "xdk/vectorintrinsics.h"
 
+extern char *fn_8225F670(void);
+extern int fn_8225FDE0(int, int);
+extern unsigned char fn_82E1CAD0(int);
+extern void fn_82E1CB88(const char *, int);
+extern void fn_8225FCE8(const char *, __vector4);
+extern void fn_82E1CCA8(void);
 
-void fn_82263E68(unsigned __int64 param_1,unsigned char param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+void fn_82263E68(int matchCounter, int flag, int teamId, int playerId, __vector4 ballPos, __vector4 ballVel)
 {
-  char *pcVar1;
-  int iVar2;
-  char cVar3;
-  
-  pcVar1 = (char *)fn_8225F670();
-  if (*pcVar1 != '\0') {
-    iVar2 = fn_8225FDE0(0x4e,param_2);
-    if ((iVar2 == 0) && (cVar3 = fn_82E1CAD0(0x4e), cVar3 != '\0')) {
-      fn_82E1CB88(0xffffffff821a684c,param_1);
-      fn_82E1CB88(0xffffffff821a69b8,param_3);
-      fn_82E1CB88(0xffffffff821a69c0,param_4);
-      fn_8225FCE8(0xffffffff821a6968);
-      fn_8225FCE8(0xffffffff821a6978);
-      fn_82E1CCA8();
+    if (*fn_8225F670() != 0) {
+        if (fn_8225FDE0(0x4e, (unsigned char)flag) == 0 && fn_82E1CAD0(0x4e) != 0) {
+            fn_82E1CB88("MatchCounter", matchCounter);
+            fn_82E1CB88("TeamId", teamId);
+            fn_82E1CB88("PlayerId", playerId);
+            fn_8225FCE8("BallPosition", ballPos);
+            fn_8225FCE8("BallVelocity", ballVel);
+            fn_82E1CCA8();
+        }
     }
-  }
-  return;
 }
-

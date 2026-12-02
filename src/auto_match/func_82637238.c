@@ -1,37 +1,39 @@
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82F68CC0();
+typedef struct {
+    unsigned int *data;
+    unsigned int size;
+    unsigned int cap;
+} Arr_82637238;
 
+extern void *fn_8265C940(unsigned int, unsigned int);
+extern void fn_8265C990(void *, unsigned int);
+extern void *memcpy(void *, const void *, unsigned int);
 
-void fn_82637238(int *param_1,unsigned int *param_2,int *param_3)
-
+void fn_82637238(Arr_82637238 *a, unsigned int *v, int *hr)
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  
-  uVar2 = (unsigned __int64)(unsigned int)param_1[1] + 1;
-  if ((unsigned __int64)(unsigned int)param_1[2] < (uVar2 & 0xffffffff)) {
-    uVar3 = ((unsigned __int64)(unsigned int)param_1[2] & 0x7fffffff) << 1;
-    if (uVar3 < (uVar2 & 0xffffffff)) {
-      uVar3 = uVar2;
+    unsigned int need = a->size + 1;
+    if (need > a->cap) {
+        unsigned int ncap = a->cap * 2;
+        unsigned int *nd;
+        if (ncap < need) {
+            ncap = need;
+        }
+        nd = (unsigned int *)fn_8265C940(ncap * 4, 0x64800000);
+        if (nd == 0) {
+            *hr = 0x80070000 | 0xe;
+            return;
+        }
+        a->cap = ncap;
+        if (a->data != 0) {
+            memcpy(nd, a->data, a->size * 4);
+            fn_8265C990(a->data, 0x24800000);
+        }
+        a->data = nd;
     }
-    lVar1 = fn_8265C940((uVar3 & 0x3fffffff) << 2,0x64800000);
-    if (lVar1 == 0) {
-      *param_3 = -0x7ff8fff2;
-      return;
+    if (*hr >= 0) {
+        a->data[a->size] = *v;
+        {
+            unsigned int *pSize = &a->size;
+            *pSize = a->size + 1;
+        }
     }
-    param_1[2] = (int)uVar3;
-    if (*param_1 != 0) {
-      fn_82F68CC0(lVar1,*param_1,param_1[1] << 2);
-      fn_8265C990(*param_1,0x24800000);
-    }
-    *param_1 = (int)lVar1;
-  }
-  if (-1 < *param_3) {
-    *(unsigned int *)(param_1[1] * 4 + *param_1) = *param_2;
-    param_1[1] = param_1[1] + 1;
-  }
-  return;
 }
-

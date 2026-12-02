@@ -1,37 +1,29 @@
-extern int fn_8250C3B0();
-extern int fn_8250C540();
-extern int fn_8250C6A0();
-extern int fn_827F3C20();
-extern int fn_827F3C28();
-extern int fn_827F3C48();
-extern int fn_827F4868();
-extern int fn_827F7210();
-extern unsigned int lbl_821CA460;
+typedef struct Obj_8250DD60 {
+    char pad[0x34];
+    int f34;
+    char pad38[0xe8 - 0x38];
+    int fe8;
+} Obj_8250DD60;
 
+extern void *fn_827F3C48(Obj_8250DD60 *self, unsigned short i);
+extern int fn_827F3C28(void *entry);
+extern int fn_827F3C20(Obj_8250DD60 *self);
+extern float fn_827F4868(Obj_8250DD60 *self);
+extern unsigned short fn_827F7210(int a);
+extern void fn_8250C6A0(int a, int b, int c, float x, int d);
+extern void fn_8250C540(int a, int b, int c, float y, float x, int d);
+extern void fn_8250C3B0(int a, int b, int c);
 
-void fn_8250DD60(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+void fn_8250DD60(Obj_8250DD60 *self)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  short sVar5;
-  double dVar6;
-  
-  fn_827F3C48(param_1,0);
-  uVar2 = fn_827F3C28();
-  fn_827F3C48(param_1,1);
-  uVar3 = fn_827F3C28();
-  uVar4 = fn_827F3C20(param_1);
-  dVar6 = (double)fn_827F4868(param_1);
-  uVar1 = *(unsigned int *)(param_1 + 0xe8);
-  sVar5 = fn_827F7210(uVar2);
-  if (sVar5 != 0) {
-    fn_8250C6A0(dVar6,uVar2,uVar3,uVar4,param_4,uVar1);
-  }
-  fn_8250C540((double)(float)((double)lbl_821CA460 - dVar6),dVar6,uVar2,uVar3,uVar4);
-  fn_8250C3B0(uVar2,uVar3,uVar4);
-  return;
+    int a = fn_827F3C28(fn_827F3C48(self, 0));
+    int b = fn_827F3C28(fn_827F3C48(self, 1));
+    int c = fn_827F3C20(self);
+    float x = fn_827F4868(self);
+    int d34 = self->f34;
+    int de8 = self->fe8;
+    if (fn_827F7210(a) != 0)
+        fn_8250C6A0(a, b, c, x, de8);
+    fn_8250C540(a, b, c, 1.0f - x, x, d34);
+    fn_8250C3B0(a, b, c);
 }
-

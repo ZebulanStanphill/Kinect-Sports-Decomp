@@ -1,43 +1,54 @@
-extern unsigned int *auStack_20;
-extern int fn_8267BED0();
+typedef struct Node_82774BD0 {
+    struct Node_82774BD0 *next;
+    int pad[3];
+    int f10;
+} Node_82774BD0;
 
+typedef struct Page_82774BD0 {
+    char e[0x7f * 0x14];
+    struct Page_82774BD0 *next;
+    int f9ec;
+} Page_82774BD0;
 
-void fn_82774BD0(unsigned int *param_1)
+typedef struct Pool_82774BD0 {
+    Page_82774BD0 *first;
+    Page_82774BD0 *cur;
+    unsigned int used;
+    Node_82774BD0 *freelist;
+    void *alloc;
+} Pool_82774BD0;
 
+extern Page_82774BD0 *fn_8267BED0(void *, int, unsigned int *);
+
+void fn_82774BD0(Pool_82774BD0 *pool)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned int auStack_20 [2];
-  
-  puVar2 = (unsigned int *)param_1[3];
-  if (puVar2 == (unsigned int *)0x0) {
-    uVar1 = param_1[2];
-    if (uVar1 < 0x7f) {
-      iVar3 = uVar1 + 1;
-      puVar2 = (unsigned int *)(uVar1 * 0x14 + param_1[1]);
+    Node_82774BD0 *n;
+    unsigned int u;
+    int cnt;
+    unsigned int sz;
+    n = pool->freelist;
+    if (n != 0) {
+        pool->freelist = n->next;
+    } else {
+        u = pool->used;
+        if (u < 0x7f) {
+            cnt = u + 1;
+            n = (Node_82774BD0 *)((char *)pool->cur + u * 0x14);
+        } else {
+            sz = 0xc4;
+            n = (Node_82774BD0 *)fn_8267BED0(pool->alloc, 0x9f0, &sz);
+            *(int *)((char *)n + 0x9ec) = 0;
+            if (pool->cur != 0) {
+                pool->cur->next = (Page_82774BD0 *)n;
+            } else {
+                pool->first = (Page_82774BD0 *)n;
+            }
+            cnt = 1;
+            pool->cur = (Page_82774BD0 *)n;
+        }
+        pool->used = cnt;
     }
-    else {
-      auStack_20[0] = 0xc4;
-      puVar2 = (unsigned int *)fn_8267BED0(param_1[4],0x9f0,auStack_20);
-      puVar2[0x27b] = 0;
-      if (param_1[1] == 0) {
-        *param_1 = puVar2;
-      }
-      else {
-        *(unsigned int **)(param_1[1] + 0x9ec) = puVar2;
-      }
-      iVar3 = 1;
-      param_1[1] = puVar2;
+    if (n != 0) {
+        n->f10 = 0;
     }
-    param_1[2] = iVar3;
-  }
-  else {
-    param_1[3] = *puVar2;
-  }
-  if (puVar2 != (unsigned int *)0x0) {
-    puVar2[4] = 0;
-  }
-  return;
 }
-

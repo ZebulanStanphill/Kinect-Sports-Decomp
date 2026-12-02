@@ -1,34 +1,35 @@
-extern int fn_828974A8();
-extern int fn_8289D4C0();
-extern unsigned int lbl_82196CE0;
-extern unsigned int lbl_82197070;
-extern unsigned int lbl_82197080;
-extern unsigned int lbl_82197294;
-extern unsigned int lbl_821983E8;
+extern void fn_828974A8(void *);
+extern void fn_8289D4C0(void *);
+extern char lbl_82196CE0[], lbl_82197070[], lbl_82197080[], lbl_82197294[], lbl_821983E8[], lbl_82197080_b[];
 
+typedef struct Sub_8223B998 {
+    void *vt;
+    char pad[0x50];
+} Sub_8223B998;
 
-void fn_8223B998(unsigned int *param_1)
+typedef struct Obj_8223B998 {
+    void *vt;
+    char pad[0x44];
+    Sub_8223B998 s[8];
+} Obj_8223B998;
 
+static void D(Sub_8223B998 *s, void *vt)
 {
-  *param_1 = &lbl_82197294;
-  param_1[0xa5] = &lbl_82197080;
-  fn_8289D4C0(param_1 + 0xa5);
-  param_1[0x90] = &lbl_82197080;
-  fn_8289D4C0(param_1 + 0x90);
-  param_1[0x7b] = &lbl_82197080;
-  fn_8289D4C0(param_1 + 0x7b);
-  param_1[0x66] = &lbl_82197080;
-  fn_8289D4C0(param_1 + 0x66);
-  param_1[0x51] = &lbl_82197080;
-  fn_8289D4C0(param_1 + 0x51);
-  param_1[0x3c] = &lbl_82197080;
-  fn_8289D4C0(param_1 + 0x3c);
-  param_1[0x27] = &lbl_821983E8;
-  fn_8289D4C0(param_1 + 0x27);
-  param_1[0x12] = &lbl_82196CE0;
-  fn_8289D4C0(param_1 + 0x12);
-  *param_1 = &lbl_82197070;
-  fn_828974A8(param_1);
-  return;
+    s->vt = vt;
+    fn_8289D4C0(s);
 }
 
+void fn_8223B998(Obj_8223B998 *p)
+{
+    p->vt = lbl_82197294;
+    D(&p->s[7], lbl_82197080);
+    D(&p->s[6], lbl_82197080);
+    D(&p->s[5], lbl_82197080);
+    D(&p->s[4], lbl_82197080);
+    D(&p->s[3], lbl_82197080);
+    D(&p->s[2], lbl_82197080_b);
+    D(&p->s[1], lbl_821983E8);
+    D(&p->s[0], lbl_82196CE0);
+    p->vt = lbl_82197070;
+    fn_828974A8(p);
+}

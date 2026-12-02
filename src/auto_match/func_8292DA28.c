@@ -1,36 +1,48 @@
-extern int fn_828F1108();
-extern int fn_82925600();
-extern int fn_82B8FD40();
-extern unsigned int lbl_82002AE0;
+typedef struct Item_8292DA28 {
+    int f0;
+    int f4;
+    float f8;
+    float fC;
+} Item_8292DA28;
 
+typedef struct Obj_8292DA28 {
+    int pad0[4];
+    int f10;
+    int pad14;
+    int f18;
+    int pad1C;
+    unsigned int base20;
+    int pad24[15];
+    int stride60;
+    int stride64;
+    int count68;
+} Obj_8292DA28;
 
-void fn_8292DA28(int param_1,int param_2,int param_3,int param_4)
+extern void fn_828F1108(Item_8292DA28 *out, unsigned int src, int n);
+extern void fn_82925600(Obj_8292DA28 *p, Item_8292DA28 *items);
+extern void fn_82B8FD40(Obj_8292DA28 *p, Item_8292DA28 *items);
 
+void fn_8292DA28(Obj_8292DA28 *p, int x, int y, Item_8292DA28 *out)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  double dVar3;
-  
-  uVar2 = (__int64)*(int *)(param_1 + 0x60) * (__int64)param_2 +
-          (__int64)*(int *)(param_1 + 100) * (__int64)param_3 +
-          (unsigned __int64)*(unsigned int *)(param_1 + 0x20);
-  uVar1 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x68) & 0x3fffffff) * 4 + uVar2;
-  if ((uVar2 & 0xffffffff) < (uVar1 & 0xffffffff)) {
-    dVar3 = (double)lbl_82002AE0;
-    do {
-      fn_828F1108(param_4,uVar2,2);
-      uVar2 = uVar2 + 4;
-      *(float *)(param_4 + 0xc) = (float)dVar3;
-      *(float *)(param_4 + 8) = (float)dVar3;
-      param_4 = param_4 + 0x10;
-    } while ((uVar2 & 0xffffffff) < (uVar1 & 0xffffffff));
-  }
-  if (*(int *)(param_1 + 0x18) != 0) {
-    fn_82B8FD40(param_1,param_4 + *(int *)(param_1 + 0x68) * -0x10);
-  }
-  if (*(int *)(param_1 + 0x10) != 0) {
-    fn_82925600(param_1,param_4 + *(int *)(param_1 + 0x68) * -0x10);
-  }
-  return;
-}
+    unsigned int cur;
+    unsigned int end;
 
+    cur = p->stride60 * x + p->stride64 * y + p->base20;
+    end = p->count68 * 4 + cur;
+    if (cur < end) {
+        float v = 1.0f;
+        do {
+            fn_828F1108(out, cur, 2);
+            cur += 4;
+            out->fC = v;
+            out->f8 = v;
+            out++;
+        } while (cur < end);
+    }
+    if (p->f18 != 0) {
+        fn_82B8FD40(p, out - p->count68);
+    }
+    if (p->f10 != 0) {
+        fn_82925600(p, out - p->count68);
+    }
+}
