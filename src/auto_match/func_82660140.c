@@ -1,38 +1,22 @@
-extern int fn_826605D8();
-extern int fn_82660720();
-extern int fn_82660740();
-extern int fn_82660760();
-extern int fn_826607D0();
-extern int fn_82660870();
-extern unsigned int iStack0000001c;
-extern unsigned int uStack00000014;
+/* std::vector<T>::_Reserve (VC10 <vector>) built at /O1 /Og- (no global optimisation): size(),
+   max_size(), _Xlen(), capacity(), _Grow_to() and reserve() stay calls. */
+typedef struct Vector_82660140 Vector_82660140;
 
+extern unsigned int fn_82660740(Vector_82660140 *self);
+extern unsigned int fn_82660760(Vector_82660140 *self);
+extern void fn_82660870(Vector_82660140 *self);
+extern unsigned int fn_82660720(Vector_82660140 *self);
+extern unsigned int fn_826607D0(Vector_82660140 *self, unsigned int count);
+extern void fn_826605D8(Vector_82660140 *self, unsigned int count);
 
-void fn_82660140(unsigned int param_1,int param_2)
-
+void fn_82660140(Vector_82660140 *self, unsigned int count)
 {
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar1;
-  unsigned int uStack00000014;
-  int iStack0000001c;
-  
-  uStack00000014 = param_1;
-  iStack0000001c = param_2;
-  uVar2 = fn_82660740(param_1);
-  iVar3 = fn_82660760(uStack00000014);
-  if ((unsigned int)(iVar3 - iStack0000001c) < uVar2) {
-    fn_82660870(uStack00000014);
-  }
-  else {
-    uVar2 = uVar2 + iStack0000001c;
-    uVar4 = fn_82660720(uStack00000014);
-    if (uVar4 < uVar2) {
-      uVar1 = fn_826607D0(uStack00000014,uVar2);
-      fn_826605D8(uStack00000014,uVar1);
-    }
-  }
-  return;
-}
+    unsigned int size = fn_82660740(self);
 
+    if (fn_82660760(self) - count < size)
+        fn_82660870(self);
+    else if ((size += count) <= fn_82660720(self))
+        ;
+    else
+        fn_826605D8(self, fn_826607D0(self, size));
+}

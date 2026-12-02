@@ -1,47 +1,36 @@
-extern unsigned int *auStack_20;
-extern unsigned int *auStack_30;
-extern unsigned int *auStack_40;
-extern int fn_82273C88();
-extern int fn_82273CD8();
-extern int fn_82672C20();
-extern unsigned int uStack_50;
+typedef struct Var_8229CF08 {
+    int a;
+    int b;
 
+    union {
+        double d;
+        int i;
+    } u;
+} Var_8229CF08;
 
-void fn_8229CF08(int param_1,int param_2,int param_3)
+extern void fn_82273CD8(Var_8229CF08 *, int);
+extern void fn_82273C88(Var_8229CF08 *);
+extern void fn_82672C20(void *, const char *, Var_8229CF08 *, int);
 
+void fn_8229CF08(int *self, int n, int m)
 {
-  unsigned int *puVar1;
-  unsigned char *puVar2;
-  __int64 lVar3;
-  unsigned __int64 uStack_50;
-  unsigned char auStack_40 [8];
-  double dStack_38;
-  unsigned char auStack_30 [8];
-  double dStack_28;
-  unsigned char auStack_20 [32];
-  
-  puVar1 = (unsigned int *)((int)&uStack_50 + 4);
-  lVar3 = 2;
-  do {
-    puVar1[3] = 0;
-    puVar1 = puVar1 + 4;
-    *puVar1 = 0;
-    lVar3 = lVar3 + -1;
-  } while (lVar3 != 0);
-  fn_82273CD8(auStack_40,3);
-  uStack_50 = (__int64)param_2;
-  dStack_38 = (double)uStack_50;
-  fn_82273CD8(auStack_30,3);
-  uStack_50 = (__int64)param_3;
-  dStack_28 = (double)uStack_50;
-  fn_82672C20(*(unsigned int *)(param_1 + 8),0xffffffff821ab100,auStack_40,2);
-  puVar2 = auStack_20;
-  lVar3 = 1;
-  do {
-    puVar2 = puVar2 + -0x10;
-    fn_82273C88(puVar2);
-    lVar3 = lVar3 + -1;
-  } while (-1 < lVar3);
-  return;
-}
+    Var_8229CF08 v[2];
+    Var_8229CF08 *p;
+    int i;
 
+    for (i = 0; i < 2; i++) {
+        v[i].a = 0;
+        v[i].b = 0;
+    }
+    fn_82273CD8(&v[0], 3);
+    v[0].u.d = (double)n;
+    fn_82273CD8(&v[1], 3);
+    v[1].u.d = (double)m;
+    fn_82672C20((void *)self[2], "_root.handIconMngr.showIcon", v, 2);
+    p = v + 2;
+    i = 1;
+    do {
+        p--;
+        fn_82273C88(p);
+    } while (--i >= 0);
+}

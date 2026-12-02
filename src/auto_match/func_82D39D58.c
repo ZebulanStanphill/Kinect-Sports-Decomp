@@ -1,23 +1,41 @@
-__int64 fn_82D39D58(int param_1,unsigned __int64 param_2,__int64 param_3)
+typedef struct Inner_82D39D58 Inner_82D39D58;
 
+typedef struct {
+    void *slot0;
+    void *slot4;
+    void *slot8;
+    void *slotC;
+    void *slot10;
+    void *slot14;
+    int (*read)(Inner_82D39D58 *self, int arg, int size);
+} InnerVtbl_82D39D58;
+
+struct Inner_82D39D58 {
+    InnerVtbl_82D39D58 *vt;
+};
+
+typedef struct {
+    char pad0[0x18];
+    Inner_82D39D58 *inner;
+    int count;
+    char pad20[0x40];
+    char buf[0x60];
+} Self_82D39D58;
+
+int fn_82D39D58(Self_82D39D58 *s, int arg, int size)
 {
-  __int64 lVar1;
-  int iVar2;
-  
-  lVar1 = (**(int (***)())(**(int **)(param_1 + 0x18) + 0x18))
-                    (*(int **)(param_1 + 0x18),param_2,param_3 + -0x60);
-  iVar2 = (int)lVar1;
-  if ((iVar2 < 0) || ((int)(param_3 + -0x60) < iVar2)) {
-    lVar1 = -1;
-  }
-  else if (*(int *)(param_1 + 0x18) == param_1 + 0x60) {
-    lVar1 = lVar1 + 0x60;
-    *(unsigned int *)(param_1 + 0x1c) = 0;
-  }
-  else {
-    *(int *)(param_1 + 0x1c) = iVar2;
-    lVar1 = 0x60;
-  }
-  return lVar1;
+    int avail = size - 0x60;
+    int r = s->inner->vt->read(s->inner, arg, avail);
+    if (r < 0) {
+        return -1;
+    }
+    if (r > avail) {
+        return -1;
+    }
+    if (s->inner == (Inner_82D39D58 *)s->buf) {
+        s->count = 0;
+        return r + 0x60;
+    }
+    s->count = r;
+    return 0x60;
 }
-

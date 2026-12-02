@@ -1,15 +1,12 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern int fn_830E5BC0();
-extern V16 vectorSplatHalfWord();
+#include "xdk/vectorintrinsics.h"
 
+extern void fn_830E5BC0(void *, int, void *, int, int, int, __vector4);
 
-void fn_830E8F20(void)
-
+void fn_830E8F20(void *source, int sourceStride, void *destination, int destinationStride, int unused5,
+                 int unused6, unsigned char shift, int scale, int enabled)
 {
-  unsigned char in_vs32 [16];
-  
-  vectorSplatHalfWord(in_vs32,1);
-  fn_830E5BC0();
-  return;
+    __vector4 rounding;
+    *(int *)&rounding = 8 - shift;
+    fn_830E5BC0(source, sourceStride, destination, destinationStride, 4 << scale,
+                1 << (2 + ((!enabled) & scale)), __vsplth(rounding, 1));
 }
-

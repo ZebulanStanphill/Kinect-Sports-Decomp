@@ -1,30 +1,25 @@
-extern int fn_82F68CC0();
+typedef struct Element_82537D18 {
+    unsigned char bytes[0xc4];
+} Element_82537D18;
 
+typedef struct Vector_82537D18 {
+    Element_82537D18 *first, *last, *end;
+} Vector_82537D18;
 
-unsigned int * fn_82537D18(unsigned int *param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+Element_82537D18 **helper_VectorErase(Element_82537D18 **ret, Vector_82537D18 *v, Element_82537D18 *first,
+                                      Element_82537D18 *last)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  
-  *param_1 = (int)param_3;
-  if ((param_3 & 0xffffffff) != (param_4 & 0xffffffff)) {
-    uVar1 = *(unsigned int *)(param_2 + 4);
-    if ((unsigned int)param_4 != uVar1) {
-      do {
-        fn_82F68CC0(param_3,param_4,0xc4);
-        param_4 = param_4 + 0xc4;
-        param_3 = param_3 + 0xc4;
-      } while ((param_4 & 0xffffffff) != (unsigned __int64)uVar1);
+    *ret = first;
+    if (first != last) {
+        Element_82537D18 *end = v->last;
+        Element_82537D18 *dst = first;
+        Element_82537D18 *src = last;
+        Element_82537D18 *p;
+        for (; src != end; src++, dst++)
+            *dst = *src;
+        for (p = dst; p != v->last; p++) {
+        }
+        v->last = dst;
     }
-    if ((param_3 & 0xffffffff) != (unsigned __int64)*(unsigned int *)(param_2 + 4)) {
-      uVar2 = param_3;
-      do {
-        uVar2 = uVar2 + 0xc4;
-      } while ((uVar2 & 0xffffffff) != (unsigned __int64)*(unsigned int *)(param_2 + 4));
-    }
-    *(int *)(param_2 + 4) = (int)param_3;
-  }
-  return param_1;
+    return ret;
 }
-

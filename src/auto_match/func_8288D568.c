@@ -1,53 +1,54 @@
-extern int fn_8288C818();
-extern unsigned int iStack_20;
-extern unsigned int iStack_30;
-extern unsigned int iStack_40;
-extern unsigned int uStack_24;
-extern unsigned int uStack_28;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_50;
+typedef struct Proxy Proxy;
 
+typedef struct Cont {
+    Proxy *proxy;
+} Cont;
 
-unsigned __int64 fn_8288D568(unsigned __int64 param_1,int *param_2,int *param_3,int *param_4)
+struct Proxy {
+    Cont *cont;
+};
 
+typedef struct Iter {
+    Proxy *proxy;
+    void *next;
+    void *ptr;
+} Iter;
+
+typedef struct Pred {
+    unsigned char dummy;
+} Pred;
+
+extern void fn_8288C818(void *ret, Iter *a, Iter *b, Iter *c, Pred pred);
+
+static Cont *Iter_getcont(const Iter *it)
 {
-  unsigned int *puVar1;
-  unsigned char uStack_50;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  int iStack_40;
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  int iStack_30;
-  unsigned int uStack_28;
-  unsigned int uStack_24;
-  int iStack_20;
-  
-  uStack_48 = 0;
-  uStack_44 = 0;
-  if (((int *)*param_4 != (int *)0x0) &&
-     (puVar1 = *(unsigned int **)*param_4, puVar1 != (unsigned int *)0x0)) {
-    uStack_48 = *puVar1;
-  }
-  iStack_40 = param_4[2];
-  uStack_38 = 0;
-  uStack_34 = 0;
-  if (((int *)*param_3 != (int *)0x0) &&
-     (puVar1 = *(unsigned int **)*param_3, puVar1 != (unsigned int *)0x0)) {
-    uStack_38 = *puVar1;
-  }
-  iStack_30 = param_3[2];
-  uStack_28 = 0;
-  uStack_24 = 0;
-  if (((int *)*param_2 != (int *)0x0) &&
-     (puVar1 = *(unsigned int **)*param_2, puVar1 != (unsigned int *)0x0)) {
-    uStack_28 = *puVar1;
-  }
-  iStack_20 = param_2[2];
-  fn_8288C818(param_1,&uStack_28,&uStack_38,&uStack_48,uStack_50);
-  return param_1;
+    return it->proxy == 0 ? 0 : it->proxy->cont;
 }
 
+static void Iter_adopt(Iter *it, const Cont *parent)
+{
+    if (parent != 0)
+        it->proxy = parent->proxy;
+}
+
+static void Iter_copy(Iter *it, const Iter *src)
+{
+    it->proxy = 0;
+    it->next = 0;
+    Iter_adopt(it, Iter_getcont(src));
+    it->ptr = src->ptr;
+}
+
+void *fn_8288D568(void *ret, Iter *a, Iter *b, Iter *c)
+{
+    Pred pred;
+    Pred p;
+    Iter tc, tb, ta;
+
+    p = pred;
+    Iter_copy(&tc, c);
+    Iter_copy(&tb, b);
+    Iter_copy(&ta, a);
+    fn_8288C818(ret, &ta, &tb, &tc, p);
+    return ret;
+}

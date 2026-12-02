@@ -1,23 +1,34 @@
-extern int fn_82AB15D0();
-extern int fn_82B6B0C8();
+extern void fn_82AB15D0(int level, const char *fmt, ...);
+extern void fn_82B6B0C8(void *pool);
 
-
-void fn_82B6B298(unsigned int *param_1)
-
+static __forceinline void ReportListAssertion(const char *expr, int line)
 {
-  if (param_1 == (unsigned int *)0x0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d96e4,0xffffffff820d97e8,0x96);
-  }
-  if (param_1[3] != 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d97c8,0xffffffff820d97e8,0x97);
-  }
-  if (param_1[5] != 0) {
-    fn_82B6B0C8();
-  }
-  if (param_1[4] != 0) {
-    fn_82B6B0C8();
-  }
-  (*(int (**)())param_1[2])(*param_1,param_1);
-  return;
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", expr,
+                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics"
+                "\\ucode\\ssm\\util\\linkedlistfactories.cpp",
+                line);
 }
 
+typedef struct OLF_82B6B298 {
+    void *context;
+    void *(*AllocateSysMem)(void *context, unsigned int size);
+    void (*FreeSysMem)(void *context, void *p);
+    unsigned int numAcquiredLists;
+    void *listPool;
+    void *itemPool;
+} OLF_82B6B298;
+
+void fn_82B6B298(OLF_82B6B298 *pOLF)
+{
+    if (pOLF == 0)
+        ReportListAssertion("pOLF", 0x96);
+    if (pOLF->numAcquiredLists != 0)
+        ReportListAssertion("pOLF->numAcquiredLists == 0", 0x97);
+    if (pOLF->itemPool != 0) {
+        fn_82B6B0C8(pOLF->itemPool);
+    }
+    if (pOLF->listPool != 0) {
+        fn_82B6B0C8(pOLF->listPool);
+    }
+    pOLF->FreeSysMem(pOLF->context, pOLF);
+}

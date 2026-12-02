@@ -1,61 +1,63 @@
-extern int d3dx_jcopy_sample_rows();
+typedef unsigned char JSAMPLE;
+typedef JSAMPLE *JSAMPROW;
+typedef JSAMPROW *JSAMPARRAY;
 
+typedef struct Component_829BEB38 {
+    int component_id;
+    int component_index;
+} jpeg_component_info;
 
-void fn_829BEB38(int param_1,int param_2,int *param_3,unsigned int *param_4)
+typedef struct Upsampler_829BEB38 {
+    char pad[0x8c];
+    unsigned char h_expand[10];
+    unsigned char v_expand[10];
+} *my_upsample_ptr;
 
+typedef struct Decomp_829BEB38 {
+    char pad0[0x70];
+    unsigned int output_width;
+    char pad74[0x13c - 0x74];
+    int max_v_samp_factor;
+    char pad140[0x1c8 - 0x140];
+    my_upsample_ptr upsample;
+} *j_decompress_ptr;
+
+extern void d3dx_jcopy_sample_rows(JSAMPARRAY input_array, int source_row, JSAMPARRAY output_array,
+                                   int dest_row, int num_rows, unsigned int num_cols);
+
+void fn_829BEB38(j_decompress_ptr cinfo, jpeg_component_info *compptr, JSAMPARRAY input_data,
+                 JSAMPARRAY *output_data_ptr)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned char uVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  unsigned char *puVar6;
-  unsigned char *puVar7;
-  int iVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int *puVar11;
-  int iVar12;
-  unsigned int uVar13;
-  
-  iVar12 = 0;
-  iVar8 = *(int *)(param_2 + 4) + *(int *)(param_1 + 0x1c8);
-  puVar4 = (unsigned int *)*param_4;
-  bVar1 = *(unsigned char *)(iVar8 + 0x8c);
-  bVar2 = *(unsigned char *)(iVar8 + 0x96);
-  uVar10 = (unsigned int)bVar2;
-  puVar11 = puVar4;
-  if (0 < *(int *)(param_1 + 0x13c)) {
-    do {
-      uVar9 = *puVar11;
-      uVar5 = *(int *)(param_1 + 0x70) + uVar9;
-      if (uVar9 < uVar5) {
-        puVar6 = (unsigned char *)(*param_3 + -1);
-        do {
-          puVar6 = puVar6 + 1;
-          uVar3 = *puVar6;
-          if (bVar1 != 0) {
-            puVar7 = (unsigned char *)(uVar9 - 1);
-            uVar13 = (unsigned int)bVar1;
-            if (bVar1 != 0) {
-              do {
-                puVar7 = puVar7 + 1;
-                *puVar7 = uVar3;
-                uVar13 = uVar13 - 1;
-              } while (uVar13 != 0);
-            }
-            uVar9 = uVar9 + bVar1;
-          }
-        } while (uVar9 < uVar5);
-      }
-      if (1 < bVar2) {
-        d3dx_jcopy_sample_rows(puVar4,iVar12,puVar4,iVar12 + 1,uVar10 - 1,*(unsigned int *)(param_1 + 0x70));
-      }
-      iVar12 = iVar12 + uVar10;
-      param_3 = param_3 + 1;
-      puVar11 = puVar11 + uVar10;
-    } while (iVar12 < *(int *)(param_1 + 0x13c));
-  }
-  return;
-}
+    my_upsample_ptr upsample = (my_upsample_ptr)cinfo->upsample;
+    JSAMPARRAY output_data = *output_data_ptr;
+    register JSAMPROW inptr, outptr;
+    register JSAMPLE invalue;
+    register int h;
+    JSAMPROW outend;
+    int h_expand, v_expand;
+    int inrow, outrow;
 
+    h_expand = upsample->h_expand[compptr->component_index];
+    v_expand = upsample->v_expand[compptr->component_index];
+
+    inrow = outrow = 0;
+    while (outrow < cinfo->max_v_samp_factor) {
+
+        inptr = input_data[inrow];
+        outptr = output_data[outrow];
+        outend = outptr + cinfo->output_width;
+        while (outptr < outend) {
+            invalue = *inptr++;
+            for (h = h_expand; h > 0; h--) {
+                *outptr++ = invalue;
+            }
+        }
+
+        if (v_expand > 1) {
+            d3dx_jcopy_sample_rows(output_data, outrow, output_data, outrow + 1, v_expand - 1,
+                                   cinfo->output_width);
+        }
+        inrow++;
+        outrow += v_expand;
+    }
+}

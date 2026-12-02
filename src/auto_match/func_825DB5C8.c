@@ -1,31 +1,28 @@
-extern char *pcRam8329e4d8;
-extern char *pcRam8329e4dc;
-extern char *pcRam8329e4e0;
-extern char *pcRam8329e4e4;
-extern char *pcRam8329e4ec;
-extern char *pcRam8329e4f0;
-extern char *pcRam8329e4f4;
-extern char cRam8329e4f8;
-extern int fn_825DB5B0();
-extern int fn_825DB640();
-extern int fn_825DB6A8();
-extern int fn_825DB710();
-extern int fn_82BA02A8();
+typedef void (*Func_825DB5C8)(void);
 
+typedef struct {
+    Func_825DB5C8 f[8];
+} Table_825DB5C8;
 
-void fn_825DB5C8(void)
+extern void fn_825DB5B0(void);
+extern void fn_825DB640(void);
+extern void fn_82BA02A8(void);
+extern void fn_825DB6A8(void);
+extern void fn_825DB710(void);
+extern Table_825DB5C8 lbl_8329E4D8;
+extern unsigned char lbl_8329E4F8;
 
+Table_825DB5C8 *fn_825DB5C8(void)
 {
-  if (cRam8329e4f8 != '\0') {
-    return;
-  }
-  pcRam8329e4e4 = fn_82BA02A8;
-  pcRam8329e4d8 = fn_825DB5B0;
-  pcRam8329e4dc = fn_825DB640;
-  pcRam8329e4e0 = fn_82BA02A8;
-  pcRam8329e4ec = fn_825DB6A8;
-  pcRam8329e4f0 = fn_825DB710;
-  pcRam8329e4f4 = fn_82BA02A8;
-  cRam8329e4f8 = 1;
-  return;
+    if (!lbl_8329E4F8) {
+        lbl_8329E4D8.f[3] = fn_82BA02A8;
+        lbl_8329E4D8.f[0] = fn_825DB5B0;
+        lbl_8329E4D8.f[1] = fn_825DB640;
+        lbl_8329E4D8.f[2] = fn_82BA02A8;
+        lbl_8329E4D8.f[5] = fn_825DB6A8;
+        lbl_8329E4D8.f[6] = fn_825DB710;
+        lbl_8329E4D8.f[7] = fn_82BA02A8;
+        lbl_8329E4F8 = 1;
+    }
+    return &lbl_8329E4D8;
 }

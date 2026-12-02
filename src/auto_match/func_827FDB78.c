@@ -1,21 +1,12 @@
-extern int fn_827F7210();
-extern int fn_827FB050();
-extern int fn_827FB300();
-extern int fn_827FBAC0();
+extern unsigned short fn_827F7210(void);
+extern void fn_827FBAC0(int, int, int, float);
+extern void fn_827FB300(int, int, int, float, int);
+extern void fn_827FB050(int, int, int);
 
-
-void fn_827FDB78(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
-
+void fn_827FDB78(int a, int b, int c, float x)
 {
-  short sVar1;
-  
-  sVar1 = fn_827F7210();
-  if (sVar1 != 0) {
-    fn_827FBAC0(param_1,param_2,param_3,param_4);
-  }
-  fn_827FB300(param_1,param_2,param_3,param_4,param_5,0);
-  fn_827FB050(param_2,param_3,param_4);
-  return;
+    if (fn_827F7210() != 0)
+        fn_827FBAC0(a, b, c, x);
+    fn_827FB300(a, b, c, x, 0);
+    fn_827FB050(a, b, c);
 }
-

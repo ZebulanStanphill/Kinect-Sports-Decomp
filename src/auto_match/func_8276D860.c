@@ -1,45 +1,49 @@
-extern int fn_8267BE38();
-extern int fn_8276CBA8();
+typedef struct Listener_8276D860 Listener_8276D860;
 
+typedef struct List_8276D860 {
+    Listener_8276D860 **items;
+    unsigned int count;
+} List_8276D860;
 
-void fn_8276D860(int param_1,int param_2)
+typedef struct Holder_8276D860 {
+    char pad[0x20];
+    unsigned char isList;
+    void *p;
+} Holder_8276D860;
 
+extern void fn_8276CBA8(List_8276D860 *list, unsigned int index);
+extern void fn_8267BE38(void *p);
+
+#define LIST(s) ((List_8276D860 *)(s)->p)
+#define ONE(s) ((Listener_8276D860 *)(s)->p)
+
+static __forceinline void List_destroy_8276D860(List_8276D860 *list)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int *piVar4;
-  
-  if (*(char *)(param_1 + 0x20) == '\0') {
-    if (*(int *)(param_1 + 0x24) == param_2) {
-      *(unsigned int *)(param_1 + 0x24) = 0;
+    if (list != 0) {
+        fn_8267BE38(list->items);
+        fn_8267BE38(list);
     }
-  }
-  else {
-    piVar4 = *(int **)(param_1 + 0x24);
-    uVar3 = 0;
-    if (piVar4[1] != 0) {
-      iVar2 = 0;
-      do {
-        if (*(int *)(*piVar4 + iVar2) == param_2) {
-          fn_8276CBA8(piVar4,uVar3);
-          piVar4 = *(int **)(param_1 + 0x24);
-          if (piVar4[1] == 1) {
-            uVar1 = *(unsigned int *)*piVar4;
-            if (piVar4 != (int *)0x0) {
-              fn_8267BE38((unsigned int *)*piVar4);
-              fn_8267BE38(piVar4);
-            }
-            *(unsigned int *)(param_1 + 0x24) = uVar1;
-            *(unsigned char *)(param_1 + 0x20) = 0;
-            return;
-          }
-        }
-        uVar3 = uVar3 + 1;
-        iVar2 = iVar2 + 4;
-      } while ((uVar3 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x24) + 4));
-    }
-  }
-  return;
 }
 
+void fn_8276D860(Holder_8276D860 *self, Listener_8276D860 *l)
+{
+    if (self->isList) {
+        List_8276D860 *list = LIST(self);
+        unsigned int i;
+        for (i = 0; i < LIST(self)->count; i++) {
+            if (list->items[i] == l) {
+                fn_8276CBA8(list, i);
+                list = LIST(self);
+                if (list->count == 1) {
+                    Listener_8276D860 *one = list->items[0];
+                    List_destroy_8276D860(LIST(self));
+                    self->p = one;
+                    self->isList = 0;
+                    return;
+                }
+            }
+        }
+    } else if (ONE(self) == l) {
+        self->p = 0;
+    }
+}

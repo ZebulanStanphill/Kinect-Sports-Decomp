@@ -1,37 +1,44 @@
-#define true 1
+typedef struct Node_8300C968 {
+    char pad[0x4];
+    struct Node_8300C968 *next;
+} Node_8300C968;
 
+typedef struct List_8300C968 {
+    Node_8300C968 *head;
+    Node_8300C968 *tail;
+    int count;
+} List_8300C968;
 
-unsigned __int64 fn_8300C968(int *param_1,int param_2)
-
+static Node_8300C968 *List_find(List_8300C968 *l, Node_8300C968 *x, Node_8300C968 **prev)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  
-  iVar3 = *param_1;
-  iVar2 = 0;
-  while( true ) {
-    iVar1 = iVar3;
-    if (iVar1 == 0) {
-      return 2;
+    Node_8300C968 *n;
+    *prev = 0;
+    for (n = l->head; n != 0; n = n->next) {
+        if (n == x)
+            return n;
+        *prev = n;
     }
-    if (iVar1 == param_2) break;
-    iVar3 = *(int *)(iVar1 + 4);
-    iVar2 = iVar1;
-  }
-  if (iVar1 == 0) {
-    return 2;
-  }
-  if (iVar1 == *param_1) {
-    *param_1 = *(int *)(iVar1 + 4);
-  }
-  else {
-    *(int *)(iVar2 + 4) = *(int *)(iVar1 + 4);
-  }
-  if (iVar1 == param_1[1]) {
-    param_1[1] = iVar2;
-  }
-  param_1[2] = param_1[2] + -1;
-  return 1;
+    return 0;
 }
 
+static int List_remove(List_8300C968 *l, Node_8300C968 *x)
+{
+    Node_8300C968 *prev;
+    Node_8300C968 *n = List_find(l, x, &prev);
+    if (n != 0) {
+        if (n == l->head)
+            l->head = n->next;
+        else
+            prev->next = n->next;
+        if (n == l->tail)
+            l->tail = prev;
+        l->count--;
+        return 1;
+    }
+    return 2;
+}
+
+int fn_8300C968(List_8300C968 *l, Node_8300C968 *x)
+{
+    return List_remove(l, x);
+}

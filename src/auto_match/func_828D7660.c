@@ -1,46 +1,56 @@
-extern unsigned int *auStack_50;
-extern int fn_828D5330();
-extern int fn_828D7598();
-extern unsigned int iStack_20;
-extern unsigned int iStack_30;
-extern unsigned int iStack_40;
-extern unsigned int uStack_24;
-extern unsigned int uStack_28;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
+typedef struct Proxy_828D7660 {
+    struct Deque_828D7660 *cont;
+    void *firstiter;
+} Proxy_828D7660;
 
+typedef struct Deque_828D7660 {
+    Proxy_828D7660 *proxy;
+    void *map;
+    unsigned int mapsize;
+    unsigned int off;
+    unsigned int size;
+} Deque_828D7660;
 
-int * fn_828D7660(int *param_1,unsigned int *param_2)
+typedef struct It_828D7660 {
+    Proxy_828D7660 *proxy;
+    void *nextiter;
+    unsigned int off;
+} It_828D7660;
 
+extern void fn_828D5330(void *self, void *alloc);
+extern void fn_828D7598(Deque_828D7660 *, It_828D7660 *, It_828D7660 *, It_828D7660 *);
+
+static __forceinline void Adopt_828D7660(It_828D7660 *it, const Deque_828D7660 *parent)
 {
-  unsigned int *puVar1;
-  unsigned char auStack_50 [8];
-  struct { unsigned int first; unsigned int second; } stack_pair_48;
+    if (parent != 0)
+        it->proxy = parent->proxy;
+}
 
-  int iStack_40;
-  struct { unsigned int first; unsigned int second; } stack_pair_38;
+static __forceinline void Copy_828D7660(It_828D7660 *it, const It_828D7660 *right)
+{
+    it->proxy = 0;
+    it->nextiter = 0;
+    if (it->proxy != right->proxy)
+        Adopt_828D7660(it, right->proxy->cont);
+    it->off = right->off;
+}
 
-  int iStack_30;
-  struct { unsigned int first; unsigned int second; } stack_pair_28;
-
-  int iStack_20;
-
-  fn_828D5330(param_1,auStack_50);
-  stack_pair_38.first = *param_2;
-  stack_pair_38.second = 0;
-  stack_pair_28.second = 0;
-  stack_pair_48.first = 0;
-  stack_pair_48.second = 0;
-  iStack_40 = param_1[3];
-  iStack_20 = param_2[3];
-  iStack_30 = param_2[4] + iStack_20;
-  if (((int *)*param_1 != (int *)0x0) &&
-     (puVar1 = *(unsigned int **)*param_1, puVar1 != (unsigned int *)0x0)) {
-    stack_pair_48.first = *puVar1;
-  }
-  stack_pair_28.first = stack_pair_38.first;
-  fn_828D7598(param_1,&stack_pair_48.first,&stack_pair_28.first,&stack_pair_38.first);
-  return param_1;
+/* deque copy constructor: construct empty, then insert(begin(), right.begin(), right.end()) */
+Deque_828D7660 *fn_828D7660(Deque_828D7660 *self, const Deque_828D7660 *right)
+{
+    char al;
+    It_828D7660 where, first, last, begin;
+    fn_828D5330(self, &al);
+    last.proxy = right->proxy;
+    last.nextiter = 0;
+    last.off = right->off + right->size;
+    first.proxy = right->proxy;
+    first.nextiter = 0;
+    first.off = right->off;
+    begin.proxy = self->proxy;
+    begin.nextiter = 0;
+    begin.off = self->off;
+    Copy_828D7660(&where, &begin);
+    fn_828D7598(self, &where, &first, &last);
+    return self;
 }

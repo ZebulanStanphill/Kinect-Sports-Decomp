@@ -1,27 +1,16 @@
-extern unsigned int *auStack_30;
-extern int fn_82811080();
-extern int fn_82811400();
-extern int fn_828725A0();
-extern unsigned int lbl_8321171C;
+extern void *fn_82811080(char *heap, int size, void *p);
+extern void *fn_82811400(void *buf, int n);
+extern void *helper_WwiseEmitterFactory_c(void *memory);
+extern void *lbl_8321171C;
+extern char lbl_832116F8[];
 
-
-void fn_828685D8(void)
-
+void *fn_828685D8(void)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  unsigned char auStack_30 [32];
-  
-  if (lbl_8321171C == 0) {
-    uVar1 = fn_82811400(auStack_30,4);
-    iVar2 = fn_82811080(0xffffffff832116f8,0x44,uVar1);
-    if (iVar2 == 0) {
-      lbl_8321171C = 0;
+    unsigned char buf[32];
+    if (lbl_8321171C == 0) {
+        void *a = fn_82811400(buf, 4);
+        void *r = fn_82811080(lbl_832116F8, 0x44, a);
+        lbl_8321171C = r != 0 ? helper_WwiseEmitterFactory_c(r) : 0;
     }
-    else {
-      lbl_8321171C = fn_828725A0();
-    }
-  }
-  return;
+    return lbl_8321171C;
 }
-
