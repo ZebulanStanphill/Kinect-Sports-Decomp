@@ -1,53 +1,79 @@
-extern int fn_82359C18();
-extern int fn_823FAB00();
-extern int fn_823FACD8();
-extern int fn_8265CA20();
+typedef struct Sub_8225EE20 {
+    unsigned char a[0x18];
+    unsigned char b[0x18];
+} Sub_8225EE20;
 
+typedef struct Node_8225EE20 {
+    struct Node_8225EE20 *left;   /* 0x00 */
+    struct Node_8225EE20 *parent; /* 0x04 */
+    struct Node_8225EE20 *right;  /* 0x08 */
+    int pad_c;                    /* 0x0C */
+    unsigned int key;             /* 0x10 */
+    int pad_14;                   /* 0x14 */
+    Sub_8225EE20 val;             /* 0x18 */
+    char color;                   /* 0x48 */
+    char isnil;                   /* 0x49 */
+} Node_8225EE20;
 
-unsigned int * fn_8225EE20(unsigned int *param_1,int param_2,int param_3)
+typedef struct Iter_8225EE20 {
+    Node_8225EE20 *ptr;
+} Iter_8225EE20;
 
+typedef struct Tree_8225EE20 {
+    int alloc;           /* 0x00 */
+    Node_8225EE20 *head; /* 0x04 */
+    unsigned int size;   /* 0x08 */
+} Tree_8225EE20;
+
+typedef struct Pair_8225EE20 {
+    Node_8225EE20 *it;
+    unsigned char ok;
+} Pair_8225EE20;
+
+extern void fn_82359C18(void *p);
+extern Iter_8225EE20 *tree_insert_823FAB00(Iter_8225EE20 *ret, Tree_8225EE20 *t, unsigned char addleft,
+                                           Node_8225EE20 *where, Node_8225EE20 *node);
+extern Iter_8225EE20 *fn_823FACD8(Iter_8225EE20 *it);
+extern void fn_8265CA20(void *p);
+
+Pair_8225EE20 *fn_8225EE20(Pair_8225EE20 *res, Tree_8225EE20 *t, Node_8225EE20 *node)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned char bVar3;
-  unsigned int *apuStack_50 [20];
-  
-  puVar2 = *(unsigned int **)(param_2 + 4);
-  bVar3 = 1;
-  if (*(char *)((int)puVar2[1] + 0x49) == '\0') {
-    puVar1 = (unsigned int *)puVar2[1];
-    do {
-      puVar2 = puVar1;
-      bVar3 = -(*(unsigned int *)(param_3 + 0x10) < (unsigned int)puVar2[4]) & 1;
-      if (bVar3 == 0) {
-        puVar1 = (unsigned int *)puVar2[2];
-      }
-      else {
-        puVar1 = (unsigned int *)*puVar2;
-      }
-    } while (*(char *)((int)puVar1 + 0x49) == '\0');
-  }
-  apuStack_50[0] = puVar2;
-  if (bVar3 != 0) {
-    if (puVar2 == (unsigned int *)**(unsigned int **)(param_2 + 4)) {
-      bVar3 = 1;
-      goto LAB_8225eeb0;
-    }
-    fn_823FACD8(apuStack_50);
-  }
-  puVar1 = apuStack_50[0];
-  if (*(unsigned int *)(param_3 + 0x10) <= (unsigned int)apuStack_50[0][4]) {
-    fn_82359C18(param_3 + 0x30);
-    fn_82359C18(param_3 + 0x18);
-    fn_8265CA20(param_3);
-    *param_1 = puVar1;
-    *(unsigned char *)(param_1 + 1) = 0;
-    return param_1;
-  }
-LAB_8225eeb0:
-  puVar2 = (unsigned int *)fn_823FAB00(apuStack_50,param_2,bVar3,puVar2,param_3);
-  *(unsigned char *)(param_1 + 1) = 1;
-  *param_1 = *puVar2;
-  return param_1;
-}
+    Node_8225EE20 *trynode = t->head->parent;
+    Node_8225EE20 *wherenode = t->head;
+    unsigned char addleft = 1;
+    Iter_8225EE20 where;
+    Iter_8225EE20 *r;
+    Node_8225EE20 *w;
+    Sub_8225EE20 *s;
 
+    while (!trynode->isnil) {
+        wherenode = trynode;
+        addleft = node->key < trynode->key;
+        trynode = addleft ? trynode->left : trynode->right;
+    }
+    where.ptr = wherenode;
+    w = wherenode;
+    if (addleft) {
+        if (where.ptr == t->head->left) {
+            r = tree_insert_823FAB00(&where, t, 1, wherenode, node);
+            res->ok = 1;
+            res->it = r->ptr;
+            return res;
+        }
+        fn_823FACD8(&where);
+        w = where.ptr;
+    }
+    if (w->key < node->key) {
+        r = tree_insert_823FAB00(&where, t, addleft, wherenode, node);
+        res->ok = 1;
+        res->it = r->ptr;
+        return res;
+    }
+    s = &node->val;
+    fn_82359C18(&s->b);
+    fn_82359C18(s);
+    fn_8265CA20(node);
+    res->it = w;
+    res->ok = 0;
+    return res;
+}

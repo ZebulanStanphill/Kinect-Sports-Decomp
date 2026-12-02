@@ -1,44 +1,74 @@
-extern unsigned int *auStack_40;
-extern int fn_82A29AC0();
+typedef struct Item_82C056D8 Item_82C056D8;
+typedef struct Owner_82C056D8 Owner_82C056D8;
 
+typedef struct ItemVt_82C056D8 {
+    int pad0[12];
+    int (*handle)(Item_82C056D8 *);
+    void (*cancelled)(Item_82C056D8 *, int);
+    int (*status)(Item_82C056D8 *);
+    int pad3c[2];
+    void (*reset)(Item_82C056D8 *, int);
+} ItemVt_82C056D8;
 
-unsigned __int64 fn_82C056D8(int *param_1)
+struct Item_82C056D8 {
+    ItemVt_82C056D8 *vt;
+    int pad4;
+    Item_82C056D8 *next;
+};
 
+typedef struct OwnerVt_82C056D8 {
+    int pad0[8];
+    int (*report)(Owner_82C056D8 *);
+} OwnerVt_82C056D8;
+
+struct Owner_82C056D8 {
+    OwnerVt_82C056D8 *vt;
+    char pad4[0x28];
+    int handle;
+    char pad30[0x18];
+    unsigned __int64 f48;
+    unsigned __int64 f50;
+    char pad58[0x14];
+    unsigned int count;
+    int f70;
+    char pad74[0xc];
+    int f80;
+    Item_82C056D8 *head;
+};
+
+extern int fn_82A29AC0(int, int, void *, int);
+extern unsigned int fn_82A1F470(void);
+
+int fn_82C056D8(Owner_82C056D8 *self)
 {
-  int *piVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned char auStack_40 [16];
-  
-  uVar4 = 0;
-  if (param_1[0xb] != -1) {
-    uVar5 = 0;
-    piVar1 = (int *)param_1[0x21];
-    if (param_1[0x1b] != 0) {
-      do {
-        iVar3 = (**(int (***)())(*piVar1 + 0x38))(piVar1);
-        if (iVar3 == 0) {
-          uVar2 = (**(int (***)())(*piVar1 + 0x30))(piVar1);
-          iVar3 = fn_82A29AC0(param_1[0xb],uVar2,auStack_40,1);
-          if (((iVar3 == 0) && (iVar3 = thunk_FUN_82a2b798(), iVar3 != 0x26)) && (iVar3 != 0x3e3)) {
-            uVar4 = (**(int (***)())(*param_1 + 0x20))(param_1);
-          }
-          (**(int (***)())(*piVar1 + 0x34))(piVar1,1);
-        }
-        (**(int (***)())(*piVar1 + 0x44))(piVar1,0);
-        uVar5 = uVar5 + 1;
-        piVar1 = (int *)piVar1[2];
-      } while (uVar5 < (unsigned int)param_1[0x1b]);
-    }
-  }
-  param_1[0x1c] = 0;
-  param_1[0x20] = 0;
-  param_1[0x14] = 0;
-  param_1[0x15] = 0;
-  param_1[0x12] = 0;
-  param_1[0x13] = 0;
-  return uVar4;
-}
+    Item_82C056D8 *item;
+    unsigned int error;
+    int result;
+    unsigned int i;
+    unsigned char output[16];
 
+    result = 0;
+    if (self->handle != -1) {
+        i = 0;
+        item = self->head;
+        if (self->count > 0) {
+            do {
+                if (item->vt->status(item) == 0) {
+                    error = fn_82A29AC0(self->handle, item->vt->handle(item), output, 1);
+                    if ((int)error == 0 && (error = fn_82A1F470(), error != 0x26) && error != 0x3e3) {
+                        result = self->vt->report(self);
+                    }
+                    item->vt->cancelled(item, 1);
+                }
+                item->vt->reset(item, 0);
+                i++;
+                item = item->next;
+            } while (i < self->count);
+        }
+    }
+    self->f70 = 0;
+    self->f80 = 0;
+    self->f50 = 0;
+    self->f48 = 0;
+    return result;
+}

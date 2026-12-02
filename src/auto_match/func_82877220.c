@@ -1,51 +1,28 @@
-extern int fn_82F66368();
+typedef struct Path_82877220 {
+    int unknown0;     /* 0x000 */
+    char base[0x104]; /* 0x004 */
+    char dir[0x104];  /* 0x108 */
+    char root[0x104]; /* 0x20c */
+    char name[0x104]; /* 0x310 */
+} Path_82877220;
 
+extern unsigned int strlen(const char *s);
+extern int fn_82F66368(char *dst, unsigned int size, const char *src, unsigned int count);
 
-unsigned __int64 fn_82877220(int param_1,char *param_2)
-
+static __forceinline const unsigned int *MaxOf(const unsigned int *a, const unsigned int *b)
 {
-  char cVar1;
-  unsigned __int64 uVar2;
-  char **ppcVar3;
-  char *pcVar4;
-  char *pcVar5;
-  char *pcStack_10;
-  char *apcStack_c [3];
-  
-  pcStack_10 = param_2;
-  do {
-    cVar1 = *pcStack_10;
-    pcStack_10 = pcStack_10 + 1;
-  } while (cVar1 != '\0');
-  pcStack_10 = pcStack_10 + (-1 - (int)param_2);
-  apcStack_c[0] = (char *)(param_1 + 0x108);
-  do {
-    cVar1 = *apcStack_c[0];
-    apcStack_c[0] = apcStack_c[0] + 1;
-  } while (cVar1 != '\0');
-  apcStack_c[0] = apcStack_c[0] + (-1 - (param_1 + 0x108));
-  pcVar4 = (char *)(param_1 + 4);
-  do {
-    cVar1 = *pcVar4;
-    pcVar4 = pcVar4 + 1;
-  } while (cVar1 != '\0');
-  ppcVar3 = &pcStack_10;
-  if (pcStack_10 <= apcStack_c[0]) {
-    ppcVar3 = apcStack_c;
-  }
-  pcVar5 = (char *)(param_1 + 0x310);
-  do {
-    cVar1 = *pcVar5;
-    pcVar5 = pcVar5 + 1;
-  } while (cVar1 != '\0');
-  if (pcVar4 + (int)(pcVar5 + (int)(*ppcVar3 + ((-2 - (param_1 + 4)) - (param_1 + 0x310)))) <
-      (char *)0x104) {
-    fn_82F66368(param_1 + 0x20c,0x104,param_2,0x103);
-    uVar2 = 1;
-  }
-  else {
-    uVar2 = 0x1f;
-  }
-  return uVar2;
+    return *a < *b ? b : a;
 }
 
+int fn_82877220(Path_82877220 *self, const char *name)
+{
+    unsigned int rootLength = strlen(name);
+    unsigned int dirLength = strlen(self->dir);
+    unsigned int baseLength = strlen(self->base);
+    const unsigned int *longer = MaxOf(&dirLength, &rootLength);
+    if (*longer + strlen(self->name) + baseLength >= 0x104) {
+        return 0x1f;
+    }
+    fn_82F66368(self->root, 0x104, name, 0x103);
+    return 1;
+}

@@ -1,45 +1,60 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82A1F2B8();
-extern int fn_82A3FF60();
+typedef struct Entry_82A43D78 {
+    unsigned int value;
+    struct Entry_82A43D78 *next;
+} Entry_82A43D78;
 
+typedef struct Chunk_82A43D78 {
+    struct Chunk_82A43D78 *chunk;
+    Entry_82A43D78 entry;
+    unsigned int pad;
+} Chunk_82A43D78;
 
-int fn_82A43D78(int *param_1)
+typedef struct List_82A43D78 {
+    Entry_82A43D78 *free;
+    Chunk_82A43D78 *chunks;
+    char pad[0x18];
+    unsigned int lim;
+    unsigned int cur;
+} List_82A43D78;
 
+extern int KeGetCurrentProcessType(void);
+extern void *fn_82A3FF60(void *, int, int, int);
+extern int fn_82A1F2B8(const char *);
+extern void __debugbreak(void);
+extern char lbl_83219D50[];
+
+Entry_82A43D78 *fn_82A43D78(List_82A43D78 *l)
 {
-  bool bVar1;
-  unsigned __int64 in_r0;
-  int iVar2;
-  int *piVar3;
-  
-  bVar1 = false;
-  if (((unsigned int)param_1[9] < (unsigned int)param_1[8]) && (iVar2 = KeGetCurrentProcessType(), iVar2 != 2)) {
-    bVar1 = true;
-  }
-  if ((*param_1 == 0) || (bVar1)) {
-    if (param_1[9] + 1U < 0x41) {
-      piVar3 = (int *)fn_82A3FF60(0xffffffff83219d50,0x10,0x20970000,0);
-      if (piVar3 != (int *)0x0) {
-        piVar3[2] = *param_1;
-        *param_1 = (int)(piVar3 + 1);
-        *piVar3 = param_1[1];
-        param_1[1] = (int)piVar3;
-        param_1[9] = param_1[9] + 1;
-      }
-    }
-    else {
-      fn_82A1F2B8(0xffffffff820896a8);
-      trapWord(0x1f,in_r0,0x16);
-    }
-  }
-  iVar2 = *param_1;
-  if (iVar2 == 0) {
-    iVar2 = 0;
-  }
-  else {
-    *param_1 = *(int *)(iVar2 + 4);
-  }
-  return iVar2;
-}
+    int low;
+    Chunk_82A43D78 *c;
+    Entry_82A43D78 *e;
+    Entry_82A43D78 *r;
 
+    low = 0;
+    if (l->cur < l->lim && KeGetCurrentProcessType() != 2) {
+        low = 1;
+    }
+    if (l->free == 0 || low != 0) {
+        if (l->cur + 1 <= 0x40) {
+            c = (Chunk_82A43D78 *)fn_82A3FF60(lbl_83219D50, 0x10, 0x20970000, 0);
+            if (c != 0) {
+                e = &c->entry;
+                e->next = l->free;
+                l->free = e;
+                c->chunk = l->chunks;
+                l->chunks = c;
+                l->cur = l->cur + 1;
+            }
+        } else {
+            fn_82A1F2B8("SimpList: non-growable list ran out of room for new elements");
+            __debugbreak();
+        }
+    }
+    r = l->free;
+    if (r != 0) {
+        l->free = r->next;
+    } else {
+        r = 0;
+    }
+    return r;
+}
