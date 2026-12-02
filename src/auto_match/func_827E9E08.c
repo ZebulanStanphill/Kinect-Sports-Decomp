@@ -1,107 +1,97 @@
-extern unsigned int fStack_48;
-extern unsigned int fStack_4c;
-extern unsigned int fStack_50;
-extern int fn_82809CB0();
-extern int fn_8280A5D8();
-extern int fn_82810328();
-extern unsigned int lbl_820069B4;
+extern void fn_82810328(const float *, const float *, float *);
+extern float fn_82809CB0(float);
+extern float fn_8280A5D8(float);
+extern const float lbl_820069B4;
 
-
-unsigned __int64
-fn_827E9E08(float *param_1,unsigned __int64 param_2,float *param_3,float *param_4,unsigned __int64 param_5,
-             float *param_6,float *param_7)
-
+int fn_827E9E08(const float *origin, const float *to, const float *low, const float *high, const float *from,
+                float *enter, float *exit)
 {
-  float fVar1;
-  float fVar2;
-  unsigned __int64 uVar3;
-  double dVar4;
-  double dVar5;
-  struct { float first; float second; } stack_pair_50;
+    float direction[3];
+    float magnitude;
+    float epsilon;
 
-  float fStack_48;
-  
-  fn_82810328(param_2,param_5,&stack_pair_50.first);
-  dVar4 = (double)fn_82809CB0((double)stack_pair_50.first);
-  dVar5 = (double)lbl_820069B4;
-  if (dVar4 <= dVar5) {
-    if ((*param_3 <= *param_1) && (*param_1 <= *param_4)) goto LAB_827e9ee0;
-LAB_827ea020:
-    uVar3 = 0;
-  }
-  else {
-    dVar4 = (double)fn_8280A5D8((double)stack_pair_50.first);
-    fVar1 = (float)((double)(*param_3 - *param_1) * dVar4);
-    fVar2 = (float)((double)(*param_4 - *param_1) * dVar4);
-    if (fVar1 <= fVar2) {
-      if (*param_6 < fVar1) {
-        *param_6 = fVar1;
-      }
-      if (fVar2 < *param_7) {
-        *param_7 = fVar2;
-      }
+    fn_82810328(to, from, direction);
+    magnitude = fn_82809CB0(direction[0]);
+    epsilon = lbl_820069B4;
+    if (magnitude > epsilon) {
+        float inverse = fn_8280A5D8(direction[0]);
+        float start = origin[0];
+        float first = (low[0] - start) * inverse;
+        float last = (high[0] - start) * inverse;
+        if (first > last) {
+            if (last > *enter) {
+                *enter = last;
+            }
+            if (first < *exit) {
+                *exit = first;
+            }
+        } else {
+            if (first > *enter) {
+                *enter = first;
+            }
+            if (last < *exit) {
+                *exit = last;
+            }
+        }
+    } else {
+        float start = origin[0];
+        if (low[0] > start || high[0] < start) {
+            return 0;
+        }
     }
-    else {
-      if (*param_6 < fVar2) {
-        *param_6 = fVar2;
-      }
-      if (fVar1 < *param_7) {
-        *param_7 = fVar1;
-      }
+    magnitude = fn_82809CB0(direction[1]);
+    if (magnitude > epsilon) {
+        float inverse = fn_8280A5D8(direction[1]);
+        float start = origin[1];
+        float first = (low[1] - start) * inverse;
+        float last = (high[1] - start) * inverse;
+        if (first > last) {
+            if (last > *enter) {
+                *enter = last;
+            }
+            if (first < *exit) {
+                *exit = first;
+            }
+        } else {
+            if (first > *enter) {
+                *enter = first;
+            }
+            if (last < *exit) {
+                *exit = last;
+            }
+        }
+    } else {
+        float start = origin[1];
+        if (low[1] > start || high[1] < start) {
+            return 0;
+        }
     }
-LAB_827e9ee0:
-    dVar4 = (double)fn_82809CB0((double)stack_pair_50.second);
-    if (dVar4 <= dVar5) {
-      if ((param_1[1] < param_3[1]) || (param_4[1] < param_1[1])) goto LAB_827ea020;
+    magnitude = fn_82809CB0(direction[2]);
+    if (magnitude > epsilon) {
+        float inverse = fn_8280A5D8(direction[2]);
+        float start = origin[2];
+        float first = (low[2] - start) * inverse;
+        float last = (high[2] - start) * inverse;
+        if (first > last) {
+            if (last > *enter) {
+                *enter = last;
+            }
+            if (first < *exit) {
+                *exit = first;
+            }
+        } else {
+            if (first > *enter) {
+                *enter = first;
+            }
+            if (last < *exit) {
+                *exit = last;
+            }
+        }
+    } else {
+        float start = origin[2];
+        if (low[2] > start || high[2] < start) {
+            return 0;
+        }
     }
-    else {
-      dVar4 = (double)fn_8280A5D8((double)stack_pair_50.second);
-      fVar1 = (float)((double)(param_3[1] - param_1[1]) * dVar4);
-      fVar2 = (float)((double)(param_4[1] - param_1[1]) * dVar4);
-      if (fVar1 <= fVar2) {
-        if (*param_6 < fVar1) {
-          *param_6 = fVar1;
-        }
-        if (fVar2 < *param_7) {
-          *param_7 = fVar2;
-        }
-      }
-      else {
-        if (*param_6 < fVar2) {
-          *param_6 = fVar2;
-        }
-        if (fVar1 < *param_7) {
-          *param_7 = fVar1;
-        }
-      }
-    }
-    dVar4 = (double)fn_82809CB0((double)fStack_48);
-    if (dVar4 <= dVar5) {
-      if ((param_1[2] < param_3[2]) || (param_4[2] < param_1[2])) goto LAB_827ea020;
-    }
-    else {
-      dVar4 = (double)fn_8280A5D8((double)fStack_48);
-      fVar1 = (float)((double)(param_3[2] - param_1[2]) * dVar4);
-      fVar2 = (float)((double)(param_4[2] - param_1[2]) * dVar4);
-      if (fVar1 <= fVar2) {
-        if (*param_6 < fVar1) {
-          *param_6 = fVar1;
-        }
-        if (fVar2 < *param_7) {
-          *param_7 = fVar2;
-        }
-      }
-      else {
-        if (*param_6 < fVar2) {
-          *param_6 = fVar2;
-        }
-        if (fVar1 < *param_7) {
-          *param_7 = fVar1;
-        }
-      }
-    }
-    uVar3 = 1;
-  }
-  return uVar3;
+    return 1;
 }
-

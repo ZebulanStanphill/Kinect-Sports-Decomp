@@ -1,65 +1,34 @@
-extern int fn_82F59478();
-extern int fn_82F6A53C();
-extern int fn_82F6A588();
-extern unsigned int lbl_8200133C;
-extern unsigned int lbl_8200D8BC;
-extern unsigned int lbl_8201DD70;
-extern unsigned int lbl_8201DD74;
-extern unsigned int lbl_821660C8;
-extern unsigned int lbl_821660CC;
-extern unsigned int lbl_821660D0;
-extern unsigned int lbl_821660D4;
-extern unsigned int lbl_821660D8;
-extern unsigned int lbl_821660DC;
-extern unsigned int lbl_821AAD20;
+typedef struct Vector_83138F18 {
+    float x;
+    float y;
+    float z;
+} Vector_83138F18;
 
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+extern void fn_82F59478(Vector_83138F18 *out, float x, float y, float z);
+extern Vector_83138F18 lbl_83262930[20];
 
 void fn_83138F18(void)
-
 {
-  double dVar1;
-  double dVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  
-  fn_82F6A53C();
-  dVar7 = (double)lbl_8200133C;
-  fn_82F59478(dVar7,dVar7,dVar7,0xffffffff83262930);
-  fn_82F59478(dVar7,dVar7,dVar7,0xffffffff8326293c);
-  dVar4 = (double)lbl_821660DC;
-  dVar5 = (double)lbl_8201DD74;
-  fn_82F59478(dVar4,dVar5,dVar4,0xffffffff83262948);
-  fn_82F59478(dVar7,dVar7,dVar7,0xffffffff83262954);
-  dVar3 = (double)lbl_821660D8;
-  fn_82F59478(dVar5,dVar3,dVar5,0xffffffff83262960);
-  dVar6 = (double)lbl_821AAD20;
-  dVar2 = (double)lbl_821660D4;
-  fn_82F59478(dVar6,dVar2,dVar6,0xffffffff8326296c);
-  dVar1 = (double)lbl_8200D8BC;
-  fn_82F59478(dVar5,dVar1,dVar6,0xffffffff83262978);
-  fn_82F59478(dVar7,dVar7,dVar7,0xffffffff83262984);
-  fn_82F59478(dVar5,dVar3,dVar5,0xffffffff83262990);
-  fn_82F59478(dVar6,dVar2,dVar6,0xffffffff8326299c);
-  fn_82F59478(dVar5,dVar1,dVar6,0xffffffff832629a8);
-  fn_82F59478(dVar7,dVar7,dVar7,0xffffffff832629b4);
-  dVar5 = (double)lbl_8201DD70;
-  dVar3 = (double)lbl_821660D0;
-  fn_82F59478(dVar3,dVar5,dVar5,0xffffffff832629c0);
-  dVar2 = (double)lbl_821660CC;
-  fn_82F59478(dVar2,dVar6,dVar6,0xffffffff832629cc);
-  dVar1 = (double)lbl_821660C8;
-  fn_82F59478(dVar1,dVar4,dVar6,0xffffffff832629d8);
-  fn_82F59478(dVar7,dVar7,dVar7,0xffffffff832629e4);
-  fn_82F59478(dVar3,dVar5,dVar5,0xffffffff832629f0);
-  fn_82F59478(dVar2,dVar6,dVar6,0xffffffff832629fc);
-  fn_82F59478(dVar1,dVar4,dVar6,0xffffffff83262a08);
-  fn_82F59478(dVar7,dVar7,dVar7,0xffffffff83262a14);
-  fn_82F6A588();
-  return;
-}
+    Vector_83138F18 *vectors = lbl_83262930;
 
+    fn_82F59478(&vectors[0], -1.0f, -1.0f, -1.0f);
+    fn_82F59478(&vectors[1], -1.0f, -1.0f, -1.0f);
+    fn_82F59478(&vectors[2], 1.04719758f, 3.14159274f, 1.04719758f);
+    fn_82F59478(&vectors[3], -1.0f, -1.0f, -1.0f);
+    fn_82F59478(&vectors[4], 3.14159274f, 1.83259571f, 3.14159274f);
+    fn_82F59478(&vectors[5], 0.0f, 2.61799383f, 0.0f);
+    fn_82F59478(&vectors[6], 3.14159274f, 0.785398185f, 0.0f);
+    fn_82F59478(&vectors[7], -1.0f, -1.0f, -1.0f);
+    fn_82F59478(&vectors[8], 3.14159274f, 1.83259571f, 3.14159274f);
+    fn_82F59478(&vectors[9], 0.0f, 2.61799383f, 0.0f);
+    fn_82F59478(&vectors[10], 3.14159274f, 0.785398185f, 0.0f);
+    fn_82F59478(&vectors[11], -1.0f, -1.0f, -1.0f);
+    fn_82F59478(&vectors[12], 4.71238899f, 1.57079637f, 1.57079637f);
+    fn_82F59478(&vectors[13], 2.3561945f, 0.0f, 0.0f);
+    fn_82F59478(&vectors[14], 1.13446403f, 1.04719758f, 0.0f);
+    fn_82F59478(&vectors[15], -1.0f, -1.0f, -1.0f);
+    fn_82F59478(&vectors[16], 4.71238899f, 1.57079637f, 1.57079637f);
+    fn_82F59478(&vectors[17], 2.3561945f, 0.0f, 0.0f);
+    fn_82F59478(&vectors[18], 1.13446403f, 1.04719758f, 0.0f);
+    fn_82F59478(&vectors[19], -1.0f, -1.0f, -1.0f);
+}

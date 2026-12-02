@@ -1,83 +1,87 @@
-extern int fn_8306ECA8();
-extern int fn_83075E30();
-extern int fn_8307DA20();
-extern unsigned int lbl_821AAD20;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Vector_83079A68 {
+    float x;
+    float y;
+    float z;
+} Vector_83079A68;
 
-unsigned __int64 * fn_83079A68(unsigned __int64 *param_1,unsigned int param_2,unsigned int param_3)
+typedef struct Basis_83079A68 {
+    Vector_83079A68 origin;
+    float pad0c;
+    Vector_83079A68 direction;
+    float pad1c;
+} Basis_83079A68;
 
+typedef union Storage_83079A68 {
+    Basis_83079A68 vectors;
+    unsigned __int64 words[4];
+} Storage_83079A68;
+
+typedef struct State_83079A68 {
+    unsigned __int64 header[8];
+    __vector4 orientation[2];
+    __vector4 bounds[2];
+    float weight;
+    unsigned char flags[2];
+    unsigned char pad86[2];
+    Vector_83079A68 minimum;
+    Vector_83079A68 maximum;
+    __vector4 transform;
+    unsigned int mode;
+    unsigned int capacity;
+    float limits[4];
+    Storage_83079A68 basis;
+    float range[4];
+    unsigned char enabled[2];
+} State_83079A68;
+
+extern __vector4 fn_83075E30(void);
+extern __vector4 fn_8306ECA8(void);
+extern void fn_8307DA20(Vector_83079A68 *out);
+
+State_83079A68 *fn_83079A68(State_83079A68 *self, unsigned int mode, unsigned int capacity)
 {
-  unsigned int *puVar1;
-  float fVar2;
-  double dVar3;
-  unsigned int in_register_00010010;
-  unsigned int in_register_00010014;
-  unsigned int in_register_00010018;
-  unsigned int in_vr1;
-  
-  fn_83075E30();
-  puVar1 = (unsigned int *)((unsigned int)(param_1 + 8) & 0xfffffff0);
-  *puVar1 = in_register_00010010;
-  puVar1[1] = in_register_00010014;
-  puVar1[2] = in_register_00010018;
-  puVar1[3] = in_vr1;
-  fn_83075E30();
-  puVar1 = (unsigned int *)((unsigned int)(param_1 + 10) & 0xfffffff0);
-  *puVar1 = in_register_00010010;
-  puVar1[1] = in_register_00010014;
-  puVar1[2] = in_register_00010018;
-  puVar1[3] = in_vr1;
-  fn_8306ECA8();
-  puVar1 = (unsigned int *)((unsigned int)(param_1 + 0xc) & 0xfffffff0);
-  *puVar1 = in_register_00010010;
-  puVar1[1] = in_register_00010014;
-  puVar1[2] = in_register_00010018;
-  puVar1[3] = in_vr1;
-  fn_8306ECA8();
-  *(unsigned char *)((int)param_1 + 0x84) = 0;
-  fVar2 = lbl_821AAD20;
-  dVar3 = (double)lbl_821AAD20;
-  *(unsigned char *)((int)param_1 + 0x85) = 0;
-  *(float *)(param_1 + 0x10) = fVar2;
-  puVar1 = (unsigned int *)((unsigned int)(param_1 + 0xe) & 0xfffffff0);
-  *puVar1 = in_register_00010010;
-  puVar1[1] = in_register_00010014;
-  puVar1[2] = in_register_00010018;
-  puVar1[3] = in_vr1;
-  fn_8307DA20(param_1 + 0x11);
-  fn_8307DA20((int)param_1 + 0x94);
-  fn_83075E30();
-  *(float *)(param_1 + 0x17) = (float)dVar3;
-  *(unsigned int *)(param_1 + 0x16) = param_2;
-  *(float *)((int)param_1 + 0xbc) = (float)dVar3;
-  *(unsigned int *)((int)param_1 + 0xb4) = param_3;
-  *(float *)(param_1 + 0x18) = (float)dVar3;
-  *(float *)((int)param_1 + 0xc4) = (float)dVar3;
-  puVar1 = (unsigned int *)((unsigned int)(param_1 + 0x14) & 0xfffffff0);
-  *puVar1 = in_register_00010010;
-  puVar1[1] = in_register_00010014;
-  puVar1[2] = in_register_00010018;
-  puVar1[3] = in_vr1;
-  fn_8307DA20(param_1 + 0x19);
-  fn_8307DA20(param_1 + 0x1b);
-  *(float *)(param_1 + 0x1d) = (float)dVar3;
-  *(float *)((int)param_1 + 0xec) = (float)dVar3;
-  *(unsigned char *)(param_1 + 0x1f) = 0;
-  *(float *)(param_1 + 0x1e) = (float)dVar3;
-  *(unsigned char *)((int)param_1 + 0xf9) = 0;
-  *(float *)((int)param_1 + 0xf4) = (float)dVar3;
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[0x19] = 0;
-  param_1[0x1a] = 0;
-  param_1[0x1b] = 0;
-  param_1[0x1c] = 0;
-  return param_1;
-}
+    __vector4 bounds;
+    __vector4 transform;
 
+    self->orientation[0] = fn_83075E30();
+    self->orientation[1] = fn_83075E30();
+    self->bounds[0] = fn_8306ECA8();
+    bounds = fn_8306ECA8();
+    self->flags[0] = 0;
+    self->flags[1] = 0;
+    self->weight = 0.0f;
+    self->bounds[1] = bounds;
+    fn_8307DA20(&self->minimum);
+    fn_8307DA20(&self->maximum);
+    transform = fn_83075E30();
+    self->limits[0] = 0.0f;
+    self->mode = mode;
+    self->limits[1] = 0.0f;
+    self->capacity = capacity;
+    self->limits[2] = 0.0f;
+    self->limits[3] = 0.0f;
+    self->transform = transform;
+    fn_8307DA20(&self->basis.vectors.origin);
+    fn_8307DA20(&self->basis.vectors.direction);
+    self->range[0] = 0.0f;
+    self->range[1] = 0.0f;
+    self->enabled[0] = 0;
+    self->range[2] = 0.0f;
+    self->enabled[1] = 0;
+    self->range[3] = 0.0f;
+    self->header[0] = 0;
+    self->header[1] = 0;
+    self->header[2] = 0;
+    self->header[3] = 0;
+    self->header[4] = 0;
+    self->header[5] = 0;
+    self->header[6] = 0;
+    self->header[7] = 0;
+    self->basis.words[0] = 0;
+    self->basis.words[1] = 0;
+    self->basis.words[2] = 0;
+    self->basis.words[3] = 0;
+    return self;
+}

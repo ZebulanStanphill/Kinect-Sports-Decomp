@@ -1,84 +1,82 @@
-extern unsigned int iStack00000018;
-extern unsigned int iStack0000001c;
-extern unsigned int lbl_831BB920;
-extern unsigned int uStack_10;
+typedef union DoubleBits_82F6A7A0 {
+    double value;
+    unsigned __int64 bits;
+    unsigned int words[2];
+    unsigned short halfwords[4];
+} DoubleBits_82F6A7A0;
 
+#define DOUBLE_BITS(value) (*(const DoubleBits_82F6A7A0 *)&(value))
 
-unsigned __int64 fn_82F6A7A0(unsigned __int64 param_1,unsigned __int64 param_2)
+extern const double lbl_831BB920;
+int _CountLeadingZeros64(unsigned __int64);
 
+double fn_82F6A7A0(double dividend, double divisor)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  int iStack00000018;
-  int iStack0000001c;
-  unsigned __int64 uStack_10;
-  
-  if ((param_1 >> 0x30 & 0x7ff0) != 0x7ff0) {
-    if ((param_2 >> 0x30 & 0x7ff0) != 0x7ff0) {
-      if ((param_1 & 0x7fffffffffffffff) < (param_2 & 0x7fffffffffffffff)) {
-        return param_1;
-      }
-      uVar2 = param_2 >> 0x34 & 0x7ff;
-      uStack_10 = param_1 & 0x8000000000000000;
-      uVar6 = param_1 >> 0x34 & 0x7ff;
-      uVar4 = (param_2 & 0xfffffffffffff) << 0xb;
-      if (uVar2 == 0) {
-        if ((param_2 & 0xfffffffffffff) == 0) {
-          return lbl_831BB920;
-        }
-        uVar1 = uVar4 << (__int64)(int)LZCOUNT(uVar4);
-        uVar2 = 1 - (__int64)(int)LZCOUNT(uVar4);
-      }
-      else {
-        uVar1 = uVar4 | 0x8000000000000000;
-      }
-      uVar4 = (param_1 & 0xfffffffffffff) << 0xb;
-      if (uVar6 == 0) {
-        if ((param_1 & 0xfffffffffffff) == 0) {
-          return param_1;
-        }
-        uVar5 = uVar4 << (__int64)(int)LZCOUNT(uVar4);
-        uVar6 = 1 - (__int64)(int)LZCOUNT(uVar4);
-      }
-      else {
-        uVar5 = uVar4 | 0x8000000000000000;
-      }
-      for (; (__int64)uVar2 < (__int64)uVar6; uVar6 = uVar6 - lVar3) {
-        uVar4 = uVar1;
-        if (uVar5 < uVar1) {
-          uVar4 = uVar1 >> 1;
-        }
-        lVar3 = (__int64)(int)LZCOUNT(uVar5 - uVar4);
-        uVar5 = uVar5 - uVar4 << lVar3;
-      }
-      if ((uVar6 == uVar2) && (uVar1 <= uVar5)) {
-        lVar3 = (__int64)(int)LZCOUNT(uVar5 - uVar1);
-        uVar5 = uVar5 - uVar1 << lVar3;
-        uVar6 = uVar6 - lVar3;
-      }
-      if (uVar5 != 0) {
-        if ((__int64)uVar6 < 1) {
-          uVar4 = 1 - uVar6;
-          uVar6 = 0;
-          uVar5 = uVar5 >> (uVar4 & 0x7f);
-        }
-        uStack_10 = (uVar5 >> 0xb & 0xfffffffffffff) + (uVar6 << 0x34) + uStack_10;
-      }
-      return uStack_10;
-    }
-    iStack00000018 = (int)(param_2 >> 0x20);
-    iStack0000001c = (int)param_2;
-    if ((iStack00000018 == 0x7ff00000) && (iStack0000001c == 0)) {
-      return param_1;
-    }
-    if ((iStack00000018 == -0x100000) && (iStack0000001c == 0)) {
-      return param_1;
-    }
-  }
-  return lbl_831BB920;
-}
+    DoubleBits_82F6A7A0 result;
+    unsigned __int64 xMantissa;
+    unsigned __int64 yMantissa;
+    unsigned __int64 halfDivisor;
+    __int64 xExponent;
+    __int64 yExponent;
+    int shift;
 
+    if ((DOUBLE_BITS(dividend).halfwords[0] & 0x7ff0) == 0x7ff0)
+        return lbl_831BB920;
+    if ((DOUBLE_BITS(divisor).halfwords[0] & 0x7ff0) == 0x7ff0) {
+        if ((DOUBLE_BITS(divisor).words[0] == 0x7ff00000 && DOUBLE_BITS(divisor).words[1] == 0) ||
+            (DOUBLE_BITS(divisor).words[0] == 0xfff00000 && DOUBLE_BITS(divisor).words[1] == 0))
+            return dividend;
+        return lbl_831BB920;
+    }
+
+    if ((DOUBLE_BITS(dividend).bits & 0x7fffffffffffffffULL) <
+        (DOUBLE_BITS(divisor).bits & 0x7fffffffffffffffULL))
+        return dividend;
+    yExponent = (DOUBLE_BITS(divisor).bits >> 52) & 0x7ff;
+    result.bits = DOUBLE_BITS(dividend).bits & 0x8000000000000000ULL;
+    xExponent = (DOUBLE_BITS(dividend).bits >> 52) & 0x7ff;
+    yMantissa = (DOUBLE_BITS(divisor).bits & 0xfffffffffffffULL) << 11;
+    if (yExponent == 0) {
+        if (yMantissa == 0)
+            return lbl_831BB920;
+        shift = _CountLeadingZeros64(yMantissa);
+        yMantissa <<= shift;
+        yExponent = 1 - (__int64)shift;
+    } else {
+        yMantissa |= 0x8000000000000000ULL;
+    }
+
+    xMantissa = (DOUBLE_BITS(dividend).bits & 0xfffffffffffffULL) << 11;
+    if (xExponent == 0) {
+        if (xMantissa == 0)
+            return dividend;
+        shift = _CountLeadingZeros64(xMantissa);
+        xMantissa <<= shift;
+        xExponent = 1 - (__int64)shift;
+    } else {
+        xMantissa |= 0x8000000000000000ULL;
+    }
+
+    halfDivisor = yMantissa >> 1;
+    /* The Xbox 360 compiler emits sld, which yields zero for a count of 64. */
+    while (xExponent > yExponent) {
+        xMantissa -= xMantissa >= yMantissa ? yMantissa : halfDivisor;
+        shift = _CountLeadingZeros64(xMantissa);
+        xExponent -= shift;
+        xMantissa <<= shift;
+    }
+    if (xExponent == yExponent && xMantissa >= yMantissa) {
+        xMantissa -= yMantissa;
+        shift = _CountLeadingZeros64(xMantissa);
+        xMantissa <<= shift;
+        xExponent -= shift;
+    }
+    if (xMantissa != 0) {
+        if (xExponent <= 0) {
+            xMantissa >>= 1 - xExponent;
+            xExponent = 0;
+        }
+        result.bits += ((xMantissa >> 11) & 0xfffffffffffffULL) + ((unsigned __int64)xExponent << 52);
+    }
+    return result.value;
+}

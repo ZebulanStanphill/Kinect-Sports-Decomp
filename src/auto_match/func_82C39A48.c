@@ -1,80 +1,99 @@
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_80;
-extern int fn_82C3FB30();
-extern int fn_82C3FB30();
-extern int fn_82C420F8();
-extern int fn_82C42548();
-extern unsigned int lbl_82002AE0;
+typedef struct Source_82C39A48 {
+    char pad0[0x10];
+    unsigned char *mode;
+} Source_82C39A48;
 
+typedef struct Track_82C39A48 {
+    char pad0[0x28];
+    int compressed;
+    char pad2c[8];
+    float *weights;
+    char pad38[0x3a];
+    short pending;
+    char pad74[2];
+    short weightCount;
+    char pad78[0x1c];
+    unsigned char *codes;
+    char pad98[4];
+    float scale;
+    char pada0[0x108];
+    Source_82C39A48 *source;
+    char pad1ac[0x544];
+} Track_82C39A48;
 
-unsigned __int64 fn_82C39A48(int *param_1)
+typedef struct Decoder_82C39A48 {
+    char pad0[0x140];
+    Track_82C39A48 *tracks;
+    char pad144[0x100];
+    short count;
+    short pad246;
+    short *trackIndices;
+} Decoder_82C39A48;
 
+typedef struct Cursor_82C39A48 {
+    Decoder_82C39A48 *decoder;
+    char pad4[0x92];
+    short trackIndex;
+    short codeIndex;
+    char pad9a[0x46];
+    unsigned int stream[1];
+} Cursor_82C39A48;
+
+typedef struct Block_82C39A48 {
+    unsigned int words[12];
+} Block_82C39A48;
+
+extern int fn_82C30370(void *, unsigned int, unsigned int *);
+extern void fn_82C3FB30(Decoder_82C39A48 *, Track_82C39A48 *);
+extern void fn_82C420F8(Decoder_82C39A48 *, const unsigned char *, Block_82C39A48 *, int);
+extern int fn_82C42548(Decoder_82C39A48 *, Block_82C39A48 *, Track_82C39A48 *);
+
+int fn_82C39A48(Cursor_82C39A48 *self)
 {
-  char cVar1;
-  int iVar2;
-  int iVar3;
-  float *pfVar4;
-  short sVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  double dVar8;
-  unsigned char auStack_80 [16];
-  unsigned char auStack_70 [48];
+    Decoder_82C39A48 *decoder = self->decoder;
+    int status = 0;
+    unsigned int code;
+    Block_82C39A48 block;
 
-  iVar2 = *param_1;
-  uVar6 = 0;
-  if (*(short *)((int)param_1 + 0x96) < *(short *)(iVar2 + 0x244)) {
-    dVar8 = (double)lbl_82002AE0;
-    do {
-      iVar7 = *(short *)(*(short *)((int)param_1 + 0x96) * 2 + *(int *)(iVar2 + 0x248)) * 0x6f0 +
-              *(int *)(iVar2 + 0x140);
-      cVar1 = **(char **)(*(int *)(iVar7 + 0x1a8) + 0x10);
-      if (*(int *)(iVar7 + 0x28) == 0) {
-        if (cVar1 != '\x01') goto LAB_82c39bbc;
-        sVar5 = *(short *)(iVar7 + 0x76);
-        *(float *)(iVar7 + 0x9c) = (float)dVar8;
-        if (0 < sVar5) {
-          pfVar4 = (float *)(*(int *)(iVar7 + 0x34) + -4);
-          do {
-            sVar5 = sVar5 + -1;
-            pfVar4 = pfVar4 + 1;
-            *pfVar4 = (float)dVar8;
-          } while (0 < sVar5);
-        }
-      }
-      else if (cVar1 == '\x01') {
-        iVar3 = *(int *)(iVar7 + 0x94);
-        if (*(short *)(param_1 + 0x26) < 10) {
-          do {
-            sVar5 = *(short *)(param_1 + 0x26);
-            if (((sVar5 == 0) || (sVar5 == 8)) || (uVar6 = 4, sVar5 == 9)) {
-              uVar6 = 3;
+    for (; self->trackIndex < decoder->count; ++self->trackIndex) {
+        Track_82C39A48 *track = &decoder->tracks[decoder->trackIndices[self->trackIndex]];
+        int mode = *track->source->mode;
+
+        if (track->compressed) {
+            if (mode != 1)
+                goto processPending;
+            {
+                unsigned char *codes = track->codes;
+                for (; self->codeIndex < 10; ++self->codeIndex) {
+                    short index = self->codeIndex;
+                    unsigned int bits = index == 0 || index == 8 || index == 9 ? 3 : 4;
+                    int readStatus = fn_82C30370(self->stream, bits, &code);
+                    if (readStatus < 0)
+                        return readStatus;
+                    codes[self->codeIndex] = (unsigned char)code;
+                }
+                fn_82C420F8(decoder, codes, &block, 10);
+                status = fn_82C42548(decoder, &block, track);
+                if (status < 0)
+                    break;
             }
-            uVar6 = fn_82C3FB30(param_1 + 0x38,uVar6,auStack_80);
-            if ((int)uVar6 < 0) {
-              return uVar6;
+        } else if (mode == 1) {
+            short count = track->weightCount;
+            float *weights = track->weights;
+            track->scale = 1.0f;
+            while (count > 0) {
+                --count;
+                *weights++ = 1.0f;
             }
-            *(char *)(*(short *)(param_1 + 0x26) + iVar3) = (char)(((unsigned __int64)(auStack_80) >> 0) & 0xFFFFFFFF);
-            sVar5 = *(short *)(param_1 + 0x26);
-            *(short *)(param_1 + 0x26) = sVar5 + 1;
-          } while ((short)(sVar5 + 1) < 10);
+        } else {
+        processPending:
+            if (track->pending > 0)
+                fn_82C3FB30(decoder, track);
         }
-        fn_82C420F8(iVar2,iVar3,auStack_70,10);
-        uVar6 = fn_82C42548(iVar2,auStack_70,iVar7);
-        if ((int)uVar6 < 0) {
-          return uVar6;
+        {
+            short *codeIndex = &self->codeIndex;
+            *codeIndex = 0;
         }
-      }
-      else {
-LAB_82c39bbc:
-        if (0 < *(short *)(iVar7 + 0x72)) {
-          fn_82C3FB30(iVar2,iVar7);
-        }
-      }
-      *(unsigned short *)(param_1 + 0x26) = 0;
-      sVar5 = *(short *)((int)param_1 + 0x96) + 1;
-      *(short *)((int)param_1 + 0x96) = sVar5;
-    } while (sVar5 < *(short *)(iVar2 + 0x244));
-  }
-  return uVar6;
+    }
+    return status;
 }
