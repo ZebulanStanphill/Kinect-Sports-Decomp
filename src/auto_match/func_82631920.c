@@ -1,93 +1,134 @@
-#define true 1
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_8264B4A0();
-extern int fn_82F68CC0();
-extern unsigned int uStack_30;
+typedef struct Cmd_82631920 {
+    unsigned int top : 1;
+    unsigned int flag : 1;
+    unsigned int addr : 30;
+    unsigned int value;
+} Cmd_82631920;
 
+typedef struct Blob_82631920 {
+    char pad[0x14];
+    unsigned int offset;
+} Blob_82631920;
 
-void fn_82631920(unsigned __int64 *param_1,int param_2)
+typedef struct Shader_82631920 {
+    unsigned int mask;
+    int a;
+    unsigned int fence;
+    char pad0c[0x368 - 0xc];
+    Blob_82631920 blob;
+} Shader_82631920;
 
+typedef struct Header_82631920 {
+    unsigned __int64 clear;
+    unsigned __int64 extra;
+    unsigned int size;
+    unsigned int data[1];
+} Header_82631920;
+
+typedef struct Device_82631920 {
+    unsigned __int64 dirty8;
+    char pad[0x8];
+    unsigned __int64 dirty10;
+    char pad18[0x20 - 0x18];
+    unsigned __int64 dirty20;
+    char pad28[0x480 - 0x28];
+    char regs[0x2a9c - 0x480];
+    unsigned int fence;
+    unsigned int mask;
+    char pad2aa4[0x2abe - 0x2aa4];
+    unsigned char status;
+    char pad2abf[0x3248 - 0x2abf];
+    Shader_82631920 *shader;
+    char pad324c[0x35a8 - 0x324c];
+    Cmd_82631920 *cmd;
+    Cmd_82631920 *cmdEnd;
+} Device_82631920;
+
+extern Cmd_82631920 *fn_8264B4A0(Device_82631920 *dev);
+void *memcpy(void *dst, const void *src, unsigned int n);
+
+static __forceinline void orq_82631920(unsigned __int64 *p, unsigned __int64 m)
 {
-  unsigned short uVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  unsigned __int64 *puVar4;
-  unsigned short uVar5;
-  unsigned __int64 *puVar6;
-  unsigned int uVar7;
-  unsigned int *puVar8;
-  unsigned int *puVar9;
-  unsigned int *puVar10;
-  unsigned int uStack_30;
-  
-  if (param_2 != 0) {
-    param_1[2] = param_1[2] | 0x80000;
-  }
-  puVar9 = *(unsigned int **)(param_1 + 0x649);
-  if (puVar9 != (unsigned int *)0x0) {
-    if (*(unsigned int *)((int)param_1 + 0x2a9c) == 0) {
-      if ((*(unsigned int *)(param_1 + 0x554) & *puVar9) != 0) {
-        puVar4 = *(unsigned __int64 **)(param_1 + 0x6b5);
-        if (*(unsigned __int64 **)((int)param_1 + 0x35ac) <= puVar4) {
-          puVar4 = (unsigned __int64 *)fn_8264B4A0(param_1);
-        }
-        *puVar4 = CONCAT44((unsigned int)puVar9 >> 2 | uStack_30 & 0x80000000,0xffffffff);
-        *(unsigned __int64 **)(param_1 + 0x6b5) = puVar4 + 1;
-      }
-    }
-    else {
-      puVar9[2] = *(unsigned int *)((int)param_1 + 0x2a9c);
-    }
-  }
-  *(int *)(param_1 + 0x649) = param_2;
-  *(unsigned char *)((int)param_1 + 0x2abe) = *(unsigned char *)((int)param_1 + 0x2abe) & 0x7f;
-  if (((param_2 != 0) && (param_2 + 0x368 != 0)) && (*(int *)(param_2 + 0x37c) != 0)) {
-    puVar6 = (unsigned __int64 *)(*(int *)(param_2 + 0x37c) + param_2 + 0x368);
-    *param_1 = *param_1 & ~*puVar6;
-    if (puVar6[1] != 0) {
-      param_1[4] = param_1[4] | 0x100000000000000;
-    }
-    puVar8 = (unsigned int *)((int)puVar6 + 0x14);
-    puVar9 = (unsigned int *)(*(int *)(puVar6 + 2) + (int)puVar8);
-    if (puVar8 < puVar9) {
-      do {
-        puVar10 = puVar8 + 1;
-        if ((unsigned short)*puVar8 == 0) break;
-        puVar8 = puVar8 + 2;
-        puVar10 = puVar8;
-      } while (puVar8 < puVar9);
-      if (puVar10 < puVar9) {
-        do {
-          uVar7 = (unsigned int)(unsigned short)*puVar10;
-          uVar5 = *(unsigned short *)puVar10;
-          puVar10 = puVar10 + 1;
-          if (uVar7 == 0) break;
-          fn_82F68CC0((int)param_1 + uVar5 + 0x480,puVar10,uVar7 * 4);
-          puVar10 = puVar10 + uVar7;
-        } while (puVar10 < puVar9);
-        while( true ) {
-          if (puVar9 <= puVar10) {
-            return;
-          }
-          uVar5 = (unsigned short)*puVar10;
-          uVar1 = *(unsigned short *)puVar10;
-          puVar10 = puVar10 + 1;
-          if (uVar5 == 0) break;
-          puVar8 = (unsigned int *)((int)param_1 + uVar1 + 0x47c);
-          do {
-            uVar7 = *puVar10;
-            puVar2 = puVar8 + 1;
-            puVar3 = puVar10 + 1;
-            uVar5 = uVar5 - 2;
-            puVar10 = puVar10 + 2;
-            puVar8 = puVar8 + 1;
-            *puVar8 = *puVar2 & uVar7 | *puVar3;
-          } while (uVar5 != 0);
-        }
-        return;
-      }
-    }
-  }
-  return;
+    *p |= m;
 }
 
+void fn_82631920(Device_82631920 *param_1, Shader_82631920 *param_2)
+{
+    Shader_82631920 *old;
+    if (param_2 != 0) {
+        orq_82631920(&param_1->dirty10, 0x80000);
+    }
+    old = param_1->shader;
+
+    if (old != 0) {
+        if (param_1->fence != 0) {
+            old->fence = param_1->fence;
+        } else if ((param_1->mask & old->mask) != 0) {
+            Cmd_82631920 cmd;
+            Cmd_82631920 *p = param_1->cmd;
+            if (p >= param_1->cmdEnd) {
+                p = fn_8264B4A0(param_1);
+            }
+            cmd.addr = (unsigned int)old >> 2;
+            cmd.value = 0xffffffff;
+            cmd.flag = 0;
+            *p = cmd;
+            param_1->cmd = p + 1;
+        }
+    }
+    param_1->shader = param_2;
+    param_1->status &= 0x7f;
+    if (param_2 != 0) {
+        Blob_82631920 *blob = &param_2->blob;
+        if (blob != 0 && blob->offset != 0) {
+            Header_82631920 *h = (Header_82631920 *)((char *)blob + blob->offset);
+            char *regs;
+            unsigned int *rec;
+            unsigned int *end;
+            unsigned short count;
+            unsigned short off;
+
+            param_1->dirty8 &= ~h->clear;
+            if (h->extra != 0) {
+                param_1->dirty20 |= 0x100000000000000;
+            }
+            rec = h->data;
+            regs = param_1->regs;
+            end = (unsigned int *)((char *)rec + h->size);
+            while (rec < end) {
+                count = ((unsigned short *)rec)[1];
+                rec++;
+                if (count == 0) {
+                    break;
+                }
+                rec++;
+            }
+            while (rec < end) {
+                count = ((unsigned short *)rec)[1];
+                off = ((unsigned short *)rec)[0];
+                rec++;
+                if (count == 0) {
+                    break;
+                }
+                memcpy(regs + off, rec, count * 4);
+                rec += count;
+            }
+            while (rec < end) {
+                unsigned int *dst;
+                count = ((unsigned short *)rec)[1];
+                off = ((unsigned short *)rec)[0];
+                rec++;
+                if (count == 0) {
+                    break;
+                }
+                dst = (unsigned int *)(regs + off);
+                do {
+                    *dst = (*dst & rec[0]) | rec[1];
+                    dst++;
+                    rec += 2;
+                    count -= 2;
+                } while (count != 0);
+            }
+        }
+    }
+}

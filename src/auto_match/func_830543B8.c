@@ -1,107 +1,161 @@
-typedef unsigned char bool;
-#define true 1
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_68;
-extern int fn_830503D0();
-extern unsigned int iStack_78;
-extern unsigned int uStack_70;
+typedef struct Entry_830543B8 Entry_830543B8;
 
+typedef struct Queue_830543B8 {
+    Entry_830543B8 *head;
+    Entry_830543B8 *tail;
+    unsigned int size;
+} Queue_830543B8;
 
-void fn_830543B8(int param_1,unsigned __int64 param_2)
+struct Entry_830543B8 {
+    unsigned __int64 start;
+    int pad08;
+    Entry_830543B8 *next;
+    unsigned __int64 end;
+    int pad18;
+    unsigned int detail;
+    unsigned int length;
+    char pad24[0xc];
+    unsigned int flags;
+};
+typedef struct Sink_830543B8 Sink_830543B8;
 
+typedef struct SinkVTable_830543B8 {
+    void *pad00[6];
+    void (*notify)(Sink_830543B8 *, void *, unsigned __int64 *, unsigned char *);
+} SinkVTable_830543B8;
+
+struct Sink_830543B8 {
+    const SinkVTable_830543B8 *vt;
+};
+
+typedef struct State_830543B8 {
+    char pad00[0x10];
+    char lock[0x70];
+    Sink_830543B8 *sink;
+    char pad84[0x14];
+    Entry_830543B8 *retired;
+} State_830543B8;
+
+typedef struct Stream_830543B8 {
+    char pad00[0x18];
+    char channel[0x48];
+    State_830543B8 *state;
+    char pad64[0x3c];
+    Queue_830543B8 pending;
+    Entry_830543B8 *completed;
+} Stream_830543B8;
+
+typedef struct Position_830543B8 {
+    Entry_830543B8 *current;
+    Entry_830543B8 *previous;
+} Position_830543B8;
+
+extern void fn_830503D0(Stream_830543B8 *, unsigned __int64 *, unsigned int, unsigned int, char);
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+
+static __forceinline Entry_830543B8 *Advance(Position_830543B8 *position)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 *puVar3;
-  unsigned __int64 *puVar4;
-  unsigned __int64 *puVar5;
-  bool bVar6;
-  int *piVar7;
-  char acStack_80 [8];
-  int iStack_78;
-  unsigned __int64 *puStack_74;
-  unsigned __int64 uStack_70;
-  unsigned __int64 auStack_68 [5];
-  
-  acStack_80[0] = '\x01';
-  puVar5 = *(unsigned __int64 **)(param_1 + 0xa0);
-  puVar4 = (unsigned __int64 *)0x0;
-  do {
-    puVar3 = puVar5;
-    if (puVar3 == (unsigned __int64 *)0x0) goto LAB_83054524;
-    puVar5 = puVar3;
-    if (param_2 <= puVar3[2]) break;
-    puVar5 = *(unsigned __int64 **)((int)puVar3 + 0xc);
-    acStack_80[0] = '\0';
-    puVar4 = puVar3;
-  } while (*puVar3 < param_2);
-  if (puVar5 != (unsigned __int64 *)0x0) {
-    while( true ) {
-      iVar1 = *(int *)((int)puVar5 + 0xc);
-      piVar7 = (int *)((int)puVar5 + 0xc);
-      if (puVar5 == *(unsigned __int64 **)(param_1 + 0xa0)) {
-        *(int *)(param_1 + 0xa0) = iVar1;
-      }
-      else {
-        *(int *)((int)puVar4 + 0xc) = iVar1;
-      }
-      if (puVar5 == *(unsigned __int64 **)(param_1 + 0xa4)) {
-        *(unsigned __int64 **)(param_1 + 0xa4) = puVar4;
-      }
-      uStack_70 = CONCAT44(iVar1,puVar4);
-      *(int *)(param_1 + 0xa8) = *(int *)(param_1 + 0xa8) + -1;
-      iStack_78 = iVar1;
-      puStack_74 = puVar4;
-      if ((*(unsigned int *)(puVar5 + 6) & 0xe0000000) == 0x20000000) {
-        auStack_68[0] = puVar5[2];
-        fn_830503D0(param_1,auStack_68,*(unsigned int *)(puVar5 + 4),
-                     *(unsigned int *)((int)puVar5 + 0x1c),0);
-        iVar2 = *(int *)(param_1 + 0x60);
-        RtlEnterCriticalSection(iVar2 + 0x10);
-        if (*(int *)(iVar2 + 0x98) == 0) {
-          *(unsigned __int64 **)(iVar2 + 0x98) = puVar5;
-          *piVar7 = 0;
-        }
-        else {
-          *piVar7 = *(int *)(iVar2 + 0x98);
-          *(unsigned __int64 **)(iVar2 + 0x98) = puVar5;
-        }
-        RtlLeaveCriticalSection(iVar2 + 0x10);
-      }
-      else {
-        *(unsigned int *)(puVar5 + 6) = *(unsigned int *)(puVar5 + 6) & 0x1fffffff | 0x40000000;
-        if (*(int *)(param_1 + 0xac) == 0) {
-          *(unsigned __int64 **)(param_1 + 0xac) = puVar5;
-          *piVar7 = 0;
-        }
-        else {
-          *piVar7 = *(int *)(param_1 + 0xac);
-          *(unsigned __int64 **)(param_1 + 0xac) = puVar5;
-        }
-      }
-      if (iVar1 == 0) break;
-      puVar4 = (((unsigned __int64)(uStack_70) >> 32) & 0xFFFFFFFF);
-      puVar5 = (((unsigned __int64)(uStack_70) >> 0) & 0xFFFFFFFF);
-    }
-  }
-LAB_83054524:
-  bVar6 = true;
-  iVar1 = *(int *)(param_1 + 0xac);
-  while (iVar1 != 0) {
-    iVar2 = *(int *)(iVar1 + 0xc);
-    piVar7 = *(int **)(*(int *)(param_1 + 0x60) + 0x80);
-    if (bVar6) {
-      if ((*(unsigned int *)(iVar1 + 0x30) & 0x10000000) == 0) {
-        (**(int (***)())(*piVar7 + 0x18))(piVar7,param_1 + 0x18,iVar1 + 0x10,acStack_80);
-      }
-      else {
-        acStack_80[0] = '\0';
-      }
-    }
-    *(unsigned int *)(iVar1 + 0x30) = *(unsigned int *)(iVar1 + 0x30) | 0x10000000;
-    bVar6 = acStack_80[0] == '\0';
-    iVar1 = iVar2;
-  }
-  return;
+    Entry_830543B8 *current = position->current;
+    position->previous = current;
+    position->current = current->next;
+    return current;
 }
 
+static __forceinline Position_830543B8 Erase(Queue_830543B8 *queue, Position_830543B8 position)
+{
+    Position_830543B8 next;
+    next.current = position.current->next;
+    next.previous = position.previous;
+    if (position.current == queue->head) {
+        queue->head = position.current->next;
+    } else {
+        position.previous->next = position.current->next;
+    }
+    if (position.current == queue->tail) {
+        queue->tail = position.previous;
+    }
+    --queue->size;
+    return next;
+}
+
+static __forceinline void ProcessEnd(Stream_830543B8 *stream, unsigned int length, unsigned int detail,
+                                     unsigned __int64 end)
+{
+    fn_830503D0(stream, &end, length, detail, 0);
+}
+
+void fn_830543B8(Stream_830543B8 *self, unsigned __int64 limit)
+{
+    Queue_830543B8 *queue = &self->pending;
+    Entry_830543B8 *current;
+    Entry_830543B8 *entry;
+    Entry_830543B8 *next;
+    Entry_830543B8 **link;
+    Position_830543B8 position;
+    unsigned char stop = 1;
+    unsigned char notify;
+
+    position.current = queue->head;
+    position.previous = 0;
+    while (position.current != 0) {
+        Entry_830543B8 *visited;
+
+        if (position.current->end >= limit) {
+            break;
+        }
+        visited = Advance(&position);
+        stop = 0;
+        if (visited->start >= limit) {
+            break;
+        }
+    }
+    if (position.current != 0)
+        do {
+            entry = position.current;
+            link = &entry->next;
+            next = *link;
+            position = Erase(queue, position);
+            if ((entry->flags & 0xe0000000) != 0x20000000) {
+                entry->flags = (entry->flags & 0x1fffffff) | 0x40000000;
+                if (self->completed == 0) {
+                    self->completed = entry;
+                    *link = 0;
+                } else {
+                    *link = self->completed;
+                    self->completed = entry;
+                }
+            } else {
+                State_830543B8 *state;
+                ProcessEnd(self, entry->length, entry->detail, entry->end);
+                state = self->state;
+                RtlEnterCriticalSection(state->lock);
+                if (state->retired == 0) {
+                    state->retired = entry;
+                    *link = 0;
+                } else {
+                    *link = state->retired;
+                    state->retired = entry;
+                }
+                RtlLeaveCriticalSection(state->lock);
+            }
+        } while (next != 0);
+
+    current = self->completed;
+    notify = 1;
+    if (current != 0)
+        do {
+            Sink_830543B8 *sink = self->state->sink;
+            entry = current;
+            current = current->next;
+            if (notify) {
+                if ((entry->flags & 0x10000000) == 0) {
+                    sink->vt->notify(sink, self->channel, &entry->end, &stop);
+                } else {
+                    stop = 0;
+                }
+            }
+            entry->flags |= 0x10000000;
+            notify = !stop;
+        } while (current != 0);
+}

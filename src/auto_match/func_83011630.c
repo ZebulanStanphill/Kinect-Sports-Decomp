@@ -1,87 +1,109 @@
-#define true 1
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_f0;
-extern unsigned int *auStack_f8;
-extern int fn_82FF5198();
-extern int fn_83010658();
-extern int fn_83013400();
-extern int fn_83032FE8();
-extern unsigned int lbl_83264304;
-extern unsigned int uStack_100;
+struct Obj_83011630;
 
+typedef struct VT_83011630 {
+    void *s[10];
+    void (*f28)(struct Obj_83011630 *, void *);
+} VT_83011630;
 
-unsigned __int64 fn_83011630(int param_1,int param_2,unsigned __int64 param_3)
+typedef struct Obj_83011630 {
+    VT_83011630 *vt;
+    int pad[4];
+    unsigned type;
+} Obj_83011630;
 
+typedef struct Item_83011630 {
+    int pad0[2];
+    Obj_83011630 *obj;
+    char pad1[0x28 - 0xc];
+    int f28;
+    char pad2[0x34 - 0x2c];
+    unsigned key;
+} Item_83011630;
+
+typedef struct Node_83011630 {
+    struct Node_83011630 *next;
+    int pad;
+    Item_83011630 *item;
+} Node_83011630;
+
+typedef struct Iter_83011630 {
+    Node_83011630 *cur;
+    Node_83011630 *prev;
+} Iter_83011630;
+
+typedef struct Mgr_83011630 {
+    char pad[0x50];
+    Node_83011630 *head1;
+    char pad1[0x70 - 0x54];
+    Node_83011630 *head2;
+} Mgr_83011630;
+
+extern unsigned char fn_83010658(Mgr_83011630 *, Obj_83011630 *, int);
+extern void fn_83032FE8(Obj_83011630 *);
+extern void fn_82FF5198(int, int);
+extern Iter_83011630 *fn_83013400(void *, Mgr_83011630 *, Item_83011630 *, void *, Iter_83011630);
+extern int lbl_83264304;
+
+int fn_83011630(Mgr_83011630 *m, unsigned key, int arg)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  char cVar5;
-  __int64 *plVar4;
-  unsigned __int64 uStack_100;
-  unsigned char auStack_f8 [8];
-  unsigned int auStack_f0 [20];
-  unsigned int auStack_a0 [40];
-  
-  uStack_100 = ZEXT48(*(unsigned int **)(param_1 + 0x50)) << 0x20;
-  puVar3 = *(unsigned int **)(param_1 + 0x50);
-  while (puVar3 != (unsigned int *)0x0) {
-    uVar1 = puVar3[2];
-    if ((((param_2 == 0) || (*(int *)(uVar1 + 0x34) == param_2)) &&
-        (cVar5 = fn_83010658(param_1,*(unsigned int *)(uVar1 + 8),param_3), cVar5 == '\0')) &&
-       ((*(unsigned int *)(*(int *)(uVar1 + 8) + 0x14) & 0xffffff00) != 0x5010000)) {
-      auStack_f0[0] = 0;
-      uVar2 = *(unsigned int *)(*(int *)(uVar1 + 8) + 0x14) >> 8;
-      if (uVar2 == 0x4011) {
-LAB_830116d8:
-        (**(int (***)())(**(int **)(uVar1 + 8) + 0x28))(*(int **)(uVar1 + 8),auStack_f0);
-      }
-      else if (uVar2 == 0x5011) {
-        fn_83032FE8();
-        goto LAB_830116d8;
-      }
-      fn_82FF5198(lbl_83264304,*(unsigned int *)(uVar1 + 0x28));
-      plVar4 = (__int64 *)fn_83013400(auStack_f8,param_1,uVar1,param_1 + 0x50,uStack_100);
-      uStack_100 = ((((unsigned __int64)(uStack_100)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((unsigned int *)((unsigned __int64)*plVar4 >> 0x20))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-      puVar3 = (((unsigned __int64)(uStack_100) >> 0) & 0xFFFFFFFF);
-      uStack_100 = *plVar4;
-    }
-    else {
-      uStack_100 = CONCAT44((unsigned int *)*puVar3,puVar3);
-      puVar3 = (unsigned int *)*puVar3;
-    }
-  }
-  uStack_100 = ZEXT48(*(unsigned int **)(param_1 + 0x70)) << 0x20;
-  puVar3 = *(unsigned int **)(param_1 + 0x70);
-  do {
-    while( true ) {
-      if (puVar3 == (unsigned int *)0x0) {
-        return 1;
-      }
-      uVar1 = puVar3[2];
-      if (((param_2 == 0) || (*(int *)(uVar1 + 0x34) == param_2)) &&
-         ((cVar5 = fn_83010658(param_1,*(unsigned int *)(uVar1 + 8),param_3), cVar5 == '\0' &&
-          ((*(unsigned int *)(*(int *)(uVar1 + 8) + 0x14) & 0xffffff00) != 0x5010000)))) break;
-      uStack_100 = CONCAT44((unsigned int *)*puVar3,puVar3);
-      puVar3 = (unsigned int *)*puVar3;
-    }
-    auStack_a0[0] = 0;
-    uVar2 = *(unsigned int *)(*(int *)(uVar1 + 8) + 0x14) >> 8;
-    if (uVar2 == 0x4011) {
-LAB_830117bc:
-      (**(int (***)())(**(int **)(uVar1 + 8) + 0x28))(*(int **)(uVar1 + 8),auStack_a0);
-    }
-    else if (uVar2 == 0x5011) {
-      fn_83032FE8();
-      goto LAB_830117bc;
-    }
-    fn_82FF5198(lbl_83264304,*(unsigned int *)(uVar1 + 0x28));
-    plVar4 = (__int64 *)fn_83013400(auStack_f8,param_1,uVar1,param_1 + 0x70,uStack_100);
-    uStack_100 = ((((unsigned __int64)(uStack_100)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((unsigned int *)((unsigned __int64)*plVar4 >> 0x20))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-    puVar3 = (((unsigned __int64)(uStack_100) >> 0) & 0xFFFFFFFF);
-    uStack_100 = *plVar4;
-  } while( true );
-}
+    Iter_83011630 it;
+    Node_83011630 *p;
+    Item_83011630 *item;
+    int t;
+    char ret[8];
+    unsigned tmp1[20];
+    unsigned tmp2[20];
+    Iter_83011630 *r;
 
+    it.cur = m->head1;
+    it.prev = 0;
+    p = m->head1;
+    while (p != 0) {
+        item = p->item;
+        if ((key == 0 || item->key == key) && fn_83010658(m, item->obj, arg) == 0 &&
+            (item->obj->type & 0xffffff00) != 0x5010000) {
+            tmp1[0] = 0;
+            t = item->obj->type >> 8;
+            switch (t) {
+            case 0x5011:
+                fn_83032FE8(item->obj);
+            case 0x4011:
+                item->obj->vt->f28(item->obj, tmp1);
+            }
+            fn_82FF5198(lbl_83264304, item->f28);
+            r = fn_83013400(ret, m, item, &m->head1, it);
+            it = *r;
+            p = it.cur;
+        } else {
+            it.prev = p;
+            p = p->next;
+            it.cur = p;
+        }
+    }
+    it.cur = m->head2;
+    it.prev = 0;
+    p = m->head2;
+    while (p != 0) {
+        item = p->item;
+        if ((key == 0 || item->key == key) && fn_83010658(m, item->obj, arg) == 0 &&
+            (item->obj->type & 0xffffff00) != 0x5010000) {
+            tmp2[0] = 0;
+            t = item->obj->type >> 8;
+            switch (t) {
+            case 0x5011:
+                fn_83032FE8(item->obj);
+            case 0x4011:
+                item->obj->vt->f28(item->obj, tmp2);
+            }
+            fn_82FF5198(lbl_83264304, item->f28);
+            r = fn_83013400(ret, m, item, &m->head2, it);
+            it = *r;
+            p = it.cur;
+        } else {
+            it.prev = p;
+            p = p->next;
+            it.cur = p;
+        }
+    }
+    return 1;
+}
