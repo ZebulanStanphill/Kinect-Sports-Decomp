@@ -40717,8 +40717,8 @@
           "/QVMXReserve"
         ]
       },
-      "auto_match/func_823F7420.c": {
-        "status": "NonMatching",
+      "auto_match/func_823F7420.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -40735,8 +40735,8 @@
           "/O1"
         ]
       },
-      "auto_match/func_823F7798.c": {
-        "status": "NonMatching",
+      "auto_match/func_823F7798.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -40772,8 +40772,8 @@
           "/QVMXReserve"
         ]
       },
-      "auto_match/func_823F7E80.c": {
-        "status": "NonMatching",
+      "auto_match/func_823F7E80.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -188847,7 +188847,7 @@
         ]
       },
       "auto_match/func_82A6C5D8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -216889,7 +216889,7 @@
         ]
       },
       "auto_match/func_82C2EFF8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
