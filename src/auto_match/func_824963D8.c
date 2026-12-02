@@ -1,60 +1,87 @@
-#define true 1
-extern unsigned int *auStack_2c;
-extern int fn_82496880();
-extern int fn_824973B0();
-extern unsigned int iStack_30;
+typedef struct Node_824963D8 Node_824963D8;
 
+struct Node_824963D8 {
+    Node_824963D8 *next;
+    Node_824963D8 *prev;
+    int data[2];
+    int key;
+};
 
-unsigned int fn_824963D8(int param_1,int param_2,int param_3)
+typedef struct Bucket_824963D8 {
+    Node_824963D8 *lo;
+    Node_824963D8 *hi;
+} Bucket_824963D8;
 
+typedef struct Hash_824963D8 {
+    int traits;
+    Node_824963D8 *head;
+    unsigned int size;
+    int padC;
+    Bucket_824963D8 *buckets;
+    char pad14[0xc];
+    unsigned int mask;
+    unsigned int limit;
+} Hash_824963D8;
+
+typedef struct Obj_824963D8 {
+    char pad[0x60];
+    Hash_824963D8 hash;
+} Obj_824963D8;
+
+extern unsigned int fn_824973B0(Hash_824963D8 *hash, int *key);
+extern Node_824963D8 **fn_82496880(Node_824963D8 **out, Hash_824963D8 *hash, Node_824963D8 *first,
+                                   Node_824963D8 *last);
+
+static __forceinline Node_824963D8 *BucketEnd_824963D8(Hash_824963D8 *hash, Bucket_824963D8 *b)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int *piVar3;
-  int iVar4;
-  int *piVar5;
-  int *piVar6;
-  unsigned int *puVar7;
-  int iStack_30;
-  unsigned char auStack_2c [1];
-  
-  if (param_2 <= param_3) {
-    do {
-      iStack_30 = param_2;
-      iVar4 = fn_824973B0(param_1 + 0x60,&iStack_30);
-      piVar6 = (int *)(iVar4 * 8 + *(int *)(param_1 + 0x70));
-      puVar1 = *(unsigned int **)(param_1 + 100);
-      puVar2 = (unsigned int *)*piVar6;
-      piVar3 = puVar2;
-      while( true ) {
-        puVar7 = puVar1;
-        if (puVar2 != puVar1) {
-          puVar7 = *(unsigned int **)piVar6[1];
-        }
-        if (piVar3 == puVar7) goto LAB_82496498;
-        piVar5 = piVar3;
-        if (piVar3[4] == param_2) break;
-        piVar3 = (int *)*piVar3;
-      }
-      while( true ) {
-        puVar7 = puVar1;
-        if (puVar2 != puVar1) {
-          puVar7 = *(unsigned int **)piVar6[1];
-        }
-        if ((piVar5 == puVar7) || (param_2 != piVar5[4])) break;
-        piVar5 = (unsigned int *)*piVar5;
-      }
-      if (piVar3 == piVar5) {
-LAB_82496498:
-        piVar3 = *(int **)(param_1 + 100);
-        piVar5 = piVar3;
-      }
-      for (; piVar3 != piVar5; piVar3 = (int *)*piVar3) {
-      }
-      fn_82496880(auStack_2c,param_1 + 0x60);
-      param_2 = param_2 + 1;
-    } while (param_2 <= param_3);
-  }
-  return *(unsigned int *)(param_1 + 0x68);
+    if (b->lo == hash->head) {
+        return hash->head;
+    }
+    return b->hi->next;
 }
 
+static __forceinline void EraseKey_824963D8(Hash_824963D8 *hash, int *key, int value)
+{
+    Bucket_824963D8 *b = &hash->buckets[fn_824973B0(hash, key)];
+    Node_824963D8 *where;
+    Node_824963D8 *first;
+    Node_824963D8 *last;
+    Node_824963D8 *it;
+    Node_824963D8 *ret;
+
+    for (where = b->lo; where != BucketEnd_824963D8(hash, b); where = where->next) {
+        if (where->key == value) {
+            first = where;
+            for (; where != BucketEnd_824963D8(hash, b); where = where->next) {
+                if (value != where->key) {
+                    break;
+                }
+            }
+            if (first == where) {
+                break;
+            }
+            last = where;
+            goto found;
+        }
+    }
+    first = hash->head;
+    last = hash->head;
+found:
+    for (it = first; it != last; it = it->next) {
+    }
+    fn_82496880(&ret, hash, first, last);
+}
+
+unsigned int fn_824963D8(Obj_824963D8 *obj, int first, int last)
+{
+    int key = first;
+    int i;
+
+    // Hash the addressable key while keeping the loop value across the call.
+    for (i = first; i <= last;) {
+        EraseKey_824963D8(&obj->hash, &key, i);
+        i = (int)((unsigned int)i + 1);
+        key = i;
+    }
+    return obj->hash.size;
+}
