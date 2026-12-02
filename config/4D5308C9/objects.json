@@ -14546,11 +14546,16 @@
           "/O1"
         ]
       },
-      "auto_match/func_82290970.c": {
-        "status": "NonMatching",
+      "auto_match/func_82290970.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/d2inlS200"
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_82290970@@U?$less@UElement_82290970@@@std@@V?$allocator@UElement_82290970@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_82290970@@U?$less@UElement_82290970@@@std@@V?$allocator@UElement_82290970@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_82290970"
+        }
       },
       "auto_match/func_82290D80.cpp": {
         "status": "Matching",
@@ -71310,11 +71315,16 @@
           "/O1"
         ]
       },
-      "auto_match/func_8258DF98.c": {
-        "status": "NonMatching",
+      "auto_match/func_8258DF98.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/d2inlS200"
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_8258DF98@@U?$less@UElement_8258DF98@@@std@@V?$allocator@UElement_8258DF98@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_8258DF98@@U?$less@UElement_8258DF98@@@std@@V?$allocator@UElement_8258DF98@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_8258DF98"
+        }
       },
       "auto_match/func_8258E3A8.c": {
         "status": "Matching",
@@ -85098,13 +85108,33 @@
           "/Ob0"
         ]
       },
-      "auto_match/func_82662630.c": {
-        "status": "NonMatching",
+      "auto_match/func_82662630.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1",
           "/Og-",
           "/Ob0"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "??$_Dest_val@V?$allocator@U?$pair@$$CBIH@std@@@std@@U?$pair@$$CBIH@2@@std@@YAXAAV?$allocator@U?$pair@$$CBIH@std@@@0@PAU?$pair@$$CBIH@0@@Z": "fn_82661A88",
+          "??$addressof@U?$pair@$$CBIH@std@@@std@@YAPAU?$pair@$$CBIH@0@AAU10@@Z": "fn_8265D5A8",
+          "??0?$_Tree_iterator@V?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@@std@@QAA@PAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@1@PBV?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@1@@Z": "fn_826600B8",
+          "?_Color@?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@SAAADPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@@Z": "fn_82F95398",
+          "?_Insert@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IAA?AV?$_Tree_iterator@V?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@@2@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@1@Z": "fn_82662630",
+          "?_Left@?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@SAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@PAU342@@Z": "fn_8265D5A8",
+          "?_Lmost@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IBAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@XZ": "fn_82F91FA0",
+          "?_Lrotate@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IAAXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@@Z": "fn_82661160",
+          "?_Myval@?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@SAAAU?$pair@$$CBIH@2@PAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@@Z": "fn_82F92218",
+          "?_Parent@?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@SAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@PAU342@@Z": "fn_82F92208",
+          "?_Right@?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@SAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@PAU342@@Z": "fn_82F953B8",
+          "?_Rmost@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IBAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@XZ": "fn_82F91FD0",
+          "?_Root@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IBAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@XZ": "fn_82F92000",
+          "?_Rrotate@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IAAXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@@Z": "fn_82669980",
+          "?_Xlength_error@std@@YAXPBD@Z": "fn_82F622A8",
+          "?deallocate@?$allocator@U_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@@std@@QAAXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@I@Z": "fn_82660558",
+          "?max_size@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@QBAIXZ": "fn_82662AB8"
+        }
       },
       "auto_match/func_82662A88.c": {
         "status": "Matching",
@@ -85967,13 +85997,33 @@
           "/Ob0"
         ]
       },
-      "auto_match/func_82667E18.c": {
-        "status": "NonMatching",
+      "auto_match/func_82667E18.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1",
           "/Og-",
           "/Ob0"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "??$_Dest_val@V?$allocator@U?$pair@$$CBIH@std@@@std@@U?$pair@$$CBIH@2@@std@@YAXAAV?$allocator@U?$pair@$$CBIH@std@@@0@PAU?$pair@$$CBIH@0@@Z": "fn_826686C8",
+          "??$addressof@U?$pair@$$CBIH@std@@@std@@YAPAU?$pair@$$CBIH@0@AAU10@@Z": "fn_8265D5A8",
+          "??0?$_Tree_iterator@V?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@@std@@QAA@PAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@1@PBV?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@1@@Z": "fn_826600B8",
+          "?_Color@?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@SAAADPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@@Z": "fn_82F95398",
+          "?_Insert@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IAA?AV?$_Tree_iterator@V?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@@2@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@1@Z": "fn_82667E18",
+          "?_Left@?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@SAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@PAU342@@Z": "fn_8265D5A8",
+          "?_Lmost@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IBAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@XZ": "fn_82F91FA0",
+          "?_Lrotate@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IAAXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@@Z": "fn_82661160",
+          "?_Myval@?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@SAAAU?$pair@$$CBIH@2@PAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@@Z": "fn_82F92218",
+          "?_Parent@?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@SAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@PAU342@@Z": "fn_82F92208",
+          "?_Right@?$_Tree_val@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@SAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@PAU342@@Z": "fn_82F953B8",
+          "?_Rmost@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IBAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@XZ": "fn_82F91FD0",
+          "?_Root@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IBAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@XZ": "fn_82F92000",
+          "?_Rrotate@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@IAAXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@@Z": "fn_82669980",
+          "?_Xlength_error@std@@YAXPBD@Z": "fn_82F622A8",
+          "?deallocate@?$allocator@U_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@@std@@QAAXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@2@I@Z": "fn_82668E40",
+          "?max_size@?$_Tree@V?$_Tmap_traits@IHU?$less@I@std@@V?$allocator@U?$pair@$$CBIH@std@@@2@$0A@@std@@@std@@QBAIXZ": "fn_826682F8"
+        }
       },
       "auto_match/func_82668270.c": {
         "status": "Matching",
@@ -154293,11 +154343,15 @@
         ],
         "vc_include": true
       },
-      "auto_match/func_82894738.c": {
-        "status": "NonMatching",
+      "auto_match/func_82894738.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tmap_traits@HUValue_82894738@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUValue_82894738@@@std@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_iterator@V?$_Tree_val@V?$_Tmap_traits@HUValue_82894738@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUValue_82894738@@@std@@@3@$0A@@std@@@std@@@2@V?$_Tree_const_iterator@V?$_Tree_val@V?$_Tmap_traits@HUValue_82894738@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUValue_82894738@@@std@@@3@$0A@@std@@@std@@@2@@Z": "fn_82894738"
+        }
       },
       "auto_match/func_82894B30.c": {
         "status": "Matching",
@@ -156639,11 +156693,15 @@
           "/O2"
         ]
       },
-      "auto_match/func_828A5BF8.c": {
-        "status": "NonMatching",
+      "auto_match/func_828A5BF8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_828A5BF8@@U?$less@UElement_828A5BF8@@@std@@V?$allocator@UElement_828A5BF8@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_828A5BF8@@U?$less@UElement_828A5BF8@@@std@@V?$allocator@UElement_828A5BF8@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_828A5BF8"
+        }
       },
       "auto_match/func_828A5FF0.c": {
         "status": "Matching",
@@ -188597,9 +188655,9 @@
         }
       },
       "auto_match/func_82A734A0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O2"
         ]
       },
       "auto_match/func_82A73710.c": {
@@ -216639,7 +216697,7 @@
         }
       },
       "auto_match/func_82C3A5E8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
