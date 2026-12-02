@@ -86616,13 +86616,18 @@
           "?Get@FindHandle_8266B700@@QAAPAHXZ": "fn_82F92208"
         }
       },
-      "auto_match/func_8266B8D0.c": {
-        "status": "NonMatching",
+      "auto_match/func_8266B8D0.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1",
           "/Og-",
           "/Ob0"
-        ]
+        ],
+        "pool_aliases": {
+          "??0FindHandle_8266B700@@QAA@ABH@Z": "fn_8266C080",
+          "??1FindHandle_8266B700@@UAA@XZ": "fn_82662C98",
+          "?Get@FindHandle_8266B700@@QAAPAHXZ": "fn_82F92208"
+        }
       },
       "auto_match/func_8266BB78.c": {
         "status": "Matching",
@@ -105682,11 +105687,15 @@
           "/O1"
         ]
       },
-      "auto_match/func_827032E0.c": {
-        "status": "NonMatching",
+      "auto_match/func_827032E0.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "??0IndexRequest_826FC420@@QAA@HABUString_8268C510@@HEH@Z": "fn_826FC420",
+          "??0PackageRequest_826FC388@@QAA@HABUString_8268C510@@HEH@Z": "fn_826FC388"
+        }
       },
       "auto_match/func_827035B0.cpp": {
         "status": "Matching",
@@ -128228,7 +128237,7 @@
         ]
       },
       "auto_match/func_827ECE88.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -172707,9 +172716,10 @@
         ]
       },
       "auto_match/func_829957F0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O1",
+          "/Oi"
         ]
       },
       "auto_match/func_82995A68.c": {
@@ -174819,7 +174829,7 @@
         ]
       },
       "auto_match/func_829BEF78.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -270280,9 +270290,10 @@
         ]
       },
       "auto_match/func_82EF33F0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O1",
+          "/Oi"
         ]
       },
       "auto_match/func_82EF3718.c": {

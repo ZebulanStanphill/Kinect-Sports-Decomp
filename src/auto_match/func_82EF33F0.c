@@ -1,131 +1,143 @@
-#define CONCAT22(h,l) ((unsigned int)((((unsigned short)(h)) << 16) | ((unsigned short)(l))))
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-#define _uStack_50 ((*(unsigned __int64*)&uStack_50))
-extern unsigned int *auStack_40;
-extern int fn_82E57888();
-extern int fn_82EF2CB8();
-extern int fn_82F68CC0();
-extern unsigned int iStack_60;
-extern unsigned int iStack_64;
-extern unsigned int iStack_68;
-extern unsigned int iStack_6c;
-extern unsigned int iStack_70;
-extern unsigned int iStack_74;
-extern unsigned int iStack_78;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef struct Guid_82EF33F0 {
+    unsigned int Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+} Guid_82EF33F0;
 
+typedef struct Item_82EF33F0 {
+    unsigned short f0;
+    unsigned short f2;
+    const unsigned short *p4;
+    const unsigned short *p8;
+    unsigned short fc;
+    unsigned short padE;
+    const void *p10;
+    unsigned short f14;
+    unsigned short pad16;
+} Item_82EF33F0;
 
-unsigned __int64 fn_82EF33F0(int *param_1,int param_2,unsigned int param_3,unsigned int *param_4)
+typedef struct Writer_82EF33F0 {
+    unsigned char *cur;
+} Writer_82EF33F0;
 
+typedef struct Obj_82EF33F0 Obj_82EF33F0;
+
+typedef struct ObjVtbl_82EF33F0 {
+    void *f[5];
+    int (*GetSize)(Obj_82EF33F0 *self, unsigned __int64 *a, unsigned __int64 *b);
+} ObjVtbl_82EF33F0;
+
+struct Obj_82EF33F0 {
+    ObjVtbl_82EF33F0 *vt;
+    char pad4[8];
+    unsigned int ready;    /* 0x0c */
+    Guid_82EF33F0 guid;    /* 0x10 */
+    unsigned __int64 size; /* 0x20 */
+    char pad28[0x20];
+    Guid_82EF33F0 guid2; /* 0x48 */
+    char pool[0x20c];    /* 0x58 */
+    unsigned int count;  /* 0x264 */
+};
+
+extern long fn_82EF2CB8(char *pool, unsigned int index, Item_82EF33F0 **out);
+extern void fn_82E57888(Writer_82EF33F0 *w, const unsigned short *src, unsigned int size);
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+unsigned long _byteswap_ulong(unsigned long);
+unsigned short _byteswap_ushort(unsigned short);
+unsigned __int64 _byteswap_uint64(unsigned __int64);
+
+static __forceinline void WriteGuid(unsigned char *dst, const Guid_82EF33F0 *src)
 {
-  unsigned short uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned short *puVar4;
-  int *piVar5;
-  unsigned short *puStack_80;
-  unsigned short *puStack_7c;
-  int iStack_78;
-  int iStack_74;
-  int iStack_70;
-  int iStack_6c;
-  int iStack_68;
-  int iStack_64;
-  int iStack_60;
-  int aiStack_5c [3];
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned __int64 uStack_48;
-  unsigned __int64 auStack_40 [8];
-  
-  uVar3 = 0;
-  auStack_40[0] = 0;
-  if (param_1[3] == 0) {
-    uVar3 = 0xffffffffc00d36b6;
-  }
-  else if ((param_4 == (unsigned int *)0x0) || ((param_3 != 0 && (param_2 == 0)))) {
-    uVar3 = 0xffffffff80070057;
-  }
-  else {
-    (**(int (***)())(*param_1 + 0x14))(param_1,auStack_40,0);
-    if (auStack_40[0] < 0x100000000) {
-      *param_4 = (unsigned int)auStack_40[0];
-      if (param_3 < (unsigned int)auStack_40[0]) {
-        uVar3 = 0xffffffffc00d36b1;
-      }
-      else {
-        uStack_48 = *(unsigned __int64 *)(param_1 + 6);
-        _uStack_50 = CONCAT44((unsigned int)*(unsigned char *)((int)param_1 + 0x13) << 0x18 |
-                              (unsigned int)*(unsigned char *)((int)param_1 + 0x12) << 0x10 |
-                              (unsigned int)*(unsigned char *)((int)param_1 + 0x11) << 8 |
-                              (unsigned int)*(unsigned char *)(param_1 + 4),
-                              CONCAT22(*(unsigned short *)(param_1 + 5) << 8 | *(unsigned short *)(param_1 + 5) >> 8
-                                       ,*(unsigned short *)((int)param_1 + 0x16) << 8 |
-                                        *(unsigned short *)((int)param_1 + 0x16) >> 8));
-        fn_82F68CC0(param_2,&uStack_50,0x10);
-        uVar2 = *(unsigned __int64 *)(param_1 + 8);
-        uStack_4c = (unsigned int)uVar2;
-        uStack_50 = (unsigned int)(uVar2 >> 0x20);
-        *(unsigned __int64 *)(param_2 + 0x10) =
-             ((uVar2 & 0xff) << 0x18 |
-             (uVar2 & 0xff00) << 8 |
-             (unsigned __int64)(uStack_4c >> 8) & 0xff00 | (unsigned __int64)(uStack_4c >> 0x18)) << 0x20 |
-             ((unsigned __int64)uStack_50 & 0xff) << 0x18 |
-             ((unsigned __int64)uStack_50 & 0xff00) << 8 |
-             (unsigned __int64)(uStack_50 >> 8) & 0xff00 | (unsigned __int64)(uStack_50 >> 0x18);
-        uStack_48 = *(unsigned __int64 *)(param_1 + 0x14);
-        uStack_4c = CONCAT22(*(unsigned short *)(param_1 + 0x13) << 8 | *(unsigned short *)(param_1 + 0x13) >> 8,
-                             *(unsigned short *)((int)param_1 + 0x4e) << 8 |
-                             *(unsigned short *)((int)param_1 + 0x4e) >> 8);
-        _uStack_50 = CONCAT44((unsigned int)*(unsigned char *)((int)param_1 + 0x4b) << 0x18 |
-                              (unsigned int)*(unsigned char *)((int)param_1 + 0x4a) << 0x10 |
-                              (unsigned int)*(unsigned char *)((int)param_1 + 0x49) << 8 |
-                              (unsigned int)*(unsigned char *)(param_1 + 0x12),uStack_4c);
-        fn_82F68CC0(param_2 + 0x18,&uStack_50,0x10);
-        uVar2 = 0;
-        *(unsigned int *)(param_2 + 0x28) =
-             (unsigned int)*(unsigned char *)((int)param_1 + 0x267) << 0x18 |
-             (unsigned int)*(unsigned char *)((int)param_1 + 0x266) << 0x10 |
-             (unsigned int)*(unsigned char *)((int)param_1 + 0x265) << 8 | (unsigned int)*(unsigned char *)(param_1 + 0x99);
-        puVar4 = (unsigned short *)(param_2 + 0x2c);
-        if (param_1[0x99] != 0) {
-          piVar5 = param_1 + 0x16;
-          do {
-            fn_82EF2CB8(piVar5,uVar2,&puStack_7c);
-            *puVar4 = *puStack_7c << 8 | *puStack_7c >> 8;
-            fn_82EF2CB8(piVar5,uVar2,&iStack_78);
-            puVar4[1] = *(unsigned short *)(iStack_78 + 2) << 8 | *(unsigned short *)(iStack_78 + 2) >> 8;
-            puStack_80 = puVar4 + 2;
-            fn_82EF2CB8(piVar5,uVar2,&iStack_74);
-            fn_82EF2CB8(piVar5,uVar2,&iStack_70);
-            fn_82E57888(&puStack_80,*(unsigned int *)(iStack_70 + 4),
-                         (unsigned __int64)*(unsigned short *)(iStack_74 + 2) << 1);
-            fn_82EF2CB8(piVar5,uVar2,&iStack_6c);
-            *puStack_80 = *(unsigned short *)(iStack_6c + 0xc) << 8 | *(unsigned short *)(iStack_6c + 0xc) >> 8;
-            puStack_80 = puStack_80 + 1;
-            fn_82EF2CB8(piVar5,uVar2,&iStack_68);
-            fn_82EF2CB8(piVar5,uVar2,&iStack_64);
-            fn_82E57888(&puStack_80,*(unsigned int *)(iStack_64 + 8),
-                         (unsigned __int64)*(unsigned short *)(iStack_68 + 0xc) << 1);
-            fn_82EF2CB8(piVar5,uVar2,&iStack_60);
-            puVar4 = puStack_80 + 1;
-            *puStack_80 = *(unsigned short *)(iStack_60 + 0x14) << 8 | *(unsigned short *)(iStack_60 + 0x14) >> 8;
-            fn_82EF2CB8(piVar5,uVar2,aiStack_5c);
-            fn_82EF2CB8(piVar5,uVar2,&uStack_50);
-            uVar1 = *(unsigned short *)(aiStack_5c[0] + 0x14);
-            fn_82F68CC0(puVar4,*(unsigned int *)(uStack_50 + 0x10),(unsigned int)uVar1);
-            uVar2 = uVar2 + 1;
-            puVar4 = (unsigned short *)((unsigned int)uVar1 + (int)puVar4);
-          } while ((uVar2 & 0xffffffff) < (unsigned __int64)(unsigned int)param_1[0x99]);
-        }
-      }
-    }
-    else {
-      uVar3 = 0xffffffffc00d3a9a;
-    }
-  }
-  return uVar3;
+    Guid_82EF33F0 g;
+    g.Data1 = _byteswap_ulong(src->Data1);
+    g.Data2 = _byteswap_ushort(src->Data2);
+    g.Data3 = _byteswap_ushort(src->Data3);
+    *(unsigned __int64 *)g.Data4 = *(const unsigned __int64 *)src->Data4;
+    memcpy(dst, &g, sizeof(g));
 }
 
+static __forceinline Item_82EF33F0 *GetItem(char *pool, unsigned int index)
+{
+    Item_82EF33F0 *item;
+    fn_82EF2CB8(pool, index, &item);
+    return item;
+}
+
+int fn_82EF33F0(Obj_82EF33F0 *self, unsigned char *buf, unsigned int size, unsigned int *outSize)
+{
+    int hr;
+    unsigned __int64 total;
+    unsigned int i;
+    unsigned char *p;
+
+    hr = 0;
+    total = 0;
+    if (self->ready == 0) {
+        hr = 0xc00d36b6;
+    } else if (outSize == 0 || (size != 0 && buf == 0)) {
+        hr = 0x80070057;
+    } else {
+        self->vt->GetSize(self, &total, 0);
+        if (total >= 0x100000000ULL) {
+            hr = 0xc00d3a9a;
+        } else {
+            *outSize = (unsigned int)total;
+            if ((unsigned int)total > size) {
+                hr = 0xc00d36b1;
+            } else {
+                WriteGuid(buf, &self->guid);
+                p = buf + 0x10;
+                {
+                    unsigned __int64 t = self->size;
+                    *(unsigned __int64 *)p = _byteswap_uint64(t);
+                }
+                p += 8;
+                WriteGuid(p, &self->guid2);
+                p += 0x10;
+                *(unsigned int *)p = _byteswap_ulong(self->count);
+                p += 4;
+                for (i = 0; i < self->count; i++) {
+                    Writer_82EF33F0 w;
+                    Item_82EF33F0 *item2;
+                    Item_82EF33F0 *item3;
+                    Item_82EF33F0 *item4;
+                    Item_82EF33F0 *item5;
+                    Item_82EF33F0 *item6;
+                    Item_82EF33F0 *item8;
+                    Item_82EF33F0 *item9;
+                    unsigned char *dst;
+                    unsigned short len;
+
+                    *(unsigned short *)p = _byteswap_ushort(GetItem(self->pool, i)->f0);
+                    p += 2;
+                    *(unsigned short *)p = _byteswap_ushort(GetItem(self->pool, i)->f2);
+                    p += 2;
+                    w.cur = p;
+                    fn_82EF2CB8(self->pool, i, &item2);
+                    fn_82EF2CB8(self->pool, i, &item3);
+                    fn_82E57888(&w, item3->p4, (unsigned int)item2->f2 * 2);
+                    fn_82EF2CB8(self->pool, i, &item4);
+                    dst = w.cur;
+                    w.cur = dst + 2;
+                    *(unsigned short *)dst = _byteswap_ushort(item4->fc);
+                    fn_82EF2CB8(self->pool, i, &item5);
+                    fn_82EF2CB8(self->pool, i, &item6);
+                    fn_82E57888(&w, item6->p8, (unsigned int)item5->fc * 2);
+                    {
+                        unsigned short v = GetItem(self->pool, i)->f14;
+                        unsigned char *q = w.cur;
+                        p = q + 2;
+                        *(unsigned short *)q = _byteswap_ushort(v);
+                    }
+                    fn_82EF2CB8(self->pool, i, &item8);
+                    fn_82EF2CB8(self->pool, i, &item9);
+                    len = item8->f14;
+                    memcpy(p, item9->p10, len);
+                    p += len;
+                }
+            }
+        }
+    }
+    return hr;
+}

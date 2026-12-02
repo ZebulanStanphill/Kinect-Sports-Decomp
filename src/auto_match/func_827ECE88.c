@@ -1,156 +1,117 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_b0;
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_d0;
-extern unsigned int *auStack_e0;
-extern unsigned int *auStack_f0;
-extern int fn_827ECAB8();
-extern int fn_8280A5D8();
-extern int fn_82810208();
-extern int fn_82810240();
-extern int fn_82810280();
-extern int fn_828102A8();
-extern int fn_828102D0();
-extern int fn_82810308();
-extern int fn_82810328();
-extern int fn_82810360();
-extern int fn_82810558();
-extern int fn_82810590();
-extern int fn_82F6A538();
-extern int fn_82F6A584();
-extern unsigned int lbl_8201DCB8;
-extern unsigned int lbl_821AAD20;
+typedef struct Vec3_827ECE88 {
+    float x;
+    float y;
+    float z;
+} Vec3_827ECE88;
 
+extern void fn_82810208(const Vec3_827ECE88 *a, const Vec3_827ECE88 *b, Vec3_827ECE88 *out);
+extern void fn_82810240(const Vec3_827ECE88 *a, const Vec3_827ECE88 *b, Vec3_827ECE88 *out);
+extern float fn_82810280(const Vec3_827ECE88 *a, const Vec3_827ECE88 *b);
+extern void fn_828102A8(const Vec3_827ECE88 *a, Vec3_827ECE88 *out, float scale);
+extern float fn_828102D0(const Vec3_827ECE88 *a, const Vec3_827ECE88 *b);
+extern float fn_82810308(const Vec3_827ECE88 *a);
+extern void fn_82810328(const Vec3_827ECE88 *a, const Vec3_827ECE88 *b, Vec3_827ECE88 *out);
+extern void fn_82810360(const Vec3_827ECE88 *src, Vec3_827ECE88 *dst);
+extern void fn_82810558(const Vec3_827ECE88 *a, const Vec3_827ECE88 *b, float scale, Vec3_827ECE88 *out);
+extern void fn_82810590(const Vec3_827ECE88 *a, const Vec3_827ECE88 *b, float scale, Vec3_827ECE88 *out);
+extern float fn_8280A5D8(float value);
+extern int fn_827ECAB8(const Vec3_827ECE88 *first, const Vec3_827ECE88 *second, const Vec3_827ECE88 *third,
+                       const Vec3_827ECE88 *normal);
 
-void fn_827ECE88(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6)
-
+int fn_827ECE88(const Vec3_827ECE88 *center, float radius, const Vec3_827ECE88 *v0, const Vec3_827ECE88 *v1,
+                const Vec3_827ECE88 *v2, Vec3_827ECE88 *out)
 {
-  bool bVar1;
-  bool bVar2;
-  unsigned __int64 uVar3;
-  unsigned char *puVar4;
-  int iVar5;
-  double extraout_f1;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  unsigned char auStack_f0 [16];
-  unsigned char auStack_e0 [16];
-  unsigned char auStack_d0 [16];
-  unsigned char auStack_c0 [16];
-  unsigned char auStack_b0 [16];
-  unsigned char auStack_a0 [16];
-  unsigned char auStack_90 [144];
-  
-  uVar3 = fn_82F6A538();
-  bVar2 = true;
-  bVar1 = true;
-  dVar7 = extraout_f1;
-  fn_82810328(param_4,param_3,auStack_e0);
-  fn_82810328(param_5,param_3,auStack_d0);
-  fn_82810328(uVar3,param_3,auStack_f0);
-  fn_82810240(auStack_e0,auStack_d0,auStack_a0);
-  dVar6 = (double)fn_82810280(auStack_a0,auStack_f0);
-  dVar14 = (double)(float)(dVar7 * dVar7);
-  dVar7 = (double)fn_82810308(auStack_a0);
-  if ((dVar7 < (double)lbl_8201DCB8) || ((float)(dVar7 * dVar14) < (float)(dVar6 * dVar6))) {
-LAB_827ed1d8:
-    uVar3 = 0;
-    goto LAB_827ed1dc;
-  }
-  dVar8 = (double)fn_82810308(auStack_f0);
-  uVar3 = param_3;
-  if (dVar14 < dVar8) {
-    dVar8 = (double)fn_82810280(auStack_f0,auStack_e0);
-    dVar9 = (double)fn_82810308(auStack_e0);
-    dVar13 = (double)lbl_821AAD20;
-    if (dVar9 <= dVar8) {
-      bVar2 = false;
-      dVar10 = (double)fn_828102D0(auStack_e0,auStack_f0);
-      uVar3 = param_4;
-      if (dVar14 < dVar10) goto LAB_827ed010;
-      goto LAB_827ecf50;
-    }
-    if (dVar8 <= dVar13) {
-LAB_827ed010:
-      dVar10 = (double)fn_82810280(auStack_f0,auStack_d0);
-      dVar11 = (double)fn_82810308(auStack_d0);
-      uVar3 = param_5;
-      if (dVar11 <= dVar10) {
-        bVar1 = false;
-        dVar11 = (double)fn_828102D0(auStack_d0,auStack_f0);
-        if (dVar11 <= dVar14) goto LAB_827ecf50;
-      }
-      else if (dVar13 < dVar10) {
-        fn_828102A8(dVar11,auStack_f0,auStack_b0);
-        fn_82810590(dVar10,auStack_d0,auStack_b0);
-        dVar12 = (double)fn_82810308(auStack_c0);
-        if (dVar12 <= (double)(float)((double)(float)(dVar11 * dVar11) * dVar14)) {
-          dVar7 = (double)fn_8280A5D8(dVar11);
-          dVar7 = dVar7 * dVar10;
-          puVar4 = auStack_d0;
-          goto LAB_827ed004;
-        }
-      }
-      fn_82810328(auStack_d0,auStack_e0,auStack_90);
-      dVar11 = (double)fn_82810308(auStack_90);
-      dVar12 = (double)fn_82810280(auStack_e0,auStack_d0);
-      dVar8 = (double)(float)((double)(float)((double)(float)(dVar10 - dVar8) + dVar9) - dVar12);
-      if (dVar8 < dVar11) {
-        if (dVar13 <= dVar8) {
-          fn_82810328(auStack_f0,auStack_e0,auStack_b0);
-          fn_828102A8(dVar11,auStack_b0,auStack_b0);
-          fn_82810590(dVar8,auStack_90,auStack_b0);
-          dVar9 = (double)fn_82810308(auStack_c0);
-          if (dVar9 <= (double)(float)((double)(float)(dVar11 * dVar11) * dVar14)) {
-            dVar7 = (double)fn_8280A5D8(dVar11);
-            dVar7 = dVar7 * dVar8;
-            puVar4 = auStack_90;
-            param_3 = param_4;
-            goto LAB_827ed004;
-          }
-        }
-        else if ((bVar2) &&
-                (dVar8 = (double)fn_828102D0(auStack_e0,auStack_f0), uVar3 = param_4,
-                dVar8 <= dVar14)) goto LAB_827ecf50;
-      }
-      else if ((bVar1) && (dVar8 = (double)fn_828102D0(auStack_d0,auStack_f0), dVar8 <= dVar14))
-      goto LAB_827ecf50;
-      fn_82810558(-(double)(float)(dVar6 / dVar7),auStack_a0,auStack_f0);
-      iVar5 = fn_827ECAB8(auStack_c0,auStack_e0,auStack_d0,auStack_a0);
-      if (iVar5 == 0) goto LAB_827ed1d8;
-      fn_82810208(auStack_c0,param_3,param_6);
-    }
-    else {
-      fn_828102A8(dVar9,auStack_f0,auStack_b0);
-      fn_82810590(dVar8,auStack_e0,auStack_b0);
-      dVar10 = (double)fn_82810308(auStack_c0);
-      if ((double)(float)((double)(float)(dVar9 * dVar9) * dVar14) < dVar10) goto LAB_827ed010;
-      dVar7 = (double)fn_8280A5D8(dVar9);
-      dVar7 = dVar7 * dVar8;
-      puVar4 = auStack_e0;
-LAB_827ed004:
-      fn_82810558((double)(float)dVar7,puVar4,param_3);
-    }
-  }
-  else {
-LAB_827ecf50:
-    fn_82810360(uVar3,param_6);
-  }
-  uVar3 = 1;
-LAB_827ed1dc:
-  fn_82F6A584(uVar3);
-  return;
-}
+    Vec3_827ECE88 d;
+    Vec3_827ECE88 e0;
+    Vec3_827ECE88 e1;
+    Vec3_827ECE88 tmp80;
+    Vec3_827ECE88 tmp90;
+    Vec3_827ECE88 normal;
+    Vec3_827ECE88 e2;
+    int checkV1 = 1;
+    int checkV2 = 1;
+    float rSq;
+    float distToPlane;
+    float normalLenSq;
+    float dot0;
+    float lenSq0;
+    float dot1;
+    float lenSq1;
+    float dot2;
+    float lenSq2;
 
+    fn_82810328(v1, v0, &e0);
+    fn_82810328(v2, v0, &e1);
+    fn_82810328(center, v0, &d);
+    fn_82810240(&e0, &e1, &normal);
+    distToPlane = fn_82810280(&normal, &d);
+    rSq = radius * radius;
+    normalLenSq = fn_82810308(&normal);
+    if (normalLenSq < 1e-5f || distToPlane * distToPlane > normalLenSq * rSq) {
+        return 0;
+    }
+    if (fn_82810308(&d) <= rSq) {
+        fn_82810360(v0, out);
+        return 1;
+    }
+    dot0 = fn_82810280(&d, &e0);
+    lenSq0 = fn_82810308(&e0);
+    if (dot0 >= lenSq0) {
+        checkV1 = 0;
+        if (fn_828102D0(&e0, &d) <= rSq) {
+            fn_82810360(v1, out);
+            return 1;
+        }
+    } else if (dot0 > 0.0f) {
+        fn_828102A8(&d, &tmp90, lenSq0);
+        fn_82810590(&e0, &tmp90, dot0, &tmp80);
+        if (fn_82810308(&tmp80) <= lenSq0 * lenSq0 * rSq) {
+            fn_82810558(&e0, v0, fn_8280A5D8(lenSq0) * dot0, out);
+            return 1;
+        }
+    }
+    dot1 = fn_82810280(&d, &e1);
+    lenSq1 = fn_82810308(&e1);
+    if (dot1 >= lenSq1) {
+        checkV2 = 0;
+        if (fn_828102D0(&e1, &d) <= rSq) {
+            fn_82810360(v2, out);
+            return 1;
+        }
+    } else if (dot1 > 0.0f) {
+        fn_828102A8(&d, &tmp90, lenSq1);
+        fn_82810590(&e1, &tmp90, dot1, &tmp80);
+        if (fn_82810308(&tmp80) <= lenSq1 * lenSq1 * rSq) {
+            fn_82810558(&e1, v0, fn_8280A5D8(lenSq1) * dot1, out);
+            return 1;
+        }
+    }
+    fn_82810328(&e1, &e0, &e2);
+    lenSq2 = fn_82810308(&e2);
+    dot2 = (dot1 - dot0) + lenSq0 - fn_82810280(&e0, &e1);
+    if (dot2 >= lenSq2) {
+        if (checkV2 && fn_828102D0(&e1, &d) <= rSq) {
+            fn_82810360(v2, out);
+            return 1;
+        }
+    } else if (dot2 < 0.0f) {
+        if (checkV1 && fn_828102D0(&e0, &d) <= rSq) {
+            fn_82810360(v1, out);
+            return 1;
+        }
+    } else {
+        fn_82810328(&d, &e0, &tmp90);
+        fn_828102A8(&tmp90, &tmp90, lenSq2);
+        fn_82810590(&e2, &tmp90, dot2, &tmp80);
+        if (fn_82810308(&tmp80) <= lenSq2 * lenSq2 * rSq) {
+            fn_82810558(&e2, v1, fn_8280A5D8(lenSq2) * dot2, out);
+            return 1;
+        }
+    }
+    fn_82810558(&normal, &d, -(distToPlane / normalLenSq), &tmp80);
+    if (!fn_827ECAB8(&tmp80, &e0, &e1, &normal)) {
+        return 0;
+    }
+    fn_82810208(&tmp80, v0, out);
+    return 1;
+}
