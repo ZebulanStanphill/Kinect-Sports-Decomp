@@ -1,157 +1,157 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82975B00();
-extern unsigned int uStack_a8;
+typedef struct Compiler_82960678 Compiler_82960678;
 
+typedef struct CompilerVtbl_82960678 {
+    char pad0[0x70];
+    unsigned int (*getType)(Compiler_82960678 *self, unsigned int token);   /* 0x70 */
+    unsigned int (*getNumber)(Compiler_82960678 *self, unsigned int token); /* 0x74 */
+} CompilerVtbl_82960678;
 
-unsigned __int64 fn_82960678(int *param_1)
+typedef struct Decl_82960678 {
+    int unknown0;
+    unsigned int flags; /* 0x4 */
+} Decl_82960678;
 
+typedef struct Instr_82960678 {
+    int unknown0;
+    int decl; /* 0x04 */
+    char pad8[0x8];
+    unsigned int component; /* 0x10 */
+    char pad14[0x4c];
+    int location; /* 0x60 */
+    char pad64[0x8];
+    unsigned int token; /* 0x6c */
+} Instr_82960678;
+
+struct Compiler_82960678 {
+    CompilerVtbl_82960678 *vt; /* 0x000 */
+    int unknown4;
+    unsigned int instrCount; /* 0x008 */
+    int unknownC;
+    Decl_82960678 **decls;   /* 0x010 */
+    Instr_82960678 **instrs; /* 0x014 */
+    char pad18[0x58];
+    unsigned int flags; /* 0x070 */
+    char pad74[0xe8];
+    int skip; /* 0x15c */
+};
+
+void *memset(void *dest, int value, unsigned int size);
+extern void fn_82975B00(Compiler_82960678 *self, int location, int error, const char *format, ...);
+
+int fn_82960678(Compiler_82960678 *o)
 {
-  unsigned char bVar1;
-  bool bVar2;
-  bool bVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  int *piVar9;
-  unsigned __int64 *puVar10;
-  int iVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  int iVar14;
-  __int64 lVar15;
-  int aiStack_b0 [2];
-  unsigned __int64 uStack_a8;
-  int aiStack_a0 [40];
-  
-  if (param_1[0x57] != 0) {
-    return 0;
-  }
-  bVar1 = 0;
-  if ((param_1[0x1c] & 0x1000000U) == 0) {
-    puVar10 = &uStack_a8;
-    bVar2 = false;
-    lVar15 = 8;
-    do {
-      puVar10 = puVar10 + 1;
-      *puVar10 = 0;
-      lVar15 = lVar15 + -1;
-    } while (lVar15 != 0);
-    uVar13 = 0;
-    aiStack_b0[0] = 0;
-    aiStack_b0[1] = 0;
-    uStack_a8 = 0;
-    if (param_1[2] != 0) {
-      iVar14 = 0;
-      do {
-        iVar11 = *(int *)(param_1[5] + iVar14);
-        if ((*(unsigned int *)(*(int *)(*(int *)(iVar11 + 4) * 4 + param_1[4]) + 4) & 0x20) != 0) {
-          iVar4 = (**(int (***)())(*param_1 + 0x70))(param_1,*(unsigned int *)(iVar11 + 0x6c));
-          uVar6 = (**(int (***)())(*param_1 + 0x74))(param_1,*(unsigned int *)(iVar11 + 0x6c));
-          if (iVar4 == 0xb) {
-            if (uVar6 < 4) {
-              iVar4 = *(int *)(iVar11 + 0x10);
-              aiStack_b0[uVar6] = *(int *)(iVar11 + 0x60);
-              aiStack_a0[iVar4 + uVar6 * 4] = 1;
-            }
-          }
-          else if ((((iVar4 == 0xd) && (uVar6 == 0)) && (*(int *)(iVar11 + 0x10) != 0)) && (!bVar2))
-          {
-            fn_82975B00(param_1,*(unsigned int *)(iVar11 + 0x60),0x11b0,0xffffffff82038698);
-            bVar2 = true;
-            bVar1 = 1;
-          }
-        }
-        uVar13 = uVar13 + 1;
-        iVar14 = iVar14 + 4;
-      } while (uVar13 < (unsigned int)param_1[2]);
-    }
-    bVar3 = false;
-    bVar2 = true;
-    uVar13 = 0;
-    do {
-      iVar14 = 0;
-      iVar11 = 0;
-      lVar15 = 4;
-      do {
-        iVar4 = uVar13 * 4 + iVar11;
-        iVar11 = iVar11 + 1;
-        iVar14 = (unsigned int)(aiStack_a0[iVar4] != 0) + iVar14;
-        lVar15 = lVar15 + -1;
-      } while (lVar15 != 0);
-      if (iVar14 == 0) {
-        if (uVar13 == 0) {
-          fn_82975B00(param_1,aiStack_b0[0],0x11b2,0xffffffff82038630);
-          bVar1 = 1;
-        }
-        bVar3 = true;
-      }
-      else {
-        if (iVar14 != 4) {
-          fn_82975B00(param_1,aiStack_b0[uVar13],0x11b1,0xffffffff82038670,uVar13);
-          bVar1 = 1;
-        }
-        if (bVar3) {
-          bVar2 = false;
-        }
-      }
-      uVar13 = uVar13 + 1;
-    } while (uVar13 < 4);
-    if (bVar2) goto LAB_829609d8;
-    uVar7 = 0x11ba;
-    uVar8 = 0xffffffff820385f4;
-    uVar12 = 0;
-  }
-  else {
-    bVar2 = false;
-    uVar12 = 0;
-    uVar13 = 0;
-    aiStack_b0[0] = 0;
-    aiStack_b0[1] = 0;
-    uStack_a8 = 0;
-    if (param_1[2] != 0) {
-      iVar14 = 0;
-      do {
-        iVar11 = *(int *)(param_1[5] + iVar14);
-        if ((*(unsigned int *)(*(int *)(*(int *)(iVar11 + 4) * 4 + param_1[4]) + 4) & 0x20) != 0) {
-          iVar4 = (**(int (***)())(*param_1 + 0x70))(param_1,*(unsigned int *)(iVar11 + 0x6c));
-          iVar5 = (**(int (***)())(*param_1 + 0x74))(param_1,*(unsigned int *)(iVar11 + 0x6c));
-          if (iVar4 == 1) {
-            if (iVar5 == 0) {
-              uVar12 = *(unsigned int *)(iVar11 + 0x60);
-              aiStack_b0[*(int *)(iVar11 + 0x10)] = 1;
-            }
-          }
-          else if (((iVar4 == 5) && (iVar5 == 0)) && ((*(int *)(iVar11 + 0x10) != 0 && (!bVar2)))) {
-            fn_82975B00(param_1,*(unsigned int *)(iVar11 + 0x60),0x11bc,0xffffffff820386f4);
-            bVar2 = true;
-            bVar1 = 1;
-          }
-        }
-        uVar13 = uVar13 + 1;
-        iVar14 = iVar14 + 4;
-      } while (uVar13 < (unsigned int)param_1[2]);
-    }
-    iVar14 = 0;
-    piVar9 = aiStack_b0;
-    lVar15 = 4;
-    do {
-      if (*piVar9 != 0) {
-        iVar14 = iVar14 + 1;
-      }
-      piVar9 = piVar9 + 1;
-      lVar15 = lVar15 + -1;
-    } while (lVar15 != 0);
-    if (iVar14 == 4) goto LAB_829609d8;
-    uVar7 = 0x11bd;
-    uVar8 = 0xffffffff820386b0;
-  }
-  fn_82975B00(param_1,uVar12,uVar7,uVar8);
-  bVar1 = 1;
-LAB_829609d8:
-  return -(unsigned __int64)bVar1 & 0xffffffff80004005;
-}
+    Compiler_82960678 *self = o;
+    int failed;
 
+    if (self->skip != 0) {
+        return 0;
+    }
+
+    failed = 0;
+    if (self->flags & 0x1000000) {
+        int psizeReported = 0;
+        int written[4];
+        int location = 0;
+        unsigned int i;
+        unsigned int count;
+
+        memset(written, 0, sizeof(written));
+        for (i = 0; i < self->instrCount; i++) {
+            Instr_82960678 *instr = self->instrs[i];
+            if (self->decls[instr->decl]->flags & 0x20) {
+                unsigned int type = self->vt->getType(self, instr->token);
+                unsigned int number = self->vt->getNumber(self, instr->token);
+                switch (type) {
+                case 1:
+                    if (number == 0) {
+                        location = instr->location;
+                        written[instr->component] = 1;
+                    }
+                    break;
+                case 5:
+                    if (number == 0 && instr->component > 0 && !psizeReported) {
+                        fn_82975B00(self, instr->location, 0x11bc, "PSIZE must be a scalar");
+                        psizeReported = 1;
+                        failed = 1;
+                    }
+                    break;
+                }
+            }
+        }
+        count = 0;
+        for (i = 0; i < 4; i++) {
+            if (written[i] != 0) {
+                count++;
+            }
+        }
+        if (count != 4) {
+            fn_82975B00(self, location, 0x11bd,
+                        "vertex shader must minimally write all four components of POSITION");
+            failed = 1;
+        }
+    } else {
+        int depthReported = 0;
+        int written[4][4];
+        int locations[4];
+        unsigned int i;
+        int gap;
+        int contiguous;
+
+        memset(written, 0, sizeof(written));
+        memset(locations, 0, sizeof(locations));
+        for (i = 0; i < self->instrCount; i++) {
+            Instr_82960678 *instr = self->instrs[i];
+            if (self->decls[instr->decl]->flags & 0x20) {
+                unsigned int type = self->vt->getType(self, instr->token);
+                unsigned int number = self->vt->getNumber(self, instr->token);
+                switch (type) {
+                case 0xb:
+                    if (number < 4) {
+                        written[number][instr->component] = 1;
+                        locations[number] = instr->location;
+                    }
+                    break;
+                case 0xd:
+                    if (number == 0 && instr->component != 0 && !depthReported) {
+                        fn_82975B00(self, instr->location, 0x11b0, "DEPTH must be a scalar");
+                        depthReported = 1;
+                        failed = 1;
+                    }
+                    break;
+                }
+            }
+        }
+
+        gap = 0;
+        contiguous = 1;
+        for (i = 0; i < 4; i++) {
+            unsigned int count = 0;
+            unsigned int j;
+            for (j = 0; j < 4; j++) {
+                count += written[i][j] != 0;
+            }
+            if (count == 0 && i == 0) {
+                fn_82975B00(self, locations[0], 0x11b2,
+                            "pixel shader must minimally write all four components of COLOR0");
+                failed = 1;
+            }
+            if (count != 0) {
+                if (count != 4) {
+                    fn_82975B00(self, locations[i], 0x11b1, "COLOR%d must be a four-component vector", i);
+                    failed = 1;
+                }
+                if (gap) {
+                    contiguous = 0;
+                }
+            } else {
+                gap = 1;
+            }
+        }
+        if (!contiguous) {
+            fn_82975B00(self, 0, 0x11ba, "COLOR outputs must be contiguous from COLOR0 to COLORn");
+            failed = 1;
+        }
+    }
+
+    return failed ? 0x80004005 : 0;
+}

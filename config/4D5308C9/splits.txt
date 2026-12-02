@@ -53861,7 +53861,7 @@ auto_match/func_826642E0.cpp:
 	.pdata      start:0x821F3E98 end:0x821F3EA0
 	.text       start:0x826642E0 end:0x82664514
 
-auto_match/func_82664518.c:
+auto_match/func_82664518.cpp:
 	.pdata      start:0x821F3EA0 end:0x821F3EA8
 	.text       start:0x82664518 end:0x82664888
 
