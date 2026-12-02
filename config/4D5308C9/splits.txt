@@ -87580,7 +87580,7 @@ auto_match/func_82833188.c:
 	.pdata      start:0x82201738 end:0x82201740
 	.text       start:0x82833188 end:0x82833330
 
-auto_match/func_82833330.c:
+auto_match/func_82833330.cpp:
 	.pdata      start:0x82201740 end:0x82201748
 	.text       start:0x82833330 end:0x828335CC
 
@@ -91637,7 +91637,7 @@ auto_match/func_8286B778.c:
 	.pdata      start:0x82202AD8 end:0x82202AE0
 	.text       start:0x8286B778 end:0x8286B7E0
 
-auto_match/func_8286B7E0.c:
+auto_match/func_8286B7E0.cpp:
 	.pdata      start:0x82202AE0 end:0x82202AE8
 	.text       start:0x8286B7E0 end:0x8286BAEC
 
