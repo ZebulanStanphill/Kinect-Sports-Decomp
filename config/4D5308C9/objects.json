@@ -36641,10 +36641,13 @@
           "/O1"
         ]
       },
-      "auto_match/func_823B7228.c": {
-        "status": "NonMatching",
+      "auto_match/func_823B7228.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
+        ],
+        "ltcg_units": [
+          "auto_match/func_82381BC0.c"
         ]
       },
       "auto_match/func_823B7660.c": {
@@ -128318,7 +128321,7 @@
         ]
       },
       "auto_match/func_827EBE60.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -174665,10 +174668,11 @@
         ]
       },
       "auto_match/func_829B7138.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O2"
+        ],
+        "vc_include": true
       },
       "auto_match/func_829B7480.c": {
         "status": "Matching",
@@ -203794,7 +203798,7 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/cfg/func_82BA3180.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -270720,9 +270724,10 @@
         ]
       },
       "auto_match/func_82EF3E60.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O1",
+          "/Oi"
         ]
       },
       "auto_match/func_82EF41B8.c": {

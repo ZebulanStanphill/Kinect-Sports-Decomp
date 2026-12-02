@@ -22759,7 +22759,7 @@ auto_match/func_823B7080.c:
 	.pdata      start:0x821E6BC8 end:0x821E6BD0
 	.text       start:0x823B7080 end:0x823B7224
 
-auto_match/func_823B7228.c:
+auto_match/func_823B7228.cpp:
 	.pdata      start:0x821E6BD0 end:0x821E6BD8
 	.text       start:0x823B7228 end:0x823B765C
 

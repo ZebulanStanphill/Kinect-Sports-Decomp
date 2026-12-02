@@ -1,155 +1,130 @@
-#define CONCAT22(h,l) ((unsigned int)((((unsigned short)(h)) << 16) | ((unsigned short)(l))))
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_30;
-extern int fn_82936290();
-extern int fn_82F68CC0();
-extern unsigned int uStack_38;
-extern unsigned int uStack_40;
+typedef struct Guid_82EF3E60 {
+    unsigned int Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+} Guid_82EF3E60;
 
+typedef struct Obj_82EF3E60 Obj_82EF3E60;
 
-unsigned __int64 fn_82EF3E60(int *param_1,int param_2,unsigned int param_3,unsigned int *param_4)
+typedef struct ObjVtbl_82EF3E60 {
+    void *f[5];
+    int (*GetSize)(Obj_82EF3E60 *self, unsigned __int64 *a, unsigned __int64 *b);
+} ObjVtbl_82EF3E60;
 
+struct Obj_82EF3E60 {
+    ObjVtbl_82EF3E60 *vt; /* 0x00 */
+    char pad4[8];
+    unsigned int ready;         /* 0x0c */
+    Guid_82EF3E60 guid;         /* 0x10 */
+    unsigned __int64 totalSize; /* 0x20 */
+    char pad28[0x20];
+    const char *name;      /* 0x48 */
+    const char *value;     /* 0x4c */
+    void *data;            /* 0x50 */
+    unsigned int dataSize; /* 0x54 */
+    const char *text;      /* 0x58 */
+};
+
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern unsigned int strlen(const char *s);
+extern int fn_82936290(char *dst, unsigned int cap, const char *src);
+unsigned long _byteswap_ulong(unsigned long);
+unsigned short _byteswap_ushort(unsigned short);
+unsigned __int64 _byteswap_uint64(unsigned __int64);
+
+static __forceinline void WriteGuid(unsigned char *dst, const Guid_82EF3E60 *src)
 {
-  char cVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  char *pcVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  char *pcVar7;
-  unsigned int *puVar8;
-  unsigned __int64 uStack_40;
-  unsigned __int64 uStack_38;
-  unsigned __int64 auStack_30 [6];
-  
-  if (param_1[3] == 0) {
-    return 0xffffffffc00d36b6;
-  }
-  if ((param_4 == (unsigned int *)0x0) || ((param_3 != 0 && (param_2 == 0)))) {
-LAB_82ef41a4:
-    uVar2 = 0xffffffff80070057;
-  }
-  else {
-    (**(int (***)())(*param_1 + 0x14))(param_1,auStack_30,0);
-    if (0xffffffff < auStack_30[0]) {
-      return 0xffffffffc00d3a9a;
-    }
-    *param_4 = (unsigned int)auStack_30[0];
-    if (param_3 < (unsigned int)auStack_30[0]) {
-      return 0xffffffffc00d36b1;
-    }
-    uStack_38 = *(unsigned __int64 *)(param_1 + 6);
-    uStack_40 = CONCAT44((unsigned int)*(unsigned char *)((int)param_1 + 0x13) << 0x18 |
-                         (unsigned int)*(unsigned char *)((int)param_1 + 0x12) << 0x10 |
-                         (unsigned int)*(unsigned char *)((int)param_1 + 0x11) << 8 | (unsigned int)*(unsigned char *)(param_1 + 4),
-                         CONCAT22(*(unsigned short *)(param_1 + 5) << 8 | *(unsigned short *)(param_1 + 5) >> 8,
-                                  *(unsigned short *)((int)param_1 + 0x16) << 8 |
-                                  *(unsigned short *)((int)param_1 + 0x16) >> 8));
-    fn_82F68CC0(param_2,&uStack_40,0x10);
-    uVar3 = *(unsigned __int64 *)(param_1 + 8);
-    uStack_40 = ((((unsigned __int64)(uStack_40)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)((unsigned int)uVar3)) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-    uStack_40 = ((((unsigned __int64)(uStack_40)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((unsigned int)(uVar3 >> 0x20))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-    *(unsigned __int64 *)(param_2 + 0x10) =
-         ((uVar3 & 0xff) << 0x18 |
-         (uVar3 & 0xff00) << 8 |
-         (unsigned __int64)((((unsigned __int64)(uStack_40) >> 32) & 0xFFFFFFFF) >> 8) & 0xff00 | (unsigned __int64)((((unsigned __int64)(uStack_40) >> 32) & 0xFFFFFFFF) >> 0x18)) << 0x20
-         | ((unsigned __int64)(((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF) & 0xff) << 0x18 |
-           ((unsigned __int64)(((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF) & 0xff00) << 8 |
-           (unsigned __int64)((((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF) >> 8) & 0xff00 | (unsigned __int64)((((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF) >> 0x18);
-    *(unsigned int *)(param_2 + 0x18) =
-         (unsigned int)*(unsigned char *)((int)param_1 + 0x57) << 0x18 | (unsigned int)*(unsigned char *)((int)param_1 + 0x56) << 0x10
-         | (unsigned int)*(unsigned char *)((int)param_1 + 0x55) << 8 | (unsigned int)*(unsigned char *)(param_1 + 0x15);
-    puVar8 = (unsigned int *)(param_2 + 0x1c);
-    uStack_40 = uVar3;
-    if (param_1[0x15] != 0) {
-      fn_82F68CC0(puVar8,param_1[0x14]);
-      puVar8 = (unsigned int *)(param_1[0x15] + (int)puVar8);
-    }
-    pcVar7 = (char *)param_1[0x12];
-    pcVar4 = pcVar7;
-    if (pcVar7 == (char *)0x0) {
-      puVar6 = puVar8 + 1;
-      *puVar8 = 0;
-    }
-    else {
-      do {
-        cVar1 = *pcVar4;
-        pcVar4 = pcVar4 + 1;
-      } while (cVar1 != '\0');
-      uVar5 = (int)pcVar4 - (int)pcVar7;
-      *puVar8 = uVar5 * 0x1000000 | (uVar5 & 0xff00) << 8 | uVar5 >> 8 & 0xff00 | uVar5 >> 0x18;
-      pcVar7 = (char *)param_1[0x12];
-      do {
-        cVar1 = *pcVar7;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 != '\0');
-      if (0x7fffffff < (unsigned int)((int)pcVar7 - param_1[0x12])) goto LAB_82ef41a4;
-      uVar2 = fn_82936290(puVar8 + 1);
-      if ((int)uVar2 < 0) {
-        return uVar2;
-      }
-      pcVar7 = (char *)param_1[0x12];
-      do {
-        cVar1 = *pcVar7;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 != '\0');
-      puVar6 = (unsigned int *)(((int)pcVar7 - param_1[0x12]) + (int)(puVar8 + 1));
-    }
-    pcVar7 = (char *)param_1[0x13];
-    pcVar4 = pcVar7;
-    if (pcVar7 == (char *)0x0) {
-      puVar8 = puVar6 + 1;
-      *puVar6 = 0;
-    }
-    else {
-      do {
-        cVar1 = *pcVar4;
-        pcVar4 = pcVar4 + 1;
-      } while (cVar1 != '\0');
-      uVar5 = (int)pcVar4 - (int)pcVar7;
-      *puVar6 = uVar5 * 0x1000000 | (uVar5 & 0xff00) << 8 | uVar5 >> 8 & 0xff00 | uVar5 >> 0x18;
-      pcVar7 = (char *)param_1[0x13];
-      do {
-        cVar1 = *pcVar7;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 != '\0');
-      if (0x7fffffff < (unsigned int)((int)pcVar7 - param_1[0x13])) goto LAB_82ef41a4;
-      uVar2 = fn_82936290(puVar6 + 1);
-      if ((int)uVar2 < 0) {
-        return uVar2;
-      }
-      pcVar7 = (char *)param_1[0x13];
-      do {
-        cVar1 = *pcVar7;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 != '\0');
-      puVar8 = (unsigned int *)(((int)pcVar7 - param_1[0x13]) + (int)(puVar6 + 1));
-    }
-    pcVar7 = (char *)param_1[0x16];
-    pcVar4 = pcVar7;
-    if (pcVar7 == (char *)0x0) {
-      *puVar8 = 0;
-    }
-    else {
-      do {
-        cVar1 = *pcVar4;
-        pcVar4 = pcVar4 + 1;
-      } while (cVar1 != '\0');
-      uVar5 = (int)pcVar4 - (int)pcVar7;
-      *puVar8 = uVar5 * 0x1000000 | (uVar5 & 0xff00) << 8 | uVar5 >> 8 & 0xff00 | uVar5 >> 0x18;
-      pcVar7 = (char *)param_1[0x16];
-      do {
-        cVar1 = *pcVar7;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 != '\0');
-      if (0x7fffffff < (unsigned int)((int)pcVar7 - param_1[0x16])) goto LAB_82ef41a4;
-      uVar2 = fn_82936290(puVar8 + 1);
-      if ((int)uVar2 < 0) {
-        return uVar2;
-      }
-    }
-    uVar2 = 0;
-  }
-  return uVar2;
+    Guid_82EF3E60 g;
+    g.Data1 = _byteswap_ulong(src->Data1);
+    g.Data2 = _byteswap_ushort(src->Data2);
+    g.Data3 = _byteswap_ushort(src->Data3);
+    memcpy(g.Data4, src->Data4, 8);
+    memcpy(dst, &g, 0x10);
 }
 
+static __forceinline int CopyString(char *dst, unsigned int cap, const char *src)
+{
+    if (cap > 0x7fffffff) {
+        return 0x80070057;
+    }
+    return fn_82936290(dst, cap, src);
+}
+
+int fn_82EF3E60(Obj_82EF3E60 *o, unsigned char *buf, unsigned int size, unsigned int *outSize)
+{
+    Obj_82EF3E60 *self = o;
+    unsigned __int64 total;
+    unsigned char *p;
+    int hr;
+
+    if (self->ready == 0) {
+        return 0xc00d36b6;
+    }
+    if (outSize == 0 || (size != 0 && buf == 0)) {
+        return 0x80070057;
+    }
+    self->vt->GetSize(self, &total, 0);
+    if (total >= 0x100000000ULL) {
+        return 0xc00d3a9a;
+    }
+    *outSize = (unsigned int)total;
+    if ((unsigned int)total > size) {
+        return 0xc00d36b1;
+    }
+
+    WriteGuid(buf, &self->guid);
+    p = buf + 0x10;
+    {
+        unsigned __int64 t = self->totalSize;
+        *(unsigned __int64 *)p = _byteswap_uint64(t);
+    }
+    p += 8;
+    *(unsigned int *)p = _byteswap_ulong(self->dataSize);
+    p += 4;
+    if (self->dataSize != 0) {
+        memcpy(p, self->data, self->dataSize);
+        p += self->dataSize;
+    }
+
+    if (self->name != 0) {
+        *(unsigned int *)p = _byteswap_ulong(strlen(self->name) + 1);
+        p += 4;
+        hr = CopyString((char *)p, strlen(self->name) + 1, self->name);
+        if (hr < 0) {
+            return hr;
+        }
+        p += strlen(self->name) + 1;
+    } else {
+        *(unsigned int *)p = _byteswap_ulong(0);
+        p += 4;
+    }
+
+    if (self->value != 0) {
+        *(unsigned int *)p = _byteswap_ulong(strlen(self->value) + 1);
+        p += 4;
+        hr = CopyString((char *)p, strlen(self->value) + 1, self->value);
+        if (hr < 0) {
+            return hr;
+        }
+        p += strlen(self->value) + 1;
+    } else {
+        *(unsigned int *)p = _byteswap_ulong(0);
+        p += 4;
+    }
+
+    if (self->text != 0) {
+        *(unsigned int *)p = _byteswap_ulong(strlen(self->text) + 1);
+        p += 4;
+        hr = CopyString((char *)p, strlen(self->text) + 1, self->text);
+        if (hr < 0) {
+            return hr;
+        }
+        p += strlen(self->text) + 1;
+    } else {
+        *(unsigned int *)p = _byteswap_ulong(0);
+        p += 4;
+    }
+
+    return 0;
+}
