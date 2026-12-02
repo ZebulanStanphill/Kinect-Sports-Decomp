@@ -1,77 +1,49 @@
-void fn_825A2520(char *param_1,unsigned int param_2,int param_3)
+extern unsigned int strlen(const char *text);
 
+static __forceinline void AppendDigit(char *text, unsigned int capacity, char digit)
 {
-  char cVar1;
-  int iVar2;
-  int iVar3;
-  char *pcVar4;
-  unsigned int uVar5;
-  char acStack_11 [17];
-  
-  pcVar4 = param_1;
-  if (param_3 == 0) {
-    do {
-      cVar1 = *pcVar4;
-      pcVar4 = pcVar4 + 1;
-    } while (cVar1 != '\0');
-    uVar5 = (int)pcVar4 - (int)param_1;
-    if (uVar5 < param_2) {
-      param_1[uVar5 - 1] = '0';
-      param_1[uVar5] = '\0';
-      return;
+    unsigned int length = strlen(text);
+    if (length + 1 < capacity) {
+        text[length] = digit;
+        text[length + 1] = '\0';
     }
-    return;
-  }
-  acStack_11[1] = 0;
-  if (param_3 < 0) {
-    do {
-      cVar1 = *pcVar4;
-      pcVar4 = pcVar4 + 1;
-    } while (cVar1 != '\0');
-    uVar5 = (int)pcVar4 - (int)param_1;
-    if (uVar5 < param_2) {
-      param_1[uVar5 - 1] = '-';
-      param_1[uVar5] = '\0';
-    }
-    param_3 = -param_3;
-  }
-  iVar2 = 0;
-  if (param_3 != 0) {
-    do {
-      pcVar4 = acStack_11 + 1;
-      do {
-        cVar1 = *pcVar4;
-        pcVar4 = pcVar4 + 1;
-      } while (cVar1 != '\0');
-      uVar5 = (int)pcVar4 - (int)(acStack_11 + 1);
-      if (uVar5 < 0x10) {
-        acStack_11[uVar5 + 1] = '\0';
-        acStack_11[uVar5] = (char)param_3 + (char)(param_3 / 10) * -10 + '0';
-      }
-      param_3 = param_3 / 10;
-      iVar2 = iVar2 + 1;
-    } while (param_3 != 0);
-    pcVar4 = param_1;
-    iVar3 = iVar2;
-    if (0 < iVar2) {
-      do {
-        do {
-          cVar1 = *pcVar4;
-          pcVar4 = pcVar4 + 1;
-        } while (cVar1 != '\0');
-        uVar5 = (int)pcVar4 - (int)param_1;
-        if (uVar5 < param_2) {
-          param_1[uVar5] = '\0';
-          param_1[uVar5 - 1] = acStack_11[iVar3];
-        }
-        iVar2 = iVar2 + -1;
-        pcVar4 = param_1;
-        iVar3 = iVar3 + -1;
-      } while (iVar2 != 0);
-      return;
-    }
-    return;
-  }
-  return;
 }
 
+void fn_825A2520(char *text, unsigned int capacity, int value)
+{
+    char digits[16];
+    int count;
+
+    if (value != 0) {
+        digits[0] = '\0';
+        if (value < 0) {
+            AppendDigit(text, capacity, '-');
+            value = -value;
+        }
+
+        count = 0;
+        while (value != 0) {
+            unsigned int length = strlen(digits);
+            if (length + 1 < sizeof(digits)) {
+                char *tail = &digits[length];
+                char digit = (char)(value % 10 + '0');
+                tail[1] = '\0';
+                tail[0] = digit;
+            }
+            value /= 10;
+            ++count;
+        }
+
+        for (; count > 0; --count) {
+            unsigned int length = strlen(text);
+            if (length + 1 < capacity) {
+                char *digit = digits + count;
+                char *tail = text + length;
+                tail[1] = '\0';
+                tail[0] = digit[-1];
+            }
+        }
+    } else {
+        AppendDigit(text, capacity, '0');
+    }
+}
