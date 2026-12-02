@@ -1,108 +1,52 @@
-extern unsigned int *auStack_70;
-extern int fn_828F6FA8();
-extern int fn_82A9D530();
+extern const char lbl_82196F10[];
+extern const char lbl_82196F18[];
 
+extern long fn_828F6FA8(char *buffer, unsigned int count, const char *format, ...);
+extern void fn_82A9D530(char *state, const char *name, const char *value);
 
-void fn_82A9D888(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
-
+void fn_82A9D888(char *state, unsigned int flags, unsigned int diagnosticFlags, int assertAddress,
+                 int printAddress, int printSampler, int printEnable, int diagnosticIndex)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned char auStack_70 [112];
-  
-  uVar2 = 0xffffffff82196f18;
-  uVar1 = uVar2;
-  if ((param_2 & 4) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2d1c,uVar1);
-  uVar1 = uVar2;
-  if ((param_2 & 8) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2d14,uVar1);
-  uVar1 = uVar2;
-  if ((param_2 & 0x10) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2d0c,uVar1);
-  uVar1 = uVar2;
-  if ((param_2 & 0x20) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2d04,uVar1);
-  uVar1 = uVar2;
-  if ((param_2 & 0x100) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2d00,uVar1);
-  uVar1 = uVar2;
-  if ((param_2 & 0x200) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2cf8,uVar1);
-  uVar1 = uVar2;
-  if ((param_2 & 0x400) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2cf0,uVar1);
-  uVar1 = uVar2;
-  if ((param_2 & 0x40000) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2ce0,uVar1);
-  uVar1 = uVar2;
-  if ((param_2 & 0x400000) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2cd8,uVar1);
-  uVar1 = uVar2;
-  if ((param_2 & 0x2000000) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2cd0,uVar1);
-  uVar1 = uVar2;
-  if ((param_2 & 0x1000000) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2cc8,uVar1);
-  uVar1 = uVar2;
-  if ((param_3 & 8) == 0) {
-    uVar1 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2cb4,uVar1);
-  if ((param_3 & 0x20) == 0) {
-    uVar2 = 0xffffffff82196f10;
-  }
-  fn_82A9D530(param_1,0xffffffff820d2ca8,uVar2);
-  if ((param_3 & 0x100) != 0) {
-    fn_82A9D530(param_1,0xffffffff820d2c9c,0xffffffff82196f18);
-  }
-  if ((param_3 & 0x200) != 0) {
-    fn_82A9D530(param_1,0xffffffff820d2c88,0xffffffff82196f18);
-  }
-  if ((param_3 & 0x400) != 0) {
-    fn_82A9D530(param_1,0xffffffff820d2c74,0xffffffff82196f18);
-    fn_828F6FA8(auStack_70,0x10,0xffffffff821aa66c,param_4);
-    fn_82A9D530(param_1,0xffffffff820d2c60,auStack_70);
-  }
-  if ((param_3 & 0x800) != 0) {
-    fn_82A9D530(param_1,0xffffffff820d2c48,0xffffffff82196f18);
-    fn_828F6FA8(auStack_70,0x10,0xffffffff821aa66c,param_5);
-    fn_82A9D530(param_1,0xffffffff820d2c34,auStack_70);
-    fn_828F6FA8(auStack_70,0x10,0xffffffff821aa66c,param_6);
-    fn_82A9D530(param_1,0xffffffff820d2c20,auStack_70);
-    fn_828F6FA8(auStack_70,0x10,0xffffffff821aa66c,param_7);
-    fn_82A9D530(param_1,0xffffffff820d2c0c,auStack_70);
-  }
-  if ((param_3 & 0xc00) != 0) {
-    fn_828F6FA8(auStack_70,0x10,0xffffffff821aa66c,param_8);
-    fn_82A9D530(param_1,0xffffffff820d2bf8,auStack_70);
-  }
-  if ((param_3 & 0x1000) != 0) {
-    fn_82A9D530(param_1,0xffffffff820d2be4,0xffffffff82196f18);
-  }
-  return;
-}
+    char value[16];
+    const char *enabled = lbl_82196F18;
+    const char *disabled = lbl_82196F10;
 
+    fn_82A9D530(state, "/Od", (flags & 0x4) ? enabled : disabled);
+    fn_82A9D530(state, "/Zpr", (flags & 0x8) ? enabled : disabled);
+    fn_82A9D530(state, "/Zpc", (flags & 0x10) ? enabled : disabled);
+    fn_82A9D530(state, "/Gpp", (flags & 0x20) ? enabled : disabled);
+    fn_82A9D530(state, "/Op", (flags & 0x100) ? enabled : disabled);
+    fn_82A9D530(state, "/Gfa", (flags & 0x200) ? enabled : disabled);
+    fn_82A9D530(state, "/Gfp", (flags & 0x400) ? enabled : disabled);
+    fn_82A9D530(state, "/XZc:zeroInit", (flags & 0x40000) ? enabled : disabled);
+    fn_82A9D530(state, "/XVe", (flags & 0x400000) ? enabled : disabled);
+    fn_82A9D530(state, "/Xbe:3-", (flags & 0x2000000) ? enabled : disabled);
+    fn_82A9D530(state, "/Xbe:1-", (flags & 0x1000000) ? enabled : disabled);
+    fn_82A9D530(state, "/XQInomaskedexports", (diagnosticFlags & 0x8) ? enabled : disabled);
+    fn_82A9D530(state, "/XOautoz", (diagnosticFlags & 0x20) ? enabled : disabled);
+
+    if (diagnosticFlags & 0x100)
+        fn_82A9D530(state, "/Xassert", enabled);
+    if (diagnosticFlags & 0x200)
+        fn_82A9D530(state, "/Xassert:isolate", enabled);
+    if (diagnosticFlags & 0x400) {
+        fn_82A9D530(state, "/Xassert:memexport", enabled);
+        fn_828F6FA8(value, sizeof(value), "%d", assertAddress);
+        fn_82A9D530(state, "AssertAddressReg", value);
+    }
+    if (diagnosticFlags & 0x800) {
+        fn_82A9D530(state, "/Xdbgprint:memexport", enabled);
+        fn_828F6FA8(value, sizeof(value), "%d", printAddress);
+        fn_82A9D530(state, "DbgprintAddressReg", value);
+        fn_828F6FA8(value, sizeof(value), "%d", printSampler);
+        fn_82A9D530(state, "DbgprintSamplerReg", value);
+        fn_828F6FA8(value, sizeof(value), "%d", printEnable);
+        fn_82A9D530(state, "DbgprintEnableReg", value);
+    }
+    if (diagnosticFlags & 0xc00) {
+        fn_828F6FA8(value, sizeof(value), "%d", diagnosticIndex);
+        fn_82A9D530(state, "DiagnosticIndexReg", value);
+    }
+    if (diagnosticFlags & 0x1000)
+        fn_82A9D530(state, "/Xdbgprint:debugger", enabled);
+}

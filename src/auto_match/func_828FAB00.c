@@ -1,139 +1,119 @@
-extern int fn_828F5960();
-extern int fn_828F6FA8();
-extern int fn_828FA548();
-extern int fn_828FA798();
-extern unsigned int stack0x00000000;
-extern unsigned int stack0x00000030;
-extern unsigned int uStack00000030;
-extern unsigned int uStack00000038;
-extern unsigned int uStack00000040;
-extern unsigned int uStack00000048;
+typedef char *va_list;
+extern void __cdecl __va_start(va_list *, ...);
+extern unsigned int strlen(const char *s);
 
+typedef struct Sink_828FA8D8 Sink_828FA8D8;
 
-/* WARNING: Removing unreachable block (ram,0x828facd4) */
-/* WARNING: Removing unreachable block (ram,0x828fac18) */
-/* WARNING: Removing unreachable block (ram,0x828fac78) */
-/* WARNING: Removing unreachable block (ram,0x828fad80) */
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct SinkVtbl_828FA8D8 {
+    int (*write)(Sink_828FA8D8 *self, char *buffer, unsigned int size); /* 0x00 */
+} SinkVtbl_828FA8D8;
 
-unsigned __int64
-fn_828FAB00(int param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-             unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+struct Sink_828FA8D8 {
+    SinkVtbl_828FA8D8 *vtable;
+};
 
+typedef struct Location_828FA8D8 {
+    char pad00[0x10];
+    const char *file;  /* 0x10 */
+    unsigned int line; /* 0x14 */
+} Location_828FA8D8;
+
+typedef struct Messages_828FA8D8 {
+    char pad00[8];
+    unsigned int *warningFlags;
+    Sink_828FA8D8 *prefix; /* 0x0c */
+    char pad10[8];
+    int errorCount;
+    int warningCount;
+    unsigned int warningLevel;
+} Messages_828FA8D8;
+
+extern long fn_828F6FA8(char *buffer, unsigned int count, const char *format, ...);
+extern long fn_828F5960(char *buffer, unsigned int count, const char *format, va_list args);
+extern int fn_828FA798(Messages_828FA8D8 *self, const char *text);
+
+static __forceinline void Advance(char **cursor, unsigned int *remaining)
 {
-  char cVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  char *pcVar6;
-  char *pcVar7;
-  int *piVar8;
-  unsigned int uVar9;
-  unsigned __int64 uStack00000030;
-  unsigned __int64 uStack00000038;
-  unsigned __int64 uStack00000040;
-  unsigned __int64 uStack00000048;
-  int aiStack_1060 [4];
-  char acStack_1050 [4176];
-  
-  pcVar6 = &stack0x00000000 + -0x1050;
-  uVar9 = 0xffe;
-  uStack00000030 = param_5;
-  uStack00000038 = param_6;
-  uStack00000040 = param_7;
-  uStack00000048 = param_8;
-  uVar4 = fn_828FA548(param_1,param_3,&stack0x00000000 + -0x1060);
-  if ((int)uVar4 < 0) {
-    return uVar4;
-  }
-  iVar5 = aiStack_1060[0] * 4;
-  uVar3 = *(unsigned int *)(*(int *)(param_1 + 8) + iVar5);
-  if ((uVar3 & 0xf) == 0xf) {
-    piVar8 = (int *)(param_1 + 0x18);
-    uVar4 = 0xffffffff821beaf0;
-  }
-  else {
-    piVar8 = (int *)(param_1 + 0x1c);
-    uVar4 = 0xffffffff820294c4;
-    if ((((*(unsigned int *)(param_1 + 0x20) == 0) || ((uVar3 & 0xf) == 0)) ||
-        (*(unsigned int *)(param_1 + 0x20) < (uVar3 & 0xf))) ||
-       (((uVar3 & 0x10) != 0 && ((uVar3 & 0x20) != 0)))) {
-      return 0;
+    int length = strlen(*cursor);
+    if (length < 0) {
+        length = *remaining;
     }
-    *(unsigned int *)(*(int *)(param_1 + 8) + iVar5) = *(unsigned int *)(*(int *)(param_1 + 8) + iVar5) | 0x20;
-  }
-  if (param_2 == 0) {
-LAB_828fac84:
-    if ((param_3 & 0xffffffff) != 0) {
-      iVar5 = fn_828F6FA8(pcVar6,uVar9,0xffffffff820297e0,uVar4,param_3);
-      pcVar7 = pcVar6;
-      if (iVar5 < 0) goto LAB_828fad50;
-      do {
-        cVar1 = *pcVar7;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 != '\0');
-      iVar5 = -1 - (int)pcVar6;
-      pcVar6 = pcVar6 + (int)(pcVar7 + iVar5);
-      uVar9 = uVar9 - (int)(pcVar7 + iVar5);
-    }
-    puVar2 = *(unsigned int **)(param_1 + 0xc);
-    if (puVar2 != (unsigned int *)0x0) {
-      iVar5 = (**(int (***)())*puVar2)(puVar2,pcVar6,uVar9);
-      if (iVar5 < 0) goto LAB_828fad50;
-      pcVar6 = pcVar6 + iVar5;
-      uVar9 = uVar9 - iVar5;
-    }
-    if ((uVar9 < 0x80000000) &&
-       (iVar5 = fn_828F5960(pcVar6,uVar9,param_4,&stack0x00000030), -1 < iVar5)) {
-      do {
-        pcVar7 = pcVar6;
-        pcVar6 = pcVar7 + 1;
-      } while (*pcVar7 != '\0');
-      *pcVar7 = '\n';
-      pcVar6 = &stack0x00000000 + -0x1050;
-      pcVar7[1] = '\0';
-      goto LAB_828fad98;
-    }
-  }
-  else if (*(int *)(param_2 + 0x10) == 0) {
-LAB_828fac28:
-    iVar5 = *(int *)(param_2 + 0x14);
-    if (iVar5 == 0) {
-      iVar5 = 1;
-    }
-    iVar5 = fn_828F6FA8(pcVar6,uVar9,0xffffffff820297b8,iVar5);
-    pcVar7 = pcVar6;
-    if (-1 < iVar5) {
-      do {
-        cVar1 = *pcVar7;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 != '\0');
-      iVar5 = -1 - (int)pcVar6;
-      pcVar6 = pcVar6 + (int)(pcVar7 + iVar5);
-      uVar9 = uVar9 - (int)(pcVar7 + iVar5);
-      goto LAB_828fac84;
-    }
-  }
-  else {
-    iVar5 = fn_828F6FA8(&stack0x00000000 + -0x1050,0xffe,0xffffffff821c4da8);
-    if (-1 < iVar5) {
-      pcVar7 = &stack0x00000000 + -0x1050;
-      pcVar6 = pcVar7;
-      do {
-        cVar1 = *pcVar6;
-        pcVar6 = pcVar6 + 1;
-      } while (cVar1 != '\0');
-      uVar9 = 0xffe - (int)(pcVar6 + (-1 - (int)pcVar7));
-      pcVar6 = &stack0x00000000 + (int)(pcVar6 + (-0x1051 - (int)pcVar7));
-      goto LAB_828fac28;
-    }
-  }
-LAB_828fad50:
-  pcVar6 = "Unable to create warning string";
-LAB_828fad98:
-  *piVar8 = *piVar8 + 1;
-  uVar4 = fn_828FA798(param_1,pcVar6);
-  return uVar4;
+    *cursor += length;
+    *remaining -= length;
 }
 
+extern int fn_828FA548(Messages_828FA8D8 *self, unsigned int code, unsigned int *index);
+extern const char lbl_821BEAF0[];
+extern const char lbl_820294C4[];
+
+int fn_828FAB00(Messages_828FA8D8 *self, Location_828FA8D8 *location, unsigned int code, const char *format,
+                ...)
+{
+    char buffer[0x1000];
+    char *cursor = buffer;
+    unsigned int remaining = 0xffe;
+    int *count;
+    const char *kind;
+    unsigned int flags;
+    unsigned int level;
+    va_list args;
+    int result;
+    {
+        unsigned int index;
+        int lookupResult = fn_828FA548(self, code, &index);
+
+        if (lookupResult < 0)
+            return lookupResult;
+        flags = self->warningFlags[index];
+        level = flags & 0xf;
+        if (level == 0xf) {
+            count = &self->errorCount;
+            kind = lbl_821BEAF0;
+        } else {
+            count = &self->warningCount;
+            kind = lbl_820294C4;
+            if (self->warningLevel == 0 || level == 0 || self->warningLevel < level ||
+                ((flags & 0x10) != 0 && (flags & 0x20) != 0))
+                return 0;
+            self->warningFlags[index] |= 0x20;
+        }
+    }
+
+    if (location != 0) {
+        if (location->file != 0) {
+            if (fn_828F6FA8(cursor, remaining, "%s", location->file) < 0)
+                goto fail;
+            Advance(&cursor, &remaining);
+        }
+        if (fn_828F6FA8(cursor, remaining, "(%u): ", location->line != 0 ? location->line : 1) < 0)
+            goto fail;
+        Advance(&cursor, &remaining);
+    }
+    if (code != 0) {
+        if (fn_828F6FA8(cursor, remaining, "%s X%u: ", kind, code) < 0)
+            goto fail;
+        Advance(&cursor, &remaining);
+    }
+    if (self->prefix != 0) {
+        int written = self->prefix->vtable->write(self->prefix, cursor, remaining);
+        if (written < 0)
+            goto fail;
+        cursor += written;
+        remaining -= written;
+    }
+    __va_start(&args, format);
+    if (remaining > 0x7fffffff)
+        goto fail;
+    if (fn_828F5960(cursor, remaining, format, args) < 0) {
+    fail:
+        ++*count;
+        result = fn_828FA798(self, "Unable to create warning string");
+    } else {
+        Advance(&cursor, &remaining);
+        cursor[0] = '\n';
+        cursor[1] = '\0';
+        ++*count;
+        result = fn_828FA798(self, buffer);
+    }
+    return result;
+}
