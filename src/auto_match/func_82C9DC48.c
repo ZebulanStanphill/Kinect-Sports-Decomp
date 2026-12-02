@@ -1,71 +1,60 @@
-void fn_82C9DC48(int param_1,__int64 param_2,unsigned char param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
+typedef struct Ctx_82C9DC48 {
+    char pad[0x3e38];
+    void (*cb)(char *, int, int, int);
+} Ctx_82C9DC48;
 
+void fn_82C9DC48(Ctx_82C9DC48 *ctx, char *p, unsigned char kind, int a, int b)
 {
-  unsigned __int64 uVar1;
-  
-  switch(param_3) {
-  case 1:
-    uVar1 = 4;
-    param_2 = param_2 + 0xc;
-    break;
-  case 2:
-    uVar1 = 4;
-    param_2 = param_2 + 8;
-    break;
-  case 3:
-    uVar1 = 8;
-    param_2 = param_2 + 8;
-    break;
-  case 4:
-    uVar1 = 4;
-    param_2 = param_2 + 4;
-    break;
-  case 5:
-    (**(int (***)())(param_1 + 0x3e38))(param_2 + 4,param_4,param_5,4);
-    (**(int (***)())(param_1 + 0x3e38))(param_2 + 0xc,param_4,param_5,4);
-    return;
-  case 6:
-    uVar1 = 8;
-    param_2 = param_2 + 4;
-    break;
-  case 7:
-    uVar1 = 0xc;
-    param_2 = param_2 + 4;
-    break;
-  case 8:
-    uVar1 = 4;
-    break;
-  case 9:
-    (**(int (***)())(param_1 + 0x3e38))(param_2,param_4,param_5,4);
-    (**(int (***)())(param_1 + 0x3e38))(param_2 + 0xc,param_4,param_5,4);
-    return;
-  case 10:
-    (**(int (***)())(param_1 + 0x3e38))(param_2,param_4,param_5,4);
-    (**(int (***)())(param_1 + 0x3e38))(param_2 + 8,param_4,param_5,4);
-    return;
-  case 0xb:
-    (**(int (***)())(param_1 + 0x3e38))(param_2,param_4,param_5,4);
-    (**(int (***)())(param_1 + 0x3e38))(param_2 + 8,param_4,param_5,8);
-    return;
-  case 0xc:
-    uVar1 = 8;
-    break;
-  case 0xd:
-    (**(int (***)())(param_1 + 0x3e38))(param_2,param_4,param_5,8);
-    (**(int (***)())(param_1 + 0x3e38))(param_2 + 0xc,param_4,param_5,4);
-    return;
-  case 0xe:
-    uVar1 = 0xc;
-    break;
-  case 0xf:
-    uVar1 = 0x10;
-    break;
-  default:
-    goto switchD_82f20fb0_default;
-  }
-  (**(int (***)())(param_1 + 0x3e38))(param_2,param_4,param_5,uVar1);
-switchD_82f20fb0_default:
-  return;
+    switch (kind) {
+    case 1:
+        ctx->cb(p + 12, a, b, 4);
+        break;
+    case 2:
+        ctx->cb(p + 8, a, b, 4);
+        break;
+    case 3:
+        ctx->cb(p + 8, a, b, 8);
+        break;
+    case 4:
+        ctx->cb(p + 4, a, b, 4);
+        break;
+    case 5:
+        ctx->cb(p + 4, a, b, 4);
+        ctx->cb(p + 12, a, b, 4);
+        break;
+    case 6:
+        ctx->cb(p + 4, a, b, 8);
+        break;
+    case 7:
+        ctx->cb(p + 4, a, b, 12);
+        break;
+    case 8:
+        ctx->cb(p, a, b, 4);
+        break;
+    case 9:
+        ctx->cb(p, a, b, 4);
+        ctx->cb(p + 12, a, b, 4);
+        break;
+    case 10:
+        ctx->cb(p, a, b, 4);
+        ctx->cb(p + 8, a, b, 4);
+        break;
+    case 11:
+        ctx->cb(p, a, b, 4);
+        ctx->cb(p + 8, a, b, 8);
+        break;
+    case 12:
+        ctx->cb(p, a, b, 8);
+        break;
+    case 13:
+        ctx->cb(p, a, b, 8);
+        ctx->cb(p + 12, a, b, 4);
+        break;
+    case 14:
+        ctx->cb(p, a, b, 12);
+        break;
+    case 15:
+        ctx->cb(p, a, b, 16);
+        break;
+    }
 }
-
