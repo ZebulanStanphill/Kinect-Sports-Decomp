@@ -1,163 +1,106 @@
-extern unsigned int fStack_98;
-extern unsigned int fStack_9c;
-extern unsigned int fStack_a0;
-extern unsigned int fStack_a8;
-extern unsigned int fStack_ac;
-extern unsigned int fStack_b0;
-extern int fn_82809CB0();
-extern int fn_82810328();
-extern int fn_828104E8();
-extern int fn_828104E8();
-extern int fn_82F6A574();
+typedef struct Vec3_827EB978 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Vec3_827EB978;
 
+extern void fn_828104E8(const Vec3_827EB978 *a, const Vec3_827EB978 *b, Vec3_827EB978 *out);
+extern void fn_82810328(const Vec3_827EB978 *a, const Vec3_827EB978 *b, Vec3_827EB978 *out);
+extern float fn_82809CB0(float x);
 
-void fn_827EB978(unsigned __int64 param_1,float *param_2,unsigned __int64 param_3,float *param_4,
-                  float *param_5)
-
+int fn_827EB978(const Vec3_827EB978 *boxMin, const Vec3_827EB978 *boxMax, const Vec3_827EB978 *obbCenter,
+                const Vec3_827EB978 *e, const float *R)
 {
-  unsigned __int64 uVar1;
-  double dVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  struct { float first; float second; } stack_pair_b0;
+    const float *RCopy = R;
+    Vec3_827EB978 T;
+    Vec3_827EB978 center;
+    float a00, a10, a20;
+    float a01, a11, a21;
+    float a02, a12, a22;
+    float ex, ey, ez;
 
-  float fStack_a8;
-  struct { float first; float second; } stack_pair_a0;
+    fn_828104E8(boxMin, boxMax, &center);
+    fn_82810328(obbCenter, &center, &T);
 
-  float fStack_98;
-
-  fn_828104E8();
-  fn_828104E8();
-  fn_82810328(param_3,&stack_pair_a0.first,&stack_pair_b0.first);
-  dVar2 = (double)fn_82809CB0((double)*param_5);
-  dVar3 = (double)fn_82809CB0((double)param_5[3]);
-  dVar4 = (double)fn_82809CB0((double)param_5[6]);
-  dVar12 = (double)(*param_2 - stack_pair_a0.first);
-  dVar5 = (double)fn_82809CB0((double)stack_pair_b0.first);
-  if (dVar5 <= (double)(float)((double)(float)((double)*param_4 * dVar2 +
-                                              (double)(float)((double)param_4[2] * dVar4 +
-                                                             (double)(float)((double)param_4[1] *
-                                                                            dVar3))) + dVar12)) {
-    dVar5 = (double)fn_82809CB0((double)param_5[1]);
-    dVar6 = (double)fn_82809CB0((double)param_5[4]);
-    dVar7 = (double)fn_82809CB0((double)param_5[7]);
-    dVar13 = (double)(param_2[1] - stack_pair_a0.second);
-    dVar8 = (double)fn_82809CB0((double)stack_pair_b0.second);
-    if (dVar8 <= (double)(float)((double)(float)((double)*param_4 * dVar5 +
-                                                (double)(float)((double)param_4[2] * dVar7 +
-                                                               (double)(float)((double)param_4[1] *
-                                                                              dVar6))) + dVar13)) {
-      dVar8 = (double)fn_82809CB0((double)param_5[2]);
-      dVar9 = (double)fn_82809CB0((double)param_5[5]);
-      dVar10 = (double)fn_82809CB0((double)param_5[8]);
-      dVar14 = (double)(param_2[2] - fStack_98);
-      dVar11 = (double)fn_82809CB0((double)fStack_a8);
-      if (dVar11 <= (double)(float)((double)(float)((double)*param_4 * dVar8 +
-                                                   (double)(float)((double)param_4[2] * dVar10 +
-                                                                  (double)(float)((double)param_4[1]
-                                                                                 * dVar9))) + dVar14
-                                   )) {
-        dVar11 = (double)fn_82809CB0((double)(*param_5 * stack_pair_b0.first +
-                                              param_5[3] * stack_pair_b0.second + param_5[6] * fStack_a8));
-        if (dVar11 <= (double)((float)(dVar12 * dVar2 +
-                                      (double)(float)(dVar14 * dVar8 +
-                                                     (double)(float)(dVar13 * dVar5))) + *param_4))
-        {
-          dVar11 = (double)fn_82809CB0((double)(stack_pair_b0.second * param_5[4] +
-                                                param_5[7] * fStack_a8 + param_5[1] * stack_pair_b0.first));
-          if (dVar11 <= (double)((float)(dVar12 * dVar3 +
-                                        (double)(float)(dVar14 * dVar9 +
-                                                       (double)(float)(dVar13 * dVar6))) +
-                                param_4[1])) {
-            dVar11 = (double)fn_82809CB0((double)(param_5[8] * fStack_a8 +
-                                                  param_5[2] * stack_pair_b0.first + param_5[5] * stack_pair_b0.second));
-            if (dVar11 <= (double)((float)(dVar12 * dVar4 +
-                                          (double)(float)(dVar14 * dVar10 +
-                                                         (double)(float)(dVar13 * dVar7))) +
-                                  param_4[2])) {
-              dVar11 = (double)fn_82809CB0((double)(param_5[1] * fStack_a8 - param_5[2] * stack_pair_b0.second
-                                                    ));
-              if (dVar11 <= (double)((float)((double)param_4[1] * dVar4 +
-                                            (double)(float)((double)param_4[2] * dVar3)) +
-                                    (float)(dVar14 * dVar5 + (double)(float)(dVar8 * dVar13)))) {
-                dVar11 = (double)fn_82809CB0((double)(fStack_a8 * param_5[4] -
-                                                      param_5[5] * stack_pair_b0.second));
-                if (dVar11 <= (double)((float)((double)param_4[2] * dVar2 +
-                                              (double)(float)((double)*param_4 * dVar4)) +
-                                      (float)(dVar14 * dVar6 + (double)(float)(dVar9 * dVar13)))) {
-                  dVar11 = (double)fn_82809CB0((double)(param_5[7] * fStack_a8 -
-                                                        param_5[8] * stack_pair_b0.second));
-                  if (dVar11 <= (double)((float)((double)param_4[1] * dVar2 +
-                                                (double)(float)((double)*param_4 * dVar3)) +
-                                        (float)(dVar14 * dVar7 + (double)(float)(dVar10 * dVar13))))
-                  {
-                    dVar11 = (double)fn_82809CB0((double)(param_5[2] * stack_pair_b0.first -
-                                                          *param_5 * fStack_a8));
-                    if (dVar11 <= (double)((float)((double)param_4[1] * dVar7 +
-                                                  (double)(float)((double)param_4[2] * dVar6)) +
-                                          (float)(dVar14 * dVar2 + (double)(float)(dVar8 * dVar12)))
-                       ) {
-                      dVar11 = (double)fn_82809CB0((double)(param_5[5] * stack_pair_b0.first -
-                                                            param_5[3] * fStack_a8));
-                      if (dVar11 <= (double)((float)((double)param_4[2] * dVar5 +
-                                                    (double)(float)((double)*param_4 * dVar7)) +
-                                            (float)(dVar14 * dVar3 + (double)(float)(dVar9 * dVar12)
-                                                   ))) {
-                        dVar11 = (double)fn_82809CB0((double)(param_5[8] * stack_pair_b0.first -
-                                                              param_5[6] * fStack_a8));
-                        if (dVar11 <= (double)((float)((double)param_4[1] * dVar5 +
-                                                      (double)(float)((double)*param_4 * dVar6)) +
-                                              (float)(dVar14 * dVar4 +
-                                                     (double)(float)(dVar10 * dVar12)))) {
-                          dVar11 = (double)fn_82809CB0((double)(*param_5 * stack_pair_b0.second -
-                                                                param_5[1] * stack_pair_b0.first));
-                          if (dVar11 <= (double)((float)((double)param_4[1] * dVar10 +
-                                                        (double)(float)((double)param_4[2] * dVar9))
-                                                + (float)(dVar5 * dVar12 +
-                                                         (double)(float)(dVar13 * dVar2)))) {
-                            dVar2 = (double)fn_82809CB0((double)(param_5[3] * stack_pair_b0.second -
-                                                                 stack_pair_b0.first * param_5[4]));
-                            if (dVar2 <= (double)((float)((double)param_4[2] * dVar8 +
-                                                         (double)(float)((double)*param_4 * dVar10))
-                                                 + (float)(dVar6 * dVar12 +
-                                                          (double)(float)(dVar13 * dVar3)))) {
-                              dVar2 = (double)fn_82809CB0((double)(param_5[6] * stack_pair_b0.second -
-                                                                   param_5[7] * stack_pair_b0.first));
-                              uVar1 = 0;
-                              if (dVar2 <= (double)((float)((double)param_4[1] * dVar8 +
-                                                           (double)(float)((double)*param_4 * dVar9)
-                                                           ) +
-                                                   (float)(dVar7 * dVar12 +
-                                                          (double)(float)(dVar13 * dVar4)))) {
-                                uVar1 = 1;
-                              }
-                              goto LAB_827ebde4;
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+    a00 = fn_82809CB0(RCopy[0]);
+    a10 = fn_82809CB0(R[3]);
+    a20 = fn_82809CB0(RCopy[6]);
+    ex = boxMax->x - center.x;
+    if (fn_82809CB0(T.x) > (e->y * a10 + e->z * a20 + e->x * a00) + ex) {
+        return 0;
     }
-  }
-  uVar1 = 0;
-LAB_827ebde4:
-  fn_82F6A574(uVar1);
-  return;
+
+    a01 = fn_82809CB0(RCopy[1]);
+    a11 = fn_82809CB0(RCopy[4]);
+    a21 = fn_82809CB0(RCopy[7]);
+    ey = boxMax->y - center.y;
+    if (fn_82809CB0(T.y) > (e->y * a11 + e->z * a21 + e->x * a01) + ey) {
+        return 0;
+    }
+
+    a02 = fn_82809CB0(RCopy[2]);
+    a12 = fn_82809CB0(R[5]);
+    a22 = fn_82809CB0(RCopy[8]);
+    {
+        float t = boxMax->z - center.z;
+        ez = t;
+    }
+    if (fn_82809CB0(T.z) > (e->y * a12 + e->z * a22 + e->x * a02) + ez) {
+        return 0;
+    }
+
+    if (fn_82809CB0(RCopy[6] * T.z + R[3] * T.y + RCopy[0] * T.x) > (ey * a01 + ez * a02 + ex * a00) + e->x) {
+        return 0;
+    }
+
+    if (fn_82809CB0(T.y * RCopy[4] + (RCopy[7] * T.z + RCopy[1] * T.x)) >
+        (ey * a11 + ez * a12 + ex * a10) + e->y) {
+        return 0;
+    }
+
+    {
+        float p5 = RCopy[5] * T.y;
+        if (fn_82809CB0(RCopy[8] * T.z + (RCopy[2] * T.x + p5)) > (ey * a21 + ez * a22 + ex * a20) + e->z) {
+            return 0;
+        }
+    }
+
+    if (fn_82809CB0(R[1] * T.z - T.y * RCopy[2]) > (e->z * a10 + e->y * a20) + (ez * a01 + a02 * ey)) {
+        return 0;
+    }
+
+    if (fn_82809CB0(RCopy[4] * T.z - RCopy[5] * T.y) > (e->x * a20 + e->z * a00) + (ez * a11 + a12 * ey)) {
+        return 0;
+    }
+
+    if (fn_82809CB0(RCopy[7] * T.z - RCopy[8] * T.y) > (e->x * a10 + e->y * a00) + (ez * a21 + a22 * ey)) {
+        return 0;
+    }
+
+    if (fn_82809CB0(T.x * RCopy[2] - RCopy[0] * T.z) > (e->z * a11 + e->y * a21) + (ez * a00 + a02 * ex)) {
+        return 0;
+    }
+
+    if (fn_82809CB0(RCopy[5] * T.x - R[3] * T.z) > (e->x * a21 + e->z * a01) + (ez * a10 + a12 * ex)) {
+        return 0;
+    }
+
+    if (fn_82809CB0(RCopy[8] * T.x - RCopy[6] * T.z) > (e->x * a11 + e->y * a01) + (ez * a20 + a22 * ex)) {
+        return 0;
+    }
+
+    if (fn_82809CB0(RCopy[0] * T.y - RCopy[1] * T.x) > (e->z * a12 + e->y * a22) + (ey * a00 + a01 * ex)) {
+        return 0;
+    }
+
+    if (fn_82809CB0(R[3] * T.y - RCopy[4] * T.x) > (e->x * a22 + e->z * a02) + (ey * a10 + a11 * ex)) {
+        return 0;
+    }
+
+    if (fn_82809CB0(RCopy[6] * T.y - RCopy[7] * T.x) > (e->x * a12 + e->y * a02) + (ey * a20 + a21 * ex)) {
+        return 0;
+    }
+
+    return 1;
 }

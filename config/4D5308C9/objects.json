@@ -128409,7 +128409,7 @@
         ]
       },
       "auto_match/func_827EB978.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -180327,10 +180327,15 @@
         ]
       },
       "auto_match/func_82A0F788.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O2",
+          "/GS"
+        ],
+        "pool_aliases": {
+          "__security_check_cookie": "fn_82F6F870",
+          "__security_cookie": "lbl_831BB8F0"
+        }
       },
       "auto_match/func_82A0FB10.c": {
         "status": "NonMatching",
@@ -200659,7 +200664,7 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/programstore/func_82B6DB00.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -214728,7 +214733,7 @@
         ]
       },
       "auto_match/func_82C0FA98.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -217916,7 +217921,7 @@
         ]
       },
       "auto_match/func_82C592E0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -219370,7 +219375,7 @@
         ]
       },
       "auto_match/func_82CA36D0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -219474,7 +219479,7 @@
         ]
       },
       "auto_match/func_82CA5860.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -273882,9 +273887,10 @@
         ]
       },
       "auto_match/func_82F3A300.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O1",
+          "/Oi"
         ]
       },
       "auto_match/func_82F3A700.c": {
