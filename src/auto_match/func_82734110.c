@@ -1,76 +1,90 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_5c;
-extern unsigned int *auStack_60;
-extern int fn_8267B890();
-extern int fn_826824B0();
-extern int fn_82695750();
-extern int fn_82696330();
-extern int fn_826A5E30();
-extern int fn_826B14D8();
-extern int fn_827244C0();
-extern int fn_82729EA0();
-extern int fn_82734030();
-extern unsigned int iStack_50;
-extern unsigned int uStack_4c;
+typedef struct Ctx_82734110 Ctx_82734110;
 
+typedef struct Args_82734110 {
+    Ctx_82734110 *ctx;
+    unsigned char kind;
+} Args_82734110;
 
-/* WARNING: Type propagation algorithm not settling */
+typedef struct Res_82734110 {
+    void *p;
+    int q;
+    unsigned char b;
+} Res_82734110;
 
-unsigned int * fn_82734110(unsigned int *param_1,int param_2)
+typedef struct Obj_82734110 {
+    int pad[2];
+    unsigned rc;
+} Obj_82734110;
 
+typedef struct Tmp_82734110 {
+    char data[16];
+} Tmp_82734110;
+
+typedef struct Vt_82734110 {
+    char pad[0x28];
+    void (*f28)(void *, Args_82734110 *, void *, Tmp_82734110 *, unsigned char *);
+} Vt_82734110;
+
+typedef struct Sub_82734110 {
+    int pad[4];
+    Vt_82734110 *vt;
+} Sub_82734110;
+
+struct Ctx_82734110 {
+    char pad[0x30];
+    char f30[0x278 - 0x30];
+    char f278[0x284 - 0x278];
+    int f284;
+    void *heap;
+    char pad2[0x2a0 - 0x28c];
+    Sub_82734110 *f2a0;
+};
+
+extern void *fn_8267B890(void *, int, int);
+extern void fn_826824B0(void *);
+extern Tmp_82734110 *fn_82695750(Tmp_82734110 *, Res_82734110 *);
+extern void fn_82696330(Tmp_82734110 *);
+extern void fn_826A5E30(void *, int *, Obj_82734110 **);
+extern int fn_826B14D8(Ctx_82734110 *, int);
+extern void *fn_827244C0(void *, Args_82734110 *);
+extern Obj_82734110 *fn_82729EA0(void *, Args_82734110 *, int, Res_82734110 *);
+
+extern void fn_82734030(Ctx_82734110 *, Args_82734110 *, void *);
+
+Res_82734110 *fn_82734110(Res_82734110 *res, Ctx_82734110 *ctx)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar6;
-  __int64 lVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar7;
-  unsigned char auStack_60 [4];
-  unsigned int auStack_5c [3];
-  int iStack_50;
-  unsigned char uStack_4c;
-  unsigned char auStack_40 [16];
-  
-  uStack_4c = 8;
-  iStack_50 = param_2;
-  uVar3 = fn_8267B890(*(unsigned int *)(param_2 + 0x288),0x34,0);
-  if ((uVar3 & 0xffffffff) == 0) {
-    uVar6 = 0;
-  }
-  else {
-    uVar6 = fn_827244C0(uVar3,&iStack_50);
-  }
-  *param_1 = uVar6;
-  *(unsigned char *)(param_1 + 2) = 0;
-  param_1[1] = 0;
-  lVar4 = fn_8267B890(*(unsigned int *)(param_2 + 0x288),0x58,0);
-  if (lVar4 == 0) {
-    uVar7 = 0;
-  }
-  else {
-    uVar5 = fn_826B14D8(param_2,1);
-    uVar7 = fn_82729EA0(lVar4,&iStack_50,uVar5,param_1);
-  }
-  if (uVar7 != 0) {
-    *(unsigned int *)(uVar7 + 8) = *(int *)(uVar7 + 8) + 1U & 0x8fffffff;
-  }
-  auStack_5c[1] = 10;
-  auStack_5c[0] = uVar7;
-  fn_826A5E30(param_2 + 0x278,auStack_5c + 1,auStack_5c);
-  if (auStack_5c[0] != 0) {
-    fn_826824B0();
-  }
-  auStack_60[0] = 0;
-  iVar1 = *(int *)(param_2 + 0x2a0);
-  iVar2 = *(int *)(iVar1 + 0x10);
-  uVar5 = fn_82695750(auStack_40,param_1);
-  (**(int (***)())(iVar2 + 0x28))(iVar1 + 0x10,&iStack_50,param_2 + 0x30,uVar5,auStack_60);
-  fn_82696330(auStack_40);
-  fn_82734030(param_2,&iStack_50,*param_1);
-  if (uVar7 != 0) {
-    fn_826824B0(uVar7);
-  }
-  return param_1;
+    Args_82734110 a;
+    void *m;
+    void *m2;
+    Obj_82734110 *o;
+    Obj_82734110 *tp;
+    int tk;
+    unsigned char flag;
+    Tmp_82734110 buf;
+    a.ctx = ctx;
+    a.kind = 8;
+    m = fn_8267B890(ctx->heap, 0x34, 0);
+    res->p = m != 0 ? fn_827244C0(m, &a) : 0;
+    res->b = 0;
+    res->q = 0;
+    m2 = fn_8267B890(ctx->heap, 0x58, 0);
+    o = m2 != 0 ? fn_82729EA0(m2, &a, fn_826B14D8(ctx, 1), res) : 0;
+    if (o != 0)
+        o->rc = o->rc + 1 & 0x8fffffff;
+    tp = o;
+    tk = 0xa;
+    fn_826A5E30(ctx->f278, &tk, &tp);
+    if (tp != 0)
+        fn_826824B0(tp);
+    flag = 0;
+    {
+        Sub_82734110 *s = ctx->f2a0;
+        Vt_82734110 *vt = s->vt;
+        vt->f28((char *)s + 0x10, &a, ctx->f30, fn_82695750(&buf, res), &flag);
+    }
+    fn_82696330(&buf);
+    fn_82734030(ctx, &a, res->p);
+    if (o != 0)
+        fn_826824B0(o);
+    return res;
 }
-

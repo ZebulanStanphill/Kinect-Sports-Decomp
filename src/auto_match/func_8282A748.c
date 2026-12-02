@@ -1,63 +1,88 @@
-extern unsigned int *auStack_58;
-extern unsigned int *auStack_60;
-extern int fn_82824308();
-extern int fn_82824338();
-extern int fn_828243A0();
-extern int fn_828243B8();
-extern int fn_828243D0();
-extern int fn_828299A8();
-extern int fn_8282A0E8();
-extern int fn_828313D0();
+extern unsigned char fn_828243A0(void *);
+extern unsigned char fn_828243B8(void *);
+extern unsigned char fn_828243D0(void *);
+extern unsigned char fn_82824308(void *);
+extern unsigned char fn_82824338(void *);
+extern unsigned char fn_8282A0E8(void *, void *);
+extern void fn_828299A8(void *, void *, void *);
+extern int *fn_828313D0(int, void *);
 
+typedef struct Node_8282A748 {
+    unsigned idx;
+    int pad4[5];
+    unsigned f18;
+    int pad1c;
+} Node_8282A748;
 
-unsigned __int64 fn_8282A748(unsigned __int64 param_1,int *param_2,int param_3,int *param_4)
+typedef struct {
+    char pad[0x388];
+    Node_8282A748 **tbl;
+} Sub_8282A748;
 
+typedef struct {
+    char pad[8];
+    Sub_8282A748 *sub;
+    char pad0c[0x4c - 0xc];
+    int f4c;
+} Ent_8282A748;
+
+typedef struct {
+    Ent_8282A748 *e;
+    unsigned idx;
+    int pad8;
+    unsigned count;
+} Ctx_8282A748;
+
+typedef struct {
+    char pad[0x10];
+    unsigned stride;
+    char pad2[0x20 - 0x14];
+} Row_8282A748;
+
+int fn_8282A748(int unused, Node_8282A748 *n, char *buf, Ctx_8282A748 *c)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  char cVar6;
-  int *piVar5;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned int *puVar9;
-  unsigned char auStack_60 [8];
-  unsigned int auStack_58 [22];
-  
-  iVar1 = *param_4;
-  iVar2 = param_4[1];
-  iVar3 = *(int *)(iVar1 + 8);
-  iVar4 = **(int **)(iVar3 + 0x388);
-  cVar6 = fn_828243A0(param_2);
-  if (((cVar6 == '\0') || (param_2[6] != 0)) && (cVar6 = fn_828243B8(param_2), cVar6 == '\0')) {
-    cVar6 = fn_828243D0(param_2);
-    if (cVar6 != '\0') {
-      while ((cVar6 = fn_82824308(param_2), cVar6 == '\0' &&
-             (cVar6 = fn_82824338(param_2), cVar6 == '\0'))) {
-        param_2 = (int *)(*param_2 * 0x20 + **(int **)(iVar3 + 0x388));
-      }
-    }
-    cVar6 = fn_82824338(param_2);
-    if (cVar6 == '\0') {
-      return 1;
-    }
-    uVar8 = 0;
-    if (param_4[3] != 0) {
-      do {
-        iVar7 = *(int *)(iVar2 * 0x20 + iVar4 + 0x10) * uVar8;
-        puVar9 = (unsigned int *)(iVar7 + param_3);
-        if ((*(int *)(iVar7 + param_3) != 0) && (cVar6 = fn_8282A0E8(iVar3,puVar9), cVar6 != '\0')
-           ) {
-          auStack_58[0] = *puVar9;
-          fn_828299A8(auStack_58,iVar3,auStack_60);
-          piVar5 = (int *)fn_828313D0(*(unsigned int *)(iVar1 + 0x4c),auStack_60);
-          *piVar5 = *piVar5 + 1;
-        }
-        uVar8 = uVar8 + 1;
-      } while (uVar8 < (unsigned int)param_4[3]);
-    }
-  }
-  return 0;
-}
+    unsigned idx = c->idx;
+    unsigned rowOffset = idx * 0x20;
+    Ent_8282A748 *e = c->e;
+    Sub_8282A748 *sub = e->sub;
+    Node_8282A748 *tbl = *sub->tbl;
+    Row_8282A748 *row = (Row_8282A748 *)(rowOffset + (unsigned)tbl);
+    unsigned i;
+    unsigned off;
+    unsigned *p;
 
+    struct {
+        unsigned key[2];
+        unsigned tmp[5];
+    } L;
+
+    int *cnt;
+
+    if ((fn_828243A0(n) != 0 && n->f18 <= 0) || fn_828243B8(n) != 0)
+        return 0;
+    if (fn_828243D0(n) != 0) {
+        while (fn_82824308(n) == 0 && fn_82824338(n) == 0) {
+            n = (Node_8282A748 *)(n->idx * 0x20 + (unsigned)*sub->tbl);
+        }
+    }
+    if (fn_82824338(n) != 0) {
+        i = 0;
+        if (c->count > 0) {
+            do {
+                off = row->stride * i;
+                p = (unsigned *)(off + (unsigned)buf);
+                if (*p != 0 && fn_8282A0E8(sub, p) != 0) {
+                    int f4c;
+                    L.tmp[0] = *p;
+                    fn_828299A8(L.tmp, sub, L.key);
+                    f4c = e->f4c;
+                    cnt = fn_828313D0(f4c, L.key);
+                    *cnt = *cnt + 1;
+                }
+                i = i + 1;
+            } while (i < c->count);
+        }
+        return 0;
+    }
+    return 1;
+}

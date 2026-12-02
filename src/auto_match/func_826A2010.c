@@ -1,71 +1,91 @@
-extern int fn_82681838();
-extern int fn_8268AFB0();
-extern int fn_8268AFD8();
-extern int fn_826944C8();
-extern int fn_82694610();
-extern int fn_82695468();
-extern int fn_826954C0();
-extern int fn_826957D0();
-extern int fn_82696D38();
-extern int fn_826A1E40();
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+typedef struct Node_826A2010 {
+    const char *str;
+    int f4;
+    int ref;
+} Node_826A2010;
 
+typedef struct Buf_826A2010 {
+    char *str;
+    unsigned int len;
+    int f8;
+    int fc;
+    int f10;
+} Buf_826A2010;
 
-void fn_826A2010(int param_1)
+typedef struct Global_826A2010 {
+    char pad[0x78];
+    char *strings;
+} Global_826A2010;
 
+typedef struct Env_826A2010 {
+    int f0;
+    void *f4;
+    char *f8;
+    char padc[0x18 - 0xc];
+    Global_826A2010 *global;
+    int f1c;
+} Env_826A2010;
+
+extern char lbl_82196FAC[];
+extern char lbl_82196582[];
+extern unsigned char fn_82695468(Env_826A2010 *env, int n);
+extern void fn_826954C0(Env_826A2010 *env, const char *name, int a, int b);
+extern void fn_8268AFB0(Buf_826A2010 *b, void *heap);
+extern void fn_8268AFD8(Buf_826A2010 *b);
+extern void fn_826A1E40(void *obj, Global_826A2010 *g, Buf_826A2010 *b, const char *sep);
+extern void *fn_826957D0(Env_826A2010 *env, int i);
+extern void fn_82696D38(Node_826A2010 **out, void *v, Global_826A2010 *g, int a, int b);
+extern void fn_826944C8(Node_826A2010 *n);
+extern Node_826A2010 *fn_82694610(void *mgr, const char *str, unsigned int len);
+extern void fn_82681838(void *result, Node_826A2010 **s);
+
+static __forceinline void Release_826A2010(Node_826A2010 *n)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  char cVar5;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  unsigned int *puStack_50;
-  int aiStack_4c;
-  struct { unsigned int first; unsigned int second; } stack_pair_40;
+    if (--n->ref == 0) {
+        fn_826944C8(n);
+    }
+}
 
+static __forceinline void ToString_826A2010(Node_826A2010 **out, void *v, Global_826A2010 *g, int a, int b)
+{
+    fn_82696D38(out, v, g, a, b);
+}
 
-  cVar5 = fn_82695468(param_1,7);
-  if (cVar5 == '\0') {
-    fn_826954C0(param_1,0xffffffff82006e38,0,0);
-  }
-  else {
-    lVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 8) - 0x10;
-    if ((unsigned __int64)*(unsigned int *)(param_1 + 8) == 0) {
-      lVar7 = 0;
+void fn_826A2010(Env_826A2010 *env)
+{
+    char *obj;
+    Buf_826A2010 buf;
+    Node_826A2010 *sep;
+    Node_826A2010 *s;
+    Node_826A2010 *n;
+    const char *str;
+    Global_826A2010 *g;
+
+    if (!fn_82695468(env, 7)) {
+        fn_826954C0(env, "Array", 0, 0);
+        return;
     }
-    fn_8268AFB0(&stack_pair_40.first,*(unsigned int *)(*(int *)(*(int *)(param_1 + 0x18) + 0x78) + 0x288));
-    if (*(int *)(param_1 + 0x1c) == 0) {
-      fn_826A1E40(lVar7,*(unsigned int *)(param_1 + 0x18),&stack_pair_40.first,0xffffffff82196fac);
+    obj = env->f8 != 0 ? env->f8 - 0x10 : 0;
+    fn_8268AFB0(&buf, *(void **)(env->global->strings + 0x288));
+    if (env->f1c == 0) {
+        fn_826A1E40(obj, env->global, &buf, lbl_82196FAC);
+    } else {
+        g = env->global;
+        ToString_826A2010(&sep, fn_826957D0(env, 0), g, -1, 0);
+        fn_826A1E40(obj, env->global, &buf, sep->str);
+        Release_826A2010(sep);
     }
-    else {
-      uVar1 = *(unsigned int *)(param_1 + 0x18);
-      uVar3 = fn_826957D0(param_1,0);
-      fn_82696D38(&puStack_50,uVar3,uVar1,0xffffffffffffffff,0);
-      fn_826A1E40(lVar7,*(unsigned int *)(param_1 + 0x18),&stack_pair_40.first,*puStack_50);
-      uVar2 = puStack_50[2];
-      puStack_50[2] = (int)((unsigned __int64)uVar2 - 1);
-      if ((unsigned __int64)uVar2 - 1 == 0) {
-        fn_826944C8(puStack_50);
-      }
+    str = buf.str;
+    if (str == 0) {
+        str = lbl_82196582;
     }
-    uVar6 = (unsigned __int64)stack_pair_40.first;
-    if (uVar6 == 0) {
-      uVar6 = 0xffffffff82196582;
+    n = fn_82694610(env->global->strings + 0x254, str, buf.len);
+    {
+        int refs = n->ref;
+        s = n;
+        n->ref = refs + 1;
     }
-    iVar4 = fn_82694610((unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x18) + 0x78) + 0x254,uVar6,
-                              stack_pair_40.second);
-    *(int *)(iVar4 + 8) = *(int *)(iVar4 + 8) + 1;
-    aiStack_4c = iVar4;
-    fn_82681838(*(unsigned int *)(param_1 + 4),&aiStack_4c);
-    lVar7 = (unsigned __int64)*(unsigned int *)(iVar4 + 8) - 1;
-    *(int *)(iVar4 + 8) = (int)lVar7;
-    if (lVar7 == 0) {
-      fn_826944C8(iVar4);
-    }
-    fn_8268AFD8(&stack_pair_40.first);
-  }
-  return;
+    fn_82681838(env->f4, &s);
+    Release_826A2010(n);
+    fn_8268AFD8(&buf);
 }
