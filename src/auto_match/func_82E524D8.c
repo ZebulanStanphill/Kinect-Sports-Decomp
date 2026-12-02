@@ -1,126 +1,164 @@
-extern int fn_82E50F00();
-extern int fn_82E51028();
-extern int fn_82E52428();
-extern int fn_82E63250();
-extern unsigned int uStack_68;
-extern unsigned int uStack_70;
-extern unsigned int uStack_80;
+typedef struct Guid_82E524D8 {
+    unsigned int Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+} Guid_82E524D8;
 
+typedef struct PropVariant_82E524D8 {
+    unsigned char data[16];
+} PropVariant_82E524D8;
 
-__int64 fn_82E524D8(int param_1,int *param_2,unsigned int param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-                      unsigned int *param_6)
+typedef struct Item_82E524D8 {
+    Guid_82E524D8 key;          /* 0x00 */
+    PropVariant_82E524D8 value; /* 0x10 */
+} Item_82E524D8;
 
+typedef struct Attributes_82E524D8 Attributes_82E524D8;
+
+typedef struct AttributesVtbl_82E524D8 {
+    void *f00[3];
+    long (*getItem)(Attributes_82E524D8 *self, const Guid_82E524D8 *key,
+                    PropVariant_82E524D8 *value); /* 0x0c */
+    void *f10;
+    long (*compareItem)(Attributes_82E524D8 *self, const Guid_82E524D8 *key,
+                        const PropVariant_82E524D8 *value, int *result); /* 0x14 */
+    void *f18[22];
+    long (*lockStore)(Attributes_82E524D8 *self);                     /* 0x70 */
+    long (*unlockStore)(Attributes_82E524D8 *self);                   /* 0x74 */
+    long (*getCount)(Attributes_82E524D8 *self, unsigned int *count); /* 0x78 */
+    long (*getItemByIndex)(Attributes_82E524D8 *self, unsigned int index, Guid_82E524D8 *key,
+                           PropVariant_82E524D8 *value); /* 0x7c */
+} AttributesVtbl_82E524D8;
+
+struct Attributes_82E524D8 {
+    AttributesVtbl_82E524D8 *vt;
+};
+
+typedef struct Store_82E524D8 {
+    void *vt;                 /* 0x00 */
+    unsigned char lock[0x3c]; /* 0x04 */
+    Item_82E524D8 *items;     /* 0x40 */
+    unsigned int f44;         /* 0x44 */
+    unsigned int count;       /* 0x48 */
+} Store_82E524D8;
+
+extern void fn_82E50F00(void *lock, int flag);
+extern void fn_82E51028(void *lock, int flag);
+extern int fn_82E63250(Store_82E524D8 *self, Guid_82E524D8 key, const Guid_82E524D8 *excluded,
+                       unsigned int excludedCount);
+extern PropVariant_82E524D8 *fn_82E52428(Store_82E524D8 *self, const Guid_82E524D8 *key);
+
+long fn_82E524D8(Store_82E524D8 *self, Attributes_82E524D8 *store, int mode, const Guid_82E524D8 *ids,
+                 unsigned int idCount, int *out)
 {
-  __int64 lVar1;
-  int iVar3;
-  int iVar4;
-  __int64 lVar2;
-  unsigned int uVar5;
-  int iVar7;
-  unsigned __int64 uVar6;
-  unsigned int uStack_80;
-  int aiStack_7c [3];
-  unsigned __int64 uStack_70;
-  unsigned __int64 uStack_68;
-  
-  fn_82E50F00(param_1 + 4,1);
-  lVar1 = (**(int (***)())(*param_2 + 0x70))(param_2);
-  if (lVar1 < 0) goto LAB_82e527fc;
-  if (param_3 == 4) {
-    uStack_80 = 0;
-    lVar1 = (**(int (***)())(*param_2 + 0x78))(param_2,&uStack_80);
-    if (-1 < lVar1) {
-      param_3 = -(unsigned int)(uStack_80 < *(unsigned int *)(param_1 + 0x48)) & 1;
-      goto LAB_82e5256c;
-    }
-    goto LAB_82e527e8;
-  }
-LAB_82e5256c:
-  if (param_3 == 0) {
-LAB_82e5271c:
-    uVar5 = 0;
-    if (*(int *)(param_1 + 0x48) != 0) {
-      iVar4 = 0;
-      do {
-        iVar3 = fn_82E63250(param_1,*(unsigned __int64 *)(iVar4 + *(int *)(param_1 + 0x40)),
-                                *(unsigned __int64 *)(iVar4 + *(int *)(param_1 + 0x40) + 8),param_4,
-                                param_5);
-        if (iVar3 == 0) {
-          iVar3 = iVar4 + *(int *)(param_1 + 0x40);
-          lVar1 = (**(int (***)())(*param_2 + 0x14))(param_2,iVar3,iVar3 + 0x10,aiStack_7c);
-          if (lVar1 < 0) goto LAB_82e527e8;
-          if (aiStack_7c[0] == 0) goto LAB_82e52714;
-        }
-        uVar5 = uVar5 + 1;
-        iVar4 = iVar4 + 0x20;
-      } while (uVar5 < *(unsigned int *)(param_1 + 0x48));
-    }
-    if (param_3 == 2) {
-      uStack_80 = 0;
-      lVar1 = (**(int (***)())(*param_2 + 0x78))(param_2,&uStack_80);
-      if (-1 < lVar1) {
-        if (uStack_80 == *(unsigned int *)(param_1 + 0x48)) goto LAB_82e527e0;
-LAB_82e52714:
-        *param_6 = 0;
-      }
-    }
-    else {
-LAB_82e527e0:
-      *param_6 = 1;
-    }
-  }
-  else if (param_3 == 1) {
-    uStack_80 = 0;
-    lVar1 = (**(int (***)())(*param_2 + 0x78))(param_2,&uStack_80);
-    if (-1 < lVar1) {
-      uVar6 = 0;
-      if (uStack_80 != 0) {
-        do {
-          lVar1 = (**(int (***)())(*param_2 + 0x7c))(param_2,uVar6,&uStack_70,0);
-          if (lVar1 < 0) goto LAB_82e527e8;
-          iVar4 = fn_82E63250(param_1,uStack_70,uStack_68,param_4,param_5);
-          if (iVar4 == 0) {
-            lVar2 = fn_82E52428(param_1,&uStack_70);
-            if (lVar2 == 0) goto LAB_82e52714;
-            lVar1 = (**(int (***)())(*param_2 + 0x14))(param_2,&uStack_70,lVar2,aiStack_7c);
-            if (lVar1 < 0) goto LAB_82e527e8;
-            if (aiStack_7c[0] == 0) goto LAB_82e52714;
-          }
-          uVar6 = uVar6 + 1;
-        } while ((uVar6 & 0xffffffff) < (unsigned __int64)uStack_80);
-      }
-      goto LAB_82e527e0;
-    }
-  }
-  else {
-    if (param_3 < 3) goto LAB_82e5271c;
-    if (param_3 == 3) {
-      uVar5 = 0;
-      if (*(int *)(param_1 + 0x48) != 0) {
-        iVar4 = 0;
-        do {
-          iVar7 = iVar4 + *(int *)(param_1 + 0x40);
-          iVar3 = fn_82E63250(param_1,*(unsigned __int64 *)(iVar4 + *(int *)(param_1 + 0x40)),
-                                  *(unsigned __int64 *)(iVar7 + 8),param_4,param_5);
-          if ((iVar3 == 0) && (iVar3 = (**(int (***)())(*param_2 + 0xc))(param_2,iVar7,0), -1 < iVar3))
-          {
-            iVar3 = iVar4 + *(int *)(param_1 + 0x40);
-            lVar1 = (**(int (***)())(*param_2 + 0x14))(param_2,iVar3,iVar3 + 0x10,&uStack_80);
-            if (lVar1 < 0) goto LAB_82e527e8;
-            if (uStack_80 == 0) goto LAB_82e52714;
-          }
-          uVar5 = uVar5 + 1;
-          iVar4 = iVar4 + 0x20;
-        } while (uVar5 < *(unsigned int *)(param_1 + 0x48));
-      }
-      goto LAB_82e527e0;
-    }
-    lVar1 = -0x7ff8ffa9;
-  }
-LAB_82e527e8:
-  (**(int (***)())(*param_2 + 0x74))(param_2);
-LAB_82e527fc:
-  fn_82E51028(param_1 + 4,1);
-  return lVar1;
-}
+    long hr;
+    unsigned int i;
 
+    fn_82E50F00(self->lock, 1);
+    hr = store->vt->lockStore(store);
+    if (hr >= 0) {
+        if (mode == 4) {
+            unsigned int count = 0;
+            hr = store->vt->getCount(store, &count);
+            if (hr < 0) {
+                goto unlock;
+            }
+            mode = (count < self->count) ? 1 : 0;
+        }
+
+        switch (mode) {
+        case 3:
+            for (i = 0; i < self->count; i++) {
+                Guid_82E524D8 *k = &self->items[i].key;
+                if (!fn_82E63250(self, *k, ids, idCount)) {
+                    if (store->vt->getItem(store, k, 0) >= 0) {
+                        int eq;
+                        hr = store->vt->compareItem(store, &self->items[i].key, &self->items[i].value, &eq);
+                        if (hr < 0) {
+                            goto unlock;
+                        }
+                        if (eq == 0) {
+                            *out = 0;
+                            goto unlock;
+                        }
+                    }
+                }
+            }
+            *out = 1;
+            break;
+
+        case 1: {
+            unsigned int count = 0;
+            hr = store->vt->getCount(store, &count);
+            if (hr < 0) {
+                goto unlock;
+            }
+            for (i = 0; i < count; i++) {
+                Guid_82E524D8 key;
+                hr = store->vt->getItemByIndex(store, i, &key, 0);
+                if (hr < 0) {
+                    goto unlock;
+                }
+                if (!fn_82E63250(self, key, ids, idCount)) {
+                    int eq;
+                    void *val = fn_82E52428(self, &key);
+                    if (val == 0) {
+                        *out = 0;
+                        goto unlock;
+                    }
+                    hr = store->vt->compareItem(store, &key, val, &eq);
+                    if (hr < 0) {
+                        goto unlock;
+                    }
+                    if (eq == 0) {
+                        *out = 0;
+                        goto unlock;
+                    }
+                }
+            }
+            *out = 1;
+            break;
+        }
+
+        case 0:
+        case 2:
+            for (i = 0; i < self->count; i++) {
+                if (!fn_82E63250(self, self->items[i].key, ids, idCount)) {
+                    int eq;
+                    hr = store->vt->compareItem(store, &self->items[i].key, &self->items[i].value, &eq);
+                    if (hr < 0) {
+                        goto unlock;
+                    }
+                    if (eq == 0) {
+                        *out = 0;
+                        goto unlock;
+                    }
+                }
+            }
+            if (mode == 2) {
+                unsigned int count = 0;
+                hr = store->vt->getCount(store, &count);
+                if (hr < 0) {
+                    goto unlock;
+                }
+                if (count != self->count) {
+                    *out = 0;
+                    goto unlock;
+                }
+            }
+            *out = 1;
+            break;
+
+        default:
+            hr = 0x80070057;
+            break;
+        }
+
+    unlock:
+        store->vt->unlockStore(store);
+    }
+
+    fn_82E51028(self->lock, 1);
+    return hr;
+}

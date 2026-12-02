@@ -4338,11 +4338,15 @@
           "/O1"
         ]
       },
-      "auto_match/func_82231718.c": {
-        "status": "NonMatching",
+      "auto_match/func_82231718.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_82231718@@U?$less@UElement_82231718@@@std@@V?$allocator@UElement_82231718@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_82231718@@U?$less@UElement_82231718@@@std@@V?$allocator@UElement_82231718@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_82231718"
+        }
       },
       "auto_match/func_82231AD8.cpp": {
         "status": "Matching",
@@ -8624,11 +8628,15 @@
           "/O1"
         ]
       },
-      "auto_match/func_8224FFC8.c": {
-        "status": "NonMatching",
+      "auto_match/func_8224FFC8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_8224FFC8@@U?$less@UElement_8224FFC8@@@std@@V?$allocator@UElement_8224FFC8@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_8224FFC8@@U?$less@UElement_8224FFC8@@@std@@V?$allocator@UElement_8224FFC8@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_8224FFC8"
+        }
       },
       "auto_match/func_82250398.cpp": {
         "status": "Matching",
@@ -25726,7 +25734,7 @@
         ]
       },
       "auto_match/func_82327C48.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -36725,11 +36733,15 @@
         ],
         "vc_include": true
       },
-      "auto_match/func_823B7FF8.c": {
-        "status": "NonMatching",
+      "auto_match/func_823B7FF8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_823B7FF8@@U?$less@UElement_823B7FF8@@@std@@V?$allocator@UElement_823B7FF8@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_823B7FF8@@U?$less@UElement_823B7FF8@@@std@@V?$allocator@UElement_823B7FF8@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_823B7FF8"
+        }
       },
       "auto_match/func_823B83B0.c": {
         "status": "Matching",
@@ -54748,11 +54760,12 @@
           "/O1"
         ]
       },
-      "auto_match/func_824A1758.c": {
-        "status": "NonMatching",
+      "auto_match/func_824A1758.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "vc_include": true
       },
       "auto_match/func_824A1B50.c": {
         "status": "Matching",
@@ -57071,7 +57084,7 @@
         ]
       },
       "auto_match/func_824BC050.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -63423,11 +63436,15 @@
           "/O1"
         ]
       },
-      "auto_match/func_82518A78.c": {
-        "status": "NonMatching",
+      "auto_match/func_82518A78.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_82518A78@@U?$less@UElement_82518A78@@@std@@V?$allocator@UElement_82518A78@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_82518A78@@U?$less@UElement_82518A78@@@std@@V?$allocator@UElement_82518A78@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_82518A78"
+        }
       },
       "auto_match/func_82518E40.c": {
         "status": "Matching",
@@ -151965,11 +151982,16 @@
         ],
         "vc_include": true
       },
-      "auto_match/func_8287F198.c": {
-        "status": "NonMatching",
+      "auto_match/func_8287F198.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_8287F198@@U?$less@UElement_8287F198@@@std@@V?$allocator@UElement_8287F198@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_8287F198@@U?$less@UElement_8287F198@@@std@@V?$allocator@UElement_8287F198@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_8287F198",
+          "helper_8287CA18": "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_8287EFA0@@U?$less@UElement_8287EFA0@@@std@@V?$allocator@UElement_8287EFA0@@@3@$0A@@std@@@std@@U_Iterator_base0@2@@std@@QAAAAV01@XZ"
+        }
       },
       "auto_match/func_8287F5A0.c": {
         "status": "Matching",
@@ -153074,11 +153096,15 @@
           "/O2"
         ]
       },
-      "auto_match/func_82888E40.c": {
-        "status": "NonMatching",
+      "auto_match/func_82888E40.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_82888E40@@U?$less@UElement_82888E40@@@std@@V?$allocator@UElement_82888E40@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_82888E40@@U?$less@UElement_82888E40@@@std@@V?$allocator@UElement_82888E40@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_82888E40"
+        }
       },
       "auto_match/func_82889220.c": {
         "status": "Matching",
@@ -156946,11 +156972,15 @@
         ],
         "vc_include": true
       },
-      "auto_match/func_828A7838.c": {
-        "status": "NonMatching",
+      "auto_match/func_828A7838.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_828A7838@@U?$less@UElement_828A7838@@@std@@V?$allocator@UElement_828A7838@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_828A7838@@U?$less@UElement_828A7838@@@std@@V?$allocator@UElement_828A7838@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_828A7838"
+        }
       },
       "auto_match/func_828A7C40.c": {
         "status": "NonMatching",
@@ -161586,11 +161616,15 @@
           "/O2"
         ]
       },
-      "auto_match/func_828C9FD8.c": {
-        "status": "NonMatching",
+      "auto_match/func_828C9FD8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_828C9FD8@@U?$less@UElement_828C9FD8@@@std@@V?$allocator@UElement_828C9FD8@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_828C9FD8@@U?$less@UElement_828C9FD8@@@std@@V?$allocator@UElement_828C9FD8@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_828C9FD8"
+        }
       },
       "auto_match/func_828CA3C8.c": {
         "status": "NonMatching",
@@ -261697,7 +261731,7 @@
         ]
       },
       "auto_match/func_82E524D8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -265653,10 +265687,12 @@
         ]
       },
       "auto_match/func_82E78410.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/Oi"
+        ],
+        "vc_include": true
       },
       "auto_match/func_82E78690.c": {
         "status": "Matching",
@@ -277417,11 +277453,15 @@
           "/O1"
         ]
       },
-      "auto_match/func_82F58028.c": {
-        "status": "NonMatching",
+      "auto_match/func_82F58028.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "?erase@?$_Tree@V?$_Tset_traits@UElement_82F58028@@U?$less@UElement_82F58028@@@std@@V?$allocator@UElement_82F58028@@@3@$0A@@std@@@std@@QAA?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tset_traits@UElement_82F58028@@U?$less@UElement_82F58028@@@std@@V?$allocator@UElement_82F58028@@@3@$0A@@std@@@std@@@2@V32@@Z": "fn_82F58028"
+        }
       },
       "auto_match/func_82F583E0.cpp": {
         "status": "Matching",
