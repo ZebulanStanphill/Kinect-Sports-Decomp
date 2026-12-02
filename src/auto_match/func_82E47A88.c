@@ -1,124 +1,157 @@
-extern int fn_82E47870();
-extern int fn_82E63250();
-extern unsigned int uStack_68;
-extern unsigned int uStack_70;
-extern unsigned int uStack_80;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
 
+typedef struct {
+    unsigned long Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+} Guid_82E47A88;
 
-__int64 fn_82E47A88(int param_1,int *param_2,unsigned int param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-                      unsigned int *param_6)
+typedef struct {
+    Guid_82E47A88 key;
+    unsigned char val[0x10];
+} Entry_82E47A88;
 
+typedef struct {
+    char pad0[4];
+    char cs[0x1c];
+    Entry_82E47A88 *entries;
+    int pad28;
+    unsigned int count;
+} Obj_82E47A88;
+
+typedef struct Store_82E47A88 Store_82E47A88;
+
+typedef struct {
+    void *f00, *f04, *f08;
+    int (*slot0c)(Store_82E47A88 *, const Guid_82E47A88 *, int);
+    void *f10;
+    long (*Equals)(Store_82E47A88 *, const Guid_82E47A88 *, const void *, int *);
+    void *pad18[22];
+    long (*Lock)(Store_82E47A88 *);
+    long (*Unlock)(Store_82E47A88 *);
+    long (*GetCount)(Store_82E47A88 *, unsigned int *);
+    long (*GetAt)(Store_82E47A88 *, unsigned int, Guid_82E47A88 *, int);
+} StoreVt_82E47A88;
+
+struct Store_82E47A88 {
+    StoreVt_82E47A88 *vt;
+};
+
+extern int fn_82E63250(void *self, Guid_82E47A88 id, const Guid_82E47A88 *ids, unsigned int count);
+extern void *fn_82E47870(Obj_82E47A88 *o, Guid_82E47A88 *key);
+
+long fn_82E47A88(Obj_82E47A88 *self, Store_82E47A88 *store, int mode, const Guid_82E47A88 *ids,
+                 unsigned int idCount, int *out)
 {
-  __int64 lVar1;
-  int iVar3;
-  int iVar4;
-  __int64 lVar2;
-  unsigned int uVar5;
-  int iVar7;
-  unsigned __int64 uVar6;
-  unsigned int uStack_80;
-  int aiStack_7c [3];
-  unsigned __int64 uStack_70;
-  unsigned __int64 uStack_68;
-  
-  RtlEnterCriticalSection(param_1 + 4);
-  lVar1 = (**(int (***)())(*param_2 + 0x70))(param_2);
-  if (lVar1 < 0) goto LAB_82e47da8;
-  if (param_3 == 4) {
-    uStack_80 = 0;
-    lVar1 = (**(int (***)())(*param_2 + 0x78))(param_2,&uStack_80);
-    if (-1 < lVar1) {
-      param_3 = -(unsigned int)(uStack_80 < *(unsigned int *)(param_1 + 0x28)) & 1;
-      goto LAB_82e47b18;
-    }
-    goto LAB_82e47d94;
-  }
-LAB_82e47b18:
-  if (param_3 == 0) {
-LAB_82e47cc8:
-    uVar5 = 0;
-    if (*(int *)(param_1 + 0x28) != 0) {
-      iVar4 = 0;
-      do {
-        iVar3 = fn_82E63250(param_1,*(unsigned __int64 *)(iVar4 + *(int *)(param_1 + 0x20)),
-                                *(unsigned __int64 *)(iVar4 + *(int *)(param_1 + 0x20) + 8),param_4,
-                                param_5);
-        if (iVar3 == 0) {
-          iVar3 = iVar4 + *(int *)(param_1 + 0x20);
-          lVar1 = (**(int (***)())(*param_2 + 0x14))(param_2,iVar3,iVar3 + 0x10,aiStack_7c);
-          if (lVar1 < 0) goto LAB_82e47d94;
-          if (aiStack_7c[0] == 0) goto LAB_82e47cc0;
-        }
-        uVar5 = uVar5 + 1;
-        iVar4 = iVar4 + 0x20;
-      } while (uVar5 < *(unsigned int *)(param_1 + 0x28));
-    }
-    if (param_3 == 2) {
-      uStack_80 = 0;
-      lVar1 = (**(int (***)())(*param_2 + 0x78))(param_2,&uStack_80);
-      if (-1 < lVar1) {
-        if (uStack_80 == *(unsigned int *)(param_1 + 0x28)) goto LAB_82e47d8c;
-LAB_82e47cc0:
-        *param_6 = 0;
-      }
-    }
-    else {
-LAB_82e47d8c:
-      *param_6 = 1;
-    }
-  }
-  else if (param_3 == 1) {
-    uStack_80 = 0;
-    lVar1 = (**(int (***)())(*param_2 + 0x78))(param_2,&uStack_80);
-    if (-1 < lVar1) {
-      uVar6 = 0;
-      if (uStack_80 != 0) {
-        do {
-          lVar1 = (**(int (***)())(*param_2 + 0x7c))(param_2,uVar6,&uStack_70,0);
-          if (lVar1 < 0) goto LAB_82e47d94;
-          iVar4 = fn_82E63250(param_1,uStack_70,uStack_68,param_4,param_5);
-          if (iVar4 == 0) {
-            lVar2 = fn_82E47870(param_1,&uStack_70);
-            if (lVar2 == 0) goto LAB_82e47cc0;
-            lVar1 = (**(int (***)())(*param_2 + 0x14))(param_2,&uStack_70,lVar2,aiStack_7c);
-            if (lVar1 < 0) goto LAB_82e47d94;
-            if (aiStack_7c[0] == 0) goto LAB_82e47cc0;
-          }
-          uVar6 = uVar6 + 1;
-        } while ((uVar6 & 0xffffffff) < (unsigned __int64)uStack_80);
-      }
-      goto LAB_82e47d8c;
-    }
-  }
-  else {
-    if (param_3 < 3) goto LAB_82e47cc8;
-    if (param_3 == 3) {
-      uVar5 = 0;
-      if (*(int *)(param_1 + 0x28) != 0) {
-        iVar4 = 0;
-        do {
-          iVar7 = iVar4 + *(int *)(param_1 + 0x20);
-          iVar3 = fn_82E63250(param_1,*(unsigned __int64 *)(iVar4 + *(int *)(param_1 + 0x20)),
-                                  *(unsigned __int64 *)(iVar7 + 8),param_4,param_5);
-          if ((iVar3 == 0) && (iVar3 = (**(int (***)())(*param_2 + 0xc))(param_2,iVar7,0), -1 < iVar3))
-          {
-            iVar3 = iVar4 + *(int *)(param_1 + 0x20);
-            lVar1 = (**(int (***)())(*param_2 + 0x14))(param_2,iVar3,iVar3 + 0x10,&uStack_80);
-            if (lVar1 < 0) goto LAB_82e47d94;
-            if (uStack_80 == 0) goto LAB_82e47cc0;
-          }
-          uVar5 = uVar5 + 1;
-          iVar4 = iVar4 + 0x20;
-        } while (uVar5 < *(unsigned int *)(param_1 + 0x28));
-      }
-      goto LAB_82e47d8c;
-    }
-    lVar1 = -0x7ff8ffa9;
-  }
-LAB_82e47d94:
-  (**(int (***)())(*param_2 + 0x74))(param_2);
-LAB_82e47da8:
-  RtlLeaveCriticalSection(param_1 + 4);
-  return lVar1;
-}
+    long hr;
+    unsigned int i;
 
+    RtlEnterCriticalSection(self->cs);
+    hr = store->vt->Lock(store);
+    if (hr >= 0) {
+        if (mode == 4) {
+            unsigned int count = 0;
+            hr = store->vt->GetCount(store, &count);
+            if (hr < 0) {
+                goto unlock;
+            }
+            mode = (count < self->count) ? 1 : 0;
+        }
+
+        switch (mode) {
+        case 3:
+            for (i = 0; i < self->count; i++) {
+                Guid_82E47A88 *k = &self->entries[i].key;
+                if (!fn_82E63250(self, *k, ids, idCount)) {
+                    if (store->vt->slot0c(store, k, 0) >= 0) {
+                        int eq;
+                        hr = store->vt->Equals(store, &self->entries[i].key, self->entries[i].val, &eq);
+                        if (hr < 0) {
+                            goto unlock;
+                        }
+                        if (eq == 0) {
+                            *out = 0;
+                            goto unlock;
+                        }
+                    }
+                }
+            }
+            *out = 1;
+            break;
+
+        case 1: {
+            unsigned int count = 0;
+            hr = store->vt->GetCount(store, &count);
+            if (hr < 0) {
+                goto unlock;
+            }
+            for (i = 0; i < count; i++) {
+                Guid_82E47A88 key;
+                hr = store->vt->GetAt(store, i, &key, 0);
+                if (hr < 0) {
+                    goto unlock;
+                }
+                if (!fn_82E63250(self, key, ids, idCount)) {
+                    int eq;
+                    void *val = fn_82E47870(self, &key);
+                    if (val == 0) {
+                        *out = 0;
+                        goto unlock;
+                    }
+                    hr = store->vt->Equals(store, &key, val, &eq);
+                    if (hr < 0) {
+                        goto unlock;
+                    }
+                    if (eq == 0) {
+                        *out = 0;
+                        goto unlock;
+                    }
+                }
+            }
+            *out = 1;
+            break;
+        }
+
+        case 0:
+        case 2:
+            for (i = 0; i < self->count; i++) {
+                if (!fn_82E63250(self, self->entries[i].key, ids, idCount)) {
+                    int eq;
+                    hr = store->vt->Equals(store, &self->entries[i].key, self->entries[i].val, &eq);
+                    if (hr < 0) {
+                        goto unlock;
+                    }
+                    if (eq == 0) {
+                        *out = 0;
+                        goto unlock;
+                    }
+                }
+            }
+            if (mode == 2) {
+                unsigned int count = 0;
+                hr = store->vt->GetCount(store, &count);
+                if (hr < 0) {
+                    goto unlock;
+                }
+                if (count != self->count) {
+                    *out = 0;
+                    goto unlock;
+                }
+            }
+            *out = 1;
+            break;
+
+        default:
+            hr = 0x80070057;
+            break;
+        }
+
+    unlock:
+        store->vt->Unlock(store);
+    }
+
+    RtlLeaveCriticalSection(self->cs);
+    return hr;
+}
