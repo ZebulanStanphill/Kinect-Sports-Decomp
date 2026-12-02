@@ -1,47 +1,60 @@
-extern int fn_824BC468();
-extern int fn_82512508();
-extern int fn_828EA5F8();
-extern int fn_828EA610();
-extern unsigned int lbl_824BC5A0;
+typedef struct Obj Obj;
 
+struct Inner {
+    char pad[0x8dc];
+    unsigned int a8dc;
+};
 
-void fn_824BC388(int param_1,int param_2)
+struct Obj {
+    char pad[0x100];
+    struct Inner *inner;
+};
 
+typedef struct Mgr {
+    char cs[0x1c];
+    Obj *obj;
+    int state;
+    int f24;
+    int f28;
+    void (*fn)(void);
+    int busy;
+    int failed;
+} Mgr;
+
+extern int fn_824BC468(Mgr *m, Obj *o);
+extern unsigned char fn_82512508(Obj *o);
+extern unsigned char fn_828EA5F8(Obj *o);
+extern unsigned char fn_828EA610(Obj *o);
+extern void fn_824BC5A0(void);
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+
+void fn_824BC388(Mgr *m, Obj *o)
 {
-  char cVar2;
-  int iVar1;
-  
-  if (param_2 != 0) {
-    cVar2 = fn_828EA610(param_2);
-    if (cVar2 == '\0') {
-      cVar2 = fn_828EA5F8(param_2);
-      if (cVar2 != '\0') {
-        if (*(int *)(*(int *)(param_2 + 0x100) + 0x8dc) != 1) {
-          *(unsigned int *)(*(int *)(param_2 + 0x100) + 0x8dc) = 1;
+    if (o != 0) {
+        if (!fn_828EA610(o)) {
+            if (fn_828EA5F8(o)) {
+                if (o->inner->a8dc != 1) {
+                    o->inner->a8dc = 1;
+                }
+                RtlEnterCriticalSection(m);
+                if (m->busy != 0) {
+                    m->failed = 1;
+                    RtlLeaveCriticalSection(m);
+                } else {
+                    RtlLeaveCriticalSection(m);
+                    if (fn_82512508(o) && fn_824BC468(m, o) != 0) {
+                        m->obj = o;
+                        m->busy = 1;
+                        m->state = 0x237;
+                        m->f24 = 4;
+                        m->f28 = 0;
+                        m->fn = fn_824BC5A0;
+                    } else {
+                        m->failed = 1;
+                    }
+                }
+            }
         }
-        RtlEnterCriticalSection(param_1);
-        if (*(int *)(param_1 + 0x30) == 0) {
-          RtlLeaveCriticalSection(param_1);
-          cVar2 = fn_82512508(param_2);
-          if ((cVar2 == '\0') || (iVar1 = fn_824BC468(param_1,param_2), iVar1 == 0)) {
-            *(unsigned int *)(param_1 + 0x34) = 1;
-          }
-          else {
-            *(int *)(param_1 + 0x1c) = param_2;
-            *(unsigned int *)(param_1 + 0x30) = 1;
-            *(unsigned int *)(param_1 + 0x20) = 0x237;
-            *(unsigned int *)(param_1 + 0x24) = 4;
-            *(unsigned int *)(param_1 + 0x28) = 0;
-            *(unsigned char **)(param_1 + 0x2c) = &lbl_824BC5A0;
-          }
-        }
-        else {
-          *(unsigned int *)(param_1 + 0x34) = 1;
-          RtlLeaveCriticalSection(param_1);
-        }
-      }
     }
-  }
-  return;
 }
-

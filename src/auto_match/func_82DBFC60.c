@@ -1,50 +1,69 @@
-#define TBLr 0
-extern int fn_82DBF878();
-extern unsigned int lbl_82132BC4;
-extern unsigned int lbl_8323B4A0;
+extern unsigned __int64 __mftb(void);
 
+typedef struct {
+    const char *name;
+    unsigned time, unused;
+} TimerEntry_82DBFC60;
 
-void fn_82DBFC60(int param_1)
+typedef struct {
+    void *pad;
+    TimerEntry_82DBFC60 *current;
+    void *pad2;
+    TimerEntry_82DBFC60 *end;
+} TimerStream_82DBFC60;
 
+extern TimerStream_82DBFC60 *KeTlsGetValue(unsigned);
+extern unsigned lbl_8323B4A0;
+
+static __forceinline void Set_timer_82DBFC60(unsigned *p, unsigned v)
 {
-  unsigned int *puVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  int *piVar6;
-  __int64 lVar7;
-  
-  piVar6 = (int *)(*(int *)(param_1 + 4) + 0x20);
-  uVar5 = (unsigned __int64)*(unsigned short *)(*(int *)(param_1 + 4) + 0x24) - 1;
-  if (-1 < (__int64)uVar5) {
-    lVar7 = (uVar5 & 0x3fffffff) << 2;
-    do {
-      if (*(int *)((int)lVar7 + *piVar6) != 0) {
-        iVar4 = KeTlsGetValue(lbl_8323B4A0);
-        puVar1 = *(unsigned int **)(iVar4 + 4);
-        if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-          *puVar1 = "TtconRepairedCb";
-          uVar3 = TBLr;
-          puVar1[1] = (int)uVar3;
-          *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-        }
-        piVar2 = *(int **)((int)lVar7 + *piVar6);
-        (**(int (***)())(*piVar2 + 0x14))(piVar2,param_1);
-        iVar4 = KeTlsGetValue(lbl_8323B4A0);
-        puVar1 = *(unsigned int **)(iVar4 + 4);
-        if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-          *puVar1 = &lbl_82132BC4;
-          uVar3 = TBLr;
-          puVar1[1] = (int)uVar3;
-          *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-        }
-      }
-      uVar5 = uVar5 - 1;
-      lVar7 = lVar7 + -4;
-    } while (-1 < (__int64)uVar5);
-  }
-  fn_82DBF878(piVar6);
-  return;
+    *p = v;
 }
 
+static __forceinline void timer_82DBFC60(const char *name)
+{
+    TimerStream_82DBFC60 *stream = KeTlsGetValue(lbl_8323B4A0);
+    TimerEntry_82DBFC60 *current;
+    current = stream->current;
+    if (current < stream->end) {
+        TimerEntry_82DBFC60 *entry = stream->current;
+        entry->name = name;
+        Set_timer_82DBFC60(&entry->time, (unsigned)__mftb());
+        stream->current = entry + 1;
+    }
+}
+
+typedef struct {
+    void (**vt)();
+} Item_82DBFC60;
+
+typedef struct {
+    Item_82DBFC60 **data;
+    unsigned short count;
+} Vec_82DBFC60;
+
+typedef struct {
+    char pad[0x20];
+    Vec_82DBFC60 vec;
+} Collection_82DBFC60;
+
+typedef struct {
+    int pad;
+    Collection_82DBFC60 *collection;
+} State_82DBFC60;
+
+extern void fn_82DBF878(Vec_82DBFC60 *);
+
+void fn_82DBFC60(State_82DBFC60 *self)
+{
+    Vec_82DBFC60 *v = &self->collection->vec;
+    int i;
+    for (i = v->count - 1; i >= 0; --i) {
+        if (v->data[i]) {
+            timer_82DBFC60("TtconRepairedCb");
+            v->data[i]->vt[5](v->data[i], self);
+            timer_82DBFC60("Et");
+        }
+    }
+    fn_82DBF878(v);
+}

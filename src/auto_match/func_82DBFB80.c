@@ -1,50 +1,66 @@
-#define TBLr 0
-extern int fn_82DBF878();
-extern unsigned int lbl_82132BC4;
-extern unsigned int lbl_8323B4A0;
+extern unsigned __int64 __mftb(void);
 
+typedef struct {
+    const char *name;
+    unsigned time, unused;
+} TimerEntry_82DBFB80;
 
-void fn_82DBFB80(int param_1)
+typedef struct {
+    void *pad;
+    TimerEntry_82DBFB80 *current;
+    void *pad2;
+    TimerEntry_82DBFB80 *end;
+} TimerStream_82DBFB80;
 
+extern TimerStream_82DBFB80 *KeTlsGetValue(unsigned);
+extern unsigned lbl_8323B4A0;
+
+static __forceinline void timer_82DBFB80(const char *name)
 {
-  unsigned int *puVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  int *piVar6;
-  __int64 lVar7;
-  
-  piVar6 = (int *)(*(int *)(param_1 + 4) + 0x20);
-  uVar5 = (unsigned __int64)*(unsigned short *)(*(int *)(param_1 + 4) + 0x24) - 1;
-  if (-1 < (__int64)uVar5) {
-    lVar7 = (uVar5 & 0x3fffffff) << 2;
-    do {
-      if (*(int *)((int)lVar7 + *piVar6) != 0) {
-        iVar4 = KeTlsGetValue(lbl_8323B4A0);
-        puVar1 = *(unsigned int **)(iVar4 + 4);
-        if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-          *puVar1 = "TtconBrokenCb";
-          uVar3 = TBLr;
-          puVar1[1] = (int)uVar3;
-          *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-        }
-        piVar2 = *(int **)((int)lVar7 + *piVar6);
-        (**(int (***)())(*piVar2 + 0x10))(piVar2,param_1);
-        iVar4 = KeTlsGetValue(lbl_8323B4A0);
-        puVar1 = *(unsigned int **)(iVar4 + 4);
-        if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-          *puVar1 = &lbl_82132BC4;
-          uVar3 = TBLr;
-          puVar1[1] = (int)uVar3;
-          *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-        }
-      }
-      uVar5 = uVar5 - 1;
-      lVar7 = lVar7 + -4;
-    } while (-1 < (__int64)uVar5);
-  }
-  fn_82DBF878(piVar6);
-  return;
+    TimerStream_82DBFB80 *stream = KeTlsGetValue(lbl_8323B4A0);
+    TimerEntry_82DBFB80 *end;
+    end = stream->end;
+    if (stream->current < end) {
+        TimerEntry_82DBFB80 *entry = stream->current;
+        entry->name = name;
+        entry->time = (unsigned)__mftb();
+        stream->current = entry + 1;
+    }
 }
 
+typedef struct {
+    void (**vt)();
+} Item_82DBFB80;
+
+typedef struct {
+    Item_82DBFB80 **data;
+    unsigned short count;
+} Vec_82DBFB80;
+
+typedef struct {
+    char pad[0x20];
+    Vec_82DBFB80 vec;
+} Collection_82DBFB80;
+
+typedef struct {
+    int pad;
+    Collection_82DBFB80 *collection;
+} State_82DBFB80;
+
+extern void fn_82DBF878(Vec_82DBFB80 *);
+
+void fn_82DBFB80(State_82DBFB80 *self)
+{
+    Vec_82DBFB80 *v = &self->collection->vec;
+    int i;
+    for (i = v->count - 1; i >= 0; --i) {
+        if (v->data[i]) {
+            Item_82DBFB80 **data;
+            timer_82DBFB80("TtconBrokenCb");
+            data = v->data;
+            data[i]->vt[4](v->data[i], self);
+            timer_82DBFB80("Et");
+        }
+    }
+    fn_82DBF878(v);
+}

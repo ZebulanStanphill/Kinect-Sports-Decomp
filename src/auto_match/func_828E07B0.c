@@ -1,55 +1,67 @@
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_b0;
-extern int fn_8223C478();
-extern int fn_8265CA20();
-extern int fn_828E04E8();
-extern int fn_828E9D28();
-extern int fn_828E9D90();
-extern int fn_828E9DA8();
-extern int fn_828E9FF8();
-extern int fn_828EA2D8();
-extern unsigned int iStack_98;
-extern unsigned int lbl_82026D2C;
-extern unsigned int uStack_90;
-extern unsigned int uStack_94;
-extern unsigned int uStack_9c;
+typedef struct Obj_828E07B0 Obj_828E07B0;
 
+typedef struct Vtbl_828E07B0 {
+    void *slots[16];
+    void (*getData)(Obj_828E07B0 *self, unsigned char *buf);
+} Vtbl_828E07B0;
 
-void fn_828E07B0(int *param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4)
+struct Obj_828E07B0 {
+    Vtbl_828E07B0 *vt;
+};
 
+typedef struct BitStream_828E07B0 {
+    int f0[4];
+    unsigned char *ptr;
+    int size;
+    void *mem;
+    int f1c;
+    int f20;
+} BitStream_828E07B0;
+
+typedef struct BitPos_828E07B0 {
+    unsigned int byteOff : 29;
+    unsigned int bitOff : 3;
+} BitPos_828E07B0;
+
+extern BitPos_828E07B0 lbl_82026D2C[];
+extern void fn_828E9D28(BitStream_828E07B0 *s, unsigned char *p, int size);
+extern int fn_828E9DA8(BitStream_828E07B0 *s);
+extern int fn_828E9D90(BitStream_828E07B0 *s);
+extern void fn_828E9FF8(BitStream_828E07B0 *s, unsigned int bits);
+extern void fn_8223C478(BitStream_828E07B0 *s, int bits, int flag);
+extern void fn_828EA2D8(BitStream_828E07B0 *s, int data, int count);
+extern void fn_828E04E8(Obj_828E07B0 *self, unsigned char *buf);
+extern void fn_8265CA20(void *p);
+
+void fn_828E07B0(Obj_828E07B0 *param_1, int param_2, int param_3, int param_4)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  unsigned char auStack_b0 [16];
-  unsigned char *puStack_a0;
-  unsigned int uStack_9c;
-  int iStack_98;
-  unsigned int uStack_94;
-  unsigned int uStack_90;
-  unsigned char auStack_80 [112];
-  
-  uVar1 = *(unsigned int *)(&lbl_82026D2C + param_2 * 4);
-  (**(int (***)())(*param_1 + 0x40))(param_1,auStack_80);
-  puStack_a0 = auStack_80 + (uVar1 >> 3);
-  iStack_98 = 0;
-  uStack_94 = 0;
-  uStack_90 = 0;
-  uStack_9c = 0x41;
-  fn_828E9D28(auStack_b0,puStack_a0,0x41);
-  if ((uVar1 & 7) != 0) {
-    iVar2 = fn_828E9DA8(auStack_b0);
-    iVar3 = fn_828E9D90(auStack_b0);
-    if ((int)(uVar1 & 7) <= iVar2 - iVar3) {
-      fn_828E9FF8(auStack_b0,uVar1 & 7);
-    }
-  }
-  fn_8223C478(auStack_b0,(param_4 & 0x1fffffff) << 3,0);
-  fn_828EA2D8(auStack_b0,param_3,param_4);
-  fn_828E04E8(param_1,auStack_80);
-  if (iStack_98 != 0) {
-    fn_8265CA20();
-  }
-  return;
-}
+    unsigned char buf[0x41];
+    BitStream_828E07B0 s;
+    unsigned int byteOff;
+    unsigned int bitOff;
+    unsigned char *p;
 
+    byteOff = lbl_82026D2C[param_2].byteOff;
+    bitOff = lbl_82026D2C[param_2].bitOff;
+    param_1->vt->getData(param_1, buf);
+    p = buf + byteOff;
+    s.ptr = p;
+    s.mem = 0;
+    s.f1c = 0;
+    s.f20 = 0;
+    s.size = 0x41;
+    fn_828E9D28(&s, p, 0x41);
+    if (bitOff != 0) {
+        int a = fn_828E9DA8(&s);
+        int b = fn_828E9D90(&s);
+        if ((int)bitOff <= a - b) {
+            fn_828E9FF8(&s, bitOff);
+        }
+    }
+    fn_8223C478(&s, param_4 << 3, 0);
+    fn_828EA2D8(&s, param_3, param_4);
+    fn_828E04E8(param_1, buf);
+    if (s.mem != 0) {
+        fn_8265CA20(s.mem);
+    }
+}

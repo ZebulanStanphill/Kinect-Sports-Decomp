@@ -1,50 +1,52 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern int fn_8223C478();
-extern int fn_8223C610();
-extern int fn_8233EBE0();
-extern int fn_8265CA20();
-extern int fn_828E9D28();
-extern int fn_828E9DB8();
-extern unsigned int iStack_38;
-extern unsigned int lbl_821C11C4;
-extern unsigned int lbl_821C1200;
-extern unsigned int uStack_30;
-extern unsigned int uStack_34;
-extern unsigned int uStack_3c;
+typedef struct BitReader_824E25B0 {
+    unsigned char state[16];
+    unsigned char *ptr;
+    int count;
+    void *mem;
+    int a;
+    int b;
+} BitReader_824E25B0;
 
+typedef struct BitPos_824E25B0 {
+    unsigned int byteoff : 29;
+    unsigned int bits : 3;
+} BitPos_824E25B0;
 
-void fn_824E25B0(int *param_1,int param_2)
+extern BitPos_824E25B0 lbl_821C1200[];
+extern unsigned int lbl_821C11C4[];
 
+extern void fn_828E9D28(BitReader_824E25B0 *r, unsigned char *p, int n);
+extern void fn_8223C610(BitReader_824E25B0 *r, unsigned int bits, int a, int b);
+extern void fn_8223C478(BitReader_824E25B0 *r, unsigned int v, int a);
+extern void fn_828E9DB8(BitReader_824E25B0 *r, int a, unsigned int v);
+extern void fn_8233EBE0(int *self, unsigned char *buf);
+extern void fn_8265CA20(void *p);
+
+void fn_824E25B0(int *param_1, int param_2)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned char auStack_60 [16];
-  unsigned char auStack_50 [16];
-  unsigned char *puStack_40;
-  unsigned int uStack_3c;
-  int iStack_38;
-  unsigned int uStack_34;
-  unsigned int uStack_30;
-  
-  uVar1 = *(unsigned int *)(&lbl_821C1200 + param_2 * 4);
-  (**(int (***)())(*param_1 + 0x40))(param_1,auStack_60);
-  puStack_40 = auStack_60 + (uVar1 >> 3);
-  iStack_38 = 0;
-  uStack_34 = 0;
-  uStack_30 = 0;
-  uStack_3c = 5;
-  fn_828E9D28(auStack_50,puStack_40,5);
-  if ((uVar1 & 7) != 0) {
-    fn_8223C610(auStack_50,uVar1 & 7,0,0);
-  }
-  uVar2 = *(unsigned int *)(&lbl_821C11C4 + param_2 * 4);
-  fn_8223C478(auStack_50,uVar2,0);
-  fn_828E9DB8(auStack_50,0,uVar2);
-  fn_8233EBE0(param_1,auStack_60);
-  if (iStack_38 != 0) {
-    fn_8265CA20();
-  }
-  return;
-}
+    unsigned char buf[16];
+    BitReader_824E25B0 r;
+    unsigned int byteoff;
+    unsigned int bits;
+    unsigned int w;
 
+    byteoff = lbl_821C1200[param_2].byteoff;
+    bits = lbl_821C1200[param_2].bits;
+    (*(void (**)(int *, unsigned char *))(*param_1 + 0x40))(param_1, buf);
+    r.ptr = buf + byteoff;
+    r.mem = 0;
+    r.a = 0;
+    r.b = 0;
+    r.count = 5;
+    fn_828E9D28(&r, r.ptr, 5);
+    if (bits != 0) {
+        fn_8223C610(&r, bits, 0, 0);
+    }
+    w = lbl_821C11C4[param_2];
+    fn_8223C478(&r, w, 0);
+    fn_828E9DB8(&r, 0, w);
+    fn_8233EBE0(param_1, buf);
+    if (r.mem != 0) {
+        fn_8265CA20(r.mem);
+    }
+}

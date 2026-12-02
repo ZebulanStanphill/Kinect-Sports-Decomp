@@ -1,50 +1,61 @@
-extern unsigned int *auStack_30;
-extern int fn_828995F0();
-extern int fn_8289F9C8();
-extern int fn_828A0638();
-extern int fn_828A8160();
-extern int fn_828C3958();
-extern int fn_828CF0F0();
+typedef struct Virtual {
+    void (**vtable)(struct Virtual *, int);
+} Virtual;
 
+typedef struct Object {
+    int pad0;
+    int state;
+    int pad8;
+    unsigned int key;
+    char gap10[22];
+    unsigned char flag;
+    char gap27[33];
+    Virtual *a;
+    Virtual *b;
+    char *owner;
+} Object;
 
-void fn_828A0800(int param_1)
+extern int *fn_828A0638(void);
+extern void fn_828A8160(int, Object *);
+extern void fn_8289F9C8(void *, unsigned int *);
+extern void helper_8289F9C8(void *, unsigned int *);
+extern void fn_828995F0(void *, Object *);
+extern void fn_828C3958(void *, Object *);
+extern void fn_828CF0F0(void *, Object *);
 
+void fn_828A0800(Object *o)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  int iVar5;
-  __int64 lVar4;
-  unsigned int auStack_30;
-  
-  iVar5 = fn_828A0638();
-  fn_828A8160(*(unsigned int *)(iVar5 + 8),param_1);
-  uVar1 = *(unsigned int *)(param_1 + 0xc);
-  uVar2 = *(unsigned int *)(param_1 + 0x50);
-  lVar4 = (unsigned __int64)uVar2 + 0x1fc;
-  auStack_30 = uVar1;
-  if (*(char *)(param_1 + 0x26) == '\0') {
-    fn_8289F9C8(lVar4,&auStack_30);
-    auStack_30 = uVar1;
-    fn_8289F9C8((unsigned __int64)uVar2 + 0x20c,&auStack_30);
-  }
-  else {
-    fn_8289F9C8(lVar4,&auStack_30);
-  }
-  fn_828995F0(*(unsigned int *)(param_1 + 0x50),param_1);
-  fn_828C3958(*(unsigned int *)(param_1 + 0x50),param_1);
-  fn_828CF0F0((unsigned __int64)*(unsigned int *)(param_1 + 0x50) + 0xc,param_1);
-  puVar3 = *(unsigned int **)(param_1 + 0x4c);
-  if (puVar3 != (unsigned int *)0x0) {
-    (**(int (***)())*puVar3)(puVar3,1);
-  }
-  puVar3 = *(unsigned int **)(param_1 + 0x48);
-  *(unsigned int *)(param_1 + 0x4c) = 0;
-  if (puVar3 != (unsigned int *)0x0) {
-    (**(int (***)())*puVar3)(puVar3,1);
-  }
-  *(unsigned int *)(param_1 + 0x48) = 0;
-  *(unsigned int *)(param_1 + 4) = 2;
-  return;
-}
+    char *owner;
+    unsigned int key;
+    Virtual *p;
 
+    union {
+        unsigned int first;
+        unsigned int second;
+    } value;
+
+    fn_828A8160(fn_828A0638()[2], o);
+    owner = o->owner;
+    key = o->key;
+    if (o->flag) {
+        value.first = key;
+        helper_8289F9C8(owner + 0x1fc, &value.first);
+    } else {
+        value.first = key;
+        fn_8289F9C8(owner + 0x1fc, &value.first);
+        value.second = key;
+        fn_8289F9C8(owner + 0x20c, &value.second);
+    }
+    fn_828995F0(o->owner, o);
+    fn_828C3958(o->owner, o);
+    fn_828CF0F0(o->owner + 12, o);
+    p = o->b;
+    if (p)
+        p->vtable[0](p, 1);
+    p = o->a;
+    o->b = 0;
+    if (p)
+        p->vtable[0](p, 1);
+    o->a = 0;
+    o->state = 2;
+}
