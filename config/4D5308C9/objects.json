@@ -173692,7 +173692,7 @@
         ]
       },
       "auto_match/func_82996E58.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -194127,7 +194127,7 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/ssmstatecompiler/func_82AB9E30.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -218075,7 +218075,7 @@
         ]
       },
       "auto_match/func_82C51858.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -218549,7 +218549,7 @@
         ]
       },
       "auto_match/func_82C66008.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -219231,7 +219231,7 @@
         ]
       },
       "auto_match/func_82C83C40.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -273693,7 +273693,7 @@
         ]
       },
       "auto_match/func_82F33FE0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -313781,7 +313781,7 @@
         ]
       },
       "auto_match/func_830C77E8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
