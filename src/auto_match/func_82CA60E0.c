@@ -1,65 +1,60 @@
-extern unsigned int uStack_50;
+typedef struct MV_82CA60E0 {
+    signed char x;
+    signed char y;
+} MV_82CA60E0;
 
+typedef struct MB_82CA60E0 {
+    unsigned int pad : 12;
+    unsigned int mode : 2;
+} MB_82CA60E0;
 
-void fn_82CA60E0(int param_1,unsigned char *param_2,int param_3,unsigned int *param_4,int param_5,int param_6,
-                  int param_7)
+typedef struct Decoder_82CA60E0 {
+    unsigned char pad00[0x158];
+    int stride; /* 0x158 */
+} Decoder_82CA60E0;
 
+static __forceinline signed char Median3(int a, int b, int c)
 {
-  unsigned short uVar1;
-  unsigned short uVar2;
-  unsigned char bVar3;
-  unsigned char bVar4;
-  unsigned char bVar5;
-  unsigned char bVar6;
-  unsigned int uVar7;
-  unsigned short *puVar8;
-  unsigned short uStack_50;
-  unsigned char bStack_4e;
-  unsigned char bStack_4d;
-  unsigned char bStack_4c;
-  unsigned char bStack_4b;
-  
-  bStack_4e = 0;
-  if (param_5 == 0) {
-    uStack_50 = *(unsigned short *)(param_3 + -2);
-  }
-  else {
-    uStack_50 = 0;
-  }
-  if (param_7 == 0) {
-    puVar8 = (unsigned short *)(param_3 + *(int *)(param_1 + 0x158) * -2);
-    uVar1 = *puVar8;
-    if (param_6 == 0) {
-      uVar2 = puVar8[1];
-      bStack_4d = (unsigned char)uVar2;
-      bStack_4e = (unsigned char)((unsigned short)uVar2 >> 8);
-    }
-    else {
-      bStack_4d = 0;
-    }
-    bStack_4c = (unsigned char)((unsigned short)uVar1 >> 8);
-    bStack_4b = (unsigned char)uVar1;
-    bVar4 = (unsigned char)((unsigned int)((int)(char)bStack_4c - (int)(char)(((unsigned __int64)(uStack_50) >> 0) & 0xFF)) >> 0x18);
-    bVar3 = (unsigned char)((unsigned int)((int)(char)bStack_4c - (int)(char)bStack_4e) >> 0x18) ^ bVar4;
-    bVar4 = (unsigned char)((unsigned int)((int)(char)bStack_4e - (int)(char)(((unsigned __int64)(uStack_50) >> 0) & 0xFF)) >> 0x18) ^ bVar4;
-    bVar6 = (unsigned char)((unsigned int)((int)(char)bStack_4b - (int)(char)(unsigned char)uStack_50) >> 0x18);
-    bVar5 = (unsigned char)((unsigned int)((int)(char)bStack_4b - (int)(char)bStack_4d) >> 0x18) ^ bVar6;
-    bVar6 = (unsigned char)((unsigned int)((int)(char)bStack_4d - (int)(char)(unsigned char)uStack_50) >> 0x18) ^ bVar6;
-    *param_2 = bStack_4e & ~((char)(bVar3 | bVar4) >> 7) | (char)bVar4 >> 7 & (((unsigned __int64)(uStack_50) >> 0) & 0xFF) |
-               (char)bVar3 >> 7 & bStack_4c;
-    param_2[1] = bStack_4d & ~((char)(bVar5 | bVar6) >> 7) | (char)bVar5 >> 7 & bStack_4b |
-                 (char)bVar6 >> 7 & (unsigned char)uStack_50;
-    uVar7 = *param_4 >> 0x12 & 3;
-    if (uVar7 != 2) {
-      if (uVar7 != 0) {
-        uStack_50 = uVar1;
-      }
-      *(unsigned short *)param_2 = uStack_50;
-    }
-  }
-  else {
-    *(unsigned short *)param_2 = uStack_50;
-  }
-  return;
+    int pickA = b - a;
+    int pickB = ((b - c) ^ pickA) >> 31;
+    pickA = ((c - a) ^ pickA) >> 31;
+    return (signed char)((c & ~(pickB | pickA)) | (pickA & a) | (pickB & b));
 }
 
+void fn_82CA60E0(Decoder_82CA60E0 *decoder, MV_82CA60E0 *pred, MV_82CA60E0 *curMv, MB_82CA60E0 *mb,
+                 int isLeftEdge, int isRightEdge, int isTopRow)
+{
+    MV_82CA60E0 mvA;
+    MV_82CA60E0 mvC;
+    MV_82CA60E0 mvB;
+    int stride;
+    unsigned int mode;
+
+    if (isLeftEdge != 0) {
+        mvA.x = mvA.y = 0;
+    } else {
+        mvA = curMv[-1];
+    }
+
+    if (isTopRow != 0) {
+        *pred = mvA;
+        return;
+    }
+
+    stride = decoder->stride;
+    mvB = curMv[-stride];
+    if (isRightEdge != 0) {
+        mvC.x = 0;
+        mvC.y = 0;
+    } else {
+        mvC = curMv[1 - stride];
+    }
+
+    pred->x = Median3(mvA.x, mvB.x, mvC.x);
+    pred->y = Median3(mvA.y, mvB.y, mvC.y);
+
+    mode = mb->mode;
+    if (mode != 2) {
+        *pred = (mode == 0) ? mvA : mvB;
+    }
+}
