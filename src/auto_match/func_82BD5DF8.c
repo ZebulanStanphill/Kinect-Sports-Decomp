@@ -1,58 +1,56 @@
-extern unsigned int fn_82BD47E0;
-extern unsigned int fn_82BD4868;
-extern unsigned int fn_82BD48D8;
-extern unsigned int fn_82BD4948;
-extern unsigned int fn_82BD4970;
-extern unsigned int fn_82BD4A10;
-extern unsigned int fn_82BD4A58;
-extern unsigned int fn_82BD4AB0;
-extern unsigned int fn_82BD4AE0;
-extern unsigned int fn_82BD4AE8;
-extern unsigned int fn_82BD54A0;
-extern unsigned int fn_82BD5660;
-extern unsigned int fn_82BD56D0;
-extern unsigned int fn_82BD5740;
-extern unsigned int fn_82BD5848;
-extern unsigned int fn_82BD58A8;
-extern unsigned int fn_82BD5968;
-extern unsigned int fn_82BD59C8;
-extern unsigned int fn_82BD5A20;
-extern unsigned int fn_82BD5A88;
-extern unsigned int fn_82BD5B08;
-extern unsigned int fn_82BD5C68;
-extern unsigned int fn_82BD5CD8;
-extern unsigned int fn_82EE6CC8;
+typedef void (*Callback)(void);
 
-/* WARNING: Inlined function: __savegprlr_16 */
+extern void fn_82EE6CC8(void);
+extern void fn_82BD54A0(void);
+extern void fn_82BD47E0(void);
+extern void fn_82BD4868(void);
+extern void fn_82BD48D8(void);
+extern void fn_82BD5660(void);
+extern void fn_82BD56D0(void);
+extern void fn_82BD4948(void);
+extern void fn_82BD4970(void);
+extern void fn_82BD4A10(void);
+extern void fn_82BD5740(void);
+extern void fn_82BD5848(void);
+extern void fn_82BD58A8(void);
+extern void fn_82BD4A58(void);
+extern void fn_82BD4AB0(void);
+extern void fn_82BD59C8(void);
+extern void fn_82BD5A20(void);
+extern void fn_82BD5A88(void);
+extern void fn_82BD4AE0(void);
+extern void fn_82BD4AE8(void);
+extern void fn_82BD5C68(void);
+extern void fn_82BD5CD8(void);
+extern void fn_82BD5B08(void);
+extern void fn_82BD5968(void);
 
-void fn_82BD5DF8(int *param_1)
-
+void fn_82BD5DF8(Callback *callbacks)
 {
-  if (*param_1 == 0) {
-    *param_1 = (int)fn_82EE6CC8;
-    param_1[1] = (int)fn_82BD54A0;
-    param_1[2] = (int)fn_82BD47E0;
-    param_1[3] = (int)fn_82BD4868;
-    param_1[4] = (int)fn_82BD48D8;
-    param_1[5] = (int)fn_82BD5660;
-    param_1[6] = (int)fn_82BD56D0;
-    param_1[7] = (int)fn_82BD4948;
-    param_1[8] = (int)fn_82BD4970;
-    param_1[9] = (int)fn_82BD4A10;
-    param_1[10] = (int)fn_82BD5740;
-    param_1[0xb] = (int)fn_82BD5848;
-    param_1[0xc] = (int)fn_82BD58A8;
-    param_1[0xd] = (int)fn_82BD4A58;
-    param_1[0xe] = (int)fn_82BD4AB0;
-    param_1[0xf] = (int)fn_82BD59C8;
-    param_1[0x10] = (int)fn_82BD5A20;
-    param_1[0x11] = (int)fn_82BD5A88;
-    param_1[0x12] = (int)fn_82BD4AE0;
-    param_1[0x13] = (int)fn_82BD4AE8;
-    param_1[0x15] = (int)fn_82BD5C68;
-    param_1[0x16] = (int)fn_82BD5CD8;
-    param_1[0x14] = (int)fn_82BD5B08;
-    param_1[0x17] = (int)fn_82BD5968;
-  }
-  return;
+    if (callbacks[0] == 0) {
+        callbacks[0] = fn_82EE6CC8;
+        callbacks[1] = fn_82BD54A0;
+        callbacks[2] = fn_82BD47E0;
+        callbacks[3] = fn_82BD4868;
+        callbacks[4] = fn_82BD48D8;
+        callbacks[5] = fn_82BD5660;
+        callbacks[6] = fn_82BD56D0;
+        callbacks[7] = fn_82BD4948;
+        callbacks[8] = fn_82BD4970;
+        callbacks[9] = fn_82BD4A10;
+        callbacks[10] = fn_82BD5740;
+        callbacks[11] = fn_82BD5848;
+        callbacks[12] = fn_82BD58A8;
+        callbacks[13] = fn_82BD4A58;
+        callbacks[14] = fn_82BD4AB0;
+        callbacks[15] = fn_82BD59C8;
+        callbacks[16] = fn_82BD5A20;
+        callbacks[17] = fn_82BD5A88;
+        callbacks[18] = fn_82BD4AE0;
+        callbacks[19] = fn_82BD4AE8;
+        callbacks[21] = fn_82BD5C68;
+        callbacks[22] = fn_82BD5CD8;
+        callbacks[20] = fn_82BD5B08;
+        callbacks[23] = fn_82BD5968;
+    }
 }

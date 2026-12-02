@@ -1,39 +1,30 @@
-extern int fn_8225F670();
-extern int fn_8225FCE8();
-extern int fn_8225FDE0();
-extern int fn_82E1CAD0();
-extern int fn_82E1CB08();
-extern int fn_82E1CB88();
-extern int fn_82E1CC60();
-extern int fn_82E1CCA8();
+#include "xdk/vectorintrinsics.h"
 
+extern unsigned char *fn_8225F670(void);
+extern int fn_8225FCE8(const char *, __vector4);
+extern int fn_8225FDE0(int, int);
+extern unsigned char fn_82E1CAD0(int);
+extern int fn_82E1CB88(const char *, unsigned int);
+extern int fn_82E1CCA8(void);
+extern int fn_82E1CB08(const char *, int, int);
+extern int fn_82E1CC60(const char *, float);
 
-void fn_822606B0(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8,
-                  unsigned __int64 param_9)
-
+void fn_822606B0(unsigned match, unsigned shot, unsigned team, unsigned player, int event,
+                 unsigned leftHanded, unsigned backHand, int shotType, __vector4 hit, float strength,
+                 __vector4 start)
 {
-  char *pcVar1;
-  int iVar2;
-  char cVar3;
-  
-  pcVar1 = (char *)fn_8225F670();
-  if (*pcVar1 != '\0') {
-    iVar2 = fn_8225FDE0(0x20,param_6);
-    if ((iVar2 == 0) && (cVar3 = fn_82E1CAD0(0x20), cVar3 != '\0')) {
-      fn_82E1CB88(0xffffffff821a684c,param_2);
-      fn_82E1CB88(0xffffffff821a6a54,param_3);
-      fn_82E1CB88(0xffffffff821a69b8,param_4);
-      fn_82E1CB88(0xffffffff821a69c0,param_5);
-      fn_8225FCE8(0xffffffff821a6b60);
-      fn_82E1CB88(0xffffffff821a6950,param_7);
-      fn_82E1CB88(0xffffffff821a69cc,param_8);
-      fn_82E1CB08(0xffffffff821a695c,param_9,0);
-      fn_82E1CC60(param_1,0xffffffff821a6988);
-      fn_8225FCE8(0xffffffff821a6a60);
-      fn_82E1CCA8();
+    unsigned char *enabled = fn_8225F670();
+    if (*enabled && fn_8225FDE0(0x20, event) == 0 && fn_82E1CAD0(0x20)) {
+        fn_82E1CB88("MatchCounter", match);
+        fn_82E1CB88("ShotCounter", shot);
+        fn_82E1CB88("TeamId", team);
+        fn_82E1CB88("PlayerId", player);
+        fn_8225FCE8("NetHitPosition", hit);
+        fn_82E1CB88("LeftHanded", leftHanded);
+        fn_82E1CB88("BackHand", backHand);
+        fn_82E1CB08("ShotType", shotType, 0);
+        fn_82E1CC60("ShotStrength", strength);
+        fn_8225FCE8("BallStartPosition", start);
+        fn_82E1CCA8();
     }
-  }
-  return;
 }
-

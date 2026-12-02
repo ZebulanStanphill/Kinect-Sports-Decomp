@@ -1,58 +1,57 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82631920();
-extern int fn_82639F78();
+typedef struct T_828535D8 {
+    unsigned char *a;  /* 0x00 */
+    unsigned char *b;  /* 0x04 */
+    unsigned char *c;  /* 0x08 */
+    unsigned char *d;  /* 0x0c */
+    int pad0;          /* 0x10 */
+    unsigned short n;  /* 0x14 */
+    unsigned short s0; /* 0x16 */
+    unsigned short s1; /* 0x18 */
+    char pad1a[6];
+    int final;
+} T_828535D8;
 
+extern void fn_82838B88(int *, int, int, unsigned short, unsigned short);
+extern void fn_82631920(int, int);
+extern void fn_82639F78(int, int, int, int, int, unsigned __int64);
 
-void fn_828535D8(int param_1,int param_2,__int64 param_3)
-
+void fn_828535D8(int param_1, int param_2, int param_3)
 {
-  unsigned short uVar1;
-  bool bVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned int *puVar5;
-  __int64 lVar6;
-  int aiStack_230 [140];
-  
-  puVar5 = (unsigned int *)0x0;
-  thunk_FUN_82838b18(aiStack_230,(unsigned __int64)*(unsigned int *)(param_2 + 0x14) + param_3,param_1 + 0xa4,
-                     *(unsigned short *)(param_2 + 0x1a),*(unsigned short *)(param_2 + 0x1c));
-  lVar6 = 0;
-  if (*(short *)(param_2 + 0x18) != 0) {
-    do {
-      uVar1 = *(unsigned short *)(param_2 + 0x1a);
-      bVar2 = false;
-      if (uVar1 < *(unsigned short *)(param_2 + 0x1c)) {
-        iVar3 = 0;
-        if (uVar1 != 0) {
-          piVar4 = aiStack_230;
-          do {
-            if (*(char *)(*(int *)(param_2 + 0x10) + iVar3) ==
-                *(char *)(*(int *)(param_2 + 0xc) + (int)lVar6)) {
-              bVar2 = true;
-              puVar5 = (unsigned int *)
-                       ((unsigned int)*(unsigned char *)(*(int *)(param_2 + 4) + *piVar4) * 0x10 +
-                       *(int *)(param_2 + 8));
+    int stk[128];
+    T_828535D8 *t = (T_828535D8 *)(param_2 + 4);
+    int *p;
+    int *e = 0;
+    int i;
+    int j;
+    int m;
+    unsigned __int64 mask;
+    fn_82838B88(stk, *(int *)(param_2 + 0x14) + param_3, param_1 + 0xa4, t->s0, t->s1);
+    i = 0;
+    if (t->n != 0) {
+        do {
+            int s0 = t->s0;
+            m = 0;
+            if ((unsigned)s0 < t->s1) {
+                j = 0;
+                if ((int)s0 > 0) {
+                    p = stk;
+                    do {
+                        if (t->d[j] == t->c[i]) {
+                            m = 1;
+                            e = (int *)(t->a[*p] * 0x10 + (int)t->b);
+                        }
+                        j++;
+                        p++;
+                    } while (j < (int)s0);
+                }
             }
-            iVar3 = iVar3 + 1;
-            piVar4 = piVar4 + 1;
-          } while (iVar3 < (int)(unsigned int)uVar1);
-        }
-      }
-      if (!bVar2) {
-        puVar5 = (unsigned int *)
-                 ((unsigned int)*(unsigned char *)(*(int *)(param_2 + 0xc) + (int)lVar6) * 0x10 +
-                 *(int *)(param_2 + 8));
-      }
-      fn_82639F78(*(unsigned int *)(param_1 + 4),lVar6,puVar5[1],0,*puVar5,
-                        0x8000000000000000 >>
-                        ((((0x5f - lVar6) * 0x5556 & 0xffffffffU) >> 0x10) + 0x20 & 0x7f));
-      lVar6 = lVar6 + 1;
-    } while ((int)lVar6 < (int)(unsigned int)*(unsigned short *)(param_2 + 0x18));
-  }
-  fn_82631920(*(unsigned int *)(param_1 + 4),*(unsigned int *)(param_2 + 0x24));
-  return;
+            if (!(m & 0xff)) {
+                e = (int *)(t->c[i] * 0x10 + (int)t->b);
+            }
+            mask = 0x8000000000000000ULL >> ((((unsigned)(0x5f - i) * 0x5556) >> 16) + 0x20);
+            fn_82639F78(*(int *)(param_1 + 4), i, e[1], 0, e[0], mask);
+            i++;
+        } while (i < (int)t->n);
+    }
+    fn_82631920(*(int *)(param_1 + 4), t->final);
 }
-

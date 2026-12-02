@@ -1,47 +1,87 @@
-extern int fn_822315A0();
-extern int fn_824C0998();
-extern unsigned int iStack_2c;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Src_824C0640 Src_824C0640;
 
+typedef struct {
+    void *f0;
+    void *f4;
+    void *f8;
+    int (*getState)(Src_824C0640 *, int);
+} SrcVt_824C0640;
 
-void fn_824C0640(int *param_1)
+struct Src_824C0640 {
+    SrcVt_824C0640 *vt;
+};
 
+typedef struct {
+    char pad[8];
+    int source;
+} Link_824C0640;
+
+typedef struct State_824C0640 State_824C0640;
+
+typedef struct {
+    void *f0;
+    void (*enter)(State_824C0640 *, float);
+    void (*resume)(State_824C0640 *, float);
+} StateVt_824C0640;
+
+struct State_824C0640 {
+    StateVt_824C0640 *vt;
+};
+
+typedef struct {
+    State_824C0640 *ptr;
+    void *rep;
+} StatePtr_824C0640;
+
+typedef struct Obj_824C0640 Obj_824C0640;
+
+typedef struct {
+    void *f0;
+    void *f4;
+    void (*change)(Obj_824C0640 *, int, int);
+    void (*update)(Obj_824C0640 *, float);
+} ObjVt_824C0640;
+
+struct Obj_824C0640 {
+    ObjVt_824C0640 *vt;
+    int pad4[4];
+    int state;
+    int pending;
+    int pad1c[7];
+    float time;
+    Link_824C0640 *link;
+};
+
+extern void fn_824C0998(StatePtr_824C0640 *out, Obj_824C0640 *self, int id);
+extern void fn_822315A0(void *rep);
+
+void fn_824C0640(Obj_824C0640 *self)
 {
-  int (**pcVar1)();
-  unsigned __int64 uVar2;
-  int iVar3;
-  double dVar4;
-  int *piStack_30;
-  int iStack_2c;
-  
-  uVar2 = (unsigned __int64)(unsigned int)param_1[6];
-  if (*(int **)(param_1[0xf] + 8) != (int *)0x0) {
-    uVar2 = (**(int (***)())(**(int **)(param_1[0xf] + 8) + 0xc))();
-  }
-  param_1[0xe] = param_1[0xe];
-  iVar3 = (int)uVar2;
-  dVar4 = (double)ltcg_pool_0_0f;
-  if (iVar3 != param_1[5]) {
-    (**(int (***)())(*param_1 + 8))(param_1,param_1[5],uVar2);
-    param_1[0xe] = (int)(float)dVar4;
-    param_1[6] = iVar3;
-    param_1[5] = iVar3;
-  }
-  if (param_1[5] != 0) {
-    if ((param_1[6] == param_1[5]) || (param_1[6] == 0)) {
-      fn_824C0998(&piStack_30,param_1);
-      pcVar1 = *(int (***)())(*piStack_30 + 4);
-    }
-    else {
-      fn_824C0998(&piStack_30,param_1);
-      pcVar1 = *(int (***)())(*piStack_30 + 8);
-    }
-    (*pcVar1)(dVar4);
-    if (iStack_2c != 0) {
-      fn_822315A0();
-    }
-  }
-  (**(int (***)())(*param_1 + 0xc))(dVar4,param_1);
-  return;
-}
+    int src = self->link->source;
+    int pending = self->pending;
+    int next = src != 0 ? ((Src_824C0640 *)src)->vt->getState((Src_824C0640 *)src, pending) : pending;
+    StatePtr_824C0640 sp;
 
+    float dt = 0.0f;
+    self->time += dt;
+    if (next != self->state) {
+        self->vt->change(self, self->state, next);
+        self->time = dt;
+        self->pending = next;
+        self->state = next;
+    }
+    if (self->state != 0) {
+        int flag;
+        flag = self->pending == self->state || self->pending == 0;
+        if (flag) {
+            fn_824C0998(&sp, self, self->state);
+            sp.ptr->vt->enter(sp.ptr, dt);
+        } else {
+            fn_824C0998(&sp, self, self->state);
+            sp.ptr->vt->resume(sp.ptr, dt);
+        }
+        if (sp.rep != 0)
+            fn_822315A0(sp.rep);
+    }
+    self->vt->update(self, dt);
+}

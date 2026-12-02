@@ -1,61 +1,65 @@
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_e0;
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_82864898();
-extern int fn_828648F0();
-extern int fn_82865100();
-extern int fn_82865170();
-extern int fn_82865EE0();
-extern int fn_82866418();
-extern int fn_828685D8();
-extern int fn_82873BB8();
-extern int fn_82878F88();
+typedef struct {
+    char b[32];
+} S32_82873F98;
 
+typedef struct {
+    char b[48];
+} B_82873F98;
 
-unsigned __int64
-fn_82873F98(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8,
-             unsigned __int64 param_9)
+typedef struct Vt_82873F98 {
+    char pad_0[0xc];
+    void *(*f8)(void *, B_82873F98 *, int, int, int, float);
+} Vt_82873F98;
 
+typedef struct Obj_82873F98 {
+    Vt_82873F98 *vt;
+} Obj_82873F98;
+
+extern void fn_82230110(void *, const char *);
+extern void fn_82230300(void *, int, int);
+extern void fn_82864898(void *);
+extern void *fn_828648F0(void *, void *);
+extern void *fn_82865100(void);
+extern void fn_82865170(void);
+extern void *fn_82865EE0(void *, void *, void *, void *);
+extern void fn_82866418(void);
+extern Obj_82873F98 *fn_828685D8(void);
+extern int fn_82873BB8(int, void *, int);
+extern int fn_82878F88(void *, int, int);
+
+int fn_82873F98(int a, int b, int c, int d, int e, float time, int f, int g)
 {
-  unsigned __int64 uVar1;
-  int *piVar2;
-  int iVar3;
-  unsigned char auStack_e0 [32];
-  unsigned char auStack_c0 [32];
-  unsigned char auStack_a0 [32];
-  unsigned char auStack_80 [128];
-  
-  fn_82230110(auStack_c0,0xffffffff8202239c);
-  fn_82230110(auStack_e0,0xffffffff820223a4);
-  uVar1 = fn_82865100();
-  uVar1 = fn_82865EE0(auStack_a0,uVar1,auStack_e0,auStack_c0);
-  fn_828648F0(auStack_80,uVar1);
-  fn_82230300(auStack_a0,1,0);
-  fn_82230300(auStack_e0,1,0);
-  fn_82230300(auStack_c0,1,0);
-  piVar2 = (int *)fn_828685D8();
-  uVar1 = (**(int (***)())(*piVar2 + 0xc))(param_1,piVar2,auStack_80,param_4,param_5,param_6);
-  iVar3 = fn_82878F88(uVar1,param_8,param_9);
-  if (iVar3 < 0) {
-    fn_82864898(auStack_80);
-    uVar1 = 0xffffffffa0120000;
-  }
-  else {
-    iVar3 = fn_82873BB8(param_2,uVar1,param_3);
-    if (iVar3 < 0) {
-      fn_82865170();
-      fn_82866418();
-      uVar1 = 0xffffffffa0120000;
-    }
-    else {
-      uVar1 = 0x20120000;
-    }
-    fn_82864898(auStack_80);
-  }
-  return uVar1;
-}
+    struct {
+        S32_82873F98 s2, s1, s3;
+        B_82873F98 buf;
+    } L;
 
+#define s1 L.s1
+#define s2 L.s2
+#define s3 L.s3
+#define buf L.buf
+    Obj_82873F98 *o;
+    void *r;
+    int res;
+    const char *ss = "SS";
+    fn_82230110(&s1, ss - 8);
+    fn_82230110(&s2, ss);
+    fn_828648F0(&buf, fn_82865EE0(&s3, fn_82865100(), &s2, &s1));
+    fn_82230300(&s3, 1, 0);
+    fn_82230300(&s2, 1, 0);
+    fn_82230300(&s1, 1, 0);
+    o = fn_828685D8();
+    r = o->vt->f8(o, &buf, c, d, e, time);
+    if (fn_82878F88(r, f, g) < 0) {
+        fn_82864898(&buf);
+        return 0xa0120000;
+    }
+    if (fn_82873BB8(a, r, b) < 0) {
+        fn_82865170();
+        fn_82866418();
+        fn_82864898(&buf);
+        return 0xa0120000;
+    }
+    fn_82864898(&buf);
+    return 0x20120000;
+}

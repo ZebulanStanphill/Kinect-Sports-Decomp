@@ -1,63 +1,65 @@
-extern int fn_822315A0();
-extern int fn_82252938();
-extern int fn_822D79D8();
-extern int fn_822D7FE0();
-extern int fn_8265C9E0();
-extern int fn_828E2B28();
-extern int fn_828E9D40();
-extern int fn_828E9D90();
-extern unsigned int iStack_1c;
-extern unsigned int stack0x0000001f;
-extern unsigned int stack0x00000024;
-extern unsigned int stack0x0000002c;
-extern unsigned int stack0x00000030;
-extern unsigned int uStack0000001f;
-extern unsigned int uStack00000024;
-extern unsigned int uStack0000002c;
-extern unsigned int uStack_20;
+#include "xdk/vectorintrinsics.h"
 
+extern void fn_822315A0(unsigned);
+extern void fn_822D79D8(void *, int);
+extern int fn_822D7FE0(unsigned);
+extern void fn_82252938(void *, int, void *);
+extern unsigned fn_8265C9E0(int);
+extern void fn_828E2B28(void *, void *);
+extern void fn_828E9D40(int);
+extern void fn_828E9D90(int);
+typedef struct Iface Iface;
 
-void fn_823F2BF0(int param_1,unsigned char param_2,unsigned int param_3,unsigned int param_4)
+typedef struct {
+    char pad[0x10];
+    void (*f10)(Iface *, int, void *);
+} IVT;
 
+struct Iface {
+    IVT *vt;
+};
+
+typedef struct {
+    char pad[0x48];
+    void *cb;
+    char pad2[0x68 - 0x4c];
+    Iface *a;
+    char pad3[0x70 - 0x6c];
+    Iface *b;
+    int pad4;
+    Iface *c;
+    int pad5;
+    Iface *d;
+} Obj;
+
+typedef struct {
+    int first;
+    unsigned second;
+} Pair;
+
+void fn_823F2BF0(Obj *self, unsigned char param_2, int param_3, int param_4, __vector4 param_5)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned char uStack0000001f;
-  unsigned int uStack00000024;
-  unsigned int uStack0000002c;
-  struct { unsigned int first; int second; } stack_pair_20;
-
-  
-  uStack0000001f = param_2;
-  uStack00000024 = param_3;
-  uStack0000002c = param_4;
-  iVar2 = fn_8265C9E0(0x28);
-  if (iVar2 == 0) {
-    uVar1 = 0;
-  }
-  else {
-    uVar1 = fn_822D7FE0();
-  }
-  stack_pair_20.first = 0;
-  stack_pair_20.second = 0;
-  fn_822D79D8(&stack_pair_20.first,uVar1);
-  (**(int (***)())(**(int **)(param_1 + 0x68) + 0x10))
-            (*(int **)(param_1 + 0x68),stack_pair_20.first,&stack0x0000001f);
-  (**(int (***)())(**(int **)(param_1 + 0x70) + 0x10))
-            (*(int **)(param_1 + 0x70),stack_pair_20.first,&stack0x00000024);
-  (**(int (***)())(**(int **)(param_1 + 0x78) + 0x10))
-            (*(int **)(param_1 + 0x78),stack_pair_20.first,&stack0x0000002c);
-  (**(int (***)())(**(int **)(param_1 + 0x80) + 0x10))
-            (*(int **)(param_1 + 0x80),stack_pair_20.first,&stack0x00000030);
-  if (*(int *)(param_1 + 0x48) != 0) {
-    fn_828E9D90(stack_pair_20.first);
-    fn_828E9D40(stack_pair_20.first);
-    fn_82252938(param_1,stack_pair_20.first,param_1 + 0x38);
-  }
-  fn_828E2B28(param_1,&stack_pair_20.first);
-  if (stack_pair_20.second != 0) {
-    fn_822315A0();
-  }
-  return;
+    Pair pr;
+    int h;
+    unsigned mem;
+    mem = fn_8265C9E0(0x28);
+    if (mem != 0)
+        h = fn_822D7FE0(mem);
+    else
+        h = 0;
+    pr.first = 0;
+    pr.second = 0;
+    fn_822D79D8(&pr, h);
+    self->a->vt->f10(self->a, pr.first, &param_2);
+    self->b->vt->f10(self->b, pr.first, &param_3);
+    self->c->vt->f10(self->c, pr.first, &param_4);
+    self->d->vt->f10(self->d, pr.first, &param_5);
+    if (self->cb != 0) {
+        fn_828E9D90(pr.first);
+        fn_828E9D40(pr.first);
+        fn_82252938(self, pr.first, (char *)self + 0x38);
+    }
+    fn_828E2B28(self, &pr);
+    if (pr.second != 0)
+        fn_822315A0(pr.second);
 }
-

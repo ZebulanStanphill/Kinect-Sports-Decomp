@@ -1,54 +1,57 @@
-extern int fn_829301D0();
-extern int fn_82934160();
-extern unsigned int lbl_8202F1C4;
+typedef struct Node_82933C18 Node_82933C18;
 
+typedef struct NodeVt_82933C18 {
+    void *f0;
+    Node_82933C18 *(*clone)(Node_82933C18 *self);
+} NodeVt_82933C18;
 
-unsigned int * fn_82933C18(int param_1)
+struct Node_82933C18 {
+    NodeVt_82933C18 *vt;
+};
 
+typedef struct Obj_82933C18 {
+    void *vt;
+    int f4;
+    int f8;
+    int fC;
+    Node_82933C18 *a;
+    Node_82933C18 *b;
+    Node_82933C18 *c;
+    int f1c;
+} Obj_82933C18;
+
+extern int *fn_82934160(void);
+extern void *fn_829301D0(int heap, int size, int align);
+extern char lbl_8202F1C4[];
+
+static __forceinline Obj_82933C18 *Obj_82933C18_init(Obj_82933C18 *o)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  
-  puVar1 = (unsigned int *)fn_82934160();
-  puVar1 = (unsigned int *)fn_829301D0(*puVar1,0x20,0x10);
-  if (puVar1 == (unsigned int *)0x0) {
-    puVar1 = (unsigned int *)0x0;
-  }
-  else {
-    puVar1[2] = 0;
-    puVar1[1] = 0x12;
-    *puVar1 = &lbl_8202F1C4;
-    puVar1[3] = 0;
-    puVar1[4] = 0;
-    puVar1[5] = 0;
-    puVar1[7] = 2;
-    puVar1[6] = 0;
-  }
-  if (puVar1 != (unsigned int *)0x0) {
-    puVar1[7] = *(unsigned int *)(param_1 + 0x1c);
-    if (*(int **)(param_1 + 0x10) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x10) + 4))();
-      puVar1[4] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x14) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x14) + 4))();
-      puVar1[5] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x18) == (int *)0x0) {
-      return puVar1;
-    }
-    iVar2 = (**(int (***)())(**(int **)(param_1 + 0x18) + 4))();
-    puVar1[6] = iVar2;
-    if (iVar2 != 0) {
-      return puVar1;
-    }
-  }
-  return (unsigned int *)0x0;
+    o->f4 = 0x12;
+    o->f8 = 0;
+    o->vt = lbl_8202F1C4;
+    o->fC = 0;
+    o->a = 0;
+    o->b = 0;
+    o->f1c = 2;
+    o->c = 0;
+    return o;
 }
 
+Obj_82933C18 *fn_82933C18(Obj_82933C18 *src)
+{
+    void *mem;
+    Obj_82933C18 *o;
+
+    mem = fn_829301D0(*fn_82934160(), 0x20, 0x10);
+    o = mem ? Obj_82933C18_init((Obj_82933C18 *)mem) : 0;
+    if (o == 0) {
+        return 0;
+    }
+    o->f1c = src->f1c;
+    if ((src->a != 0 && (o->a = src->a->vt->clone(src->a)) == 0) ||
+        (src->b != 0 && (o->b = src->b->vt->clone(src->b)) == 0) ||
+        (src->c != 0 && (o->c = src->c->vt->clone(src->c)) == 0)) {
+        return 0;
+    }
+    return o;
+}

@@ -1,56 +1,53 @@
-extern int fn_829301D0();
-extern int fn_82934160();
-extern unsigned int lbl_8202F104;
+struct Node_82930E38;
 
+typedef struct NodeVt_82930E38 {
+    void *f0;
+    struct Node_82930E38 *(*clone)(struct Node_82930E38 *);
+} NodeVt_82930E38;
 
-unsigned int * fn_82930E38(int param_1)
+typedef struct Node_82930E38 {
+    NodeVt_82930E38 *vt;
+    int kind;
+    int f8;
+    int fc;
+    int f10;
+    int f14;
+    struct Node_82930E38 *a;
+    struct Node_82930E38 *b;
+    struct Node_82930E38 *c;
+} Node_82930E38;
 
+extern int *fn_82934160(void);
+extern void *fn_829301D0(int heap, unsigned int size, unsigned int align);
+extern char lbl_8202F104[];
+
+static __forceinline Node_82930E38 *Node_ctor(Node_82930E38 *n)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  
-  puVar1 = (unsigned int *)fn_82934160();
-  puVar1 = (unsigned int *)fn_829301D0(*puVar1,0x24,0x10);
-  if (puVar1 == (unsigned int *)0x0) {
-    puVar1 = (unsigned int *)0x0;
-  }
-  else {
-    puVar1[2] = 0;
-    puVar1[1] = 5;
-    *puVar1 = &lbl_8202F104;
-    puVar1[3] = 0;
-    puVar1[4] = 0;
-    puVar1[5] = 0;
-    puVar1[6] = 0;
-    puVar1[7] = 0;
-    puVar1[8] = 0;
-  }
-  if (puVar1 != (unsigned int *)0x0) {
-    puVar1[4] = *(unsigned int *)(param_1 + 0x10);
-    puVar1[5] = *(unsigned int *)(param_1 + 0x14);
-    if (*(int **)(param_1 + 0x18) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x18) + 4))();
-      puVar1[6] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x1c) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x1c) + 4))();
-      puVar1[7] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x20) == (int *)0x0) {
-      return puVar1;
-    }
-    iVar2 = (**(int (***)())(**(int **)(param_1 + 0x20) + 4))();
-    puVar1[8] = iVar2;
-    if (iVar2 != 0) {
-      return puVar1;
-    }
-  }
-  return (unsigned int *)0x0;
+    n->kind = 5;
+    n->f8 = 0;
+    n->vt = (NodeVt_82930E38 *)lbl_8202F104;
+    n->fc = 0;
+    n->f10 = 0;
+    n->f14 = 0;
+    n->a = 0;
+    n->b = 0;
+    n->c = 0;
+    return n;
 }
 
+Node_82930E38 *fn_82930E38(Node_82930E38 *self)
+{
+    void *mem = fn_829301D0(*fn_82934160(), 0x24, 0x10);
+    Node_82930E38 *n = mem != 0 ? Node_ctor((Node_82930E38 *)mem) : 0;
+    if (n == 0) {
+        return 0;
+    }
+    n->f10 = self->f10;
+    n->f14 = self->f14;
+    if ((self->a != 0 && (n->a = self->a->vt->clone(self->a)) == 0) ||
+        (self->b != 0 && (n->b = self->b->vt->clone(self->b)) == 0) ||
+        (self->c != 0 && (n->c = self->c->vt->clone(self->c)) == 0)) {
+        return 0;
+    }
+    return n;
+}

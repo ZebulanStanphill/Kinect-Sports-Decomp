@@ -1,68 +1,95 @@
-extern int fn_822315A0();
-extern int fn_8223A7A8();
-extern int fn_8265C9E0();
-extern int fn_828ABF58();
-extern int fn_828E3508();
+typedef struct SP_823F0B60 {
+    void *ptr;
+    void *ctrl;
+} SP_823F0B60;
+
+typedef struct CallbackPair_823F0B60 {
+    int first;
+    int pad[5];
+    int second;
+} CallbackPair_823F0B60;
+
+typedef struct Obj_823F0B60 {
+    void *vt;
+    int pad04[0x11];
+    CallbackPair_823F0B60 callbacks;
+    int pad64;
+    char f68[8];
+    char f70[8];
+    SP_823F0B60 sp;
+} Obj_823F0B60;
+
+extern void fn_822315A0(void *ctrl);
+extern void fn_8223A7A8(void *dst, void *src);
+extern void *fn_8265C9E0(unsigned int size);
+extern void *fn_828ABF58(void *p, int a, int b, int c);
+extern void fn_828E3508(void *p);
 extern unsigned int lbl_82196E94;
 extern unsigned int lbl_82197F64;
 extern unsigned int lbl_821B47F8;
 extern unsigned int lbl_821B712C;
 
-
-unsigned int * fn_823F0B60(unsigned int *param_1)
-
+static __forceinline void *newObjA_823F0B60(void)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  
-  fn_828E3508();
-  param_1[0x12] = 0;
-  param_1[0x18] = 0;
-  *param_1 = &lbl_82197F64;
-  uVar1 = fn_8265C9E0(0x18);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar2 = 0;
-  }
-  else {
-    uVar2 = fn_828ABF58(uVar1,1,0,0xffffffffffffffff);
-  }
-  fn_8223A7A8(param_1 + 0x1a,uVar2);
-  puVar3 = (unsigned int *)fn_8265C9E0(8);
-  if (puVar3 == (unsigned int *)0x0) {
-    puVar3 = (unsigned int *)0x0;
-  }
-  else {
-    puVar3[1] = 0;
-    *puVar3 = &lbl_821B47F8;
-  }
-  fn_8223A7A8(param_1 + 0x1c,puVar3);
-  puVar3 = (unsigned int *)fn_8265C9E0(8);
-  if (puVar3 == (unsigned int *)0x0) {
-    puVar3 = (unsigned int *)0x0;
-  }
-  else {
-    puVar3[1] = 0;
-    *puVar3 = &lbl_821B712C;
-  }
-  param_1[0x1e] = 0;
-  param_1[0x1f] = 0;
-  puVar4 = (unsigned int *)fn_8265C9E0(0x10);
-  puVar5 = (unsigned int *)0x0;
-  if (puVar4 != (unsigned int *)0x0) {
-    puVar4[3] = puVar3;
-    puVar4[1] = 1;
-    *puVar4 = &lbl_82196E94;
-    puVar4[2] = 1;
-    puVar5 = puVar4;
-  }
-  if (param_1[0x1f] != 0) {
-    fn_822315A0();
-  }
-  param_1[0x1f] = puVar5;
-  param_1[0x1e] = puVar3;
-  return param_1;
+    void *p = fn_8265C9E0(0x18);
+    if (p != 0) {
+        return fn_828ABF58(p, 1, 0, -1);
+    }
+    return 0;
 }
 
+static __forceinline unsigned int *newObjB_823F0B60(void *vt)
+{
+    unsigned int *p = (unsigned int *)fn_8265C9E0(8);
+    if (p != 0) {
+        p[1] = 0;
+        p[0] = (unsigned int)vt;
+        return p;
+    }
+    return 0;
+}
+
+static __forceinline void spReset_823F0B60(SP_823F0B60 *sp, void *ptr)
+{
+    SP_823F0B60 *dest = sp;
+    unsigned int *c;
+    unsigned int *ctrl = 0;
+    c = (unsigned int *)fn_8265C9E0(0x10);
+    if (c != 0) {
+        c[3] = (unsigned int)ptr;
+        c[1] = 1;
+        c[0] = (unsigned int)&lbl_82196E94;
+        c[2] = 1;
+        ctrl = c;
+    }
+    if (dest->ctrl != 0) {
+        fn_822315A0(dest->ctrl);
+        dest->ctrl = ctrl;
+        dest->ptr = ptr;
+    } else {
+        dest->ptr = ptr;
+        dest->ctrl = ctrl;
+    }
+}
+
+static __forceinline void initializeCallbacks(CallbackPair_823F0B60 *cb)
+{
+    cb->first = 0;
+    cb->second = 0;
+}
+
+Obj_823F0B60 *fn_823F0B60(Obj_823F0B60 *self)
+{
+    unsigned int *b;
+
+    fn_828E3508(self);
+    initializeCallbacks(&self->callbacks);
+    self->vt = &lbl_82197F64;
+    fn_8223A7A8(self->f68, newObjA_823F0B60());
+    fn_8223A7A8(self->f70, newObjB_823F0B60(&lbl_821B47F8));
+    b = newObjB_823F0B60(&lbl_821B712C);
+    self->sp.ptr = 0;
+    self->sp.ctrl = 0;
+    spReset_823F0B60(&self->sp, b);
+    return self;
+}
