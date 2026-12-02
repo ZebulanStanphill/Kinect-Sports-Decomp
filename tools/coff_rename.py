@@ -18,8 +18,11 @@ against. The same mechanism also maps a declared constant to a pooled
 literal's name that no source can spell (e.g. "real_1_0f": "__real@3f800000").
 
 Only symbol names change: the symbol table entries keep their index, so
-relocations follow them. Each OLD must be a symbol of the object, and NEW
-must not already be one. Regular and /bigobj objects are supported.
+relocations follow them. Each OLD must be a symbol of the object. When NEW is
+already a symbol of the object (e.g. two distinct externs that COMDAT/ICF folded
+to one address at link time), relocations on the undefined symbol are retargeted
+to the existing symbol instead of failing (if both are defined, renaming is
+refused). Regular and /bigobj objects are supported.
 
 NEW may end in an offset, "lbl_831CF2C0": "lbl_831CEF7C+0x344" (or -0x...): the
 source names a place inside a symbol of symbols.txt, where the split object has
@@ -68,26 +71,75 @@ def symbols(data: bytes) -> List[Tuple[int, str]]:
 
 def rename(data: bytes, mapping: Dict[str, str], strict: bool = True) -> bytes:
     """Return a copy of the object with symbols renamed. With strict=False, names
-    the object does not have are skipped instead of refused."""
+    the object does not have are skipped instead of refused. When NEW is already
+    present (and at most one of OLD/NEW is defined), relocations are retargeted."""
     symptr, nsym, recsize = layout(data)
+    big = recsize == 20
     strtab = symptr + nsym * recsize
     (strsize,) = struct.unpack_from("<I", data, strtab)
     table = bytearray(data[strtab:strtab + strsize])
     out = bytearray(data[:strtab])
     names = symbols(data)
-    present = {name for _, name in names}
+    by_name: Dict[str, List[int]] = {}
+    for o, name in names:
+        by_name.setdefault(name, []).append(o)
+    present = set(by_name)
     missing = sorted(set(mapping) - present)
     if not strict:
         mapping = {old: new for old, new in mapping.items() if old in present}
     elif missing:
         raise SystemExit(f"no symbol named {', '.join(missing)}")
-    taken = sorted(new for old, new in mapping.items() if new in present and new not in mapping)
-    if taken:
-        raise SystemExit(f"already a symbol: {', '.join(taken)}")
+
+    merges = {old: new for old, new in mapping.items() if new in present and new not in mapping and old != new}
+    swaps: Dict[int, str] = {}
+    if merges:
+        if big:
+            nsec, sechdr = struct.unpack_from("<I", out, 44)[0], 56
+        else:
+            nsec, sechdr = struct.unpack_from("<H", out, 2)[0], 20 + struct.unpack_from("<H", out, 16)[0]
+
+        def section(o: int) -> int:
+            return struct.unpack_from("<i" if big else "<h", out, o + 12)[0]
+
+        def pick(name: str) -> Tuple[int, bool]:
+            offs = [o for o in by_name[name] if out[o + recsize - 2] == 2] or by_name[name]
+            defined = [o for o in offs if section(o) > 0]
+            return (defined or offs)[0], bool(defined)
+
+        def retarget(src_idx: int, dst_idx: int) -> None:
+            for k in range(nsec):
+                h = sechdr + 40 * k
+                relptr, _, nrel = struct.unpack_from("<IIH", out, h + 24)
+                flags = struct.unpack_from("<I", out, h + 36)[0]
+                first = 0
+                if nrel == 0xFFFF and flags & 0x01000000:
+                    nrel, first = struct.unpack_from("<I", out, relptr)[0], 1
+                for j in range(first, nrel):
+                    r = relptr + 10 * j
+                    typ = struct.unpack_from("<H", out, r + 8)[0]
+                    if typ != 0x12 and struct.unpack_from("<I", out, r + 4)[0] == src_idx:
+                        struct.pack_into("<I", out, r + 4, dst_idx)
+
+        for old, new in merges.items():
+            (oa, da), (ob, db) = pick(old), pick(new)
+            if da and db:
+                raise SystemExit(f"already a symbol: {new} (both {old} and {new} are defined)")
+            ia, ib = (oa - symptr) // recsize, (ob - symptr) // recsize
+            if da:
+                retarget(ib, ia)
+                swaps[oa], swaps[ob] = new, old
+            else:
+                retarget(ia, ib)
+
     for o, name in names:
-        new = mapping.get(name)
-        if new is None:
+        if o in swaps:
+            new = swaps[o]
+        elif name in merges:
             continue
+        else:
+            new = mapping.get(name)
+            if new is None:
+                continue
         enc = new.encode("latin-1")
         if len(enc) <= 8:
             out[o:o + 8] = enc.ljust(8, b"\0")

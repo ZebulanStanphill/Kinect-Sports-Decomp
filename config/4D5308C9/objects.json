@@ -166252,11 +166252,17 @@
           "/O1"
         ]
       },
-      "auto_match/func_828F0618.c": {
-        "status": "NonMatching",
+      "auto_match/func_828F0618.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [
+          "auto_match/func_828F02F8.c"
+        ],
+        "pool_aliases": {
+          "fn_82D7EA10_ps": "fn_82D7EA10"
+        }
       },
       "auto_match/func_828F0AE0.c": {
         "status": "Matching",
@@ -167910,10 +167916,19 @@
         ]
       },
       "auto_match/func_8291B5F0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "fn_82917FD0_icf": "fn_82917FD0",
+          "fn_829180B8_icf": "fn_829180B8",
+          "fn_82918188_icf": "fn_82918188",
+          "fn_829182F0_icf": "fn_829182F0",
+          "fn_82918430_icf": "fn_82918430",
+          "fn_829184A8_icf": "fn_829184A8",
+          "fn_82918610_icf": "fn_82918610"
+        }
       },
       "auto_match/func_8291B958.c": {
         "status": "NonMatching",

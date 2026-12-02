@@ -102717,7 +102717,7 @@ auto_match/func_828F02F8.c:
 	.pdata      start:0x82206F58 end:0x82206F60
 	.text       start:0x828F02F8 end:0x828F0614
 
-auto_match/func_828F0618.c:
+auto_match/func_828F0618.cpp:
 	.pdata      start:0x82206F60 end:0x82206F68
 	.text       start:0x828F0618 end:0x828F0ADC
 
