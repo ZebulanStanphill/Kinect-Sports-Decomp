@@ -1,179 +1,189 @@
-typedef unsigned char bool;
-#define true 1
-extern unsigned int *auStack_90;
-extern int fn_82A6D090();
+typedef struct {
+    unsigned char pad0[0x76];
+    short n76;
+    unsigned char pad78[0x6f0 - 0x78];
+} Sub_82A700D0;
 
+typedef struct {
+    unsigned char pad0[0x6e];
+    unsigned short u6e;
+    unsigned char pad70[0x78 - 0x70];
+    int f78;
+    unsigned char pad7c[0xa4 - 0x7c];
+    int fa4;
+    short sa8;
+    short saa;
+    short sac;
+    unsigned char padae[0xc0 - 0xae];
+    int fc0;
+    unsigned char padc4[0xca - 0xc4];
+    short sca;
+    int fcc;
+    unsigned char padd0[0x140 - 0xd0];
+    Sub_82A700D0 *sub140;
+    unsigned char pad144[4];
+    void *p148;
+    unsigned char pad14c[0x1cc - 0x14c];
+    int f1cc;
+    unsigned char pad1d0[0x248 - 0x1d0];
+    short *p248;
+} A_82A700D0;
 
-unsigned __int64 fn_82A700D0(int param_1,int param_2,int param_3)
+typedef struct {
+    unsigned char pad0[0x48];
+    int state48;
+    int state4c;
+    int state50;
+    int f54;
+    unsigned char pad58[0x91 - 0x58];
+    char f91;
+    unsigned char pad92[2];
+    short f94;
+    unsigned char pad96[0xc4 - 0x96];
+    unsigned short fc4;
+    unsigned char padc6[2];
+    int fc8;
+    unsigned char padcc[4];
+    int fd0;
+    unsigned char padd4[0xe0 - 0xd4];
+    int stream[1];
+} B_82A700D0;
 
+typedef struct {
+    unsigned char pad0[0x38];
+    void *p38;
+    unsigned char pad3c[0x5b0 - 0x3c];
+    int arr5b0[1];
+} D_82A700D0;
+
+extern int fn_82A6D090(void *, int, int *);
+
+int fn_82A700D0(A_82A700D0 *a, B_82A700D0 *b, D_82A700D0 *d)
 {
-  short sVar1;
-  bool bVar2;
-  unsigned __int64 uVar3;
-  short sVar4;
-  int iVar5;
-  char cVar6;
-  unsigned int uVar7;
-  unsigned int *puVar8;
-  unsigned int auStack_90;
-  __int64 lStack_88;
-  
-  uVar3 = 0;
-  if (*(int *)(param_1 + 0xcc) == 1) {
-    if (*(int *)(param_1 + 0x1cc) == 0) {
-      iVar5 = *(int *)(param_3 + 0x38);
-    }
-    else {
-      iVar5 = *(int *)(param_1 + 0x148);
-    }
-    sVar1 = *(short *)(**(short **)(param_1 + 0x248) * 0x6f0 + *(int *)(param_1 + 0x140) + 0x76);
-    if (*(short *)(param_1 + 0xca) < sVar1) {
-      do {
-        uVar3 = fn_82A6D090(param_2 + 0xe0,*(unsigned short *)(param_1 + 0x6e),&auStack_90);
-        if ((int)uVar3 < 0) {
-          return uVar3;
-        }
-        uVar7 = 1 << (*(unsigned short *)(param_1 + 0x6e) - 1 & 0x3f);
-        if ((uVar7 & auStack_90) != 0) {
-          auStack_90 = auStack_90 | ~(uVar7 - 1);
-        }
-        lStack_88 = (__int64)(int)(auStack_90 << 1);
-        *(float *)(*(short *)(param_1 + 0xca) * 4 + iVar5) = (float)lStack_88;
-        sVar4 = *(short *)(param_1 + 0xca) + 1;
-        *(short *)(param_1 + 0xca) = sVar4;
-      } while (sVar4 < sVar1);
-    }
-  }
-  else {
-    sVar1 = *(short *)(**(short **)(param_1 + 0x248) * 0x6f0 + *(int *)(param_1 + 0x140) + 0x76);
-    if (*(char *)(param_2 + 0x91) < '\x01') {
-      do {
-        if (*(int *)(param_1 + 0x1cc) == 0) {
-          iVar5 = *(int *)(param_3 + 0x38);
-        }
-        else {
-          iVar5 = *(int *)(param_1 + 0x148);
-        }
-        puVar8 = (unsigned int *)((int)*(char *)(param_2 + 0x91) * (int)sVar1 * 4 + iVar5);
-        iVar5 = *(int *)(param_2 + 0x48);
-        if (iVar5 == 6) {
-          if (((*(int *)(param_1 + 0x78) == 1) && (*(int *)(param_1 + 0xa4) == 1)) &&
-             (*(short *)(param_2 + 0x94) < *(short *)(param_1 + 0xa8))) {
-            do {
-              sVar4 = *(short *)(param_1 + 0xac) + *(short *)(param_1 + 0xaa);
-              uVar3 = fn_82A6D090(param_2 + 0xe0,sVar4,&auStack_90);
-              if ((int)uVar3 < 0) {
-                return uVar3;
-              }
-              uVar7 = 0x20 - (int)sVar4;
-              *(int *)(*(short *)(param_2 + 0x94) * 4 + param_3 + 0x5b0) =
-                   (int)(auStack_90 << (uVar7 & 0x3f)) >> (uVar7 & 0x3f);
-              sVar4 = *(short *)(param_2 + 0x94) + 1;
-              *(short *)(param_2 + 0x94) = sVar4;
-            } while (sVar4 < *(short *)(param_1 + 0xa8));
-          }
-          *(unsigned int *)(param_2 + 0x48) = 7;
-LAB_82a70310:
-          uVar3 = fn_82A6D090(param_2 + 0xe0,5,&auStack_90);
-          if ((int)uVar3 < 0) {
-            return uVar3;
-          }
-          if ((int)(unsigned int)*(unsigned short *)(param_1 + 0x6e) < (int)auStack_90) {
-            return 0xffffffff80040002;
-          }
-          *(unsigned int *)(param_2 + 0x48) = 10;
-          *(unsigned int *)(param_2 + 0x50) = 0;
-          *(short *)(param_2 + 0xc4) = (short)auStack_90;
-          *(unsigned short *)(param_1 + 0xca) = 0;
-LAB_82a70348:
-          if ((*(int *)(param_1 + 0xc0) == 1) && (*(short *)(param_1 + 0xca) == 0)) {
-            if (*(int *)(param_2 + 0x50) == 0) {
-              uVar3 = fn_82A6D090(param_2 + 0xe0,1,&auStack_90);
-              if ((int)uVar3 < 0) {
-                return uVar3;
-              }
-              *(unsigned int *)(param_2 + 0x50) = 1;
-              *(unsigned int *)(param_2 + 0x54) = auStack_90;
-LAB_82a70398:
-              uVar3 = fn_82A6D090(param_2 + 0xe0,*(unsigned short *)(param_1 + 0x6e),&auStack_90);
-              if ((int)uVar3 < 0) {
-                return uVar3;
-              }
-              uVar7 = 1 << (*(unsigned short *)(param_1 + 0x6e) & 0x3f);
-              auStack_90 =
-                   *(int *)(param_2 + 0x54) << (*(unsigned short *)(param_1 + 0x6e) & 0x3f) | auStack_90;
-              if ((uVar7 & auStack_90) != 0) {
-                auStack_90 = auStack_90 | ~(uVar7 - 1);
-              }
-              *puVar8 = auStack_90;
-            }
-            else if (*(int *)(param_2 + 0x50) == 1) goto LAB_82a70398;
-            *(short *)(param_1 + 0xca) = *(short *)(param_1 + 0xca) + 1;
-          }
-          if ((int)*(short *)(param_1 + 0xca) < (int)sVar1) {
-            do {
-              if (*(int *)(param_2 + 0x4c) == 0) {
-                while( true ) {
-                  uVar3 = fn_82A6D090(param_2 + 0xe0,1,&auStack_90);
-                  if ((int)uVar3 < 0) {
-                    return uVar3;
-                  }
-                  if (auStack_90 != 1) break;
-                  *(int *)(param_2 + 200) = *(int *)(param_2 + 200) + 1;
-                }
-                *(unsigned int *)(param_2 + 0x4c) = 3;
-LAB_82a70458:
-                auStack_90 = 0;
-                uVar3 = fn_82A6D090(param_2 + 0xe0,*(unsigned short *)(param_2 + 0xc4),&auStack_90);
-                if ((int)uVar3 < 0) {
-                  return uVar3;
-                }
-                *(unsigned int *)(param_2 + 0xd0) = auStack_90;
-              }
-              else if (*(int *)(param_2 + 0x4c) == 3) goto LAB_82a70458;
-              puVar8[*(short *)(param_1 + 0xca)] =
-                   (*(int *)(param_2 + 200) << (*(unsigned short *)(param_2 + 0xc4) & 0x3f)) +
-                   *(int *)(param_2 + 0xd0);
-              *(unsigned int *)(param_2 + 0x4c) = 0;
-              *(unsigned int *)(param_2 + 200) = 0;
-              *(unsigned int *)(param_2 + 0xd0) = 0;
-              sVar4 = *(short *)(param_1 + 0xca) + 1;
-              *(short *)(param_1 + 0xca) = sVar4;
-            } while (sVar4 < sVar1);
-          }
-        }
-        else {
-          if (iVar5 == 7) goto LAB_82a70310;
-          if (iVar5 == 10) goto LAB_82a70348;
-        }
-        bVar2 = *(int *)(param_1 + 0xc0) == 1;
-        uVar7 = (unsigned int)bVar2;
-        if ((short)(unsigned short)bVar2 < sVar1) {
-          iVar5 = (int)sVar1 - uVar7;
-          puVar8 = puVar8 + uVar7;
-          do {
-            uVar7 = *puVar8;
-            if ((uVar7 & 1) == 0) {
-              *puVar8 = (int)uVar7 >> 1;
-            }
-            else {
-              *puVar8 = -((int)(uVar7 + 1) >> 1);
-            }
-            puVar8 = puVar8 + 1;
-            iVar5 = iVar5 + -1;
-          } while (iVar5 != 0);
-        }
-        *(unsigned int *)(param_2 + 0x48) = 6;
-        *(unsigned short *)(param_2 + 0x94) = 0;
-        *(unsigned short *)(param_1 + 0xca) = 0;
-        *(unsigned int *)(param_2 + 200) = 0;
-        *(unsigned int *)(param_2 + 0x4c) = 0;
-        *(unsigned int *)(param_2 + 0xd0) = 0;
-        cVar6 = *(char *)(param_2 + 0x91) + '\x01';
-        *(char *)(param_2 + 0x91) = cVar6;
-      } while (cVar6 < '\x01');
-    }
-  }
-  return uVar3;
-}
+    int hr = 0;
+    int val;
+    int count;
+    int mask;
+    int idx;
 
+    if (a->fcc == 1) {
+        float *pf = a->f1cc ? (float *)a->p148 : (float *)d->p38;
+        count = a->sub140[*a->p248].n76;
+        for (; a->sca < count; a->sca++) {
+            hr = fn_82A6D090(b->stream, a->u6e, &val);
+            if (hr < 0) {
+                return hr;
+            }
+            mask = 1 << (a->u6e - 1);
+            if (val & mask) {
+                val |= ~(mask - 1);
+            }
+            pf[a->sca] = (float)(val << 1);
+        }
+    } else {
+        count = a->sub140[*a->p248].n76;
+        for (; b->f91 < 1; b->f91++) {
+            int *arr = d->arr5b0;
+            int *p;
+            if (a->f1cc) {
+                p = (int *)a->p148 + b->f91 * count;
+            } else {
+                p = (int *)d->p38 + b->f91 * count;
+            }
+            switch (b->state48) {
+            case 6:
+                if (a->f78 == 1 && a->fa4 == 1) {
+                    for (; b->f94 < a->sa8; b->f94++) {
+                        short bits = a->saa + a->sac;
+                        hr = fn_82A6D090(b->stream, bits, &val);
+                        if (hr < 0) {
+                            return hr;
+                        }
+                        arr[b->f94] = (val << (32 - bits)) >> (32 - bits);
+                    }
+                }
+                b->state48 = 7;
+            case 7:
+                hr = fn_82A6D090(b->stream, 5, &val);
+                if (hr < 0) {
+                    return hr;
+                }
+                if (val > a->u6e) {
+                    return 0x80040002;
+                }
+                b->state48 = 10;
+                b->state50 = 0;
+                b->fc4 = (unsigned short)val;
+                a->sca = 0;
+            case 10:
+                if (a->fc0 == 1 && a->sca == 0) {
+                    switch (b->state50) {
+                    case 0:
+                        hr = fn_82A6D090(b->stream, 1, &val);
+                        if (hr < 0) {
+                            return hr;
+                        }
+                        b->state50 = 1;
+                        b->f54 = val;
+                    case 1:
+                        hr = fn_82A6D090(b->stream, a->u6e, &val);
+                        if (hr < 0) {
+                            return hr;
+                        }
+                        mask = 1 << a->u6e;
+                        val |= b->f54 << a->u6e;
+                        if (val & mask) {
+                            val |= ~(mask - 1);
+                        }
+                        p[0] = val;
+                        break;
+                    }
+                    a->sca++;
+                }
+                for (; a->sca < count; a->sca++) {
+                    switch (b->state4c) {
+                    case 0:
+                        for (;;) {
+                            hr = fn_82A6D090(b->stream, 1, &val);
+                            if (hr < 0) {
+                                return hr;
+                            }
+                            if (val != 1) {
+                                break;
+                            }
+                            b->fc8++;
+                        }
+                        b->state4c = 3;
+                    case 3:
+                        val = 0;
+                        hr = fn_82A6D090(b->stream, b->fc4, &val);
+                        if (hr < 0) {
+                            return hr;
+                        }
+                        b->fd0 = val;
+                        break;
+                    }
+                    p[a->sca] = (b->fc8 << b->fc4) + b->fd0;
+                    b->state4c = 0;
+                    b->fc8 = 0;
+                    b->fd0 = 0;
+                }
+                break;
+            }
+            for (idx = (a->fc0 == 1); idx < count; idx++) {
+                if (p[idx] & 1) {
+                    p[idx] = -((p[idx] + 1) >> 1);
+                } else {
+                    p[idx] >>= 1;
+                }
+            }
+            b->state48 = 6;
+            b->f94 = 0;
+            a->sca = 0;
+            b->state4c = 0;
+            b->fc8 = 0;
+            b->fd0 = 0;
+        }
+    }
+    return hr;
+}

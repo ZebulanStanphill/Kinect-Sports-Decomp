@@ -1,243 +1,196 @@
-extern int cos();
-extern unsigned int lbl_8200133C;
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82002C5C;
-extern float lbl_82005344;
-extern unsigned int lbl_82005758;
-extern float lbl_820A80C0;
-extern unsigned int lbl_820A80C8;
-extern unsigned int lbl_820A8108;
-extern unsigned int lbl_821AAD20;
+extern double cos(double);
+extern double sin(double);
 
+typedef struct {
+    double pi;
+    float cosTab[16];
+    float sinTab[16];
+} Tables_82A7E020;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+extern const Tables_82A7E020 lbl_820A80C0;
 
-void fn_82A7E020(unsigned __int64 param_1,__int64 param_2,unsigned int param_3,int param_4)
-
+void fn_82A7E020(void *unused, float *data, int log2n, int inv)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float *pfVar13;
-  float *pfVar14;
-  unsigned int *puVar15;
-  unsigned __int64 uVar16;
-  float fVar17;
-  float fVar18;
-  unsigned __int64 uVar19;
-  int iVar20;
-  unsigned int uVar21;
-  int iVar22;
-  int iVar23;
-  __int64 lVar24;
-  __int64 lVar25;
-  unsigned int uVar26;
-  __int64 lVar27;
-  int iVar28;
-  __int64 lVar29;
-  __int64 lVar30;
-  __int64 lVar31;
-  __int64 lVar32;
-  unsigned int *puVar33;
-  unsigned __int64 uVar34;
-  
-  fVar18 = lbl_821AAD20;
-  fVar5 = lbl_82005344;
-  fVar17 = lbl_82002AE0;
-  uVar7 = 1 << (param_3 & 0x3f);
-  if (0xf < (int)param_3) {
-                    /* WARNING: Subroutine does not return */
-    cos((lbl_82005758 / (double)(__int64)(int)uVar7) * lbl_820A80C0);
-  }
-  fVar8 = *(float *)(&lbl_820A8108 + param_3 * 4) * lbl_82005344;
-  if (param_4 == 1) {
-    fVar8 = fVar8 * lbl_8200133C;
-  }
-  uVar19 = ((unsigned __int64)uVar7 & 0x7fffffff) * 2;
-  iVar23 = (int)uVar19;
-  fVar9 = fVar8 * lbl_82002C5C;
-  fVar1 = *(float *)(&lbl_820A80C8 + param_3 * 4);
-  uVar34 = uVar19;
-  iVar20 = iVar23;
-  while (uVar16 = uVar34, 4 < iVar20) {
-    fVar10 = -(fVar9 * fVar8 - fVar17);
-    iVar20 = (int)uVar16 >> 1;
-    uVar34 = (unsigned __int64)iVar20;
-    fVar9 = fVar8 * fVar1;
-    lVar27 = 0;
-    fVar8 = fVar9 * fVar5;
-    if (0 < iVar23) {
-      lVar24 = (uVar16 & 0x3fffffff) * 4;
-      lVar31 = param_2 + 8;
-      lVar29 = (uVar34 + 3 & 0x3fffffff) * 4 + param_2;
-      do {
-        pfVar13 = (float *)lVar31;
-        fVar1 = pfVar13[-2];
-        lVar27 = lVar27 + uVar16;
-        pfVar14 = (float *)lVar29;
-        fVar2 = pfVar14[-3];
-        pfVar13[-2] = fVar1 + fVar2;
-        pfVar14[-3] = fVar1 - fVar2;
-        fVar1 = pfVar13[-1];
-        fVar2 = pfVar14[-2];
-        pfVar13[-1] = fVar1 + fVar2;
-        pfVar14[-2] = fVar1 - fVar2;
-        fVar1 = *pfVar13;
-        fVar2 = pfVar14[-1];
-        *pfVar13 = fVar1 + fVar2;
-        fVar1 = fVar1 - fVar2;
-        fVar2 = pfVar13[1] - *pfVar14;
-        pfVar13[1] = pfVar13[1] + *pfVar14;
-        lVar31 = lVar31 + lVar24;
-        pfVar14[-1] = fVar1 * fVar10 - fVar2 * fVar9;
-        *pfVar14 = fVar1 * fVar9 + fVar2 * fVar10;
-        lVar29 = lVar24 + lVar29;
-      } while ((int)lVar27 < iVar23);
-    }
-    lVar27 = 4;
-    fVar1 = fVar10;
-    if (4 < iVar20) {
-      lVar29 = param_2 + 0x18;
-      lVar24 = (uVar34 + 7 & 0x3fffffff) * 4 + param_2;
-      fVar2 = fVar9;
-      fVar11 = fVar17;
-      fVar12 = fVar18;
-      do {
-        fVar11 = -(fVar2 * fVar8 - fVar11);
-        fVar12 = fVar10 * fVar8 + fVar12;
-        fVar2 = fVar11 * fVar8 + fVar2;
-        fVar10 = -(fVar12 * fVar8 - fVar10);
-        if ((int)lVar27 <= iVar23) {
-          lVar25 = (uVar16 & 0x3fffffff) * 4;
-          lVar31 = lVar27;
-          lVar30 = lVar24;
-          lVar32 = lVar29;
-          do {
-            pfVar13 = (float *)lVar32;
-            fVar3 = pfVar13[-2];
-            lVar31 = lVar31 + uVar16;
-            pfVar14 = (float *)lVar30;
-            fVar4 = pfVar14[-3];
-            pfVar13[-2] = fVar3 + fVar4;
-            fVar3 = fVar3 - fVar4;
-            fVar4 = pfVar13[-1] - pfVar14[-2];
-            pfVar13[-1] = pfVar13[-1] + pfVar14[-2];
-            pfVar14[-3] = fVar3 * fVar11 - fVar4 * fVar12;
-            pfVar14[-2] = fVar3 * fVar12 + fVar4 * fVar11;
-            fVar3 = pfVar14[-1];
-            fVar4 = *pfVar13;
-            *pfVar13 = fVar3 + fVar4;
-            fVar4 = fVar4 - fVar3;
-            fVar3 = pfVar13[1] - *pfVar14;
-            pfVar13[1] = pfVar13[1] + *pfVar14;
-            lVar32 = lVar32 + lVar25;
-            pfVar14[-1] = fVar4 * fVar10 - fVar3 * fVar2;
-            *pfVar14 = fVar4 * fVar2 + fVar3 * fVar10;
-            lVar30 = lVar30 + lVar25;
-          } while ((int)lVar31 <= iVar23);
-        }
-        lVar27 = lVar27 + 4;
-        lVar29 = lVar29 + 0x10;
-        lVar24 = lVar24 + 0x10;
-      } while ((int)lVar27 < iVar20);
-    }
-  }
-  if ((2 < iVar20) && (0 < iVar23)) {
-    lVar27 = param_2 + -4;
-    lVar24 = ((uVar19 - 1 & 0xffffffff) >> 2) + 1;
-    do {
-      iVar20 = (int)lVar27;
-      fVar5 = *(float *)(iVar20 + 4);
-      *(float *)(iVar20 + 4) = fVar5 + *(float *)(iVar20 + 0xc);
-      *(float *)(iVar20 + 0xc) = fVar5 - *(float *)(iVar20 + 0xc);
-      fVar5 = *(float *)(iVar20 + 8);
-      *(float *)(iVar20 + 8) = fVar5 + *(float *)(iVar20 + 0x10);
-      lVar27 = lVar27 + 0x10;
-      *(float *)lVar27 = fVar5 - *(float *)(iVar20 + 0x10);
-      lVar24 = lVar24 + -1;
-    } while (lVar24 != 0);
-  }
-  if (4 < iVar23) {
-    iVar20 = uVar7 + 1;
-    uVar21 = ((int)uVar7 >> 1) + (unsigned int)((int)uVar7 < 0 && (uVar7 & 1) != 0);
-    iVar28 = 0;
-    iVar22 = 0;
-    if (0 < (int)uVar7) {
-      lVar27 = param_2 + 4;
-      do {
-        puVar15 = (unsigned int *)lVar27;
-        if (iVar22 < iVar28) {
-          uVar6 = puVar15[-1];
-          puVar33 = (unsigned int *)(iVar28 * 4 + (int)param_2);
-          puVar15[-1] = *puVar33;
-          *puVar33 = uVar6;
-          puVar33 = puVar33 + 1;
-          uVar6 = *puVar15;
-          *puVar15 = *puVar33;
-          *puVar33 = uVar6;
-          puVar33 = puVar33 + iVar20;
-          uVar6 = puVar15[iVar20];
-          puVar15[iVar20] = *puVar33;
-          *puVar33 = uVar6;
-          uVar6 = puVar15[uVar7 + 2];
-          puVar15[uVar7 + 2] = puVar33[1];
-          puVar33[1] = uVar6;
-        }
-        uVar6 = puVar15[1];
-        puVar33 = (unsigned int *)((iVar28 + uVar7) * 4 + (int)param_2);
-        puVar15[1] = *puVar33;
-        *puVar33 = uVar6;
-        uVar6 = puVar15[2];
-        puVar15[2] = puVar33[1];
-        puVar33[1] = uVar6;
-        uVar26 = uVar21;
-        if ((int)uVar21 <= iVar28) {
-          do {
-            iVar28 = iVar28 - uVar26;
-            uVar26 = ((int)uVar26 >> 1) + (unsigned int)((int)uVar26 < 0 && (uVar26 & 1) != 0);
-          } while ((int)uVar26 <= iVar28);
-        }
-        iVar22 = iVar22 + 4;
-        iVar28 = iVar28 + uVar26;
-        lVar27 = lVar27 + 0x10;
-      } while (iVar22 < (int)uVar7);
-    }
-  }
-  if (param_4 == 1) {
-    uVar34 = 0;
-    if (3 < iVar23) {
-      lVar27 = param_2 + -4;
-      fVar5 = fVar17 / (float)(__int64)(int)uVar7;
-      do {
-        iVar20 = (int)lVar27;
-        uVar34 = uVar34 + 4;
-        *(float *)(iVar20 + 4) = fVar5 * *(float *)(iVar20 + 4);
-        *(float *)(iVar20 + 8) = fVar5 * *(float *)(iVar20 + 8);
-        *(float *)(iVar20 + 0xc) = fVar5 * *(float *)(iVar20 + 0xc);
-        lVar27 = lVar27 + 0x10;
-        *(float *)lVar27 = fVar5 * *(float *)(iVar20 + 0x10);
-      } while ((int)uVar34 < iVar23 + -3);
-    }
-    if ((int)uVar34 < iVar23) {
-      lVar24 = uVar19 - uVar34;
-      lVar27 = (uVar34 & 0x3fffffff) * 4 + param_2 + -4;
-      do {
-        iVar20 = (int)lVar27;
-        lVar27 = lVar27 + 4;
-        *(float *)lVar27 = (fVar17 / (float)(__int64)(int)uVar7) * *(float *)(iVar20 + 4);
-        lVar24 = lVar24 + -1;
-      } while (lVar24 != 0);
-    }
-  }
-  return;
-}
+    int n = 1 << log2n;
+    int n2;
+    int step;
+    int half;
+    int k;
+    int j;
+    int m;
+    int i;
+    int half_n;
+    int np1;
+    float *pi;
+    float *pj;
+    float c;
+    float s;
+    float half_s;
+    float wc;
+    float ws;
+    float c1;
+    float s1;
+    float tr;
+    float ti;
+    float dr;
+    float di;
+    float t0;
 
+    if (log2n < 16) {
+        t0 = lbl_820A80C0.cosTab[log2n];
+        c = t0;
+        ti = lbl_820A80C0.sinTab[log2n];
+        s = ti * 2.0f;
+    } else {
+        c = (float)cos((1.0 / (double)n) * lbl_820A80C0.pi);
+        s = (float)(sin((1.0 / (double)n) * -3.14159265358979323846) * 2.0);
+    }
+    if (inv == 1) {
+        s *= -1.0f;
+    }
+    n2 = n << 1;
+    step = n2;
+    half_s = s * 0.5f;
+    while (step > 4) {
+        wc = 1.0f - half_s * s;
+        half = step >> 1;
+        ws = s * c;
+        c1 = 1.0f;
+        s1 = 0.0f;
+        c = wc;
+        half_s = ws;
+        s = ws * 2.0f;
+        for (k = 0; k < n2; k += step) {
+            pi = &data[k];
+            j = k + half;
+            tr = *pi;
+            ti = data[j];
+            *pi++ = tr + ti;
+            data[j++] = tr - ti;
+            tr = *pi;
+            ti = data[j];
+            *pi++ = tr + ti;
+            data[j++] = tr - ti;
+            tr = *pi;
+            ti = data[j];
+            *pi++ = tr + ti;
+            dr = tr - ti;
+            j++;
+            tr = *pi;
+            ti = data[j];
+            *pi = tr + ti;
+            di = tr - ti;
+            pj = &data[j - 1];
+            *pj = dr * wc - di * ws;
+            data[j] = dr * ws + di * wc;
+        }
+        for (m = 4; m < half; m += 4) {
+            c1 = c1 - ws * s;
+            s1 = s1 + wc * s;
+            ws = ws + c1 * s;
+            wc = wc - s1 * s;
+            for (k = m; k <= n2; k += step) {
+                i = k;
+                j = i + half;
+                tr = data[i];
+                ti = data[j];
+                data[i++] = tr + ti;
+                dr = tr - ti;
+                j++;
+                tr = data[i];
+                ti = data[j];
+                data[i++] = tr + ti;
+                di = tr - ti;
+                pj = &data[j - 1];
+                *pj = dr * c1 - di * s1;
+                data[j] = dr * s1 + di * c1;
+                j++;
+                ti = data[j];
+                t0 = data[i];
+                data[i++] = ti + t0;
+                dr = t0 - ti;
+                j++;
+                tr = data[i];
+                ti = data[j];
+                data[i] = tr + ti;
+                di = tr - ti;
+                pj = &data[j - 1];
+                *pj = dr * wc - di * ws;
+                data[j] = dr * ws + di * wc;
+            }
+        }
+        step = half;
+    }
+    if (step > 2) {
+        for (k = 0; k < n2; k += 4) {
+            pi = &data[k];
+            pj = pi + 2;
+            tr = *pi;
+            ti = *pj;
+            *pi = tr + ti;
+            *pj = tr - ti;
+            pi++;
+            pj++;
+            ti = *pj;
+            tr = *pi;
+            *pi = tr + ti;
+            *pj = tr - ti;
+        }
+    }
+    if (n2 > 4) {
+        np1 = n + 1;
+        half_n = n / 2;
+        j = 0;
+        for (i = 0; i < n; i += 4) {
+            if (i < j) {
+                pi = &data[i];
+                pj = &data[j];
+                tr = *pi;
+                ti = *pj;
+                *pi = ti;
+                *pj = tr;
+                pi++;
+                pj++;
+                ti = *pj;
+                tr = *pi;
+                *pi = ti;
+                *pj = tr;
+                pi += np1;
+                pj += np1;
+                ti = *pj;
+                tr = *pi;
+                *pi = ti;
+                *pj = tr;
+                pi++;
+                pj++;
+                ti = *pj;
+                tr = *pi;
+                *pi = ti;
+                *pj = tr;
+            }
+            pi = &data[i + 2];
+            pj = &data[j + n];
+            tr = *pi;
+            ti = *pj;
+            *pi = ti;
+            *pj = tr;
+            pi++;
+            pj++;
+            tr = *pi;
+            ti = *pj;
+            *pi = ti;
+            *pj = tr;
+            k = half_n;
+            while (k <= j) {
+                j -= k;
+                k /= 2;
+            }
+            j += k;
+        }
+    }
+    if (inv == 1) {
+        for (i = 0; i < n2; i++) {
+            data[i] *= 1.0f / (float)n;
+        }
+    }
+}

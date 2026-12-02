@@ -1,178 +1,209 @@
-#define true 1
-extern int fn_82A75588();
-extern int fn_82C30370();
-extern int fn_82C3A278();
-extern int fn_82C3A5E8();
-extern int fn_82C3A858();
-extern int memset();
+typedef struct {
+    unsigned char pad0[0x22];
+    unsigned short n;
+    unsigned char pad24[0x23c - 0x24];
+    int f23c;
+    unsigned char pad240[4];
+    short s244;
+    unsigned char pad246[0x2e8 - 0x246];
+    int f2e8;
+} Hdr_82C3ABB8;
 
+typedef struct {
+    int val;
+    int pad;
+} Tab_82C3ABB8;
 
-unsigned __int64 fn_82C3ABB8(int *param_1)
+typedef struct {
+    int n;
+    int *arr;
+    int f8;
+    int fc;
+    int f10;
+    int f14;
+    unsigned char buf18[0x70];
+    char *p88;
+    char *p8c;
+    int pad90;
+    float *p94;
+} Ent_82C3ABB8;
 
+typedef struct {
+    Hdr_82C3ABB8 *hdr;
+    int pad4;
+    Tab_82C3ABB8 *tab8;
+    unsigned char padc[0x58 - 0xc];
+    int state58;
+    int f5c;
+    int f60;
+    int f64;
+    int f68;
+    int i6c;
+    int i70;
+    int i74;
+    Ent_82C3ABB8 *ents;
+    unsigned char pad7c[0xe0 - 0x7c];
+    int stream[1];
+} Ctx_82C3ABB8;
+
+extern int fn_82C30370(void *, int, int *);
+extern int fn_82C3A278(Ctx_82C3ABB8 *);
+extern int fn_82C3A5E8(Ctx_82C3ABB8 *);
+extern int fn_82C3A858(Ctx_82C3ABB8 *);
+extern int fn_82A75588(void *, int);
+extern void *memset(void *, int, unsigned int);
+
+int fn_82C3ABB8(Ctx_82C3ABB8 *p)
 {
-  short sVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  int aiStack_80 [16];
-  
-  iVar2 = *param_1;
-  aiStack_80[0] = 0;
-  uVar7 = 0;
-  if ((*(short *)(iVar2 + 0x22) == 1) && (*(int *)(iVar2 + 0x2e8) != 0)) {
-    param_1[0x1d] = 1;
-    *(unsigned int *)(iVar2 + 0x23c) = 1;
-    puVar3 = (unsigned int *)param_1[0x1e];
-    *puVar3 = 1;
-                    /* WARNING: Subroutine does not return */
-    memset(puVar3[1],0,(unsigned __int64)*(unsigned short *)(iVar2 + 0x22) << 2);
-  }
-  iVar6 = param_1[0x16];
-  do {
-    if (iVar6 == 9) {
-      return uVar7;
-    }
-    uVar4 = param_1[0x16];
-    if (uVar4 < 9) {
-      if (uVar4 == 1) {
-        aiStack_80[0] = 0;
-        uVar7 = fn_82C30370(param_1 + 0x38,1,aiStack_80);
-        if ((int)uVar7 < 0) {
-          return uVar7;
-        }
-        param_1[0x18] = (unsigned int)(aiStack_80[0] != 0);
-LAB_82c3b06c:
-        param_1[0x16] = 2;
-      }
-      else if (uVar4 == 2) {
-        if (param_1[0x17] == 0) {
-          if (param_1[0x18] == 0) {
-            param_1[0x16] = 9;
-            *(int *)(iVar2 + 0x23c) = param_1[0x1d];
-            return uVar7;
-          }
-          if (param_1[0x18] == 1) {
-            return 0xffffffff80040002;
-          }
-        }
-        uVar7 = fn_82A75588(param_1 + 0x38,(unsigned __int64)(unsigned int)param_1[0x17] + 3);
-        if ((int)uVar7 < 0) {
-          return uVar7;
-        }
-        uVar7 = fn_82C3A858(param_1);
-        if ((int)uVar7 < 0) {
-          return uVar7;
-        }
-        uVar7 = fn_82C3A278(param_1);
-        if ((int)uVar7 < 0) {
-          return uVar7;
-        }
-        iVar6 = *(int *)(param_1[0x1d] * 0x98 + param_1[0x1e]);
-        param_1[0x1b] = 0;
-        param_1[0x1c] = 0;
-        param_1[0x16] = 3;
-        uVar4 = (iVar6 + -1) * iVar6;
-        param_1[0x1a] = iVar6;
-        param_1[0x19] = ((int)uVar4 >> 1) + (unsigned int)((int)uVar4 < 0 && (uVar4 & 1) != 0);
-      }
-      else if (uVar4 == 3) {
-        iVar6 = param_1[0x1d] * 0x98 + param_1[0x1e];
-        if ((*(int *)(iVar6 + 0xc) == 0) && (param_1[0x1b] < param_1[0x19])) {
-          do {
-            aiStack_80[0] = 0;
-            uVar7 = fn_82C30370(param_1 + 0x38,6,aiStack_80);
-            if ((int)uVar7 < 0) {
-              return uVar7;
-            }
-            *(char *)(*(int *)(iVar6 + 0x88) + param_1[0x1b]) = (char)aiStack_80[0] + -0x20;
-            iVar5 = param_1[0x1b];
-            param_1[0x1b] = iVar5 + 1;
-          } while (iVar5 + 1 < param_1[0x19]);
-        }
-        param_1[0x16] = 4;
-      }
-      else if (uVar4 == 4) {
-        iVar6 = param_1[0x1d] * 0x98 + param_1[0x1e];
-        if ((*(int *)(iVar6 + 0xc) == 0) && (param_1[0x1c] < param_1[0x1a])) {
-          do {
-            aiStack_80[0] = 0;
-            uVar7 = fn_82C30370(param_1 + 0x38,1,aiStack_80);
-            if ((int)uVar7 < 0) {
-              return uVar7;
-            }
-            *(char *)(*(int *)(iVar6 + 0x8c) + param_1[0x1c]) = (char)aiStack_80[0];
-            iVar5 = param_1[0x1c];
-            param_1[0x1c] = iVar5 + 1;
-          } while (iVar5 + 1 < param_1[0x1a]);
-        }
-        param_1[0x16] = 5;
-      }
-      else if ((uVar4 == 5) || (uVar4 == 6)) {
-        uVar7 = fn_82C3A5E8(param_1);
-        if ((int)uVar7 < 0) {
-          return uVar7;
-        }
-        if (param_1[0x16] == 7) {
-          iVar6 = *(int *)(param_1[0x1d] * 0x98 + param_1[0x1e]);
-          param_1[0x16] = 8;
-          param_1[0x17] = param_1[0x17] - iVar6;
-          param_1[0x1d] = param_1[0x1d] + 1;
-        }
-      }
-      else if (uVar4 != 7) {
-        if (uVar4 != 0) {
-          if (param_1[0x18] != 0) {
-            aiStack_80[0] = 0;
-            uVar7 = fn_82C30370(param_1 + 0x38,1,aiStack_80);
-            if ((int)uVar7 < 0) {
-              return uVar7;
-            }
-            if (aiStack_80[0] == 0) {
-              param_1[0x18] = 0;
-              iVar6 = 0;
-              param_1[0x17] = (int)*(short *)(iVar2 + 0x244);
-              if (*(short *)(iVar2 + 0x22) != 0) {
-                iVar5 = 0;
-                do {
-                  iVar6 = iVar6 + 1;
-                  *(unsigned int *)(iVar5 + param_1[2]) = 0;
-                  iVar5 = iVar5 + 8;
-                } while (iVar6 < (int)(unsigned int)*(unsigned short *)(iVar2 + 0x22));
-              }
-            }
-          }
-          goto LAB_82c3b06c;
-        }
-        param_1[0x18] = 0;
-        iVar6 = 0;
-        sVar1 = *(short *)(iVar2 + 0x244);
-        param_1[0x1d] = 0;
-        param_1[0x19] = 0;
-        param_1[0x1b] = 0;
-        param_1[0x1a] = 0;
-        param_1[0x17] = (int)sVar1;
-        param_1[0x1c] = 0;
-        if (*(short *)(iVar2 + 0x22) != 0) {
-          iVar5 = 0;
-          do {
-            iVar6 = iVar6 + 1;
-            *(unsigned int *)(iVar5 + param_1[2]) = 0;
-            iVar5 = iVar5 + 8;
-          } while (iVar6 < (int)(unsigned int)*(unsigned short *)(iVar2 + 0x22));
-        }
-        if (0 < *(short *)(iVar2 + 0x244)) {
-          puVar3 = (unsigned int *)param_1[0x1e];
-          *puVar3 = 0;
-                    /* WARNING: Subroutine does not return */
-          memset(puVar3[1],0,(unsigned __int64)*(unsigned short *)(iVar2 + 0x22) << 2);
-        }
-        param_1[0x16] = 1;
-      }
-    }
-    iVar6 = param_1[0x16];
-  } while( true );
-}
+    Hdr_82C3ABB8 *hdr = p->hdr;
+    int val = 0;
+    int hr = 0;
+    int i;
+    int n;
+    Ent_82C3ABB8 *e;
 
+    if (hdr->n == 1 && hdr->f2e8 != 0) {
+        p->i74 = 1;
+        hdr->f23c = 1;
+        e = &p->ents[0];
+        e->n = 1;
+        memset(e->arr, 0, hdr->n * 4);
+        e->arr[0] = 1;
+        e->f8 = 0;
+        e->fc = 1;
+        e->f10 = 0;
+        e->f14 = 1;
+        memset(e->buf18, 0, 0x70);
+        memset(e->p94, 0, hdr->n * hdr->n * 4);
+        e->fc = 1;
+        e->f10 = 2;
+        e->p94[0] = 1.0f;
+        p->state58 = 9;
+        return 0;
+    }
+
+    while (p->state58 != 9) {
+        switch (p->state58) {
+        case 0:
+            p->f60 = 0;
+            p->f5c = hdr->s244;
+            p->f64 = 0;
+            p->i6c = 0;
+            p->f68 = 0;
+            p->i70 = 0;
+            p->i74 = 0;
+            for (i = 0; i < hdr->n; i++) {
+                p->tab8[i].val = 0;
+            }
+            for (i = 0; i < hdr->s244; i++) {
+                e = &p->ents[i];
+                e->n = 0;
+                memset(e->arr, 0, hdr->n * 4);
+                e->f8 = 0;
+                e->fc = 0;
+                e->f10 = 0;
+                e->f14 = 0;
+                memset(e->buf18, 0, 0x70);
+                memset(e->p94, 0, hdr->n * hdr->n * 4);
+            }
+            p->state58 = 1;
+            break;
+        case 1:
+            val = 0;
+            hr = fn_82C30370(p->stream, 1, &val);
+            if (0 > hr) {
+                goto exit;
+            }
+            p->f60 = (val != 0);
+            p->state58 = 2;
+            break;
+        case 2:
+            if (p->f5c == 0 && p->f60 == 0) {
+                p->state58 = 9;
+                hdr->f23c = p->i74;
+                return hr;
+            }
+            if (p->f5c == 0 && p->f60 == 1) {
+                return 0x80040002;
+            }
+            hr = fn_82A75588(p->stream, p->f5c + 3);
+            if (hr < 0) {
+                goto exit;
+            }
+            hr = fn_82C3A858(p);
+            if (hr < 0) {
+                goto exit;
+            }
+            hr = fn_82C3A278(p);
+            if (hr < 0) {
+                goto exit;
+            }
+            n = p->ents[p->i74].n;
+            p->i6c = 0;
+            p->f68 = n;
+            p->i70 = 0;
+            p->state58 = 3;
+            p->f64 = (n * (n - 1)) / 2;
+            break;
+        case 3:
+            e = &p->ents[p->i74];
+            if (e->fc == 0) {
+                for (; p->i6c < p->f64; p->i6c++) {
+                    val = 0;
+                    hr = fn_82C30370(p->stream, 6, &val);
+                    if (hr < 0) {
+                        goto exit;
+                    }
+                    e->p88[p->i6c] = (char)(val - 0x20);
+                }
+            }
+            p->state58 = 4;
+            break;
+        case 4:
+            e = &p->ents[p->i74];
+            if (e->fc == 0) {
+                for (; p->i70 < p->f68; p->i70++) {
+                    val = 0;
+                    hr = fn_82C30370(p->stream, 1, &val);
+                    if (hr < 0) {
+                        goto exit;
+                    }
+                    e->p8c[p->i70] = (char)val;
+                }
+            }
+            p->state58 = 5;
+            break;
+        case 5:
+        case 6:
+            hr = fn_82C3A5E8(p);
+            if (hr < 0) {
+                goto exit;
+            }
+            if (7 == p->state58) {
+                p->f5c -= p->ents[p->i74].n;
+                p->state58 = 8;
+                p->i74++;
+            }
+            break;
+        case 8:
+            if (p->f60 != 0) {
+                val = 0;
+                hr = fn_82C30370(p->stream, 1, &val);
+                if (hr < 0) {
+                    goto exit;
+                }
+                if (0 == val) {
+                    p->f60 = 0;
+                    p->f5c = hdr->s244;
+                    for (i = 0; i < hdr->n; i++) {
+                        p->tab8[i].val = 0;
+                    }
+                }
+            }
+            p->state58 = 2;
+            break;
+        }
+    }
+exit:
+    return hr;
+}

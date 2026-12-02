@@ -1,176 +1,99 @@
-extern int fn_82C30370();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_8209A8DC;
-extern unsigned int lbl_8209A8E0;
-extern unsigned int lbl_821AAD20;
+typedef struct {
+    int n;
+    unsigned char pad4[4];
+    int f8;
+    int fc;
+    int f10;
+    unsigned char pad14[0x94 - 0x14];
+    float *p94;
+} Ent_82C3A278;
 
+typedef struct {
+    unsigned char pad0[0x224];
+    float ***t224;
+} Ctx_82C3A278;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct {
+    Ctx_82C3A278 *ctx;
+    unsigned char pad4[0x60 - 4];
+    int f60;
+    unsigned char pad64[0x74 - 0x64];
+    int i74;
+    Ent_82C3A278 *ents;
+    unsigned char pad7c[0xe0 - 0x7c];
+    int stream[1];
+} P_82C3A278;
 
-unsigned __int64 fn_82C3A278(int *param_1)
+extern int fn_82C30370(void *, int, int *);
 
+int fn_82C3A278(P_82C3A278 *p)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  __int64 lVar8;
-  int iVar10;
-  int iVar11;
-  __int64 lVar9;
-  __int64 lVar12;
-  unsigned __int64 uVar13;
-  unsigned __int64 uVar14;
-  unsigned __int64 uVar15;
-  int iVar16;
-  unsigned __int64 uVar17;
-  int iVar18;
-  int aiStack_70 [28];
-  
-  iVar10 = *param_1;
-  uVar1 = *(unsigned int *)(param_1[0x1d] * 0x98 + param_1[0x1e]);
-  uVar17 = (unsigned __int64)uVar1;
-  iVar18 = param_1[0x1d] * 0x98 + param_1[0x1e];
-  uVar4 = 0;
-  *(unsigned int *)(iVar18 + 0xc) = 0;
-  *(int *)(iVar18 + 8) = param_1[0x18];
-  if (uVar1 == 1) {
-    *(unsigned int *)(iVar18 + 0xc) = 1;
-    *(unsigned int *)(iVar18 + 0x10) = 2;
-    **(unsigned int **)(iVar18 + 0x94) = lbl_82002AE0;
-  }
-  else {
-    param_1 = param_1 + 0x38;
-    aiStack_70[0] = 0;
-    if (uVar1 == 2) {
-      uVar4 = fn_82C30370(param_1,1,aiStack_70);
-      if (-1 < (int)uVar4) {
-        if (aiStack_70[0] == 0) {
-          *(unsigned int *)(iVar18 + 0xc) = 1;
-          uVar2 = lbl_8209A8E0;
-          *(unsigned int *)(iVar18 + 0x10) = 1;
-          **(unsigned int **)(iVar18 + 0x94) = uVar2;
-          *(unsigned int *)(*(int *)(iVar18 + 0x94) + 4) = lbl_8209A8DC;
-          *(unsigned int *)(*(int *)(iVar18 + 0x94) + 8) = uVar2;
-          *(unsigned int *)(*(int *)(iVar18 + 0x94) + 0xc) = uVar2;
-        }
-        else {
-          aiStack_70[0] = 0;
-          uVar4 = fn_82C30370(param_1,1,aiStack_70);
-          if ((-1 < (int)uVar4) && (aiStack_70[0] == 0)) {
-            *(unsigned int *)(iVar18 + 0xc) = 1;
-            uVar2 = lbl_82002AE0;
-            *(unsigned int *)(iVar18 + 0x10) = 2;
-            **(unsigned int **)(iVar18 + 0x94) = uVar2;
-            uVar3 = lbl_821AAD20;
-            *(unsigned int *)(*(int *)(iVar18 + 0x94) + 4) = lbl_821AAD20;
-            *(unsigned int *)(*(int *)(iVar18 + 0x94) + 8) = uVar3;
-            *(unsigned int *)(*(int *)(iVar18 + 0x94) + 0xc) = uVar2;
-          }
-        }
-      }
-    }
-    else {
-      uVar4 = fn_82C30370(param_1,1,aiStack_70);
-      if (-1 < (int)uVar4) {
-        if (aiStack_70[0] == 0) {
-          iVar10 = 2;
-          lVar12 = 0;
-          *(unsigned int *)(iVar18 + 0x10) = 2;
-          *(unsigned int *)(iVar18 + 0xc) = 1;
-          uVar2 = lbl_82002AE0;
-          if (3 < (int)uVar1) {
-            iVar16 = (int)((uVar17 + 1 & 0xffffffff) << 2);
-            iVar6 = 0;
-            do {
-              iVar5 = iVar10 + 1;
-              *(unsigned int *)(iVar6 + *(int *)(iVar18 + 0x94)) = uVar2;
-              iVar11 = iVar10 * iVar16;
-              *(unsigned int *)((iVar10 + -1) * iVar16 + *(int *)(iVar18 + 0x94)) = uVar2;
-              lVar12 = lVar12 + 4;
-              iVar10 = iVar10 + 4;
-              iVar6 = iVar16 * (int)lVar12;
-              *(unsigned int *)(iVar11 + *(int *)(iVar18 + 0x94)) = uVar2;
-              *(unsigned int *)(iVar5 * iVar16 + *(int *)(iVar18 + 0x94)) = uVar2;
-            } while ((int)lVar12 < (int)(uVar1 - 3));
-          }
-          if ((int)lVar12 < (int)uVar1) {
-            lVar8 = uVar17 - lVar12;
-            do {
-              *(unsigned int *)
-               ((int)((uVar17 + 1 & 0xffffffff) << 2) * (int)lVar12 + *(int *)(iVar18 + 0x94)) =
-                   uVar2;
-              lVar12 = lVar12 + 1;
-              lVar8 = lVar8 + -1;
-            } while (lVar8 != 0);
-          }
-        }
-        else {
-          aiStack_70[0] = 0;
-          uVar4 = fn_82C30370(param_1,1,aiStack_70);
-          if (-1 < (int)uVar4) {
-            if (aiStack_70[0] == 0) {
-              *(unsigned int *)(iVar18 + 0xc) = 1;
-              *(unsigned int *)(iVar18 + 0x10) = 3;
-              if (0 < (int)uVar1) {
-                lVar12 = 0;
-                iVar16 = 0;
-                uVar15 = uVar17;
-                do {
-                  uVar13 = 0;
-                  if (3 < (int)uVar1) {
-                    iVar11 = 0;
-                    iVar6 = *(int *)(*(int *)(*(int *)(iVar10 + 0x224) + uVar1 * 4) + iVar16);
-                    do {
-                      iVar5 = (int)((lVar12 + uVar13 & 0xffffffff) << 2);
-                      lVar8 = lVar12 + uVar13;
-                      iVar7 = iVar11 + 0xc;
-                      uVar14 = lVar12 + 3 + uVar13;
-                      *(unsigned int *)(iVar5 + *(int *)(iVar18 + 0x94)) =
-                           *(unsigned int *)(iVar6 + iVar11);
-                      *(unsigned int *)(iVar5 + *(int *)(iVar18 + 0x94) + 4) =
-                           *(unsigned int *)(iVar6 + iVar11 + 4);
-                      uVar13 = uVar13 + 4;
-                      iVar11 = iVar11 + 0x10;
-                      *(unsigned int *)
-                       ((int)((lVar8 + 2U & 0xffffffff) << 2) + *(int *)(iVar18 + 0x94)) =
-                           *(unsigned int *)(iVar6 + iVar7 + -4);
-                      *(unsigned int *)((int)((uVar14 & 0xffffffff) << 2) + *(int *)(iVar18 + 0x94)) =
-                           *(unsigned int *)(iVar6 + iVar7);
-                    } while ((int)uVar13 < (int)(uVar1 - 3));
-                  }
-                  if ((int)uVar13 < (int)uVar1) {
-                    lVar8 = uVar17 - uVar13;
-                    lVar9 = (uVar13 & 0x3fffffff) << 2;
-                    iVar6 = *(int *)(*(int *)(*(int *)(iVar10 + 0x224) + uVar1 * 4) + iVar16);
-                    do {
-                      uVar14 = lVar12 + uVar13;
-                      iVar11 = (int)lVar9;
-                      uVar13 = uVar13 + 1;
-                      lVar9 = lVar9 + 4;
-                      *(unsigned int *)((int)((uVar14 & 0xffffffff) << 2) + *(int *)(iVar18 + 0x94)) =
-                           *(unsigned int *)(iVar6 + iVar11);
-                      lVar8 = lVar8 + -1;
-                    } while (lVar8 != 0);
-                  }
-                  uVar15 = uVar15 - 1;
-                  iVar16 = iVar16 + 4;
-                  lVar12 = lVar12 + uVar17;
-                } while (uVar15 != 0);
-              }
-            }
-            else {
-              *(unsigned int *)(iVar18 + 0xc) = 0;
-              *(unsigned int *)(iVar18 + 0x10) = 0;
-            }
-          }
-        }
-      }
-    }
-  }
-  return uVar4;
-}
+    int hr = 0;
+    int v = 0;
+    Ctx_82C3A278 *c = p->ctx;
+    Ent_82C3A278 *e = &p->ents[p->i74];
+    int n = p->ents[p->i74].n;
+    int i, j;
 
+    e->fc = 0;
+    e->f8 = p->f60;
+    if (n == 1) {
+        e->fc = 1;
+        e->f10 = 2;
+        e->p94[0] = 1.0f;
+    } else if (n == 2) {
+        v = 0;
+        hr = fn_82C30370(p->stream, 1, &v);
+        if (hr >= 0) {
+            if (v == 0) {
+                e->fc = 1;
+                e->f10 = 1;
+                e->p94[0] = 0.70703125f;
+                e->p94[1] = -0.70703125f;
+                e->p94[2] = 0.70703125f;
+                e->p94[3] = 0.70703125f;
+            } else {
+                v = 0;
+                hr = fn_82C30370(p->stream, 1, &v);
+                if (hr >= 0 && v == 0) {
+                    e->fc = 1;
+                    e->f10 = 2;
+                    e->p94[0] = 1.0f;
+                    e->p94[1] = 0.0f;
+                    e->p94[2] = 0.0f;
+                    e->p94[3] = 1.0f;
+                }
+            }
+        }
+    } else {
+        v = 0;
+        hr = fn_82C30370(p->stream, 1, &v);
+        if (hr >= 0) {
+            if (v == 0) {
+                e->fc = 1;
+                e->f10 = 2;
+                for (i = 0; i < n; i++) {
+                    e->p94[i * n + i] = 1.0f;
+                }
+            } else {
+                v = 0;
+                hr = fn_82C30370(p->stream, 1, &v);
+                if (hr >= 0) {
+                    if (v == 0) {
+                        e->fc = 1;
+                        e->f10 = 3;
+                        for (i = 0; i < n; i++) {
+                            for (j = 0; j < n; j++) {
+                                e->p94[i * n + j] = c->t224[n][i][j];
+                            }
+                        }
+                    } else {
+                        e->fc = 0;
+                        e->f10 = 0;
+                    }
+                }
+            }
+        }
+    }
+    return hr;
+}
