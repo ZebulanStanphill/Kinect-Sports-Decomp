@@ -1,104 +1,147 @@
-extern unsigned int *auStack_60;
-extern int fn_82E4FE40();
-extern int fn_82E50BE8();
-extern int fn_82E57738();
-extern int fn_82E577A0();
-extern int fn_82E59EC8();
+typedef struct Reader Reader;
 
+typedef struct ReaderVtbl {
+    void *slots[15];
+    long (*ReadValue)(Reader *self, unsigned int type, void *data, void *stream, unsigned int size);
+} ReaderVtbl;
 
-__int64 fn_82EE0D60(int *param_1,int param_2,int param_3,unsigned int *param_4)
+struct Reader {
+    ReaderVtbl *vtbl;
+    char reserved[0x24];
+    char stream[0x258 - 0x28];
+    int readExtendedValues;
+};
 
+typedef struct Attribute {
+    unsigned short flags;
+    unsigned short index;
+    unsigned int type;
+    unsigned short nameSize;
+    unsigned short reserved;
+    unsigned short *name;
+    unsigned int dataSize;
+    void *data;
+} Attribute;
+
+typedef struct Source {
+    char reserved[0x18];
+    unsigned int remaining;
+} Source;
+
+extern void fn_82E4FE40(void *p);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern long fn_82E57738(unsigned short *out, void *source);
+extern long fn_82E577A0(unsigned short *buffer, void *stream, unsigned int count);
+extern long fn_82E59EC8(unsigned int *out, void *source);
+
+long fn_82EE0D60(Reader *self, Attribute *attribute, Source *source, unsigned int *needed)
 {
-  unsigned short uVar1;
-  unsigned int uVar2;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  int *piVar6;
-  unsigned short *puVar7;
-  unsigned short auStack_60 [48];
-  
-  if (((param_2 == 0) || (param_3 == 0)) || (param_4 == (unsigned int *)0x0)) {
-    return -0x7ff8ffa9;
-  }
-  *param_4 = 0;
-  uVar2 = *(unsigned int *)(param_3 + 0x18);
-  if (uVar2 < 0xc) {
-    *param_4 = 0xc;
-  }
-  lVar3 = fn_82E57738(param_2,param_3);
-  if ((lVar3 < 0) || (lVar3 = fn_82E57738(param_2 + 2,param_3), lVar3 < 0)) {
-LAB_82ee0f68:
-    if ((int)lVar3 != -0x3ff2c94f) goto LAB_82ee0f78;
-  }
-  else {
-    puVar7 = (unsigned short *)(param_2 + 8);
-    lVar3 = fn_82E57738(puVar7,param_3);
-    if (lVar3 < 0) goto LAB_82ee0f68;
-    auStack_60[0] = 0;
-    lVar3 = fn_82E57738(auStack_60,param_3);
-    if (lVar3 < 0) goto LAB_82ee0f68;
-    piVar6 = (int *)(param_2 + 0x10);
-    *(unsigned int *)(param_2 + 4) = (unsigned int)auStack_60[0];
-    lVar3 = fn_82E59EC8(piVar6,param_3);
-    if (lVar3 < 0) goto LAB_82ee0f68;
-    uVar1 = *puVar7;
-    uVar5 = *piVar6 + (unsigned int)uVar1 + 0xc;
-    if (uVar2 < uVar5) {
-      *param_4 = uVar5;
-      lVar3 = -0x3ff2c94f;
-      goto LAB_82ee0f8c;
-    }
-    if (((uVar1 & 1) != 0) || (0x800 < (uVar1 & 0xfffffffe))) {
-      lVar3 = -0x3ff2c566;
-      goto LAB_82ee0f68;
-    }
-    if (*(int *)(param_2 + 0xc) != 0) {
-      fn_82E4FE40();
-    }
-    *(unsigned int *)(param_2 + 0xc) = 0;
-    uVar4 = fn_82E50BE8(*puVar7,0,0,0,0);
-    *(int *)(param_2 + 0xc) = (int)uVar4;
-    if ((uVar4 & 0xffffffff) != 0) {
-      lVar3 = fn_82E577A0(uVar4,param_1 + 10,*puVar7 >> 1);
-      if (-1 < lVar3) {
-        if (*puVar7 != 0) {
-          *(unsigned short *)((*puVar7 & 0xfffffffe) + *(int *)(param_2 + 0xc) + -2) = 0;
-        }
-        if (((*(unsigned int *)(param_2 + 4) & 0x8000) == 0) || (param_1[0x96] != 0)) {
-          lVar3 = fn_82E50BE8(*piVar6,0,0,0,0);
-          *(int *)(param_2 + 0x14) = (int)lVar3;
-          if (lVar3 == 0) goto LAB_82ee0e9c;
-          lVar3 = (**(int (***)())(*param_1 + 0x3c))
-                            (param_1,*(unsigned int *)(param_2 + 4),lVar3,param_1 + 10,*piVar6);
-        }
-        else {
-          *piVar6 = 0;
-          if (*(int *)(param_2 + 0x14) != 0) {
-            fn_82E4FE40();
-          }
-          *(unsigned int *)(param_2 + 0x14) = 0;
-        }
-      }
-      goto LAB_82ee0f68;
-    }
-LAB_82ee0e9c:
-    lVar3 = -0x7ff8fff2;
-LAB_82ee0f78:
-    *param_4 = uVar2 - *(int *)(param_3 + 0x18);
-  }
-  if (-1 < (int)lVar3) {
-    return lVar3;
-  }
-LAB_82ee0f8c:
-  if (*(int *)(param_2 + 0xc) != 0) {
-    fn_82E4FE40();
-  }
-  *(unsigned int *)(param_2 + 0xc) = 0;
-  if (*(int *)(param_2 + 0x14) != 0) {
-    fn_82E4FE40();
-  }
-  *(unsigned int *)(param_2 + 0x14) = 0;
-  return lVar3;
-}
+    long hr;
+    unsigned int available;
+    unsigned int total;
+    unsigned short value;
+    unsigned short *nameSize;
+    unsigned int *dataSize;
+    unsigned short *name;
+    void *data;
 
+    if (attribute == 0 || source == 0 || needed == 0) {
+        return 0x80070057;
+    }
+    *needed = 0;
+    available = source->remaining;
+    if (available < 12) {
+        *needed = 12;
+    }
+    hr = fn_82E57738(&attribute->flags, source);
+    if (hr < 0) {
+        goto check;
+    }
+    hr = fn_82E57738(&attribute->index, source);
+    if (hr < 0) {
+        goto check;
+    }
+    nameSize = &attribute->nameSize;
+    hr = fn_82E57738(nameSize, source);
+    if (hr < 0) {
+        goto check;
+    }
+    {
+        Source *stream = source;
+        unsigned short *type = &value;
+        *type = 0;
+        hr = fn_82E57738(type, stream);
+    }
+    if (hr < 0) {
+        goto check;
+    }
+    dataSize = &attribute->dataSize;
+    attribute->type = value;
+    hr = fn_82E59EC8(dataSize, source);
+    if (hr < 0) {
+        goto check;
+    }
+    total = *nameSize + *dataSize + 12;
+    if (available < total) {
+        *needed = total;
+        hr = 0xC00D36B1;
+        goto cleanup;
+    }
+    if ((*nameSize & 1) != 0 || (*nameSize & 0xFFFFFFFE) > 0x800) {
+        hr = 0xC00D3A9A;
+        goto check;
+    }
+    if (attribute->name != 0) {
+        fn_82E4FE40(attribute->name);
+    }
+    attribute->name = 0;
+    name = (unsigned short *)fn_82E50BE8(*nameSize, 0, 0, 0, 0);
+    attribute->name = name;
+    if (name == 0) {
+        hr = 0x8007000E;
+        goto consumed;
+    }
+    hr = fn_82E577A0(name, self->stream, *nameSize >> 1);
+    if (hr < 0) {
+        goto check;
+    }
+    if (*nameSize != 0) {
+        attribute->name[(*nameSize >> 1) - 1] = 0;
+    }
+    if ((attribute->type & 0x8000) != 0 && self->readExtendedValues == 0) {
+        data = attribute->data;
+        *dataSize = 0;
+        if (data != 0) {
+            fn_82E4FE40(data);
+        }
+        attribute->data = 0;
+    } else {
+        data = fn_82E50BE8(*dataSize, 0, 0, 0, 0);
+        attribute->data = data;
+        if (data != 0) {
+            hr = self->vtbl->ReadValue(self, attribute->type, data, self->stream, *dataSize);
+        } else {
+            hr = 0x8007000E;
+            goto consumed;
+        }
+    }
+    goto check;
+
+check:
+    if (hr != (long)0xC00D36B1) {
+    consumed:
+        *needed = available - source->remaining;
+    }
+    if (hr < 0) {
+    cleanup:
+        if (attribute->name != 0) {
+            fn_82E4FE40(attribute->name);
+        }
+        attribute->name = 0;
+        if (attribute->data != 0) {
+            fn_82E4FE40(attribute->data);
+        }
+        attribute->data = 0;
+    }
+    return hr;
+}

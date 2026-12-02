@@ -1,115 +1,156 @@
-extern int fn_82C45138();
+extern int abs(int value);
 
+typedef struct Decoder Decoder;
 
-unsigned __int64 fn_82CA32C8(int param_1,__int64 param_2)
+typedef void (*BlockCopy)(Decoder *self, unsigned char *output, unsigned char *luma, unsigned char *chromaU,
+                          unsigned char *chromaV, int lumaPitch, int chromaPitch, int width);
+typedef void (*EdgeCopy)(Decoder *self, unsigned char *output, unsigned char *luma, unsigned char *chromaU,
+                         unsigned char *chromaV, int lumaPitch, int chromaPitch, int width, int height);
+typedef void (*RowCopy)(unsigned char *output, unsigned char *luma, unsigned char *chromaU,
+                        unsigned char *chromaV, unsigned int width);
 
+typedef struct Planes {
+    unsigned char *luma;
+    unsigned char *chromaU;
+    unsigned char *chromaV;
+} Planes;
+
+struct Decoder {
+    char pad00[0x60];
+    int lumaPitch;
+    int lumaRowStep;
+    char pad68[4];
+    int chromaPitch;
+    int chromaRowStep;
+    char pad74[0xC];
+    unsigned int columns;
+    unsigned int rows;
+    char pad88[0x14];
+    unsigned int width;
+    int bottomCrop;
+    char padA4[0x10];
+    int left;
+    char padB8[4];
+    int topCrop;
+    char padC0[0x1C];
+    int lumaOffset;
+    int chromaOffset;
+    char padE4[0xEBC - 0xE4];
+    Planes *planes;
+    char padEC0[0x3C0C - 0xEC0];
+    unsigned int alternateWidth;
+    int alternateBottomCrop;
+    int alternateLeft;
+    int alternateTopCrop;
+    char pad3C1C[0x3D44 - 0x3C1C];
+    int blockWidth;
+    char pad3D48[4];
+    int outputOffset;
+    int outputColumnStep;
+    char pad3D54[8];
+    int outputRowStep;
+    char pad3D60[0xE0];
+    BlockCopy copyBlock;
+    EdgeCopy copyEdgeBlock;
+    char pad3E48[0xC];
+    RowCopy copyRow;
+};
+
+extern unsigned int fn_82C45138(unsigned int decoder);
+
+int fn_82CA32C8(Decoder *decoder, unsigned char *output)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  __int64 lVar5;
-  __int64 lVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  __int64 lVar9;
-  __int64 lVar10;
-  __int64 lVar11;
-  unsigned int uVar12;
-  unsigned int uVar14;
-  __int64 lVar13;
-  unsigned int uVar16;
-  __int64 lVar15;
-  
-  uVar14 = *(unsigned int *)(param_1 + 0x80);
-  uVar16 = *(unsigned int *)(param_1 + 0x84);
-  if (*(int *)(param_1 + 0xebc) == 0) {
-    uVar3 = 0xfffffffffffffff7;
-  }
-  else {
-    puVar1 = *(unsigned int **)(param_1 + 0xebc);
-    param_2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x3d4c) + param_2;
-    lVar10 = (unsigned __int64)*(unsigned int *)(param_1 + 0xdc) + (unsigned __int64)*puVar1;
-    lVar11 = (unsigned __int64)puVar1[1] + (unsigned __int64)*(unsigned int *)(param_1 + 0xe0);
-    lVar9 = (unsigned __int64)puVar1[2] + (unsigned __int64)*(unsigned int *)(param_1 + 0xe0);
-    if (*(int *)(param_1 + 0x3e54) == 0) {
-      uVar8 = 0;
-      if (uVar16 != 0) {
-        do {
-          uVar12 = 0;
-          if (uVar14 != 0) {
-            uVar7 = uVar14 - 1;
-            lVar6 = param_2;
-            lVar13 = lVar10;
-            lVar15 = lVar11;
-            do {
-              if ((uVar12 == uVar7) || (uVar8 == uVar16 - 1)) {
-                iVar4 = fn_82C45138(param_1);
-                if (iVar4 == 0) {
-                  if (uVar12 == uVar7) {
-                    lVar5 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x9c) -
-                            (unsigned __int64)*(unsigned int *)(param_1 + 0xb4)) + 0x10;
-                  }
-                  else {
-                    lVar5 = 0x10;
-                  }
-                }
-                else if (uVar12 == uVar7) {
-                  lVar5 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x3c0c) -
-                          (unsigned __int64)*(unsigned int *)(param_1 + 0x3c14)) + 0x10;
-                }
-                else {
-                  lVar5 = 0x10;
-                }
-                (**(int (***)())(param_1 + 0x3e44))
-                          (param_1,lVar6,lVar13,lVar15,(lVar9 - lVar11) + lVar15,
-                           *(unsigned int *)(param_1 + 0x60),*(unsigned int *)(param_1 + 0x6c),lVar5);
-              }
-              else {
-                (**(int (***)())(param_1 + 0x3e40))
-                          (param_1,lVar6,lVar13,lVar15,(lVar9 - lVar11) + lVar15,
-                           *(unsigned int *)(param_1 + 0x60),*(unsigned int *)(param_1 + 0x6c),
-                           *(unsigned int *)(param_1 + 0x3d44));
-              }
-              uVar12 = uVar12 + 1;
-              lVar13 = lVar13 + 0x10;
-              lVar15 = lVar15 + 8;
-              lVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0x3d50) + lVar6;
-            } while (uVar12 < uVar14);
-          }
-          uVar8 = uVar8 + 1;
-          lVar11 = (unsigned __int64)*(unsigned int *)(param_1 + 0x70) + lVar11;
-          lVar10 = lVar10 + (unsigned __int64)*(unsigned int *)(param_1 + 100);
-          lVar9 = (unsigned __int64)*(unsigned int *)(param_1 + 0x70) + lVar9;
-          param_2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x3d5c) + param_2;
-        } while (uVar8 < uVar16);
-      }
-    }
-    else {
-      uVar2 = *(unsigned int *)(param_1 + 0x9c);
-      uVar14 = *(unsigned int *)(param_1 + 0xa0);
-      iVar4 = fn_82C45138(param_1);
-      if (iVar4 != 0) {
-        uVar2 = *(unsigned int *)(param_1 + 0x3c0c);
-        uVar14 = *(unsigned int *)(param_1 + 0x3c10);
-      }
-      uVar16 = 0;
-      if (uVar14 != 0) {
-        do {
-          (**(int (***)())(param_1 + 0x3e54))(param_2,lVar10,lVar11,lVar9,uVar2);
-          uVar8 = uVar16 & 1;
-          uVar16 = uVar16 + 1;
-          lVar6 = (__int64)(int)uVar8 * (__int64)*(int *)(param_1 + 0x6c);
-          lVar10 = (unsigned __int64)*(unsigned int *)(param_1 + 0x60) + lVar10;
-          param_2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x3d44) + param_2;
-          lVar11 = lVar6 + lVar11;
-          lVar9 = lVar6 + lVar9;
-        } while (uVar16 < uVar14);
-        return 0;
-      }
-    }
-    uVar3 = 0;
-  }
-  return uVar3;
-}
+    Decoder *self = decoder;
+    unsigned int columns = self->columns;
+    unsigned int rows = self->rows;
+    Planes *planes;
+    unsigned char *outRow;
+    unsigned char *lumaRow;
+    unsigned char *chromaURow;
+    unsigned char *chromaVRow;
+    unsigned int row;
 
+    if (((volatile Decoder *)self)->planes == 0) {
+        return -9;
+    }
+    planes = self->planes;
+    {
+        int chromaOffset = self->chromaOffset;
+        int lumaOffset = self->lumaOffset;
+        RowCopy copyRow = self->copyRow;
+        lumaRow = (lumaOffset + planes->luma);
+        chromaURow = planes->chromaU + chromaOffset;
+        outRow = self->outputOffset + output;
+        chromaVRow = planes->chromaV + chromaOffset;
+        if (copyRow != 0) {
+            unsigned int width = self->width;
+            unsigned int height = self->bottomCrop;
+
+            if ((int)fn_82C45138((unsigned int)self) != 0) {
+                width = self->alternateWidth;
+                height = self->alternateBottomCrop;
+            }
+            for (row = 0; row < height; row++) {
+                int chromaStep;
+                self->copyRow(outRow, lumaRow, chromaURow, chromaVRow, width);
+                chromaStep = (int)(row & 1) * self->chromaPitch;
+                lumaRow += self->lumaPitch;
+                outRow += self->blockWidth;
+                chromaURow += chromaStep;
+                chromaVRow += chromaStep;
+            }
+            return 0;
+        }
+    }
+
+    for (row = 0; row < rows; row++) {
+        unsigned char *luma = lumaRow;
+        unsigned char *chroma = chromaURow;
+        unsigned char *out = outRow;
+        unsigned int column;
+
+        for (column = 0; column < columns; column++) {
+            if (column != columns - 1 && row != rows - 1) {
+                self->copyBlock(self, out, luma, chroma, chromaVRow + (chroma - chromaURow), self->lumaPitch,
+                                self->chromaPitch, self->blockWidth);
+            } else {
+                int width;
+                int height;
+
+                if ((int)fn_82C45138((unsigned int)self) != 0) {
+                    if (column != columns - 1) {
+                        width = 16;
+                    } else {
+                        width = decoder->alternateWidth - self->alternateLeft + 16;
+                    }
+                    if (row != rows - 1) {
+                        height = 16;
+                    } else {
+                        height = 16 - abs(self->alternateTopCrop) + abs(self->alternateBottomCrop);
+                    }
+                } else {
+                    if (column != columns - 1) {
+                        width = 16;
+                    } else {
+                        width = self->width - self->left + 16;
+                    }
+                    if (row != rows - 1) {
+                        height = 16;
+                    } else {
+                        height = 16 - abs(self->topCrop) + abs(self->bottomCrop);
+                    }
+                }
+                self->copyEdgeBlock(self, out, luma, chroma, chromaVRow + (chroma - chromaURow),
+                                    self->lumaPitch, self->chromaPitch, width, height);
+            }
+            luma += 16;
+            chroma += 8;
+            out += self->outputColumnStep;
+        }
+        lumaRow += decoder->lumaRowStep;
+        chromaURow += self->chromaRowStep;
+        chromaVRow += self->chromaRowStep;
+        outRow += self->outputRowStep;
+    }
+    return 0;
+}
