@@ -1,94 +1,109 @@
-extern int fn_82E65CB8();
-extern int fn_82E65EE8();
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
+typedef struct Object_82E3A690 Object_82E3A690;
 
+typedef struct ObjectVtbl_82E3A690 {
+    long (*QueryInterface)(Object_82E3A690 *self, const void *iid, void **out);
+    unsigned long (*AddRef)(Object_82E3A690 *self);
+    unsigned long (*Release)(Object_82E3A690 *self);
+    long (*Slot0C)(Object_82E3A690 *self, void *a, void *b, void *c);
+    long (*Slot10)(Object_82E3A690 *self);
+    long (*Slot14)(Object_82E3A690 *self, void *a, void *b, void *c);
+    void *slot18;
+    long (*Seek)(Object_82E3A690 *self, unsigned __int64 position);
+    void *slot20;
+    long (*Read)(Object_82E3A690 *self, void *buffer, unsigned int size, unsigned int *read);
+    void *slots28[5];
+    long (*GetCount)(Object_82E3A690 *self, unsigned int *count);
+    long (*GetItem)(Object_82E3A690 *self, unsigned int index, Object_82E3A690 **item);
+    long (*GetMaxSize)(Object_82E3A690 *self, unsigned int *size);
+    void *slot48;
+    long (*GetOffset)(Object_82E3A690 *self, Object_82E3A690 *item, unsigned __int64 *offset);
+} ObjectVtbl_82E3A690;
 
-unsigned __int64 fn_82E3A690(unsigned __int64 param_1,int *param_2,int *param_3,__int64 param_4)
+struct Object_82E3A690 {
+    ObjectVtbl_82E3A690 *vt;
+};
 
+typedef struct Sample_82E3A690 Sample_82E3A690;
+
+typedef struct SampleVtbl_82E3A690 {
+    long (*QueryInterface)(Sample_82E3A690 *self, const void *iid, void **out);
+    unsigned long (*AddRef)(Sample_82E3A690 *self);
+    unsigned long (*Release)(Sample_82E3A690 *self);
+    long (*SetLength)(Sample_82E3A690 *self, unsigned int length);
+} SampleVtbl_82E3A690;
+
+struct Sample_82E3A690 {
+    SampleVtbl_82E3A690 *vt;
+};
+
+extern long fn_82E65EE8(unsigned int size, Object_82E3A690 **buffer);
+extern long fn_82E65CB8(Object_82E3A690 *buffer, Sample_82E3A690 **sample);
+
+long fn_82E3A690(void *self, Object_82E3A690 *source, Object_82E3A690 *stream, unsigned __int64 base)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  int *piVar3;
-  unsigned __int64 uVar4;
-  int *piStack_60;
-  int *piStack_5c;
-  int *piStack_58;
-  unsigned int uStack_54;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  __int64 alStack_40;
-  
-  if ((param_2 == (int *)0x0) || (param_3 == (int *)0x0)) {
-    uVar1 = 0xffffffff80004003;
-  }
-  else {
-    piStack_5c = (int *)0x0;
-    piStack_58 = (int *)0x0;
-    piStack_60 = (int *)0x0;
-    uStack_54 = 0;
-    iVar2 = (**(int (***)())(*param_2 + 0x44))(param_2,&uStack_54);
-    piVar3 = piStack_60;
-    if (((-1 < iVar2) &&
-        (iVar2 = fn_82E65EE8(uStack_54,&piStack_5c), piVar3 = piStack_60, -1 < iVar2)) &&
-       (iVar2 = fn_82E65CB8(piStack_5c,&piStack_58), piVar3 = piStack_60, -1 < iVar2)) {
-      uStack_50 = 0;
-      iVar2 = (**(int (***)())(*param_2 + 0x3c))(param_2,&uStack_50);
-      piVar3 = piStack_60;
-      if ((-1 < iVar2) && (uVar4 = 0, uStack_50 != 0)) {
-        while (iVar2 = (**(int (***)())(*param_2 + 0x40))(param_2,uVar4,&piStack_60),
-              piVar3 = piStack_60, -1 < iVar2) {
-          alStack_40 = 0;
-          iVar2 = (**(int (***)())(*param_2 + 0x4c))(param_2,piStack_60,&alStack_40);
-          piVar3 = piStack_60;
-          if (iVar2 < 0) break;
-          uStack_4c = 0;
-          iVar2 = (**(int (***)())(*piStack_5c + 0xc))(piStack_5c,&uStack_4c,0,0);
-          piVar3 = piStack_60;
-          if ((iVar2 < 0) ||
-             (iVar2 = (**(int (***)())(*param_3 + 0x1c))(param_3,alStack_40 + param_4),
-             piVar3 = piStack_60, iVar2 < 0)) break;
-          uStack_48 = 0;
-          iVar2 = (**(int (***)())(*param_3 + 0x24))(param_3,uStack_4c,uStack_54,&uStack_48);
-          (**(int (***)())(*piStack_5c + 0x10))(piStack_5c);
-          piVar3 = piStack_60;
-          if ((iVar2 < 0) ||
-             (iVar2 = (**(int (***)())(*piStack_58 + 0xc))(piStack_58,uStack_48), piVar3 = piStack_60,
-             iVar2 < 0)) break;
-          uStack_44 = 0;
-          iVar2 = (**(int (***)())(*piStack_60 + 0x14))(piStack_60,piStack_58,0,&uStack_44);
-          piVar3 = piStack_60;
-          if (iVar2 < 0) break;
-          if (piStack_60 != (int *)0x0) {
-            (**(int (***)())(*piStack_60 + 8))(piStack_60);
-            piStack_60 = (int *)0x0;
-          }
-          piVar3 = (int *)0x0;
-          uVar4 = uVar4 + 1;
-          if ((unsigned __int64)uStack_50 <= (uVar4 & 0xffffffff)) break;
-        }
-      }
-    }
-    if (piStack_5c != (int *)0x0) {
-      (**(int (***)())(*piStack_5c + 8))();
-      piStack_5c = (int *)0x0;
-      piVar3 = piStack_60;
-    }
-    if (piStack_58 != (int *)0x0) {
-      (**(int (***)())(*piStack_58 + 8))();
-      piStack_58 = (int *)0x0;
-      piVar3 = piStack_60;
-    }
-    if (piVar3 != (int *)0x0) {
-      (**(int (***)())(*piVar3 + 8))(piVar3);
-    }
-    uVar1 = 0;
-  }
-  return uVar1;
-}
+    Object_82E3A690 *buffer;
+    Sample_82E3A690 *sample;
+    Object_82E3A690 *item;
+    unsigned int maxSize;
+    unsigned int count;
+    unsigned int i;
+    void *data;
+    unsigned int bytesRead;
+    unsigned int status;
+    unsigned __int64 offset;
+    long hr;
 
+    if (source == 0 || stream == 0)
+        return 0x80004003;
+    buffer = 0;
+    sample = 0;
+    item = 0;
+    maxSize = 0;
+    if (source->vt->GetMaxSize(source, &maxSize) < 0)
+        goto done;
+    if (fn_82E65EE8(maxSize, &buffer) < 0)
+        goto done;
+    if (fn_82E65CB8(buffer, &sample) < 0)
+        goto done;
+    count = 0;
+    if (source->vt->GetCount(source, &count) < 0)
+        goto done;
+    for (i = 0; i < count; i++) {
+        if (source->vt->GetItem(source, i, &item) < 0)
+            goto done;
+        offset = 0;
+        if (source->vt->GetOffset(source, item, &offset) < 0)
+            goto done;
+        data = 0;
+        if (buffer->vt->Slot0C(buffer, &data, 0, 0) < 0)
+            goto done;
+        if (stream->vt->Seek(stream, offset + base) < 0)
+            goto done;
+        bytesRead = 0;
+        hr = stream->vt->Read(stream, data, maxSize, &bytesRead);
+        buffer->vt->Slot10(buffer);
+        if (hr < 0)
+            goto done;
+        if (sample->vt->SetLength(sample, bytesRead) < 0)
+            goto done;
+        status = 0;
+        if (item->vt->Slot14(item, sample, 0, &status) < 0)
+            goto done;
+        if (item != 0) {
+            item->vt->Release(item);
+            item = 0;
+        }
+    }
+done:
+    if (buffer != 0) {
+        buffer->vt->Release(buffer);
+        buffer = 0;
+    }
+    if (sample != 0) {
+        sample->vt->Release(sample);
+        sample = 0;
+    }
+    if (item != 0)
+        item->vt->Release(item);
+    return 0;
+}
