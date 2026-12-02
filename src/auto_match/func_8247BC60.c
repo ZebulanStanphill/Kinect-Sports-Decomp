@@ -1,112 +1,176 @@
-extern unsigned int *auStack_7e;
-extern int fn_822315A0();
-extern int fn_82273C88();
-extern int fn_82273CD8();
-extern int fn_82279C58();
-extern int fn_82280850();
-extern int fn_82281530();
-extern int fn_822815C8();
-extern int fn_822848B8();
-extern int fn_82284B08();
-extern int fn_822A5480();
-extern int fn_82486958();
-extern int fn_82672C20();
-extern int fn_82F691F0();
-extern unsigned int iStack_9c;
-extern unsigned int iStack_a0;
-extern unsigned int lbl_820E975C;
-extern unsigned int uStack_80;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_90;
+typedef struct Value_8247BC60 {
+    int first; /* 0x0 */
+    int type;  /* 0x4 */
 
+    union {
+        double number;
+        const char *text;
+    } value; /* 0x8 */
+} Value_8247BC60;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Reference_8247BC60 {
+    void *object;     /* 0x0 */
+    void *references; /* 0x4 */
+} Reference_8247BC60;
 
-void fn_8247BC60(double param_1,int param_2,unsigned __int64 param_3,int param_4)
+typedef struct Light_8247BC60 {
+    char pad0[0xb0];
+    unsigned char bright; /* 0xB0 */
+} Light_8247BC60;
 
+typedef struct Model_8247BC60 {
+    char pad0[0x44];
+    int venue; /* 0x44 */
+    char pad48[4];
+    void *indoorBackground; /* 0x4C */
+    char pad50[4];
+    void *outdoorBackground; /* 0x54 */
+    char pad58[0xc];
+    void *customBackground; /* 0x64 */
+    char pad68[4];
+    int useCustomBackground; /* 0x6C */
+    char pad70[0x14];
+    Light_8247BC60 *light; /* 0x84 */
+} Model_8247BC60;
+
+typedef struct Screen_8247BC60 {
+    char pad0[0x10];
+    Model_8247BC60 *model; /* 0x10 */
+    char pad14[0x10];
+    void *title;    /* 0x24 */
+    void *subtitle; /* 0x28 */
+} Screen_8247BC60;
+
+typedef struct Profile_8247BC60 {
+    char pad0[0x100];
+    int level; /* 0x100 */
+} Profile_8247BC60;
+
+typedef struct Menu_8247BC60 {
+    char pad0[0x14];
+    Screen_8247BC60 *screen; /* 0x14 */
+    char pad18[0x18];
+    int mode;   /* 0x30 */
+    void *game; /* 0x34 */
+    int shown;  /* 0x38 */
+    int active; /* 0x3C */
+    char pad40[8];
+    int showBack; /* 0x48 */
+    char pad4c[4];
+    int backgroundPending; /* 0x50 */
+    char pad54[0x1c];
+    void *localizer;           /* 0x70 */
+    void *panel;               /* 0x74 */
+    Profile_8247BC60 *profile; /* 0x78 */
+    float time;                /* 0x7C */
+} Menu_8247BC60;
+
+extern void fn_822815C8(Screen_8247BC60 *screen);
+extern int fn_82281530(Screen_8247BC60 *screen);
+extern int fn_82528BF8(void *mgr, const char *key, unsigned short *buf, int n, int a, int b);
+extern void fn_82284A40(void *panel, unsigned short *title, unsigned short *text);
+extern Reference_8247BC60 *fn_82279C58(Reference_8247BC60 *, void *);
+extern int fn_82486958(void *game);
+extern void fn_82273CD8(Value_8247BC60 *, int);
+extern void fn_82273C88(Value_8247BC60 *);
+extern void fn_82672C20(void *, const char *, Value_8247BC60 *, int);
+extern void fn_822315A0(void *);
+extern void fn_82280850(Model_8247BC60 *model);
+extern void fn_822A5480(void *obj, const unsigned short *text);
+extern void fn_822848B8(void *panel);
+extern void fn_82284B08(void *panel, float dt);
+
+void fn_8247BC60(Menu_8247BC60 *self, float dt, int lighting)
 {
-  int iVar1;
-  int *piVar2;
-  int iStack_a0;
-  int iStack_9c;
-  __int64 lStack_98;
-  unsigned int uStack_90;
-  unsigned int uStack_8c;
-  double dStack_88;
-  unsigned short uStack_80;
-  unsigned char auStack_7e [126];
-  
-  *(float *)(param_2 + 0x7c) = (float)(param_1 + (double)*(float *)(param_2 + 0x7c));
-  if (*(int *)(param_2 + 0x14) != 0) {
-    fn_822815C8();
-    if (*(int *)(param_2 + 0x74) != 0) {
-      uStack_80 = lbl_820E975C;
-                    /* WARNING: Subroutine does not return */
-      fn_82F691F0(auStack_7e,0,0x3e);
-    }
-    if ((*(int *)(param_2 + 0x30) == 2) && (*(int *)(param_2 + 0x50) != 0)) {
-      iVar1 = *(int *)(*(int *)(param_2 + 0x14) + 0x10);
-      if (*(int *)(iVar1 + 0x6c) == 0) {
-        if ((*(int *)(iVar1 + 0x44) == 1) || (*(int *)(iVar1 + 0x44) == 0)) {
-          piVar2 = (int *)(iVar1 + 0x4c);
-        }
-        else {
-          piVar2 = (int *)(iVar1 + 0x54);
-        }
-        iVar1 = *piVar2;
-      }
-      else {
-        iVar1 = *(int *)(iVar1 + 100);
-      }
-      if (iVar1 != 0) {
-        fn_82279C58(&iStack_a0);
-        if (iStack_a0 != 0) {
-          iVar1 = fn_82486958(*(unsigned int *)(param_2 + 0x34));
-          uStack_90 = 0;
-          uStack_8c = 0;
-          fn_82273CD8(&uStack_90,3);
-          lStack_98 = (__int64)(iVar1 + 1);
-          dStack_88 = (double)lStack_98;
-          fn_82672C20(iStack_a0,0xffffffff821bd4f0,&uStack_90,1);
-          *(unsigned int *)(param_2 + 0x50) = 0;
-          fn_82273C88(&uStack_90);
-        }
-        if (iStack_9c != 0) {
-          fn_822315A0();
-        }
-      }
-    }
-  }
-  if (((*(int *)(param_2 + 0x78) != 0) && (param_4 != 0)) &&
-     (iVar1 = *(int *)(*(int *)(*(int *)(param_2 + 0x14) + 0x10) + 0x84), iVar1 != 0)) {
-    if (*(int *)(*(int *)(param_2 + 0x78) + 0x100) < 0x33) {
-      *(unsigned char *)(iVar1 + 0xb0) = 0;
-    }
-    else {
-      *(unsigned char *)(iVar1 + 0xb0) = 1;
-    }
-  }
-  if ((*(int *)(param_2 + 0x3c) != 0) &&
-     (iVar1 = fn_82281530(*(unsigned int *)(param_2 + 0x14)), iVar1 == 0)) {
-    if (*(int *)(param_2 + 0x38) != 0) {
-      iVar1 = *(int *)(param_2 + 0x14);
-      fn_82280850(*(unsigned int *)(iVar1 + 0x10));
-      if (*(int *)(iVar1 + 0x24) != 0) {
-        fn_822A5480(*(int *)(iVar1 + 0x24),0xffffffff820e975c);
-      }
-      if (*(int *)(iVar1 + 0x28) != 0) {
-        fn_822A5480(*(int *)(iVar1 + 0x28),0xffffffff820e975c);
-      }
-      if (*(int *)(param_2 + 0x74) != 0) {
-        fn_822848B8();
-        *(unsigned int *)(param_2 + 0x74) = 0;
-      }
-    }
-    *(unsigned int *)(param_2 + 0x38) = 0;
-  }
-  if (*(int *)(param_2 + 0x74) != 0) {
-    fn_82284B08(param_1);
-  }
-  return;
-}
+    Screen_8247BC60 *screen;
+    Model_8247BC60 *model;
+    Light_8247BC60 *light;
+    void *background;
 
+    self->time += dt;
+    if (self->screen != 0) {
+        fn_822815C8(self->screen);
+        if (self->panel != 0) {
+            unsigned short text[0x20] = L"";
+            int showBack = 0;
+
+            if (fn_82281530(self->screen) == 0) {
+                const char *key = "back";
+
+                switch (self->mode) {
+                case 0:
+                    key = "backtocrowd";
+                    break;
+                case 1:
+                    key = "backtogamemode";
+                    break;
+                }
+                fn_82528BF8(self->localizer, key, text, 0x20, 0, 1);
+                showBack = 1;
+            }
+            if (showBack != self->showBack) {
+                fn_82284A40(self->panel, text, 0);
+                self->showBack = showBack;
+            }
+        }
+        if (self->mode == 2 && self->backgroundPending != 0) {
+            model = self->screen->model;
+            if (model->useCustomBackground != 0) {
+                background = model->customBackground;
+            } else {
+                background = *((model->venue == 1 || model->venue == 0) ? &model->indoorBackground
+                                                                        : &model->outdoorBackground);
+            }
+            if (background != 0) {
+                Reference_8247BC60 movie;
+
+                void *object;
+
+                fn_82279C58(&movie, background);
+                object = movie.object;
+                if (object != 0) {
+                    Value_8247BC60 value;
+                    int index = fn_82486958(self->game);
+
+                    value.first = 0;
+                    value.type = 0;
+                    fn_82273CD8(&value, 3);
+                    value.value.number = index + 1;
+                    fn_82672C20(object, "SetBackground", &value, 1);
+                    self->backgroundPending = 0;
+                    fn_82273C88(&value);
+                }
+                if (movie.references != 0) {
+                    fn_822315A0(movie.references);
+                }
+            }
+        }
+    }
+    if (self->profile != 0 && lighting != 0 && (light = self->screen->model->light) != 0) {
+        if (self->profile->level > 0x32) {
+            light->bright = 1;
+        } else {
+            light->bright = 0;
+        }
+    }
+    if (self->active != 0 && fn_82281530(self->screen) == 0) {
+        if (self->shown != 0) {
+            screen = self->screen;
+            fn_82280850(screen->model);
+            if (screen->title != 0) {
+                fn_822A5480(screen->title, L"");
+            }
+            if (screen->subtitle != 0) {
+                fn_822A5480(screen->subtitle, L"");
+            }
+            if (self->panel != 0) {
+                fn_822848B8(self->panel);
+                self->panel = 0;
+            }
+        }
+        self->shown = 0;
+    }
+    if (self->panel != 0) {
+        fn_82284B08(self->panel, dt);
+    }
+}

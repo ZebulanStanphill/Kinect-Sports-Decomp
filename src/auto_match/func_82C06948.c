@@ -1,84 +1,96 @@
-extern int fn_82C106C8();
-extern int fn_82C10B28();
-extern int fn_82C11050();
-extern unsigned int stack0x00000014;
+typedef struct Callback_82C06948 {
+    int unused;
+    void (*release)(struct Callback_82C06948 *self); /* 0x04 */
+} Callback_82C06948;
 
+typedef struct Lists_82C06948 {
+    int unused;
+    void *list4;  /* 0x04 */
+    void *list8;  /* 0x08 */
+    void *listC;  /* 0x0c */
+    void *list10; /* 0x10 */
+} Lists_82C06948;
 
-unsigned __int64 fn_82C06948(int *param_1)
+typedef struct Pair_82C06948 {
+    int unused;
+    void *data; /* 0x04 */
+} Pair_82C06948;
 
+typedef struct Context_82C06948 {
+    Callback_82C06948 *callback0; /* 0x000 */
+    void *buffer4;                /* 0x004 */
+    Callback_82C06948 *callback8; /* 0x008 */
+    char pad00C[0x238 - 0xc];
+    void *lock238;          /* 0x238 */
+    void *lock23C;          /* 0x23c */
+    void *buffer240;        /* 0x240 */
+    Pair_82C06948 *pair244; /* 0x244 */
+    Lists_82C06948 *lists;  /* 0x248 */
+    char pad24C[0x260 - 0x24c];
+    void *heap;      /* 0x260 */
+    void *buffer264; /* 0x264 */
+    void *buffer268; /* 0x268 */
+    char pad26C[0x27c - 0x26c];
+    int handle27C; /* 0x27c */
+    int handle280; /* 0x280 */
+    int handle284; /* 0x284 */
+    int handle288; /* 0x288 */
+} Context_82C06948;
+
+extern int fn_82C10B28(void *heap, int tag, void *pptr);
+extern int fn_82C11050(void *lock);
+extern int fn_82C106C8(void *heap, int handle);
+
+int fn_82C06948(Context_82C06948 *ctx)
 {
-  int (**pcVar1)();
-  int iVar2;
-  unsigned __int64 uVar3;
-  int *piStack00000014;
-  int aiStack_20 [4];
-  
-  aiStack_20[0] = 0;
-  piStack00000014 = param_1;
-  if (*param_1 != 0) {
-    pcVar1 = *(int (***)())(*param_1 + 4);
-    if (pcVar1 != (int (**)())0x0) {
-      (*pcVar1)();
-    }
-    fn_82C10B28(piStack00000014[0x98],8);
-  }
-  fn_82C11050(piStack00000014[0x8f]);
-  uVar3 = fn_82C11050(piStack00000014[0x8e]);
-  if (piStack00000014[1] != 0) {
-    fn_82C10B28(piStack00000014[0x98],8,piStack00000014 + 1);
-  }
-  if (piStack00000014[2] != 0) {
-    if (*(int *)(piStack00000014[2] + 4) != 0) {
-      (**(int (***)())(piStack00000014[2] + 4))(piStack00000014[2]);
-    }
-    fn_82C10B28(piStack00000014[0x98],8,piStack00000014 + 2);
-  }
-  if (piStack00000014[0x90] != 0) {
-    fn_82C10B28(piStack00000014[0x98],8,piStack00000014 + 0x90);
-  }
-  iVar2 = piStack00000014[0x91];
-  if (iVar2 != 0) {
-    if (*(int *)(iVar2 + 4) != 0) {
-      fn_82C10B28(piStack00000014[0x98],8,iVar2 + 4);
-    }
-    fn_82C10B28(piStack00000014[0x98],8,piStack00000014 + 0x91);
-  }
-  iVar2 = piStack00000014[0x92];
-  if (iVar2 != 0) {
-    if (*(int *)(iVar2 + 0x10) != 0) {
-      fn_82C10B28(piStack00000014[0x98],8,iVar2 + 0x10);
-    }
-    if (*(int *)(piStack00000014[0x92] + 0xc) != 0) {
-      fn_82C10B28(piStack00000014[0x98],8,piStack00000014[0x92] + 0xc);
-    }
-    if (*(int *)(piStack00000014[0x92] + 8) != 0) {
-      fn_82C10B28(piStack00000014[0x98],8,piStack00000014[0x92] + 8);
-    }
-    aiStack_20[0] = *(int *)(piStack00000014[0x92] + 4);
-    if (aiStack_20[0] != 0) {
-      fn_82C10B28(piStack00000014[0x98],8,aiStack_20);
-    }
-    fn_82C10B28(piStack00000014[0x98],8,piStack00000014 + 0x92);
-  }
-  if (piStack00000014[0x99] != 0) {
-    uVar3 = fn_82C10B28(piStack00000014[0x98],8,piStack00000014 + 0x99);
-  }
-  if (piStack00000014[0x9a] != 0) {
-    fn_82C10B28(piStack00000014[0x98],8,piStack00000014 + 0x9a);
-  }
-  if (piStack00000014[0x9f] != 0) {
-    uVar3 = fn_82C106C8(piStack00000014[0x98]);
-  }
-  if (piStack00000014[0xa0] != 0) {
-    uVar3 = fn_82C106C8(piStack00000014[0x98]);
-  }
-  if (piStack00000014[0xa1] != 0) {
-    uVar3 = fn_82C106C8(piStack00000014[0x98]);
-  }
-  if (piStack00000014[0xa2] != 0) {
-    uVar3 = fn_82C106C8(piStack00000014[0x98]);
-  }
-  fn_82C10B28(piStack00000014[0x98],8,&stack0x00000014);
-  return uVar3;
-}
+    void *list4 = 0;
+    int result;
 
+    if (ctx->callback0 != 0) {
+        if (ctx->callback0->release != 0)
+            ctx->callback0->release(ctx->callback0);
+        fn_82C10B28(ctx->heap, 8, &ctx->callback0);
+    }
+    fn_82C11050(ctx->lock23C);
+    result = fn_82C11050(ctx->lock238);
+    if (ctx->buffer4 != 0)
+        fn_82C10B28(ctx->heap, 8, &ctx->buffer4);
+    if (ctx->callback8 != 0) {
+        if (ctx->callback8->release != 0)
+            ctx->callback8->release(ctx->callback8);
+        fn_82C10B28(ctx->heap, 8, &ctx->callback8);
+    }
+    if (ctx->buffer240 != 0)
+        fn_82C10B28(ctx->heap, 8, &ctx->buffer240);
+    if (ctx->pair244 != 0) {
+        if (ctx->pair244->data != 0)
+            fn_82C10B28(ctx->heap, 8, &ctx->pair244->data);
+        fn_82C10B28(ctx->heap, 8, &ctx->pair244);
+    }
+    if (ctx->lists != 0) {
+        if (ctx->lists->list10 != 0)
+            fn_82C10B28(ctx->heap, 8, &ctx->lists->list10);
+        if (ctx->lists->listC != 0)
+            fn_82C10B28(ctx->heap, 8, &ctx->lists->listC);
+        if (ctx->lists->list8 != 0)
+            fn_82C10B28(ctx->heap, 8, &ctx->lists->list8);
+        list4 = ctx->lists->list4;
+        if (list4 != 0)
+            fn_82C10B28(ctx->heap, 8, &list4);
+        fn_82C10B28(ctx->heap, 8, &ctx->lists);
+    }
+    if (ctx->buffer264 != 0)
+        result = fn_82C10B28(ctx->heap, 8, &ctx->buffer264);
+    if (ctx->buffer268 != 0)
+        fn_82C10B28(ctx->heap, 8, &ctx->buffer268);
+    if (ctx->handle27C != 0)
+        result = fn_82C106C8(ctx->heap, ctx->handle27C);
+    if (ctx->handle280 != 0)
+        result = fn_82C106C8(ctx->heap, ctx->handle280);
+    if (ctx->handle284 != 0)
+        result = fn_82C106C8(ctx->heap, ctx->handle284);
+    if (ctx->handle288 != 0)
+        result = fn_82C106C8(ctx->heap, ctx->handle288);
+    fn_82C10B28(ctx->heap, 8, &ctx);
+    return result;
+}

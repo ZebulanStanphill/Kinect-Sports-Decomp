@@ -1,96 +1,107 @@
-extern int fn_82B6EA60();
+/* IL tokens; the first bit-field is the most significant one on this target. */
+typedef struct OpCode_82B74390 {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int control : 13;
+    unsigned int code : 16;
+} OpCode_82B74390;
 
+typedef struct Register_82B74390 {
+    unsigned int header : 8;
+    unsigned int relativeAddress : 1;
+    unsigned int modifierPresent : 1;
+    unsigned int registerType : 6;
+    unsigned int registerNum : 16;
+} Register_82B74390;
 
-unsigned int * fn_82B74390(int param_1,unsigned short *param_2,unsigned int *param_3)
+typedef struct Instruction_82B74390 {
+    OpCode_82B74390 opcode;           /* 0x00 */
+    Register_82B74390 destination;    /* 0x04 */
+    unsigned int destinationModifier; /* 0x08 */
+    unsigned int destinationRelative; /* 0x0C */
+    Register_82B74390 source[3];      /* 0x10 */
+    unsigned int sourceModifier[3];   /* 0x1C */
+    unsigned int sourceRelative[3];   /* 0x28 */
+} Instruction_82B74390;
 
+typedef struct State_82B74390 {
+    unsigned char pad0[0x5b40];
+    unsigned int zeroRegister; /* 0x5B40 */
+} State_82B74390;
+
+typedef struct Converter_82B74390 {
+    unsigned char pad0[0x1c];
+    State_82B74390 *state; /* 0x1C */
+} Converter_82B74390;
+
+extern unsigned int fn_82B6EA60(Converter_82B74390 *converter);
+
+#define EMIT_OPCODE(op)                                                                                      \
+    ((OpCode_82B74390 *)out)->code = (op);                                                                   \
+    ((OpCode_82B74390 *)out)->control = 0;                                                                   \
+    out++
+
+#define EMIT_COMPARE(relop)                                                                                  \
+    ((OpCode_82B74390 *)out)->code = 0x56;                                                                   \
+    ((OpCode_82B74390 *)out)->control = (relop);                                                             \
+    out++
+
+#define EMIT_TEMP(num)                                                                                       \
+    ((Register_82B74390 *)out)->registerNum = (num);                                                         \
+    ((Register_82B74390 *)out)->registerType = 4;                                                            \
+    ((Register_82B74390 *)out)->modifierPresent = 0;                                                         \
+    ((Register_82B74390 *)out)->relativeAddress = 0;                                                         \
+    out++
+
+#define EMIT_SOURCE(i)                                                                                       \
+    *(Register_82B74390 *)out = instruction->source[i];                                                      \
+    out++;                                                                                                   \
+    if (instruction->source[i].modifierPresent) {                                                            \
+        *out = instruction->sourceModifier[i];                                                               \
+        out++;                                                                                               \
+    }                                                                                                        \
+    if (instruction->source[i].relativeAddress) {                                                            \
+        *out = instruction->sourceRelative[i];                                                               \
+        out++;                                                                                               \
+    }
+
+unsigned int *fn_82B74390(Converter_82B74390 *converter, Instruction_82B74390 *instruction, unsigned int *out)
 {
-  int iVar1;
-  unsigned short uVar2;
-  unsigned short uVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  
-  iVar1 = *(int *)(param_1 + 0x1c);
-  uVar3 = fn_82B6EA60();
-  uVar2 = *param_2 & 7;
-  if (uVar2 < 4) {
-    *(unsigned short *)((int)param_3 + 2) = 0x56;
-    *param_3 = (unsigned int)uVar2 << 0x10 | *param_3 & 0xe000ffff;
-    *(unsigned short *)((int)param_3 + 6) = uVar3;
-    param_3[1] = param_3[1] & 0xff00ffff | 0x40000;
-    param_3[2] = *(unsigned int *)(param_2 + 8);
-    puVar4 = param_3 + 3;
-    if ((*(unsigned int *)(param_2 + 8) & 0x400000) != 0) {
-      *puVar4 = *(unsigned int *)(param_2 + 0xe);
-      puVar4 = param_3 + 4;
-    }
-    if ((*(unsigned int *)(param_2 + 8) & 0x800000) != 0) {
-      *puVar4 = *(unsigned int *)(param_2 + 0x14);
-      puVar4 = puVar4 + 1;
-    }
-    param_3 = puVar4 + 1;
-    *puVar4 = *(unsigned int *)(param_2 + 10);
-    if ((*(unsigned int *)(param_2 + 10) & 0x400000) != 0) {
-      *param_3 = *(unsigned int *)(param_2 + 0x10);
-      param_3 = puVar4 + 2;
-    }
-    if ((*(unsigned int *)(param_2 + 10) & 0x800000) == 0) goto LAB_82b74528;
-    uVar5 = *(unsigned int *)(param_2 + 0x16);
-  }
-  else {
-    if (5 < uVar2) goto LAB_82b74528;
-    if (uVar2 == 4) {
-      *(unsigned short *)((int)param_3 + 2) = 0x56;
-      *param_3 = *param_3 & 0xe000ffff | 0x20000;
-    }
-    else {
-      *(unsigned short *)((int)param_3 + 2) = 0x56;
-      *param_3 = *param_3 & 0xe000ffff | 0x30000;
-    }
-    *(unsigned short *)((int)param_3 + 6) = uVar3;
-    param_3[1] = param_3[1] & 0xff00ffff | 0x40000;
-    param_3[2] = *(unsigned int *)(param_2 + 10);
-    puVar4 = param_3 + 3;
-    if ((*(unsigned int *)(param_2 + 10) & 0x400000) != 0) {
-      *puVar4 = *(unsigned int *)(param_2 + 0x10);
-      puVar4 = param_3 + 4;
-    }
-    if ((*(unsigned int *)(param_2 + 10) & 0x800000) != 0) {
-      *puVar4 = *(unsigned int *)(param_2 + 0x16);
-      puVar4 = puVar4 + 1;
-    }
-    param_3 = puVar4 + 1;
-    *puVar4 = *(unsigned int *)(param_2 + 8);
-    if ((*(unsigned int *)(param_2 + 8) & 0x400000) != 0) {
-      *param_3 = *(unsigned int *)(param_2 + 0xe);
-      param_3 = puVar4 + 2;
-    }
-    if ((*(unsigned int *)(param_2 + 8) & 0x800000) == 0) goto LAB_82b74528;
-    uVar5 = *(unsigned int *)(param_2 + 0x14);
-  }
-  *param_3 = uVar5;
-  param_3 = param_3 + 1;
-LAB_82b74528:
-  *(unsigned short *)((int)param_3 + 2) = 0x6c;
-  *param_3 = *param_3 & 0xe000ffff;
-  *(short *)((int)param_3 + 6) = (short)*(unsigned int *)(iVar1 + 0x5b40);
-  param_3[1] = param_3[1] & 0xff00ffff | 0x40000;
-  *(short *)((int)param_3 + 10) = (short)*(unsigned int *)(iVar1 + 0x5b40);
-  param_3[2] = param_3[2] & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)param_3 + 0xe) = uVar3;
-  param_3[3] = param_3[3] & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)param_3 + 0x12) = 0x70;
-  param_3[4] = param_3[4] & 0xe000ffff;
-  *(short *)((int)param_3 + 0x16) = (short)*(unsigned int *)(iVar1 + 0x5b40);
-  param_3[5] = param_3[5] & 0xff00ffff | 0x40000;
-  *(short *)((int)param_3 + 0x1a) = (short)*(unsigned int *)(iVar1 + 0x5b40);
-  param_3[6] = param_3[6] & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)param_3 + 0x1e) = 0x6f;
-  param_3[7] = param_3[7] & 0xe000ffff;
-  *(short *)((int)param_3 + 0x22) = (short)*(unsigned int *)(iVar1 + 0x5b40);
-  param_3[8] = param_3[8] & 0xff00ffff | 0x40000;
-  *(short *)((int)param_3 + 0x26) = (short)*(unsigned int *)(iVar1 + 0x5b40);
-  param_3[9] = param_3[9] & 0xff00ffff | 0x40000;
-  return param_3 + 10;
-}
+    State_82B74390 *state = converter->state;
+    unsigned int temp = fn_82B6EA60(converter);
+    unsigned int relop = instruction->opcode.control & 7;
 
+    switch (relop) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        EMIT_COMPARE(relop);
+        EMIT_TEMP(temp);
+        EMIT_SOURCE(0);
+        EMIT_SOURCE(1);
+        break;
+    case 4:
+    case 5:
+        if (relop == 4) {
+            EMIT_COMPARE(2);
+        } else {
+            EMIT_COMPARE(3);
+        }
+        EMIT_TEMP(temp);
+        EMIT_SOURCE(1);
+        EMIT_SOURCE(0);
+        break;
+    }
+    EMIT_OPCODE(0x6c);
+    EMIT_TEMP(state->zeroRegister);
+    EMIT_TEMP(state->zeroRegister);
+    EMIT_TEMP(temp);
+    EMIT_OPCODE(0x70);
+    EMIT_TEMP(state->zeroRegister);
+    EMIT_TEMP(state->zeroRegister);
+    EMIT_OPCODE(0x6f);
+    EMIT_TEMP(state->zeroRegister);
+    EMIT_TEMP(state->zeroRegister);
+    return out;
+}

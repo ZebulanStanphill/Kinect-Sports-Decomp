@@ -1,194 +1,193 @@
-extern int fn_82A1DDC0();
-extern int fn_82CD31A8();
-extern int fn_82CD4888();
-extern int fn_82CD4988();
-extern int fn_82CD58C0();
+extern int abs(int value);
 extern int memcpy();
+extern void *fn_82A1DDC0(void *dst, const void *src, unsigned int size);
 
+typedef struct BitmapHeader_82CA2488 {
+    unsigned int size;         /* 0x00 */
+    int width;                 /* 0x04 */
+    int height;                /* 0x08 */
+    unsigned short planes;     /* 0x0c */
+    unsigned short bitCount;   /* 0x0e */
+    unsigned int compression;  /* 0x10 */
+    unsigned char pad14[0x14]; /* 0x14 */
+    unsigned char extra[1];    /* 0x28 */
+} BitmapHeader_82CA2488;
 
-unsigned __int64
-fn_82CA2488(int *param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int in_stack_00000054, int in_stack_0000005c, int in_stack_00000064, int in_stack_0000006c, int in_stack_00000074)
+typedef struct Converter_82CA2488 {
+    BitmapHeader_82CA2488 *srcHdr; /* 0x00 */
+    BitmapHeader_82CA2488 *dstHdr; /* 0x04 */
+    unsigned char pad08[0x3890 - 0x08];
+    int dstCropWidth;  /* 0x3890 */
+    int dstCropHeight; /* 0x3894 */
+    unsigned char pad3898[0x38b4 - 0x3898];
+    int srcCropWidth;  /* 0x38b4 */
+    int srcCropHeight; /* 0x38b8 */
+    unsigned char pad38BC[0x38fc - 0x38bc];
+    int srcWidth;  /* 0x38fc */
+    int srcHeight; /* 0x3900 */
+    int dstWidth;  /* 0x3904 */
+    int dstHeight; /* 0x3908 */
+    int srcX;      /* 0x390c */
+    int srcY;      /* 0x3910 */
+    int dstX;      /* 0x3914 */
+    int dstY;      /* 0x3918 */
+    int param10;   /* 0x391c */
+    int param11;   /* 0x3920 */
+    int param12;   /* 0x3924 */
+    int param13;   /* 0x3928 */
+} Converter_82CA2488;
 
+extern void fn_82CD31A8(Converter_82CA2488 *ctx, int srcW, int srcH, int dstW, int dstH);
+extern int fn_82CD4988(Converter_82CA2488 *ctx);
+extern int fn_82CD4888(Converter_82CA2488 *ctx);
+extern int fn_82CD58C0(Converter_82CA2488 *ctx);
+
+int fn_82CA2488(Converter_82CA2488 *ctx, BitmapHeader_82CA2488 *srcFmt, BitmapHeader_82CA2488 *dstFmt,
+                int srcX, int srcY, int dstX, int dstY, int width, int height, int param10, int param11,
+                int param12, int param13)
 {
-  short sVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  unsigned int uVar7;
+    int dirty = 0;
+    int srcHeight;
+    int srcWidth;
+    unsigned int srcBitCount;
+    unsigned int srcCompression;
+    int rc;
 
-
-
-
-
-  
-  iVar6 = 0;
-  if ((param_1 == (int *)0x0) || (param_3 == 0)) {
-    return 1;
-  }
-  if (param_2 == 0) {
-    uVar7 = param_1[0xe3f];
-    uVar2 = param_1[0xe40];
-    sVar1 = *(short *)(*param_1 + 0xe);
-    iVar3 = *(int *)(*param_1 + 0x10);
-  }
-  else {
-    uVar7 = *(unsigned int *)(param_2 + 4);
-    uVar2 = *(unsigned int *)(param_2 + 8);
-    sVar1 = *(short *)(param_2 + 0xe);
-    iVar3 = *(int *)(param_2 + 0x10);
-  }
-  if (param_4 < 0) {
-    return 1;
-  }
-  if (param_5 < 0) {
-    return 1;
-  }
-  if (param_8 < 0) {
-    return 1;
-  }
-  if (in_stack_00000054 < 0) {
-    return 1;
-  }
-  if (-1 < param_6) {
-    if (param_7 < 0) {
-      return 1;
-    }
-    if (uVar7 < (unsigned int)(param_4 + param_8)) {
-      return 1;
-    }
-    if ((uVar2 ^ (int)uVar2 >> 0x1f) - ((int)uVar2 >> 0x1f) < (unsigned int)(param_5 + in_stack_00000054)) {
-      return 1;
-    }
-    if ((unsigned int)(param_6 + param_8) <= *(unsigned int *)(param_3 + 4)) {
-      uVar4 = (int)*(unsigned int *)(param_3 + 8) >> 0x1f;
-      if ((*(unsigned int *)(param_3 + 8) ^ uVar4) - uVar4 < (unsigned int)(param_7 + in_stack_00000054)) {
+    if (ctx == 0 || dstFmt == 0) {
         return 1;
-      }
-      if (param_1[0xe43] != param_4) {
-        param_1[0xe43] = param_4;
-        iVar6 = 2;
-      }
-      if (param_1[0xe44] != param_5) {
-        param_1[0xe44] = param_5;
-        iVar6 = 2;
-      }
-      if (param_1[0xe45] != param_6) {
-        param_1[0xe45] = param_6;
-        iVar6 = 2;
-      }
-      if (param_1[0xe46] != param_7) {
-        param_1[0xe46] = param_7;
-        iVar6 = 2;
-      }
-      if (param_1[0xe2d] != param_8) {
-        iVar6 = 2;
-        *(int *)(*param_1 + 4) = param_8;
-        param_1[0xe2d] = param_8;
-      }
-      if (param_1[0xe2e] != in_stack_00000054) {
-        iVar6 = 2;
-        *(int *)(*param_1 + 8) = in_stack_00000054;
-        param_1[0xe2e] = in_stack_00000054;
-      }
-      if (param_1[0xe24] != param_8) {
-        iVar6 = 2;
-        *(int *)(param_1[1] + 4) = param_8;
-        param_1[0xe24] = param_8;
-      }
-      if (param_1[0xe25] != in_stack_00000054) {
-        iVar6 = 2;
-        *(int *)(param_1[1] + 8) = in_stack_00000054;
-        param_1[0xe25] = in_stack_00000054;
-      }
-      if (param_1[0xe3f] != uVar7) {
-        param_1[0xe3f] = uVar7;
-        iVar6 = (iVar6 == 2) + 1;
-      }
-      if (param_1[0xe40] != uVar2) {
-        param_1[0xe40] = uVar2;
-        iVar6 = 2;
-      }
-      if (param_1[0xe41] != *(int *)(param_3 + 4)) {
-        param_1[0xe41] = *(int *)(param_3 + 4);
-        iVar6 = (iVar6 == 2) + 1;
-      }
-      if (param_1[0xe42] != *(int *)(param_3 + 8)) {
-        param_1[0xe42] = *(int *)(param_3 + 8);
-        iVar6 = 2;
-      }
-      if (*(int *)(*param_1 + 0x10) != iVar3) {
-        *(int *)(*param_1 + 0x10) = iVar3;
-        iVar6 = 2;
-      }
-      if (*(int *)(param_1[1] + 0x10) != *(int *)(param_3 + 0x10)) {
-        *(int *)(param_1[1] + 0x10) = *(int *)(param_3 + 0x10);
-        iVar6 = 2;
-      }
-      if (*(short *)(*param_1 + 0xe) != sVar1) {
-        iVar6 = 2;
-        *(short *)(*param_1 + 0xe) = sVar1;
-      }
-      sVar1 = *(short *)(param_3 + 0xe);
-      if (*(short *)(param_1[1] + 0xe) != sVar1) {
-        *(short *)(param_1[1] + 0xe) = sVar1;
-        iVar6 = 2;
-      }
-      if (param_1[0xe48] != in_stack_00000064) {
-        param_1[0xe48] = in_stack_00000064;
-        iVar6 = (iVar6 == 2) + 1;
-      }
-      if (param_1[0xe49] != in_stack_0000006c) {
-        param_1[0xe49] = in_stack_0000006c;
-        iVar6 = (iVar6 == 2) + 1;
-      }
-      if (param_1[0xe4a] != in_stack_00000074) {
-        param_1[0xe4a] = in_stack_00000074;
-        iVar6 = ((unsigned int)LZCOUNT(iVar6 + -2) >> 5) + 1;
-      }
-      if (param_1[0xe47] == in_stack_0000005c) {
-        if (iVar6 != 2) {
-          if (iVar6 != 1) {
-            return 0;
-          }
-          fn_82CD31A8(param_1,param_1[0xe3f],param_1[0xe40],param_1[0xe41],param_1[0xe42],
-                            sVar1);
-          return 0;
-        }
-      }
-      else {
-        param_1[0xe47] = in_stack_0000005c;
-      }
-      uVar5 = fn_82CD4988(param_1);
-      if ((int)uVar5 == 0) {
-        if ((*(int *)(param_3 + 0x10) == 0) && (*(short *)(param_3 + 0xe) == 8)) {
-          fn_82A1DDC0((unsigned __int64)(unsigned int)param_1[1] + 0x28,param_3 + 0x28,0x400);
-        }
-        else if (*(int *)(param_3 + 0x10) == 3) {
-          memcpy((unsigned __int64)(unsigned int)param_1[1] + 0x28,param_3 + 0x28,0xc);
-        }
-        iVar6 = 1;
-        if (*(int *)(param_3 + 8) < 0) {
-          iVar6 = -1;
-        }
-        uVar7 = *(unsigned int *)(param_1[1] + 8);
-        uVar2 = (int)uVar7 >> 0x1f;
-        *(unsigned int *)(param_1[1] + 8) = ((uVar7 ^ uVar2) - uVar2) * iVar6;
-        uVar5 = fn_82CD4888(param_1);
-        if ((int)uVar5 == 0) {
-          uVar5 = fn_82CD58C0(param_1);
-          if ((int)uVar5 == 0) {
-            return 0;
-          }
-          return uVar5;
-        }
-        return uVar5;
-      }
-      return uVar5;
     }
-    return 1;
-  }
-  return 1;
-}
 
+    srcWidth = srcFmt != 0 ? srcFmt->width : ctx->srcWidth;
+    srcHeight = srcFmt != 0 ? srcFmt->height : ctx->srcHeight;
+    srcBitCount = srcFmt != 0 ? srcFmt->bitCount : ctx->srcHdr->bitCount;
+    srcCompression = srcFmt != 0 ? srcFmt->compression : ctx->srcHdr->compression;
+
+    if (srcX < 0 || srcY < 0 || width < 0 || height < 0 || dstX < 0 || dstY < 0) {
+        return 1;
+    }
+    if ((unsigned int)(srcX + width) > (unsigned int)srcWidth ||
+        (unsigned int)(srcY + height) > (unsigned int)abs(srcHeight) ||
+        (unsigned int)(dstX + width) > (unsigned int)dstFmt->width ||
+        (unsigned int)(dstY + height) > (unsigned int)abs(dstFmt->height)) {
+        return 1;
+    }
+
+    if (ctx->srcX != srcX) {
+        ctx->srcX = srcX;
+        dirty = 2;
+    }
+    if (ctx->srcY != srcY) {
+        ctx->srcY = srcY;
+        dirty = 2;
+    }
+    if (ctx->dstX != dstX) {
+        ctx->dstX = dstX;
+        dirty = 2;
+    }
+    if (ctx->dstY != dstY) {
+        ctx->dstY = dstY;
+        dirty = 2;
+    }
+
+    if (ctx->srcCropWidth != width) {
+        ctx->srcHdr->width = width;
+        ctx->srcCropWidth = width;
+        dirty = 2;
+    }
+    if (ctx->srcCropHeight != height) {
+        ctx->srcHdr->height = height;
+        ctx->srcCropHeight = height;
+        dirty = 2;
+    }
+    if (ctx->dstCropWidth != width) {
+        ctx->dstHdr->width = width;
+        ctx->dstCropWidth = width;
+        dirty = 2;
+    }
+    if (ctx->dstCropHeight != height) {
+        ctx->dstHdr->height = height;
+        ctx->dstCropHeight = height;
+        dirty = 2;
+    }
+
+    if (ctx->srcWidth != srcWidth) {
+        ctx->srcWidth = srcWidth;
+        dirty = (dirty == 2) ? 2 : 1;
+    }
+    if (ctx->srcHeight != srcHeight) {
+        ctx->srcHeight = srcHeight;
+        dirty = 2;
+    }
+    if (ctx->dstWidth != dstFmt->width) {
+        ctx->dstWidth = dstFmt->width;
+        dirty = (dirty == 2) ? 2 : 1;
+    }
+    if (ctx->dstHeight != dstFmt->height) {
+        ctx->dstHeight = dstFmt->height;
+        dirty = 2;
+    }
+
+    if (ctx->srcHdr->compression != srcCompression) {
+        ctx->srcHdr->compression = srcCompression;
+        dirty = 2;
+    }
+    if (ctx->dstHdr->compression != dstFmt->compression) {
+        ctx->dstHdr->compression = dstFmt->compression;
+        dirty = 2;
+    }
+    if (ctx->srcHdr->bitCount != srcBitCount) {
+        dirty = 2;
+        ctx->srcHdr->bitCount = (unsigned short)srcBitCount;
+    }
+    if (ctx->dstHdr->bitCount != dstFmt->bitCount) {
+        ctx->dstHdr->bitCount = dstFmt->bitCount;
+        dirty = 2;
+    }
+
+    if (ctx->param11 != param11) {
+        ctx->param11 = param11;
+        dirty = (dirty == 2) ? 2 : 1;
+    }
+    if (ctx->param12 != param12) {
+        ctx->param12 = param12;
+        dirty = (dirty == 2) ? 2 : 1;
+    }
+    if (ctx->param13 != param13) {
+        ctx->param13 = param13;
+        dirty = (dirty == 2) ? 2 : 1;
+    }
+    if (ctx->param10 != param10) {
+        ctx->param10 = param10;
+        dirty = 2;
+    }
+
+    if (dirty == 2) {
+        int sign;
+        rc = fn_82CD4988(ctx);
+        if (rc != 0) {
+            return rc;
+        }
+        if (dstFmt->compression == 0 && dstFmt->bitCount == 8) {
+            fn_82A1DDC0(ctx->dstHdr->extra, dstFmt->extra, 0x400);
+        } else if (dstFmt->compression == 3) {
+            memcpy(ctx->dstHdr->extra, dstFmt->extra, 0xc);
+        }
+        sign = 1;
+        if (dstFmt->height < 0) {
+            sign = -1;
+        }
+        ctx->dstHdr->height = abs(ctx->dstHdr->height) * sign;
+        rc = fn_82CD4888(ctx);
+        if (rc != 0) {
+            return rc;
+        }
+        rc = fn_82CD58C0(ctx);
+        if (rc != 0) {
+            return rc;
+        }
+    } else if (dirty == 1) {
+        fn_82CD31A8(ctx, ctx->srcWidth, ctx->srcHeight, ctx->dstWidth, ctx->dstHeight);
+    }
+
+    return 0;
+}

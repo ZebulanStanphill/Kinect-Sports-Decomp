@@ -1,89 +1,112 @@
-extern int fn_8236D750();
-extern int fn_8240D928();
-extern int fn_82898308();
-extern int fn_82898C40();
-extern int fn_828A1318();
+typedef struct Iface_8289A1C8 Iface_8289A1C8;
+typedef struct Object_8289A1C8 Object_8289A1C8;
+typedef struct Local_8289A1C8 Local_8289A1C8;
+typedef struct Remote_8289A1C8 Remote_8289A1C8;
 
+typedef struct Vtable_8289A1C8 {
+    void *pad0;
+    Iface_8289A1C8 *(*get4)(Iface_8289A1C8 *);
+    void *pad8[2];
+    Local_8289A1C8 *(*get10)(Iface_8289A1C8 *);
+    Remote_8289A1C8 *(*get14)(Iface_8289A1C8 *);
+    void *pad18[2];
+    void (*reset)(Iface_8289A1C8 *, int slot);
+    void *pad24;
+    void (*assign)(Iface_8289A1C8 *, int slot, void *owner);
+} Vtable_8289A1C8;
 
-void fn_8289A1C8(int param_1,unsigned __int64 param_2)
+struct Iface_8289A1C8 {
+    Vtable_8289A1C8 *vt;
+    unsigned char used[1];
+};
 
+struct Local_8289A1C8 {
+    char pad0[4];
+    unsigned char active[4]; /* 0x04 */
+    unsigned char list[1];   /* 0x08 */
+};
+
+struct Remote_8289A1C8 {
+    char pad0[4];
+    unsigned char used[1];   /* 0x04 */
+    unsigned char active[4]; /* 0x05 */
+    char pad9[3];
+    unsigned char listC[0x1c]; /* 0x0c */
+    unsigned char list28[1];   /* 0x28 */
+};
+
+struct Object_8289A1C8 {
+    char pad0[4];
+    char ctx[0x14];
+    void *session; /* 0x18 */
+    char pad1C[4];
+    Iface_8289A1C8 *src; /* 0x20 */
+    char pad24[4];
+    void *manager; /* 0x28 */
+};
+typedef struct Item_8289A1C8 Item_8289A1C8;
+
+extern int fn_8240D928(Item_8289A1C8 *item);
+extern void *fn_8236D750(void *session);
+extern unsigned char fn_82898C40(char *ctx, int a, void *owner, int b);
+extern void fn_828A1318(void *manager, Object_8289A1C8 *o);
+extern void fn_82898308(unsigned char *list, int slot, void *owner, int flags);
+
+static __forceinline Iface_8289A1C8 *Get4(Object_8289A1C8 *o)
 {
-  int iVar3;
-  int *piVar4;
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  char cVar6;
-  unsigned int uVar5;
-  int iVar7;
-  
-  if ((*(int **)(param_1 + 0x20) == (int *)0x0) ||
-     (iVar3 = (**(int (***)())(**(int **)(param_1 + 0x20) + 4))(), iVar3 == 0)) {
-    if ((*(int **)(param_1 + 0x20) == (int *)0x0) ||
-       (iVar3 = (**(int (***)())(**(int **)(param_1 + 0x20) + 0x10))(), iVar3 == 0)) {
-      if ((*(int **)(param_1 + 0x20) != (int *)0x0) &&
-         (iVar3 = (**(int (***)())(**(int **)(param_1 + 0x20) + 0x14))(), iVar3 != 0)) {
-        if (*(int **)(param_1 + 0x20) == (int *)0x0) {
-          iVar3 = 0;
-        }
-        else {
-          iVar3 = (**(int (***)())(**(int **)(param_1 + 0x20) + 0x14))();
-        }
-        uVar5 = fn_8240D928(param_2);
-        if (uVar5 < 4) {
-          uVar2 = fn_8236D750(*(unsigned int *)(param_1 + 0x18));
-          fn_82898308(iVar3 + 0xc,uVar5,uVar2,0);
-          uVar2 = fn_8236D750(*(unsigned int *)(param_1 + 0x18));
-          fn_82898308(iVar3 + 0x28,uVar5,uVar2,0);
-          *(unsigned char *)(uVar5 + iVar3 + 5) = 0;
-          iVar3 = ((int)uVar5 >> 3) + (unsigned int)((int)uVar5 < 0 && (uVar5 & 7) != 0) + iVar3;
-          *(unsigned char *)(iVar3 + 4) =
-               *(unsigned char *)(iVar3 + 4) &
-               ~(unsigned char)(1 << (uVar5 + (((int)uVar5 >> 3) + (unsigned int)((int)uVar5 < 0 && (uVar5 & 7) != 0)
-                                     ) * -8 & 0x3f));
-        }
-      }
-    }
-    else {
-      if (*(int **)(param_1 + 0x20) == (int *)0x0) {
-        iVar3 = 0;
-      }
-      else {
-        iVar3 = (**(int (***)())(**(int **)(param_1 + 0x20) + 0x10))();
-      }
-      uVar5 = fn_8240D928(param_2);
-      if (uVar5 < 4) {
-        *(unsigned char *)(uVar5 + iVar3 + 4) = 0;
-        uVar2 = fn_8236D750(*(unsigned int *)(param_1 + 0x18));
-        fn_82898308(iVar3 + 8,uVar5,uVar2,0);
-      }
-    }
-  }
-  else {
-    if (*(int **)(param_1 + 0x20) == (int *)0x0) {
-      piVar4 = (int *)0x0;
-    }
-    else {
-      piVar4 = (int *)(**(int (***)())(**(int **)(param_1 + 0x20) + 4))();
-    }
-    uVar1 = fn_8240D928(param_2);
-    if ((uVar1 & 0xffffffff) < 4) {
-      (**(int (***)())(*piVar4 + 0x20))(piVar4,uVar1);
-      iVar3 = *piVar4;
-      uVar2 = fn_8236D750(*(unsigned int *)(param_1 + 0x18));
-      (**(int (***)())(iVar3 + 0x28))(piVar4,uVar1,uVar2);
-      iVar7 = (int)uVar1;
-      iVar3 = (iVar7 >> 3) + (unsigned int)(iVar7 < 0 && (uVar1 & 7) != 0);
-      *(unsigned char *)((int)piVar4 + iVar3 + 4) =
-           *(unsigned char *)((int)piVar4 + iVar3 + 4) &
-           ~(unsigned char)(1 << (iVar7 + ((iVar7 >> 3) + (unsigned int)(iVar7 < 0 && (uVar1 & 7) != 0)) * -8 & 0x3f)
-                  );
-      uVar2 = fn_8236D750(*(unsigned int *)(param_1 + 0x18));
-      cVar6 = fn_82898C40(param_1 + 4,0,uVar2,0);
-      if (cVar6 == '\0') {
-        fn_828A1318(*(unsigned int *)(param_1 + 0x28),param_1);
-      }
-    }
-  }
-  return;
+    if (o->src != 0)
+        return o->src->vt->get4(o->src);
+    return 0;
 }
 
+static __forceinline Local_8289A1C8 *Get10(Object_8289A1C8 *o)
+{
+    if (o->src != 0)
+        return o->src->vt->get10(o->src);
+    return 0;
+}
+
+static __forceinline Remote_8289A1C8 *Get14(Object_8289A1C8 *o)
+{
+    if (o->src != 0)
+        return o->src->vt->get14(o->src);
+    return 0;
+}
+
+void fn_8289A1C8(Object_8289A1C8 *o, Item_8289A1C8 *item)
+{
+    if (Get4(o) != 0) {
+        Iface_8289A1C8 *p = Get4(o);
+        int slot = fn_8240D928(item);
+        void *owner;
+        if ((unsigned int)slot < 4) {
+            p->vt->reset(p, slot);
+            p->vt->assign(p, slot, fn_8236D750(o->session));
+            p->used[slot / 8] &= ~(1 << (slot % 8));
+            owner = fn_8236D750(o->session);
+            if (fn_82898C40(o->ctx, 0, owner, 0) == 0)
+                fn_828A1318(o->manager, o);
+        }
+    } else if (Get10(o) != 0) {
+        Local_8289A1C8 *p = Get10(o);
+        int slot = fn_8240D928(item);
+        void *owner;
+        if ((unsigned int)slot < 4) {
+            p->active[slot] = 0;
+            owner = fn_8236D750(o->session);
+            fn_82898308(p->list, slot, owner, 0);
+        }
+    } else if (Get14(o) != 0) {
+        Remote_8289A1C8 *p = Get14(o);
+        int slot = fn_8240D928(item);
+        void *owner;
+        if ((unsigned int)slot < 4) {
+            owner = fn_8236D750(o->session);
+            fn_82898308(p->listC, slot, owner, 0);
+            owner = fn_8236D750(o->session);
+            fn_82898308(p->list28, slot, owner, 0);
+            p->active[slot] = 0;
+            p->used[slot / 8] &= ~(1 << (slot % 8));
+        }
+    }
+}
