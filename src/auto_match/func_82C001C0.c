@@ -1,75 +1,88 @@
-extern int fn_82BFFF08();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
+typedef struct Rect_82C001C0 {
+    int left;
+    int top;
+    int right;
+    int bottom;
+} Rect_82C001C0;
 
+typedef struct Vertex_82C001C0 {
+    float x;
+    float y;
+    float z;
+    float u;
+    float v;
+} Vertex_82C001C0;
 
-unsigned __int64 fn_82C001C0(int param_1)
+typedef struct Quad_82C001C0 {
+    char pad00[0x50];
+    Rect_82C001C0 rect;     /* 0x50 */
+    Rect_82C001C0 viewport; /* 0x60 */
+    int useViewport;        /* 0x70 */
+    char pad74[0x7c - 0x74];
+    unsigned int targetWidth;  /* 0x7c */
+    unsigned int targetHeight; /* 0x80 */
+    float width;               /* 0x84 */
+    float height;              /* 0x88 */
+    float aspect;              /* 0x8c */
+    Vertex_82C001C0 v[6];      /* 0x90 */
+} Quad_82C001C0;
 
+extern int fn_82BFFF08(Quad_82C001C0 *quad);
+
+int fn_82C001C0(Quad_82C001C0 *quad)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  unsigned int uVar6;
-  float fVar7;
-  __int64 lVar8;
-  __int64 lVar9;
-  __int64 lVar10;
-  __int64 lVar11;
-  
-  fVar7 = lbl_821AAD20;
-  fVar1 = *(float *)(param_1 + 0x84);
-  fVar3 = fVar1 * *(float *)(param_1 + 0x8c);
-  fVar2 = *(float *)(param_1 + 0x88);
-  fVar4 = (float)*(unsigned int *)(param_1 + 0x7c);
-  fVar5 = (float)*(unsigned int *)(param_1 + 0x80);
-  if (fVar3 / fVar2 <= fVar4 / fVar5) {
-    fVar4 = (fVar5 * fVar3) / fVar4;
-    fVar5 = (fVar2 - fVar4) * 0.5f;
-    fVar2 = fVar4 + fVar5;
-    fVar3 = lbl_821AAD20;
-  }
-  else {
-    fVar4 = ((fVar4 * fVar2) / fVar5) / *(float *)(param_1 + 0x8c);
-    fVar3 = (fVar1 - fVar4) * 0.5f;
-    fVar1 = fVar3 + fVar4;
-    fVar5 = lbl_821AAD20;
-  }
-  lVar9 = (__int64)(int)fVar2;
-  *(float *)(param_1 + 0x9c) = lbl_821AAD20;
-  lVar8 = (__int64)(int)fVar5;
-  *(float *)(param_1 + 0xa0) = fVar7;
-  *(float *)(param_1 + 0xb4) = fVar7;
-  *(int *)(param_1 + 100) = (int)fVar5;
-  lVar11 = (__int64)(int)fVar1;
-  *(float *)(param_1 + 0xc4) = fVar7;
-  lVar10 = (__int64)(int)fVar3;
-  *(float *)(param_1 + 0xd8) = fVar7;
-  uVar6 = lbl_82002AE0;
-  *(unsigned int *)(param_1 + 0xb0) = lbl_82002AE0;
-  *(unsigned int *)(param_1 + 200) = uVar6;
-  *(float *)(param_1 + 0xa4) = (float)lVar11;
-  *(float *)(param_1 + 0xe0) = (float)lVar11;
-  *(int *)(param_1 + 0x68) = (int)fVar1;
-  *(float *)(param_1 + 0xf4) = (float)lVar11;
-  *(int *)(param_1 + 0x60) = (int)fVar3;
-  *(unsigned int *)(param_1 + 0xdc) = uVar6;
-  *(int *)(param_1 + 0x6c) = (int)fVar2;
-  *(unsigned int *)(param_1 + 0xec) = uVar6;
-  *(float *)(param_1 + 0xf0) = fVar7;
-  *(unsigned int *)(param_1 + 0x100) = uVar6;
-  *(float *)(param_1 + 0x90) = (float)lVar10;
-  *(float *)(param_1 + 0xb8) = (float)lVar10;
-  *(float *)(param_1 + 0x94) = (float)lVar8;
-  *(float *)(param_1 + 0xa8) = (float)lVar8;
-  *(float *)(param_1 + 0xbc) = (float)lVar9;
-  *(float *)(param_1 + 0xcc) = (float)lVar10;
-  *(float *)(param_1 + 0xd0) = (float)lVar9;
-  *(float *)(param_1 + 0xe4) = (float)lVar8;
-  *(float *)(param_1 + 0xf8) = (float)lVar9;
-  *(unsigned int *)(param_1 + 0x104) = uVar6;
-  fn_82BFFF08();
-  return 0;
-}
+    float left;
+    float top;
+    float right;
+    float bottom;
+    float aspect = quad->aspect;
+    float width = quad->width;
+    float height = quad->height;
+    float scaled = width * aspect;
+    float targetWidth = (float)quad->targetWidth;
+    float targetHeight = (float)quad->targetHeight;
+    float size;
 
+    if (scaled / height > targetWidth / targetHeight) {
+        size = targetWidth * height / (float)quad->targetHeight / aspect;
+        left = (width - size) * 0.5f;
+        right = left + size;
+        top = 0.0f;
+        bottom = height;
+    } else {
+        top = (height - targetHeight * scaled / (float)quad->targetWidth) * 0.5f;
+        bottom = targetHeight * scaled / (float)quad->targetWidth + top;
+        left = 0.0f;
+        right = width;
+    }
+    quad->viewport.left = (int)left;
+    quad->viewport.top = (int)top;
+    quad->viewport.bottom = (int)bottom;
+    quad->viewport.right = (int)right;
+    quad->v[0].x = (float)quad->viewport.left;
+    quad->v[0].y = (float)quad->viewport.top;
+    quad->v[1].x = (float)quad->viewport.right;
+    quad->v[1].y = (float)quad->viewport.top;
+    quad->v[2].x = (float)quad->viewport.left;
+    quad->v[2].y = (float)quad->viewport.bottom;
+    quad->v[3].x = (float)quad->viewport.left;
+    quad->v[3].y = (float)quad->viewport.bottom;
+    quad->v[4].x = (float)quad->viewport.right;
+    quad->v[4].y = (float)quad->viewport.top;
+    quad->v[5].x = (float)quad->viewport.right;
+    quad->v[5].y = (float)quad->viewport.bottom;
+    quad->v[0].u = 0.0f;
+    quad->v[0].v = 0.0f;
+    quad->v[1].u = 1.0f;
+    quad->v[1].v = 0.0f;
+    quad->v[2].u = 0.0f;
+    quad->v[2].v = 1.0f;
+    quad->v[3].u = 0.0f;
+    quad->v[3].v = 1.0f;
+    quad->v[4].u = 1.0f;
+    quad->v[4].v = 0.0f;
+    quad->v[5].u = 1.0f;
+    quad->v[5].v = 1.0f;
+    fn_82BFFF08(quad);
+    return 0;
+}

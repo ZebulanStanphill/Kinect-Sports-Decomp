@@ -1,130 +1,163 @@
-extern unsigned int *auStack_70;
-extern int fn_82C10F40();
-extern int fn_82C10F68();
-extern int fn_82C10FD0();
-extern int fn_82C11038();
-extern int fn_82C113F8();
-extern int fn_82F68CC0();
-extern unsigned int iStack_6c;
+typedef unsigned int size_t;
+void *memcpy(void *dest, const void *src, size_t size);
 
+typedef struct Entry_82C075D8 {
+    unsigned char id; /* 0x0 */
+    char pad01[3];
+    int active; /* 0x4 */
+} Entry_82C075D8;
 
-unsigned __int64 fn_82C075D8(int param_1,int param_2,unsigned int *param_3,int *param_4)
+typedef struct Stream_82C075D8 {
+    void *index; /* 0x0 */
+} Stream_82C075D8;
 
+typedef struct Program_82C075D8 {
+    char pad00[0x14];
+    unsigned int maxSpan; /* 0x14 */
+} Program_82C075D8;
+
+typedef struct Version_82C075D8 {
+    unsigned char major;  /* 0x0 */
+    unsigned char minor;  /* 0x1 */
+    unsigned short build; /* 0x2 */
+} Version_82C075D8;
+
+typedef struct Decoder_82C075D8 {
+    char pad000[0x4];
+    Program_82C075D8 *program; /* 0x004 */
+    char pad008[0x210 - 0x8];
+    int open;  /* 0x210 */
+    int state; /* 0x214 */
+    char pad218[0x21c - 0x218];
+    int paused; /* 0x21c */
+    char pad220[0x238 - 0x220];
+    void *entries; /* 0x238 */
+    void *streams; /* 0x23c */
+    char pad240[0x24c - 0x240];
+    int unsynced; /* 0x24c */
+    char pad250[0x268 - 0x250];
+    void *name;              /* 0x268 */
+    unsigned int nameSize;   /* 0x26c */
+    unsigned short language; /* 0x270 */
+    unsigned short build;    /* 0x272 */
+    unsigned char major;     /* 0x274 */
+    unsigned char minor;     /* 0x275 */
+    char pad276[0x278 - 0x276];
+    int warned; /* 0x278 */
+} Decoder_82C075D8;
+
+extern int fn_82C10F68(void *list, unsigned int *iterator, Entry_82C075D8 **entry, unsigned char *flags);
+extern int fn_82C10FD0(void *list, unsigned int iterator, Entry_82C075D8 **entry, unsigned char *flags);
+extern void fn_82C11038(void *list, unsigned int iterator);
+extern int fn_82C10F40(void *list, unsigned char id, Stream_82C075D8 **out);
+extern int fn_82C113F8(void *index, __int64 *start, __int64 *end);
+
+int fn_82C075D8(Decoder_82C075D8 *self, int id, void *data, int *handled)
 {
-  __int64 lVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  unsigned char auStack_70;
-  int iStack_6c;
-  unsigned char *puStack_68;
-  unsigned int *puStack_64;
-  __int64 lStack_60;
-  __int64 alStack_58 [1];
-  
-  puStack_68 = (unsigned char *)0x0;
-  lStack_60 = 0;
-  lVar1 = 0x7ffffffffffffff;
-  alStack_58[0] = 0;
-  iStack_6c = 0;
-  auStack_70 = 0;
-  lVar2 = 0;
-  puStack_64 = (unsigned int *)0x0;
-  if (*param_4 != 0) {
-    return 0;
-  }
-  if (param_2 < 0xa0001) {
-    if (param_2 == 0xa0000) {
-      return 0;
-    }
-    if (param_2 < 0x20001) {
-      if (param_2 == 0x20000) {
-        return 0;
-      }
-      if (param_2 == 0) {
-        *(unsigned int *)(param_1 + 0x214) = 2;
-        *(unsigned int *)(param_1 + 0x210) = 1;
-        return -(unsigned __int64)(*(int *)(param_1 + 0x21c) != 0) & 0x500006;
-      }
-      if (param_2 == 0x10010) {
-        *(unsigned int *)(param_1 + 0x214) = 4;
-        return 0;
-      }
-    }
-    else if (param_2 == 0x20030) {
-      uVar3 = fn_82C10F68(*(unsigned int *)(param_1 + 0x238),&iStack_6c,&puStack_68,&auStack_70);
-      if ((uVar3 & 0xffffffff) == 0x80500016) {
-        uVar3 = 0xffffffff805000a7;
-      }
-      else if (-1 < (int)uVar3) {
-        *(unsigned int *)(param_1 + 0x24c) = 0;
-        do {
-          if ((int)uVar3 < 0) goto LAB_82c078a8;
-          if (*(int *)(puStack_68 + 4) != 0) {
-            uVar3 = fn_82C10F40(*(unsigned int *)(param_1 + 0x23c),*puStack_68,&puStack_64);
-            if ((int)uVar3 < 0) goto LAB_82c078a8;
-            uVar3 = fn_82C113F8(*puStack_64,&lStack_60,alStack_58);
-            if ((uVar3 & 0xffffffff) == 0x8050000b) {
-              *(unsigned int *)(param_1 + 0x24c) = 0;
-            }
-            else {
-              if ((int)uVar3 < 0) goto LAB_82c078a8;
-              if ((__int64)(unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 4) + 0x14) <
-                  alStack_58[0] - lStack_60) {
-                *(unsigned int *)(param_1 + 0x24c) = 1;
-              }
-              if (lStack_60 < lVar1) {
-                lVar1 = lStack_60;
-              }
-              if (lVar2 < alStack_58[0]) {
-                lVar2 = alStack_58[0];
-              }
-              if ((__int64)(unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 4) + 0x14) < lVar2 - lVar1) {
-                *(unsigned int *)(param_1 + 0x24c) = 1;
-              }
-            }
-          }
-          uVar3 = fn_82C10FD0(*(unsigned int *)(param_1 + 0x238),iStack_6c,&puStack_68,&auStack_70);
-        } while ((uVar3 & 0xffffffff) != 0x80500016);
-        fn_82C11038(*(unsigned int *)(param_1 + 0x238),iStack_6c);
-        if (*(int *)(param_1 + 0x24c) == 0) {
-          return 1;
-        }
-        if (*(int *)(param_1 + 0x278) == 0) {
-          *(unsigned int *)(param_1 + 0x278) = 1;
-        }
-        uVar3 = 0xffffffff80500000;
-      }
-      goto LAB_82c078a8;
-    }
-  }
-  else if (param_2 < 0xb0021) {
-    if (param_2 == 0xb0020) {
-      *param_3 = *(unsigned int *)(param_1 + 0x26c);
-      return 0;
-    }
-    if (param_2 == 0xb0000) {
-      *(unsigned short *)((int)param_3 + 2) = *(unsigned short *)(param_1 + 0x272);
-      *(unsigned char *)((int)param_3 + 1) = *(unsigned char *)(param_1 + 0x275);
-      *(unsigned char *)param_3 = *(unsigned char *)(param_1 + 0x274);
-      return 0;
-    }
-    if (param_2 == 0xb0010) {
-      *(unsigned short *)param_3 = *(unsigned short *)(param_1 + 0x270);
-      return 0;
-    }
-  }
-  else if (param_2 == 0xb0030) {
-    fn_82F68CC0(param_3,*(unsigned int *)(param_1 + 0x268),*(unsigned int *)(param_1 + 0x26c));
-    return 0;
-  }
-  uVar3 = 0xffffffff805000b2;
-  if (param_2 != 0x20030) {
-    return 0xffffffff805000b2;
-  }
-LAB_82c078a8:
-  if ((*(int *)(param_1 + 0x238) != 0) && (iStack_6c != 0)) {
-    fn_82C11038();
-  }
-  return uVar3;
-}
+    Entry_82C075D8 *entry = 0;
+    int hr = 0;
+    __int64 start = 0;
+    __int64 first = 0x07ffffffffffffff;
+    __int64 end = 0;
+    unsigned int iterator = 0;
+    unsigned char flags = 0;
+    __int64 last = 0;
+    Stream_82C075D8 *stream = 0;
 
+    if (*handled == 0) {
+        switch (id) {
+        case 0:
+            self->state = 2;
+            self->open = 1;
+            if (self->paused != 0) {
+                return 0x500006;
+            }
+            return 0;
+        case 0x10010:
+            self->state = 4;
+            hr = 0;
+            break;
+        case 0x20000:
+        case 0xa0000:
+            break;
+        case 0x20030:
+            hr = fn_82C10F68(self->entries, &iterator, &entry, &flags);
+            if (hr == 0x80500016) {
+                hr = 0x805000a7;
+                break;
+            }
+            if (hr < 0) {
+                break;
+            }
+            self->unsynced = 0;
+            while (hr != 0x80500016) {
+                if (hr < 0) {
+                    goto done;
+                }
+                if (entry->active != 0) {
+                    hr = fn_82C10F40(self->streams, entry->id, &stream);
+                    if (hr < 0) {
+                        goto done;
+                    }
+                    hr = fn_82C113F8(stream->index, &start, &end);
+                    if (hr == 0x8050000b) {
+                        self->unsynced = 0;
+                    } else {
+                        if (hr < 0) {
+                            goto done;
+                        }
+                        if (end - start > self->program->maxSpan) {
+                            self->unsynced = 1;
+                        }
+                        if (start < first) {
+                            first = start;
+                        }
+                        if (end > last) {
+                            last = end;
+                        }
+                        if (last - first > self->program->maxSpan) {
+                            self->unsynced = 1;
+                        }
+                    }
+                }
+                hr = fn_82C10FD0(self->entries, iterator, &entry, &flags);
+            }
+            fn_82C11038(self->entries, iterator);
+            if (self->unsynced != 0) {
+                if (self->warned == 0) {
+                    self->warned = 1;
+                }
+                hr = 0x80500000;
+                break;
+            }
+            hr = 1;
+            break;
+        case 0xb0000:
+            ((Version_82C075D8 *)data)->build = self->build;
+            ((Version_82C075D8 *)data)->minor = self->minor;
+            ((Version_82C075D8 *)data)->major = self->major;
+            hr = 0;
+            break;
+        case 0xb0010:
+            *(unsigned short *)data = self->language;
+            hr = 0;
+            break;
+        case 0xb0020:
+            *(unsigned int *)data = self->nameSize;
+            hr = 0;
+            break;
+        case 0xb0030:
+            memcpy(data, self->name, self->nameSize);
+            hr = 0;
+            break;
+        default:
+            hr = 0x805000b2;
+            break;
+        }
+    done:
+        if (hr < 0 && id == 0x20030 && self->entries != 0 && iterator != 0) {
+            fn_82C11038(self->entries, iterator);
+        }
+    }
+    return hr;
+}

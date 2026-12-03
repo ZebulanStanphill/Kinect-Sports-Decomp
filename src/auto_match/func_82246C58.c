@@ -1,98 +1,122 @@
-extern int fn_822314E8();
-extern int fn_82247000();
-extern int fn_822471C8();
-extern int fn_822A21A8();
-extern int fn_82514888();
-extern int fn_8251CC50();
-extern int fn_825200A8();
-extern int fn_8265CA20();
-extern unsigned int lbl_831D12B8;
-extern int (*lbl_83276794)();
-extern unsigned int lbl_832960A0;
-extern unsigned int lbl_8329618C;
-extern unsigned int uStack_28;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
+typedef struct Entry_82246C58 {
+    int f0;
+    unsigned int id;
+    int f8;
+    int fc;
+    int state;
+    char pad14[0x1c];
+} Entry_82246C58;
 
+typedef struct Player_82246C58 {
+    int f0;
+    unsigned int id;
+} Player_82246C58;
 
-void fn_82246C58(int param_1)
+typedef struct Owned_82246C58 {
+    char pad[0x20];
+    char member[1];
+} Owned_82246C58;
 
+typedef struct Global_82246C58 {
+    int handle;
+    char pad4[0x24];
+    Entry_82246C58 entries[4];
+    Owned_82246C58 *owned;
+    Player_82246C58 *player;
+} Global_82246C58;
+
+typedef struct Callbacks_82246C58 {
+    char pad[0x20];
+    int (*check)(void);
+} Callbacks_82246C58;
+
+typedef struct Settings_82246C58 {
+    char pad[0x20];
+    int enabled;
+} Settings_82246C58;
+
+typedef struct Triple_82246C58 {
+    int a;
+    int b;
+    int c;
+} Triple_82246C58;
+
+typedef struct Self_82246C58 {
+    char pad[0x38];
+    void *queue;
+    char pad3c[0x10];
+    int handle;
+} Self_82246C58;
+
+extern int fn_82247000(void *queue);
+extern void fn_822471C8(void *queue, int a);
+extern int fn_822A21A8(void);
+extern void fn_82514888(Triple_82246C58 *t);
+extern void fn_8251CC50(int a, int b);
+/* Handle equality (fn_825200A8 is defined returning unsigned char; the original tests the result
+   as a full word here). */
+extern int fn_825200A8(int *a, int *b);
+extern void fn_822314E8(void *p);
+extern void fn_8265CA20(void *p);
+extern Global_82246C58 lbl_832960A0;
+extern Callbacks_82246C58 lbl_83276774;
+extern Settings_82246C58 lbl_831D1298;
+
+static int StateOf_82246C58(Global_82246C58 *g, unsigned int id)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  int iVar5;
-  unsigned __int64 uVar4;
-  struct { unsigned int first; unsigned int second; } stack_pair_30;
-
-  unsigned int uStack_28;
-  
-  iVar1 = *(int *)(param_1 + 0x38);
-  if (iVar1 != 0) {
-    while (iVar1 = fn_82247000(iVar1), iVar1 < 5) {
-      fn_822471C8(*(unsigned int *)(param_1 + 0x38),0);
-      iVar1 = *(int *)(param_1 + 0x38);
+    int i;
+    for (i = 0; i < 4; i++) {
+        Entry_82246C58 *e = &g->entries[i];
+        if (id == e->id)
+            return e->state;
     }
-  }
-  puVar3 = &lbl_832960A0;
-  if (lbl_8329618C == 0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = *(int *)(lbl_8329618C + 4);
-  }
-  if (iVar1 != 0) {
-    iVar5 = -0x7cd69f38;
-    do {
-      if (iVar1 == *(int *)(iVar5 + 4)) {
-        iVar1 = *(int *)(iVar5 + 0x10);
-        goto LAB_82246cec;
-      }
-      iVar5 = iVar5 + 0x30;
-    } while (iVar5 < -0x7cd69e78);
-    iVar1 = 2;
-LAB_82246cec:
-    if (iVar1 != 1) {
-      puVar2 = (unsigned int *)(param_1 + 0x4c);
-      if (puVar2 == (unsigned int *)0x0) {
-        return;
-      }
-      uVar4 = (unsigned __int64)*puVar2;
-      if (uVar4 == (uVar4 - 1) + (unsigned __int64)(uVar4 == 0)) {
-        return;
-      }
-      iVar1 = fn_825200A8(puVar2,0xffffffff832960a0);
-      if (iVar1 == 0) {
-        return;
-      }
-      fn_8251CC50(1,1);
-      *puVar3 = 0;
-      uVar4 = (unsigned __int64)(unsigned int)puVar3[0x3a];
-      puVar3[0x3a] = 0;
-      if (uVar4 == 0) {
-        return;
-      }
-      fn_822314E8(uVar4 + 0x20);
-      fn_8265CA20(uVar4);
-      return;
-    }
-    if (lbl_83276794 == (int (**)())0x0) {
-      iVar1 = 0;
-    }
-    else {
-      iVar1 = (*lbl_83276794)();
-    }
-    if (iVar1 == 0) {
-      return;
-    }
-    if ((lbl_831D12B8 != 0) && (iVar1 = fn_822A21A8(), iVar1 != 0)) {
-      return;
-    }
-  }
-  stack_pair_30.first = 0;
-  stack_pair_30.second = 0;
-  uStack_28 = 0;
-  fn_82514888(&stack_pair_30.first);
-  return;
+    return 2;
 }
 
+static void Reset_82246C58(void)
+{
+    Triple_82246C58 t;
+    t.a = 0;
+    t.b = 0;
+    t.c = 0;
+    fn_82514888(&t);
+}
+
+static int IsValid_82246C58(int *p)
+{
+    if (p == 0)
+        return 0;
+    return *p != 0;
+}
+
+void fn_82246C58(Self_82246C58 *self)
+{
+    Global_82246C58 *g;
+    unsigned int id;
+
+    if (self->queue != 0) {
+        while (fn_82247000(self->queue) < 5)
+            fn_822471C8(self->queue, 0);
+    }
+    g = &lbl_832960A0;
+    id = g->player != 0 ? g->player->id : 0;
+    if (id == 0) {
+        Reset_82246C58();
+    } else if (StateOf_82246C58(g, id) == 1) {
+        if ((lbl_83276774.check != 0 ? lbl_83276774.check() : 0) == 0)
+            return;
+        if (lbl_831D1298.enabled != 0 && fn_822A21A8() != 0)
+            return;
+        Reset_82246C58();
+    } else if (IsValid_82246C58(&self->handle) && fn_825200A8(&self->handle, &g->handle) != 0) {
+        Owned_82246C58 *old;
+        fn_8251CC50(1, 1);
+        g->handle = 0;
+        old = g->owned;
+        g->owned = 0;
+        if (old != 0) {
+            fn_822314E8(old->member);
+            fn_8265CA20(old);
+        }
+    }
+}

@@ -1,25 +1,43 @@
-extern int fn_828E9D60();
-extern int fn_828E9D90();
+typedef struct Stream_82234920 Stream_82234920;
+typedef struct Part_82234920 Part_82234920;
 
+typedef struct PartVt_82234920 {
+    void *slots[5];
+    void (*Serialise)(Part_82234920 *self, Stream_82234920 *stream, int flags);
+} PartVt_82234920;
 
-__int64 fn_82234920(int param_1,unsigned __int64 param_2)
+struct Part_82234920 {
+    PartVt_82234920 *vt;
+};
 
+typedef struct Ref_82234920 {
+    Part_82234920 *ptr;
+    void *rep;
+} Ref_82234920;
+
+typedef struct Self_82234920 {
+    char pad[0x68];
+    Ref_82234920 parts[9];
+} Self_82234920;
+
+extern int fn_828E9D90(Stream_82234920 *stream);
+extern void fn_828E9D60(Stream_82234920 *stream, int pos);
+
+int fn_82234920(Self_82234920 *self, Stream_82234920 *stream)
 {
-  __int64 lVar1;
-  __int64 lVar2;
-  
-  lVar1 = fn_828E9D90(param_2);
-  (**(int (***)())(**(int **)(param_1 + 0x68) + 0x14))(*(int **)(param_1 + 0x68),param_2,0);
-  (**(int (***)())(**(int **)(param_1 + 0x70) + 0x14))(*(int **)(param_1 + 0x70),param_2,0);
-  (**(int (***)())(**(int **)(param_1 + 0x78) + 0x14))(*(int **)(param_1 + 0x78),param_2,0);
-  (**(int (***)())(**(int **)(param_1 + 0x80) + 0x14))(*(int **)(param_1 + 0x80),param_2,0);
-  (**(int (***)())(**(int **)(param_1 + 0x88) + 0x14))(*(int **)(param_1 + 0x88),param_2,0);
-  (**(int (***)())(**(int **)(param_1 + 0x90) + 0x14))(*(int **)(param_1 + 0x90),param_2,0);
-  (**(int (***)())(**(int **)(param_1 + 0x98) + 0x14))(*(int **)(param_1 + 0x98),param_2,0);
-  (**(int (***)())(**(int **)(param_1 + 0xa0) + 0x14))(*(int **)(param_1 + 0xa0),param_2,0);
-  (**(int (***)())(**(int **)(param_1 + 0xa8) + 0x14))(*(int **)(param_1 + 0xa8),param_2,0);
-  lVar2 = fn_828E9D90(param_2);
-  fn_828E9D60(param_2,lVar1);
-  return lVar2 - lVar1;
-}
+    int start = fn_828E9D90(stream);
+    int size;
 
+    self->parts[0].ptr->vt->Serialise(self->parts[0].ptr, stream, 0);
+    self->parts[1].ptr->vt->Serialise(self->parts[1].ptr, stream, 0);
+    self->parts[2].ptr->vt->Serialise(self->parts[2].ptr, stream, 0);
+    self->parts[3].ptr->vt->Serialise(self->parts[3].ptr, stream, 0);
+    self->parts[4].ptr->vt->Serialise(self->parts[4].ptr, stream, 0);
+    self->parts[5].ptr->vt->Serialise(self->parts[5].ptr, stream, 0);
+    self->parts[6].ptr->vt->Serialise(self->parts[6].ptr, stream, 0);
+    self->parts[7].ptr->vt->Serialise(self->parts[7].ptr, stream, 0);
+    self->parts[8].ptr->vt->Serialise(self->parts[8].ptr, stream, 0);
+    size = fn_828E9D90(stream) - start;
+    fn_828E9D60(stream, start);
+    return size;
+}
