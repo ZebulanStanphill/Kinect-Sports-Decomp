@@ -1,45 +1,42 @@
-void fn_8300DA50(unsigned int *param_1)
+typedef struct List_8300DA50 {
+    void *begin;
+    void *end;
+    void *capacity;
+} List_8300DA50;
 
+typedef struct State_8300DA50 {
+    List_8300DA50 lists[5];  /* 0x00 */
+    unsigned char flagsA[4]; /* 0x3c */
+    unsigned char flagsB[8]; /* 0x40 */
+    int value48;             /* 0x48 */
+    unsigned char byte4C;    /* 0x4c */
+    unsigned char byte4D;    /* 0x4d */
+} State_8300DA50;
+
+static __forceinline void InitList_8300DA50(List_8300DA50 *list)
 {
-  unsigned int *puVar1;
-  char cVar3;
-  int iVar2;
-  
-  *param_1 = 0;
-  iVar2 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[8] = 0;
-  param_1[9] = 0;
-  param_1[10] = 0;
-  param_1[0xb] = 0;
-  param_1[0xc] = 0;
-  param_1[0xd] = 0;
-  param_1[0xe] = 0;
-  param_1[0x12] = 0;
-  *(unsigned char *)(param_1 + 0x13) = 0;
-  puVar1 = param_1;
-  do {
-    cVar3 = (char)iVar2 + '\x01';
-    *(unsigned char *)(puVar1 + 0xf) = 0;
-    iVar2 = (int)cVar3;
-    puVar1 = (unsigned int *)(iVar2 + (int)param_1);
-  } while (cVar3 != '\x04');
-  iVar2 = 0;
-  puVar1 = param_1;
-  do {
-    cVar3 = (char)iVar2 + '\x01';
-    *(unsigned char *)(puVar1 + 0x10) = 0;
-    iVar2 = (int)cVar3;
-    puVar1 = (unsigned int *)(iVar2 + (int)param_1);
-  } while (cVar3 != '\b');
-  *(unsigned char *)((int)param_1 + 0x4d) = 0;
-  *(unsigned char *)(param_1 + 0x10) = 0xf;
-  return;
+    list->begin = 0;
+    list->end = 0;
+    list->capacity = 0;
 }
 
+void fn_8300DA50(State_8300DA50 *self)
+{
+    char i;
+
+    InitList_8300DA50(&self->lists[0]);
+    InitList_8300DA50(&self->lists[1]);
+    InitList_8300DA50(&self->lists[2]);
+    InitList_8300DA50(&self->lists[3]);
+    InitList_8300DA50(&self->lists[4]);
+    self->value48 = 0;
+    self->byte4C = 0;
+    for (i = 0; i != 4; i++) {
+        self->flagsA[i] = 0;
+    }
+    for (i = 0; i != 8; i++) {
+        self->flagsB[i] = 0;
+    }
+    self->byte4D = 0;
+    self->flagsB[0] = 0xf;
+}

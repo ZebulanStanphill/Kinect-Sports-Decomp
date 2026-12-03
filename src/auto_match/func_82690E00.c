@@ -1,61 +1,76 @@
-#define true 1
-extern int fn_82690288();
-extern int fn_82690350();
-extern int fn_826905F8();
-extern int fn_82690708();
+typedef struct Node_82690E00 Node_82690E00;
 
+struct Node_82690E00 {
+    Node_82690E00 *prev; /* 0x0 */
+    Node_82690E00 *next; /* 0x4 */
+    unsigned char pad8[0x4];
+    unsigned short shortBlocks; /* 0xc */
+    unsigned char padE[0x2];
+    unsigned int blocks; /* 0x10 */
+};
 
-unsigned __int64 fn_82690E00(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
+typedef struct ListBin_82690E00 {
+    unsigned int mask;
+    Node_82690E00 *roots[32];
+} ListBin_82690E00;
 
+typedef struct TreeBin_82690E00 {
+    unsigned int treemap;
+    Node_82690E00 *treebins[32];
+} TreeBin_82690E00;
+
+typedef struct FreeBin_82690E00 {
+    ListBin_82690E00 small;  /* 0x0 */
+    ListBin_82690E00 medium; /* 0x84 */
+    TreeBin_82690E00 tree;   /* 0x108 */
+    unsigned int freeBlocks; /* 0x18c */
+} FreeBin_82690E00;
+
+extern unsigned char fn_82690288(Node_82690E00 *node, unsigned int blocks, unsigned int shift,
+                                 unsigned int alignMask);
+extern Node_82690E00 *fn_82690350(ListBin_82690E00 *bin, unsigned int index, unsigned int blocks,
+                                  unsigned int shift, unsigned int alignMask);
+extern void fn_826905F8(TreeBin_82690E00 *bin, Node_82690E00 *node);
+extern Node_82690E00 *fn_82690708(TreeBin_82690E00 *bin, unsigned int blocks);
+
+Node_82690E00 *fn_82690E00(FreeBin_82690E00 *bin, unsigned int blocks, unsigned int shift,
+                           unsigned int alignMask)
 {
-  unsigned __int64 uVar1;
-  char cVar3;
-  unsigned __int64 uVar2;
-  __int64 lVar4;
-  unsigned int uVar5;
-  int iVar6;
-  
-  if ((param_2 & 0xffffffff) < 0x41) {
-    if ((param_2 & 0xffffffff) < 0x21) {
-      uVar1 = fn_82690350(param_1,param_2 - 1,param_2,param_3,param_4);
-      if ((uVar1 & 0xffffffff) == 0) {
-        lVar4 = 0;
-        goto LAB_82690e68;
-      }
-      uVar5 = (unsigned int)*(unsigned short *)((int)uVar1 + 0xc);
-    }
-    else {
-      lVar4 = param_2 - 0x21;
-LAB_82690e68:
-      uVar1 = fn_82690350(param_1 + 0x84,lVar4,param_2,param_3,param_4);
-      if ((uVar1 & 0xffffffff) == 0) goto LAB_82690e8c;
-      uVar5 = *(unsigned int *)((int)uVar1 + 0x10);
-    }
-    iVar6 = *(int *)(param_1 + 0x18c) - uVar5;
-LAB_82690e54:
-    *(int *)(param_1 + 0x18c) = iVar6;
-  }
-  else {
-LAB_82690e8c:
-    uVar1 = param_2;
-    while( true ) {
-      uVar2 = fn_82690708(param_1 + 0x108,uVar1);
-      uVar1 = uVar2;
-      if (uVar2 == 0) break;
-      do {
-        cVar3 = fn_82690288(uVar1,param_2,param_3,param_4);
-        if (cVar3 != '\0') {
-          fn_826905F8(param_1 + 0x108,uVar1);
-          iVar6 = *(int *)(param_1 + 0x18c) - *(int *)((int)uVar1 + 0x10);
-          goto LAB_82690e54;
-        }
-        uVar5 = *(unsigned int *)((int)uVar1 + 4);
-        uVar1 = (unsigned __int64)uVar5;
-      } while (uVar1 != (uVar2 & 0xffffffff));
-      uVar1 = (unsigned __int64)*(unsigned int *)(uVar5 + 0x10) + 1;
-    }
-    uVar1 = 0;
-  }
-  return uVar1;
-}
+    Node_82690E00 *best;
+    Node_82690E00 *node;
+    Node_82690E00 *first;
+    unsigned int size;
 
+    if (blocks <= 0x40) {
+        unsigned int index;
+
+        if (blocks <= 0x20) {
+            best = fn_82690350(&bin->small, blocks - 1, blocks, shift, alignMask);
+            if (best != 0) {
+                bin->freeBlocks -= best->shortBlocks;
+                return best;
+            }
+            index = 0;
+        } else {
+            index = blocks - 0x21;
+        }
+        best = fn_82690350(&bin->medium, index, blocks, shift, alignMask);
+        if (best != 0) {
+            bin->freeBlocks -= best->blocks;
+            return best;
+        }
+    }
+    size = blocks;
+    while ((first = node = fn_82690708(&bin->tree, size)) != 0) {
+        do {
+            if (fn_82690288(node, blocks, shift, alignMask)) {
+                fn_826905F8(&bin->tree, node);
+                bin->freeBlocks -= node->blocks;
+                return node;
+            }
+            node = node->next;
+        } while (node != first);
+        size = node->blocks + 1;
+    }
+    return 0;
+}

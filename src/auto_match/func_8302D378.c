@@ -1,28 +1,32 @@
-extern int fn_82FA5060();
-extern int fn_8302CCB0();
-extern int fn_8302D240();
-extern unsigned int lbl_831BC768;
+typedef struct Obj_8302D378 Obj_8302D378;
 
+typedef struct ObjVt_8302D378 {
+    void *f0;
+    void *f4;
+    void (*Release)(Obj_8302D378 *self);
+} ObjVt_8302D378;
 
-int * fn_8302D378(unsigned __int64 param_1,unsigned __int64 param_2)
+struct Obj_8302D378 {
+    ObjVt_8302D378 *vt;
+};
 
+extern void *fn_82FA5060(void *heap, unsigned int size);
+extern Obj_8302D378 *fn_8302D240(void *mem, void *a, void *b);
+extern int fn_8302CCB0(Obj_8302D378 *self);
+extern void *lbl_831BC768;
+
+Obj_8302D378 *fn_8302D378(void *a, void *b)
 {
-  unsigned __int64 uVar1;
-  int *piVar2;
-  int iVar3;
-  
-  uVar1 = fn_82FA5060(lbl_831BC768,0x124);
-  if ((uVar1 & 0xffffffff) != 0) {
-    piVar2 = (int *)fn_8302D240(uVar1,param_1,param_2);
-    if (piVar2 == (int *)0x0) {
-      return (int *)0x0;
-    }
-    iVar3 = fn_8302CCB0();
-    if (iVar3 == 1) {
-      return piVar2;
-    }
-    (**(int (***)())(*piVar2 + 8))(piVar2);
-  }
-  return (int *)0x0;
-}
+    void *mem;
+    Obj_8302D378 *obj;
 
+    mem = fn_82FA5060(lbl_831BC768, 0x124);
+    obj = mem ? fn_8302D240(mem, a, b) : 0;
+    if (obj != 0) {
+        if (fn_8302CCB0(obj) != 1) {
+            obj->vt->Release(obj);
+            obj = 0;
+        }
+    }
+    return obj;
+}

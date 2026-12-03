@@ -1,21 +1,24 @@
-extern int fn_83030F20();
-extern int fn_83030FE8();
-extern int fn_83031378();
-extern int fn_83033A68();
-extern unsigned int lbl_831BC768;
+typedef struct Pool_8302FFB0 {
+    int words[8];
+} Pool_8302FFB0;
 
+typedef struct Self_8302FFB0 {
+    char pad0[0xc4];
+    Pool_8302FFB0 a;
+    Pool_8302FFB0 b;
+    Pool_8302FFB0 c;
+} Self_8302FFB0;
 
-void fn_8302FFB0(__int64 param_1)
+extern void *lbl_831BC768;
+extern int fn_83033A68(Self_8302FFB0 *self);
+extern int fn_83031378(Pool_8302FFB0 *pool, unsigned int count, unsigned int a, void *heap);
+extern int fn_83030F20(Pool_8302FFB0 *pool, unsigned int count, unsigned int a, void *heap);
+extern int fn_83030FE8(Pool_8302FFB0 *pool, unsigned int count, unsigned int a, void *heap);
 
+void fn_8302FFB0(Self_8302FFB0 *self)
 {
-  int iVar1;
-  
-  iVar1 = fn_83033A68();
-  if (((iVar1 == 1) &&
-      (iVar1 = fn_83031378(param_1 + 0xc4,4,0xffffffffffffffff,lbl_831BC768), iVar1 == 1)) &&
-     (iVar1 = fn_83030F20(param_1 + 0xe4,4,0xffffffffffffffff,lbl_831BC768), iVar1 == 1)) {
-    fn_83030FE8(param_1 + 0x104,4,0xffffffffffffffff,lbl_831BC768);
-  }
-  return;
+    if (fn_83033A68(self) == 1 && fn_83031378(&self->a, 4, 0xffffffff, lbl_831BC768) == 1 &&
+        fn_83030F20(&self->b, 4, 0xffffffff, lbl_831BC768) == 1) {
+        fn_83030FE8(&self->c, 4, 0xffffffff, lbl_831BC768);
+    }
 }
-

@@ -1,53 +1,57 @@
-extern int fn_82FA5060();
-extern int fn_8302D408();
-extern int fn_8303E5A8();
-extern int fn_8303E600();
+typedef struct Obj_8302E148 Obj_8302E148;
+
+typedef struct Vtbl_8302E148 {
+    void *f0;
+    int (*Init)(Obj_8302E148 *self);
+    void (*Release)(Obj_8302E148 *self);
+} Vtbl_8302E148;
+
+struct Obj_8302E148 {
+    Vtbl_8302E148 *vt;
+};
+
+typedef struct Ctx_8302E148 {
+    unsigned char pad0[0x88];
+    Obj_8302E148 *obj;
+    unsigned char pad8c[0x11f - 0x8c];
+    unsigned char mode : 3;
+    unsigned char rest : 5;
+} Ctx_8302E148;
+
+extern void *fn_82FA5060(unsigned int heap, int size);
+extern Obj_8302E148 *fn_8303E5A8(void *mem);
+extern Obj_8302E148 *fn_8303E600(void *mem);
+extern void fn_8302D408(Ctx_8302E148 *self);
 extern unsigned int lbl_831BC768;
 
-
-unsigned __int64 fn_8302E148(int param_1,unsigned __int64 param_2)
-
+int fn_8302E148(Ctx_8302E148 *self, int mode)
 {
-  int iVar2;
-  int *piVar3;
-  unsigned __int64 uVar1;
-  
-  if ((unsigned int)param_2 == (unsigned int)(*(unsigned char *)(param_1 + 0x11f) >> 5)) {
-    return 1;
-  }
-  *(unsigned char *)(param_1 + 0x11f) =
-       (unsigned char)((param_2 & 0xffffffff) << 5) | *(unsigned char *)(param_1 + 0x11f) & 0x1f;
-  if (*(int **)(param_1 + 0x88) != (int *)0x0) {
-    (**(int (***)())(**(int **)(param_1 + 0x88) + 8))();
-  }
-  if ((*(unsigned char *)(param_1 + 0x11f) & 0xe0) == 0x20) {
-    iVar2 = fn_82FA5060(lbl_831BC768,0x10);
-    if (iVar2 != 0) {
-      piVar3 = (int *)fn_8303E5A8();
-      goto LAB_8302e1e0;
-    }
-  }
-  else {
-    iVar2 = fn_82FA5060(lbl_831BC768,0x10);
-    if (iVar2 != 0) {
-      piVar3 = (int *)fn_8303E600();
-      goto LAB_8302e1e0;
-    }
-  }
-  piVar3 = (int *)0x0;
-LAB_8302e1e0:
-  *(int **)(param_1 + 0x88) = piVar3;
-  if (piVar3 == (int *)0x0) {
-    uVar1 = 2;
-  }
-  else {
-    uVar1 = (**(int (***)())(*piVar3 + 4))();
-    if ((int)uVar1 != 1) {
-      (**(int (***)())(**(int **)(param_1 + 0x88) + 8))();
-      *(unsigned int *)(param_1 + 0x88) = 0;
-    }
-  }
-  fn_8302D408(param_1);
-  return uVar1;
-}
+    void *mem;
+    int r;
 
+    r = 1;
+    if (mode != self->mode) {
+        self->mode = mode;
+        if (self->obj != 0) {
+            self->obj->vt->Release(self->obj);
+        }
+        if (self->mode == 1) {
+            mem = fn_82FA5060(lbl_831BC768, 0x10);
+            self->obj = mem ? fn_8303E5A8(mem) : 0;
+        } else {
+            mem = fn_82FA5060(lbl_831BC768, 0x10);
+            self->obj = mem ? fn_8303E600(mem) : 0;
+        }
+        if (self->obj != 0) {
+            r = self->obj->vt->Init(self->obj);
+            if (r != 1) {
+                self->obj->vt->Release(self->obj);
+                self->obj = 0;
+            }
+        } else {
+            r = 2;
+        }
+        fn_8302D408(self);
+    }
+    return r;
+}

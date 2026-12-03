@@ -1,27 +1,46 @@
-extern int fn_82FF5DA8();
-extern int fn_83037AA0();
-extern int fn_83037C10();
-extern unsigned int lbl_831BC768;
-extern unsigned int uRam83264320;
+typedef struct Pool_8300F5B0 {
+    char opaque[0x20];
+} Pool_8300F5B0;
 
+typedef struct Queue_8300F5B0 {
+    char opaque[0x30];
+} Queue_8300F5B0;
 
-void fn_8300F5B0(int param_1)
+typedef struct Self_8300F5B0 {
+    char pad00[0x20];
+    Queue_8300F5B0 queue; /* 0x20 */
+    Pool_8300F5B0 pool0;  /* 0x50 */
+    Pool_8300F5B0 pool1;  /* 0x70 */
+    char pad90[4];
+    unsigned int count94;
+    unsigned int count98;
+} Self_8300F5B0;
 
+typedef struct Config_8300F5B0 {
+    unsigned int pad00[5];
+    unsigned int bufferSize; /* 0x14 */
+} Config_8300F5B0;
+
+extern Config_8300F5B0 lbl_8326430C;
+extern void *lbl_831BC768;
+extern unsigned int fn_83037AA0(void);
+extern int fn_83037C10(Queue_8300F5B0 *queue, unsigned int count);
+extern int fn_82FF5DA8(Pool_8300F5B0 *pool, unsigned int count, unsigned int key, void *heap);
+
+int fn_8300F5B0(Self_8300F5B0 *self)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  
-  *(unsigned int *)(param_1 + 0x94) = 0;
-  *(unsigned int *)(param_1 + 0x98) = 0;
-  uVar1 = uRam83264320;
-  uVar2 = fn_83037AA0();
-  trapWord(6,uVar2,0);
-  iVar3 = fn_83037C10(param_1 + 0x20,(unsigned __int64)uVar1 / (uVar2 & 0xffffffff));
-  if ((iVar3 == 1) &&
-     (iVar3 = fn_82FF5DA8(param_1 + 0x50,0x20,0xffffffffffffffff,lbl_831BC768), iVar3 == 1)) {
-    fn_82FF5DA8(param_1 + 0x70,0x20,0xffffffffffffffff,lbl_831BC768);
-  }
-  return;
-}
+    int result;
+    unsigned int size;
 
+    self->count94 = 0;
+    self->count98 = 0;
+    size = lbl_8326430C.bufferSize;
+    result = fn_83037C10(&self->queue, size / fn_83037AA0());
+    if (result == 1) {
+        result = fn_82FF5DA8(&self->pool0, 0x20, 0xffffffff, lbl_831BC768);
+        if (result == 1) {
+            result = fn_82FF5DA8(&self->pool1, 0x20, 0xffffffff, lbl_831BC768);
+        }
+    }
+    return result;
+}

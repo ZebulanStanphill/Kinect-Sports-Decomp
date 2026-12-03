@@ -1,37 +1,41 @@
-extern int fn_82F65350();
-extern int fn_8300E568();
-extern int fn_8300E790();
-extern float lbl_8209AB30;
-extern unsigned int lbl_8217BB90;
+typedef struct Entry_8300E980 {
+    int reserved;
+    int value;
+    unsigned short pad8;
+    unsigned short chance;
+} Entry_8300E980;
 
+typedef struct Table_8300E980 {
+    unsigned int depth;
+    void *root;
+    unsigned short chance;
+    unsigned char random;
+} Table_8300E980;
 
-unsigned int fn_8300E980(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
+extern double lbl_8209AB30;
+extern double lbl_8217BB90;
+extern int fn_82F65350(void);
+extern Entry_8300E980 *fn_8300E568(Table_8300E980 *table, void *node, void **keys, unsigned int depth);
+extern Entry_8300E980 *fn_8300E790(Table_8300E980 *table, void **keys, unsigned int depth);
 
+int fn_8300E980(Table_8300E980 *self, int unused, void **keys, unsigned int depth)
 {
-  int iVar1;
-  int iVar2;
-  double dVar3;
-  
-  if ((param_4 & 0xffffffff) == (unsigned __int64)*param_1) {
-    if (*(char *)((int)param_1 + 10) == '\0') {
-      iVar1 = fn_8300E568(param_1,param_1[1]);
-    }
-    else {
-      iVar1 = fn_8300E790(param_1,param_3,param_4);
-    }
-    if (iVar1 != 0) {
-      if ((*(unsigned short *)(param_1 + 2) < 100) || (*(unsigned short *)(iVar1 + 10) < 100)) {
-        dVar3 = (double)(__int64)
-                        (int)((unsigned int)*(unsigned short *)(iVar1 + 10) * (unsigned int)*(unsigned short *)(param_1 + 2)) *
-                lbl_8209AB30;
-        iVar2 = fn_82F65350();
-        if (dVar3 <= (double)(__int64)iVar2 * lbl_8217BB90) {
-          return 0;
-        }
-      }
-      return *(unsigned int *)(iVar1 + 4);
-    }
-  }
-  return 0;
-}
+    Entry_8300E980 *entry;
 
+    if (depth == self->depth) {
+        if (self->random == 0) {
+            entry = fn_8300E568(self, self->root, keys, depth);
+        } else {
+            entry = fn_8300E790(self, keys, depth);
+        }
+        if (entry != 0) {
+            if (self->chance < 100 || entry->chance < 100) {
+                if ((int)(entry->chance * self->chance) * lbl_8209AB30 <= fn_82F65350() * lbl_8217BB90) {
+                    return 0;
+                }
+            }
+            return entry->value;
+        }
+    }
+    return 0;
+}

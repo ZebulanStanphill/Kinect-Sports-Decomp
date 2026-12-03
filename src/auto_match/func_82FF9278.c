@@ -1,40 +1,39 @@
-extern int fn_82F68B68();
+typedef struct Event_82FF9278 {
+    unsigned int type;  /* 0x00 */
+    int id;             /* 0x04 */
+    int arg;            /* 0x08 */
+    int w3;             /* 0x0c */
+    unsigned int value; /* 0x10 */
+    int extra;          /* 0x14 */
+} Event_82FF9278;
 
+typedef struct Self_82FF9278 {
+    char pad0[0x4a4];
+    char queue[1]; /* 0x4a4 */
+} Self_82FF9278;
 
-void fn_82FF9278(__int64 param_1,unsigned int *param_2,unsigned __int64 param_3)
+extern void fn_8300EE60(void *queue, int id, int value, int flag, int extra, int arg);
 
+void fn_82FF9278(Self_82FF9278 *self, Event_82FF9278 *ev, int flag)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  
-  uVar1 = *param_2;
-  uVar2 = 0xffffffffffffffff;
-  uVar3 = 0;
-  if (uVar1 < 8) {
-    if (uVar1 == 1) {
-code_r0x82ff92b4:
-      uVar2 = (unsigned __int64)param_2[5];
-code_r0x82ff92b8:
-      uVar3 = param_2[4];
-      goto code_r0x82ff92d8;
-    }
-    if ((uVar1 != 2) && (uVar1 != 3)) {
-      if (uVar1 == 4) goto code_r0x82ff92d8;
-      if (uVar1 != 5) {
-        if ((uVar1 != 6) && (uVar1 == 0)) goto code_r0x82ff92b4;
-        goto code_r0x82ff92b8;
-      }
-    }
-  }
-  if (param_2[4] == 1) {
-    uVar3 = param_2[5];
-  }
-  else {
-    uVar3 = 0;
-  }
-code_r0x82ff92d8:
-  fn_82F68B68(param_1 + 0x4a4,param_2[1],uVar3,param_3,uVar2,param_2[2]);
-  return;
-}
+    int extra = -1;
+    int value = 0;
 
+    switch (ev->type) {
+    case 0:
+    case 1:
+        extra = ev->extra;
+        value = ev->value;
+        break;
+    case 4:
+        break;
+    case 6:
+    case 7:
+        value = ev->value;
+        break;
+    default:
+        value = ev->value == 1 ? ev->extra : 0;
+        break;
+    }
+    fn_8300EE60(self->queue, ev->id, value, flag, extra, ev->arg);
+}

@@ -1,34 +1,39 @@
-extern int fn_83008038();
-extern int fn_830195D8();
-extern int fn_83028018();
+typedef struct Entry_83028168 {
+    int f0;
+    int f4;
+    int kind;
+    int a;
+    int b;
+    int data[1];
+} Entry_83028168;
 
+typedef struct Self_83028168 {
+    char pad0[0x64];
+    int pool;
+} Self_83028168;
 
-unsigned __int64
-fn_83028168(__int64 param_1,unsigned int param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7)
+extern Entry_83028168 *fn_83008038(void *pool);
+extern int fn_830195D8(void *dst, unsigned int p6, unsigned int p7, int extra);
+extern void fn_83028018(Self_83028168 *self, int a, int b);
 
+int fn_83028168(Self_83028168 *self, int kind, int a, int b, int extra, unsigned int p6, unsigned int p7)
 {
-  unsigned int *puVar2;
-  unsigned __int64 uVar1;
-  
-  fn_83028018(param_1,param_3,param_4);
-  puVar2 = (unsigned int *)fn_83008038(param_1 + 100);
-  if (puVar2 == (unsigned int *)0x0) {
-    uVar1 = 2;
-  }
-  else {
-    puVar2[3] = (int)param_3;
-    puVar2[4] = (int)param_4;
-    *puVar2 = 0;
-    puVar2[1] = 0;
-    puVar2[2] = param_2;
-    if (((param_6 & 0xffffffff) == 0) || ((param_7 & 0xffffffff) == 0)) {
-      uVar1 = 1;
-    }
-    else {
-      uVar1 = fn_830195D8(puVar2 + 5,param_6,param_7,param_5);
-    }
-  }
-  return uVar1;
-}
+    Entry_83028168 *e;
+    int result = 1;
 
+    fn_83028018(self, a, b);
+    e = fn_83008038(&self->pool);
+    if (e != 0) {
+        e->a = a;
+        e->b = b;
+        e->f0 = 0;
+        e->f4 = 0;
+        e->kind = kind;
+        if (p6 != 0 && p7 != 0) {
+            result = fn_830195D8(e->data, p6, p7, extra);
+        }
+    } else {
+        result = 2;
+    }
+    return result;
+}

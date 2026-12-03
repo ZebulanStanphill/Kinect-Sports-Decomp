@@ -1,30 +1,35 @@
-#define true 1
+typedef struct Node_82FF6128 Node_82FF6128;
 
+typedef struct {
+    int (*Visit)(Node_82FF6128 *node, int arg, unsigned char flag);
+} NodeVt_82FF6128;
 
-unsigned __int64 fn_82FF6128(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+struct Node_82FF6128 {
+    NodeVt_82FF6128 *vt;
+    Node_82FF6128 *next;
+};
 
+typedef struct {
+    char pad[0x14];
+    Node_82FF6128 *head;
+} List_82FF6128;
+
+int fn_82FF6128(List_82FF6128 *self, int arg, unsigned char flag)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned __int64 uVar3;
-  
-  puVar1 = *(unsigned int **)(param_1 + 0x14);
-  uVar3 = 1;
-  while( true ) {
-    if (puVar1 == (unsigned int *)0x0) {
-      return uVar3;
-    }
-    uVar3 = (**(int (***)())*puVar1)(puVar1,param_2,param_3);
-    if ((int)uVar3 != 1) break;
-    puVar1 = (unsigned int *)puVar1[1];
-  }
-  if ((param_3 & 0xff) == 0) {
-    return uVar3;
-  }
-  for (puVar2 = *(unsigned int **)(param_1 + 0x14); puVar1 != puVar2; puVar2 = (unsigned int *)puVar2[1]
-      ) {
-    (**(int (***)())*puVar2)(puVar2,param_2,0);
-  }
-  return uVar3;
-}
+    Node_82FF6128 *p;
+    Node_82FF6128 *q;
+    int result = 1;
 
+    for (p = self->head; p != 0; p = p->next) {
+        result = p->vt->Visit(p, arg, flag);
+        if (result != 1) {
+            if (flag) {
+                for (q = self->head; p != q; q = q->next) {
+                    q->vt->Visit(q, arg, 0);
+                }
+            }
+            break;
+        }
+    }
+    return result;
+}

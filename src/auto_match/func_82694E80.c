@@ -1,37 +1,55 @@
-extern int fn_8268AF70();
-extern int fn_8268C210();
-extern int fn_82693E40();
-extern int fn_82693FE8();
-extern unsigned int lbl_82196582;
+typedef struct Node_82694E80 {
+    const char *str;             /* 0x0 */
+    struct Node_82694E80 *owner; /* 0x4 */
+    unsigned int refs;           /* 0x8 */
+    unsigned int hashFlags;      /* 0xc */
+    unsigned int length;         /* 0x10 */
+} Node_82694E80;
 
+typedef struct Manager_82694E80 {
+    void *set;                /* 0x0 */
+    void *heap;               /* 0x4 */
+    void *nodePages;          /* 0x8 */
+    void *freeNodes;          /* 0xc */
+    void *textPages;          /* 0x10 */
+    void *freeText;           /* 0x14 */
+    Node_82694E80 *emptyNode; /* 0x18 */
+    void *owner;              /* 0x1c */
+    unsigned char lock[4];    /* 0x20 */
+} Manager_82694E80;
 
-unsigned int * fn_82694E80(unsigned int *param_1,unsigned int param_2)
+extern unsigned int fn_8268AF70(const void *data, unsigned int size, unsigned int seed);
+extern void fn_8268C210(void *lock);
+extern Node_82694E80 *fn_82693E40(Manager_82694E80 *m);
+extern void fn_82693FE8(Manager_82694E80 *set, Manager_82694E80 *m, Node_82694E80 **node, unsigned int hash);
+extern char lbl_82196582[];
 
+static __forceinline unsigned int Hash_82694E80(const char *s, unsigned int n)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  
-  param_1[1] = param_2;
-  *param_1 = 0;
-  param_1[7] = 0;
-  fn_8268C210(param_1 + 8);
-  param_1[3] = 0;
-  param_1[2] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  iVar1 = fn_82693E40(param_1);
-  piVar3 = param_1 + 6;
-  param_1[6] = iVar1;
-  if (iVar1 != 0) {
-    *(unsigned int *)(iVar1 + 8) = 1;
-    *(unsigned int *)(*piVar3 + 0x10) = 0;
-    uVar2 = fn_8268AF70(0xffffffff82196582,0,0x1505);
-    *(unsigned int *)(*piVar3 + 0xc) = uVar2 & 0xffffff | 0xc0000000;
-    *(unsigned char **)*piVar3 = &lbl_82196582;
-    *(int *)(*piVar3 + 4) = *piVar3;
-  }
-  fn_82693FE8(param_1,param_1,piVar3,*(unsigned int *)(*piVar3 + 0xc));
-  return param_1;
+    return fn_8268AF70(s, n, 0x1505) & 0xffffff;
 }
 
+Manager_82694E80 *fn_82694E80(Manager_82694E80 *m, void *heap)
+{
+    Node_82694E80 *node;
+
+    m->heap = heap;
+    m->set = 0;
+    m->owner = 0;
+    fn_8268C210(m->lock);
+    m->freeNodes = 0;
+    m->nodePages = 0;
+    m->textPages = 0;
+    m->freeText = 0;
+    node = fn_82693E40(m);
+    m->emptyNode = node;
+    if (node != 0) {
+        m->emptyNode->refs = 1;
+        m->emptyNode->length = 0;
+        m->emptyNode->hashFlags = Hash_82694E80(lbl_82196582, 0) | 0xc0000000;
+        m->emptyNode->str = lbl_82196582;
+        m->emptyNode->owner = m->emptyNode;
+    }
+    fn_82693FE8(m, m, &m->emptyNode, m->emptyNode->hashFlags);
+    return m;
+}

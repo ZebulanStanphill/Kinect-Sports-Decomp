@@ -1,22 +1,20 @@
-extern int fn_82691A10();
-extern int fn_82691DB0();
+typedef struct Pool_82691E98 {
+    char pad0[0x1fc];
+    unsigned int blockSize; /* 0x1fc */
+} Pool_82691E98;
 
+extern void *fn_82691A10(Pool_82691E98 *pool, unsigned int size, unsigned int alignment,
+                         unsigned int granularity, unsigned char *created);
+extern unsigned int fn_82691DB0(Pool_82691E98 *pool);
 
-unsigned __int64 fn_82691E98(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,char *param_4)
-
+void *fn_82691E98(Pool_82691E98 *pool, unsigned int size, unsigned int alignment, unsigned char *created)
 {
-  unsigned __int64 uVar1;
-  
-  fn_82691DB0();
-  uVar1 = fn_82691A10(param_1);
-  if ((uVar1 & 0xffffffff) == 0) {
-    if (*param_4 == '\0') {
-      uVar1 = 0;
+    void *block = fn_82691A10(pool, size, alignment, fn_82691DB0(pool), created);
+    if (block != 0) {
+        return block;
     }
-    else {
-      uVar1 = fn_82691A10(param_1,param_2,param_3,*(unsigned int *)(param_1 + 0x1fc),param_4);
+    if (*created) {
+        return fn_82691A10(pool, size, alignment, pool->blockSize, created);
     }
-  }
-  return uVar1;
+    return 0;
 }
-

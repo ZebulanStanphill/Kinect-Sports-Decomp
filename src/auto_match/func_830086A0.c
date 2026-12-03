@@ -1,36 +1,58 @@
-extern int fn_82A1DDC0();
-extern int fn_82F64CE0();
-extern int fn_82FA5060();
-extern int fn_83008488();
-extern unsigned int lbl_831BC768;
+typedef struct Value_830086A0 {
+    int id;    /* 0x04 */
+    int index; /* 0x08 */
+    int count; /* 0x0c */
+    int data;  /* 0x10 */
 
+    union {
+        unsigned char type;
+        unsigned int bits;
+    } kind; /* 0x14 */
+} Value_830086A0;
 
-void fn_830086A0(int param_1,unsigned int param_2,unsigned int param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
+typedef struct Obj_830086A0 {
+    int pad00;
+    Value_830086A0 value; /* 0x04 */
+    unsigned short *name; /* 0x18 */
+    int context;          /* 0x1c */
+    __int64 stamp;        /* 0x20 */
+} Obj_830086A0;
 
+extern void fn_82A1DDC0(void *dst, const void *src, unsigned int size);
+extern int fn_82F64CE0(const unsigned short *s);
+extern void *fn_82FA5060(void *heap, unsigned int size);
+extern void fn_83008488(Obj_830086A0 *self);
+extern void *lbl_831BC768;
+
+static __forceinline void InitValue_830086A0(Value_830086A0 *v)
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  
-  *(unsigned __int64 *)(param_1 + 0x20) = param_5;
-  fn_83008488();
-  *(unsigned int *)(param_1 + 0x1c) = param_3;
-  *(unsigned int *)(param_1 + 0x18) = 0;
-  if ((param_4 & 0xffffffff) != 0) {
-    lVar1 = fn_82F64CE0(param_4);
-    lVar1 = (lVar1 + 1U & 0x7fffffff) << 1;
-    uVar2 = fn_82FA5060(lbl_831BC768,lVar1);
-    *(int *)(param_1 + 0x18) = (int)uVar2;
-    if ((uVar2 & 0xffffffff) != 0) {
-      fn_82A1DDC0(uVar2,param_4,lVar1);
+    v->data = 0;
+    {
+        unsigned char *type = &v->kind.type;
+        *type = 2;
     }
-  }
-  *(unsigned int *)(param_1 + 4) = param_2;
-  *(unsigned int *)(param_1 + 0xc) = 0;
-  *(unsigned int *)(param_1 + 8) = 0xffffffff;
-  *(unsigned int *)(param_1 + 0x10) = 0;
-  *(unsigned char *)(param_1 + 0x14) = 2;
-  *(unsigned int *)(param_1 + 0x14) = *(unsigned int *)(param_1 + 0x14) | 0x1000000;
-  return;
+    v->kind.bits |= 0x1000000;
 }
 
+void fn_830086A0(Obj_830086A0 *self, int id, int context, const unsigned short *name, __int64 stamp)
+{
+    unsigned int size;
+    unsigned short *copy;
+
+    self->stamp = stamp;
+    fn_83008488(self);
+    self->context = context;
+    self->name = 0;
+    if (name != 0) {
+        size = (fn_82F64CE0(name) + 1) * 2;
+        copy = (unsigned short *)fn_82FA5060(lbl_831BC768, size);
+        self->name = copy;
+        if (copy != 0) {
+            fn_82A1DDC0(copy, name, size);
+        }
+    }
+    self->value.id = id;
+    self->value.count = 0;
+    self->value.index = -1;
+    InitValue_830086A0(&self->value);
+}

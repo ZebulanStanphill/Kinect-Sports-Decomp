@@ -1,79 +1,74 @@
-extern int fn_82A1DDC0();
-extern int fn_82FA5060();
-extern int fn_82FA5190();
+typedef struct Rest_83026B40 {
+    unsigned int c;
+    unsigned int d;
+    unsigned int e;
+} Rest_83026B40;
+
+typedef struct Elem_83026B40 {
+    unsigned int a;
+    unsigned int key;
+    Rest_83026B40 rest;
+} Elem_83026B40;
+
+typedef struct Container_83026B40 {
+    unsigned int pad0[4];
+    unsigned short count;
+    unsigned short pad12;
+    Elem_83026B40 *data;
+} Container_83026B40;
+
+extern void fn_82A1DDC0(void *dst, void *src, unsigned int size);
+extern void *fn_82FA5060(unsigned int heap, unsigned int size);
+extern void fn_82FA5190(unsigned int heap, void *p);
 extern unsigned int lbl_831BC770;
 
-
-void fn_83026B40(unsigned __int64 param_1,int param_2,int param_3,unsigned int param_4,int param_5)
-
+void fn_83026B40(void *owner, Container_83026B40 *src, Container_83026B40 *dst, unsigned int lo,
+                 unsigned int len)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int *puVar6;
-  unsigned int *puVar7;
-  unsigned __int64 uVar8;
-  unsigned int *puVar9;
-  unsigned __int64 uVar10;
-  
-  if (*(int *)(param_2 + 0x14) != 0) {
-    uVar8 = (unsigned __int64)*(unsigned short *)(param_2 + 0x10);
-    uVar10 = 0;
-    if (uVar8 != 0) {
-      puVar6 = (unsigned int *)(*(int *)(param_2 + 0x14) + 4);
-      do {
-        if ((param_4 <= *puVar6) && (*puVar6 < param_4 + param_5)) {
-          uVar10 = uVar10 + 1 & 0xffff;
-        }
-        puVar6 = puVar6 + 5;
-        uVar8 = uVar8 - 1;
-      } while (uVar8 != 0);
-    }
-    if (uVar10 != 0) {
-      iVar2 = fn_82FA5060(lbl_831BC770,(*(unsigned short *)(param_3 + 0x10) + uVar10) * 0x14);
-      iVar5 = *(int *)(param_3 + 0x14);
-      if (iVar2 == 0) {
-        if (iVar5 != 0) {
-          fn_82FA5190(lbl_831BC770);
-        }
-        *(unsigned int *)(param_3 + 0x14) = 0;
-        *(unsigned short *)(param_3 + 0x10) = 0;
-      }
-      else {
-        if (iVar5 != 0) {
-          fn_82A1DDC0(iVar2,iVar5,(unsigned __int64)*(unsigned short *)(param_3 + 0x10) * 0x14);
-        }
-        uVar4 = 0;
-        puVar9 = *(unsigned int **)(param_2 + 0x14);
-        iVar5 = (unsigned int)*(unsigned short *)(param_3 + 0x10) * 0x14 + iVar2;
-        if (*(short *)(param_2 + 0x10) != 0) {
-          puVar7 = (unsigned int *)(iVar5 + 8);
-          puVar3 = (unsigned int *)(iVar5 + -0x14);
-          do {
-            if ((param_4 <= (unsigned int)puVar9[1]) && ((unsigned int)puVar9[1] < param_4 + param_5)) {
-              uVar1 = *puVar9;
-              puVar7[-1] = 0;
-              puVar3 = puVar3 + 5;
-              *puVar3 = uVar1;
-              *puVar7 = puVar9[2];
-              puVar7[1] = puVar9[3];
-              puVar7[2] = puVar9[4];
-              puVar7 = puVar7 + 5;
-            }
-            uVar4 = uVar4 + 1;
-            puVar9 = puVar9 + 5;
-          } while (uVar4 < *(unsigned short *)(param_2 + 0x10));
-        }
-        if (*(int *)(param_3 + 0x14) != 0) {
-          fn_82FA5190(lbl_831BC770);
-        }
-        *(int *)(param_3 + 0x14) = iVar2;
-        *(short *)(param_3 + 0x10) = *(short *)(param_3 + 0x10) + (short)uVar10;
-      }
-    }
-  }
-  return;
-}
+    Elem_83026B40 *s;
+    Elem_83026B40 *d;
+    Elem_83026B40 *newp;
+    unsigned short n;
+    unsigned int i;
 
+    if (src->data != 0) {
+        n = 0;
+        s = src->data;
+        for (i = 0; i < src->count; i++) {
+            if (s->key >= lo && s->key < lo + len) {
+                n++;
+            }
+            s++;
+        }
+        if (n != 0) {
+            newp = (Elem_83026B40 *)fn_82FA5060(lbl_831BC770, (dst->count + n) * 20);
+            if (newp != 0) {
+                if (dst->data != 0) {
+                    fn_82A1DDC0(newp, dst->data, dst->count * 20);
+                }
+                s = src->data;
+                d = newp + dst->count;
+                for (i = 0; i < src->count; i++) {
+                    if (s->key >= lo && s->key < lo + len) {
+                        d->a = s->a;
+                        d->key = 0;
+                        d->rest = s->rest;
+                        d++;
+                    }
+                    s++;
+                }
+                if (dst->data != 0) {
+                    fn_82FA5190(lbl_831BC770, dst->data);
+                }
+                dst->data = newp;
+                dst->count = dst->count + n;
+            } else {
+                if (dst->data != 0) {
+                    fn_82FA5190(lbl_831BC770, dst->data);
+                }
+                dst->data = 0;
+                dst->count = 0;
+            }
+        }
+    }
+}

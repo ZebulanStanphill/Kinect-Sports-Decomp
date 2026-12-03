@@ -1,95 +1,83 @@
-#define true 1
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82F6E8D4();
-extern int fn_82FFBD98();
-extern int fn_8302B530();
-extern int fn_8302B540();
-extern int fn_8302B550();
-extern int fn_8302B618();
-extern unsigned int register0x0000000c;
-extern unsigned int stack0x00000000;
+typedef struct Item_82FFCC78 {
+    int f0;
+    unsigned int id;            /* 0x04 */
+    struct Item_82FFCC78 *next; /* 0x08 */
+    char padC[0x4c - 0xc];
+    int refs; /* 0x4c */
+} Item_82FFCC78;
 
+typedef struct Table_82FFCC78 {
+    Item_82FFCC78 *buckets[0x1f];
+    unsigned int count; /* 0x7c */
+} Table_82FFCC78;
 
-void fn_82FFCC78(__int64 param_1)
+typedef struct Iter_82FFCC78 {
+    Item_82FFCC78 **buckets;
+    unsigned int bucket;
+    Item_82FFCC78 *node;
+} Iter_82FFCC78;
 
+typedef struct Self_82FFCC78 {
+    char pad0[0x39c];
+    char items[1]; /* 0x39c */
+} Self_82FFCC78;
+
+extern void *_alloca(unsigned int size);
+extern void fn_8302B530(void);
+extern void fn_8302B540(void);
+extern Table_82FFCC78 *fn_8302B550(void *items);
+extern Item_82FFCC78 *fn_8302B618(void *items, unsigned int id);
+extern void fn_82FFBD98(Item_82FFCC78 *item, int flag);
+
+static __forceinline void Skip(Iter_82FFCC78 *it)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  int *piVar4;
-  __int64 lVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  __int64 lVar9;
-  
-  puVar2 = (unsigned int *)(ZEXT48(&stack0x00000000) - 0x80);
-  *puVar2 = register0x0000000c;
-  uVar8 = 0;
-  lVar9 = 0;
-  fn_8302B530();
-  param_1 = param_1 + 0x39c;
-  iVar3 = fn_8302B550(param_1);
-  if (*(unsigned int *)(iVar3 + 0x7c) != 0) {
-    uVar7 = ((unsigned __int64)*(unsigned int *)(iVar3 + 0x7c) & 0x3fffffff) * -4 & 0xfffffff0;
-    piVar4 = (int *)fn_82F6E8D4();
-    iVar3 = *piVar4;
-    uVar6 = 0;
-    lVar5 = (ZEXT48(&stack0x00000000) - 0x80) + uVar7;
-    *(unsigned int *)lVar5 = *puVar2;
-    lVar9 = lVar5 + 0x50;
-    do {
-      if (iVar3 != 0) {
-        lVar5 = lVar5 + 0x4c;
-        do {
-          do {
-            if (*(int *)(iVar3 + 0x4c) != 0) {
-              uVar8 = uVar8 + 1;
-              lVar5 = lVar5 + 4;
-              *(unsigned int *)lVar5 = *(unsigned int *)(iVar3 + 4);
-            }
-            iVar3 = *(int *)(iVar3 + 8);
-          } while (iVar3 != 0);
-          do {
-            uVar6 = uVar6 + 1;
-            if (0x1e < uVar6) {
-              if (iVar3 == 0) goto LAB_82ffcd54;
-              break;
-            }
-            iVar3 = piVar4[uVar6];
-          } while (iVar3 == 0);
-        } while( true );
-      }
-      uVar6 = uVar6 + 1;
-      if (0x1e < uVar6) break;
-      iVar3 = piVar4[uVar6];
-    } while( true );
-  }
-LAB_82ffcd54:
-  fn_8302B540();
-  if (0 < (int)uVar8) {
-    lVar9 = ((unsigned __int64)uVar8 & 0x3fffffff) * 4 + lVar9;
-    do {
-      lVar9 = lVar9 + -4;
-      uVar1 = *(unsigned int *)lVar9;
-      uVar8 = uVar8 - 1;
-      fn_8302B530();
-      iVar3 = fn_8302B618(param_1,uVar1);
-      if ((iVar3 == 0) || (*(int *)(iVar3 + 0x4c) == 0)) {
-        fn_8302B540();
-      }
-      else {
-        fn_8302B540();
-        iVar3 = fn_8302B618(param_1,uVar1);
-        if (iVar3 != 0) {
-          if (*(int *)(iVar3 + 0x4c) != 0) {
-            *(int *)(iVar3 + 0x4c) = *(int *)(iVar3 + 0x4c) + -1;
-          }
-          fn_82FFBD98(iVar3,1);
-        }
-      }
-    } while (0 < (int)uVar8);
-  }
-  return;
+    while (it->node == 0) {
+        if (++it->bucket >= 0x1f)
+            break;
+        it->node = it->buckets[it->bucket];
+    }
 }
 
+void fn_82FFCC78(Self_82FFCC78 *self)
+{
+    int count = 0;
+    unsigned int *ids = 0;
+    Table_82FFCC78 *table;
+
+    fn_8302B530();
+    table = fn_8302B550(self->items);
+    if (table->count != 0) {
+        Iter_82FFCC78 it;
+        ids = (unsigned int *)_alloca(table->count * 4);
+        it.buckets = table->buckets;
+        it.bucket = 0;
+        it.node = table->buckets[0];
+        Skip(&it);
+        while (it.node != 0) {
+            if (it.node->refs != 0) {
+                ids[count++] = it.node->id;
+            }
+            it.node = it.node->next;
+            Skip(&it);
+        }
+    }
+    fn_8302B540();
+    while (count > 0) {
+        unsigned int id = ids[--count];
+        Item_82FFCC78 *item;
+        fn_8302B530();
+        item = fn_8302B618(self->items, id);
+        if (item != 0 && item->refs != 0) {
+            fn_8302B540();
+            item = fn_8302B618(self->items, id);
+            if (item != 0) {
+                if (item->refs != 0) {
+                    item->refs--;
+                }
+                fn_82FFBD98(item, 1);
+            }
+        } else {
+            fn_8302B540();
+        }
+    }
+}

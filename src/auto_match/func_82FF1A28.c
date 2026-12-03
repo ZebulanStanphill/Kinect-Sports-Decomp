@@ -1,30 +1,47 @@
-extern int fn_82FF0250();
-extern int fn_82FF2248();
-extern int fn_82FF22B8();
-extern int fn_82FF2510();
+typedef struct Key_82FF1A28 {
+    int id;
+    unsigned int kind;
+} Key_82FF1A28;
 
+typedef struct Gain_82FF1A28 {
+    Key_82FF1A28 key;
+    float factor;
+} Gain_82FF1A28;
 
-__int64 fn_82FF1A28(int param_1,unsigned __int64 *param_2,unsigned int param_3)
+typedef struct Gains_82FF1A28 {
+    Gain_82FF1A28 *first;
+    Gain_82FF1A28 *last;
+} Gains_82FF1A28;
 
+typedef struct Iter_82FF1A28 {
+    Gain_82FF1A28 *ptr;
+} Iter_82FF1A28;
+
+typedef struct Voice_82FF1A28 {
+    char pad0[0x1c];
+    Gains_82FF1A28 gains; /* 0x1c */
+} Voice_82FF1A28;
+
+extern void fn_82FF0250(Voice_82FF1A28 *self);
+extern void fn_82FF2248(Iter_82FF1A28 *out, Gains_82FF1A28 *gains, Key_82FF1A28 key);
+extern Iter_82FF1A28 *fn_82FF22B8(Iter_82FF1A28 *out, Gains_82FF1A28 *gains, Iter_82FF1A28 *where);
+extern float *fn_82FF2510(Gains_82FF1A28 *gains, Key_82FF1A28 key, float factor);
+
+int fn_82FF1A28(Voice_82FF1A28 *self, Key_82FF1A28 *key, unsigned char factor)
 {
-  int iVar1;
-  __int64 lVar2;
-  int aiStack_30 [2];
-  __int64 alStack_28;
-  
-  if ((param_3 & 0xff) == 0xff) {
-    fn_82FF2248(aiStack_30,param_1 + 0x1c,*param_2);
-    if (aiStack_30[0] != *(int *)(param_1 + 0x20)) {
-      fn_82FF22B8(&alStack_28,param_1 + 0x1c,aiStack_30);
-    }
-    lVar2 = 1;
-  }
-  else {
-    alStack_28 = (__int64)(int)(param_3 & 0xff);
-    iVar1 = fn_82FF2510((double)alStack_28,param_1 + 0x1c,*param_2);
-    lVar2 = (unsigned __int64)(iVar1 == 0) + 1;
-  }
-  fn_82FF0250(param_1);
-  return lVar2;
-}
+    int result;
 
+    if (factor != 0xff) {
+        result = (fn_82FF2510(&self->gains, *key, (float)factor) == 0) + 1;
+    } else {
+        Iter_82FF1A28 it;
+        Iter_82FF1A28 next;
+        fn_82FF2248(&it, &self->gains, *key);
+        if (it.ptr != self->gains.last) {
+            fn_82FF22B8(&next, &self->gains, &it);
+        }
+        result = 1;
+    }
+    fn_82FF0250(self);
+    return result;
+}

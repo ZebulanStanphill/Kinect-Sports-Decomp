@@ -1,39 +1,35 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int iStack00000020;
-extern unsigned int uStack00000024;
+typedef struct {
+    unsigned int a;
+    unsigned int b;
+} Key_82FF2248;
 
+typedef struct {
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+} Elem_82FF2248;
 
-void fn_82FF2248(int *param_1,int *param_2,unsigned __int64 param_3)
+typedef struct {
+    Elem_82FF2248 *first;
+    Elem_82FF2248 *last;
+} Range_82FF2248;
 
+typedef struct {
+    Elem_82FF2248 *ptr;
+} Iter_82FF2248;
+
+static __forceinline unsigned char match_82FF2248(Elem_82FF2248 *p, Key_82FF2248 *k)
 {
-  int *piVar1;
-  int *piVar2;
-  bool bVar3;
-  int iStack00000020;
-  unsigned int uStack00000024;
-  
-  piVar1 = (int *)*param_2;
-  piVar2 = (int *)param_2[1];
-  *param_1 = (int)piVar1;
-  if (piVar1 == piVar2) {
-    return;
-  }
-  uStack00000024 = (unsigned int)param_3;
-  iStack00000020 = (int)((unsigned __int64)param_3 >> 0x20);
-  while( true ) {
-    piVar1 = (int *)*param_1;
-    if ((*piVar1 != iStack00000020) ||
-       (bVar3 = true, ((piVar1[1] ^ uStack00000024) & 0x80000000) != 0)) {
-      bVar3 = false;
-    }
-    if (bVar3) break;
-    *param_1 = (int)(piVar1 + 3);
-    if (piVar1 + 3 == piVar2) {
-      return;
-    }
-  }
-  return;
+    return p->a == k->a && ((p->b ^ k->b) & 0x80000000) == 0;
 }
 
+void fn_82FF2248(Iter_82FF2248 *out, Range_82FF2248 *r, Key_82FF2248 k)
+{
+    Elem_82FF2248 *first = r->first;
+    Elem_82FF2248 *last = r->last;
+    for (out->ptr = first; out->ptr != last; ++out->ptr) {
+        if (match_82FF2248(out->ptr, &k)) {
+            return;
+        }
+    }
+}

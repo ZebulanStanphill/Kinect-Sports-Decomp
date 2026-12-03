@@ -1,46 +1,55 @@
-extern unsigned int fStack_3c;
-extern unsigned int fStack_40;
-extern int fn_82A1E7D8();
-extern int SetEvent();
-extern int fn_82FF5200();
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef struct Msg_82FF4AE8 {
+    int user;         /* 0x00 */
+    int id;           /* 0x04 */
+    unsigned int key; /* 0x08 */
+    int type;         /* 0x0c */
+    float x;          /* 0x10 */
+    float y;          /* 0x14 */
+} Msg_82FF4AE8;
 
+typedef struct Entry_82FF4AE8 {
+    int pad0[2];
+    int type; /* 0x08 */
+    int id;   /* 0x0c */
+    int pad10[4];
+    void (*callback)(int event, Msg_82FF4AE8 *msg); /* 0x20 */
+    int user;                                       /* 0x24 */
+    unsigned int flags;                             /* 0x28 */
+} Entry_82FF4AE8;
 
-void fn_82FF4AE8(double param_1,double param_2,int param_3,unsigned __int64 param_4)
+typedef struct Table_82FF4AE8 {
+    int handle;
+    void *buckets[0x1f];
+} Table_82FF4AE8;
 
+typedef struct Obj_82FF4AE8 {
+    int f0;
+    Table_82FF4AE8 table; /* 0x04 */
+    char pad84[0x88 - 0x84];
+    char cs[0x1c]; /* 0x88 */
+    void *event;   /* 0xa4 */
+} Obj_82FF4AE8;
+
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern void fn_82A1E7D8(void *event);
+extern void SetEvent(void *event);
+extern Entry_82FF4AE8 *fn_82FF5200(Table_82FF4AE8 *table, unsigned int key);
+
+void fn_82FF4AE8(Obj_82FF4AE8 *o, unsigned int key, float x, float y)
 {
-  int (**pcVar1)();
-  int iVar2;
-  int iVar3;
-  struct { unsigned int first; unsigned int second; } stack_pair_50;
+    Entry_82FF4AE8 *e;
 
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  float fStack_40;
-  float fStack_3c;
-  
-  iVar3 = param_3 + 0x88;
-  RtlEnterCriticalSection(iVar3);
-  iVar2 = fn_82FF5200(param_3 + 4,param_4);
-  if ((iVar2 == 0) || ((*(unsigned int *)(iVar2 + 0x28) & 8) == 0)) {
-    RtlLeaveCriticalSection(iVar3);
-  }
-  else {
-    stack_pair_50.first = *(unsigned int *)(iVar2 + 0x24);
-    fStack_40 = (float)param_1;
-    stack_pair_50.second = *(unsigned int *)(iVar2 + 0xc);
-    fStack_3c = (float)param_2;
-    uStack_44 = *(unsigned int *)(iVar2 + 8);
-    uStack_48 = (unsigned int)param_4;
-    pcVar1 = *(int (***)())(iVar2 + 0x20);
-    fn_82A1E7D8(*(unsigned int *)(param_3 + 0xa4));
-    RtlLeaveCriticalSection(iVar3);
-    (*pcVar1)(8,&stack_pair_50.first);
-    SetEvent(*(unsigned int *)(param_3 + 0xa4));
-  }
-  return;
+    RtlEnterCriticalSection(o->cs);
+    e = fn_82FF5200(&o->table, key);
+    if (e != 0 && (e->flags & 8) != 0) {
+        Msg_82FF4AE8 msg = {e->user, e->id, key, e->type, x, y};
+        void (*callback)(int event, Msg_82FF4AE8 *msg) = e->callback;
+        fn_82A1E7D8(o->event);
+        RtlLeaveCriticalSection(o->cs);
+        callback(8, &msg);
+        SetEvent(o->event);
+        return;
+    }
+    RtlLeaveCriticalSection(o->cs);
 }
-

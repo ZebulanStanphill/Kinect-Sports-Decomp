@@ -1,79 +1,89 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82FEC058();
-extern int fn_82FEC0E0();
-extern int fn_82FEC400();
-extern int fn_82FEC570();
-extern unsigned int lbl_832645A8;
+typedef struct Slot_83009970 {
+    int id;
+    int b;
+    int c;
+} Slot_83009970;
 
+typedef struct Slots_83009970 {
+    int hdr[3];
+    Slot_83009970 e[4];
+} Slots_83009970;
 
-void fn_83009970(int param_1,int *param_2)
+typedef struct Msg_83009970 {
+    int type;
+    int pad4;
+    unsigned char flag;
+    unsigned char pad9[7];
+    float value;
+} Msg_83009970;
 
+struct Obj_83009970;
+
+typedef struct Vt_83009970 {
+    void *slots[13];
+    void (*handle)(struct Obj_83009970 *self, Msg_83009970 *m);
+} Vt_83009970;
+
+typedef struct Obj_83009970 {
+    Vt_83009970 *vt;
+} Obj_83009970;
+
+typedef struct Listener_83009970 {
+    int key;
+    Obj_83009970 *obj;
+} Listener_83009970;
+
+typedef struct Owner_83009970 {
+    int pad0[3];
+    int handle; /* 0x0c */
+    int pad10[6];
+    Slots_83009970 *slots; /* 0x28 */
+    int pad2c[7];
+    Listener_83009970 *begin; /* 0x48 */
+    Listener_83009970 *end;   /* 0x4c */
+} Owner_83009970;
+
+extern void fn_82FEC058(float v);
+extern void fn_82FEC0E0(float v);
+extern void fn_82FEC400(int h, float v);
+extern void fn_82FEC570(int h, float v);
+extern Owner_83009970 *lbl_832645A8;
+
+static __forceinline unsigned char hasActive_83009970(Owner_83009970 *o)
 {
-  bool bVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  
-  *(unsigned char *)(param_2 + 2) = 1;
-  if (*param_2 == 0) {
-    iVar4 = *(int *)(param_1 + 0x28);
-    if (iVar4 != 0) {
-      uVar3 = 0;
-      iVar2 = iVar4;
-      do {
-        if (*(int *)(iVar2 + 0xc) != -1) {
-          bVar1 = true;
-          goto LAB_830099cc;
+    unsigned int i;
+    if (o->slots != 0) {
+        for (i = 0; i < 4; i++) {
+            if (o->slots->e[i].id != -1) {
+                return 1;
+            }
         }
-        uVar3 = uVar3 + 0xc;
-        iVar2 = uVar3 + iVar4;
-      } while (uVar3 < 0x30);
     }
-    bVar1 = false;
-LAB_830099cc:
-    if (bVar1) {
-      if (param_1 == lbl_832645A8) {
-        fn_82FEC058();
-        return;
-      }
-      fn_82FEC400((double)(float)param_2[4],*(unsigned int *)(param_1 + 0xc));
-      return;
-    }
-  }
-  if (*param_2 == 1) {
-    iVar4 = *(int *)(param_1 + 0x28);
-    if (iVar4 != 0) {
-      uVar3 = 0;
-      iVar2 = iVar4;
-      do {
-        if (*(int *)(iVar2 + 0xc) != -1) {
-          bVar1 = true;
-          goto LAB_83009a4c;
-        }
-        uVar3 = uVar3 + 0xc;
-        iVar2 = uVar3 + iVar4;
-      } while (uVar3 < 0x30);
-    }
-    bVar1 = false;
-LAB_83009a4c:
-    if (bVar1) {
-      if (param_1 == lbl_832645A8) {
-        fn_82FEC0E0();
-        return;
-      }
-      fn_82FEC570((double)(float)param_2[4],*(unsigned int *)(param_1 + 0xc));
-      return;
-    }
-  }
-  iVar4 = *(int *)(param_1 + 0x48);
-  if (iVar4 != *(int *)(param_1 + 0x4c)) {
-    do {
-      (**(int (***)())(**(int **)(iVar4 + 4) + 0x34))(*(int **)(iVar4 + 4),param_2);
-      iVar4 = iVar4 + 8;
-    } while (iVar4 != *(int *)(param_1 + 0x4c));
-  }
-  return;
+    return 0;
 }
 
+void fn_83009970(Owner_83009970 *o, Msg_83009970 *m)
+{
+    Listener_83009970 *it;
+
+    m->flag = 1;
+    if (m->type == 0 && hasActive_83009970(o)) {
+        if (o == lbl_832645A8) {
+            fn_82FEC058(m->value);
+            return;
+        }
+        fn_82FEC400(o->handle, m->value);
+        return;
+    }
+    if (m->type == 1 && hasActive_83009970(o)) {
+        if (o == lbl_832645A8) {
+            fn_82FEC0E0(m->value);
+            return;
+        }
+        fn_82FEC570(o->handle, m->value);
+        return;
+    }
+    for (it = o->begin; it != o->end; it++) {
+        it->obj->vt->handle(it->obj, m);
+    }
+}

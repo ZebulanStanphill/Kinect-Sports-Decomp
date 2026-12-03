@@ -1,24 +1,22 @@
-extern int fn_826914C0();
-extern int fn_82F691F0();
+void *memset(void *dst, int value, unsigned int size);
 
+typedef struct Buffer_82693008 {
+    void *data;
+    int refs;
+} Buffer_82693008;
 
-unsigned __int64 fn_82693008(int *param_1,unsigned __int64 param_2)
+extern void *fn_826914C0(void *heap, unsigned int size, unsigned int align);
 
+int fn_82693008(Buffer_82693008 *buf, void *heap)
 {
-  unsigned __int64 uVar1;
-  
-  if (*param_1 == 0) {
-    uVar1 = fn_826914C0(param_2,0x400,0x400);
-    *param_1 = (int)uVar1;
-    if ((uVar1 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82F691F0(uVar1,0,0x400);
+    if (buf->data == 0) {
+        void *data = fn_826914C0(heap, 0x400, 0x400);
+        buf->data = data;
+        if (data == 0) {
+            return 0;
+        }
+        memset(data, 0, 0x400);
     }
-  }
-  else {
-    uVar1 = 1;
-    param_1[1] = param_1[1] + 1;
-  }
-  return uVar1;
+    buf->refs++;
+    return 1;
 }
-

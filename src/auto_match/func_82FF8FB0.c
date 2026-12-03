@@ -1,36 +1,29 @@
-extern int fn_82A1E0C0();
-extern int fn_82A1E2C0();
-extern int fn_82A1E338();
-extern int fn_82A1E508();
-extern int fn_82A1E658();
+typedef struct {
+    int priority;           /* 0x00 */
+    int processor;          /* 0x04 */
+    unsigned int stackSize; /* 0x08 */
+} ThreadDesc_82FF8FB0;
 
+extern void *fn_82A1E0C0(void *attributes, unsigned int stackSize, void *start, void *param,
+                         unsigned int flags, unsigned int *threadId);
+extern unsigned int fn_82A1E508(void *thread, int processor);
+extern int fn_82A1E338(void *thread, int priority);
+extern unsigned int fn_82A1E2C0(void *thread);
+extern int fn_82A1E658(void *handle);
 
-void fn_82FF8FB0(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned int *param_4)
-
+void fn_82FF8FB0(void *start, void *param, ThreadDesc_82FF8FB0 *desc, void **out)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  
-  uVar1 = fn_82A1E0C0(0,param_3[2],param_1,param_2,4,0);
-  *param_4 = (int)uVar1;
-  if ((uVar1 & 0xffffffff) != 0) {
-    iVar2 = fn_82A1E508(uVar1,param_3[1]);
-    uVar3 = *param_4;
-    if (iVar2 != -1) {
-      iVar2 = fn_82A1E338(uVar3,*param_3);
-      uVar3 = *param_4;
-      if (iVar2 != 0) {
-        iVar2 = fn_82A1E2C0(uVar3);
-        if (iVar2 != -1) {
-          return;
+    *out = fn_82A1E0C0(0, desc->stackSize, start, param, 4, 0);
+    if (*out != 0) {
+        if (fn_82A1E508(*out, desc->processor) == (unsigned int)-1) {
+            fn_82A1E658(*out);
+        } else if (fn_82A1E338(*out, desc->priority) == 0) {
+            fn_82A1E658(*out);
+        } else if (fn_82A1E2C0(*out) == (unsigned int)-1) {
+            fn_82A1E658(*out);
+        } else {
+            return;
         }
-        uVar3 = *param_4;
-      }
     }
-    fn_82A1E658(uVar3);
-  }
-  *param_4 = 0;
-  return;
+    *out = 0;
 }
-

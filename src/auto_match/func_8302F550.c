@@ -1,30 +1,41 @@
-#define true 1
+typedef struct Val {
+    int a;
+    int b;
+    unsigned char hi : 5;
+    unsigned char lo : 3;
+    unsigned char pad[3];
+} Val;
 
+typedef struct Node {
+    struct Node *next;
+    unsigned int key;
+    Val val;
+} Node;
 
-void fn_8302F550(int param_1,int param_2,unsigned int *param_3)
+typedef struct Owner {
+    char pad[0xe4];
+    Node *head;
+} Owner;
 
+static Val *Owner_find(Owner *o, unsigned int key)
 {
-  unsigned int *puVar1;
-  
-  puVar1 = *(unsigned int **)(param_1 + 0xe4);
-  do {
-    if (puVar1 == (unsigned int *)0x0) {
-code_r0x8302f574:
-      param_3[1] = 0;
-      *param_3 = 0;
-      *(unsigned char *)(param_3 + 2) = *(unsigned char *)(param_3 + 2) & 7;
-      return;
+    Node *n;
+    for (n = o->head; n != 0; n = n->next) {
+        if (n->key == key) {
+            return &n->val;
+        }
     }
-    if (puVar1[1] == param_2) {
-      if (puVar1 + 2 != (unsigned int *)0x0) {
-        *param_3 = puVar1[2];
-        param_3[1] = puVar1[3];
-        param_3[2] = puVar1[4];
-        return;
-      }
-      goto code_r0x8302f574;
-    }
-    puVar1 = (unsigned int *)*puVar1;
-  } while( true );
+    return 0;
 }
 
+void fn_8302F550(Owner *o, unsigned int key, Val *out)
+{
+    Val *v = Owner_find(o, key);
+    if (v != 0) {
+        *out = *v;
+    } else {
+        out->b = 0;
+        out->a = 0;
+        out->hi = 0;
+    }
+}

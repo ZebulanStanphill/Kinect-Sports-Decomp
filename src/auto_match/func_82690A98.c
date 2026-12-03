@@ -1,54 +1,60 @@
-void fn_82690A98(unsigned int *param_1,unsigned int *param_2)
+typedef struct Node_82690A98 Node_82690A98;
 
+struct Node_82690A98 {
+    Node_82690A98 *prev; /* 0x00 */
+    Node_82690A98 *next; /* 0x04 */
+    unsigned char pad8[0x4];
+    unsigned short size; /* 0x0c */
+    unsigned char padE[0x2];
+    unsigned int largeSize; /* 0x10 */
+};
+
+typedef struct ListBin_82690A98 {
+    unsigned int mask;        /* 0x00 */
+    Node_82690A98 *roots[32]; /* 0x04 */
+} ListBin_82690A98;
+
+typedef struct Heap_82690A98 {
+    ListBin_82690A98 small;   /* 0x000 */
+    ListBin_82690A98 medium;  /* 0x084 */
+    unsigned char tree[0x84]; /* 0x108 */
+    unsigned int total;       /* 0x18c */
+} Heap_82690A98;
+
+extern void fn_826905F8(void *tree, Node_82690A98 *node);
+
+static __forceinline void PullNode_82690A98(ListBin_82690A98 *self, unsigned int index, Node_82690A98 *node)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  
-  uVar5 = (unsigned __int64)*(unsigned short *)(param_2 + 3);
-  if (0x20 < uVar5) {
-    uVar5 = (unsigned __int64)param_2[4];
-  }
-  iVar3 = (int)uVar5;
-  param_1[99] = param_1[99] - iVar3;
-  if (uVar5 < 0x21) {
-    iVar2 = (int)((uVar5 & 0x3fffffff) << 2);
-    puVar1 = *(unsigned int **)(iVar2 + (int)param_1);
-    if (param_2 == puVar1) {
-      if (puVar1 == (unsigned int *)puVar1[1]) {
-        *(unsigned int *)(iVar2 + (int)param_1) = 0;
-        *param_1 = *param_1 & ~(1 << (iVar3 - 1U & 0x3f));
+    Node_82690A98 *root = self->roots[index];
+
+    if (node != root) {
+        node->prev->next = node->next;
+        node->next->prev = node->prev;
         return;
-      }
-      *(unsigned int **)(iVar2 + (int)param_1) = (unsigned int *)puVar1[1];
     }
-  }
-  else {
-    if (0x40 < uVar5) {
-      fn_826905F8(param_1 + 0x42);
-      return;
+    if (root != root->next) {
+        self->roots[index] = root->next;
+        node->prev->next = node->next;
+        node->next->prev = node->prev;
+        return;
     }
-    param_1 = param_1 + 0x21;
-    iVar2 = (int)((uVar5 - 0x20 & 0x3fffffff) << 2);
-    puVar1 = *(unsigned int **)(iVar2 + (int)param_1);
-    if (param_2 != puVar1) {
-      *(unsigned int *)(*param_2 + 4) = param_2[1];
-      *(unsigned int *)param_2[1] = *param_2;
-      return;
+    self->roots[index] = 0;
+    self->mask &= ~(1u << index);
+}
+
+void fn_82690A98(Heap_82690A98 *heap, Node_82690A98 *node)
+{
+    unsigned int size = node->size;
+
+    if (size >= 0x21) {
+        size = node->largeSize;
     }
-    if (puVar1 == (unsigned int *)puVar1[1]) {
-      *(unsigned int *)(iVar2 + (int)param_1) = 0;
-      uVar4 = *param_1 & ~(1 << (iVar3 - 0x21U & 0x3f));
-      goto LAB_82690b8c;
+    heap->total -= size;
+    if (size <= 0x20) {
+        PullNode_82690A98(&heap->small, size - 1, node);
+    } else if (size <= 0x40) {
+        PullNode_82690A98(&heap->medium, size - 0x21, node);
+    } else {
+        fn_826905F8(heap->tree, node);
     }
-    *(unsigned int **)(iVar2 + (int)param_1) = (unsigned int *)puVar1[1];
-  }
-  *(unsigned int *)(*param_2 + 4) = param_2[1];
-  param_1 = (unsigned int *)param_2[1];
-  uVar4 = *param_2;
-LAB_82690b8c:
-  *param_1 = uVar4;
-  return;
 }
