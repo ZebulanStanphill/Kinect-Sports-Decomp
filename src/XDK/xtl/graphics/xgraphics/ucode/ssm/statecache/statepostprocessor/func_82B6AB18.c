@@ -1,53 +1,60 @@
-extern unsigned int fn_82625420;
-extern unsigned int fn_82B6A388;
-extern unsigned int fn_82B6A390;
-extern unsigned int fn_82B6A3E8;
-extern unsigned int fn_82B6A5A8;
-extern unsigned int fn_82B6A768;
+typedef void *(*AllocFn_82B6AB18)(void *ctx, unsigned int size);
+typedef void (*FreeFn_82B6AB18)(void *ctx, void *p);
+typedef void (*Callback_82B6AB18)(void);
 
-/* WARNING: Inlined function: __savegprlr_23 */
+typedef struct PostProcessor_82B6AB18 {
+    void *ctx;
+    AllocFn_82B6AB18 AllocateSysMem;
+    FreeFn_82B6AB18 FreeSysMem;
+    void *desc;
+    unsigned int flags;
+    Callback_82B6AB18 process;
+    Callback_82B6AB18 reset;
+} PostProcessor_82B6AB18;
 
-unsigned int *
-fn_82B6AB18(unsigned __int64 param_1,int (**param_2)(),int param_3,unsigned __int64 param_4,unsigned int param_5,
-           unsigned __int64 param_6,int param_7)
+extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char *file, int line);
+extern unsigned int fn_82B69A00(void *desc, int index);
+extern void fn_82625420(void);
+extern void fn_82B6A388(void);
+extern void fn_82B6A390(void);
+extern void fn_82B6A3E8(void);
+extern void fn_82B6A5A8(void);
+extern void fn_82B6A768(void);
 
+#define POST_ASSERT(e, line)                                                                                 \
+    if (!(e))                                                                                                \
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e,                                                       \
+                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\"           \
+                "statecache\\statepostprocessor.cpp",                                                        \
+                line)
+
+PostProcessor_82B6AB18 *fn_82B6AB18(void *ctx, AllocFn_82B6AB18 AllocateSysMem, FreeFn_82B6AB18 FreeSysMem,
+                                    void *desc, unsigned int flags, unsigned int reserved, unsigned int mode)
 {
-  unsigned int *puVar2;
-  unsigned __int64 uVar1;
-  int (**pcVar3)();
-  int (**pcVar4)();
-  
-  if (param_2 == (int (**)())0x0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d69d8,0xffffffff820d95d8,0x481);
-  }
-  if (param_3 == 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d69cc,0xffffffff820d95d8,0x481);
-  }
-  puVar2 = (unsigned int *)(*param_2)(param_1,0x1c);
-  if (puVar2 == (unsigned int *)0x0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d96b0,0xffffffff820d95d8,0x487);
-  }
-  puVar2[1] = param_2;
-  puVar2[2] = param_3;
-  puVar2[3] = (int)param_4;
-  *puVar2 = (int)param_1;
-  puVar2[4] = param_5;
-  uVar1 = fn_82B69A00(param_4,0);
-  if ((uVar1 & 0xffc) == 0) {
-    if (param_7 == 1) {
-      pcVar4 = fn_82625420;
-      pcVar3 = fn_82B6A5A8;
+    PostProcessor_82B6AB18 *pNewPostProc;
+    Callback_82B6AB18 reset;
+    Callback_82B6AB18 process;
+
+    POST_ASSERT(AllocateSysMem, 0x481);
+    POST_ASSERT(FreeSysMem, 0x481);
+    pNewPostProc = AllocateSysMem(ctx, sizeof(*pNewPostProc));
+    POST_ASSERT(pNewPostProc, 0x487);
+    pNewPostProc->AllocateSysMem = AllocateSysMem;
+    pNewPostProc->FreeSysMem = FreeSysMem;
+    pNewPostProc->desc = desc;
+    pNewPostProc->ctx = ctx;
+    pNewPostProc->flags = flags;
+    if (fn_82B69A00(desc, 0) & 0xffc) {
+        reset = fn_82B6A390;
+        process = fn_82B6A768;
+    } else if (mode == 1) {
+        reset = fn_82625420;
+        process = fn_82B6A5A8;
+    } else {
+        reset = fn_82B6A388;
+        process = fn_82B6A3E8;
     }
-    else {
-      pcVar4 = fn_82B6A388;
-      pcVar3 = fn_82B6A3E8;
-    }
-  }
-  else {
-    pcVar4 = fn_82B6A390;
-    pcVar3 = fn_82B6A768;
-  }
-  puVar2[6] = pcVar4;
-  puVar2[5] = pcVar3;
-  return puVar2;
+    pNewPostProc->reset = reset;
+    pNewPostProc->process = process;
+    return pNewPostProc;
 }

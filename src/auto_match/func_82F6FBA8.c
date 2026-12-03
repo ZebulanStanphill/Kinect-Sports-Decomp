@@ -1,35 +1,51 @@
-extern unsigned int DAT_832633fc;
-extern unsigned int fn_82F84350;
-extern unsigned int lbl_8216A9E0;
-extern unsigned int lbl_831BB900;
+typedef struct ThreadData_82F6FBA8 {
+    unsigned int id;
+    int handle;
+    int error;
+    char pad0C[8];
+    unsigned int randomSeed;
+    char pad18[0x44];
+    const void *locale;
+} ThreadData_82F6FBA8;
 
-unsigned __int64 _mtinit(void)
+typedef struct Callback_82F6FBA8 {
+    char link[8];
+    void (*callback)(void);
+} Callback_82F6FBA8;
 
+extern int lbl_831BB900;
+extern const char lbl_8216A9E0[];
+extern Callback_82F6FBA8 lbl_832633F4;
+extern void fn_82F6CB70(void);
+extern int fn_82F71B08(void);
+extern int KeTlsAlloc(void);
+extern int KeTlsSetValue(int index, void *value);
+extern void *fn_82F6E1C8(unsigned int count, unsigned int size);
+extern unsigned int fn_82A1BB18(void);
+extern void fn_82F84350(void);
+extern void fn_82A1EA08(Callback_82F6FBA8 *callback, int enable);
+extern void fn_82F6F8F8(void);
+
+int _mtinit(void)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  
-  fn_82F6CB70();
-  iVar2 = fn_82F71B08();
-  if (iVar2 != 0) {
-    uVar1 = KeTlsAlloc();
-    lbl_831BB900 = (unsigned int)uVar1;
-    if (((lbl_831BB900 != 0xffffffff) &&
-        (puVar3 = (unsigned int *)fn_82F6E1C8(1,0xc4), puVar3 != (unsigned int *)0x0)) &&
-       (iVar2 = KeTlsSetValue(uVar1,puVar3), iVar2 != 0)) {
-      puVar3[2] = 0;
-      puVar3[0x17] = &lbl_8216A9E0;
-      puVar3[5] = 1;
-      uVar4 = fn_82A1BB18();
-      *puVar3 = uVar4;
-      puVar3[1] = 0xffffffff;
-      DAT_832633fc = fn_82F84350;
-      fn_82A1EA08(0xffffffff832633f4,1);
-      return 1;
+    ThreadData_82F6FBA8 *data;
+    int index;
+
+    fn_82F6CB70();
+    if (fn_82F71B08() != 0) {
+        index = KeTlsAlloc();
+        lbl_831BB900 = index;
+        if (index != -1 && (data = fn_82F6E1C8(1, 0xc4)) != 0 && KeTlsSetValue(index, data) != 0) {
+            data->error = 0;
+            data->locale = lbl_8216A9E0;
+            data->randomSeed = 1;
+            data->id = fn_82A1BB18();
+            data->handle = -1;
+            lbl_832633F4.callback = fn_82F84350;
+            fn_82A1EA08(&lbl_832633F4, 1);
+            return 1;
+        }
     }
-  }
-  fn_82F6F8F8();
-  return 0;
+    fn_82F6F8F8();
+    return 0;
 }

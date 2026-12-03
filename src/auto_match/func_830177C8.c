@@ -1,50 +1,70 @@
-#define true 1
+typedef struct Entry_830177C8 {
+    int pad0;
+    unsigned int id;
+    char curve[0xc];
+} Entry_830177C8;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Track_830177C8 {
+    unsigned int group;
+    unsigned int id;
+    char pad08[8];
+    Entry_830177C8 *begin;
+    Entry_830177C8 *end;
+} Track_830177C8;
 
-double fn_830177C8(int param_1,int param_2,int param_3,unsigned __int64 param_4)
+typedef struct Node_830177C8 {
+    struct Node_830177C8 *next;
+    Track_830177C8 track;
+} Node_830177C8;
 
+typedef struct Mixer_830177C8 {
+    char pad0[0x61c];
+    char values[0x84];
+    Node_830177C8 *tracks;
+    char pad6A4[0x7c];
+    char lock[1];
+} Mixer_830177C8;
+
+extern void RtlEnterCriticalSection(void *lock);
+extern void RtlLeaveCriticalSection(void *lock);
+extern unsigned char fn_83017108(Mixer_830177C8 *mixer, unsigned int id, int time, float *value,
+                                 unsigned char *flags);
+extern float *fn_82FFE0F0(void *values, unsigned int id);
+extern float fn_83015B10(void *curve, float value);
+
+static __forceinline float GetStored(Mixer_830177C8 *mixer, unsigned int id)
 {
-  unsigned int *puVar1;
-  char cVar3;
-  float *pfVar2;
-  int iVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  unsigned char auStack_50 [4];
-  float afStack_4c [5];
-  
-  RtlEnterCriticalSection(param_1 + 0x720);
-  puVar1 = *(unsigned int **)(param_1 + 0x6a0);
-  dVar6 = 0.0;
-  do {
-    dVar7 = dVar6;
-    if (puVar1 == (unsigned int *)0x0) {
-__restgprlr_26:
-      RtlLeaveCriticalSection(param_1 + 0x720);
-      return dVar7;
-    }
-    if ((puVar1[1] == param_2) && (puVar1[2] == param_3)) {
-      iVar4 = puVar1[5];
-      if (iVar4 != puVar1[6]) {
-        do {
-          cVar3 = fn_83017108(param_1,*(unsigned int *)(iVar4 + 4),param_4,afStack_4c,auStack_50);
-          if (cVar3 == '\0') {
-            pfVar2 = (float *)fn_82FFE0F0(param_1 + 0x61c,*(unsigned int *)(iVar4 + 4));
-            dVar5 = dVar6;
-            if (pfVar2 != (float *)0x0) {
-              dVar5 = (double)*pfVar2;
+    float *saved = fn_82FFE0F0(mixer->values, id);
+    if (saved != 0)
+        return *saved;
+    return 0.0f;
+}
+
+float fn_830177C8(Mixer_830177C8 *mixer, unsigned int group, unsigned int id, int time)
+{
+    void *lock = mixer->lock;
+    Node_830177C8 *node;
+    float result;
+
+    RtlEnterCriticalSection(lock);
+    result = 0.0f;
+    for (node = mixer->tracks; node != 0; node = node->next) {
+        Track_830177C8 *track = &node->track;
+        if (track->group == group && track->id == id) {
+            float total = 0.0f;
+            Entry_830177C8 *entry;
+            for (entry = track->begin; entry != track->end; ++entry) {
+                float value;
+                unsigned char flags;
+                if (fn_83017108(mixer, entry->id, time, &value, &flags) == 0) {
+                    value = GetStored(mixer, entry->id);
+                }
+                total += fn_83015B10(entry->curve, value);
             }
-            afStack_4c[0] = (float)dVar5;
-          }
-          dVar5 = (double)fn_83015B10((double)afStack_4c[0],iVar4 + 8);
-          iVar4 = iVar4 + 0x14;
-          dVar7 = (double)(float)(dVar5 + dVar7);
-        } while (iVar4 != puVar1[6]);
-      }
-      goto __restgprlr_26;
+            result = total;
+            break;
+        }
     }
-    puVar1 = (unsigned int *)*puVar1;
-  } while( true );
+    RtlLeaveCriticalSection(lock);
+    return result;
 }
