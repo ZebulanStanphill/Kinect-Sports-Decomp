@@ -53833,7 +53833,7 @@
         ]
       },
       "auto_match/func_82496B28.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -54185,7 +54185,7 @@
         ]
       },
       "auto_match/func_8249A2E0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -117234,8 +117234,8 @@
           "/O1"
         ]
       },
-      "auto_match/func_82770948.c": {
-        "status": "NonMatching",
+      "auto_match/func_82770948.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -123338,8 +123338,8 @@
           "/O1"
         ]
       },
-      "auto_match/func_827B88A8.c": {
-        "status": "NonMatching",
+      "auto_match/func_827B88A8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -189167,7 +189167,7 @@
         ]
       },
       "auto_match/func_82A73898.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -189212,7 +189212,7 @@
         ]
       },
       "auto_match/func_82A74760.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -217214,7 +217214,7 @@
         ]
       },
       "auto_match/func_82C3A9E0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -217259,7 +217259,7 @@
         ]
       },
       "auto_match/func_82C3B8A8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -219592,7 +219592,7 @@
         ]
       },
       "auto_match/func_82C9D3A0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -273083,7 +273083,7 @@
         ]
       },
       "auto_match/func_82F21298.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]

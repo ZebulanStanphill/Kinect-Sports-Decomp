@@ -1,94 +1,109 @@
-typedef unsigned char bool;
-#define true 1
-extern int fn_82A6D200();
-extern int fn_82A75DF8();
-extern int fn_82C30370();
-extern int fn_82C3B5D0();
-extern int fn_82C3B788();
-extern unsigned int iStack_50;
-extern unsigned int uStack_4c;
+typedef struct Out_82C3B8A8 {
+    char pad00[0x10];
+    int value;
+    int extra;
+    int sign;
+    char pad1c[0xca - 0x1c];
+    short bias;
+} Out_82C3B8A8;
 
+typedef struct Tables_82C3B8A8 {
+    char pad00[0x18];
+    int stream;
+    short *values;
+    unsigned short *extras;
+    int limit;
+} Tables_82C3B8A8;
 
-void fn_82C3B8A8(int *param_1,int param_2)
+typedef struct State_82C3B8A8 {
+    int state;
+    int pad04[2];
+    int carry;
+} State_82C3B8A8;
 
+typedef struct Reader_82C3B8A8 {
+    Out_82C3B8A8 *out;
+    char pad004[0xe0 - 4];
+    char bits[0x138 - 0xe0];
+    short width;
+    char pad13a[0x204 - 0x13a];
+    State_82C3B8A8 st;
+} Reader_82C3B8A8;
+
+extern int fn_82A75DF8(int stream, void *bits, int *code, int *kind, int *sign);
+extern int fn_82A6D200(void *bits, int n);
+extern int fn_82C3B5D0(int *out, int zero, void *bits, Reader_82C3B8A8 *r, State_82C3B8A8 *st);
+extern int fn_82C3B788(int *out, int width, void *bits);
+extern int fn_82C30370(void *bits, int n, int *out);
+
+int fn_82C3B8A8(Reader_82C3B8A8 *r, Tables_82C3B8A8 *t)
 {
-  bool bVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  int *piVar6;
-  unsigned int *puVar7;
-  int iStack_50;
-  unsigned int uStack_4c;
-  int aiStack_48;
-  
-  iVar2 = *param_1;
-  piVar6 = param_1 + 0x38;
-  puVar7 = (unsigned int *)(param_1 + 0x81);
-  while( true ) {
-    do {
-      uVar5 = (unsigned __int64)*puVar7 - 0xf;
-    } while (3 < (uVar5 & 0xffffffff));
-    bVar1 = (int)uVar5 != 0;
-    if ((unsigned __int64)*puVar7 == 0x10 && bVar1) break;
-    if (uVar5 == 2 && bVar1) {
-      iVar4 = fn_82C3B5D0(&iStack_50,0,piVar6,param_1,puVar7);
-      if (iVar4 < 0) {
-        return;
-      }
-      *(int *)(iVar2 + 0x14) = iStack_50;
-      *puVar7 = 0x10;
-      break;
-    }
-    if (bVar1) goto LAB_82c3ba4c;
-    iVar4 = fn_82A75DF8(*(unsigned int *)(param_2 + 0x18),piVar6,&uStack_4c,&iStack_50,
-                              &aiStack_48);
-    if (iVar4 < 0) {
-      return;
-    }
-    iVar4 = fn_82A6D200(piVar6,uStack_4c);
-    if (iVar4 < 0) {
-      return;
-    }
-    if (iStack_50 != 0) {
-      if (iStack_50 == 1) {
-        *(unsigned int *)(iVar2 + 0x14) = 0;
-        uVar3 = *(unsigned int *)(param_2 + 0x24);
-        *(unsigned int *)(iVar2 + 0x18) = 0;
-        *(int *)(iVar2 + 0x10) = (int)(short)(((short)uVar3 - *(short *)(iVar2 + 0xca)) + -1);
-      }
-      else {
-        iVar4 = fn_82A6D200(piVar6,1);
-        if (-1 < iVar4) {
-          *(int *)(iVar2 + 0x10) =
-               (int)(short)(*(short *)((iStack_50 + -2) * 2 + *(int *)(param_2 + 0x1c)) +
-                           (short)param_1[0x84]);
-          param_1[0x84] = 0;
-          *(unsigned int *)(iVar2 + 0x14) =
-               (unsigned int)*(unsigned short *)((iStack_50 + -2) * 2 + *(int *)(param_2 + 0x20));
-          *(int *)(iVar2 + 0x18) = -1 - (aiStack_48 >> 0x1f);
-        }
-      }
-      return;
-    }
-    *puVar7 = 0x11;
-    *(unsigned int *)(iVar2 + 0x18) = 0;
-  }
-  iVar4 = fn_82C3B788(&iStack_50,*(unsigned short *)(param_1 + 0x4e),piVar6);
-  if (iVar4 < 0) {
-    return;
-  }
-  *(int *)(iVar2 + 0x10) = (int)(short)((short)param_1[0x84] + (short)iStack_50);
-  param_1[0x84] = 0;
-  *puVar7 = 0x12;
-LAB_82c3ba4c:
-  iVar4 = fn_82C30370(piVar6,1,&iStack_50);
-  if (iVar4 < 0) {
-    return;
-  }
-  *(int *)(iVar2 + 0x18) = iStack_50 + -1;
-  *puVar7 = 0xf;
-  return;
-}
+    Out_82C3B8A8 *out = r->out;
+    void *bits = r->bits;
+    State_82C3B8A8 *st = &r->st;
+    int hr;
+    int kind;
+    int code;
+    int sign;
 
+    for (;;) {
+        switch (st->state) {
+        case 15:
+            hr = fn_82A75DF8(t->stream, bits, &code, &kind, &sign);
+            if (hr < 0) {
+                return hr;
+            }
+            hr = fn_82A6D200(bits, code);
+            if (hr < 0) {
+                return hr;
+            }
+            if (kind != 0) {
+                if (kind == 1) {
+                    int limit;
+                    out->extra = 0;
+                    limit = t->limit;
+                    out->sign = 0;
+                    out->value = (short)(limit - out->bias - 1);
+                } else {
+                    hr = fn_82A6D200(bits, 1);
+                    if (hr < 0) {
+                        return hr;
+                    }
+                    out->value = (short)(t->values[kind - 2] + st->carry);
+                    st->carry = 0;
+                    out->extra = t->extras[kind - 2];
+                    out->sign = ((unsigned int)sign >> 31) - 1;
+                }
+                return hr;
+            }
+            st->state = 0x11;
+            out->sign = 0;
+            continue;
+        case 17:
+            hr = fn_82C3B5D0(&kind, 0, bits, r, st);
+            if (hr < 0) {
+                return hr;
+            }
+            out->extra = kind;
+            st->state = 0x10;
+        case 16:
+            hr = fn_82C3B788(&kind, r->width, bits);
+            if (hr < 0) {
+                return hr;
+            }
+            out->value = (short)(st->carry + kind);
+            st->carry = 0;
+            st->state = 0x12;
+        case 18:
+            hr = fn_82C30370(bits, 1, &kind);
+            if (hr < 0) {
+                return hr;
+            }
+            out->sign = kind - 1;
+            st->state = 0xf;
+            return hr;
+        default:
+            continue;
+        }
+    }
+}
