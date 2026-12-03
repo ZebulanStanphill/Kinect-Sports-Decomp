@@ -1,34 +1,51 @@
-extern int fn_826829A0();
-extern int fn_826C0608();
-extern int fn_826C09B0();
-extern unsigned int lbl_82006E64;
-extern unsigned int lbl_820127C0;
-extern unsigned int lbl_82012814;
-extern unsigned int lbl_82012818;
-extern unsigned int lbl_8201286C;
-extern unsigned int lbl_82012A64;
+typedef struct Sub_82744C18 {
+    void *vt;
+    int w4;
+    int w8;
+    unsigned char b0c;
+    int w10;
+    int w14;
+    unsigned char b18;
+    int w1c;
+} Sub_82744C18;
 
+typedef struct Obj_82744C18 {
+    void *vt;
+    char pad[0xc];
+    void *vt10;
+    char pad2[0x1c];
+    Sub_82744C18 sub;
+} Obj_82744C18;
 
-unsigned int *
-fn_82744C18(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
+extern void fn_826C09B0(Obj_82744C18 *o);
+extern void fn_826829A0(void *o, int a, int b);
+extern void fn_826C0608(Sub_82744C18 *s, Obj_82744C18 *o, int a, int b);
+extern char lbl_82006E64[];
+extern char lbl_82012814[];
+extern char lbl_820127C0[];
+extern char lbl_8201286C[];
+extern char lbl_82012A64[];
+extern char lbl_82012818[];
 
+Obj_82744C18 *fn_82744C18(Obj_82744C18 *o, int a, int b, int c)
 {
-  fn_826C09B0();
-  *param_1 = &lbl_82012A64;
-  param_1[4] = &lbl_820127C0;
-  fn_826829A0(param_1 + 4,param_2,param_3);
-  param_1[0xc] = &lbl_82006E64;
-  *(unsigned char *)(param_1 + 0xf) = 0;
-  param_1[0xd] = 0;
-  param_1[0xe] = 0;
-  *(unsigned char *)(param_1 + 0x12) = 0;
-  param_1[0x10] = 0;
-  param_1[0x11] = 0;
-  param_1[0x13] = 0;
-  *param_1 = &lbl_8201286C;
-  param_1[4] = &lbl_82012818;
-  param_1[0xc] = &lbl_82012814;
-  fn_826C0608(param_1 + 0xc,param_1,param_2,param_4);
-  return param_1;
+    Sub_82744C18 *s;
+    fn_826C09B0(o);
+    o->vt = lbl_82012A64;
+    o->vt10 = lbl_820127C0;
+    fn_826829A0(&o->vt10, a, b);
+    s = &o->sub;
+    s->vt = lbl_82006E64;
+    o->sub.b0c = 0;
+    o->sub.w4 = 0;
+    s->w8 = 0;
+    o->sub.b18 = 0;
+    o->sub.w10 = 0;
+    o->sub.w14 = 0;
+    s->w1c = 0;
+    o->vt = lbl_8201286C;
+    o->vt10 = lbl_82012818;
+    o->sub.vt = lbl_82012814;
+    fn_826C0608(&o->sub, o, a, c);
+    return o;
 }
-

@@ -1,221 +1,247 @@
-extern int fn_82C4E730();
-extern int fn_82C563B0();
-extern unsigned int lbl_820FCC74;
-extern unsigned int lbl_820FCC94;
-extern unsigned int lbl_820FCD28;
-extern unsigned int lbl_820FCD50;
-extern unsigned int lbl_820FCD58;
-extern unsigned int lbl_820FCD74;
-extern unsigned int lbl_820FCD9C;
-extern unsigned int lbl_820FCDB4;
-extern unsigned int lbl_820FCDC0;
-extern unsigned int lbl_820FCDD8;
-extern unsigned int lbl_820FCDF4;
-extern unsigned int lbl_820FCE08;
-extern unsigned int lbl_820FCE10;
-extern unsigned int lbl_820FCE30;
-extern unsigned int lbl_820FCE5C;
-extern unsigned int lbl_820FCE6C;
-extern unsigned int lbl_820FCE74;
-extern unsigned int lbl_820FCE84;
-extern unsigned int lbl_820FCE9C;
-extern unsigned int lbl_820FCEB8;
-extern unsigned int lbl_820FCEC4;
-extern unsigned int lbl_820FCEE0;
-extern unsigned int lbl_820FCF0C;
-extern unsigned int lbl_820FCF1C;
-extern unsigned int lbl_820FCF20;
-extern unsigned int lbl_820FCF30;
-extern unsigned int lbl_820FCF44;
-extern unsigned int lbl_820FCF80;
-extern unsigned int lbl_820FCF88;
-extern unsigned int lbl_820FCFA4;
-extern unsigned int lbl_820FCFC4;
-extern unsigned int lbl_820FCFE8;
-extern unsigned int lbl_820FDFA0;
-extern unsigned int lbl_820FE048;
-extern unsigned int lbl_820FE0F0;
-extern unsigned int lbl_820FE1B0;
-extern unsigned int lbl_820FE270;
-extern unsigned int lbl_820FE308;
-extern unsigned int lbl_820FE3A0;
-extern unsigned int lbl_820FE428;
-extern unsigned int lbl_820FE4B0;
-extern unsigned int lbl_820FE560;
-extern unsigned int lbl_820FE610;
-extern unsigned int lbl_820FE6B8;
-extern unsigned int lbl_820FE760;
-extern unsigned int lbl_820FE7C8;
-extern unsigned int lbl_820FE830;
-extern unsigned int lbl_820FE898;
-extern unsigned int lbl_820FE900;
-extern unsigned int lbl_820FED50;
-extern unsigned int lbl_820FF1A0;
-extern unsigned int lbl_820FF5F0;
+typedef struct Output_82C4E730 {
+    void *workspace;
+    int count;
+    int split;
+    const unsigned char *tables[4];
+    const char *high;
+    const unsigned char *low;
+    unsigned short *text;
+    int length;
+} Output_82C4E730;
 
+typedef struct Tables_82C4E7C0 {
+    unsigned char pad000[0x7c8];
+    unsigned char index0[0xc];
+    unsigned char index1[0xc];
+    unsigned char *indexes[2];
+    const unsigned char *aux[4];
+    unsigned char pad7f8[4];
+    unsigned char decodeWork[4][0xc];
+    unsigned char pad82c[0xc];
+    unsigned char *decode[4];
+    unsigned char pad848[0x40];
+    unsigned char work[0x138];
+    unsigned char pad9c0[0x44];
+    Output_82C4E730 inter0, intra0, inter1, intra1, inter2, intra2, intra3, inter3;
+    unsigned char padB64[0x18];
+    Output_82C4E730 *selected[6];
+    unsigned char padB94[0x54dc];
+    unsigned char *allocator;
+} Tables_82C4E7C0;
 
-unsigned __int64 fn_82C4E7C0(int param_1)
+extern int fn_82C4E730(void *heap, const unsigned char *low, const char *high, int count,
+                       Output_82C4E730 *out);
+extern void fn_82C563B0(void *heap, void *buffer);
+extern const char lbl_820FE048[];
+extern const unsigned char lbl_820FDFA0[];
+extern const unsigned char lbl_820FCD58[];
+extern const unsigned char lbl_820FCD74[];
+extern const unsigned char lbl_820FCD9C[];
+extern const unsigned char lbl_820FCDB4[];
+extern const char lbl_820FE1B0[];
+extern const unsigned char lbl_820FE0F0[];
+extern const unsigned char lbl_820FCC74[];
+extern const unsigned char lbl_820FCD28[];
+extern const unsigned char lbl_820FCC94[];
+extern const unsigned char lbl_820FCD50[];
+extern const char lbl_820FE308[];
+extern const unsigned char lbl_820FE270[];
+extern const unsigned char lbl_820FCE10[];
+extern const unsigned char lbl_820FCE30[];
+extern const unsigned char lbl_820FCE5C[];
+extern const unsigned char lbl_820FCE6C[];
+extern const char lbl_820FE428[];
+extern const unsigned char lbl_820FE3A0[];
+extern const unsigned char lbl_820FCDC0[];
+extern const unsigned char lbl_820FCDD8[];
+extern const unsigned char lbl_820FCDF4[];
+extern const unsigned char lbl_820FCE08[];
+extern const char lbl_820FE760[];
+extern const unsigned char lbl_820FE7C8[];
+extern const unsigned char lbl_820FCEC4[];
+extern const unsigned char lbl_820FCEE0[];
+extern const unsigned char lbl_820FCF0C[];
+extern const unsigned char lbl_820FCF1C[];
+extern const char lbl_820FE830[];
+extern const unsigned char lbl_820FE898[];
+extern const unsigned char lbl_820FCE74[];
+extern const unsigned char lbl_820FCE84[];
+extern const unsigned char lbl_820FCE9C[];
+extern const unsigned char lbl_820FCEB8[];
+extern const char lbl_820FE560[];
+extern const unsigned char lbl_820FE4B0[];
+extern const unsigned char lbl_820FCF88[];
+extern const unsigned char lbl_820FCFA4[];
+extern const unsigned char lbl_820FCFC4[];
+extern const unsigned char lbl_820FCFE8[];
+extern const char lbl_820FE6B8[];
+extern const unsigned char lbl_820FE610[];
+extern const unsigned char lbl_820FCF20[];
+extern const unsigned char lbl_820FCF30[];
+extern const unsigned char lbl_820FCF44[];
+extern const unsigned char lbl_820FCF80[];
+extern const unsigned char lbl_820FF1A0[];
+extern const unsigned char lbl_820FF5F0[];
+extern const unsigned char lbl_820FE900[];
+extern const unsigned char lbl_820FED50[];
 
+int fn_82C4E7C0(Tables_82C4E7C0 *tables)
 {
-  unsigned __int64 uVar1;
-  __int64 lVar2;
-  
-  *(unsigned char **)(param_1 + 0xa20) = &lbl_820FE048;
-  *(unsigned char **)(param_1 + 0xa24) = &lbl_820FDFA0;
-  *(unsigned char **)(param_1 + 0xa10) = &lbl_820FCD58;
-  *(unsigned char **)(param_1 + 0xa14) = &lbl_820FCD74;
-  *(unsigned char **)(param_1 + 0xa18) = &lbl_820FCD9C;
-  *(unsigned char **)(param_1 + 0xa1c) = &lbl_820FCDB4;
-  *(unsigned int *)(param_1 + 0xa08) = 0xa8;
-  *(int *)(param_1 + 0xa04) = param_1 + 0x888;
-  *(unsigned int *)(param_1 + 0xa0c) = 0x62;
-  lVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x6070) + 8;
-  *(unsigned int *)(param_1 + 0xa2c) = 0xa8;
-  if (*(int *)(param_1 + 0xa28) != 0) {
-    fn_82C563B0(lVar2);
-  }
-  *(unsigned int *)(param_1 + 0xa28) = 0;
-  uVar1 = fn_82C4E730(lVar2,0xffffffff820fdfa0,0xffffffff820fe048,0xa8,param_1 + 0xa04);
-  if ((int)uVar1 == 0) {
-    *(unsigned char **)(param_1 + 0xa4c) = &lbl_820FE1B0;
-    *(unsigned char **)(param_1 + 0xa50) = &lbl_820FE0F0;
-    *(unsigned char **)(param_1 + 0xa3c) = &lbl_820FCC74;
-    *(unsigned char **)(param_1 + 0xa40) = &lbl_820FCD28;
-    *(unsigned char **)(param_1 + 0xa44) = &lbl_820FCC94;
-    *(unsigned int *)(param_1 + 0xa34) = 0xb9;
-    *(unsigned char **)(param_1 + 0xa48) = &lbl_820FCD50;
-    *(int *)(param_1 + 0xa30) = param_1 + 0x894;
-    *(unsigned int *)(param_1 + 0xa38) = 0x76;
-    *(unsigned int *)(param_1 + 0xa58) = 0xb9;
-    if (*(int *)(param_1 + 0xa54) != 0) {
-      fn_82C563B0(lVar2);
-    }
-    *(unsigned int *)(param_1 + 0xa54) = 0;
-    uVar1 = fn_82C4E730(lVar2,0xffffffff820fe0f0,0xffffffff820fe1b0,0xb9,param_1 + 0xa30);
-    if ((int)uVar1 == 0) {
-      *(unsigned char **)(param_1 + 0xa78) = &lbl_820FE308;
-      *(unsigned char **)(param_1 + 0xa7c) = &lbl_820FE270;
-      *(unsigned char **)(param_1 + 0xa68) = &lbl_820FCE10;
-      *(unsigned char **)(param_1 + 0xa6c) = &lbl_820FCE30;
-      *(unsigned char **)(param_1 + 0xa70) = &lbl_820FCE5C;
-      *(unsigned int *)(param_1 + 0xa60) = 0x94;
-      *(unsigned char **)(param_1 + 0xa74) = &lbl_820FCE6C;
-      *(int *)(param_1 + 0xa5c) = param_1 + 0x8a0;
-      *(unsigned int *)(param_1 + 0xa64) = 0x50;
-      *(unsigned int *)(param_1 + 0xa84) = 0x94;
-      if (*(int *)(param_1 + 0xa80) != 0) {
-        fn_82C563B0(lVar2);
-      }
-      *(unsigned int *)(param_1 + 0xa80) = 0;
-      uVar1 = fn_82C4E730(lVar2,0xffffffff820fe270,0xffffffff820fe308,0x94,param_1 + 0xa5c);
-      if ((int)uVar1 == 0) {
-        *(unsigned char **)(param_1 + 0xaa4) = &lbl_820FE428;
-        *(unsigned char **)(param_1 + 0xaa8) = &lbl_820FE3A0;
-        *(unsigned char **)(param_1 + 0xa94) = &lbl_820FCDC0;
-        *(unsigned char **)(param_1 + 0xa98) = &lbl_820FCDD8;
-        *(unsigned char **)(param_1 + 0xa9c) = &lbl_820FCDF4;
-        *(unsigned int *)(param_1 + 0xa8c) = 0x84;
-        *(unsigned char **)(param_1 + 0xaa0) = &lbl_820FCE08;
-        *(int *)(param_1 + 0xa88) = param_1 + 0x8ac;
-        *(unsigned int *)(param_1 + 0xa90) = 0x54;
-        *(unsigned int *)(param_1 + 0xab0) = 0x84;
-        if (*(int *)(param_1 + 0xaac) != 0) {
-          fn_82C563B0(lVar2);
-        }
-        *(unsigned int *)(param_1 + 0xaac) = 0;
-        uVar1 = fn_82C4E730(lVar2,0xffffffff820fe3a0,0xffffffff820fe428,0x84,param_1 + 0xa88);
-        if ((int)uVar1 == 0) {
-          *(unsigned char **)(param_1 + 0xad0) = &lbl_820FE760;
-          *(unsigned char **)(param_1 + 0xad4) = &lbl_820FE7C8;
-          *(unsigned char **)(param_1 + 0xac0) = &lbl_820FCEC4;
-          *(unsigned char **)(param_1 + 0xac4) = &lbl_820FCEE0;
-          *(unsigned int *)(param_1 + 0xab8) = 0x66;
-          *(unsigned char **)(param_1 + 0xac8) = &lbl_820FCF0C;
-          *(unsigned char **)(param_1 + 0xacc) = &lbl_820FCF1C;
-          *(int *)(param_1 + 0xab4) = param_1 + 0x8b8;
-          *(unsigned int *)(param_1 + 0xabc) = 0x39;
-          *(unsigned int *)(param_1 + 0xadc) = 0x66;
-          if (*(int *)(param_1 + 0xad8) != 0) {
-            fn_82C563B0(lVar2);
-          }
-          *(unsigned int *)(param_1 + 0xad8) = 0;
-          uVar1 = fn_82C4E730(lVar2,0xffffffff820fe7c8,0xffffffff820fe760,0x66,param_1 + 0xab4);
-          if ((int)uVar1 == 0) {
-            *(unsigned int *)(param_1 + 0xae4) = 0x66;
-            *(unsigned int *)(param_1 + 0xb08) = 0x66;
-            *(unsigned char **)(param_1 + 0xafc) = &lbl_820FE830;
-            *(unsigned char **)(param_1 + 0xb00) = &lbl_820FE898;
-            *(unsigned char **)(param_1 + 0xaec) = &lbl_820FCE74;
-            *(unsigned char **)(param_1 + 0xaf0) = &lbl_820FCE84;
-            *(unsigned char **)(param_1 + 0xaf4) = &lbl_820FCE9C;
-            *(unsigned char **)(param_1 + 0xaf8) = &lbl_820FCEB8;
-            *(int *)(param_1 + 0xae0) = param_1 + 0x8c4;
-            *(unsigned int *)(param_1 + 0xae8) = 0x42;
-            if (*(int *)(param_1 + 0xb04) != 0) {
-              fn_82C563B0(lVar2);
-            }
-            *(unsigned int *)(param_1 + 0xb04) = 0;
-            uVar1 = fn_82C4E730(lVar2,0xffffffff820fe898,0xffffffff820fe830,0x66,param_1 + 0xae0);
-            if ((int)uVar1 == 0) {
-              *(unsigned char **)(param_1 + 0xb54) = &lbl_820FE560;
-              *(unsigned char **)(param_1 + 0xb58) = &lbl_820FE4B0;
-              *(unsigned char **)(param_1 + 0xb44) = &lbl_820FCF88;
-              *(unsigned char **)(param_1 + 0xb48) = &lbl_820FCFA4;
-              *(unsigned char **)(param_1 + 0xb4c) = &lbl_820FCFC4;
-              *(unsigned int *)(param_1 + 0xb3c) = 0xae;
-              *(unsigned char **)(param_1 + 0xb50) = &lbl_820FCFE8;
-              *(int *)(param_1 + 0xb38) = param_1 + 0x980;
-              *(unsigned int *)(param_1 + 0xb40) = 0x6c;
-              *(unsigned int *)(param_1 + 0xb60) = 0xae;
-              if (*(int *)(param_1 + 0xb5c) != 0) {
-                fn_82C563B0(lVar2);
-              }
-              *(unsigned int *)(param_1 + 0xb5c) = 0;
-              uVar1 = fn_82C4E730(lVar2,0xffffffff820fe4b0,0xffffffff820fe560,0xae,param_1 + 0xb38
-                                   );
-              if ((int)uVar1 == 0) {
-                *(unsigned char **)(param_1 + 0xb28) = &lbl_820FE6B8;
-                *(unsigned char **)(param_1 + 0xb2c) = &lbl_820FE610;
-                *(unsigned char **)(param_1 + 0xb18) = &lbl_820FCF20;
-                *(unsigned char **)(param_1 + 0xb1c) = &lbl_820FCF30;
-                *(unsigned char **)(param_1 + 0xb20) = &lbl_820FCF44;
-                *(unsigned int *)(param_1 + 0xb10) = 0xa2;
-                *(unsigned char **)(param_1 + 0xb24) = &lbl_820FCF80;
-                *(int *)(param_1 + 0xb0c) = param_1 + 0x8d0;
-                *(unsigned int *)(param_1 + 0xb14) = 0x7d;
-                *(unsigned int *)(param_1 + 0xb34) = 0xa2;
-                if (*(int *)(param_1 + 0xb30) != 0) {
-                  fn_82C563B0(lVar2);
-                }
-                *(unsigned int *)(param_1 + 0xb30) = 0;
-                uVar1 = fn_82C4E730(lVar2,0xffffffff820fe610,0xffffffff820fe6b8,0xa2,
-                                      param_1 + 0xb0c);
-                if ((int)uVar1 == 0) {
-                  *(int *)(param_1 + 0xb7c) = param_1 + 0xa5c;
-                  *(int *)(param_1 + 0xb80) = param_1 + 0xa04;
-                  *(int *)(param_1 + 0x838) = param_1 + 0x7fc;
-                  *(int *)(param_1 + 0xb84) = param_1 + 0xab4;
-                  *(int *)(param_1 + 0xb88) = param_1 + 0xa88;
-                  *(int *)(param_1 + 0xb8c) = param_1 + 0xa30;
-                  *(int *)(param_1 + 0xb90) = param_1 + 0xae0;
-                  *(int *)(param_1 + 0x83c) = param_1 + 0x808;
-                  *(int *)(param_1 + 0x840) = param_1 + 0x814;
-                  *(int *)(param_1 + 0x844) = param_1 + 0x820;
-                  *(int *)(param_1 + 0x7e0) = param_1 + 0x7c8;
-                  *(int *)(param_1 + 0x7e4) = param_1 + 0x7d4;
-                  *(unsigned char **)(param_1 + 0x7e8) = &lbl_820FF1A0;
-                  *(unsigned char **)(param_1 + 0x7ec) = &lbl_820FF5F0;
-                  *(unsigned char **)(param_1 + 0x7f0) = &lbl_820FE900;
-                  uVar1 = 0;
-                  *(unsigned char **)(param_1 + 0x7f4) = &lbl_820FED50;
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  return uVar1;
-}
+    void *heap;
+    int status;
 
+    tables->inter0.high = lbl_820FE048;
+    tables->inter0.low = lbl_820FDFA0;
+    tables->inter0.tables[0] = lbl_820FCD58;
+    tables->inter0.tables[1] = lbl_820FCD74;
+    tables->inter0.tables[2] = lbl_820FCD9C;
+    tables->inter0.tables[3] = lbl_820FCDB4;
+    tables->inter0.count = 168;
+    tables->inter0.workspace = tables->work;
+    tables->inter0.split = 98;
+    heap = tables->allocator + 8;
+    tables->inter0.length = 168;
+    if (tables->inter0.text)
+        fn_82C563B0(heap, tables->inter0.text);
+    tables->inter0.text = 0;
+    status = fn_82C4E730(heap, lbl_820FDFA0, lbl_820FE048, 168, &tables->inter0);
+    if (status)
+        return status;
+
+    tables->intra0.high = lbl_820FE1B0;
+    tables->intra0.low = lbl_820FE0F0;
+    tables->intra0.tables[0] = lbl_820FCC74;
+    tables->intra0.tables[1] = lbl_820FCD28;
+    tables->intra0.tables[2] = lbl_820FCC94;
+    tables->intra0.count = 185;
+    tables->intra0.tables[3] = lbl_820FCD50;
+    tables->intra0.workspace = tables->work + 0xc;
+    tables->intra0.split = 118;
+    tables->intra0.length = 185;
+    if (tables->intra0.text)
+        fn_82C563B0(heap, tables->intra0.text);
+    tables->intra0.text = 0;
+    status = fn_82C4E730(heap, lbl_820FE0F0, lbl_820FE1B0, 185, &tables->intra0);
+    if (status)
+        return status;
+
+    tables->inter1.high = lbl_820FE308;
+    tables->inter1.low = lbl_820FE270;
+    tables->inter1.tables[0] = lbl_820FCE10;
+    tables->inter1.tables[1] = lbl_820FCE30;
+    tables->inter1.tables[2] = lbl_820FCE5C;
+    tables->inter1.count = 148;
+    tables->inter1.tables[3] = lbl_820FCE6C;
+    tables->inter1.workspace = tables->work + 0x18;
+    tables->inter1.split = 80;
+    tables->inter1.length = 148;
+    if (tables->inter1.text)
+        fn_82C563B0(heap, tables->inter1.text);
+    tables->inter1.text = 0;
+    status = fn_82C4E730(heap, lbl_820FE270, lbl_820FE308, 148, &tables->inter1);
+    if (status)
+        return status;
+
+    tables->intra1.high = lbl_820FE428;
+    tables->intra1.low = lbl_820FE3A0;
+    tables->intra1.tables[0] = lbl_820FCDC0;
+    tables->intra1.tables[1] = lbl_820FCDD8;
+    tables->intra1.tables[2] = lbl_820FCDF4;
+    tables->intra1.count = 132;
+    tables->intra1.tables[3] = lbl_820FCE08;
+    tables->intra1.workspace = tables->work + 0x24;
+    tables->intra1.split = 84;
+    tables->intra1.length = 132;
+    if (tables->intra1.text)
+        fn_82C563B0(heap, tables->intra1.text);
+    tables->intra1.text = 0;
+    status = fn_82C4E730(heap, lbl_820FE3A0, lbl_820FE428, 132, &tables->intra1);
+    if (status)
+        return status;
+
+    tables->inter2.high = lbl_820FE760;
+    tables->inter2.low = lbl_820FE7C8;
+    tables->inter2.tables[0] = lbl_820FCEC4;
+    tables->inter2.tables[1] = lbl_820FCEE0;
+    tables->inter2.count = 102;
+    tables->inter2.tables[2] = lbl_820FCF0C;
+    tables->inter2.tables[3] = lbl_820FCF1C;
+    tables->inter2.workspace = tables->work + 0x30;
+    tables->inter2.split = 57;
+    tables->inter2.length = 102;
+    if (tables->inter2.text)
+        fn_82C563B0(heap, tables->inter2.text);
+    tables->inter2.text = 0;
+    status = fn_82C4E730(heap, lbl_820FE7C8, lbl_820FE760, 102, &tables->inter2);
+    if (status)
+        return status;
+
+    tables->intra2.count = 102;
+    tables->intra2.high = lbl_820FE830;
+    tables->intra2.low = lbl_820FE898;
+    tables->intra2.tables[0] = lbl_820FCE74;
+    tables->intra2.tables[1] = lbl_820FCE84;
+    tables->intra2.tables[2] = lbl_820FCE9C;
+    tables->intra2.tables[3] = lbl_820FCEB8;
+    tables->intra2.workspace = tables->work + 0x3c;
+    tables->intra2.split = 66;
+    tables->intra2.length = 102;
+    if (tables->intra2.text)
+        fn_82C563B0(heap, tables->intra2.text);
+    tables->intra2.text = 0;
+    status = fn_82C4E730(heap, lbl_820FE898, lbl_820FE830, 102, &tables->intra2);
+    if (status)
+        return status;
+
+    tables->inter3.workspace = tables->work + 0xf8;
+    tables->inter3.high = lbl_820FE560;
+    tables->inter3.low = lbl_820FE4B0;
+    tables->inter3.tables[0] = lbl_820FCF88;
+    tables->inter3.tables[1] = lbl_820FCFA4;
+    tables->inter3.tables[2] = lbl_820FCFC4;
+    tables->inter3.count = 174;
+    tables->inter3.tables[3] = lbl_820FCFE8;
+    tables->inter3.split = 108;
+    tables->inter3.length = 174;
+    if (tables->inter3.text)
+        fn_82C563B0(heap, tables->inter3.text);
+    tables->inter3.text = 0;
+    status = fn_82C4E730(heap, lbl_820FE4B0, lbl_820FE560, 174, &tables->inter3);
+    if (status)
+        return status;
+
+    tables->intra3.workspace = tables->work + 0x48;
+    tables->intra3.high = lbl_820FE6B8;
+    tables->intra3.low = lbl_820FE610;
+    tables->intra3.tables[0] = lbl_820FCF20;
+    tables->intra3.tables[1] = lbl_820FCF30;
+    tables->intra3.tables[2] = lbl_820FCF44;
+    tables->intra3.count = 162;
+    tables->intra3.tables[3] = lbl_820FCF80;
+    tables->intra3.split = 125;
+    tables->intra3.length = 162;
+    if (tables->intra3.text)
+        fn_82C563B0(heap, tables->intra3.text);
+    tables->intra3.text = 0;
+    status = fn_82C4E730(heap, lbl_820FE610, lbl_820FE6B8, 162, &tables->intra3);
+    if (status)
+        return status;
+
+    tables->selected[0] = &tables->inter1;
+    tables->selected[1] = &tables->inter0;
+    tables->decode[0] = tables->decodeWork[0];
+    tables->selected[2] = &tables->inter2;
+    tables->selected[3] = &tables->intra1;
+    tables->selected[4] = &tables->intra0;
+    tables->selected[5] = &tables->intra2;
+    tables->decode[1] = tables->decodeWork[1];
+    tables->decode[2] = tables->decodeWork[2];
+    tables->decode[3] = tables->decodeWork[3];
+    tables->indexes[0] = tables->index0;
+    tables->indexes[1] = tables->index1;
+    tables->aux[0] = lbl_820FF1A0;
+    tables->aux[1] = lbl_820FF5F0;
+    tables->aux[2] = lbl_820FE900;
+    tables->aux[3] = lbl_820FED50;
+    return 0;
+}

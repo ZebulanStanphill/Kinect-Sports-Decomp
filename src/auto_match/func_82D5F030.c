@@ -1,55 +1,48 @@
-extern unsigned int fn_82D5D898;
-extern unsigned int fn_82D5D920;
-extern unsigned int fn_82D5D980;
-extern unsigned int fn_82D5D990;
-extern unsigned int fn_82D5E360;
-extern unsigned int fn_82D741B8;
-extern unsigned int fn_82D743F0;
-extern unsigned int lbl_8323C851;
+typedef void (*Func_82D5F030)(void);
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct {
+    Func_82D5F030 f[12];
+    unsigned char flag;
+    unsigned char b81;
+    unsigned char b82;
+    unsigned char pad[0xd];
+} Desc_82D5F030;
 
-void fn_82D5F030(int param_1)
+extern int fn_82D59328(void *self, Desc_82D5F030 *desc, int a, int b);
+extern void fn_82D743F0(void);
+extern void fn_82D741B8(void);
+extern void fn_82D5D898(void);
+extern void fn_82D5D920(void);
+extern void fn_82D5D980(void);
+extern void fn_82D5D990(void);
+extern void fn_82D5E360(void);
+extern unsigned char lbl_8323C851;
 
+void fn_82D5F030(unsigned char *self)
 {
-  int (**pcStack_60)();
-  int (**pcStack_5c)();
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  int (**pcStack_48)();
-  int (**pcStack_44)();
-  int (**pcStack_40)();
-  int (**pcStack_3c)();
-  unsigned int uStack_38;
-  int (**pcStack_34)();
-  unsigned char uStack_30;
-  unsigned char uStack_2f;
-  unsigned char uStack_2e;
-  
-  pcStack_60 = fn_82D743F0;
-  pcStack_34 = fn_82D5E360;
-  pcStack_48 = fn_82D5D898;
-  pcStack_44 = fn_82D5D920;
-  uStack_2f = 0;
-  uStack_2e = 0;
-  uStack_38 = 0;
-  uStack_58 = 0;
-  uStack_54 = 0;
-  uStack_50 = 0;
-  uStack_4c = 0;
-  pcStack_40 = fn_82D5D980;
-  pcStack_3c = fn_82D5D990;
-  pcStack_5c = fn_82D741B8;
-  uStack_30 = 1;
-  fn_82D59328(param_1,&pcStack_60,8,8);
-  uStack_2f = 1;
-  uStack_2e = 1;
-  fn_82D59328(param_1,&pcStack_60,7,8);
-  fn_82D59328(param_1,&pcStack_60,8,7);
-  fn_82D59328(param_1,&pcStack_60,7,7);
-  *(unsigned char *)(param_1 + 0x1e22) = 1;
-  lbl_8323C851 = 1;
-  return;
+    Desc_82D5F030 d;
+
+    d.f[0] = fn_82D743F0;
+    d.b81 = 0;
+    d.b82 = 0;
+    d.f[11] = fn_82D5E360;
+    d.f[10] = 0;
+    d.f[2] = 0;
+    d.f[3] = 0;
+    d.f[4] = 0;
+    d.f[6] = fn_82D5D898;
+    d.f[7] = fn_82D5D920;
+    d.f[5] = 0;
+    d.f[8] = fn_82D5D980;
+    d.f[9] = fn_82D5D990;
+    d.f[1] = fn_82D741B8;
+    d.flag = 1;
+    fn_82D59328(self, &d, 8, 8);
+    d.b81 = 1;
+    d.b82 = 1;
+    fn_82D59328(self, &d, 7, 8);
+    fn_82D59328(self, &d, 8, 7);
+    fn_82D59328(self, &d, 7, 7);
+    self[0x1e22] = 1;
+    lbl_8323C851 = 1;
 }

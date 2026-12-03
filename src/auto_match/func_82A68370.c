@@ -1,73 +1,24 @@
-extern unsigned int lbl_8200133C;
-extern unsigned int lbl_8208E098;
-extern unsigned int lbl_8208E09C;
+extern float lbl_8208E098;
+extern float lbl_8208E09C;
 
-
-void fn_82A68370(int param_1,int param_2,unsigned int param_3)
-
+/* Converts count floats from src to 32-bit samples with 20 significant bits,
+   clamping each to [-1, 1 - 2^-19]. */
+/* __restrict on both pointers is the original's: it loads the next src element before it
+   stores the previous dst element, which the compiler does only when they cannot alias. */
+void fn_82A68370(int *__restrict dst, const float *__restrict src, unsigned int count)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  int iVar6;
-  unsigned int uVar7;
-  float *pfVar8;
-  int *piVar9;
-  
-  fVar5 = lbl_8208E09C;
-  fVar4 = lbl_8208E098;
-  fVar3 = lbl_8200133C;
-  uVar7 = 0;
-  if (3 < (int)param_3) {
-    pfVar8 = (float *)(param_2 + 0xc);
-    piVar9 = (int *)(param_1 + 4);
-    do {
-      fVar1 = pfVar8[-3];
-      fVar2 = fVar3;
-      if ((fVar3 <= fVar1) && (fVar2 = fVar1, fVar4 < fVar1)) {
-        fVar2 = fVar4;
-      }
-      fVar1 = *(float *)((param_2 - param_1) + (int)piVar9);
-      piVar9[-1] = (int)(fVar2 * fVar5) << 0xc;
-      fVar2 = fVar3;
-      if ((fVar3 <= fVar1) && (fVar2 = fVar1, fVar4 < fVar1)) {
-        fVar2 = fVar4;
-      }
-      fVar1 = pfVar8[-1];
-      *piVar9 = (int)(fVar2 * fVar5) << 0xc;
-      fVar2 = fVar3;
-      if ((fVar3 <= fVar1) && (fVar2 = fVar1, fVar4 < fVar1)) {
-        fVar2 = fVar4;
-      }
-      fVar1 = *pfVar8;
-      piVar9[1] = (int)(fVar2 * fVar5) << 0xc;
-      fVar2 = fVar3;
-      if ((fVar3 <= fVar1) && (fVar2 = fVar1, fVar4 < fVar1)) {
-        fVar2 = fVar4;
-      }
-      uVar7 = uVar7 + 4;
-      pfVar8 = pfVar8 + 4;
-      piVar9[2] = (int)(fVar2 * fVar5) << 0xc;
-      piVar9 = piVar9 + 4;
-    } while (uVar7 < param_3 - 3);
-  }
-  if (uVar7 < param_3) {
-    iVar6 = param_3 - uVar7;
-    piVar9 = (int *)(uVar7 * 4 + param_1);
-    do {
-      fVar1 = *(float *)((int)piVar9 + (param_2 - param_1));
-      fVar2 = fVar3;
-      if ((fVar3 <= fVar1) && (fVar2 = fVar1, fVar4 < fVar1)) {
-        fVar2 = fVar4;
-      }
-      *piVar9 = (int)(fVar2 * fVar5) << 0xc;
-      piVar9 = piVar9 + 1;
-      iVar6 = iVar6 + -1;
-    } while (iVar6 != 0);
-    return;
-  }
-  return;
-}
+    float scale = lbl_8208E09C;
+    float max = lbl_8208E098;
+    unsigned int i;
 
+    for (i = 0; i < count; i++) {
+        float value = src[i];
+
+        if (value < -1.0f) {
+            value = -1.0f;
+        } else if (value > max) {
+            value = max;
+        }
+        dst[i] = (int)(value * scale) << 12;
+    }
+}

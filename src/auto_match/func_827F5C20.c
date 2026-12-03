@@ -1,43 +1,58 @@
-extern int fn_827F3768();
-extern int fn_827F3C58();
-extern int fn_827F41B8();
-extern int fn_827F56B0();
-extern unsigned int lbl_8201DD78;
-extern unsigned int lbl_82196288;
+typedef struct Shape_827F5C20 Shape_827F5C20;
 
+typedef struct Mesh_827F5C20 {
+    char reserved00[0x94];
+} Mesh_827F5C20;
 
-unsigned int *
-fn_827F5C20(double param_1, double param_2, double param_3, unsigned int *param_4, int param_5, unsigned __int64 param_6, unsigned __int64 param_7, unsigned __int64 param_8, unsigned __int64 param_9, unsigned int in_stack_0000005c, unsigned int in_stack_00000064, unsigned short in_stack_0000006e, unsigned int in_stack_00000074, unsigned int in_stack_0000007c)
+struct Shape_827F5C20 {
+    void *vtable; /* 0x00 */
+    char reserved04[0x1c];
+    short column;         /* 0x20 */
+    short row;            /* 0x22 */
+    float outer;          /* 0x24 */
+    float thickness;      /* 0x28 */
+    float height;         /* 0x2c */
+    float offset;         /* 0x30 */
+    int count;            /* 0x34 */
+    unsigned int flags;   /* 0x38 */
+    unsigned int colour;  /* 0x3c */
+    unsigned int owner;   /* 0x40 */
+    unsigned short group; /* 0x44 */
+    char reserved46[2];
+    Mesh_827F5C20 mesh;  /* 0x48 */
+    unsigned char dirty; /* 0xdc */
+    char reserveddd[3];
+    char storage[4]; /* 0xe0 */
+};
 
+extern char lbl_8201DD78[];
+extern Shape_827F5C20 *fn_827F41B8(Shape_827F5C20 *self, void *first, void *second, int kind, void *storage);
+extern Mesh_827F5C20 *fn_827F3768(Mesh_827F5C20 *mesh);
+extern void fn_827F3C58(Shape_827F5C20 *self, unsigned short index, void *source);
+extern void fn_827F56B0(Shape_827F5C20 *self);
+
+Shape_827F5C20 *fn_827F5C20(Shape_827F5C20 *self, int cell, void *first, void *second, void *a, void *b,
+                            float inner, float outer, float height, unsigned int flags, unsigned int owner,
+                            unsigned short group, unsigned int colour, int count)
 {
-  unsigned int uVar1;
-
-
-
-
-
-  
-  fn_827F41B8(param_4,param_8,param_9,2,param_4 + 0x38);
-  uVar1 = lbl_82196288;
-  param_4[0xd] = in_stack_0000007c;
-  param_4[9] = (float)param_2;
-  param_4[0xe] = in_stack_0000005c;
-  param_4[10] = (float)(param_2 - param_1);
-  param_4[0xf] = in_stack_00000074;
-  param_4[0xb] = (float)param_3;
-  param_4[0x10] = in_stack_00000064;
-  param_4[0xc] = uVar1;
-  *(unsigned short *)(param_4 + 0x11) = in_stack_0000006e;
-  *(short *)((int)param_4 + 0x22) = (short)(param_5 / 6);
-  *(short *)(param_4 + 8) = (short)param_5 + (short)(param_5 / 6) * -6;
-  *param_4 = &lbl_8201DD78;
-  fn_827F3768(param_4 + 0x12);
-  *(unsigned char *)(param_4 + 0x37) = 0;
-  fn_827F3C58(param_4,0,param_6);
-  fn_827F3C58(param_4,1,param_7);
-  if (param_4[0x10] != 0) {
-    fn_827F56B0(param_4);
-  }
-  return param_4;
+    fn_827F41B8(self, a, b, 2, self->storage);
+    self->vtable = lbl_8201DD78;
+    self->column = cell % 6;
+    self->row = cell / 6;
+    self->outer = outer;
+    self->thickness = outer - inner;
+    self->height = height;
+    self->offset = 0.0f;
+    self->count = count;
+    self->flags = flags;
+    self->colour = colour;
+    self->owner = owner;
+    self->group = group;
+    fn_827F3768(&self->mesh);
+    self->dirty = 0;
+    fn_827F3C58(self, 0, first);
+    fn_827F3C58(self, 1, second);
+    if (self->owner != 0)
+        fn_827F56B0(self);
+    return self;
 }
-
