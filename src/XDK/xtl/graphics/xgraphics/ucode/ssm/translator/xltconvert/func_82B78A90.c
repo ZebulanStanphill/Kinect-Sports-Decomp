@@ -1,90 +1,196 @@
-extern int fn_82AB15D0();
-extern int fn_82B6E130();
-extern int fn_82B6EA60();
-extern int fn_82B6EAE8();
-extern int fn_82B7F8E0();
-extern unsigned int lbl_821AAD20;
+typedef struct OpCode_82B78A90 {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int control : 13;
+    unsigned int code : 16;
+} OpCode_82B78A90;
 
+typedef union Register_82B78A90 {
+    unsigned int word;
 
-unsigned int * fn_82B78A90(int param_1,unsigned int *param_2)
+    struct {
+        unsigned int header : 8;
+        unsigned int relativeAddress : 1;
+        unsigned int modifierPresent : 1;
+        unsigned int registerType : 6;
+        unsigned int registerNum : 16;
+    } bits;
+} Register_82B78A90;
 
+typedef union SourceModifier_82B78A90 {
+    unsigned int word;
+
+    struct {
+        unsigned int other : 16;
+        unsigned int negateW : 1;
+        unsigned int swizzleW : 3;
+        unsigned int negateZ : 1;
+        unsigned int swizzleZ : 3;
+        unsigned int negateY : 1;
+        unsigned int swizzleY : 3;
+        unsigned int negateX : 1;
+        unsigned int swizzleX : 3;
+    } bits;
+} SourceModifier_82B78A90;
+
+typedef struct Shader_82B78A90 {
+    int type;
+    char pad04[0x417c];
+    char symArea[0x1928];
+    unsigned int nextConstant; /* 0x5aa8 */
+} Shader_82B78A90;
+
+typedef struct CompiledProgram_82B7F8E0 CompiledProgram_82B7F8E0;
+
+typedef struct Converter_82B78A90 {
+    char pad00[0x10];
+    CompiledProgram_82B7F8E0 *program;
+    void *ctx14;
+    char pad18[4];
+    Shader_82B78A90 *shader;
+} Converter_82B78A90;
+
+extern unsigned int fn_82B6EA60(Converter_82B78A90 *self);
+extern float fn_82B6E130(void *ctx, unsigned int id);
+extern int fn_82B7F8E0(CompiledProgram_82B7F8E0 *program, int shaderType, int constant, int component,
+                       float value);
+extern unsigned int fn_82B6EAE8(Converter_82B78A90 *self, void *area, int arg2, int arg3);
+extern void fn_82AB15D0(void *obj, const char *format, const char *condition, const char *file, int line);
+
+#define XLT_FILE_82B78A90                                                                                    \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\translator"             \
+    "\\xltconvert.cpp"
+
+#define XLT_ASSERT_OK_82B78A90(sRet, line)                                                                   \
+    if ((sRet) != 0) {                                                                                       \
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "sRet == E_SSM_OK", XLT_FILE_82B78A90, (line));       \
+    }
+
+unsigned int *fn_82B78A90(Converter_82B78A90 *self, unsigned int *out)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned short uVar4;
-  unsigned short uVar5;
-  int iVar3;
-  unsigned short uVar6;
-  unsigned int *puVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  unsigned __int64 uVar11;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x1c);
-  uVar4 = fn_82B6EA60();
-  uVar5 = fn_82B6EA60(param_1);
-  uVar9 = fn_82B6E130(*(unsigned int *)(param_1 + 0x14),1000);
-  uVar10 = fn_82B6E130(*(unsigned int *)(param_1 + 0x14),0x3e9);
-  uVar11 = fn_82B6E130(*(unsigned int *)(param_1 + 0x14),0x3ea);
-  uVar2 = *(unsigned int *)(*(int *)(param_1 + 0x1c) + 0x5aa8);
-  lVar8 = 0x1e - (unsigned __int64)uVar2;
-  *(unsigned int *)(*(int *)(param_1 + 0x1c) + 0x5aa8) = uVar2 + 1;
-  iVar3 = fn_82B7F8E0(uVar9,*(unsigned int *)(param_1 + 0x10),**(unsigned int **)(param_1 + 0x1c),
-                            lVar8,0);
-  if (iVar3 != 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da8d4,0xffffffff820da3b8,0x2bcb);
-  }
-  iVar3 = fn_82B7F8E0(uVar10,*(unsigned int *)(param_1 + 0x10),**(unsigned int **)(param_1 + 0x1c)
-                            ,lVar8,1);
-  if (iVar3 != 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da8d4,0xffffffff820da3b8,0x2bd1);
-  }
-  iVar3 = fn_82B7F8E0(uVar11,*(unsigned int *)(param_1 + 0x10),**(unsigned int **)(param_1 + 0x1c)
-                            ,lVar8,2);
-  if (iVar3 != 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da8d4,0xffffffff820da3b8,0x2bd7);
-  }
-  iVar3 = fn_82B7F8E0((double)lbl_821AAD20,*(unsigned int *)(param_1 + 0x10),
-                            **(unsigned int **)(param_1 + 0x1c),lVar8,3);
-  if (iVar3 != 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da8d4,0xffffffff820da3b8,0x2bdd);
-  }
-  uVar6 = fn_82B6EAE8(param_1,(unsigned __int64)uVar1 + 0x4180,0,0x17);
-  *(unsigned short *)((int)param_2 + 2) = 3;
-  *param_2 = *param_2 & 0xe000ffff;
-  *(unsigned short *)((int)param_2 + 6) = uVar5;
-  puVar7 = param_2 + 2;
-  param_2[1] = param_2[1] & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)param_2 + 10) = 0;
-  *puVar7 = *puVar7 & 0xff00ffff | 0x410000;
-  *(unsigned char *)puVar7 = 1;
-  param_2[3] = param_2[3] & 0xffff9999 | 0x1111;
-  *(unsigned short *)((int)param_2 + 0x12) = 0;
-  param_2[4] = param_2[4] & 0xff00ffff | 0x500000;
-  param_2[5] = param_2[5] & 0xffff0000 | 0x8888;
-  *(unsigned short *)((int)param_2 + 0x1a) = 0x49;
-  param_2[6] = param_2[6] & 0xe000ffff;
-  *(unsigned short *)((int)param_2 + 0x1e) = uVar4;
-  param_2[7] = param_2[7] & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)param_2 + 0x22) = uVar5;
-  param_2[8] = param_2[8] & 0xff00ffff | 0x40000;
-  puVar7 = param_2 + 9;
-  *(short *)((int)param_2 + 0x26) = (short)lVar8;
-  *puVar7 = *puVar7 & 0xff00ffff | 0x10000;
-  *(unsigned char *)puVar7 = 1;
-  *(unsigned short *)((int)param_2 + 0x2a) = 0x40;
-  param_2[10] = param_2[10] & 0xe000ffff;
-  *(unsigned short *)((int)param_2 + 0x2e) = uVar6;
-  param_2[0xb] = param_2[0xb] & 0xff00ffff | 0x440000;
-  param_2[0xc] = 0x15;
-  *(unsigned short *)((int)param_2 + 0x36) = 0;
-  param_2[0xd] = param_2[0xd] & 0xff00ffff | 0x500000;
-  param_2[0xe] = param_2[0xe] & 0xffff8888;
-  *(unsigned short *)((int)param_2 + 0x3e) = uVar6;
-  param_2[0xf] = param_2[0xf] & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)param_2 + 0x42) = uVar4;
-  param_2[0x10] = param_2[0x10] & 0xff00ffff | 0x40000;
-  return param_2 + 0x11;
-}
+    Shader_82B78A90 *shader = self->shader;
+    unsigned int tmp1 = fn_82B6EA60(self);
+    unsigned int tmp2 = fn_82B6EA60(self);
+    void *as = self->ctx14;
+    float f0 = fn_82B6E130(as, 1000);
+    float f1 = fn_82B6E130(self->ctx14, 1001);
+    float f2 = fn_82B6E130(self->ctx14, 1002);
+    Shader_82B78A90 *constShader = self->shader;
+    int slot = 30 - constShader->nextConstant;
+    unsigned int reg3;
+    int sRet;
 
+    ++constShader->nextConstant;
+
+    sRet = fn_82B7F8E0(self->program, self->shader->type, slot, 0, f0);
+    XLT_ASSERT_OK_82B78A90(sRet, 0x2bcb);
+    sRet = fn_82B7F8E0(self->program, self->shader->type, slot, 1, f1);
+    XLT_ASSERT_OK_82B78A90(sRet, 0x2bd1);
+    sRet = fn_82B7F8E0(self->program, self->shader->type, slot, 2, f2);
+    XLT_ASSERT_OK_82B78A90(sRet, 0x2bd7);
+    sRet = fn_82B7F8E0(self->program, self->shader->type, slot, 3, 0.0f);
+    XLT_ASSERT_OK_82B78A90(sRet, 0x2bdd);
+
+    reg3 = fn_82B6EAE8(self, shader->symArea, 0, 0x17);
+
+    ((OpCode_82B78A90 *)out)->code = 3;
+    ((OpCode_82B78A90 *)out)->control = 0;
+    ++out;
+
+    ((Register_82B78A90 *)out)->bits.registerNum = tmp2;
+    ((Register_82B78A90 *)out)->bits.registerType = 4;
+    ((Register_82B78A90 *)out)->bits.modifierPresent = 0;
+    ((Register_82B78A90 *)out)->bits.relativeAddress = 0;
+    ++out;
+
+    ((Register_82B78A90 *)out)->bits.registerNum = 0;
+    ((Register_82B78A90 *)out)->bits.registerType = 1;
+    ((Register_82B78A90 *)out)->bits.modifierPresent = 1;
+    ((Register_82B78A90 *)out)->bits.relativeAddress = 0;
+    ((Register_82B78A90 *)out)->bits.header = 1;
+    ++out;
+
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleX = 1;
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleY = 1;
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleZ = 1;
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleW = 1;
+    ++out;
+
+    ((Register_82B78A90 *)out)->bits.registerNum = 0;
+    ((Register_82B78A90 *)out)->bits.registerType = 0x10;
+    ((Register_82B78A90 *)out)->bits.modifierPresent = 1;
+    ((Register_82B78A90 *)out)->bits.relativeAddress = 0;
+    ++out;
+
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleX = 0;
+    ((SourceModifier_82B78A90 *)out)->bits.negateX = 1;
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleY = 0;
+    ((SourceModifier_82B78A90 *)out)->bits.negateY = 1;
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleZ = 0;
+    ((SourceModifier_82B78A90 *)out)->bits.negateZ = 1;
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleW = 0;
+    ((SourceModifier_82B78A90 *)out)->bits.negateW = 1;
+    ++out;
+
+    ((OpCode_82B78A90 *)out)->code = 0x49;
+    ((OpCode_82B78A90 *)out)->control = 0;
+    ++out;
+
+    ((Register_82B78A90 *)out)->bits.registerNum = tmp1;
+    ((Register_82B78A90 *)out)->bits.registerType = 4;
+    ((Register_82B78A90 *)out)->bits.modifierPresent = 0;
+    ((Register_82B78A90 *)out)->bits.relativeAddress = 0;
+    ++out;
+
+    ((Register_82B78A90 *)out)->bits.registerNum = tmp2;
+    ((Register_82B78A90 *)out)->bits.registerType = 4;
+    ((Register_82B78A90 *)out)->bits.modifierPresent = 0;
+    ((Register_82B78A90 *)out)->bits.relativeAddress = 0;
+    ++out;
+
+    ((Register_82B78A90 *)out)->bits.registerNum = slot;
+    ((Register_82B78A90 *)out)->bits.registerType = 1;
+    ((Register_82B78A90 *)out)->bits.modifierPresent = 0;
+    ((Register_82B78A90 *)out)->bits.relativeAddress = 0;
+    ((Register_82B78A90 *)out)->bits.header = 1;
+    ++out;
+
+    ((OpCode_82B78A90 *)out)->code = 0x40;
+    ((OpCode_82B78A90 *)out)->control = 0;
+    ++out;
+
+    ((Register_82B78A90 *)out)->bits.registerNum = reg3;
+    ((Register_82B78A90 *)out)->bits.registerType = 4;
+    ((Register_82B78A90 *)out)->bits.modifierPresent = 1;
+    ((Register_82B78A90 *)out)->bits.relativeAddress = 0;
+    ++out;
+
+    *out = 0x15;
+    ++out;
+
+    ((Register_82B78A90 *)out)->bits.registerNum = 0;
+    ((Register_82B78A90 *)out)->bits.registerType = 0x10;
+    ((Register_82B78A90 *)out)->bits.modifierPresent = 1;
+    ((Register_82B78A90 *)out)->bits.relativeAddress = 0;
+    ++out;
+
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleX = 0;
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleY = 0;
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleZ = 0;
+    ((SourceModifier_82B78A90 *)out)->bits.swizzleW = 0;
+    ++out;
+
+    ((Register_82B78A90 *)out)->bits.registerNum = reg3;
+    ((Register_82B78A90 *)out)->bits.registerType = 4;
+    ((Register_82B78A90 *)out)->bits.modifierPresent = 0;
+    ((Register_82B78A90 *)out)->bits.relativeAddress = 0;
+    ++out;
+
+    ((Register_82B78A90 *)out)->bits.registerNum = tmp1;
+    ((Register_82B78A90 *)out)->bits.registerType = 4;
+    ((Register_82B78A90 *)out)->bits.modifierPresent = 0;
+    ((Register_82B78A90 *)out)->bits.relativeAddress = 0;
+    ++out;
+
+    return out;
+}

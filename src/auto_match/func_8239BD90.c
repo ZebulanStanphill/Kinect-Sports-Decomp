@@ -1,148 +1,166 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_822AA770();
-extern int fn_822ABA88();
-extern int fn_82399BA0();
-extern int fn_8239C118();
-extern int fn_824BD858();
-extern int fn_82508078();
-extern int fn_8288B760();
-extern unsigned int ltcg_pool_0_0f;
+typedef struct VTable_8239BD90 {
+    char pad0[0x34];
+    int (*get_server)(void *);
+    char pad38[4];
+    unsigned int (*get_rally)(void *);
+    char pad40[0x3c];
+    int (*get_winner)(void *, void *);
+    unsigned int (*get_key)(void *);
+    char pad84[0xc];
+    int (*get_foul)(void *);
+} VTable_8239BD90;
+
+typedef struct Match_8239BD90 {
+    VTable_8239BD90 *vt;
+} Match_8239BD90;
+
+typedef struct Array_8239BD90 {
+    void **data;
+    char pad4[0xc];
+    int selected;
+} Array_8239BD90;
+
+typedef struct Player_8239BD90 {
+    char pad0[0x168];
+    void *network;
+    int local;
+    char pad170[0xd4];
+    int backhand;
+    int valid_shot;
+} Player_8239BD90;
+
+typedef struct Target_8239BD90 {
+    char pad0[0xb0];
+    void *effect;
+} Target_8239BD90;
+
+typedef struct Context_8239BD90 {
+    char pad0[8];
+    Array_8239BD90 ***arrays;
+    char padC[0x84];
+    Target_8239BD90 *target;
+    char pad94[0x10];
+    void *audio;
+    char padA8[0xd0];
+    int muted;
+    char pad17C[0x158];
+    unsigned int long_rally;
+    char pad2D8[8];
+    Match_8239BD90 *match;
+    char pad2E4[0x78];
+    unsigned int effect_id;
+    char pad360[4];
+    float effect_first;
+    float effect_second;
+} Context_8239BD90;
+
+typedef struct Actor_8239BD90 {
+    char pad0[0x118];
+    int hit_table;
+    char pad11C[8];
+    int missed;
+    char pad128[0x60];
+    int powerful;
+    char pad18C[0xdc];
+    float spin;
+} Actor_8239BD90;
+
+extern int fn_82399BA0(void);
+extern Player_8239BD90 *fn_822AA770(void *);
+extern unsigned char fn_8288B760(void *);
+extern Player_8239BD90 *fn_822ABA88(void *, unsigned int);
+extern void fn_824BD858(Target_8239BD90 *, float, void *, float, unsigned int, int);
+extern void fn_8239C118(Context_8239BD90 *, unsigned int);
+extern void fn_82508078(void *, const char *, int);
 extern unsigned int lbl_83265A28;
 
-
-void fn_8239BD90(int param_1,int param_2)
-
+static int next_rand_pos(void)
 {
-  int *piVar1;
-  bool bVar2;
-  int iVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar3;
-  __int64 lVar7;
-  unsigned __int64 uVar8;
-  
-  if (*(int *)(param_1 + 0x178) != 0) {
-    return;
-  }
-  iVar4 = fn_82399BA0();
-  iVar5 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x34))(*(int **)(param_1 + 0x2e0));
-  iVar5 = fn_822AA770(*(unsigned int *)(iVar5 * 4 + **(int **)(param_1 + 8)));
-  if (iVar5 == 0) {
-LAB_8239be14:
-    bVar2 = false;
-  }
-  else {
-    if (*(int *)(iVar5 + 0x168) == 0) {
-      uVar6 = *(unsigned int *)(iVar5 + 0x16c);
-    }
-    else {
-      uVar6 = fn_8288B760();
-      uVar6 = uVar6 & 0xff;
-    }
-    bVar2 = true;
-    if (uVar6 == 0) goto LAB_8239be14;
-  }
-  iVar5 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x7c))(*(int **)(param_1 + 0x2e0),param_2);
-  piVar1 = *(int **)(iVar5 * 4 + **(int **)(param_1 + 8));
-  uVar3 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x80))(*(int **)(param_1 + 0x2e0));
-  iVar5 = fn_822ABA88(*(unsigned int *)(piVar1[4] * 4 + *piVar1),uVar3);
-  if ((iVar4 != 0) && (bVar2)) {
-    fn_824BD858((double)*(float *)(param_1 + 0x364),(double)*(float *)(param_1 + 0x368));
-  }
-  if ((*(int *)(param_2 + 0x118) == 0) && (*(int *)(param_2 + 0x124) != 0)) {
-    if (*(int *)(param_1 + 0x178) != 0) {
-      return;
-    }
-    uVar3 = 0xffffffff821b4d48;
-  }
-  else {
-    iVar4 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x90))();
-    if ((iVar4 == 2) || (iVar4 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x90))(), iVar4 == 5)) {
-      if (*(int *)(param_1 + 0x178) != 0) {
-        return;
-      }
-      uVar3 = 0xffffffff821b4d74;
-    }
-    else {
-      if (!bVar2) {
-        return;
-      }
-      iVar4 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x3c))();
-      if (iVar4 == 0) {
-        if (*(int *)(param_1 + 0x178) != 0) {
-          return;
-        }
-        uVar3 = 0xffffffff821b4c1c;
-      }
-      else if (*(int *)(param_2 + 0x188) == 0) {
-        uVar6 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x3c))();
-        if (uVar6 < *(unsigned int *)(param_1 + 0x2d4)) {
-          uVar6 = (**(int (***)())(**(int **)(param_1 + 0x2e0) + 0x3c))();
-          if (uVar6 < *(unsigned int *)(param_1 + 0x2d4) >> 1) {
-            if (ltcg_pool_0_0f < *(float *)(param_2 + 0x268)) {
-              lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-              uVar8 = (unsigned __int64)(-1 < (int)(-lbl_83265A28 & ~lbl_83265A28)) ^ 1;
-LAB_8239c098:
-              fn_8239C118(param_1,uVar8 + 8);
-              return;
-            }
-            lVar7 = (__int64)(int)lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-            lbl_83265A28 = (unsigned int)lVar7;
-            if (0 < lVar7) {
-              if (*(int *)(param_1 + 0x178) != 0) {
-                return;
-              }
-              uVar3 = 0xffffffff821b4c08;
-              goto LAB_8239c100;
-            }
-            if (*(float *)(param_2 + 0x268) < ltcg_pool_0_0f) {
-              uVar8 = (__int64)(int)lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-              lbl_83265A28 = (unsigned int)uVar8;
-              uVar8 = -(unsigned __int64)((-uVar8 & ~uVar8 & 0xffffffff) >> 0x1f != 0);
-              uVar8 = uVar8 << 0x20 | uVar8 & 0xfffffffb;
-              goto LAB_8239c098;
-            }
-            if (*(int *)(iVar5 + 0x248) != 0) {
-              if (*(int *)(iVar5 + 0x244) == 0) {
-                if (*(int *)(param_1 + 0x178) != 0) {
-                  return;
-                }
-                uVar3 = 0xffffffff821b4c60;
-              }
-              else {
-                if (*(int *)(param_1 + 0x178) != 0) {
-                  return;
-                }
-                uVar3 = 0xffffffff821b4c30;
-              }
-              goto LAB_8239c100;
-            }
-          }
-          if (*(int *)(param_1 + 0x178) != 0) {
-            return;
-          }
-          uVar3 = 0xffffffff821b4cac;
-        }
-        else {
-          if (*(int *)(param_1 + 0x178) != 0) {
-            return;
-          }
-          uVar3 = 0xffffffff821b4c90;
-        }
-      }
-      else {
-        if (*(int *)(param_1 + 0x178) != 0) {
-          return;
-        }
-        uVar3 = 0xffffffff821b4c78;
-      }
-    }
-  }
-LAB_8239c100:
-  fn_82508078(*(unsigned int *)(param_1 + 0xa4),uVar3,0);
-  return;
+    lbl_83265A28 = lbl_83265A28 * 0x19660du + 0x3c6ef35fu;
+    return (int)lbl_83265A28 > 0;
 }
 
+void fn_8239BD90(Context_8239BD90 *self, Actor_8239BD90 *actor)
+{
+    int flag;
+    Player_8239BD90 *server;
+    int is_local;
+    Array_8239BD90 *arr;
+    Player_8239BD90 *winner;
+
+    if (self->muted != 0) {
+        return;
+    }
+
+    flag = fn_82399BA0();
+    server = fn_822AA770((*self->arrays)[self->match->vt->get_server(self->match)]);
+    if (server != 0 && (server->network != 0 ? fn_8288B760(server->network) : server->local) != 0) {
+        is_local = 1;
+    } else {
+        is_local = 0;
+    }
+
+    arr = (*self->arrays)[self->match->vt->get_winner(self->match, actor)];
+    winner = fn_822ABA88(arr->data[arr->selected], self->match->vt->get_key(self->match));
+
+    if (flag != 0 && is_local != 0) {
+        fn_824BD858(self->target, self->effect_first, self->target->effect, self->effect_second,
+                    self->effect_id, 0);
+    }
+
+    if (actor->hit_table == 0 && actor->missed != 0) {
+        if (self->muted == 0) {
+            fn_82508078(self->audio, "inplay_foul_miss_table", 0);
+        }
+    } else if (self->match->vt->get_foul(self->match) == 2) {
+        if (self->muted == 0) {
+            fn_82508078(self->audio, "inplay_foul_hit_net_and_own_side", 0);
+        }
+    } else if (self->match->vt->get_foul(self->match) == 5) {
+        if (self->muted == 0) {
+            fn_82508078(self->audio, "inplay_foul_hit_net_and_own_side", 0);
+        }
+    } else if (is_local != 0) {
+        if (self->match->vt->get_rally(self->match) != 0) {
+            if (actor->powerful != 0) {
+                if (self->muted == 0) {
+                    fn_82508078(self->audio, "afterpoint_won_powerful", 0);
+                }
+            } else if (self->match->vt->get_rally(self->match) >= self->long_rally) {
+                if (self->muted == 0) {
+                    fn_82508078(self->audio, "afterpoint_won_rally_long", 0);
+                }
+            } else if (self->match->vt->get_rally(self->match) >= (self->long_rally >> 1)) {
+                if (self->muted == 0) {
+                    fn_82508078(self->audio, "afterpoint_won_rally_normal", 0);
+                }
+            } else if (actor->spin > 0.0f) {
+                fn_8239C118(self, next_rand_pos() ? 9u : 8u);
+            } else if (next_rand_pos()) {
+                if (self->muted == 0) {
+                    fn_82508078(self->audio, "afterpoint_decided", 0);
+                }
+            } else if (actor->spin < 0.0f) {
+                fn_8239C118(self, next_rand_pos() ? 3u : 8u);
+            } else if (winner->valid_shot != 0) {
+                if (winner->backhand != 0) {
+                    if (self->muted == 0) {
+                        fn_82508078(self->audio, "afterpoint_won_backhand", 0);
+                    }
+                } else {
+                    if (self->muted == 0) {
+                        fn_82508078(self->audio, "afterpoint_won_forehand", 0);
+                    }
+                }
+            } else {
+                if (self->muted == 0) {
+                    fn_82508078(self->audio, "afterpoint_won_rally_normal", 0);
+                }
+            }
+        } else {
+            if (self->muted == 0) {
+                fn_82508078(self->audio, "afterpoint_won_ace", 0);
+            }
+        }
+    }
+}

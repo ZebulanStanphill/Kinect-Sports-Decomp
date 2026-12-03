@@ -1,158 +1,130 @@
-#define CONCAT22(h,l) ((unsigned int)((((unsigned short)(h)) << 16) | ((unsigned short)(l))))
-#define CONCAT42(h,l) ((unsigned __int64)((((unsigned int)(h)) << 16) | ((unsigned short)(l))))
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-#define CONCAT62(h,l) ((unsigned __int64)((((unsigned __int64)(h)) << 16) | ((unsigned short)(l))))
-extern int fn_82E57888();
-extern int fn_82EF1D58();
-extern int fn_82F64CE0();
-extern int memcpy();
-extern int memset();
-extern unsigned int lbl_82154BB8;
-extern unsigned int lbl_82154BBC;
-extern unsigned int lbl_82154BBE;
-extern unsigned int lbl_82154BC0;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_78;
-extern unsigned int uStack_80;
-extern unsigned int uStack_88;
-extern unsigned int uStack_90;
+typedef struct Guid_82EF24C0 {
+    unsigned int Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+} Guid_82EF24C0;
 
+typedef struct Entry_82EF24C0 {
+    unsigned __int64 q0;
+    unsigned __int64 q1;
+    unsigned int u10;
+    unsigned int u14;
+    void *str;
+    unsigned int str_len;
+    unsigned int pad_len;
+    unsigned int u24;
+} Entry_82EF24C0;
 
-unsigned __int64 fn_82EF24C0(int *param_1,int param_2,unsigned int param_3,unsigned int *param_4)
+typedef struct Obj_82EF24C0 Obj_82EF24C0;
 
+typedef struct ObjVtbl_82EF24C0 {
+    void *f[5];
+    int (*GetSize)(Obj_82EF24C0 *self, unsigned __int64 *a, unsigned __int64 *b);
+} ObjVtbl_82EF24C0;
+
+struct Obj_82EF24C0 {
+    ObjVtbl_82EF24C0 *vt;
+    char pad4[8];
+    unsigned int ready;    /* 0x0c */
+    Guid_82EF24C0 guid;    /* 0x10 */
+    unsigned __int64 size; /* 0x20 */
+    char pad28[0x20];
+    void *name; /* 0x48 */
+    char pad4C[4];
+    char list[0x368];   /* 0x50 */
+    unsigned int count; /* 0x3b8 */
+};
+
+extern const Guid_82EF24C0 lbl_82154BB8;
+extern unsigned int fn_82F64CE0(void *s);
+extern void fn_82E57888(unsigned char **p, void *src, unsigned int len);
+extern void fn_82EF1D58(char *list, unsigned int index, Entry_82EF24C0 **out);
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void *memset(void *dst, int val, unsigned int n);
+unsigned long _byteswap_ulong(unsigned long);
+unsigned short _byteswap_ushort(unsigned short);
+unsigned __int64 _byteswap_uint64(unsigned __int64);
+
+static __forceinline void WriteGuid(unsigned char *dst, const Guid_82EF24C0 *src)
 {
-  unsigned __int64 *puVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 *puVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  unsigned __int64 *puVar6;
-  unsigned __int64 *apuStack_a0 [4];
-  unsigned __int64 uStack_90;
-  unsigned __int64 uStack_88;
-  unsigned __int64 uStack_80;
-  unsigned __int64 uStack_78;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  unsigned int uStack_50;
-  
-  if (param_1[3] == 0) {
-    uVar2 = 0xffffffffc00d36b6;
-  }
-  else if ((param_4 == (unsigned int *)0x0) || ((param_3 != 0 && (param_2 == 0)))) {
-    uVar2 = 0xffffffff80070057;
-  }
-  else {
-    (**(int (***)())(*param_1 + 0x14))(param_1,&uStack_80,0);
-    if (uStack_80 < 0x100000000) {
-      *param_4 = (unsigned int)uStack_80;
-      if (param_3 < (unsigned int)uStack_80) {
-        uVar2 = 0xffffffffc00d36b1;
-      }
-      else {
-        uStack_88 = *(unsigned __int64 *)(param_1 + 6);
-        uStack_90 = CONCAT44((unsigned int)*(unsigned char *)((int)param_1 + 0x13) << 0x18 |
-                             (unsigned int)*(unsigned char *)((int)param_1 + 0x12) << 0x10 |
-                             (unsigned int)*(unsigned char *)((int)param_1 + 0x11) << 8 |
-                             (unsigned int)*(unsigned char *)(param_1 + 4),
-                             CONCAT22(*(unsigned short *)(param_1 + 5) << 8 | *(unsigned short *)(param_1 + 5) >> 8,
-                                      *(unsigned short *)((int)param_1 + 0x16) << 8 |
-                                      *(unsigned short *)((int)param_1 + 0x16) >> 8));
-        memcpy(param_2,&uStack_90,0x10);
-        uVar4 = *(unsigned __int64 *)(param_1 + 8);
-        uStack_90 = ((((unsigned __int64)(uStack_90)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)((unsigned int)uVar4)) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-        uStack_90 = ((((unsigned __int64)(uStack_90)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((unsigned int)(uVar4 >> 0x20))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-        *(unsigned __int64 *)(param_2 + 0x10) =
-             ((uVar4 & 0xff) << 0x18 |
-             (uVar4 & 0xff00) << 8 |
-             (unsigned __int64)((((unsigned __int64)(uStack_90) >> 32) & 0xFFFFFFFF) >> 8) & 0xff00 | (unsigned __int64)((((unsigned __int64)(uStack_90) >> 32) & 0xFFFFFFFF) >> 0x18)) <<
-             0x20 | ((unsigned __int64)(((unsigned __int64)(uStack_90) >> 0) & 0xFFFFFFFF) & 0xff) << 0x18 |
-                    ((unsigned __int64)(((unsigned __int64)(uStack_90) >> 0) & 0xFFFFFFFF) & 0xff00) << 8 |
-                    (unsigned __int64)((((unsigned __int64)(uStack_90) >> 0) & 0xFFFFFFFF) >> 8) & 0xff00 |
-                    (unsigned __int64)((((unsigned __int64)(uStack_90) >> 0) & 0xFFFFFFFF) >> 0x18);
-        uStack_88 = lbl_82154BC0;
-        uStack_90 = CONCAT62(CONCAT42(lbl_82154BB8 << 0x18 |
-                                      (lbl_82154BB8 & 0xff00) << 8 |
-                                      lbl_82154BB8 >> 8 & 0xff00 | lbl_82154BB8 >> 0x18,
-                                      lbl_82154BBC << 8 | lbl_82154BBC >> 8),
-                             lbl_82154BBE << 8 | lbl_82154BBE >> 8);
-        memcpy(param_2 + 0x18,&uStack_90,0x10);
-        lVar5 = 0;
-        *(unsigned int *)(param_2 + 0x28) =
-             (unsigned int)*(unsigned char *)((int)param_1 + 0x3bb) << 0x18 |
-             (unsigned int)*(unsigned char *)((int)param_1 + 0x3ba) << 0x10 |
-             (unsigned int)*(unsigned char *)((int)param_1 + 0x3b9) << 8 | (unsigned int)*(unsigned char *)(param_1 + 0xee);
-        *(unsigned short *)(param_2 + 0x2c) = 0;
-        if (param_1[0x12] != 0) {
-          lVar5 = fn_82F64CE0();
-          lVar5 = (lVar5 + 1U & 0x7fff) << 1;
-        }
-        apuStack_a0[0] = (unsigned __int64 *)(param_2 + 0x30);
-        *(unsigned short *)(param_2 + 0x2e) = (unsigned short)(lVar5 << 8) | (unsigned short)((unsigned __int64)lVar5 >> 8);
-        fn_82E57888(apuStack_a0,param_1[0x12],lVar5);
-        puVar1 = apuStack_a0[0];
-        if (param_1[0xee] != 0) {
-          fn_82EF1D58(param_1 + 0x14,0,&uStack_90);
-          puVar3 = &uStack_78;
-          lVar5 = 5;
-          puVar6 = (unsigned __int64 *)((((unsigned __int64)(uStack_90) >> 0) & 0xFFFFFFFF) + -8);
-          do {
-            puVar6 = puVar6 + 1;
-            puVar3 = puVar3 + 1;
-            *puVar3 = *puVar6;
-            lVar5 = lVar5 + -1;
-          } while (lVar5 != 0);
-          uVar4 = ((unsigned __int64)uStack_54 + 6 & 0x7fffffff) * 2 + (unsigned __int64)uStack_50 & 0xffff;
-          *puVar1 = (((unsigned __int64)uStack_6c & 0xff) << 0x18 |
-                    ((unsigned __int64)uStack_6c & 0xff00) << 8 |
-                    (unsigned __int64)(uStack_6c >> 8) & 0xff00 | (unsigned __int64)(uStack_6c >> 0x18)) << 0x20 |
-                    ((unsigned __int64)uStack_70 & 0xff) << 0x18 |
-                    ((unsigned __int64)uStack_70 & 0xff00) << 8 |
-                    (unsigned __int64)(uStack_70 >> 8) & 0xff00 | (unsigned __int64)(uStack_70 >> 0x18);
-          puVar1[1] = (((unsigned __int64)uStack_64 & 0xff) << 0x18 |
-                      ((unsigned __int64)uStack_64 & 0xff00) << 8 |
-                      (unsigned __int64)(uStack_64 >> 8) & 0xff00 | (unsigned __int64)(uStack_64 >> 0x18)) << 0x20
-                      | ((unsigned __int64)uStack_68 & 0xff) << 0x18 |
-                        ((unsigned __int64)uStack_68 & 0xff00) << 8 |
-                        (unsigned __int64)(uStack_68 >> 8) & 0xff00 | (unsigned __int64)(uStack_68 >> 0x18);
-          *(unsigned short *)(puVar1 + 2) = (unsigned short)(uVar4 << 8) | (unsigned short)(uVar4 >> 8);
-          *(unsigned int *)((int)puVar1 + 0x12) =
-               uStack_60 << 0x18 | (uStack_60 & 0xff00) << 8 | uStack_60 >> 8 & 0xff00 |
-               uStack_60 >> 0x18;
-          *(unsigned int *)((int)puVar1 + 0x16) =
-               uStack_5c << 0x18 | (uStack_5c & 0xff00) << 8 | uStack_5c >> 8 & 0xff00 |
-               uStack_5c >> 0x18;
-          apuStack_a0[0] = (unsigned __int64 *)((int)puVar1 + 0x1e);
-          *(unsigned int *)((int)puVar1 + 0x1a) =
-               uStack_54 << 0x18 | (uStack_54 & 0xff00) << 8 | uStack_54 >> 8 & 0xff00 |
-               uStack_54 >> 0x18;
-          if ((unsigned __int64)uStack_54 != 0) {
-            fn_82E57888(apuStack_a0,uStack_58,uStack_54 << 1);
-          }
-                    /* WARNING: Subroutine does not return */
-          memset(apuStack_a0[0],0,(unsigned __int64)uStack_50);
-        }
-        uVar2 = 0;
-      }
-    }
-    else {
-      uVar2 = 0xffffffffc00d3a9a;
-    }
-  }
-  return uVar2;
+    Guid_82EF24C0 g;
+    g.Data1 = _byteswap_ulong(src->Data1);
+    g.Data2 = _byteswap_ushort(src->Data2);
+    g.Data3 = _byteswap_ushort(src->Data3);
+    memcpy(g.Data4, src->Data4, 8);
+    memcpy(dst, &g, 0x10);
 }
 
+int fn_82EF24C0(Obj_82EF24C0 *self, unsigned char *buf, unsigned int size, unsigned int *outSize)
+{
+    unsigned __int64 total;
+    unsigned char *p;
+    unsigned short name_len;
+    unsigned int i;
+
+    if (self->ready == 0) {
+        return 0xc00d36b6;
+    }
+    if (outSize == 0 || (size != 0 && buf == 0)) {
+        return 0x80070057;
+    }
+    self->vt->GetSize(self, &total, 0);
+    if (total >= 0x100000000ULL) {
+        return 0xc00d3a9a;
+    }
+    *outSize = (unsigned int)total;
+    if ((unsigned int)total > size) {
+        return 0xc00d36b1;
+    }
+
+    WriteGuid(buf, &self->guid);
+    p = buf + 0x10;
+    {
+        unsigned __int64 t = self->size;
+        *(unsigned __int64 *)p = _byteswap_uint64(t);
+    }
+    p += 8;
+    WriteGuid(p, &lbl_82154BB8);
+    p += 0x10;
+    *(unsigned int *)p = _byteswap_ulong(self->count);
+    p += 4;
+    *(unsigned short *)p = 0;
+    p += 2;
+    name_len = 0;
+    if (self->name != 0) {
+        name_len = (unsigned short)((fn_82F64CE0(self->name) + 1) * 2);
+    }
+    *(unsigned short *)p = _byteswap_ushort(name_len);
+    p += 2;
+    fn_82E57888(&p, self->name, name_len);
+
+    for (i = 0; i < self->count; i++) {
+        Entry_82EF24C0 *pe;
+        Entry_82EF24C0 entry;
+        unsigned short record_len;
+
+        fn_82EF1D58(self->list, i, &pe);
+        entry = *pe;
+        *(unsigned __int64 *)p = _byteswap_uint64(entry.q0);
+        p += 8;
+        *(unsigned __int64 *)p = _byteswap_uint64(entry.q1);
+        p += 8;
+        record_len = (unsigned short)((entry.str_len + 6) * 2 + entry.pad_len);
+        *(unsigned short *)p = _byteswap_ushort(record_len);
+        p += 2;
+        *(unsigned int *)p = _byteswap_ulong(entry.u10);
+        p += 4;
+        *(unsigned int *)p = _byteswap_ulong(entry.u14);
+        p += 4;
+        *(unsigned int *)p = _byteswap_ulong(entry.str_len);
+        p += 4;
+        if (entry.str_len != 0) {
+            fn_82E57888(&p, entry.str, entry.str_len * 2);
+        }
+        memset(p, 0, entry.pad_len);
+        p += entry.pad_len;
+    }
+
+    return 0;
+}

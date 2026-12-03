@@ -1,143 +1,182 @@
-extern int fn_82A2A288();
-extern int fn_82E4FE40();
-extern int fn_82E50BE8();
-extern int fn_82E57620();
-extern int fn_82E576A8();
-extern int fn_82E57820();
-extern int fn_82E59EC8();
+typedef struct Parser_82F3E948 Parser_82F3E948;
 
+typedef struct ParserVt_82F3E948 {
+    void *f[11];
+    unsigned __int64 (*GetSize)(Parser_82F3E948 *p);
+} ParserVt_82F3E948;
 
-unsigned __int64 fn_82F3E948(int *param_1,unsigned int *param_2)
+struct Parser_82F3E948 {
+    ParserVt_82F3E948 *vt;
+    int f4;
+    int f8;
+    void *fc;
+    char f10[0x10];
+    char f20[8];
+    char stream[0x18];
+    unsigned int avail;
+    int f44;
+    unsigned int f48;
+    void *buf1;
+    unsigned short *buf2;
+    unsigned short *buf3;
+    unsigned int len1;
+    unsigned int len2;
+    unsigned int len3;
+};
 
+extern int fn_82E57620(void *dst, void *stream);
+extern int fn_82E576A8(void *dst, void *stream);
+extern int fn_82E59EC8(unsigned int *dst, void *stream);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern void fn_82E4FE40(void *mem);
+extern int fn_82E57820(void *dst, void *stream, unsigned int len);
+extern int fn_82A2A288(unsigned int cp, unsigned int flags, const char *src, int src_len, unsigned short *dst,
+                       int dst_len);
+extern int fn_82A1F470(void);
+
+int fn_82F3E948(Parser_82F3E948 *p, unsigned int *needed)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  unsigned __int64 uVar5;
-  int *piVar9;
-  int *piVar10;
-  unsigned int *puVar11;
-  
-  if (param_1[3] == 0) {
-    return 0xffffffffc00d36b6;
-  }
-  if (param_2 == (unsigned int *)0x0) {
-    return 0xffffffff80070057;
-  }
-  uVar1 = param_1[0x10];
-  iVar7 = 0;
-  iVar8 = 0;
-  if (uVar1 < 0x28) {
-    *param_2 = 0x28;
-    return 0xffffffffc00d36b1;
-  }
-  piVar9 = param_1 + 10;
-  fn_82E57620(param_1 + 4,piVar9);
-  fn_82E576A8(param_1 + 8,piVar9);
-  uVar3 = fn_82E59EC8(param_1 + 0x12,piVar9);
-  if ((__int64)uVar3 < 0) {
-LAB_82f3ec50:
-    if ((int)uVar3 == -0x3ff2c94f) goto LAB_82f3ec9c;
-  }
-  else {
-    piVar10 = param_1 + 0x16;
-    uVar3 = fn_82E59EC8(piVar10,piVar9);
-    if ((__int64)uVar3 < 0) goto LAB_82f3ec50;
-    if (param_1[0x13] != 0) {
-      fn_82E4FE40();
-    }
-    param_1[0x13] = 0;
-    if (*piVar10 == 0) {
-LAB_82f3ea5c:
-      puVar11 = (unsigned int *)(param_1 + 0x17);
-      uVar3 = fn_82E59EC8(puVar11,piVar9);
-      if (-1 < (__int64)uVar3) {
-        if (param_1[0x14] != 0) {
-          fn_82E4FE40();
-        }
-        uVar2 = *puVar11;
-        param_1[0x14] = 0;
-        if (uVar2 == 0) {
-LAB_82f3eb6c:
-          puVar11 = (unsigned int *)(param_1 + 0x18);
-          uVar3 = fn_82E59EC8(puVar11,piVar9);
-          if (-1 < (__int64)uVar3) {
-            if (param_1[0x15] != 0) {
-              fn_82E4FE40();
-            }
-            uVar2 = *puVar11;
-            param_1[0x15] = 0;
-            if (uVar2 != 0) {
-              lVar4 = ((unsigned __int64)uVar2 & 0x7fffffff) << 1;
-              if (0x7fffffff < uVar2) {
-                lVar4 = -1;
-              }
-              iVar6 = fn_82E50BE8(lVar4,0,0,0,0);
-              param_1[0x15] = iVar6;
-              if ((iVar6 == 0) || (iVar8 = fn_82E50BE8(*puVar11,0,0,0,0), iVar8 == 0))
-              goto LAB_82f3ea3c;
-              uVar3 = fn_82E57820(iVar8,piVar9,*puVar11);
-              if (-1 < (__int64)uVar3) {
-                *(unsigned char *)(*puVar11 + iVar8 + -1) = 0;
-                iVar6 = fn_82A2A288(0,0,iVar8,0xffffffffffffffff,param_1[0x15],*puVar11);
-                if (iVar6 == 0) goto LAB_82f3eb38;
-                *(unsigned short *)(*puVar11 * 2 + param_1[0x15] + -2) = 0;
-              }
-            }
-          }
-        }
-        else {
-          lVar4 = ((unsigned __int64)uVar2 & 0x7fffffff) << 1;
-          if (0x7fffffff < uVar2) {
-            lVar4 = -1;
-          }
-          iVar6 = fn_82E50BE8(lVar4,0,0,0,0);
-          param_1[0x14] = iVar6;
-          if ((iVar6 == 0) || (iVar7 = fn_82E50BE8(*puVar11,0,0,0,0), iVar7 == 0))
-          goto LAB_82f3ea3c;
-          uVar3 = fn_82E57820(iVar7,piVar9,*puVar11);
-          if (-1 < (__int64)uVar3) {
-            *(unsigned char *)(iVar7 + *puVar11 + -1) = 0;
-            iVar6 = fn_82A2A288(0,0,iVar7,0xffffffffffffffff,param_1[0x14],*puVar11);
-            if (iVar6 != 0) {
-              *(unsigned short *)(*puVar11 * 2 + param_1[0x14] + -2) = 0;
-              goto LAB_82f3eb6c;
-            }
-LAB_82f3eb38:
-            uVar3 = thunk_FUN_82a2b798();
-            if (0 < (int)uVar3) {
-              uVar3 = uVar3 & 0xffff | 0x80070000;
-            }
-          }
-        }
-      }
-      goto LAB_82f3ec50;
-    }
-    uVar3 = fn_82E50BE8(*piVar10,0,0,0,0);
-    param_1[0x13] = (int)uVar3;
-    if ((uVar3 & 0xffffffff) != 0) {
-      uVar3 = fn_82E57820(uVar3,piVar9,*piVar10);
-      if ((__int64)uVar3 < 0) goto LAB_82f3ec50;
-      goto LAB_82f3ea5c;
-    }
-LAB_82f3ea3c:
-    uVar3 = 0xffffffff8007000e;
-  }
-  *param_2 = uVar1 - param_1[0x10];
-  if ((-1 < (int)uVar3) && (uVar5 = (**(int (***)())(*param_1 + 0x2c))(param_1), uVar5 != *param_2)) {
-    uVar3 = 0xffffffffc00d3a9a;
-  }
-LAB_82f3ec9c:
-  if (iVar7 != 0) {
-    fn_82E4FE40(iVar7);
-  }
-  if (iVar8 != 0) {
-    fn_82E4FE40(iVar8);
-  }
-  return uVar3;
-}
+    int hr;
+    unsigned int avail;
+    char *tmp1;
+    char *tmp2;
+    void *stream;
 
+    if (p->fc == 0) {
+        return (int)0xC00D36B6;
+    }
+    if (needed == 0) {
+        return (int)0x80070057;
+    }
+
+    avail = p->avail;
+    tmp1 = 0;
+    tmp2 = 0;
+    if (avail < 0x28) {
+        *needed = 0x28;
+        hr = (int)0xC00D36B1;
+        goto Cleanup;
+    }
+
+    stream = p->stream;
+    fn_82E57620(p->f10, stream);
+    fn_82E576A8(p->f20, stream);
+    hr = fn_82E59EC8(&p->f48, stream);
+    if (hr < 0) {
+        goto CheckResult;
+    }
+
+    hr = fn_82E59EC8(&p->len1, stream);
+    if (hr < 0) {
+        goto CheckResult;
+    }
+    if (p->buf1 != 0) {
+        fn_82E4FE40(p->buf1);
+    }
+    p->buf1 = 0;
+    if (p->len1 != 0) {
+        p->buf1 = fn_82E50BE8(p->len1, 0, 0, 0, 0);
+        if (p->buf1 == 0) {
+            hr = (int)0x8007000E;
+            goto Done;
+        }
+        hr = fn_82E57820(p->buf1, stream, p->len1);
+        if (hr < 0) {
+            goto CheckResult;
+        }
+    }
+
+    hr = fn_82E59EC8(&p->len2, stream);
+    if (hr < 0) {
+        goto CheckResult;
+    }
+    if (p->buf2 != 0) {
+        fn_82E4FE40(p->buf2);
+    }
+    p->buf2 = 0;
+    if (p->len2 != 0) {
+        unsigned int n = p->len2;
+        p->buf2 = (unsigned short *)fn_82E50BE8(n <= 0x7fffffffu ? n * 2 : (unsigned int)-1, 0, 0, 0, 0);
+        if (p->buf2 == 0) {
+            hr = (int)0x8007000E;
+            goto Done;
+        }
+        tmp1 = (char *)fn_82E50BE8(p->len2, 0, 0, 0, 0);
+        if (tmp1 == 0) {
+            hr = (int)0x8007000E;
+            goto Done;
+        }
+        hr = fn_82E57820(tmp1, stream, p->len2);
+        if (hr < 0) {
+            goto CheckResult;
+        }
+        tmp1[p->len2 - 1] = 0;
+        if (fn_82A2A288(0, 0, tmp1, -1, p->buf2, p->len2) == 0) {
+            int err = fn_82A1F470();
+            if (err <= 0) {
+                hr = err;
+            } else {
+                hr = (err & 0xffff) | 0x80070000;
+            }
+            goto CheckResult;
+        }
+        p->buf2[p->len2 - 1] = 0;
+    }
+
+    hr = fn_82E59EC8(&p->len3, stream);
+    if (hr < 0) {
+        goto CheckResult;
+    }
+    if (p->buf3 != 0) {
+        fn_82E4FE40(p->buf3);
+    }
+    p->buf3 = 0;
+    if (p->len3 != 0) {
+        unsigned int n = p->len3;
+        unsigned int len3;
+        p->buf3 = (unsigned short *)fn_82E50BE8(n <= 0x7fffffffu ? n * 2 : (unsigned int)-1, 0, 0, 0, 0);
+        if (p->buf3 == 0) {
+            hr = (int)0x8007000E;
+            goto Done;
+        }
+        len3 = p->len3;
+        tmp2 = (char *)fn_82E50BE8(len3, 0, 0, 0, 0);
+        if (tmp2 == 0) {
+            hr = (int)0x8007000E;
+            goto Done;
+        }
+        hr = fn_82E57820(tmp2, stream, p->len3);
+        if (hr < 0) {
+            goto CheckResult;
+        }
+        tmp2[p->len3 - 1] = 0;
+        if (fn_82A2A288(0, 0, tmp2, -1, p->buf3, p->len3) == 0) {
+            int err = fn_82A1F470();
+            if (err <= 0) {
+                hr = err;
+            } else {
+                hr = (err & 0xffff) | 0x80070000;
+            }
+            goto CheckResult;
+        }
+        p->buf3[p->len3 - 1] = 0;
+    }
+
+CheckResult:
+    if (hr == (int)0xC00D36B1) {
+        goto Cleanup;
+    }
+Done:
+    *needed = avail - p->avail;
+    if (hr >= 0 && p->vt->GetSize(p) != *needed) {
+        hr = (int)0xC00D3A9A;
+    }
+Cleanup:
+    if (tmp1 != 0) {
+        fn_82E4FE40(tmp1);
+    }
+    if (tmp2 != 0) {
+        fn_82E4FE40(tmp2);
+    }
+    return hr;
+}

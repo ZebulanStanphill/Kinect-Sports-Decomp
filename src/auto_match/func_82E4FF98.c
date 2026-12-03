@@ -1,180 +1,281 @@
-typedef unsigned char bool;
-extern int fn_82E4FE40();
-extern int fn_82E4FE80();
-extern int fn_82EE00A8();
-extern int fn_83143A60();
+typedef struct IUnknownVtbl_82E4FF98 {
+    void *QueryInterface;
+    void *AddRef;
+    unsigned int (*Release)(void *);
+} IUnknownVtbl_82E4FF98;
 
+typedef struct IUnknown_82E4FF98 {
+    IUnknownVtbl_82E4FF98 *vt;
+} IUnknown_82E4FF98;
 
-unsigned __int64 fn_82E4FF98(unsigned short *param_1,int param_2)
+typedef struct ClipData_82E4FF98 {
+    unsigned int cbSize;
+    int ulClipFmt;
+    void *pClipData;
+} ClipData_82E4FF98;
 
+typedef struct BstrBlob_82E4FF98 {
+    unsigned int cbSize;
+    void *pData;
+} BstrBlob_82E4FF98;
+
+typedef struct VersionedStream_82E4FF98 {
+    char guid[16];
+    IUnknown_82E4FF98 *pStream;
+} VersionedStream_82E4FF98;
+
+typedef struct PropVariant_82E4FF98 {
+    unsigned short vt;
+    unsigned short wReserved1;
+    unsigned short wReserved2;
+    unsigned short wReserved3;
+
+    union {
+        void *ptr;
+        double dblVal;
+        IUnknown_82E4FF98 *punk;
+        ClipData_82E4FF98 *pclipdata;
+        VersionedStream_82E4FF98 *pVersionedStream;
+
+        struct {
+            unsigned int cElems;
+            void *pElems;
+        } ca;
+
+        struct {
+            unsigned int cElems;
+            void **pElems;
+        } calpstr;
+
+        struct {
+            unsigned int cElems;
+            ClipData_82E4FF98 *pElems;
+        } caclipdata;
+
+        struct {
+            unsigned int cElems;
+            BstrBlob_82E4FF98 *pElems;
+        } cabstrblob;
+    } u;
+} PropVariant_82E4FF98;
+
+extern void fn_82E4FE40(void *);
+extern int fn_82E4FE80(unsigned int, void *, int);
+extern void fn_82EE00A8(void *);
+extern int fn_83143A60(PropVariant_82E4FF98 *);
+extern void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
+int fn_82E4FF98(PropVariant_82E4FF98 *pvar_in, int fFreeRaw)
 {
-  bool bVar1;
-  unsigned short uVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  int iVar7;
-  
-  uVar5 = 0;
-  if (param_1 == (unsigned short *)0x0) {
-    return 0;
-  }
-  uVar2 = *param_1;
-  if (0x48 < uVar2) {
-    if (uVar2 < 0x1016) {
-      if (uVar2 < 0x1010) {
-        if (uVar2 < 0x1009) {
-          if (uVar2 == 0x1008) {
-            if ((*(int *)(param_1 + 6) != 0) && (uVar6 = 0, *(int *)(param_1 + 4) != 0)) {
-              iVar7 = 0;
-              do {
-                if (*(int *)(*(int *)(param_1 + 6) + iVar7) != 0) {
-                  fn_82EE00A8(*(int *)(*(int *)(param_1 + 6) + iVar7));
-                }
-                uVar6 = uVar6 + 1;
-                iVar7 = iVar7 + 4;
-              } while (uVar6 < *(unsigned int *)(param_1 + 4));
-            }
-          }
-          else {
-            if (uVar2 == 0x49) {
-              iVar7 = *(int *)(param_1 + 4);
-              if (iVar7 == 0) goto LAB_82e50038;
-              iVar3 = *(int *)(iVar7 + 0x10);
-              if (iVar3 != 0) {
-                if (param_2 != 0) goto LAB_82e500b8;
-                (**(int (***)())(**(int **)(iVar7 + 0x10) + 8))();
-              }
-              goto LAB_82e500bc;
-            }
-            if (uVar2 == 0xfff) goto LAB_82e50138;
-            if ((uVar2 < 0x1002) || (0x1007 < uVar2)) goto LAB_82e50014;
-          }
-        }
-        else {
-          if (uVar2 < 0x100a) {
-LAB_82e50014:
-            uVar5 = fn_83143A60(param_1);
-            if ((int)uVar5 == -0x7ffdfff8) {
-              uVar5 = 0xffffffff80030057;
-            }
-            goto LAB_82e50038;
-          }
-          if (0x100b < uVar2) {
-            if (uVar2 != 0x100c) goto LAB_82e50014;
-            if (*(int *)(param_1 + 6) != 0) {
-              uVar5 = fn_82E4FE80(*(unsigned int *)(param_1 + 4),*(int *)(param_1 + 6),0);
-            }
-          }
-        }
-      }
-    }
-    else {
-      if (uVar2 < 0x101e) goto LAB_82e50014;
-      if (uVar2 < 0x1020) {
-        if ((*(int *)(param_1 + 6) != 0) && (uVar6 = 0, *(int *)(param_1 + 4) != 0)) {
-          iVar7 = 0;
-          do {
-            fn_82E4FE40(*(unsigned int *)(*(int *)(param_1 + 6) + iVar7));
-            uVar6 = uVar6 + 1;
-            iVar7 = iVar7 + 4;
-          } while (uVar6 < *(unsigned int *)(param_1 + 4));
-        }
-      }
-      else if (uVar2 != 0x1040) {
-        if (uVar2 == 0x1047) {
-          if ((*(int *)(param_1 + 6) != 0) && (uVar6 = 0, *(int *)(param_1 + 4) != 0)) {
-            iVar7 = 0;
-            do {
-              fn_82E4FE40(*(unsigned int *)(*(int *)(param_1 + 6) + iVar7 + 8));
-              uVar6 = uVar6 + 1;
-              iVar7 = iVar7 + 0xc;
-            } while (uVar6 < *(unsigned int *)(param_1 + 4));
-          }
-        }
-        else if (uVar2 != 0x1048) {
-          if (uVar2 != 0x1fff) {
-            bVar1 = uVar2 == 0xffff;
-            goto LAB_82e50244;
-          }
-          if ((*(int *)(param_1 + 6) != 0) && (uVar6 = 0, *(int *)(param_1 + 4) != 0)) {
-            iVar7 = 0;
-            do {
-              if (*(int *)(*(int *)(param_1 + 6) + iVar7 + 4) != 0) {
-                fn_82E4FE40();
-              }
-              uVar6 = uVar6 + 1;
-              iVar7 = iVar7 + 8;
-            } while (uVar6 < *(unsigned int *)(param_1 + 4));
-          }
-        }
-      }
-    }
-    piVar4 = *(int **)(param_1 + 6);
-    goto LAB_82e50144;
-  }
-  if (uVar2 == 0x48) {
-LAB_82e500f0:
-    piVar4 = *(int **)(param_1 + 4);
-LAB_82e5013c:
-    if (piVar4 == (int *)0x0) goto LAB_82e50038;
-  }
-  else {
-    if (uVar2 < 0x42) {
-      if (uVar2 != 0x41) {
-        if (uVar2 < 0x16) {
-          if ((0xf < uVar2) || (uVar2 < 8)) goto LAB_82e50038;
-          if (uVar2 == 8) {
-            if (*(int *)(param_1 + 4) != 0) {
-              fn_82EE00A8();
-            }
-            goto LAB_82e50038;
-          }
-          if ((9 < uVar2) && (uVar2 < 0xc)) goto LAB_82e50038;
-        }
-        else if (0x1d < uVar2) {
-          if (uVar2 < 0x20) goto LAB_82e500f0;
-          bVar1 = uVar2 == 0x40;
-LAB_82e50244:
-          if (bVar1) goto LAB_82e50038;
-        }
-        goto LAB_82e50014;
-      }
-LAB_82e50138:
-      piVar4 = *(int **)(param_1 + 6);
-      goto LAB_82e5013c;
-    }
-    if ((((uVar2 == 0x42) || (uVar2 == 0x43)) || (uVar2 == 0x44)) || (uVar2 == 0x45)) {
-      piVar4 = *(int **)(param_1 + 4);
-      if (piVar4 == (int *)0x0) goto LAB_82e50038;
-      if (param_2 == 0) {
-        (**(int (***)())(*piVar4 + 8))();
-        goto LAB_82e50038;
-      }
-    }
-    else {
-      if (uVar2 == 0x46) goto LAB_82e50138;
-      if (uVar2 != 0x47) goto LAB_82e50014;
-      if (*(int *)(param_1 + 4) == 0) goto LAB_82e50038;
-      iVar3 = *(int *)(*(int *)(param_1 + 4) + 8);
-LAB_82e500b8:
-      fn_82E4FE40(iVar3);
-LAB_82e500bc:
-      piVar4 = *(int **)(param_1 + 4);
-    }
-  }
-LAB_82e50144:
-  fn_82E4FE40(piVar4);
-LAB_82e50038:
-  param_1[0] = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  return uVar5;
-}
+    PropVariant_82E4FF98 *pvar = pvar_in;
+    int hr = 0;
+    unsigned int i;
 
+    if (pvar == 0) {
+        return 0;
+    }
+
+    switch (pvar->vt) {
+    case 0xffff:
+        break;
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 0xa:
+    case 0xb:
+    case 0x10:
+    case 0x11:
+    case 0x12:
+    case 0x13:
+    case 0x14:
+    case 0x15:
+        break;
+    case 0x40:
+        break;
+
+    case 8:
+        if (pvar->u.ptr != 0) {
+            fn_82EE00A8(pvar->u.ptr);
+        }
+        break;
+
+    case 0x41:
+    case 0x46:
+    case 0xfff:
+        if (pvar->u.ca.pElems != 0) {
+            fn_82E4FE40(pvar->u.ca.pElems);
+        }
+        break;
+
+    case 0x1e:
+    case 0x1f:
+    case 0x48:
+        if (pvar->u.ptr != 0) {
+            fn_82E4FE40(pvar->u.ptr);
+        }
+        break;
+
+    case 0x42:
+        if (pvar->u.punk != 0) {
+            if (fFreeRaw != 0) {
+                fn_82E4FE40(pvar->u.punk);
+            } else {
+                pvar->u.punk->vt->Release(pvar->u.punk);
+            }
+        }
+        break;
+
+    case 0x43:
+        if (pvar->u.punk != 0) {
+            if (fFreeRaw != 0) {
+                fn_82E4FE40(pvar->u.punk);
+            } else {
+                pvar->u.punk->vt->Release(pvar->u.punk);
+            }
+        }
+        break;
+
+    case 0x44:
+        if (pvar->u.punk != 0) {
+            if (fFreeRaw != 0) {
+                fn_82E4FE40(pvar->u.punk);
+            } else {
+                pvar->u.punk->vt->Release(pvar->u.punk);
+            }
+        }
+        break;
+
+    case 0x45:
+        if (pvar->u.punk != 0) {
+            if (fFreeRaw != 0) {
+                fn_82E4FE40(pvar->u.punk);
+            } else {
+                pvar->u.punk->vt->Release(pvar->u.punk);
+            }
+        }
+        break;
+
+    case 0x47:
+        if (pvar->u.pclipdata != 0) {
+            fn_82E4FE40(pvar->u.pclipdata->pClipData);
+            fn_82E4FE40(pvar->u.pclipdata);
+        }
+        break;
+
+    case 0x49:
+        if (pvar->u.pVersionedStream != 0) {
+            if (pvar->u.pVersionedStream->pStream != 0) {
+                if (fFreeRaw != 0) {
+                    fn_82E4FE40(pvar->u.pVersionedStream->pStream);
+                } else {
+                    pvar->u.pVersionedStream->pStream->vt->Release(pvar->u.pVersionedStream->pStream);
+                }
+            }
+            fn_82E4FE40(pvar->u.pVersionedStream);
+        }
+        break;
+
+    case 0x1008:
+        if (pvar->u.calpstr.pElems != 0) {
+            i = 0;
+            if (i < pvar->u.calpstr.cElems) {
+                unsigned int off = 0;
+                do {
+                    if (*(void **)((char *)pvar->u.calpstr.pElems + off) != 0) {
+                        fn_82EE00A8(*(void **)((char *)pvar->u.calpstr.pElems + off));
+                    }
+                    i++;
+                    off += 4;
+                } while (i < pvar->u.calpstr.cElems);
+            }
+        }
+        goto FreeVec;
+
+    case 0x100c:
+        if (pvar->u.ca.pElems != 0) {
+            hr = fn_82E4FE80(pvar->u.ca.cElems, pvar_in->u.ca.pElems, 0);
+        }
+        goto FreeVec;
+
+    case 0x1047:
+        if (pvar->u.caclipdata.pElems != 0) {
+            i = 0;
+            if (i < pvar->u.caclipdata.cElems) {
+                unsigned int off = 0;
+                do {
+                    ClipData_82E4FF98 *cd = (ClipData_82E4FF98 *)((char *)pvar->u.caclipdata.pElems + off);
+                    fn_82E4FE40(cd->pClipData);
+                    i++;
+                    off += 12;
+                } while (i < pvar->u.caclipdata.cElems);
+            }
+        }
+        goto FreeVec;
+
+    case 0x1fff:
+        if (pvar->u.cabstrblob.pElems != 0) {
+            i = 0;
+            if (i < pvar->u.cabstrblob.cElems) {
+                unsigned int off = 0;
+                do {
+                    BstrBlob_82E4FF98 *bb = (BstrBlob_82E4FF98 *)((char *)pvar->u.cabstrblob.pElems + off);
+                    if (bb->pData != 0) {
+                        fn_82E4FE40(bb->pData);
+                    }
+                    i++;
+                    off += 8;
+                } while (i < pvar->u.cabstrblob.cElems);
+            }
+        }
+        goto FreeVec;
+
+    case 0x101e:
+    case 0x101f:
+        if (pvar->u.calpstr.pElems != 0) {
+            i = 0;
+            if (i < pvar->u.calpstr.cElems) {
+                unsigned int off = 0;
+                do {
+                    fn_82E4FE40(*(void **)((char *)pvar->u.calpstr.pElems + off));
+                    i++;
+                    off += 4;
+                } while (i < pvar->u.calpstr.cElems);
+            }
+        }
+    case 0x1002:
+    case 0x1003:
+    case 0x1004:
+    case 0x1005:
+    case 0x1006:
+    case 0x1007:
+    case 0x100a:
+    case 0x100b:
+    case 0x1010:
+    case 0x1011:
+    case 0x1012:
+    case 0x1013:
+    case 0x1014:
+    case 0x1015:
+    case 0x1040:
+    case 0x1048:
+    FreeVec:
+        fn_82E4FE40(pvar->u.ca.pElems);
+        break;
+
+    default:
+        hr = fn_83143A60(pvar);
+        if (hr == (int)0x80020008) {
+            hr = (int)0x80030057;
+        }
+        break;
+    }
+
+    memset(pvar, 0, 16);
+    return hr;
+}

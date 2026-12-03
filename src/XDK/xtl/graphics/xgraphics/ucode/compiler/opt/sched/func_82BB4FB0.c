@@ -1,142 +1,131 @@
-#define true 1
-extern int fn_82AB15D0();
-extern int fn_82BD32C0();
-extern int fn_82BD32F8();
+extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char *file, int line);
+extern unsigned char fn_82BD32C0(void *inst);
+extern unsigned char fn_82BD32F8(void *inst);
 
+#define SCHED_FILE                                                                                           \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\"                            \
+    "compiler\\opt\\sched.cpp"
 
-void fn_82BB4FB0(int *param_1,int *param_2)
+#define SCHED_ASSERT_TEXT(e, text, line)                                                                     \
+    if (!(e))                                                                                                \
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", text, SCHED_FILE, line)
 
+enum {
+    TP_NORMAL = 0,
+    SP_NORMAL = 1,
+    TP_NOYIELD = 2,
+    SP_NOYIELD = 3
+};
+
+typedef struct InstVTable_82BB4FB0 {
+    char pad0[0x14];
+    unsigned char (*is_sp)(void *);
+    unsigned char (*is_tp)(void *);
+} InstVTable_82BB4FB0;
+
+typedef struct Inst_82BB4FB0 {
+    InstVTable_82BB4FB0 *vt;
+} Inst_82BB4FB0;
+
+typedef struct SchedNode_82BB4FB0 {
+    char pad0[0x28];
+    Inst_82BB4FB0 *inst;
+    char pad2C[0x10];
+    int delay;
+    struct SchedNode_82BB4FB0 *sibling;
+} SchedNode_82BB4FB0;
+
+typedef struct Group_82BB4FB0 {
+    SchedNode_82BB4FB0 *slots[2];
+} Group_82BB4FB0;
+
+typedef struct YieldState_82BB4FB0 {
+    SchedNode_82BB4FB0 *yield_disabler;
+    int cur_state;
+} YieldState_82BB4FB0;
+
+void fn_82BB4FB0(YieldState_82BB4FB0 *self, Group_82BB4FB0 *group)
 {
-  int *piVar1;
-  int iVar2;
-  char cVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  int iVar6;
-  unsigned int uVar7;
-  
-  iVar6 = 0;
-  if ((param_1[1] == 3) || (param_1[1] == 2)) {
-    uVar7 = 1;
-    if (*param_1 == 0) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e0158,0xffffffff820e0168,0x181);
-    }
-    iVar2 = *param_1;
-    do {
-      iVar6 = iVar2;
-      if (param_1[1] == 2) {
-        cVar3 = fn_82BD32C0(*(unsigned int *)(iVar6 + 0x28));
-        if (cVar3 == '\0') goto LAB_82bb5048;
-      }
-      else {
-LAB_82bb5048:
-        if (param_1[1] == 3) {
-          cVar3 = fn_82BD32F8(*(unsigned int *)(iVar6 + 0x28));
-          if (cVar3 != '\0') goto LAB_82bb507c;
-        }
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e00d0,0xffffffff820e0168,0x187);
-      }
-LAB_82bb507c:
-      uVar7 = -((unsigned int)(*(int *)(iVar6 + 0x3c) == 0) - (*(int *)(iVar6 + 0x3c) >> 0x1f)) & uVar7;
-      iVar2 = *(int *)(iVar6 + 0x40);
-    } while (*(int *)(iVar6 + 0x40) != 0);
-    if (uVar7 != 0) {
-      *param_1 = 0;
-      if (param_1[1] == 3) {
-        param_1[1] = 1;
-      }
-      else if (param_1[1] == 2) {
-        param_1[1] = 0;
-      }
-    }
-  }
-  lVar5 = 2;
-  do {
-    if (*param_2 != 0) {
-      piVar1 = *(int **)(*param_2 + 0x28);
-      cVar3 = (**(int (***)())(*piVar1 + 0x14))(piVar1);
-      if (cVar3 == '\0') {
-        cVar3 = (**(int (***)())(*piVar1 + 0x18))(piVar1);
-        if (cVar3 != '\0') {
-          if (param_1[1] == 3) {
-            fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e00b8,0xffffffff820e0168,0x1b4);
-          }
-          cVar3 = fn_82BD32C0(piVar1);
-          iVar2 = param_1[1];
-          if (cVar3 == '\0') {
-            if (iVar2 == 1) {
-              param_1[1] = 0;
-            }
-          }
-          else {
-            if ((iVar2 == 0) || (iVar2 == 1)) {
-              param_1[1] = 2;
-            }
-            if (*param_1 != 0) {
-              if (iVar6 == 0) {
-                fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e006c,0xffffffff820e0168,0x1bb);
-              }
-              *(int *)(iVar6 + 0x40) = *param_2;
-              if (*(int *)(*param_2 + 0x40) != 0) {
-                uVar4 = 0x1bd;
-                goto LAB_82bb51bc;
-              }
-              goto LAB_82bb51d0;
-            }
-            iVar6 = *param_2;
-            *param_1 = iVar6;
-            if (*(int *)(iVar6 + 0x40) != 0) {
-              uVar4 = 0x1c2;
-              goto LAB_82bb52d0;
-            }
-          }
-        }
-      }
-      else {
-        if (param_1[1] == 2) {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e0054,0xffffffff820e0168,0x19e);
-        }
-        cVar3 = fn_82BD32F8(piVar1);
-        iVar2 = param_1[1];
-        if (cVar3 == '\0') {
-          if (iVar2 == 0) {
-            param_1[1] = 1;
-          }
-        }
-        else {
-          if ((iVar2 == 0) || (iVar2 == 1)) {
-            param_1[1] = 3;
-          }
-          if (*param_1 == 0) {
-            iVar6 = *param_2;
-            *param_1 = iVar6;
-            if (*(int *)(iVar6 + 0x40) != 0) {
-              uVar4 = 0x1ac;
-LAB_82bb52d0:
-              fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e009c,0xffffffff820e0168,uVar4);
-            }
-          }
-          else {
-            if (iVar6 == 0) {
-              fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e006c,0xffffffff820e0168,0x1a5);
-            }
-            *(int *)(iVar6 + 0x40) = *param_2;
-            if (*(int *)(*param_2 + 0x40) != 0) {
-              uVar4 = 0x1a7;
-LAB_82bb51bc:
-              fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e007c,0xffffffff820e0168,uVar4);
-            }
-LAB_82bb51d0:
-            iVar6 = *(int *)(iVar6 + 0x40);
-          }
-        }
-      }
-    }
-    lVar5 = lVar5 + -1;
-    param_2 = param_2 + 1;
-    if (lVar5 == 0) {
-      return;
-    }
-  } while( true );
-}
+    SchedNode_82BB4FB0 *disabler_tail = 0;
+    int i;
 
+    if (self->cur_state == SP_NOYIELD || self->cur_state == TP_NOYIELD) {
+        unsigned char all_done = 1;
+        SchedNode_82BB4FB0 *sn;
+
+        SCHED_ASSERT_TEXT(self->yield_disabler != 0, "yield_disabler", 0x181);
+        sn = self->yield_disabler;
+        do {
+            SCHED_ASSERT_TEXT((self->cur_state == TP_NOYIELD && fn_82BD32C0(sn->inst)) ||
+                                  (self->cur_state == SP_NOYIELD && fn_82BD32F8(sn->inst)),
+                              "(cur_state == TP_NOYIELD && IsTexturePipeYieldDisabler(sn->inst)) || "
+                              "(cur_state == SP_NOYIELD && IsShaderPipeYieldDisabler(sn->inst))",
+                              0x187);
+            if (sn->delay > 0) {
+                all_done = 0;
+            }
+            disabler_tail = sn;
+            sn = sn->sibling;
+        } while (sn != 0);
+
+        if (all_done) {
+            self->yield_disabler = 0;
+            if (self->cur_state == SP_NOYIELD) {
+                self->cur_state = SP_NORMAL;
+            } else if (self->cur_state == TP_NOYIELD) {
+                self->cur_state = TP_NORMAL;
+            }
+        }
+    }
+
+    for (i = 0; i < 2; i++) {
+        if (group->slots[i] != 0) {
+            Inst_82BB4FB0 *inst = group->slots[i]->inst;
+            if (inst->vt->is_sp(inst)) {
+                SCHED_ASSERT_TEXT(self->cur_state != TP_NOYIELD, "cur_state != TP_NOYIELD", 0x19e);
+                if (fn_82BD32F8(inst)) {
+                    if (self->cur_state == TP_NORMAL || self->cur_state == SP_NORMAL) {
+                        self->cur_state = SP_NOYIELD;
+                    }
+                    if (self->yield_disabler != 0) {
+                        SCHED_ASSERT_TEXT(disabler_tail != 0, "disabler_tail", 0x1a5);
+                        disabler_tail->sibling = group->slots[i];
+                        SCHED_ASSERT_TEXT(group->slots[i]->sibling == 0, "group->slots[i]->sibling == 0",
+                                          0x1a7);
+                        disabler_tail = disabler_tail->sibling;
+                    } else {
+                        self->yield_disabler = group->slots[i];
+                        disabler_tail = self->yield_disabler;
+                        SCHED_ASSERT_TEXT(disabler_tail->sibling == 0, "disabler_tail->sibling == 0", 0x1ac);
+                    }
+                } else {
+                    if (self->cur_state == TP_NORMAL) {
+                        self->cur_state = SP_NORMAL;
+                    }
+                }
+            } else if (inst->vt->is_tp(inst)) {
+                SCHED_ASSERT_TEXT(self->cur_state != SP_NOYIELD, "cur_state != SP_NOYIELD", 0x1b4);
+                if (fn_82BD32C0(inst)) {
+                    if (self->cur_state == TP_NORMAL || self->cur_state == SP_NORMAL) {
+                        self->cur_state = TP_NOYIELD;
+                    }
+                    if (self->yield_disabler != 0) {
+                        SCHED_ASSERT_TEXT(disabler_tail != 0, "disabler_tail", 0x1bb);
+                        disabler_tail->sibling = group->slots[i];
+                        SCHED_ASSERT_TEXT(group->slots[i]->sibling == 0, "group->slots[i]->sibling == 0",
+                                          0x1bd);
+                        disabler_tail = disabler_tail->sibling;
+                    } else {
+                        self->yield_disabler = group->slots[i];
+                        disabler_tail = self->yield_disabler;
+                        SCHED_ASSERT_TEXT(disabler_tail->sibling == 0, "disabler_tail->sibling == 0", 0x1c2);
+                    }
+                } else {
+                    if (self->cur_state == SP_NORMAL) {
+                        self->cur_state = TP_NORMAL;
+                    }
+                }
+            }
+        }
+    }
+}

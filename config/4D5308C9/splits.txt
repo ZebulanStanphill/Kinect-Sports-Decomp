@@ -98309,7 +98309,7 @@ auto_match/func_828B6DD0.c:
 	.pdata      start:0x82205278 end:0x82205280
 	.text       start:0x828B6DD0 end:0x828B6E4C
 
-auto_match/func_828B6E50.c:
+auto_match/func_828B6E50.cpp:
 	.pdata      start:0x82205280 end:0x82205288
 	.text       start:0x828B6E50 end:0x828B71F8
 
