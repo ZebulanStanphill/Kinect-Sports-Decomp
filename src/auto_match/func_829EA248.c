@@ -1,54 +1,33 @@
-extern int fn_829E9B18();
-extern int fn_829E9D38();
+typedef struct Array_829EA248 {
+    int pad;
+    unsigned int *first;
+    unsigned int *last;
+    unsigned int *end;
+} Array_829EA248;
 
+extern unsigned int *fn_829E9B18(Array_829EA248 *self, unsigned int *from, unsigned int *to);
+extern unsigned char fn_829E9D38(Array_829EA248 *self, unsigned count);
 
-unsigned __int64 fn_829EA248(int param_1,unsigned __int64 param_2)
+#define GROW_829EA248(cap) ((cap) == 0 ? 4 : ((cap) + 7) >> 3)
+#define MAX_829EA248(a, b) ((a) > (b) ? (a) : (b))
 
+int fn_829EA248(Array_829EA248 *self, unsigned count)
 {
-  char cVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  unsigned int uVar5;
-  
-  uVar5 = *(unsigned int *)(param_1 + 4);
-  uVar2 = (unsigned __int64)(unsigned int)((int)(*(int *)(param_1 + 8) - uVar5) >> 2);
-  if (uVar2 < (param_2 & 0xffffffff)) {
-    uVar5 = (int)(*(int *)(param_1 + 0xc) - uVar5) >> 2;
-    lVar4 = (__int64)(int)uVar5;
-    if ((unsigned __int64)uVar5 < (param_2 & 0xffffffff)) {
-      if (uVar5 == 0) {
-        uVar2 = 4;
-      }
-      else {
-        uVar2 = (lVar4 + 7U & 0xffffffff) >> 3;
-      }
-      uVar3 = param_2 - lVar4;
-      if ((uVar3 & 0xffffffff) <= uVar2) {
-        if (uVar5 == 0) {
-          uVar3 = 4;
+    unsigned size = self->last - self->first;
+    if (count > size) {
+        unsigned cap = self->end - self->first;
+        unsigned int *p;
+        if (count > cap) {
+            unsigned extra = MAX_829EA248(count - cap, GROW_829EA248(cap));
+            if (!fn_829E9D38(self, extra)) {
+                return 0x8007000e;
+            }
         }
-        else {
-          uVar3 = (lVar4 + 7U & 0xffffffff) >> 3;
+        for (p = self->last; p != self->first + count; p++) {
         }
-      }
-      cVar1 = fn_829E9D38(param_1,uVar3);
-      if (cVar1 == '\0') {
-        return 0xffffffff8007000e;
-      }
+        self->last = p;
+    } else if (count < size) {
+        fn_829E9B18(self, self->first + count, self->last);
     }
-    lVar4 = (param_2 & 0x3fffffff) * 4;
-    uVar5 = *(unsigned int *)(param_1 + 8);
-    if ((unsigned __int64)uVar5 != ((unsigned __int64)*(unsigned int *)(param_1 + 4) + lVar4 & 0xffffffff)) {
-      do {
-        uVar5 = uVar5 + 4;
-      } while ((unsigned __int64)uVar5 != ((unsigned __int64)*(unsigned int *)(param_1 + 4) + lVar4 & 0xffffffff));
-    }
-    *(unsigned int *)(param_1 + 8) = uVar5;
-  }
-  else if ((param_2 & 0xffffffff) < uVar2) {
-    fn_829E9B18(param_1,(param_2 & 0x3fffffff) * 4 + (unsigned __int64)uVar5);
-  }
-  return 0;
+    return 0;
 }
-

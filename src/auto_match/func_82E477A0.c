@@ -1,37 +1,49 @@
-extern int fn_82E4FE40();
-extern int fn_82E50BE8();
-extern int memcpy();
-extern int memset();
+/* Grows a lock-protected array of 32-byte elements to hold n entries,
+   zero-filling the new tail; returns E_OUTOFMEMORY when allocation fails. */
+typedef struct Elem_82E477A0 {
+    int v[8];
+} Elem_82E477A0;
 
+typedef struct Obj_82E477A0 {
+    int pad0;
+    int cs[7]; /* critical section */
+    Elem_82E477A0 *data;
+    unsigned int capacity;
+    unsigned int count;
+} Obj_82E477A0;
 
-unsigned __int64 fn_82E477A0(int param_1,unsigned __int64 param_2)
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern void fn_82E4FE40(void *p);
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void *memset(void *dst, int c, unsigned int n);
 
+int fn_82E477A0(Obj_82E477A0 *o, unsigned int n)
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  
-  uVar2 = 0;
-  RtlEnterCriticalSection(param_1 + 4);
-  if ((unsigned __int64)*(unsigned int *)(param_1 + 0x24) < (param_2 & 0xffffffff)) {
-    lVar1 = (param_2 & 0x7ffffff) << 5;
-    if (0x7ffffff < (param_2 & 0xffffffff)) {
-      lVar1 = -1;
-    }
-    lVar1 = fn_82E50BE8(lVar1,0,0,0,0);
-    if (lVar1 != 0) {
-      memcpy(lVar1,*(unsigned int *)(param_1 + 0x20),*(int *)(param_1 + 0x28) << 5);
-      if (*(int *)(param_1 + 0x20) != 0) {
-        fn_82E4FE40();
-      }
-      *(int *)(param_1 + 0x20) = (int)lVar1;
-      *(int *)(param_1 + 0x24) = (int)param_2;
-                    /* WARNING: Subroutine does not return */
-      memset(((unsigned __int64)*(unsigned int *)(param_1 + 0x28) & 0x7ffffff) * 0x20 + lVar1,0,
-                   (param_2 - *(unsigned int *)(param_1 + 0x28) & 0x7ffffff) << 5);
-    }
-    uVar2 = 0xffffffff8007000e;
-  }
-  RtlLeaveCriticalSection(param_1 + 4);
-  return uVar2;
-}
+    int hr = 0;
+    unsigned int size;
+    Elem_82E477A0 *p;
 
+    RtlEnterCriticalSection(&o->cs);
+    if (n > o->capacity) {
+        size = n * 32;
+        if (n > 0x7ffffff) {
+            size = 0xffffffff;
+        }
+        p = (Elem_82E477A0 *)fn_82E50BE8(size, 0, 0, 0, 0);
+        if (p == 0) {
+            hr = 0x8007000e;
+        } else {
+            memcpy(p, o->data, o->count * 32);
+            if (o->data != 0) {
+                fn_82E4FE40(o->data);
+            }
+            o->data = p;
+            o->capacity = n;
+            memset(p + o->count, 0, (n - o->count) * 32);
+        }
+    }
+    RtlLeaveCriticalSection(&o->cs);
+    return hr;
+}

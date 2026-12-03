@@ -1,34 +1,41 @@
-void fn_8300D840(int *param_1)
+typedef struct Obj_8300D840 Obj_8300D840;
 
+typedef struct {
+    int pad[9];
+    void (*f24)(Obj_8300D840 *);
+} Vt_8300D840;
+
+struct Obj_8300D840 {
+    Vt_8300D840 *vt;
+};
+
+typedef struct {
+    int key;
+    Obj_8300D840 *obj;
+} Elem_8300D840;
+
+typedef struct {
+    Elem_8300D840 *begin;
+    Elem_8300D840 *end;
+    int pad;
+} Vec_8300D840;
+
+typedef struct {
+    char pad0[0xc];
+    Vec_8300D840 vecs[1];
+    char pad18[0x35];
+    unsigned char n;
+} Owner_8300D840;
+
+void fn_8300D840(Owner_8300D840 *p)
 {
-  int *piVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int *piVar6;
-  
-  uVar3 = 0;
-  piVar2 = param_1;
-  if (*(char *)((int)param_1 + 0x4d) != '\0') {
-    do {
-      piVar6 = piVar2 + 3;
-      uVar4 = 0;
-      if (piVar2[4] - *piVar6 >> 3 != 0) {
-        iVar5 = 0;
-        do {
-          piVar1 = *(int **)(*piVar6 + iVar5 + 4);
-          if (piVar1 != (int *)0x0) {
-            (**(int (***)())(*piVar1 + 0x24))();
-          }
-          uVar4 = uVar4 + 1;
-          iVar5 = iVar5 + 8;
-        } while (uVar4 < (unsigned int)(piVar2[4] - *piVar6 >> 3));
-      }
-      uVar3 = uVar3 + 1;
-      piVar2 = piVar6;
-    } while (uVar3 < *(unsigned char *)((int)param_1 + 0x4d));
-  }
-  return;
+    unsigned i, j;
+    for (i = 0; i < p->n; i++) {
+        Vec_8300D840 *v = &p->vecs[i];
+        for (j = 0; j < (unsigned)(v->end - v->begin); j++) {
+            Obj_8300D840 **q = &v->begin[j].obj;
+            if (*q != 0)
+                (*q)->vt->f24(*q);
+        }
+    }
 }
-

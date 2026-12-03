@@ -1,44 +1,65 @@
-unsigned __int64 fn_82C29198(int param_1,int *param_2)
+/* Inserts a node into a list kept in descending key order (after the
+   list's head node) and counts it. */
+typedef struct Item_82C29198 {
+    int pad0[2];
+    unsigned __int64 key;
+} Item_82C29198;
 
+typedef struct Node_82C29198 {
+    Item_82C29198 *item;
+    int pad4;
+    struct Node_82C29198 *next;
+    struct Node_82C29198 *prev;
+} Node_82C29198;
+
+typedef struct List_82C29198 {
+    int pad0[4];
+    Node_82C29198 *head;
+    Node_82C29198 *tail;
+    int count;
+} List_82C29198;
+
+typedef struct Owner_82C29198 {
+    char pad0[0x2c];
+    List_82C29198 *list;
+} Owner_82C29198;
+
+int fn_82C29198(Owner_82C29198 *o, Node_82C29198 *n)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int *piVar4;
-  
-  iVar1 = *(int *)(param_1 + 0x2c);
-  param_2[2] = 0;
-  param_2[3] = 0;
-  iVar2 = *(int *)(iVar1 + 0x10);
-  uVar3 = *(unsigned __int64 *)(*param_2 + 8);
-  piVar4 = *(int **)(iVar2 + 8);
-  if (piVar4 == (int *)0x0) {
-    *(int **)(iVar2 + 8) = param_2;
-    param_2[3] = iVar2;
-    *(unsigned int *)(iVar1 + 0x14) = *(unsigned int *)(iVar2 + 8);
-    *(int *)(iVar1 + 0x18) = *(int *)(iVar1 + 0x18) + 1;
-    return 0;
-  }
-  do {
-    if (*(unsigned __int64 *)(*piVar4 + 8) <= uVar3) {
-      param_2[2] = (int)piVar4;
-      param_2[3] = piVar4[3];
-      if (piVar4[3] != 0) {
-        *(int **)(piVar4[3] + 8) = param_2;
-      }
-      piVar4[3] = (int)param_2;
-      *(int *)(iVar1 + 0x18) = *(int *)(iVar1 + 0x18) + 1;
-      return 0;
-    }
-    if (piVar4[2] == 0) {
-      param_2[3] = (int)piVar4;
-      param_2[2] = 0;
-      piVar4[2] = (int)param_2;
-      *(int **)(iVar1 + 0x14) = param_2;
-    }
-    piVar4 = (int *)piVar4[2];
-  } while (piVar4 != (int *)0x0);
-  *(int *)(iVar1 + 0x18) = *(int *)(iVar1 + 0x18) + 1;
-  return 0;
-}
+    List_82C29198 *list = o->list;
+    Node_82C29198 *head;
+    Node_82C29198 *cur;
+    unsigned __int64 key;
 
+    n->next = 0;
+    n->prev = 0;
+    head = list->head;
+    key = n->item->key;
+    cur = head->next;
+    if (cur == 0) {
+        head->next = n;
+        n->prev = head;
+        list->tail = head->next;
+    } else {
+        do {
+            if (key >= cur->item->key) {
+                n->next = cur;
+                n->prev = cur->prev;
+                if (cur->prev != 0) {
+                    cur->prev->next = n;
+                }
+                cur->prev = n;
+                break;
+            }
+            if (cur->next == 0) {
+                n->prev = cur;
+                n->next = 0;
+                cur->next = n;
+                list->tail = n;
+            }
+            cur = cur->next;
+        } while (cur != 0);
+    }
+    list->count++;
+    return 0;
+}

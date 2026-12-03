@@ -1,59 +1,32 @@
-extern int fn_82F6A540();
-extern int fn_82F6A58C();
-
-
-void fn_8281CFC8(unsigned __int64 param_1,float *param_2,float *param_3)
-
+/* 3x3 matrix product out = transpose(b) * a (row-major float[9]); all
+   elements are read before any store, so out may alias a or b. */
+void fn_8281CFC8(const float *a, const float *b, float *out)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float fVar13;
-  float fVar14;
-  float fVar15;
-  float fVar16;
-  float fVar17;
-  float fVar18;
-  float *pfVar19;
-  
-  pfVar19 = (float *)fn_82F6A540();
-  fVar1 = pfVar19[3];
-  fVar2 = param_2[4];
-  fVar3 = param_2[5];
-  fVar4 = pfVar19[4];
-  fVar5 = param_2[3];
-  fVar6 = pfVar19[5];
-  fVar7 = param_2[1];
-  fVar8 = *pfVar19;
-  fVar9 = param_2[2];
-  fVar10 = pfVar19[1];
-  fVar11 = *param_2;
-  fVar12 = pfVar19[2];
-  fVar13 = pfVar19[6];
-  fVar14 = param_2[7];
-  fVar15 = param_2[8];
-  fVar16 = pfVar19[7];
-  fVar17 = pfVar19[8];
-  fVar18 = param_2[6];
-  param_3[3] = fVar14 * fVar13 + fVar8 * fVar7 + fVar2 * fVar1;
-  param_3[6] = fVar15 * fVar13 + fVar9 * fVar8 + fVar3 * fVar1;
-  param_3[4] = fVar16 * fVar14 + fVar10 * fVar7 + fVar4 * fVar2;
-  param_3[1] = fVar18 * fVar16 + fVar11 * fVar10 + fVar5 * fVar4;
-  param_3[5] = fVar17 * fVar14 + fVar12 * fVar7 + fVar6 * fVar2;
-  param_3[7] = fVar16 * fVar15 + fVar10 * fVar9 + fVar4 * fVar3;
-  param_3[2] = fVar17 * fVar18 + fVar12 * fVar11 + fVar6 * fVar5;
-  param_3[8] = fVar17 * fVar15 + fVar12 * fVar9 + fVar6 * fVar3;
-  *param_3 = fVar18 * fVar13 + fVar11 * fVar8 + fVar5 * fVar1;
-  fn_82F6A58C();
-  return;
+    float a6 = a[6];
+    float b7 = b[7];
+    float a3 = a[3];
+    float b4 = b[4];
+    float b8 = b[8];
+    float b1 = b[1];
+    float a7 = a[7];
+    float b5 = b[5];
+    float a4 = a[4];
+    float b6 = b[6];
+    float a8 = a[8];
+    float a0 = a[0];
+    float b3 = b[3];
+    float a5 = a[5];
+    float b2 = b[2];
+    float a1 = a[1];
+    float b0 = b[0];
+    float a2 = a[2];
+    out[1] = b3 * a4 + b0 * a1 + b6 * a7;
+    out[4] = b4 * a4 + b1 * a1 + b7 * a7;
+    out[7] = b5 * a4 + b2 * a1 + b8 * a7;
+    out[3] = b4 * a3 + b1 * a0 + b7 * a6;
+    out[2] = b3 * a5 + b0 * a2 + b6 * a8;
+    out[5] = b4 * a5 + b1 * a2 + b7 * a8;
+    out[6] = b5 * a3 + b2 * a0 + b8 * a6;
+    out[8] = b5 * a5 + b2 * a2 + b8 * a8;
+    out[0] = b3 * a3 + b0 * a0 + b6 * a6;
 }
-

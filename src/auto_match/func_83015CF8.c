@@ -1,42 +1,43 @@
-extern int fn_82FA5190();
+typedef struct Node_83015CF8 {
+    struct Node_83015CF8 *next;
+} Node_83015CF8;
 
+typedef struct Iter_83015CF8 {
+    Node_83015CF8 **buckets;
+    unsigned int index;
+    Node_83015CF8 *node;
+    Node_83015CF8 *prev;
+} Iter_83015CF8;
 
-int * fn_83015CF8(int *param_1,unsigned int *param_2,int *param_3)
+typedef struct Table_83015CF8 {
+    void *alloc;
+    Node_83015CF8 *buckets[31];
+    int count;
+} Table_83015CF8;
 
+extern void fn_82FA5190(void *alloc, void *p);
+
+/* erase(it): returns the iterator to the element after it */
+Iter_83015CF8 fn_83015CF8(Table_83015CF8 *table, Iter_83015CF8 *it)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  
-  piVar1 = (int *)param_3[2];
-  iVar2 = *param_3;
-  uVar3 = param_3[1];
-  piVar4 = (int *)param_3[3];
-  iVar5 = *piVar1;
-  *param_1 = iVar2;
-  param_1[1] = uVar3;
-  param_1[3] = (int)piVar4;
-  param_1[2] = iVar5;
-  uVar6 = (unsigned __int64)uVar3;
-  while (iVar5 == 0) {
-    uVar6 = uVar6 + 1;
-    param_1[1] = (int)uVar6;
-    if (0x1e < (uVar6 & 0xffffffff)) break;
-    param_1[3] = 0;
-    iVar5 = *(int *)((int)((uVar6 & 0xffffffff) << 2) + iVar2);
-    param_1[2] = iVar5;
-  }
-  if (piVar4 == (int *)0x0) {
-    *(int *)((int)(((unsigned __int64)uVar3 + 1 & 0xffffffff) << 2) + (int)param_2) = *piVar1;
-  }
-  else {
-    *piVar4 = *piVar1;
-  }
-  fn_82FA5190(*param_2);
-  param_2[0x20] = param_2[0x20] + -1;
-  return param_1;
-}
+    Node_83015CF8 *node = it->node;
+    Iter_83015CF8 next;
 
+    next.buckets = it->buckets;
+    next.index = it->index;
+    next.prev = it->prev;
+    next.node = node->next;
+    while (next.node == 0) {
+        if (++next.index >= 31)
+            break;
+        next.prev = 0;
+        next.node = next.buckets[next.index];
+    }
+    if (it->prev != 0)
+        it->prev->next = it->node->next;
+    else
+        table->buckets[it->index] = it->node->next;
+    fn_82FA5190(table->alloc, node);
+    table->count--;
+    return next;
+}

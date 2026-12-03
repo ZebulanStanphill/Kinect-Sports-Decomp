@@ -1,37 +1,49 @@
-extern unsigned int lbl_821CC078;
+/* Sets a sampler's filter state in its texture fetch constant (dwords 3 and 4)
+   and marks the fetch constant dirty. The mip bits of dword 4 are then
+   recomputed from dword 3 by an inline helper that finds the fetch constant
+   again from the device and the index. */
+typedef struct FetchConstant_82639380 {
+    unsigned int dword[6];
+} FetchConstant_82639380;
 
+typedef struct Device_82639380 {
+    char pad0[0x18];
+    unsigned __int64 dirty; /* 0x18 */
+    char pad20[0x2f44 - 0x20];
+    unsigned char filterIndex[0x4e]; /* 0x2f44 */
+    unsigned char mipFlags[0x20];    /* 0x2f92 */
+} Device_82639380;
 
-void fn_82639380(int param_1,int param_2,unsigned __int64 param_3)
+extern unsigned int lbl_821CC078[];
 
+static __forceinline FetchConstant_82639380 *GetFetchConstant_82639380(Device_82639380 *dev,
+                                                                       unsigned int index)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  
-  iVar7 = (param_2 + 0x30) * 0x18 + param_1;
-  uVar6 = (param_3 & 0xffffffff) >> 2;
-  uVar2 = *(unsigned int *)(iVar7 + 0x10);
-  uVar3 = *(unsigned int *)(iVar7 + 0xc);
-  uVar4 = *(unsigned int *)(&lbl_821CC078 + (unsigned int)*(unsigned char *)(param_1 + param_2 + 0x2f44) * 4);
-  uVar5 = (unsigned int)(uVar6 << 0xb) & 0x800;
-  *(unsigned int *)(iVar7 + 0x10) = uVar5 | uVar2 & 0xfffff7ff;
-  uVar6 = ((unsigned __int64)uVar4 & ~(((unsigned __int64)(uVar2 >> 10) & 1 | uVar6) - 1) & 0xfffffff) << 4 |
-          uVar6;
-  uVar6 = ((uVar6 | param_3 & 0xffffffff) & 0x70) << 0x15 |
-          ((uVar6 | param_3 & 0xffffffff) & 3) << 0x15 | (unsigned __int64)uVar3 & 0xfffffffff19fffff;
-  *(int *)(iVar7 + 0xc) = (int)uVar6;
-  bVar1 = *(unsigned char *)(param_1 + param_2 + 0x2f92);
-  uVar4 = (bVar1 >> 2) - 1;
-  *(unsigned int *)(iVar7 + 0x10) =
-       uVar5 | uVar2 & 0xfffff7fc |
-       (((unsigned int)(uVar6 >> 1) & 0x7ff00000 | uVar3 & 0x80000) >> 0x13 & uVar4) +
-       ((unsigned int)bVar1 & ~uVar4) & 3;
-  *(unsigned __int64 *)(param_1 + 0x18) =
-       0x8000000000000000U >> (param_2 + 0x20U & 0x7f) | *(unsigned __int64 *)(param_1 + 0x18);
-  return;
+    return (FetchConstant_82639380 *)((char *)dev + (index + 0x30) * 0x18);
 }
 
+static __forceinline unsigned int MipBits_82639380(Device_82639380 *dev, unsigned int index)
+{
+    FetchConstant_82639380 *fc = GetFetchConstant_82639380(dev, index);
+    unsigned int flags = dev->mipFlags[index];
+    unsigned int mask = (flags >> 2) - 1;
+
+    return (((((fc->dword[3] >> 1) & 0x7ff00000) | (fc->dword[3] & 0x80000)) >> 19) & mask) + (flags & ~mask);
+}
+
+void fn_82639380(Device_82639380 *dev, unsigned int index, unsigned int value)
+{
+    FetchConstant_82639380 *fc = GetFetchConstant_82639380(dev, index);
+    unsigned int d4 = fc->dword[4];
+    unsigned int d3 = fc->dword[3];
+    unsigned int table = lbl_821CC078[dev->filterIndex[index]];
+    unsigned int high = value >> 2;
+    unsigned int filter;
+
+    fc->dword[4] = (d4 & ~0x800) | ((high & 1) << 11);
+    filter = ((table & ~((((d4 >> 10) & 1) | high) - 1)) << 4) | high | value;
+    d3 = (d3 & ~0x00600000) | ((filter & 3) << 21);
+    fc->dword[3] = (d3 & ~0x0e000000) | ((filter & 0x70) << 21);
+    fc->dword[4] = (fc->dword[4] & ~3) | (MipBits_82639380(dev, index) & 3);
+    dev->dirty |= 0x8000000000000000ULL >> (index + 0x20);
+}

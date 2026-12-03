@@ -1,42 +1,41 @@
-extern unsigned int lbl_831BCF64;
+typedef struct Entry_83095840 {
+    unsigned short key;
+    unsigned short idx;
+} Entry_83095840;
 
+typedef struct Array_83095840 {
+    Entry_83095840 *data;
+} Array_83095840;
 
-void fn_83095840(int *param_1,int param_2,int param_3,unsigned short *param_4,int param_5)
+extern int lbl_831BCF54[];
 
+/* Merges the sorted run tmp[0..tmpCount) into the tail of arr->data[0..count)
+   from the back, recording each entry's new position in its owner's table. */
+void fn_83095840(Array_83095840 *arr, char *owners, int count, Entry_83095840 *tmp, int tmpCount)
 {
-  unsigned short *puVar1;
-  unsigned short *puVar2;
-  int iVar3;
-  unsigned short *puVar4;
-  unsigned short uVar5;
-  unsigned short uVar6;
-  unsigned short uVar7;
-  
-  iVar3 = param_3 + -1;
-  puVar1 = (unsigned short *)(((param_3 - param_5) + -1) * 4 + *param_1);
-  puVar2 = param_4 + param_5 * 2 + -2;
-  uVar6 = *puVar1;
-  uVar7 = *puVar2;
-  puVar4 = (unsigned short *)(param_3 * 4 + *param_1);
-  do {
-    while (uVar5 = (unsigned short)iVar3, uVar7 < uVar6) {
-      iVar3 = iVar3 + -1;
-      *(unsigned int *)(puVar4 + -2) = *(unsigned int *)puVar1;
-      *(unsigned short *)
-       (*(int *)(&lbl_831BCF64 + (*puVar1 & 1) * 4) + (unsigned int)puVar1[1] * 0x10 + param_2) = uVar5;
-      puVar1 = puVar1 + -2;
-      puVar4 = puVar4 + -2;
-      uVar6 = *puVar1;
-    }
-    iVar3 = iVar3 + -1;
-    puVar4[-2] = *puVar2;
-    puVar4[-1] = puVar2[1];
-    *(unsigned short *)(*(int *)(&lbl_831BCF64 + (*puVar2 & 1) * 4) + (unsigned int)puVar2[1] * 0x10 + param_2)
-         = uVar5;
-    puVar2 = puVar2 + -2;
-    uVar7 = *puVar2;
-    puVar4 = puVar4 + -2;
-  } while (param_4 <= puVar2);
-  return;
-}
+    Entry_83095840 *data = arr->data;
+    Entry_83095840 *a = &data[count - tmpCount - 1];
+    Entry_83095840 *b = &tmp[tmpCount - 1];
+    int i = count - 1;
+    int ka = a->key;
+    int kb = b->key;
 
+    for (;;) {
+        if (ka > kb) {
+            data[i] = *a;
+            *(unsigned short *)(lbl_831BCF54[(a->key & 1) + 4] + a->idx * 16 + owners) = i;
+            i--;
+            a--;
+            ka = a->key;
+        } else {
+            data[i] = *b;
+            *(unsigned short *)(lbl_831BCF54[(b->key & 1) + 4] + b->idx * 16 + owners) = i;
+            i--;
+            b--;
+            kb = b->key;
+            if (b < tmp) {
+                return;
+            }
+        }
+    }
+}

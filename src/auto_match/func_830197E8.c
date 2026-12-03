@@ -1,42 +1,43 @@
-extern int fn_82FA5190();
+typedef struct Node_830197E8 {
+    struct Node_830197E8 *next;
+} Node_830197E8;
 
+typedef struct Iter_830197E8 {
+    Node_830197E8 **buckets;
+    unsigned int index;
+    Node_830197E8 *node;
+    Node_830197E8 *prev;
+} Iter_830197E8;
 
-int * fn_830197E8(int *param_1,unsigned int *param_2,int *param_3)
+typedef struct Table_830197E8 {
+    void *alloc;
+    Node_830197E8 *buckets[193];
+    int count;
+} Table_830197E8;
 
+extern void fn_82FA5190(void *alloc, void *p);
+
+/* erase(it): returns the iterator to the element after it */
+Iter_830197E8 fn_830197E8(Table_830197E8 *table, Iter_830197E8 *it)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  
-  piVar1 = (int *)param_3[2];
-  iVar2 = *param_3;
-  uVar3 = param_3[1];
-  piVar4 = (int *)param_3[3];
-  iVar5 = *piVar1;
-  *param_1 = iVar2;
-  param_1[1] = uVar3;
-  param_1[3] = (int)piVar4;
-  param_1[2] = iVar5;
-  uVar6 = (unsigned __int64)uVar3;
-  while (iVar5 == 0) {
-    uVar6 = uVar6 + 1;
-    param_1[1] = (int)uVar6;
-    if (0xc0 < (uVar6 & 0xffffffff)) break;
-    param_1[3] = 0;
-    iVar5 = *(int *)((int)((uVar6 & 0xffffffff) << 2) + iVar2);
-    param_1[2] = iVar5;
-  }
-  if (piVar4 == (int *)0x0) {
-    *(int *)((int)(((unsigned __int64)uVar3 + 1 & 0xffffffff) << 2) + (int)param_2) = *piVar1;
-  }
-  else {
-    *piVar4 = *piVar1;
-  }
-  fn_82FA5190(*param_2);
-  param_2[0xc2] = param_2[0xc2] + -1;
-  return param_1;
-}
+    Node_830197E8 *node = it->node;
+    Iter_830197E8 next;
 
+    next.buckets = it->buckets;
+    next.index = it->index;
+    next.prev = it->prev;
+    next.node = node->next;
+    while (next.node == 0) {
+        if (++next.index >= 193)
+            break;
+        next.prev = 0;
+        next.node = next.buckets[next.index];
+    }
+    if (it->prev != 0)
+        it->prev->next = it->node->next;
+    else
+        table->buckets[it->index] = it->node->next;
+    fn_82FA5190(table->alloc, node);
+    table->count--;
+    return next;
+}

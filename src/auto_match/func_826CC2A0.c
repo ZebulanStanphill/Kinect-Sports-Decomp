@@ -1,20 +1,25 @@
-extern int fn_8267C498();
-extern int fn_8269CEE0();
+typedef struct Counted_826CC2A0 {
+    int a;
+    int refs;
+} Counted_826CC2A0;
 
+typedef struct Ref_826CC2A0 {
+    Counted_826CC2A0 *p;
+} Ref_826CC2A0;
 
-int * fn_826CC2A0(int *param_1,__int64 param_2)
+extern void fn_8269CEE0(Ref_826CC2A0 *out, void *src);
+extern void fn_8267C498(Counted_826CC2A0 *o);
 
+Ref_826CC2A0 *fn_826CC2A0(Ref_826CC2A0 *out, char *self)
 {
-  int aiStack_20 [4];
-  
-  fn_8269CEE0(aiStack_20,param_2 + 0x30);
-  if (aiStack_20[0] != 0) {
-    *(int *)(aiStack_20[0] + 4) = *(int *)(aiStack_20[0] + 4) + 1;
-  }
-  *param_1 = aiStack_20[0];
-  if (aiStack_20[0] != 0) {
-    fn_8267C498();
-  }
-  return param_1;
+    Ref_826CC2A0 t;
+    Counted_826CC2A0 *p;
+    fn_8269CEE0(&t, self + 0x30);
+    p = t.p;
+    if (p)
+        p->refs++;
+    out->p = p;
+    if (p)
+        fn_8267C498(p);
+    return out;
 }
-

@@ -1,37 +1,54 @@
-extern int fn_82E50BE8();
-extern unsigned int lbl_82155130;
+typedef struct Obj_82E65D40 Obj_82E65D40;
 
+typedef struct Vtbl_82E65D40 {
+    int (*QueryInterface)(Obj_82E65D40 *self, const void *iid, void **ppv);
+    unsigned int (*AddRef)(Obj_82E65D40 *self);
+    unsigned int (*Release)(Obj_82E65D40 *self);
+} Vtbl_82E65D40;
 
-unsigned __int64 fn_82E65D40(int param_1,int param_2,int param_3,unsigned __int64 param_4)
+struct Obj_82E65D40 {
+    const Vtbl_82E65D40 *vt;
+    int refCount;
+    int field8;
+    int a;
+    int b;
+    int c;
+};
 
+extern void *fn_82E50BE8(int size, int a, int b, int c, int d);
+extern const Vtbl_82E65D40 lbl_82155130;
+extern char lbl_821550BC[];
+
+static __forceinline Obj_82E65D40 *Create_82E65D40(int a, int b, int c)
 {
-  int *piVar1;
-  unsigned __int64 uVar2;
-  
-  if ((param_4 & 0xffffffff) == 0) {
-    uVar2 = 0xffffffff80070057;
-  }
-  else {
-    piVar1 = (int *)fn_82E50BE8(0x18,0,0,0,0);
-    if (piVar1 == (int *)0x0) {
-      piVar1 = (int *)0x0;
+    Obj_82E65D40 *obj = (Obj_82E65D40 *)fn_82E50BE8(0x18, 0, 0, 0, 0);
+    if (obj != 0) {
+        obj->b = b;
+        obj->c = c;
+        obj->refCount = 1;
+        obj->vt = &lbl_82155130;
+        obj->field8 = 0;
+        obj->a = a;
+        return obj;
     }
-    else {
-      piVar1[3] = param_1;
-      piVar1[4] = param_2;
-      piVar1[5] = param_3;
-      piVar1[1] = 1;
-      *piVar1 = (int)&lbl_82155130;
-      piVar1[2] = 0;
-    }
-    if (piVar1 == (int *)0x0) {
-      uVar2 = 0xffffffff8007000e;
-    }
-    else {
-      uVar2 = (**(int (***)())*piVar1)(piVar1,0xffffffff821550bc,param_4);
-      (**(int (***)())(*piVar1 + 8))(piVar1);
-    }
-  }
-  return uVar2;
+    return 0;
 }
 
+int fn_82E65D40(int a, int b, int c, void **ppv)
+{
+    Obj_82E65D40 *obj;
+    int hr;
+
+    if (ppv == 0) {
+        hr = (int)0x80070057; /* E_INVALIDARG */
+    } else {
+        obj = Create_82E65D40(a, b, c);
+        if (obj == 0) {
+            hr = (int)0x8007000E; /* E_OUTOFMEMORY */
+        } else {
+            hr = obj->vt->QueryInterface(obj, lbl_821550BC, ppv);
+            obj->vt->Release(obj);
+        }
+    }
+    return hr;
+}

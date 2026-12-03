@@ -1,45 +1,31 @@
-extern int fn_827F3C48();
-extern int fn_827F4018();
-extern int fn_827F4038();
-extern unsigned int ltcg_pool_0_0f;
+/* Sums the third value of channel items 0 and 1 into the target item. A value
+   counts only when its flag bit is set (0x10 for the value at 0x10, 0x40 for
+   the one at 0x18); the target's bit is set when either source has it. */
+typedef struct Value_8250E180 {
+    char pad00[0x10];
+    float value0;
+    float value1;
+    float value2;
+    unsigned char flags;
+} Value_8250E180;
 
+extern void *fn_827F3C48(void *self, int index);
+extern Value_8250E180 *fn_827F4018(void *item);
+extern Value_8250E180 *fn_827F4038(void *self);
 
-void fn_8250E180(unsigned __int64 param_1)
-
+void fn_8250E180(void *self)
 {
-  unsigned char bVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned char bVar5;
-  double dVar6;
-  double dVar7;
-  
-  uVar2 = fn_827F3C48(param_1,0);
-  uVar3 = fn_827F3C48(param_1,1);
-  iVar4 = fn_827F4018(uVar2);
-  bVar5 = *(unsigned char *)(iVar4 + 0x1c);
-  dVar6 = (double)ltcg_pool_0_0f;
-  dVar7 = dVar6;
-  if ((bVar5 & 0x40) != 0) {
-    iVar4 = fn_827F4018(uVar2);
-    dVar6 = (double)*(float *)(iVar4 + 0x18);
-  }
-  iVar4 = fn_827F4018(uVar3);
-  bVar1 = *(unsigned char *)(iVar4 + 0x1c);
-  if ((bVar1 & 0x40) != 0) {
-    iVar4 = fn_827F4018(uVar3);
-    dVar7 = (double)*(float *)(iVar4 + 0x18);
-  }
-  iVar4 = fn_827F4038(param_1);
-  *(float *)(iVar4 + 0x18) = (float)(dVar7 + dVar6);
-  if (((bVar5 & 0x40) == 0) && ((bVar1 & 0x40) == 0)) {
-    bVar5 = *(unsigned char *)(iVar4 + 0x1c) & 0xbf;
-  }
-  else {
-    bVar5 = *(unsigned char *)(iVar4 + 0x1c) | 0x40;
-  }
-  *(unsigned char *)(iVar4 + 0x1c) = bVar5;
-  return;
+    void *a = fn_827F3C48(self, 0);
+    void *b = fn_827F3C48(self, 1);
+    unsigned int hasA = fn_827F4018(a)->flags & 0x40;
+    float zero = 0.0f;
+    float va = hasA ? fn_827F4018(a)->value2 : zero;
+    unsigned int hasB = fn_827F4018(b)->flags & 0x40;
+    float vb = hasB ? fn_827F4018(b)->value2 : zero;
+    Value_8250E180 *out = fn_827F4038(self);
+    out->value2 = va + vb;
+    if (!hasA && !hasB)
+        out->flags &= ~0x40;
+    else
+        out->flags |= 0x40;
 }
-

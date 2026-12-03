@@ -1,51 +1,56 @@
-extern int fn_82C10B28();
+typedef struct Node_82C28FC8 {
+    char pad[0x24];
+    struct Node_82C28FC8 *prev;
+    struct Node_82C28FC8 *next;
+} Node_82C28FC8;
 
+typedef struct List_82C28FC8 {
+    int pad0;
+    Node_82C28FC8 *last;
+    Node_82C28FC8 *first;
+    unsigned count;
+    char pad10[0x20];
+    int target;
+} List_82C28FC8;
 
-unsigned __int64 fn_82C28FC8(int param_1,int param_2)
+typedef struct Owner_82C28FC8 {
+    char pad[0x2c];
+    List_82C28FC8 *list;
+} Owner_82C28FC8;
 
+extern int fn_82C10B28(int, int, Node_82C28FC8 **);
+
+int fn_82C28FC8(Owner_82C28FC8 *owner, Node_82C28FC8 *node)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  int aiStack_10;
-  
-  iVar1 = *(int *)(param_1 + 0x2c);
-  if (*(int *)(iVar1 + 4) != 0) {
-    for (aiStack_10 = *(int *)(iVar1 + 8); aiStack_10 != 0;
-        aiStack_10 = *(int *)(aiStack_10 + 0x28)) {
-      if (aiStack_10 == param_2) {
-        if (aiStack_10 == *(int *)(iVar1 + 8)) {
-          *(unsigned int *)(iVar1 + 8) = *(unsigned int *)(aiStack_10 + 0x28);
+    List_82C28FC8 *list = owner->list;
+    Node_82C28FC8 *cur = 0;
+    if (list->last != 0) {
+        for (cur = list->first; cur != 0; cur = cur->next) {
+            if (cur == node) {
+                if (cur == list->first) {
+                    list->first = cur->next;
+                }
+                if (cur == list->last) {
+                    list->last = list->last->prev;
+                    if (list->last != 0) {
+                        list->last->next = 0;
+                    }
+                } else {
+                    if (cur->next != 0) {
+                        cur->next->prev = cur->prev;
+                    }
+                    if (cur->prev != 0) {
+                        cur->prev->next = cur->next;
+                    }
+                }
+                list->count--;
+                if (list->count == 0) {
+                    list->last = 0;
+                    list->first = 0;
+                }
+                return fn_82C10B28(list->target, 0x1e, &cur);
+            }
         }
-        if (aiStack_10 == *(int *)(iVar1 + 4)) {
-          iVar2 = *(int *)(*(int *)(iVar1 + 4) + 0x24);
-          *(int *)(iVar1 + 4) = iVar2;
-          if (iVar2 != 0) {
-            *(unsigned int *)(iVar2 + 0x28) = 0;
-          }
-        }
-        else {
-          if (*(int *)(aiStack_10 + 0x28) != 0) {
-            *(unsigned int *)(*(int *)(aiStack_10 + 0x28) + 0x24) =
-                 *(unsigned int *)(aiStack_10 + 0x24);
-          }
-          if (*(int *)(aiStack_10 + 0x24) != 0) {
-            *(unsigned int *)(*(int *)(aiStack_10 + 0x24) + 0x28) =
-                 *(unsigned int *)(aiStack_10 + 0x28);
-          }
-        }
-        lVar4 = (unsigned __int64)*(unsigned int *)(iVar1 + 0xc) - 1;
-        *(int *)(iVar1 + 0xc) = (int)lVar4;
-        if (lVar4 == 0) {
-          *(unsigned int *)(iVar1 + 4) = 0;
-          *(unsigned int *)(iVar1 + 8) = 0;
-        }
-        uVar3 = fn_82C10B28(*(unsigned int *)(iVar1 + 0x30),0x1e,&aiStack_10);
-        return uVar3;
-      }
     }
-  }
-  return 0xffffffff80500009;
+    return 0x80500009;
 }
-
