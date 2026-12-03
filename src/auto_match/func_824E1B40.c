@@ -1,37 +1,37 @@
-extern int fn_824D4E70();
-extern int fn_8265C9E0();
-extern unsigned int lbl_821C112C;
-extern unsigned int lbl_821C1240;
-extern unsigned int ltcg_pool_0_0f;
+/* v77 is the game's reserved zero vector, read with __VMXGetReg (/QVMXReserve). */
 
+#include "xdk/vectorintrinsics.h"
 
-unsigned int * fn_824E1B40(unsigned __int64 param_1,unsigned __int64 param_2)
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_824D4E70(void *p, void *a, int b);
+extern char lbl_821C1240[];
+extern char lbl_821C112C[];
 
+typedef struct {
+    void *vt;
+    char pad04[0x64];
+    void *vt2;
+    char pad6c[0x960 - 0x6c];
+    unsigned char b960;
+    unsigned char b961;
+    char pad962[0xe];
+    __vector4 vec;
+    float f;
+    char pad984[0xc];
+} Obj_824E1B40;
+
+Obj_824E1B40 *fn_824E1B40(void *unused, void *ctx)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  
-  puVar2 = (unsigned int *)fn_8265C9E0(0x990);
-  if (puVar2 == (unsigned int *)0x0) {
-    puVar2 = (unsigned int *)0x0;
-  }
-  else {
-    fn_824D4E70(puVar2,param_2,0xb);
-    puVar2[0x260] = ltcg_pool_0_0f;
-    *puVar2 = &lbl_821C1240;
-    puVar2[0x1a] = &lbl_821C112C;
-    puVar1 = (unsigned int *)((unsigned int)(puVar2 + 0x25c) & 0xfffffff0);
-    *puVar1 = in_register_000104d0;
-    puVar1[1] = in_register_000104d4;
-    puVar1[2] = in_register_000104d8;
-    puVar1[3] = in_vr77;
-    *(unsigned char *)(puVar2 + 600) = 0;
-    *(unsigned char *)((int)puVar2 + 0x961) = 0;
-  }
-  return puVar2;
+    Obj_824E1B40 *p = fn_8265C9E0(0x990);
+    if (p != 0) {
+        fn_824D4E70(p, ctx, 0xb);
+        p->f = 0.0f;
+        p->vt = lbl_821C1240;
+        p->vt2 = lbl_821C112C;
+        p->vec = __VMXGetReg(77);
+        p->b960 = 0;
+        p->b961 = 0;
+        return p;
+    }
+    return 0;
 }
-

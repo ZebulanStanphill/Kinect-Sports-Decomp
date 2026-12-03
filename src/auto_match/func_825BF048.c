@@ -1,39 +1,45 @@
-extern unsigned int *auStack_50;
-extern int fn_825200F0();
-extern int fn_827DDFB8();
-extern int fn_82A1E650();
+typedef struct {
+    int pad[2];
+    unsigned count;
+} Hdr_825BF048;
 
+typedef struct {
+    int pad0[0x17];
+    Hdr_825BF048 *hdr;
+    int pad60;
+    unsigned *items;
+    int pad68[0x53];
+    int h1b4;
+} Obj_825BF048;
 
-unsigned __int64 fn_825BF048(int param_1,unsigned int *param_2,unsigned __int64 param_3)
+extern unsigned fn_82A1E650(int, int);
+extern void fn_825200F0(void *, void *);
+extern void fn_827DDFB8(int, void *);
 
+int fn_825BF048(Obj_825BF048 *p, int *key, int out)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned char auStack_50 [32];
-  
-  iVar2 = fn_82A1E650(*(unsigned int *)(param_1 + 0x1b4),0);
-  if ((iVar2 != 0x102) && (uVar5 = 0, *(int *)(*(int *)(param_1 + 0x5c) + 8) != 0)) {
-    iVar2 = 0;
-    do {
-      puVar3 = (unsigned int *)(*(int *)(param_1 + 100) + iVar2);
-      if (puVar3 != (unsigned int *)0x0) {
-        uVar1 = *puVar3;
-        uVar4 = uVar1 >> 0x18;
-        if (uVar1 == 0) {
-          uVar4 = 0x7a;
-        }
-        if (uVar4 == *param_2) {
-          fn_825200F0(auStack_50);
-          fn_827DDFB8(param_3,auStack_50);
-        }
-      }
-      uVar5 = uVar5 + 1;
-      iVar2 = iVar2 + 0xc;
-    } while (uVar5 < *(unsigned int *)(*(int *)(param_1 + 0x5c) + 8));
-  }
-  return 0;
-}
+    unsigned i;
+    unsigned off;
+    unsigned char buf[32];
 
+    if (fn_82A1E650(p->h1b4, 0) != 0x102) {
+        i = 0;
+        if (0 < p->hdr->count) {
+            off = 0;
+            do {
+                unsigned *e = (unsigned *)((char *)p->items + off);
+                if (e != 0) {
+                    unsigned v = *e;
+                    int k = v ? v >> 24 : 0x7a;
+                    if (k == *key) {
+                        fn_825200F0(buf, e);
+                        fn_827DDFB8(out, buf);
+                    }
+                }
+                i++;
+                off += 0xc;
+            } while (i < p->hdr->count);
+        }
+    }
+    return 0;
+}

@@ -1,22 +1,26 @@
-void fn_82A4FA40(int param_1,unsigned __int64 param_2)
+typedef struct Node_82A4FA40 {
+    int *item;
+    struct Node_82A4FA40 *next;
+} Node_82A4FA40;
 
+void fn_82A4FA40(int param_1, int param_2)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  
-  puVar3 = *(unsigned int **)(param_1 + 0x2c);
-  iVar1 = 0;
-  while ((puVar3 != (unsigned int *)0x0 && (-1 < iVar1))) {
-    if (puVar3 == (unsigned int *)0x0) {
-      puVar2 = (unsigned int *)0x0;
-    }
-    else {
-      puVar2 = (unsigned int *)*puVar3;
-      puVar3 = (unsigned int *)puVar3[1];
-    }
-    iVar1 = (*(int (**)())**(unsigned int **)*puVar2)((unsigned int *)*puVar2,param_2);
-  }
-  return;
-}
+    Node_82A4FA40 *n;
+    Node_82A4FA40 *cur;
+    int hr;
+    int *obj;
 
+    n = *(Node_82A4FA40 **)(param_1 + 0x2c);
+    hr = 0;
+    while (n != 0 && hr >= 0) {
+        cur = n;
+        if (n != 0) {
+            n = n->next;
+            obj = *(int **)cur;
+        } else {
+            obj = 0;
+        }
+        obj = (int *)*obj;
+        hr = (*(int (**)(int *, int))(*obj))(obj, param_2);
+    }
+}
