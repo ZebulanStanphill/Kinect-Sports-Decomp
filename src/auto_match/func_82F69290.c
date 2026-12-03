@@ -1,29 +1,33 @@
-extern int RaiseException();
-extern int memcpy();
-extern unsigned int uStack_28;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+// Throw information of a C++ exception type; bit 3 of attributes marks a type thrown by
+// pure (managed) code.
+typedef struct ThrowInfo_82F69290 {
+    unsigned int attributes;
+} ThrowInfo_82F69290;
 
+// The exception record RaiseException receives for a C++ throw: code, flags, record,
+// address, parameter count, then magic number, object and throw information.
+typedef struct ThrowRecord_82F69290 {
+    unsigned int code;
+    unsigned int flags;
+    void *record;
+    void *address;
+    unsigned int count;
+    unsigned int magic;
+    void *object;
+    ThrowInfo_82F69290 *info;
+} ThrowRecord_82F69290;
 
-void _CxxThrowException(unsigned int param_1,unsigned int *param_2)
+extern const ThrowRecord_82F69290 ExceptionTemplate;
+void RaiseException(unsigned int code, unsigned int flags, unsigned int count, const unsigned int *arguments);
 
+void _CxxThrowException(void *object, ThrowInfo_82F69290 *info)
 {
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned int uStack_30;
-  struct { unsigned int first; unsigned int second; } stack_pair_2c;
+    ThrowRecord_82F69290 record = ExceptionTemplate;
 
-  unsigned int *puStack_24;
-  
-  memcpy(&uStack_40,0xffffffff8216836c,0x20);
-  if ((param_2 != (unsigned int *)0x0) && ((*param_2 & 8) != 0)) {
-    stack_pair_2c.first = 0x1994000;
-  }
-  stack_pair_2c.second = param_1;
-  puStack_24 = param_2;
-  RaiseException(uStack_40,uStack_3c,uStack_30,&stack_pair_2c.first);
-  return;
+    record.object = object;
+    record.info = info;
+    if (info != 0 && (info->attributes & 8) != 0) {
+        record.magic = 0x01994000;
+    }
+    RaiseException(record.code, record.flags, record.count, &record.magic);
 }
-

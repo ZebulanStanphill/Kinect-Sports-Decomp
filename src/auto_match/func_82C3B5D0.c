@@ -1,87 +1,91 @@
-#define true 1
-extern unsigned int *auStack_50;
-extern int fn_82A6D200();
-extern int fn_82A75410();
-extern int fn_82C30370();
+typedef struct Ctx_82C3B5D0 {
+    char pad0[4];
+    unsigned int state;
+    char pad8[0x2c];
+    unsigned int high;
+} Ctx_82C3B5D0;
 
+extern int fn_82C30370(void *bits, int n, unsigned int *out);
+extern int fn_82A6D200(void *bits, int n);
+extern int fn_82A75410(void *bits, int n, unsigned int *out);
 
-void fn_82C3B5D0(unsigned int *param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5)
-
+int fn_82C3B5D0(unsigned int *out, int add, void *bits, void *reader, Ctx_82C3B5D0 *c)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int auStack_50 [8];
-  
-  while( true ) {
-    do {
-      uVar1 = *(unsigned int *)(param_5 + 4);
-    } while (5 < uVar1);
-    if (uVar1 == 1) break;
-    if (uVar1 == 2) {
-      iVar2 = fn_82C30370(param_3,0x10,param_1);
-      goto joined_r0x82c3b6dc;
-    }
-    if (uVar1 == 3) {
-      iVar2 = fn_82C30370(param_3,0x18,param_1);
-      goto joined_r0x82c3b6dc;
-    }
-    if (uVar1 == 4) {
-      iVar2 = fn_82C30370(param_3,0x18,param_5 + 0x34);
-      if (iVar2 < 0) {
-        return;
-      }
-      *(unsigned int *)(param_5 + 4) = 5;
-LAB_82c3b73c:
-      iVar2 = fn_82C30370(param_3,7,param_1);
-      if (iVar2 < 0) {
-        return;
-      }
-      *param_1 = *(int *)(param_5 + 0x34) << 7 | *param_1;
-      goto LAB_82c3b768;
-    }
-    if (uVar1 != 0) goto LAB_82c3b73c;
-    iVar2 = fn_82A75410(param_3,3,auStack_50);
-    if (iVar2 < 0) {
-      return;
-    }
-    auStack_50[0] = auStack_50[0] >> 0x1d;
-    if ((auStack_50[0] & 4) == 0) {
-      iVar2 = fn_82A6D200(param_3,1);
-      if (iVar2 < 0) {
-        return;
-      }
-      *(unsigned int *)(param_5 + 4) = 1;
-    }
-    else if ((auStack_50[0] & 6) == 4) {
-      iVar2 = fn_82A6D200(param_3,2);
-      if (iVar2 < 0) {
-        return;
-      }
-      *(unsigned int *)(param_5 + 4) = 2;
-    }
-    else if (auStack_50[0] == 6) {
-      iVar2 = fn_82A6D200(param_3,3);
-      if (iVar2 < 0) {
-        return;
-      }
-      *(unsigned int *)(param_5 + 4) = 3;
-    }
-    else {
-      iVar2 = fn_82A6D200(param_3,3);
-      if (iVar2 < 0) {
-        return;
-      }
-      *(unsigned int *)(param_5 + 4) = 4;
-    }
-  }
-  iVar2 = fn_82C30370(param_3,8,param_1);
-joined_r0x82c3b6dc:
-  if (iVar2 < 0) {
-    return;
-  }
-LAB_82c3b768:
-  *param_1 = *param_1 + param_2;
-  *(unsigned int *)(param_5 + 4) = 0;
-  return;
-}
+    int hr;
+    unsigned int v;
 
+    for (;;) {
+        switch (c->state) {
+        case 0:
+            hr = fn_82A75410(bits, 3, &v);
+            if (hr < 0) {
+                goto exit;
+            }
+            v = v >> 29;
+            if ((v & 4) == 0) {
+                hr = fn_82A6D200(bits, 1);
+                if (hr < 0) {
+                    return hr;
+                }
+                c->state = 1;
+            } else if ((v & 6) == 4) {
+                hr = fn_82A6D200(bits, 2);
+                if (hr < 0) {
+                    return hr;
+                }
+                c->state = 2;
+            } else if (v == 6) {
+                hr = fn_82A6D200(bits, 3);
+                if (hr < 0) {
+                    return hr;
+                }
+                c->state = 3;
+            } else {
+                hr = fn_82A6D200(bits, 3);
+                if (hr < 0) {
+                    return hr;
+                }
+                c->state = 4;
+            }
+            continue;
+        case 1:
+            hr = fn_82C30370(bits, 8, out);
+            if (hr < 0) {
+                goto exit;
+            }
+            break;
+        case 2:
+            hr = fn_82C30370(bits, 0x10, out);
+            if (hr < 0) {
+                goto exit;
+            }
+            break;
+        case 3:
+            hr = fn_82C30370(bits, 0x18, out);
+            if (hr < 0) {
+                goto exit;
+            }
+            break;
+        case 4:
+            hr = fn_82C30370(bits, 0x18, &c->high);
+            if (hr < 0) {
+                goto exit;
+            }
+            c->state = 5;
+        case 5:
+            hr = fn_82C30370(bits, 7, out);
+            if (hr < 0) {
+                goto exit;
+            }
+            *out = c->high << 7 | *out;
+            break;
+        default:
+            continue;
+        }
+        break;
+    }
+    *out = *out + add;
+    c->state = 0;
+exit:
+    return hr;
+}

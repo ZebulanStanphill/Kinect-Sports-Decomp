@@ -1,25 +1,27 @@
-extern int fn_82A11358();
-extern int fn_82A12618();
-extern int fn_82A13DD0();
-extern int fn_82F6F870();
-extern unsigned int lbl_831BB8F0;
+extern void fn_82A11358(int target, int count, int a, int b);
+extern void fn_82A12618(int target, int count, int a, int b, unsigned int buffer, int flags);
+extern void fn_82A13DD0(int target, int zero, int count, int a, int b, unsigned int buffer, int c);
 
-
-void fn_82A167F8(__int64 param_1,unsigned __int64 param_2,__int64 param_3,__int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
-
+/* The security cookie (/GS) shows that the original had a local array, which /O2 then removed
+   completely. Its shape here (three counts summed in a loop, the last one 0) is a
+   reconstruction: it is the smallest form found that keeps the cookie and gives the
+   original code. */
+void fn_82A167F8(int target, int unused, int first, int second, int a, int b, unsigned int buffer, int c)
 {
-  unsigned int uVar1;
-  
-  uVar1 = lbl_831BB8F0;
-  if ((param_7 & 0xffffffff) == 0) {
-    param_7 = param_1 + 0x68;
-  }
-  param_3 = param_3 + param_4;
-  fn_82A11358(param_1,param_3,param_5,param_6);
-  fn_82A12618(param_1,param_3,param_5,param_6,param_7,0);
-  fn_82A13DD0(param_1,0,param_3,param_5,param_6,param_7,param_8);
-  fn_82F6F870(uVar1);
-  return;
-}
+    int count;
+    int counts[3];
+    int i;
 
+    if (buffer == 0) {
+        buffer = target + 0x68;
+    }
+    counts[0] = first;
+    counts[1] = second;
+    counts[2] = 0;
+    count = 0;
+    for (i = 0; i < 3; i++)
+        count += counts[i];
+    fn_82A11358(target, count, a, b);
+    fn_82A12618(target, count, a, b, buffer, 0);
+    fn_82A13DD0(target, 0, count, a, b, buffer, c);
+}

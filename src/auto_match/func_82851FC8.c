@@ -1,11 +1,9 @@
-unsigned __int64 fn_82851FC8(unsigned __int64 param_1,__int64 param_2)
-
+/* Dirty mask of the groups of four shader constants that cover constants [start, start + count):
+   bit 63 - n stands for group n. */
+unsigned __int64 fn_82851FC8(unsigned int start, unsigned int count)
 {
-  unsigned __int64 uVar1;
-  
-  uVar1 = (param_1 & 0xffffffff) >> 2;
-  return (unsigned __int64)
-         (-0x8000000000000000 >> ((((param_1 + param_2) - 1 & 0xffffffff) >> 2) - uVar1 & 0x7f)) >>
-         (uVar1 & 0x7f);
-}
+    unsigned int first = start >> 2;
+    unsigned int last = (start + count - 1) >> 2;
 
+    return (unsigned __int64)((__int64)0x8000000000000000ULL >> (last - first)) >> first;
+}
