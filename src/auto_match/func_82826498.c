@@ -1,32 +1,25 @@
-extern unsigned int *auStack_38;
-extern int fn_828261B0();
-extern int fn_82826230();
-extern int fn_82826290();
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+typedef struct Walker_82826498 Walker_82826498;
+typedef int (*Visit_82826498)(Walker_82826498 *walker, void *node, int offset, void *ctx);
 
+extern void fn_828261B0(void *owner, void *node, int offset, Walker_82826498 **walker);
+extern void fn_82826230(Walker_82826498 **walker);
+extern void fn_82826290(Walker_82826498 *walker, void **node, int *offset, int descend);
 
-void fn_82826498(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int param_3,int (**param_4)(),
-                  unsigned __int64 param_5)
-
+void fn_82826498(void *owner, void *node, int offset, Visit_82826498 visit, void *ctx)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned int auStack_38;
-  
-  fn_828261B0();
-  uStack_3c = (unsigned int)param_2;
-  uStack_40 = param_3;
-  uVar1 = param_2 & 0xffffffff;
-  while (uVar1 != 0) {
-    uVar2 = (*param_4)(auStack_38,param_2,uStack_40,param_5);
-    fn_82826290(auStack_38,&uStack_3c,&uStack_40,uVar2);
-    param_2 = (unsigned __int64)uStack_3c;
-    uVar1 = param_2;
-  }
-  fn_82826230(&auStack_38);
-  return;
-}
+    Walker_82826498 *walker;
+    Walker_82826498 *w;
+    int curOffset;
+    void *curNode;
 
+    fn_828261B0(owner, node, offset, &walker);
+    curOffset = offset;
+    curNode = node;
+    if (curNode != 0) {
+        w = walker;
+        do {
+            fn_82826290(w, &curNode, &curOffset, visit(w, curNode, curOffset, ctx));
+        } while (curNode != 0);
+    }
+    fn_82826230(&walker);
+}

@@ -1,40 +1,53 @@
-extern unsigned int *auStack_30;
-extern int fn_83032B08();
-extern int fn_83033EA8();
-extern int fn_83034268();
+typedef struct Item_83033C70 Item_83033C70;
+typedef struct Owner_83033C70 Owner_83033C70;
 
+typedef struct OwnerVt_83033C70 {
+    void *slots[0x58];
+    unsigned char (*IsLocked)(Owner_83033C70 *self); /* 0x160 */
+} OwnerVt_83033C70;
 
-unsigned __int64 fn_83033C70(int *param_1,unsigned __int64 param_2)
+typedef struct Key_83033C70 {
+    Item_83033C70 *item;
+} Key_83033C70;
 
+typedef struct Map_83033C70 {
+    int pad[4];
+} Map_83033C70;
+
+struct Owner_83033C70 {
+    OwnerVt_83033C70 *vt;
+    int pad04[33];
+    Map_83033C70 refs; /* 0x88 */
+};
+
+extern void fn_83032B08(Item_83033C70 *item);
+extern unsigned int *fn_83033EA8(Map_83033C70 *map, Key_83033C70 *key);
+extern void fn_83034268(Map_83033C70 *map, Key_83033C70 *key);
+
+static __forceinline void Key_init_83033C70(Key_83033C70 *key, Item_83033C70 *item)
 {
-  unsigned int *puVar1;
-  char cVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  unsigned int auStack_30 [12];
-  
-  uVar3 = (unsigned int)param_2;
-  auStack_30[0] = uVar3;
-  if ((param_2 & 0xffffffff) != 0) {
-    fn_83032B08(param_2);
-  }
-  puVar1 = (unsigned int *)fn_83033EA8(param_1 + 0x22,auStack_30);
-  if (puVar1 != (unsigned int *)0x0) {
-    if (*puVar1 < 2) {
-      cVar2 = (**(int (***)())(*param_1 + 0x160))(param_1);
-      uVar4 = 0;
-      if (cVar2 == '\0') {
-        uVar4 = param_2;
-      }
-      auStack_30[0] = uVar3;
-      if ((param_2 & 0xffffffff) != 0) {
-        fn_83032B08(param_2);
-      }
-      fn_83034268(param_1 + 0x22,auStack_30);
-      return uVar4;
-    }
-    *puVar1 = *puVar1 - 1;
-  }
-  return 0;
+    key->item = item;
+    if (item != 0)
+        fn_83032B08(item);
 }
 
+Item_83033C70 *fn_83033C70(Owner_83033C70 *self, Item_83033C70 *item)
+{
+    Item_83033C70 *released = 0;
+    Key_83033C70 key;
+    unsigned int *count;
+
+    Key_init_83033C70(&key, item);
+    count = fn_83033EA8(&self->refs, &key);
+    if (count != 0) {
+        if (*count <= 1) {
+            if (!self->vt->IsLocked(self))
+                released = item;
+            Key_init_83033C70(&key, item);
+            fn_83034268(&self->refs, &key);
+        } else {
+            (*count)--;
+        }
+    }
+    return released;
+}

@@ -1,47 +1,66 @@
-extern unsigned int *auStack_50;
-extern int fn_828252D0();
-extern int fn_82827728();
-extern int fn_8282BF78();
-extern int fn_8282BFF0();
-extern int fn_8282CD18();
-extern int fn_8282CF08();
-extern int fn_82F6E2F0();
+void *memset(void *dst, int value, unsigned int size);
 
+typedef struct Flags_8282D0E0 {
+    unsigned char created : 1;
+    unsigned char headerRead : 1;
+    unsigned char b5 : 1;
+    unsigned char b4 : 1;
+    unsigned char b3 : 1;
+    unsigned char loaded : 1;
+    unsigned char b1 : 1;
+    unsigned char b0 : 1;
+} Flags_8282D0E0;
 
-__int64 fn_8282D0E0(unsigned __int64 param_1,unsigned __int64 param_2,int *param_3)
+typedef struct Callbacks_8282D0E0 {
+    void *context;
+    void *alloc;
+    void *realloc;
+    void *free;
+    void *size;
+} Callbacks_8282D0E0;
 
+typedef struct File_8282D0E0 {
+    char pad0[0xcc];
+    void *handle;
+    char padD0[0x64];
+    Flags_8282D0E0 flags;
+    unsigned char bigEndian;
+} File_8282D0E0;
+
+extern File_8282D0E0 *fn_828252D0(unsigned int size);
+extern void *fn_82F6E2F0(void *source);
+extern unsigned char fn_82827728(void);
+extern void fn_8282BF78(File_8282D0E0 *file, Callbacks_8282D0E0 *io);
+extern int fn_8282BFF0(File_8282D0E0 *file, Callbacks_8282D0E0 *io);
+extern int fn_8282CF08(File_8282D0E0 *file, int level, Callbacks_8282D0E0 *io);
+extern int fn_8282CD18(File_8282D0E0 *file, Callbacks_8282D0E0 *io);
+
+int fn_8282D0E0(void *source, int level, File_8282D0E0 **pfile)
 {
-  int iVar2;
-  unsigned int uVar3;
-  unsigned char uVar4;
-  unsigned __int64 uVar1;
-  __int64 lVar5;
-  unsigned char auStack_50 [32];
-  
-  iVar2 = *param_3;
-  lVar5 = 0;
-  if (iVar2 == 0) {
-    iVar2 = fn_828252D0(0x136);
-    uVar3 = fn_82F6E2F0(param_1);
-    *(unsigned int *)(iVar2 + 0xcc) = uVar3;
-    *(unsigned char *)(iVar2 + 0x134) = 0;
-    *(unsigned char *)(iVar2 + 0x134) = *(unsigned char *)(iVar2 + 0x134) | 0x80;
-    *param_3 = iVar2;
-    uVar4 = fn_82827728();
-    *(unsigned char *)(iVar2 + 0x135) = uVar4;
-  }
-  if ((*(unsigned char *)(iVar2 + 0x134) & 4) == 0) {
-    uVar1 = fn_8282BF78(iVar2,auStack_50);
-    if (((((*(unsigned char *)(iVar2 + 0x134) & 0x40) != 0) ||
-         (lVar5 = fn_8282BFF0(uVar1,auStack_50), lVar5 == 0)) &&
-        (((int)param_2 < 1 || (lVar5 = fn_8282CF08(iVar2,param_2,auStack_50), lVar5 == 0)))) &&
-       ((int)param_2 == 4)) {
-      lVar5 = fn_8282CD18(iVar2,auStack_50);
-    }
-  }
-  else {
-    lVar5 = 4;
-  }
-  return lVar5;
-}
+    File_8282D0E0 *file;
+    int result;
+    Callbacks_8282D0E0 io;
 
+    file = *pfile;
+    result = 0;
+    if (file == 0) {
+        file = fn_828252D0(0x136);
+        file->handle = fn_82F6E2F0(source);
+        memset(&file->flags, 0, sizeof(file->flags));
+        file->flags.created = 1;
+        *pfile = file;
+        file->bigEndian = fn_82827728();
+    }
+    if (file->flags.loaded) {
+        return 4;
+    }
+    fn_8282BF78(file, &io);
+    if (file->flags.headerRead || (result = fn_8282BFF0(file, &io)) == 0) {
+        if (level <= 0 || (result = fn_8282CF08(file, level, &io)) == 0) {
+            if (level == 4) {
+                result = fn_8282CD18(file, &io);
+            }
+        }
+    }
+    return result;
+}

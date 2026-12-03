@@ -1,21 +1,19 @@
-extern int fn_82E50BE8();
-extern int fn_82F3A790();
+typedef long HRESULT;
 
+extern void *fn_82E50BE8(int size, int a, int b, int c, int d);
+extern void *fn_82F3A790(void *mem);
 
-unsigned __int64 fn_82F3A990(unsigned __int64 param_1,unsigned int *param_2)
-
+HRESULT fn_82F3A990(void *self, void **out)
 {
-  int iVar2;
-  __int64 lVar1;
-  
-  iVar2 = fn_82E50BE8(0x1220,0,0,0,0);
-  if (iVar2 == 0) {
-    lVar1 = 0;
-  }
-  else {
-    lVar1 = fn_82F3A790();
-  }
-  *param_2 = (int)lVar1;
-  return -(unsigned __int64)(lVar1 == 0) & 0xffffffff8007000e;
-}
+    void *mem;
+    void *obj;
 
+    mem = fn_82E50BE8(0x1220, 0, 0, 0, 0);
+    if (mem != 0) {
+        obj = fn_82F3A790(mem);
+    } else {
+        obj = 0;
+    }
+    *out = obj;
+    return 0 == obj ? 0x8007000E : 0;
+}

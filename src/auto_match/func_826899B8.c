@@ -1,21 +1,22 @@
-extern int fn_82670230();
-extern int fn_82689570();
+extern void fn_82689570(void *);
+extern void fn_82670230(int);
 
+struct O_826899B8 {
+    char p0[4];
+    int obj;
+    char p1[4];
+    int f0c;
+};
 
-void fn_826899B8(unsigned int param_1,unsigned __int64 param_2,int param_3)
-
+void fn_826899B8(struct O_826899B8 *p, int unused, int mode)
 {
-  int *piVar1;
-  
-  fn_82689570();
-  piVar1 = *(int **)(param_1 + 4);
-  if (((piVar1 != (int *)0x0) && (param_3 == 1)) && (*(int *)(param_1 + 0xc) == 0)) {
-    (**(int (***)())(*piVar1 + 0x30))(piVar1,-(unsigned int)(param_1 != 8) & param_1);
-    if (*(int *)(param_1 + 4) != 0) {
-      fn_82670230();
+    int o;
+    fn_82689570(p);
+    o = p->obj;
+    if (o != 0 && mode == 1 && p->f0c == 0) {
+        (*(void (**)(int, int))(*(int *)o + 0x30))(o, ((int)p - 8 != 0) ? (int)p : 0);
+        if (*(unsigned *)&p->obj != 0)
+            fn_82670230(p->obj);
+        p->obj = 0;
     }
-    *(unsigned int *)(param_1 + 4) = 0;
-  }
-  return;
 }
-

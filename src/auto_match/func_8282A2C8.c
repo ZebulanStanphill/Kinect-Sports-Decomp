@@ -1,38 +1,64 @@
-extern int fn_828223C8();
-extern int fn_82826498();
+typedef struct Node_8282A2C8 {
+    char data[0x20];
+} Node_8282A2C8;
 
+typedef struct NodeTable_8282A2C8 {
+    Node_8282A2C8 *nodes;
+} NodeTable_8282A2C8;
 
-void fn_8282A2C8(int param_1)
+typedef struct Root_8282A2C8 {
+    void *owner;
+    unsigned int node;
+    int offset;
+    int unk0C;
+    int unk10;
+} Root_8282A2C8;
 
+typedef struct RootList_8282A2C8 {
+    Root_8282A2C8 *begin;
+    Root_8282A2C8 *end;
+} RootList_8282A2C8;
+
+typedef struct Item_8282A2C8 {
+    char pad0[0xc];
+    unsigned int frame;
+    char pad10[0x38];
+    RootList_8282A2C8 *roots;
+    char pad4C[8];
+    unsigned char active;
+} Item_8282A2C8;
+
+typedef struct Self_8282A2C8 {
+    char pad0[0x2fc];
+    char items[0x8c];
+    NodeTable_8282A2C8 *table;
+    char pad38C[0x4c];
+    unsigned int frame;
+} Self_8282A2C8;
+
+extern void fn_828223C8(void *cur, Item_8282A2C8 **next);
+extern void fn_82826498(void *owner, Node_8282A2C8 *node, int offset, int (*visit)(), void *ctx);
+extern int fn_8282A170();
+
+void fn_8282A2C8(Self_8282A2C8 *self)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  __int64 lVar4;
-  int aiStack_30;
-  
-  iVar1 = param_1 + 0x2fc;
-  while (fn_828223C8(iVar1,&aiStack_30), aiStack_30 != 0) {
-    iVar1 = aiStack_30;
-    if ((*(int *)(aiStack_30 + 0xc) != *(int *)(param_1 + 0x3d8)) &&
-       (*(char *)(aiStack_30 + 0x54) != '\0')) {
-      puVar2 = (unsigned int *)(aiStack_30 + 0x48);
-      iVar3 = ((*(int **)(aiStack_30 + 0x48))[1] - **(int **)(aiStack_30 + 0x48)) / 0x14;
-      lVar4 = (__int64)iVar3;
-      if (iVar3 != 0) {
-        iVar3 = 0;
-        do {
-          iVar1 = *(int *)*puVar2 + iVar3;
-          fn_82826498(param_1,((unsigned __int64)*(unsigned int *)(iVar1 + 4) & 0x7ffffff) * 0x20 +
-                                (unsigned __int64)**(unsigned int **)(param_1 + 0x388),*(unsigned int *)(iVar1 + 8),
-                        0xffffffff8282a170);
-          lVar4 = lVar4 + -1;
-          iVar3 = iVar3 + 0x14;
-          iVar1 = aiStack_30;
-        } while (lVar4 != 0);
-      }
-    }
-  }
-  return;
-}
+    Item_8282A2C8 *item;
+    RootList_8282A2C8 **roots;
+    int count;
+    int i;
 
+    for (fn_828223C8(self->items, &item); item != 0; fn_828223C8(item, &item)) {
+        if (item->frame != self->frame && item->active != 0) {
+            roots = &item->roots;
+            count = (*roots)->end - (*roots)->begin;
+            if (count != 0) {
+                i = 0;
+                do {
+                    Root_8282A2C8 *r = &(*roots)->begin[i];
+                    fn_82826498(self, &self->table->nodes[r->node], r->offset, fn_8282A170, r);
+                    i++;
+                } while (--count != 0);
+            }
+        }
+    }
+}

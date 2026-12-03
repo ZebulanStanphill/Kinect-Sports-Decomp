@@ -1,37 +1,53 @@
-extern int fn_82821460();
+typedef struct Node_82821678 {
+    char data[0x20];
+} Node_82821678;
 
+typedef struct NodeTable_82821678 {
+    Node_82821678 *nodes;
+} NodeTable_82821678;
 
-unsigned __int64
-fn_82821678(unsigned __int64 param_1,int param_2,int *param_3,unsigned int *param_4,unsigned __int64 param_5)
+typedef struct Root_82821678 {
+    void *owner;
+    unsigned int node;
+    unsigned int offset;
+    int unk0C;
+    int unk10;
+} Root_82821678;
 
+typedef struct RootList_82821678 {
+    Root_82821678 *begin;
+    Root_82821678 *end;
+} RootList_82821678;
+
+extern int fn_82821460(Node_82821678 *node, void *ctx, NodeTable_82821678 *table, void *names,
+                       unsigned char *ok);
+
+int fn_82821678(void *ctx, unsigned int offset, RootList_82821678 *roots, NodeTable_82821678 *table,
+                void *names)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  char acStack_20 [16];
-  
-  uVar4 = 0;
-  uVar1 = (param_3[1] - *param_3) / 0x14;
-  if (uVar1 != 0) {
-    iVar3 = 0;
-    do {
-      iVar5 = iVar3 + *param_3;
-      if (*(int *)(iVar5 + 8) == param_2) break;
-      uVar4 = uVar4 + 1;
-      iVar5 = 0;
-      iVar3 = iVar3 + 0x14;
-    } while (uVar4 < uVar1);
-    if (iVar5 != 0) {
-      acStack_20[0] = '\x01';
-      uVar2 = fn_82821460(((unsigned __int64)*(unsigned int *)(iVar5 + 4) & 0x7ffffff) * 0x20 +
-                            (unsigned __int64)*param_4,param_1,param_4,param_5,acStack_20);
-      if (acStack_20[0] != '\0') {
-        return uVar2;
-      }
-    }
-  }
-  return 0xffffffffffffffff;
-}
+    Root_82821678 *root;
+    unsigned int count;
+    unsigned int i;
+    unsigned char ok;
+    int result;
+    Node_82821678 *node;
 
+    root = 0;
+    count = roots->end - roots->begin;
+    for (i = 0; i < count; i++) {
+        root = &roots->begin[i];
+        if (root->offset == offset) {
+            break;
+        }
+        root = 0;
+    }
+    if (root != 0) {
+        node = &table->nodes[root->node];
+        ok = 1;
+        result = fn_82821460(node, ctx, table, names, &ok);
+        if (ok) {
+            return result;
+        }
+    }
+    return -1;
+}

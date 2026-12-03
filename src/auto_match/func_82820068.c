@@ -1,53 +1,61 @@
-extern int fn_828145E8();
-extern int fn_82823F50();
+unsigned int strlen(const char *s);
+char *strcpy(char *dst, const char *src);
 
+typedef struct Source_82820068 {
+    char *name;
+    int pad4[2];
+    int fieldC;
+    unsigned int flags;
+    int field14;
+    void *allocator;
+} Source_82820068;
 
-unsigned __int64 fn_82820068(int *param_1,int param_2,int param_3,unsigned int *param_4)
+typedef struct Owner_82820068 {
+    char pad0[0x24];
+    int field24;
+} Owner_82820068;
 
+typedef struct Entry_82820068 {
+    char *name;
+    int field4;
+    int field8;
+    int fieldC;
+    unsigned int flags;
+    int field14;
+    int field18;
+    char *nameEnd;
+    Owner_82820068 *owner;
+    int pad24[6];
+    int field3C;
+} Entry_82820068;
+
+extern Entry_82820068 *fn_828145E8(void *allocator, unsigned int size);
+extern void fn_82823F50(void);
+
+int fn_82820068(Source_82820068 *src, int extra, Owner_82820068 *owner, Entry_82820068 **out)
 {
-  char cVar1;
-  char *pcVar2;
-  int *piVar4;
-  unsigned __int64 uVar3;
-  char *pcVar5;
-  char *pcVar6;
-  char *pcVar7;
-  
-  *param_4 = 0;
-  pcVar2 = (char *)*param_1;
-  pcVar6 = pcVar2;
-  do {
-    cVar1 = *pcVar6;
-    pcVar6 = pcVar6 + 1;
-  } while (cVar1 != '\0');
-  piVar4 = (int *)fn_828145E8(param_1[6],pcVar6 + (param_2 - (int)pcVar2) + 0x7b);
-  if (piVar4 == (int *)0x0) {
-    uVar3 = 1;
-  }
-  else {
-    param_1[4] = param_1[4] | 0x4000;
-    piVar4[8] = param_3;
-    piVar4[0xf] = 0;
-    fn_82823F50();
-    piVar4[1] = 0;
-    *piVar4 = (int)(piVar4 + 0x10);
-    pcVar5 = (char *)((int)piVar4 + 0x3f);
-    piVar4[2] = 0;
-    piVar4[3] = param_1[3];
-    piVar4[4] = param_1[4];
-    piVar4[5] = param_1[5];
-    piVar4[6] = *(int *)(param_3 + 0x24);
-    pcVar7 = (char *)(*param_1 + -1);
-    do {
-      pcVar7 = pcVar7 + 1;
-      cVar1 = *pcVar7;
-      pcVar5 = pcVar5 + 1;
-      *pcVar5 = cVar1;
-    } while (cVar1 != '\0');
-    uVar3 = 0;
-    piVar4[7] = (int)(pcVar6 + (*piVar4 - (int)pcVar2) + 1);
-    *param_4 = piVar4;
-  }
-  return uVar3;
-}
+    Entry_82820068 *entry;
+    unsigned int len;
 
+    *out = 0;
+    len = strlen(src->name) + 1;
+    entry = fn_828145E8(src->allocator, len + extra + 0x7b);
+    if (entry == 0) {
+        return 1;
+    }
+    src->flags |= 0x4000;
+    entry->owner = owner;
+    entry->field3C = 0;
+    fn_82823F50();
+    entry->field4 = 0;
+    entry->name = (char *)(entry + 1);
+    entry->field8 = 0;
+    entry->fieldC = src->fieldC;
+    entry->flags = src->flags;
+    entry->field14 = src->field14;
+    entry->field18 = owner->field24;
+    strcpy(entry->name, src->name);
+    entry->nameEnd = entry->name + len + 1;
+    *out = entry;
+    return 0;
+}

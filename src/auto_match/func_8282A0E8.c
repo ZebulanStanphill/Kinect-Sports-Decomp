@@ -1,33 +1,38 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_40;
-extern int fn_828233A8();
-extern int fn_828299A8();
-extern unsigned int iStack_5c;
-extern unsigned int iStack_60;
-extern unsigned int uStack_28;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
+typedef struct Find_8282A0E8 {
+    unsigned int key;
+    unsigned int second;
+    char found;
+} Find_8282A0E8;
 
+typedef struct Entry_8282A0E8 {
+    char pad[0xc];
+    int value;
+} Entry_8282A0E8;
 
-bool fn_8282A0E8(__int64 param_1,unsigned int param_2)
+typedef struct Node_8282A0E8 {
+    char pad[0x10];
+    unsigned int key;
+    int value;
+    unsigned int second;
+} Node_8282A0E8;
 
+extern void fn_828299A8(Find_8282A0E8 *find, char *self, Entry_8282A0E8 **out);
+extern void fn_828233A8(char *tree, Node_8282A0E8 **result, int (*cmp)(Node_8282A0E8 *, Node_8282A0E8 *),
+                        Node_8282A0E8 *key);
+extern int fn_82829F58(Node_8282A0E8 *a, Node_8282A0E8 *b);
+
+int fn_8282A0E8(char *self, unsigned int key)
 {
-  struct { int first; int second; } stack_pair_60;
+    Entry_8282A0E8 *entry;
+    Node_8282A0E8 *result;
+    Find_8282A0E8 find;
+    Node_8282A0E8 node;
 
-  struct { unsigned int first; unsigned int second; } stack_pair_58;
-
-  unsigned char auStack_40 [16];
-  unsigned int uStack_30;
-  unsigned int uStack_2c;
-  unsigned int uStack_28;
-
-  stack_pair_58.first = param_2;
-  fn_828299A8(&stack_pair_58.first,param_1,&stack_pair_60.first);
-  uStack_2c = *(unsigned int *)(stack_pair_60.first + 0xc);
-  uStack_28 = stack_pair_58.second;
-  uStack_30 = param_2;
-  fn_828233A8(param_1 + 0x36c,&stack_pair_60.second,0xffffffff82829f58,auStack_40);
-  return stack_pair_60.second == 0;
+    find.key = key;
+    fn_828299A8(&find, self, &entry);
+    node.key = key;
+    node.value = entry->value;
+    node.second = find.second;
+    fn_828233A8(self + 0x36c, &result, fn_82829F58, &node);
+    return result == 0;
 }

@@ -1,30 +1,39 @@
-__int64 fn_82824430(int param_1,int param_2)
+typedef struct Entry_82824430 {
+    int pad0[3];
+    int nameIndex;    /* 0x0c */
+    unsigned int key; /* 0x10 */
+    int pad14[3];     /* to 0x20 */
+} Entry_82824430;
 
+typedef struct Owner_82824430 {
+    char pad0[0x388];
+    Entry_82824430 **entries; /* 0x388 */
+    char pad38c[0x3bc - 0x38c];
+    char ***names; /* 0x3bc */
+} Owner_82824430;
+
+typedef struct Obj_82824430 {
+    char pad0[0x10];
+    Owner_82824430 *owner; /* 0x10 */
+    int index;             /* 0x14 */
+} Obj_82824430;
+
+int strcmp(const char *a, const char *b);
+
+int fn_82824430(Obj_82824430 *a, Obj_82824430 *b)
 {
-  __int64 lVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned char *pbVar5;
-  unsigned char *pbVar6;
-  
-  if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(param_2 + 0x10) == 0)) {
-    return 1;
-  }
-  iVar3 = **(int **)(*(int *)(param_2 + 0x10) + 0x388) + *(int *)(param_2 + 0x14) * 0x20;
-  iVar4 = **(int **)(*(int *)(param_1 + 0x10) + 0x388) + *(int *)(param_1 + 0x14) * 0x20;
-  pbVar5 = *(unsigned char **)(**(int **)(*(int *)(param_2 + 0x10) + 0x3bc) + *(int *)(iVar3 + 0xc) * 4);
-  pbVar6 = *(unsigned char **)(**(int **)(*(int *)(param_1 + 0x10) + 0x3bc) + *(int *)(iVar4 + 0xc) * 4);
-  do {
-    lVar1 = (unsigned __int64)*pbVar6 - (unsigned __int64)*pbVar5;
-    iVar2 = (int)lVar1;
-    if (*pbVar6 == 0) break;
-    pbVar6 = pbVar6 + 1;
-    pbVar5 = pbVar5 + 1;
-  } while (iVar2 == 0);
-  if (iVar2 != 0) {
-    return lVar1;
-  }
-  return (unsigned __int64)*(unsigned int *)(iVar3 + 0x10) - (unsigned __int64)*(unsigned int *)(iVar4 + 0x10);
-}
+    Entry_82824430 *eb;
+    Entry_82824430 *ea;
+    int d;
 
+    if (a->owner == 0 || b->owner == 0) {
+        return 1;
+    }
+    ea = &(*a->owner->entries)[a->index];
+    eb = &(*b->owner->entries)[b->index];
+    d = strcmp((*a->owner->names)[ea->nameIndex], (*b->owner->names)[eb->nameIndex]);
+    if (d == 0) {
+        d = eb->key - ea->key;
+    }
+    return d;
+}

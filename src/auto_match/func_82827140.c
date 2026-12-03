@@ -1,66 +1,52 @@
-extern unsigned int *auStack_3c;
-extern int fn_82826AB0();
-extern int fn_8282D0E0();
-extern int fn_82F672D8();
-extern unsigned int iStack00000014;
-extern unsigned int iStack_40;
-extern unsigned int stack0x00000014;
+typedef unsigned int size_t;
+char *strncpy(char *dst, const char *src, size_t n);
 
+typedef struct File_82827140 {
+    char pad0[0xcc];
+    void *handle;
+} File_82827140;
 
-void fn_82827140(int param_1,unsigned __int64 param_2,unsigned char *param_3,unsigned int param_4,
-                  unsigned char *param_5,unsigned __int64 param_6)
+extern int fn_8282D0E0(void *handle, int level, File_82827140 **pfile);
+extern void fn_82826AB0(File_82827140 *file, int index, char **start, char **end);
 
+void fn_82827140(File_82827140 *file, int index, char *name, size_t nameSize, char *version,
+                 size_t versionSize)
 {
-  char cVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iStack00000014;
-  int iStack_40;
-  unsigned char auStack_3c [60];
-  
-  iStack00000014 = param_1;
-  fn_8282D0E0(*(unsigned int *)(param_1 + 0xcc),3,&stack0x00000014);
-  fn_82826AB0(iStack00000014,param_2,&iStack_40,auStack_3c);
-  iVar2 = 0;
-  while (*(char *)(iVar2 + iStack_40) != '\0') {
-    iVar2 = iVar2 + 1;
-    if (0xff < iVar2) {
-      *param_3 = 0;
-      return;
-    }
-  }
-  iVar4 = 0;
-  if (0 < iVar2) {
-    do {
-      cVar1 = *(char *)(iVar4 + iStack_40);
-      if (((cVar1 < 'A') || ('Z' < cVar1)) && ((cVar1 < 'a' || ('z' < cVar1)))) {
-        *param_3 = 0;
-        goto LAB_82827280;
-      }
-      iVar4 = iVar4 + 1;
-    } while (iVar4 < iVar2);
-  }
-  uVar3 = iVar2 + 1U;
-  if (param_4 < iVar2 + 1U) {
-    uVar3 = param_4;
-  }
-  fn_82F672D8(param_3,iStack_40,uVar3);
-  iVar4 = 0;
-  iVar2 = iVar2 + iStack_40 + 1;
-  while (((cVar1 = *(char *)(iVar2 + iVar4), '/' < cVar1 && (cVar1 < ':')) ||
-         ((cVar1 == '.' && (((iVar4 == 2 || (iVar4 == 5)) || (iVar4 == 8))))))) {
-    iVar4 = iVar4 + 1;
-    if (0xc < iVar4) {
-      if (0xd < (param_6 & 0xffffffff)) {
-        param_6 = 0xe;
-      }
-      fn_82F672D8(param_5,iVar2,param_6);
-      return;
-    }
-  }
-LAB_82827280:
-  *param_5 = 0;
-  return;
-}
+    char *str;
+    char *end;
+    char *sep;
+    int len;
+    int i;
+    char c;
 
+    fn_8282D0E0(file->handle, 3, &file);
+    fn_82826AB0(file, index, &str, &end);
+
+    for (len = 0; len < 0x100; len++) {
+        sep = &str[len];
+        if (*sep == 0) {
+            goto found;
+        }
+    }
+    *name = 0;
+    return;
+
+found:
+    for (i = 0; i < len; i++) {
+        c = str[i];
+        if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))) {
+            *name = 0;
+            *version = 0;
+            return;
+        }
+    }
+    strncpy(name, str, nameSize < (size_t)(len + 1) ? nameSize : len + 1);
+    for (i = 0; i < 13; i++) {
+        c = sep[i + 1];
+        if (!((c >= '0' && c <= '9') || (c == '.' && (i == 2 || i == 5 || i == 8)))) {
+            *version = 0;
+            return;
+        }
+    }
+    strncpy(version, sep + 1, versionSize < 14 ? versionSize : 14);
+}

@@ -1,22 +1,26 @@
-extern int fn_8268CC00();
-extern unsigned int lbl_82005708;
-extern unsigned int lbl_82005710;
+/* Geometry data constructor: identity matrix, position 0, scales 100, rotation 0.
+   The two double literals are the constants the split names lbl_82005710 (0.0)
+   and lbl_82005708 (100.0). */
+typedef struct Matrix_82681930 {
+    float m[2][3];
+} Matrix_82681930;
 
+typedef struct GeomData_82681930 {
+    int x;
+    int y;
+    double xScale;
+    double yScale;
+    double rotation;
+    Matrix_82681930 origMatrix;
+} GeomData_82681930;
 
-unsigned int * fn_82681930(unsigned int *param_1)
+extern void fn_8268CC00(Matrix_82681930 *m);
 
+GeomData_82681930 *fn_82681930(GeomData_82681930 *self)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  
-  fn_8268CC00(param_1 + 8);
-  param_1[1] = 0;
-  uVar2 = lbl_82005710;
-  *param_1 = 0;
-  uVar1 = lbl_82005708;
-  *(unsigned __int64 *)(param_1 + 6) = uVar2;
-  *(unsigned __int64 *)(param_1 + 4) = uVar1;
-  *(unsigned __int64 *)(param_1 + 2) = uVar1;
-  return param_1;
+    fn_8268CC00(&self->origMatrix);
+    self->x = self->y = 0;
+    self->rotation = 0.0;
+    self->xScale = self->yScale = 100.0;
+    return self;
 }
-

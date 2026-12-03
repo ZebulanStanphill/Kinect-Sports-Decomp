@@ -1,30 +1,30 @@
-void fn_82F39AF0(int param_1,int param_2)
+typedef struct Pair_82F39AF0 {
+    int first;
+    int second;
+} Pair_82F39AF0;
 
+typedef struct Obj_82F39AF0 {
+    void *vt;                /* 0x00 */
+    int a;                   /* 0x04 */
+    int b;                   /* 0x08 */
+    int c;                   /* 0x0c */
+    int d;                   /* 0x10 */
+    unsigned char bytes[3];  /* 0x14 */
+    Pair_82F39AF0 pairs[20]; /* 0x18 */
+    int last;                /* 0xb8 */
+} Obj_82F39AF0;
+
+void fn_82F39AF0(Obj_82F39AF0 *self, const Obj_82F39AF0 *other)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  __int64 lVar3;
-  
-  iVar1 = 0;
-  *(unsigned int *)(param_1 + 4) = *(unsigned int *)(param_2 + 4);
-  lVar3 = 3;
-  *(unsigned int *)(param_1 + 8) = *(unsigned int *)(param_2 + 8);
-  *(unsigned int *)(param_1 + 0xc) = *(unsigned int *)(param_2 + 0xc);
-  *(unsigned int *)(param_1 + 0x10) = *(unsigned int *)(param_2 + 0x10);
-  do {
-    *(unsigned char *)(param_1 + 0x14 + iVar1) = *(unsigned char *)(param_2 + 0x14 + iVar1);
-    iVar1 = iVar1 + 1;
-    lVar3 = lVar3 + -1;
-  } while (lVar3 != 0);
-  puVar2 = (unsigned int *)(param_1 + 0x18);
-  lVar3 = 0x14;
-  do {
-    lVar3 = lVar3 + -1;
-    *puVar2 = *(unsigned int *)((param_2 - param_1) + (int)puVar2);
-    puVar2[1] = *(unsigned int *)((int)puVar2 + (param_2 - param_1) + 4);
-    puVar2 = puVar2 + 2;
-  } while (lVar3 != 0);
-  *(unsigned int *)(param_1 + 0xb8) = *(unsigned int *)(param_2 + 0xb8);
-  return;
-}
+    int i;
 
+    self->a = other->a;
+    self->b = other->b;
+    self->c = other->c;
+    self->d = other->d;
+    for (i = 0; i < 3; i++)
+        self->bytes[i] = other->bytes[i];
+    for (i = 0; i < 20; i++)
+        self->pairs[i] = other->pairs[i];
+    self->last = other->last;
+}

@@ -1,41 +1,50 @@
-extern int fn_82D9FEB8();
-extern int fn_82DA0080();
-extern int fn_82DA0290();
-extern int fn_82DA0450();
+/* hkpModifierConstraintAtom: a type, then the child atom at +0x14. */
+typedef struct ModifierAtom_82DC7828 {
+    unsigned short type; /* 0x00 */
+    char pad2[0x14 - 0x2];
+    struct ModifierAtom_82DC7828 *child; /* 0x14 */
+} ModifierAtom_82DC7828;
 
+typedef struct ConstraintInstance_82DC7828 {
+    char pad0[0x10];
+    ModifierAtom_82DC7828 *modifiers; /* 0x10 */
+} ConstraintInstance_82DC7828;
 
-void fn_82DC7828(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6)
+typedef struct ContactData_82DC7828 {
+    char pad0[0x24];
+    ConstraintInstance_82DC7828 *constraint; /* 0x24 */
+} ContactData_82DC7828;
 
+extern void fn_82DA0450(ModifierAtom_82DC7828 *atom, void *a, void *b, void *c, void *d, void *e);
+extern void fn_82D9FEB8(ModifierAtom_82DC7828 *atom, void *a, void *b, void *c, void *d, void *e);
+extern void fn_82DA0080(ModifierAtom_82DC7828 *atom, void *a, void *b, void *c, void *d, void *e);
+extern void fn_82DA0290(ModifierAtom_82DC7828 *atom, void *a, void *b, void *c, void *d, void *e);
+
+/* hkpSimpleContactConstraintData: passes a collision response callback to every modifier atom
+   (types 23 and up) of its constraint. */
+void fn_82DC7828(ContactData_82DC7828 *self, void *a, void *b, void *c, void *d, void *e)
 {
-  unsigned short uVar1;
-  unsigned short *puVar2;
-  unsigned int uVar3;
-  
-  puVar2 = *(unsigned short **)(*(int *)(param_1 + 0x24) + 0x10);
-  if (puVar2 != (unsigned short *)0x0) {
-    uVar1 = *puVar2;
-    while (uVar3 = (unsigned int)uVar1, 0x16 < uVar3) {
-      if (uVar3 - 0x17 < 6) {
-        if (uVar3 == 0x17) {
-          fn_82DA0450(puVar2,param_2,param_3,param_4,param_5,param_6);
+    ModifierAtom_82DC7828 *modifier = self->constraint->modifiers;
+    if (modifier != 0) {
+        while (modifier->type >= 23) {
+            switch (modifier->type) {
+            case 24:
+                fn_82D9FEB8(modifier, a, b, c, d, e);
+                break;
+            case 23:
+                fn_82DA0450(modifier, a, b, c, d, e);
+                break;
+            case 26:
+                fn_82DA0080(modifier, a, b, c, d, e);
+                break;
+            case 28:
+                fn_82DA0290(modifier, a, b, c, d, e);
+                break;
+            case 25:
+            case 27:
+                break;
+            }
+            modifier = modifier->child;
         }
-        else if (uVar3 == 0x18) {
-          fn_82D9FEB8(puVar2,param_2,param_3,param_4,param_5,param_6);
-        }
-        else if (uVar3 != 0x19) {
-          if (uVar3 == 0x1a) {
-            fn_82DA0080(puVar2,param_2,param_3,param_4,param_5,param_6);
-          }
-          else if (uVar3 != 0x1b) {
-            fn_82DA0290(puVar2,param_2,param_3,param_4,param_5,param_6);
-          }
-        }
-      }
-      puVar2 = *(unsigned short **)(puVar2 + 10);
-      uVar1 = *puVar2;
     }
-  }
-  return;
 }
-

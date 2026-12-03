@@ -1,24 +1,17 @@
-extern int fn_82FA5060();
-extern int fn_8302BB20();
-extern int fn_830331B8();
+extern void *fn_82FA5060(unsigned int heap, int size);
+extern int fn_8302BB20(void *obj);
+extern void *fn_830331B8(void *mem, int a, int b, int c);
 extern unsigned int lbl_831BC768;
 
-
-unsigned __int64 fn_83033360(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+void *fn_83033360(int a, int b, int c)
 {
-  unsigned __int64 uVar1;
-  
-  uVar1 = fn_82FA5060(lbl_831BC768,0xa4);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar1 = 0;
-  }
-  else {
-    uVar1 = fn_830331B8(uVar1,param_1,param_2,param_3);
-    if ((uVar1 & 0xffffffff) != 0) {
-      fn_8302BB20();
-    }
-  }
-  return uVar1;
+    void *p = fn_82FA5060(lbl_831BC768, 0xa4);
+    void *q;
+    if (p != 0)
+        q = fn_830331B8(p, a, b, c);
+    else
+        q = 0;
+    if (q != 0)
+        fn_8302BB20(q);
+    return q;
 }
-

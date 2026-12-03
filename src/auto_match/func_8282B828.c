@@ -1,21 +1,22 @@
-extern int fn_82820EF8();
+typedef struct Array_8282B828 {
+    char pad0[0x10];
+    unsigned int present;
+    char pad14[4];
+    char *data;
+    unsigned int count;
+    unsigned int elementSize;
+    unsigned int stride;
+} Array_8282B828;
 
+extern void fn_82820EF8(void *data, unsigned int size);
 
-void fn_8282B828(unsigned __int64 param_1,int param_2)
-
+void fn_8282B828(void *owner, Array_8282B828 *array)
 {
-  unsigned int uVar1;
-  
-  if (*(int *)(param_2 + 0x10) != 0) {
-    uVar1 = 0;
-    if (*(int *)(param_2 + 0x1c) != 0) {
-      do {
-        fn_82820EF8((__int64)*(int *)(param_2 + 0x24) * (__int64)(int)uVar1 +
-                     (unsigned __int64)*(unsigned int *)(param_2 + 0x18),*(unsigned int *)(param_2 + 0x20));
-        uVar1 = uVar1 + 1;
-      } while (uVar1 < *(unsigned int *)(param_2 + 0x1c));
-    }
-  }
-  return;
-}
+    unsigned int i;
 
+    if (array->present != 0) {
+        for (i = 0; i < array->count; i++) {
+            fn_82820EF8(array->data + array->stride * i, array->elementSize);
+        }
+    }
+}

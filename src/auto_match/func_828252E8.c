@@ -1,27 +1,42 @@
-extern int fn_82822300();
-extern int fn_82F6E1C8();
+typedef struct Link_828252E8 {
+    struct Link_828252E8 *next;
+    struct Link_828252E8 *prev;
+} Link_828252E8;
 
+typedef struct Block_828252E8 {
+    Link_828252E8 link;
+    char *cur;
+    unsigned int remaining;
+} Block_828252E8;
 
-void fn_828252E8(int param_1,unsigned int param_2)
+typedef struct Arena_828252E8 {
+    char pad0[0x30c];
+    Link_828252E8 blocks;
+    Block_828252E8 *block;
+} Arena_828252E8;
 
+extern void *fn_82F6E1C8(unsigned int size, unsigned int count);
+extern void fn_82822300(Link_828252E8 *list, Block_828252E8 *block);
+
+void *fn_828252E8(Arena_828252E8 *arena, unsigned int size)
 {
-  int iVar1;
-  int iVar2;
-  
-  if ((*(int *)(param_1 + 0x314) == 0) || (*(unsigned int *)(*(int *)(param_1 + 0x314) + 0xc) < param_2)) {
-    iVar1 = fn_82F6E1C8(0x1000,1);
-    *(int *)(iVar1 + 8) = iVar1 + 0x10;
-    *(unsigned int *)(iVar1 + 0xc) = 0xff0;
-    iVar2 = *(int *)(param_1 + 0x314);
-    if (iVar2 == 0) {
-      iVar2 = param_1 + 0x30c;
-    }
-    fn_82822300(iVar2,iVar1);
-    *(int *)(param_1 + 0x314) = iVar1;
-  }
-  iVar2 = *(int *)(param_1 + 0x314);
-  *(unsigned int *)(iVar2 + 8) = *(int *)(iVar2 + 8) + param_2;
-  *(unsigned int *)(iVar2 + 0xc) = *(int *)(iVar2 + 0xc) - param_2;
-  return;
-}
+    Block_828252E8 *block;
+    char *mem;
 
+    if (arena->block == 0 || size > arena->block->remaining) {
+        block = (Block_828252E8 *)fn_82F6E1C8(0x1000, 1);
+        block->cur = (char *)block + sizeof(Block_828252E8);
+        block->remaining = 0x1000 - sizeof(Block_828252E8);
+        if (arena->block != 0) {
+            fn_82822300(&arena->block->link, block);
+        } else {
+            fn_82822300(&arena->blocks, block);
+        }
+        arena->block = block;
+    }
+    block = arena->block;
+    mem = block->cur;
+    block->cur += size;
+    block->remaining -= size;
+    return mem;
+}
