@@ -1,62 +1,59 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern int fn_8295D318();
+typedef struct Elem_82993CE8 {
+    int pad0;
+    unsigned int f4;
+    int pad8;
+    unsigned int fc;
+    int f10;
+} Elem_82993CE8;
 
+typedef struct Info_82993CE8 {
+    unsigned int flags;
+    int pad4;
+    int *a;
+    unsigned int count;
+    int *b;
+} Info_82993CE8;
 
-void fn_82993CE8(int *param_1)
+typedef struct Obj_82993CE8 Obj_82993CE8;
+typedef int (*VFn_82993CE8)(Obj_82993CE8 *, int, int *, int, int, int);
 
+struct Obj_82993CE8 {
+    VFn_82993CE8 *vt;
+    int pad4[4];
+    Elem_82993CE8 **tbl; /* 0x14 */
+    char pad18[0x100 - 0x18];
+    int x100;            /* 0x100 */
+    Info_82993CE8 *info; /* 0x104 */
+};
+
+extern int fn_8295D318(Obj_82993CE8 *self, int op, int *src, unsigned int count, int *a, int *b, int *c,
+                       unsigned int n, int p9, int p10, int p11, int p12);
+
+void fn_82993CE8(Obj_82993CE8 *self)
 {
-  unsigned int *puVar1;
-  int *piVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  int iVar8;
-  unsigned int *puVar9;
-  int *piVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  unsigned int auStack_60 [4];
-  unsigned int auStack_50 [20];
-  
-  puVar1 = (unsigned int *)param_1[0x41];
-  iVar8 = param_1[5];
-  piVar2 = (int *)puVar1[2];
-  piVar3 = (int *)puVar1[4];
-  uVar11 = (unsigned __int64)puVar1[3];
-  uVar6 = *puVar1 & 0xfffff;
-  uVar7 = *puVar1 & 0xfffff;
-  piVar10 = piVar2 + uVar7;
-  iVar4 = *(int *)(*piVar2 * 4 + iVar8);
-  iVar5 = *(int *)(*piVar3 * 4 + iVar8);
-  iVar8 = *(int *)(piVar2[uVar7] * 4 + iVar8);
-  if (((*(int *)(iVar5 + 4) == *(int *)(iVar4 + 4)) &&
-      (*(int *)(iVar5 + 0xc) == *(int *)(iVar4 + 0xc))) ||
-     ((*(int *)(iVar5 + 4) == *(int *)(iVar8 + 4) &&
-      (*(int *)(iVar5 + 0xc) == *(int *)(iVar8 + 0xc))))) {
-    iVar8 = (**(int (***)())(*param_1 + 0x154))(param_1,param_1[0x40],auStack_50,4,0,0);
-    if (-1 < iVar8) {
-      if (uVar11 != 0) {
-        iVar8 = param_1[5];
-        puVar9 = auStack_60;
-        uVar12 = uVar11;
-        do {
-          *puVar9 = auStack_50
-                    [*(int *)(*(int *)(*(int *)(((int)piVar3 - (int)auStack_60) + (int)puVar9) * 4 +
-                                      iVar8) + 0x10)];
-          puVar9 = puVar9 + 1;
-          uVar12 = uVar12 - 1;
-        } while (uVar12 != 0);
-      }
-      fn_8295D318(param_1,2,auStack_60,uVar11,piVar2,piVar10,0,uVar6);
-      fn_8295D318(param_1,0x58,piVar3,uVar11,auStack_60,piVar2,piVar10,uVar6);
-    }
-  }
-  else {
-    fn_8295D318(param_1,0xb,piVar3,uVar11,piVar2,piVar10,0,uVar6);
-  }
-  return;
-}
+    Info_82993CE8 *info = self->info;
+    Elem_82993CE8 **tbl = self->tbl;
+    int *a = info->a;
+    unsigned int n = info->flags & 0xfffff;
+    int *b = info->b;
+    unsigned int count = info->count;
+    Elem_82993CE8 *e1 = tbl[a[0]];
+    int *an = n + a;
+    Elem_82993CE8 *e2 = tbl[b[0]];
+    int buf60[4];
+    Elem_82993CE8 *e3 = tbl[a[n]];
+    int buf50[4];
+    unsigned int i;
 
+    if ((e2->f4 == e1->f4 && e2->fc == e1->fc) || (e2->f4 == e3->f4 && e2->fc == e3->fc)) {
+        if (self->vt[0x154 / 4](self, self->x100, buf50, 4, 0, 0) >= 0) {
+            for (i = 0; count > i; i++) {
+                buf60[i] = buf50[self->tbl[b[i]]->f10];
+            }
+            fn_8295D318(self, 2, buf60, count, a, an, 0, n, 0, 0x1000000, 0, 0);
+            fn_8295D318(self, 0x58, b, count, buf60, a, an, n, 0, 0, 0, 0);
+        }
+    } else {
+        fn_8295D318(self, 0xb, b, count, a, an, 0, n, 0, 0, 0, 0);
+    }
+}
