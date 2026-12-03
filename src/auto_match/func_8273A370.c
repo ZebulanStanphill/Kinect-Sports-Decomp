@@ -1,63 +1,46 @@
-extern int fn_82695468();
-extern int fn_826954C0();
-extern int fn_826957D0();
-extern int fn_826972E0();
-extern int fn_82739680();
-extern int fn_827397D8();
-extern unsigned int lbl_82011DEC;
-extern unsigned int lbl_82011DF0;
+typedef struct Date_8273A370 {
+    char pad0[0x48];
+    long long time;
+    int ms;
+    int year;
+    int yday;
+} Date_8273A370;
 
+typedef struct Parser_8273A370 {
+    char pad0[8];
+    char *node;
+    char pad0c[0x18 - 0xc];
+    int ctx;
+    int count;
+} Parser_8273A370;
 
-void fn_8273A370(int param_1)
+extern unsigned char fn_82695468(Parser_8273A370 *p, int kind);
+extern void fn_826954C0(Parser_8273A370 *p, const char *name, int a, int b);
+extern void *fn_826957D0(Parser_8273A370 *p, int index);
+extern double fn_826972E0(void *arg, int ctx);
+extern unsigned char fn_82739680(int year);
+extern void fn_827397D8(Date_8273A370 *d);
+extern int lbl_82011DF0[];
 
+void fn_8273A370(Parser_8273A370 *p)
 {
-  unsigned int uVar1;
-  int iVar2;
-  char cVar5;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  double dVar10;
-  
-  cVar5 = fn_82695468(param_1,0x23);
-  if (cVar5 == '\0') {
-    fn_826954C0(param_1,0xffffffff8200eeb4,0,0);
-  }
-  else {
-    iVar9 = *(int *)(param_1 + 8) + -0x10;
-    if (*(int *)(param_1 + 8) == 0) {
-      iVar9 = 0;
-    }
-    if (0 < *(int *)(param_1 + 0x1c)) {
-      uVar1 = *(unsigned int *)(param_1 + 0x18);
-      uVar3 = fn_826957D0(param_1,0);
-      dVar10 = (double)fn_826972E0(uVar3,uVar1);
-      iVar8 = (int)dVar10;
-      lVar6 = 0;
-      uVar4 = fn_82739680(*(unsigned int *)(iVar9 + 0x54));
-      iVar2 = *(int *)(iVar9 + 0x58);
-      do {
-        iVar7 = (int)(((uVar4 & 0xff) * 0xc + lVar6 & 0xffffffff) << 2);
-        if (iVar2 < *(int *)(&lbl_82011DF0 + iVar7)) {
-          if ((int)lVar6 == 0) {
-            iVar7 = 0;
-          }
-          else {
-            iVar7 = *(int *)(&lbl_82011DEC + iVar7);
-          }
-          iVar8 = (iVar7 - iVar2) + iVar8 + -1;
-          *(int *)(iVar9 + 0x58) = iVar2 + iVar8;
-          *(__int64 *)(iVar9 + 0x48) = (__int64)iVar8 * 86400000 + *(__int64 *)(iVar9 + 0x48);
-          fn_827397D8(iVar9);
-          return;
+    if (fn_82695468(p, 0x23) == 0) {
+        fn_826954C0(p, "Date", 0, 0);
+    } else {
+        Date_8273A370 *d = p->node != 0 ? (Date_8273A370 *)(p->node - 0x10) : 0;
+        if (p->count >= 1) {
+            int day = (int)fn_826972E0(fn_826957D0(p, 0), p->ctx);
+            int i = 0;
+            int leap = fn_82739680(d->year);
+            for (; i < 12; i++) {
+                if (d->yday < lbl_82011DF0[leap * 12 + i]) {
+                    int delta = (i != 0 ? lbl_82011DF0[leap * 12 + i - 1] : 0) - d->yday + day - 1;
+                    d->yday += delta;
+                    d->time += (long long)delta * 86400000;
+                    fn_827397D8(d);
+                    return;
+                }
+            }
         }
-        lVar6 = lVar6 + 1;
-      } while ((int)lVar6 < 0xc);
     }
-  }
-  return;
 }
-

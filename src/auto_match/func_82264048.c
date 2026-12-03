@@ -1,39 +1,26 @@
-extern int fn_8225F670();
-extern int fn_8225FCE8();
-extern int fn_8225FDE0();
-extern int fn_82E1CAD0();
-extern int fn_82E1CB88();
-extern int fn_82E1CCA8();
-extern int fn_82F6DA24();
-extern int fn_82F6DCBC();
+#include "xdk/vectorintrinsics.h"
 
+extern char *fn_8225F670(void);
+extern int fn_8225FDE0(int, int);
+extern unsigned char fn_82E1CAD0(int);
+extern void fn_82E1CB88(const char *, int);
+extern void fn_8225FCE8(const char *, __vector4);
+extern void fn_82E1CCA8(void);
 
-void fn_82264048(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
-
+void fn_82264048(int matchCounter, unsigned char force, int teamId, int playerId, int targetPlayerId,
+                 __vector4 playerPos, __vector4 targetPlayerPos, __vector4 ballPos, __vector4 ballVelocity)
 {
-  unsigned __int64 uVar1;
-  char *pcVar2;
-  int iVar3;
-  char cVar4;
-  
-  uVar1 = fn_82F6DA24();
-  pcVar2 = (char *)fn_8225F670();
-  if (*pcVar2 != '\0') {
-    iVar3 = fn_8225FDE0(0x56,param_2 & 0xff);
-    if ((iVar3 == 0) && (cVar4 = fn_82E1CAD0(0x56), cVar4 != '\0')) {
-      fn_82E1CB88(0xffffffff821a684c,uVar1);
-      fn_82E1CB88(0xffffffff821a69b8,param_3);
-      fn_82E1CB88(0xffffffff821a69c0,param_4);
-      fn_8225FCE8(0xffffffff821a6940);
-      fn_82E1CB88(0xffffffff821a74f4,param_5);
-      fn_8225FCE8(0xffffffff821a7504);
-      fn_8225FCE8(0xffffffff821a6968);
-      fn_8225FCE8(0xffffffff821a6978);
-      fn_82E1CCA8();
+    if (*fn_8225F670() != 0) {
+        if (fn_8225FDE0(0x56, force) == 0 && fn_82E1CAD0(0x56) != 0) {
+            fn_82E1CB88("MatchCounter", matchCounter);
+            fn_82E1CB88("TeamId", teamId);
+            fn_82E1CB88("PlayerId", playerId);
+            fn_8225FCE8("PlayerPosition", playerPos);
+            fn_82E1CB88("TargetPlayerId", targetPlayerId);
+            fn_8225FCE8("TargetPlayerPosition", targetPlayerPos);
+            fn_8225FCE8("BallPosition", ballPos);
+            fn_8225FCE8("BallVelocity", ballVelocity);
+            fn_82E1CCA8();
+        }
     }
-  }
-  fn_82F6DCBC();
-  return;
 }
-
