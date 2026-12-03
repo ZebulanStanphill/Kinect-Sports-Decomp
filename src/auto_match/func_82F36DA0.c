@@ -1,28 +1,23 @@
-extern int fn_82F359C8();
-extern int fn_82F35AE8();
-extern int fn_82F36B38();
-extern int fn_82F37588();
-extern unsigned int lbl_8215FE18;
-extern unsigned int lbl_8215FE94;
-extern unsigned int lbl_82162BB0;
+extern void fn_82F36B38(void *);
+extern void fn_82F35AE8(void *);
+extern void fn_82F37588(void *, int);
+extern void fn_82F359C8(void *);
+extern char lbl_8215FE18[], lbl_8215FE94[], first_vtable[], second_vtable[];
 
-
-void fn_82F36DA0(unsigned int *param_1)
-
+void fn_82F36DA0(unsigned int *self)
 {
-  *param_1 = &lbl_8215FE18;
-  param_1[1] = &lbl_8215FE94;
-  fn_82F36B38();
-  fn_82F35AE8(param_1 + 1);
-  param_1[0x32] = &lbl_82162BB0;
-  if (param_1[0x33] == 0) {
-    fn_82F37588(param_1 + 0x32,0);
-  }
-  param_1[0x17] = &lbl_82162BB0;
-  if (param_1[0x18] == 0) {
-    fn_82F37588(param_1 + 0x17,0);
-  }
-  fn_82F359C8(param_1);
-  return;
+    unsigned int *sub = self + 1;
+    *self = (unsigned int)lbl_8215FE18;
+    *sub = (unsigned int)lbl_8215FE94;
+    fn_82F36B38(self);
+    fn_82F35AE8(sub);
+    self[0x32] = (unsigned int)first_vtable;
+    if (self[0x33] == 0) {
+        fn_82F37588(self + 0x32, 0);
+    }
+    self[0x17] = (unsigned int)second_vtable;
+    if (self[0x18] == 0) {
+        fn_82F37588(self + 0x17, 0);
+    }
+    fn_82F359C8(self);
 }
-

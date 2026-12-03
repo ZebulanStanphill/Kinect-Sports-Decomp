@@ -1,30 +1,44 @@
-extern int fn_82FAB9C0();
-extern int fn_82FACCE8();
-extern int fn_82FADD68();
+typedef struct Obj_82FAAA00 Obj_82FAAA00;
+
+typedef struct {
+    void (*fn0)(Obj_82FAAA00 *);
+    void (*fn4)(Obj_82FAAA00 *);
+    void (*Release)(Obj_82FAAA00 *);
+} ObjVtbl_82FAAA00;
+
+struct Obj_82FAAA00 {
+    ObjVtbl_82FAAA00 *vt;
+};
+
+typedef struct {
+    int f0;
+    int f4;
+    int f8;
+    int fC;
+    int f10[6];
+    int f28;
+} Ctx_82FAAA00;
+
+extern Obj_82FAAA00 *fn_82FAB9C0(unsigned int a);
+extern int fn_82FACCE8(void *a, int b, int c);
+extern void *fn_82FADD68(Obj_82FAAA00 *o, int a, int b, int *c);
 extern unsigned int lbl_832642E0;
 
-
-unsigned __int64 fn_82FAAA00(int param_1,unsigned __int64 param_2,unsigned int *param_3)
-
+void *fn_82FAAA00(Ctx_82FAAA00 *param_1, int param_2, int *param_3)
 {
-  int *piVar2;
-  unsigned __int64 uVar1;
-  unsigned int uVar3;
-  
-  piVar2 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4);
-  uVar1 = 0;
-  if (piVar2 == (int *)0x0) {
-    *param_3 = 0;
-  }
-  else {
-    uVar1 = fn_82FADD68(piVar2,*(unsigned int *)(param_1 + 8),*(unsigned int *)(param_1 + 0x28),
-                              param_1 + 0x10);
-    if ((uVar1 & 0xffffffff) != 0) {
-      uVar3 = fn_82FACCE8(uVar1,0,1);
-      *param_3 = uVar3;
-    }
-    (**(int (***)())(*piVar2 + 8))(piVar2);
-  }
-  return uVar1;
-}
+    Obj_82FAAA00 *o;
+    void *r;
 
+    o = fn_82FAB9C0(lbl_832642E0 + 4);
+    r = 0;
+    if (o != 0) {
+        r = fn_82FADD68(o, param_1->f8, param_1->f28, param_1->f10);
+        if (r != 0) {
+            *param_3 = fn_82FACCE8(r, 0, 1);
+        }
+        o->vt->Release(o);
+    } else {
+        *param_3 = 0;
+    }
+    return r;
+}

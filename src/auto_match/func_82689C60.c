@@ -1,32 +1,34 @@
-extern int fn_82689BE0();
+typedef struct Ctl_82689C60 {
+    int pad[2];
+    int refs;
+} Ctl_82689C60;
 
+typedef struct Vec_82689C60 {
+    Ctl_82689C60 **data;
+    unsigned size;
+    unsigned cap;
+    Ctl_82689C60 *c;
+} Vec_82689C60;
 
-void fn_82689C60(int *param_1,unsigned __int64 param_2)
+extern void fn_82689BE0(Vec_82689C60 *, Vec_82689C60 *, unsigned);
 
+void fn_82689C60(Vec_82689C60 *v, unsigned n)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int *piVar4;
-  
-  uVar1 = param_1[1];
-  fn_82689BE0(param_1,param_1,param_2);
-  if ((unsigned __int64)uVar1 < (param_2 & 0xffffffff)) {
-    param_2 = param_2 - uVar1;
-    piVar4 = (int *)(uVar1 * 4 + *param_1);
-    uVar3 = 0;
-    if (param_2 != 0) {
-      do {
-        if (piVar4 != (int *)0x0) {
-          iVar2 = param_1[3];
-          *piVar4 = iVar2;
-          *(int *)(iVar2 + 8) = *(int *)(iVar2 + 8) + 1;
+    unsigned old = v->size;
+    fn_82689BE0(v, v, n);
+    if (n > old) {
+        Ctl_82689C60 **p = v->data + old;
+        unsigned cnt = n - old;
+        unsigned i = 0;
+        if (cnt != 0) {
+            do {
+                if (p != 0) {
+                    *p = v->c;
+                    (*p)->refs = (*p)->refs + 1;
+                }
+                i++;
+                p++;
+            } while (i < cnt);
         }
-        uVar3 = uVar3 + 1;
-        piVar4 = piVar4 + 1;
-      } while ((uVar3 & 0xffffffff) < (param_2 & 0xffffffff));
     }
-  }
-  return;
 }
-

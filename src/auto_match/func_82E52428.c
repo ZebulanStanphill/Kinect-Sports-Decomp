@@ -1,42 +1,31 @@
-extern int fn_82E50F00();
-extern int fn_82E51028();
+extern void fn_82E50F00(void *lock, int mode);
+extern void fn_82E51028(void *lock, int mode);
+extern int memcmp(const void *, const void *, unsigned int);
 
+typedef struct {
+    char pad0[4];
+    char cs[0x3c];
+    unsigned char *entries;
+    char pad24[4];
+    unsigned int count;
+} Obj_82E52428;
 
-int fn_82E52428(int param_1,unsigned char *param_2)
-
+unsigned char *fn_82E52428(Obj_82E52428 *o, unsigned char *key)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned char *pbVar5;
-  unsigned char *pbVar6;
-  int iVar7;
-  
-  iVar7 = 0;
-  fn_82E50F00(param_1 + 4,1);
-  uVar3 = 0;
-  if (*(unsigned int *)(param_1 + 0x48) != 0) {
-    iVar4 = 0;
-    do {
-      pbVar5 = (unsigned char *)(iVar4 + *(int *)(param_1 + 0x40));
-      pbVar6 = param_2;
-      do {
-        bVar1 = *pbVar6;
-        bVar2 = *pbVar5;
-        if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-        pbVar6 = pbVar6 + 1;
-        pbVar5 = pbVar5 + 1;
-      } while (pbVar6 != param_2 + 0x10);
-      if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-        iVar7 = uVar3 * 0x20 + *(int *)(param_1 + 0x40) + 0x10;
-        break;
-      }
-      uVar3 = uVar3 + 1;
-      iVar4 = iVar4 + 0x20;
-    } while (uVar3 < *(unsigned int *)(param_1 + 0x48));
-  }
-  fn_82E51028(param_1 + 4,1);
-  return iVar7;
-}
+    unsigned char *result = 0;
+    unsigned int i;
 
+    fn_82E50F00(o->cs, 1);
+    i = 0;
+    if (o->count != 0) {
+        do {
+            if (memcmp(key, o->entries + i * 0x20, 16) == 0) {
+                result = o->entries + i * 0x20 + 0x10;
+                break;
+            }
+            i++;
+        } while (i < o->count);
+    }
+    fn_82E51028(o->cs, 1);
+    return result;
+}

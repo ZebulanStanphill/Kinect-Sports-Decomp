@@ -1,31 +1,45 @@
-extern int fn_822315A0();
-extern int fn_8229D7E0();
-extern int fn_8265CA20();
+extern void fn_822315A0(void *);
+extern void fn_8229D7E0(void *);
+extern void fn_8265CA20(void *);
 
+typedef struct {
+    int a;
+    void *ref;
+} Ent;
 
-void fn_824C5630(int param_1)
+typedef struct {
+    char pad0[0x28];
+    Ent *begin;
+    Ent *end;
+    Ent *cap;
+    int pad60[2];
+    void *ref;
+} Obj_824C5630;
 
+static __forceinline void Release(void **r)
 {
-  int iVar1;
-  int iVar2;
-  
-  if (*(int *)(param_1 + 0x3c) != 0) {
-    fn_822315A0();
-  }
-  iVar2 = *(int *)(param_1 + 0x28);
-  if (iVar2 != 0) {
-    iVar1 = *(int *)(param_1 + 0x2c);
-    for (; iVar2 != iVar1; iVar2 = iVar2 + 8) {
-      if (*(int *)(iVar2 + 4) != 0) {
-        fn_822315A0();
-      }
-    }
-    fn_8265CA20(*(unsigned int *)(param_1 + 0x28));
-  }
-  *(unsigned int *)(param_1 + 0x28) = 0;
-  *(unsigned int *)(param_1 + 0x2c) = 0;
-  *(unsigned int *)(param_1 + 0x30) = 0;
-  fn_8229D7E0(param_1);
-  return;
+    if (*r != 0)
+        fn_822315A0(*r);
 }
 
+void fn_824C5630(Obj_824C5630 *self)
+{
+    Ent *b;
+    Ent *p;
+    Ent *e;
+    Release(&self->ref);
+    b = self->begin;
+    if (b != 0) {
+        e = self->end;
+        for (p = b; p != e; p++) {
+            void *r = p->ref;
+            if (r != 0)
+                fn_822315A0(r);
+        }
+        fn_8265CA20(self->begin);
+    }
+    self->begin = 0;
+    self->end = 0;
+    self->cap = 0;
+    fn_8229D7E0(self);
+}
