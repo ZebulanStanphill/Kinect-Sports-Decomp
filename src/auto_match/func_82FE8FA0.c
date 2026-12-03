@@ -1,63 +1,31 @@
-#define true 1
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82A2A378();
-extern int fn_82F64CE0();
-extern int fn_82F64CE0();
-extern int fn_82F6F8B8();
-extern int fn_82FE8948();
-extern int fn_82FFA510();
-extern unsigned int lbl_832642F0;
-extern unsigned int register0x0000000c;
-extern unsigned int stack0x00000000;
+extern void *_alloca(unsigned int size);
+extern unsigned int fn_82F64CE0(const unsigned short *s);
+extern unsigned short *fn_82F6F8B8(unsigned short *dst, const unsigned short *src);
+extern int fn_82A2A378(unsigned int codePage, unsigned int flags, const unsigned short *src, int srcLen,
+                       char *dst, int dstLen, const char *defaultChar, int *usedDefault);
+extern unsigned int fn_82FE8948(const unsigned short *name);
+extern void fn_82FFA510(void *table, unsigned int id, const char *name);
+extern void *lbl_832642F0;
 
-
-unsigned __int64 fn_82FE8FA0(unsigned __int64 param_1)
-
+unsigned int fn_82FE8FA0(const unsigned short *path)
 {
-  short sVar1;
-  unsigned int *puVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  __int64 lVar8;
+    unsigned int len = fn_82F64CE0(path);
+    unsigned short *base = (unsigned short *)_alloca((len + 1) * sizeof(unsigned short));
+    unsigned short *p;
+    char *name;
+    unsigned int id;
 
-  puVar2 = (unsigned int *)(ZEXT48(&stack0x00000000) - 0x90);
-  *puVar2 = register0x0000000c;
-  uVar3 = fn_82F64CE0();
-  uVar6 = (uVar3 + 1 & 0x7fffffff) * -2 & 0xfffffff0;
-  fn_82F64CE0();
-  lVar7 = (ZEXT48(&stack0x00000000) - 0x90) + uVar6;
-  *(unsigned int *)lVar7 = *puVar2;
-  lVar8 = lVar7 + 0x50;
-  fn_82F6F8B8(lVar8,param_1);
-  sVar1 = *(short *)lVar8;
-  lVar5 = lVar8;
-  do {
-    if (sVar1 == 0) {
-LAB_82fe901c:
-      uVar4 = fn_82FE8948(lVar8);
-      uVar6 = -(uVar3 + 1) & 0xfffffff0;
-      fn_82F64CE0();
-      *(unsigned int *)(lVar7 + uVar6) = *(unsigned int *)lVar7;
-      lVar7 = lVar7 + uVar6 + 0x50;
-      lVar5 = fn_82F64CE0(lVar8);
-      uVar6 = uVar3;
-      if ((lVar5 + 1U & 0xffffffff) < (uVar3 & 0xffffffff)) {
-        lVar5 = fn_82F64CE0(lVar8);
-        uVar6 = lVar5 + 1;
-      }
-      fn_82A2A378(0,0,lVar8,uVar6,lVar7,uVar3,0,0);
-      *(unsigned char *)((int)lVar7 + (int)uVar3) = 0;
-      fn_82FFA510(lbl_832642F0,uVar4,lVar7);
-      return uVar4;
+    fn_82F6F8B8(base, path);
+    for (p = base; *p != 0; p++) {
+        if (*p == '.') {
+            *p = 0;
+            break;
+        }
     }
-    if (*(short *)lVar5 == 0x2e) {
-      *(short *)lVar5 = 0;
-      goto LAB_82fe901c;
-    }
-    lVar5 = lVar5 + 2;
-    sVar1 = *(short *)lVar5;
-  } while( true );
+    id = fn_82FE8948(base);
+    name = (char *)_alloca(len + 1);
+    fn_82A2A378(0, 0, base, fn_82F64CE0(base) + 1 < len ? fn_82F64CE0(base) + 1 : len, name, len, 0, 0);
+    name[len] = 0;
+    fn_82FFA510(lbl_832642F0, id, name);
+    return id;
 }

@@ -1,56 +1,103 @@
-extern int fn_82FF3568();
-extern unsigned int iStack_38;
-extern unsigned int uStack_34;
-extern unsigned int uStack_40;
+typedef struct Iface_82FEF940 Iface_82FEF940;
 
+typedef struct IfaceVtbl_82FEF940 {
+    void *s0;
+    void *s1;
+    void *(*QueryIface)(Iface_82FEF940 *self, void *iid);
+} IfaceVtbl_82FEF940;
 
-unsigned __int64 fn_82FEF940(int param_1)
+struct Iface_82FEF940 {
+    IfaceVtbl_82FEF940 *vt;
+};
 
+typedef struct Out_82FEF940 {
+    int id;
+    Iface_82FEF940 *obj;
+    int val;
+    unsigned char b;
+    int extra;
+} Out_82FEF940;
+
+typedef struct Mgr_82FEF940 Mgr_82FEF940;
+
+typedef struct MgrVt_82FEF940 {
+    void *pad[58];
+    void (*GetEntry)(Mgr_82FEF940 *self, unsigned int idx, Out_82FEF940 *out, int ctx);
+    int (*GetFlag)(Mgr_82FEF940 *self, int ctx);
+} MgrVt_82FEF940;
+
+struct Mgr_82FEF940 {
+    MgrVt_82FEF940 *vt;
+};
+
+typedef struct Sub_82FEF940 {
+    int pad[4];
+    unsigned int flags;
+    Iface_82FEF940 *obj;
+    int val;
+} Sub_82FEF940;
+
+typedef struct Outer_82FEF940 {
+    int a;
+    Sub_82FEF940 sub;
+} Outer_82FEF940;
+
+typedef struct Entry_82FEF940 {
+    int id;
+    void *ptr;
+    int val;
+    unsigned char b;
+} Entry_82FEF940;
+
+typedef struct Self_82FEF940 {
+    char pad0[0x68];
+    Mgr_82FEF940 *mgr;
+    Outer_82FEF940 *outer;
+    int ctx;
+    char pad1[0xda - 0x74];
+    unsigned char bits : 7;
+    unsigned char flag : 1;
+    char pad2[0xe8 - 0xdb];
+    Entry_82FEF940 entries[4];
+    int val;
+    void *iface;
+} Self_82FEF940;
+
+extern char lbl_831BC7F4[];
+extern int fn_82FF3568(Iface_82FEF940 *obj, void *iface);
+
+int fn_82FEF940(Self_82FEF940 *self)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned char bVar4;
-  unsigned __int64 uVar5;
-  int *piVar6;
-  unsigned int uStack_40;
-  int *piStack_3c;
-  int iStack_38;
-  unsigned char uStack_34;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x6c);
-  if (((unsigned __int64)uVar1 != 0xfffffffffffffffc) &&
-     ((*(unsigned int *)(uVar1 + 0x14) & 0x3e000000) == 0x4000000)) {
-    piVar6 = *(int **)(uVar1 + 0x18);
-    if ((piVar6 == (int *)0x0) ||
-       (iVar3 = (**(int (***)())(*piVar6 + 8))(piVar6,0xffffffff831bc7f4), iVar3 == 0)) {
-      return 2;
-    }
-    uVar2 = *(unsigned int *)(uVar1 + 0x1c);
-    *(int *)(param_1 + 300) = iVar3;
-    *(unsigned int *)(param_1 + 0x128) = uVar2;
-    fn_82FF3568(piVar6);
-  }
-  uVar5 = 0;
-  piVar6 = (int *)(param_1 + 0xec);
-  do {
-    (**(int (***)())(**(int **)(param_1 + 0x68) + 0xe8))
-              (*(int **)(param_1 + 0x68),uVar5,&uStack_40,*(unsigned int *)(param_1 + 0x70));
-    if (((uStack_40 != 0xffffffff) &&
-        (iVar3 = (**(int (***)())(*piStack_3c + 8))(piStack_3c,0xffffffff831bc7f4),
-        piStack_3c != (int *)0x0)) && (iVar3 != 0)) {
-      *piVar6 = iVar3;
-      piVar6[1] = iStack_38;
-      piVar6[-1] = uStack_40;
-      *(unsigned char *)(piVar6 + 2) = uStack_34;
-      fn_82FF3568(piStack_3c);
-    }
-    uVar5 = uVar5 + 1;
-    piVar6 = piVar6 + 4;
-  } while ((uVar5 & 0xffffffff) < 4);
-  bVar4 = (**(int (***)())(**(int **)(param_1 + 0x68) + 0xec))
-                    (*(int **)(param_1 + 0x68),*(unsigned int *)(param_1 + 0x70));
-  *(unsigned char *)(param_1 + 0xda) = bVar4 & 1 | *(unsigned char *)(param_1 + 0xda) & 0xfe;
-  return 1;
-}
+    Sub_82FEF940 *s;
+    Iface_82FEF940 *obj;
+    void *r;
+    unsigned int i;
+    Out_82FEF940 out;
 
+    s = &self->outer->sub;
+    if (s != 0 && (s->flags & 0x3e000000) == 0x4000000) {
+        obj = s->obj;
+        r = obj != 0 ? obj->vt->QueryIface(obj, lbl_831BC7F4) : 0;
+        if (r == 0) {
+            return 2;
+        }
+        self->val = s->val;
+        self->iface = r;
+        fn_82FF3568(obj, r);
+    }
+    for (i = 0; i < 4; i++) {
+        self->mgr->vt->GetEntry(self->mgr, i, &out, self->ctx);
+        if (out.id != -1) {
+            r = out.obj->vt->QueryIface(out.obj, lbl_831BC7F4);
+            if (out.obj != 0 && r != 0) {
+                self->entries[i].val = out.val;
+                self->entries[i].ptr = r;
+                self->entries[i].id = out.id;
+                self->entries[i].b = out.b;
+                fn_82FF3568(out.obj, r);
+            }
+        }
+    }
+    self->flag = self->mgr->vt->GetFlag(self->mgr, self->ctx);
+    return 1;
+}

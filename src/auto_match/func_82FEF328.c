@@ -1,24 +1,38 @@
-__int64 fn_82FEF328(int *param_1)
+typedef struct Node_82FEF328 {
+    struct Node_82FEF328 *next;
+    int data;
+} Node_82FEF328;
 
+typedef struct List_82FEF328 {
+    Node_82FEF328 *head;
+    Node_82FEF328 *tail;
+    Node_82FEF328 *freeList;
+    int unk0C;
+    int unk10;
+    int count;
+} List_82FEF328;
+
+static __forceinline unsigned char HasFree_82FEF328(List_82FEF328 *l)
 {
-  int iVar1;
-  int *piVar2;
-  
-  iVar1 = param_1[2];
-  if (iVar1 != 0) {
-    if ((int *)param_1[1] == (int *)0x0) {
-      *param_1 = iVar1;
+    if (l->freeList != 0) {
+        return 1;
     }
-    else {
-      *(int *)param_1[1] = iVar1;
-    }
-    piVar2 = (int *)param_1[2];
-    param_1[1] = (int)piVar2;
-    param_1[2] = *piVar2;
-    *piVar2 = 0;
-    param_1[5] = param_1[5] + 1;
-    return (unsigned __int64)(unsigned int)param_1[1] + 4;
-  }
-  return 0;
+    return 0;
 }
 
+void *fn_82FEF328(List_82FEF328 *l)
+{
+    if (HasFree_82FEF328(l)) {
+        if (l->tail == 0) {
+            l->head = l->freeList;
+        } else {
+            l->tail->next = l->freeList;
+        }
+        l->tail = l->freeList;
+        l->freeList = l->freeList->next;
+        l->tail->next = 0;
+        l->count++;
+        return &l->tail->data;
+    }
+    return 0;
+}

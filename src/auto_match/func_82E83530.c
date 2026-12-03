@@ -1,73 +1,81 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82F65350();
-extern unsigned int lbl_8323FF50;
+typedef struct Encoder_82E83530 {
+    char pad0000[4];
+    int format; /* 0x0004 */
+    char pad0008[0x2e0 - 8];
+    __int64 frameCount; /* 0x02e0 */
+    char pad02e8[0x36c - 0x2e8];
+    int table[0x60]; /* 0x036c */
+    int tableSize;   /* 0x04ec */
+    char pad04f0[0x844 - 0x4f0];
+    int f844; /* 0x0844 */
+    char pad0848[0xaf0 - 0x848];
+    int faf0; /* 0x0af0 */
+    int faf4; /* 0x0af4 */
+    char pad0af8[0x1a74 - 0xaf8];
+    int f1a74; /* 0x1a74 */
+    int f1a78; /* 0x1a78 */
+    char pad1a7c[0x1a84 - 0x1a7c];
+    int f1a84; /* 0x1a84 */
+    char pad1a88[0x1e4c - 0x1a88];
+    int f1e4c; /* 0x1e4c */
+    char pad1e50[0x6d54 - 0x1e50];
+    int f6d54; /* 0x6d54 */
+    char pad6d58[0x76c8 - 0x6d58];
+    int f76c8; /* 0x76c8 */
+    char pad76cc[0x76e0 - 0x76cc];
+    int f76e0; /* 0x76e0 */
+    char pad76e4[0x77ec - 0x76e4];
+    int f77ec; /* 0x77ec */
+    char pad77f0[0x7818 - 0x77f0];
+    int f7818; /* 0x7818 */
+    char pad781c[0x7b38 - 0x781c];
+    int f7b38; /* 0x7b38 */
+} Encoder_82E83530;
 
+extern int fn_82F65350(void);
+extern int lbl_8323FF50;
 
-unsigned __int64 fn_82E83530(int param_1)
-
+int fn_82E83530(Encoder_82E83530 *e)
 {
-  int iVar1;
-  bool bVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar6;
-  unsigned __int64 uVar5;
-  int *piVar7;
-  
-  bVar2 = false;
-  if ((*(int *)(param_1 + 0x76c8) == 0) || (*(int *)(param_1 + 0x76e0) != 0)) {
-    iVar6 = *(int *)(param_1 + 0x7b38);
-    if (iVar6 != 0) {
-      if (*(int *)(param_1 + 0xaf4) != 0) {
-        return 0;
-      }
-      if (iVar6 != 0) goto LAB_82e83594;
-    }
-    if (*(int *)(param_1 + 0xaf0) == 0) {
-LAB_82e83594:
-      if ((*(int *)(param_1 + 4) == 8) &&
-         ((*(int *)(param_1 + 0x844) != 0 || (*(int *)(param_1 + 0x1a74) != 0)))) {
-        if ((*(int *)(param_1 + 0x6d54) == 0) || (iVar6 == 0)) {
-          iVar6 = *(int *)(param_1 + 0xaf0);
-        }
-        else {
-          iVar6 = *(int *)(param_1 + 0xaf4);
-        }
-        if ((iVar6 == 0) && ((*(unsigned int *)(param_1 + 0x1e4c) & 1) == 1)) {
-          uVar3 = fn_82F65350();
-          iVar6 = 1;
-          *(unsigned int *)(param_1 + 0x36c) =
-               uVar3 + (((int)uVar3 >> 6) + (unsigned int)((int)uVar3 < 0 && (uVar3 & 0x3f) != 0)) * -0x40 +
-               0x40;
-          if (1 < *(int *)(param_1 + 0x4ec)) {
-            piVar7 = (int *)(param_1 + 0x36c);
-            do {
-              iVar1 = *piVar7;
-              iVar4 = fn_82F65350();
-              uVar5 = (__int64)iVar4 / 3 + ((__int64)iVar4 >> 0x3f);
-              iVar6 = iVar6 + 1;
-              uVar5 = (uVar5 & 0xffffffff) + ((uVar5 & 0xffffffff) >> 0x1f);
-              piVar7 = piVar7 + 1;
-              *piVar7 = (iVar4 - ((int)uVar5 + (int)((uVar5 & 0xffffffff) << 1))) + iVar1 + 1;
-            } while (iVar6 < *(int *)(param_1 + 0x4ec));
-          }
-          bVar2 = true;
-        }
-      }
-      if ((lbl_8323FF50 < 1) || (*(__int64 *)(param_1 + 0x2e0) != 1)) {
-        if ((*(int *)(param_1 + 0x1a78) != 0) && (*(int *)(param_1 + 0x1a84) != 0)) {
-          *(unsigned int *)(param_1 + 0x1a84) = 0;
-          return 1;
-        }
-        if (((*(int *)(param_1 + 0x7818) == 0) && (!bVar2)) && (*(int *)(param_1 + 0x77ec) == 0)) {
-          return 0;
-        }
-      }
-      return 1;
-    }
-  }
-  return 0;
-}
+    int seeded = 0;
+    int alt;
+    int value;
+    int i;
 
+    if (e->f76c8 != 0 && e->f76e0 == 0) {
+        return 0;
+    }
+    if (e->f7b38 != 0 && e->faf4 != 0) {
+        return 0;
+    }
+    if (e->f7b38 == 0 && e->faf0 != 0) {
+        return 0;
+    }
+    alt = e->f7b38;
+    if (e->format == 8 && (e->f844 != 0 || e->f1a74 != 0)) {
+        if (e->f6d54 != 0 && alt != 0) {
+            value = e->faf4;
+        } else {
+            value = e->faf0;
+        }
+        if (value == 0 && (e->f1e4c & 1) == 1) {
+            e->table[0] = fn_82F65350() % 64 + 64;
+            for (i = 1; i < e->tableSize; i++) {
+                int prev = e->table[i - 1];
+                e->table[i] = prev + fn_82F65350() % 3 + 1;
+            }
+            seeded = 1;
+        }
+    }
+    if (lbl_8323FF50 > 0 && e->frameCount == 1) {
+        return 1;
+    }
+    if (e->f1a78 != 0 && e->f1a84 != 0) {
+        e->f1a84 = 0;
+        return 1;
+    }
+    if (e->f7818 == 0 && seeded == 0 && e->f77ec == 0) {
+        return 0;
+    }
+    return 1;
+}

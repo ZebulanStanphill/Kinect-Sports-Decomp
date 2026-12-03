@@ -1,38 +1,34 @@
-extern int fn_82A2A288();
-extern int fn_82E21160();
-extern int fn_82E211B0();
-extern int fn_82F66368();
+#include <string.h>
 
+typedef struct TextBuf_82E21200 {
+    unsigned char wide;
+    unsigned int len;
+    unsigned int cap;
+    int xc;
+    void *data;
+} TextBuf_82E21200;
 
-unsigned __int64 fn_82E21200(char *param_1,char *param_2)
+extern unsigned short *fn_82E21160(TextBuf_82E21200 *b, int n);
+extern char *fn_82E211B0(TextBuf_82E21200 *b, int n);
+extern int fn_82F66368(char *dst, unsigned int dstSize, const char *src, unsigned int count);
+extern int fn_82A2A288(unsigned int codePage, unsigned int flags, const char *src, int srcLen,
+                       unsigned short *dst, int dstLen);
 
+int fn_82E21200(TextBuf_82E21200 *self, const char *text)
 {
-  char cVar1;
-  unsigned __int64 uVar2;
-  char *pcVar3;
-  
-  pcVar3 = param_2;
-  do {
-    cVar1 = *pcVar3;
-    pcVar3 = pcVar3 + 1;
-  } while (cVar1 != '\0');
-  pcVar3 = pcVar3 + (-1 - (int)param_2);
-  if (pcVar3 == (char *)0x0) {
-    uVar2 = 0;
-  }
-  else {
-    if (*param_1 == '\0') {
-      uVar2 = fn_82E211B0(param_1,pcVar3);
-      fn_82F66368(uVar2,(unsigned __int64)*(unsigned int *)(param_1 + 8) - (unsigned __int64)*(unsigned int *)(param_1 + 4),
-                        param_2,pcVar3);
+    unsigned int len = strlen(text);
+    if (len == 0) {
+        return 0;
     }
-    else {
-      uVar2 = fn_82E21160();
-      fn_82A2A288(0,0,param_2,pcVar3,uVar2,pcVar3);
+    if (self->wide != 0) {
+        unsigned short *dst = fn_82E21160(self, len);
+        fn_82A2A288(0, 0, text, len, dst, len);
+    } else {
+        char *dst = fn_82E211B0(self, len);
+        unsigned int room;
+        room = self->cap - self->len;
+        fn_82F66368(dst, room, text, len);
     }
-    uVar2 = 1;
-    *(char **)(param_1 + 4) = pcVar3 + *(int *)(param_1 + 4);
-  }
-  return uVar2;
+    self->len += len;
+    return 1;
 }
-

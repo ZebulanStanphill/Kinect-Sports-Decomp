@@ -1,20 +1,20 @@
-unsigned int fn_82E66A50(unsigned int *param_1,unsigned int param_2)
-
+unsigned int fn_82E66A50(unsigned int *table, unsigned int key)
 {
-  if ((param_2 & 0xffff0000) != 0) {
-    return *(unsigned int *)((int)param_1 + ((param_2 >> 0xe & 0x3fffc) - 4));
-  }
-  if (1 < param_2) {
-    if (param_2 == 2) {
-      return param_1[2];
+    if ((key & 0xffff0000) != 0) {
+        return table[(key >> 16) - 1];
     }
-    if (param_2 < 5) {
-      return *param_1;
+    switch (key) {
+    case 0:
+    case 1:
+        return table[1];
+    case 2:
+        return table[2];
+    case 3:
+    case 4:
+        return table[0];
+    case 7:
+        return table[0x80];
+    default:
+        return table[1];
     }
-    if (param_2 == 7) {
-      return param_1[0x80];
-    }
-  }
-  return param_1[1];
 }
-

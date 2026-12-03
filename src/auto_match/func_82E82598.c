@@ -1,49 +1,66 @@
-extern unsigned int lbl_820E86B0;
-extern unsigned int lbl_8215F5E0;
-extern unsigned int lbl_8215F5E8;
+extern double lbl_8215F5E0;
+extern double lbl_8215F5E8;
 
+typedef struct Sub_82E82598 {
+    char pad0[0x38];
+    int mode;
+    char pad1[0xa8 - 0x3c];
+    int enabled;
+} Sub_82E82598;
 
-void fn_82E82598(int param_1,int param_2)
+typedef struct Obj_82E82598 {
+    char pad0[4];
+    int type;
+    char pad1[0x1dac - 8];
+    int kind;
+    char pad2[0x1ed0 - 0x1db0];
+    double level;
+    char pad3[0x1ee0 - 0x1ed8];
+    int count;
+    char pad4[0x1ff0 - 0x1ee4];
+    int hasSub;
+    Sub_82E82598 *sub;
+    char pad5[0x5254 - 0x1ff8];
+    int result;
+} Obj_82E82598;
 
+void fn_82E82598(Obj_82E82598 *p, int rate)
 {
-  int iVar1;
-  double dVar2;
-  
-  if ((((*(int *)(param_1 + 0x1ff0) != 0) && (*(int *)(*(int *)(param_1 + 0x1ff4) + 0xa8) != 0)) &&
-      (iVar1 = *(int *)(*(int *)(param_1 + 0x1ff4) + 0x38), -1 < iVar1)) && (iVar1 < 3)) {
-LAB_82e82674:
-    *(int *)(param_1 + 0x5254) = iVar1;
-    return;
-  }
-  if (*(int *)(param_1 + 4) == 8) {
-    return;
-  }
-  if (*(int *)(param_1 + 0x1dac) == 2) {
-    if (0x13 < *(int *)(param_1 + 0x1ee0)) {
-      if (0x31 < *(int *)(param_1 + 0x1ee0)) {
-        return;
-      }
-      *(unsigned int *)(param_1 + 0x5254) = 1;
-      return;
-    }
-  }
-  else {
-    dVar2 = (double)(__int64)param_2 * lbl_8215F5E8;
-    if (lbl_8215F5E0 <= (double)(__int64)param_2 * lbl_8215F5E8) {
-      dVar2 = lbl_8215F5E0;
-    }
-    if (dVar2 <= *(double *)(param_1 + 0x1ed0)) {
-      if (dVar2 * lbl_820E86B0 <= *(double *)(param_1 + 0x1ed0)) {
-        return;
-      }
-      iVar1 = 2;
-      if (param_2 < 0x119401) {
-        iVar1 = 1;
-      }
-      goto LAB_82e82674;
-    }
-  }
-  *(unsigned int *)(param_1 + 0x5254) = 2;
-  return;
-}
+    int v;
+    double d;
 
+    if (p->hasSub != 0 && p->sub->enabled != 0) {
+        v = p->sub->mode;
+        if (v >= 0 && v <= 2) {
+            p->result = v;
+            return;
+        }
+    }
+    if (p->type == 8) {
+        return;
+    }
+    if (p->kind == 2) {
+        v = p->count;
+        if (v < 0x14) {
+            p->result = 2;
+            return;
+        }
+        if (v >= 0x32) {
+            return;
+        }
+        p->result = 1;
+        return;
+    }
+    d = (double)rate * lbl_8215F5E8;
+    if (d >= lbl_8215F5E0) {
+        d = lbl_8215F5E0;
+    }
+    if (p->level < d) {
+        p->result = 2;
+        return;
+    }
+    if (p->level >= d * 1.8) {
+        return;
+    }
+    p->result = rate > 0x119400 ? 2 : 1;
+}

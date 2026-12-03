@@ -1,40 +1,42 @@
-extern unsigned int *auStack_40;
-extern int fn_82E50BE8();
-extern int fn_82E6EC58();
+typedef struct Unknown_82E6ECE0 Unknown_82E6ECE0;
 
+typedef struct UnknownVtbl_82E6ECE0 {
+    long (*QueryInterface)(Unknown_82E6ECE0 *self, const void *iid, void **out);
+    unsigned long (*AddRef)(Unknown_82E6ECE0 *self);
+    unsigned long (*Release)(Unknown_82E6ECE0 *self);
+} UnknownVtbl_82E6ECE0;
 
-unsigned __int64 fn_82E6ECE0(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int *param_3)
+struct Unknown_82E6ECE0 {
+    UnknownVtbl_82E6ECE0 *vt;
+};
 
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern Unknown_82E6ECE0 *fn_82E6EC58(void *memory, void *source, void *context, long *hr);
+
+long fn_82E6ECE0(void *source, void *context, Unknown_82E6ECE0 **out)
 {
-  unsigned __int64 uVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  unsigned int auStack_40;
-  
-  if (((param_1 & 0xffffffff) == 0) || (param_3 == (unsigned int *)0x0)) {
-    uVar3 = 0xffffffff80004003;
-  }
-  else {
-    *param_3 = 0;
-    auStack_40 = 0;
-    uVar3 = 0;
-    uVar1 = fn_82E50BE8(0x40,0,0,0,0);
-    if ((uVar1 & 0xffffffff) == 0) {
-      piVar2 = (int *)0x0;
-    }
-    else {
-      piVar2 = (int *)fn_82E6EC58(uVar1,param_1,param_2,&auStack_40);
-      uVar3 = (unsigned __int64)auStack_40;
-    }
-    *param_3 = piVar2;
-    if (piVar2 == (int *)0x0) {
-      uVar3 = 0xffffffff8007000e;
-    }
-    else if ((int)uVar3 < 0) {
-      (**(int (***)())(*piVar2 + 8))();
-      *param_3 = 0;
-    }
-  }
-  return uVar3;
-}
+    long hr;
+    void *memory;
+    Unknown_82E6ECE0 *object;
 
+    if (source == 0 || out == 0) {
+        return 0x80004003;
+    }
+    *out = 0;
+    hr = 0;
+    memory = fn_82E50BE8(0x40, 0, 0, 0, 0);
+    if (memory != 0) {
+        object = fn_82E6EC58(memory, source, context, &hr);
+    } else {
+        object = 0;
+    }
+    *out = object;
+    if (object == 0) {
+        return 0x8007000E;
+    }
+    if (hr < 0) {
+        object->vt->Release(object);
+        *out = 0;
+    }
+    return hr;
+}

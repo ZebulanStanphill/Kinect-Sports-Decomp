@@ -1,17 +1,34 @@
-unsigned __int64 fn_82E21C68(int *param_1,int *param_2)
+typedef struct Info_82E21C68 {
+    unsigned char pad[0x21];
+    unsigned char count;
+} Info_82E21C68;
 
+typedef struct Obj_82E21C68 Obj_82E21C68;
+
+typedef struct Vtbl_82E21C68 {
+    void *slot0[6];
+    void (*step)(Obj_82E21C68 *self);
+    Info_82E21C68 *(*getInfo)(Obj_82E21C68 *self);
+    int (*make)(Obj_82E21C68 *self, Info_82E21C68 *info);
+} Vtbl_82E21C68;
+
+struct Obj_82E21C68 {
+    Vtbl_82E21C68 *vt;
+    int value;
+};
+
+int fn_82E21C68(Obj_82E21C68 *self, Info_82E21C68 **out)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  
-  iVar1 = (**(int (***)())(*param_1 + 0x1c))();
-  iVar2 = (**(int (***)())(*param_1 + 0x20))(param_1,iVar1);
-  param_1[1] = iVar2;
-  for (uVar3 = (unsigned __int64)*(unsigned char *)(iVar1 + 0x21); uVar3 != 0; uVar3 = uVar3 - 1) {
-    (**(int (***)())(*param_1 + 0x18))(param_1);
-  }
-  *param_2 = iVar1;
-  return 0x40;
-}
+    Info_82E21C68 *info;
+    unsigned int n;
+    unsigned int i;
 
+    info = self->vt->getInfo(self);
+    self->value = self->vt->make(self, info);
+    n = info->count;
+    for (i = 0; i < n; i++) {
+        self->vt->step(self);
+    }
+    *out = info;
+    return 0x40;
+}

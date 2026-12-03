@@ -1,18 +1,19 @@
+typedef struct Codec_8304C3D8 Codec_8304C3D8;
+
+typedef struct Format_8304C3D8 {
+    unsigned int blocks;      /* 0x00 */
+    unsigned int channelMask; /* 0x04 */
+} Format_8304C3D8;
+
 extern float lbl_8217DB8C;
 
-
-double fn_8304C3D8(unsigned __int64 param_1,int *param_2)
-
+float fn_8304C3D8(Codec_8304C3D8 *self, const Format_8304C3D8 *fmt)
 {
-  int iVar1;
-  unsigned int uVar2;
-  
-  iVar1 = 0;
-  for (uVar2 = (unsigned int)param_2[1] >> 0xe; uVar2 != 0; uVar2 = uVar2 - 1 & uVar2) {
-    iVar1 = iVar1 + 1;
-  }
-  return (double)((float)(((__int64)*param_2 * (__int64)iVar1 +
-                           ((__int64)*param_2 * (__int64)iVar1 & 0x1fffffffU) * 8 & 0x3fffffff) <<
-                         2) * lbl_8217DB8C);
-}
+    unsigned int channels = 0;
+    unsigned int mask;
 
+    for (mask = fmt->channelMask >> 14; mask != 0; mask &= mask - 1) {
+        channels++;
+    }
+    return (float)(fmt->blocks * channels * 36) * lbl_8217DB8C;
+}

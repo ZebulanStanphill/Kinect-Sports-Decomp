@@ -1,27 +1,31 @@
-extern int fn_82FA4EB8();
-extern int fn_82FA5190();
-extern int fn_82FA57F0();
-extern int fn_8304F800();
-extern unsigned int lbl_831BC978;
+typedef struct Obj_8304F8B8 Obj_8304F8B8;
 
+typedef struct ObjVt_8304F8B8 {
+    void (*destroy)(Obj_8304F8B8 *self, int flags);
+} ObjVt_8304F8B8;
 
-void fn_8304F8B8(int param_1)
+struct Obj_8304F8B8 {
+    ObjVt_8304F8B8 *vtable;
+};
 
+extern void fn_8304F800(Obj_8304F8B8 *self);
+extern unsigned char fn_82FA4EB8(void);
+extern void fn_82FA5190(int heap, Obj_8304F8B8 *p);
+extern void fn_82FA57F0(int heap);
+extern int lbl_831BC978;
+
+void fn_8304F8B8(char *member)
 {
-  int iVar1;
-  char cVar2;
-  unsigned int *puVar3;
-  
-  puVar3 = (unsigned int *)(param_1 + -4);
-  fn_8304F800(puVar3);
-  cVar2 = fn_82FA4EB8();
-  iVar1 = lbl_831BC978;
-  if (((cVar2 != '\0') && (lbl_831BC978 != -1)) && (puVar3 != (unsigned int *)0x0)) {
-    (**(int (***)())*puVar3)(puVar3,0);
-    fn_82FA5190(iVar1,puVar3);
-  }
-  fn_82FA57F0(lbl_831BC978);
-  lbl_831BC978 = 0xffffffff;
-  return;
+    Obj_8304F8B8 *self = (Obj_8304F8B8 *)(member - 4);
+    int heap;
+    fn_8304F800(self);
+    if (fn_82FA4EB8() != 0) {
+        heap = lbl_831BC978;
+        if (heap != -1 && self != 0) {
+            self->vtable->destroy(self, 0);
+            fn_82FA5190(heap, self);
+        }
+    }
+    fn_82FA57F0(lbl_831BC978);
+    lbl_831BC978 = -1;
 }
-

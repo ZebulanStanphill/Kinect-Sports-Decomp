@@ -1,20 +1,14 @@
-extern int fn_82E260A8();
-extern int fn_82E26258();
+extern int fn_82E260A8(unsigned int format, int *out);
+extern unsigned int fn_82E26258(unsigned int format, unsigned int width, unsigned int height, int negate);
 
-
-void fn_82E26360(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+unsigned int fn_82E26360(unsigned int format, unsigned int width, int height)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  
-  iVar1 = fn_82E260A8(param_1,0,param_3,param_4,param_2,param_1);
-  if ((iVar1 != 0) || (uVar2 = 1, (int)param_3 < 0)) {
-    uVar2 = 0;
-  }
-  uVar3 = (unsigned __int64)((int)param_3 >> 0x1f);
-  fn_82E26258(param_1,param_2,(param_3 ^ uVar3) - uVar3,uVar2);
-  return;
-}
+    int negate;
 
+    if (fn_82E260A8(format, 0) != 0 || height < 0) {
+        negate = 0;
+    } else {
+        negate = 1;
+    }
+    return fn_82E26258(format, width, height < 0 ? -height : height, negate);
+}
