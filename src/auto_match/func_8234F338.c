@@ -1,39 +1,28 @@
-#define true 1
-extern int fn_8234F3D8();
-extern int fn_82F65390();
-extern unsigned int lbl_831CB7D8;
+typedef unsigned int size_t;
+extern size_t strlen(const char *s);
+extern int strncmp(const char *a, const char *b, size_t n);
+extern void fn_8234F3D8(int a, int b, int c, int *d, int *e);
 
+typedef struct Entry_8234F298 {
+    const char *name;
+    int a;
+    int b;
+    int c;
+    int d;
+} Entry_8234F298;
 
-void fn_8234F338(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned int *param_4)
+extern Entry_8234F298 lbl_831CB7D8[];
 
+void fn_8234F338(const char *name, int arg, int *out1, int *out2)
 {
-  char cVar1;
-  char *pcVar2;
-  int iVar3;
-  char *pcVar4;
-  unsigned char *puVar5;
-  unsigned char **ppuVar6;
-  
-  *param_3 = 0;
-  *param_4 = 0;
-  ppuVar6 = &lbl_831CB7D8;
-  puVar5 = lbl_831CB7D8;
-  while( true ) {
-    if (puVar5 == (unsigned char *)0x0) {
-      return;
-    }
-    pcVar2 = *ppuVar6;
-    pcVar4 = pcVar2;
-    do {
-      cVar1 = *pcVar4;
-      pcVar4 = pcVar4 + 1;
-    } while (cVar1 != '\0');
-    iVar3 = fn_82F65390(param_1,pcVar2,pcVar4 + (-1 - (int)pcVar2));
-    if (iVar3 == 0) break;
-    ppuVar6 = ppuVar6 + 5;
-    puVar5 = *ppuVar6;
-  }
-  fn_8234F3D8(ppuVar6[3],ppuVar6[4],param_2,param_3,param_4);
-  return;
-}
+    Entry_8234F298 *e;
 
+    *out1 = 0;
+    *out2 = 0;
+    for (e = lbl_831CB7D8; e->name != 0; e++) {
+        if (strncmp(name, e->name, strlen(e->name)) == 0) {
+            fn_8234F3D8(e->c, e->d, arg, out1, out2);
+            return;
+        }
+    }
+}

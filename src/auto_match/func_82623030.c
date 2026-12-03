@@ -1,29 +1,41 @@
-extern int fn_825D5F20();
-extern int fn_825D6090();
+typedef struct Owner_82623030 Owner_82623030;
+typedef struct Device_82623030 Device_82623030;
 
+typedef struct Context_82623030 {
+    Device_82623030 *device;
+} Context_82623030;
 
-void fn_82623030(int param_1,int param_2,unsigned int *param_3)
+typedef struct Self_82623030 {
+    char pad00[0x10];
+    int slot;
+    char pad14[0x1c - 0x14];
+    Owner_82623030 *owner;
+} Self_82623030;
 
+extern void fn_825D5F20(Owner_82623030 *owner, Device_82623030 *dev, unsigned int mask);
+extern void fn_825D6090(Owner_82623030 *owner, Device_82623030 *dev, unsigned int mask);
+
+void fn_82623030(Self_82623030 *self, unsigned int *flags, Context_82623030 **ctx)
 {
-  if ((*(unsigned int *)((*(int *)(param_1 + 0x10) + 0x1e) * 4 + param_2) & 0x800) == 0) {
-    fn_825D6090(*(unsigned int *)(param_1 + 0x1c),*(unsigned int *)*param_3,4);
-  }
-  else {
-    fn_825D5F20();
-  }
-  if ((*(unsigned int *)((*(int *)(param_1 + 0x10) + 0x1e) * 4 + param_2) & 0x8000) == 0) {
-    fn_825D6090(*(unsigned int *)(param_1 + 0x1c));
-  }
-  else {
-    fn_825D5F20();
-  }
-  if (((~(unsigned __int64)*(unsigned int *)((*(int *)(param_1 + 0x10) + 0x1e) * 4 + param_2) & 0xffffffff) >> 0x13
-      & 1) == 0) {
-    fn_825D6090();
-  }
-  else {
-    fn_825D5F20(*(unsigned int *)(param_1 + 0x1c));
-  }
-  return;
-}
+    Device_82623030 *dev = (*ctx)->device;
+    int enable;
 
+    enable = (flags[self->slot + 0x1e] & 0x800) != 0;
+    if (enable) {
+        fn_825D5F20(self->owner, dev, 4);
+    } else {
+        fn_825D6090(self->owner, dev, 4);
+    }
+    enable = (flags[self->slot + 0x1e] & 0x8000) != 0;
+    if (enable) {
+        fn_825D5F20(self->owner, dev, 0x80);
+    } else {
+        fn_825D6090(self->owner, dev, 0x80);
+    }
+    enable = (flags[self->slot + 0x1e] & 0x80000) == 0;
+    if (!enable) {
+        fn_825D6090(self->owner, dev, 2);
+    } else {
+        fn_825D5F20(self->owner, dev, 2);
+    }
+}

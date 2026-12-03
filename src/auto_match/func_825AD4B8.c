@@ -1,40 +1,36 @@
-extern int fn_8265CA20();
+extern void fn_8265CA20(void *p);
 
+typedef struct PtrArray_825AD4B8 {
+    int unk0;
+    void **items;
+    unsigned int count;
+    void *owner;
+    unsigned int lockCount;
+} PtrArray_825AD4B8;
 
-void fn_825AD4B8(int param_1)
-
+static __forceinline void unlock_825AD4B8(PtrArray_825AD4B8 *self)
 {
-  int iVar1;
-  __int64 lVar2;
-  int iVar3;
-  int iVar4;
-  
-  while (*(int *)(param_1 + 0x10) != 0) {
-    if ((unsigned __int64)*(unsigned int *)(param_1 + 0x10) != 0) {
-      lVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x10) - 1;
-      *(int *)(param_1 + 0x10) = (int)lVar2;
-      if (lVar2 == 0) {
-        *(unsigned int *)(param_1 + 0xc) = 0;
-      }
+    if (self->lockCount != 0) {
+        if (--self->lockCount == 0)
+            self->owner = 0;
     }
-  }
-  iVar3 = *(int *)(param_1 + 8);
-  if (iVar3 != 0) {
-    iVar4 = iVar3 << 2;
-    do {
-      iVar4 = iVar4 + -4;
-      iVar3 = iVar3 + -1;
-      iVar1 = *(int *)(iVar4 + *(int *)(param_1 + 4));
-      if (iVar1 != 0) {
-        fn_8265CA20(iVar1);
-      }
-    } while (iVar3 != 0);
-  }
-  if (*(int *)(param_1 + 4) != 0) {
-    fn_8265CA20();
-  }
-  *(unsigned int *)(param_1 + 8) = 0;
-  *(unsigned int *)(param_1 + 4) = 0;
-  return;
 }
 
+void fn_825AD4B8(PtrArray_825AD4B8 *self)
+{
+    unsigned int i;
+
+    while (self->lockCount != 0)
+        unlock_825AD4B8(self);
+    for (i = self->count; i != 0;) {
+        int present;
+        i--;
+        present = self->items[i] != 0;
+        if (present)
+            fn_8265CA20(self->items[i]);
+    }
+    if (self->items != 0)
+        fn_8265CA20(self->items);
+    self->count = 0;
+    self->items = 0;
+}

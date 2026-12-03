@@ -1,21 +1,40 @@
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_8217E56C;
+extern float lbl_8217E56C;
 
+typedef struct Allocator_8305A548 Allocator_8305A548;
 
-unsigned __int64 fn_8305A548(unsigned int *param_1,unsigned int *param_2,unsigned int param_3)
+typedef struct AllocatorVtbl_8305A548 {
+    void *(*alloc)(Allocator_8305A548 *self, unsigned int size);
+} AllocatorVtbl_8305A548;
 
+struct Allocator_8305A548 {
+    AllocatorVtbl_8305A548 *vt;
+};
+
+typedef struct Block_8305A548 {
+    char pad[0x20];
+    float f20;
+    float f24;
+} Block_8305A548;
+
+typedef struct Owner_8305A548 {
+    unsigned int id;
+    unsigned int kind;
+    unsigned int block;
+} Owner_8305A548;
+
+int fn_8305A548(Owner_8305A548 *self, Allocator_8305A548 *allocator, unsigned int id)
 {
-  int iVar1;
-  
-  *param_1 = param_3;
-  param_1[1] = 6;
-  iVar1 = (**(int (***)())*param_2)(param_2,0x27c0);
-  param_1[2] = iVar1;
-  if (iVar1 == 0) {
-    return 0x34;
-  }
-  *(unsigned int *)(iVar1 + 0x24) = lbl_82002AE0;
-  *(unsigned int *)(param_1[2] + 0x20) = lbl_8217E56C;
-  return 1;
-}
+    unsigned int *slot = &self->block;
+    Block_8305A548 *block;
 
+    self->id = id;
+    self->kind = 6;
+    block = (Block_8305A548 *)allocator->vt->alloc(allocator, 0x27c0);
+    *slot = (unsigned int)block;
+    if (block == 0) {
+        return 0x34;
+    }
+    block->f24 = 1.0f;
+    ((Block_8305A548 *)*slot)->f20 = lbl_8217E56C;
+    return 1;
+}

@@ -1,37 +1,31 @@
-extern int fn_8267BE38();
-extern int fn_8267C5B0();
+typedef struct RefCounted_82714530 {
+    int refCount;
+} RefCounted_82714530;
 
+typedef struct Owner_82714530 {
+    char pad0[0x30];
+    RefCounted_82714530 *ref;
+} Owner_82714530;
 
-void fn_82714530(int param_1,unsigned __int64 param_2)
+extern RefCounted_82714530 *fn_8267C5B0(void *src);
+extern void fn_8267BE38(RefCounted_82714530 *ref);
 
+static __forceinline void release_82714530(RefCounted_82714530 *ref)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  
-  if ((int)param_2 == 0) {
-    puVar1 = *(unsigned int **)(param_1 + 0x30);
-    if (puVar1 != (unsigned int *)0x0) {
-      uVar2 = *puVar1;
-      *puVar1 = (unsigned int)((unsigned __int64)uVar2 - 1);
-      if ((unsigned __int64)uVar2 - 1 == 0) {
-        fn_8267BE38();
-      }
-    }
-    *(unsigned int *)(param_1 + 0x30) = 0;
-  }
-  else {
-    uVar3 = fn_8267C5B0(param_2);
-    puVar1 = *(unsigned int **)(param_1 + 0x30);
-    if (puVar1 != (unsigned int *)0x0) {
-      uVar2 = *puVar1;
-      *puVar1 = (unsigned int)((unsigned __int64)uVar2 - 1);
-      if ((unsigned __int64)uVar2 - 1 == 0) {
-        fn_8267BE38(puVar1);
-      }
-    }
-    *(unsigned int *)(param_1 + 0x30) = uVar3;
-  }
-  return;
+    if (ref != 0 && --ref->refCount == 0)
+        fn_8267BE38(ref);
 }
 
+void fn_82714530(Owner_82714530 *self, void *src)
+{
+    RefCounted_82714530 **slot = &self->ref;
+
+    if (src != 0) {
+        RefCounted_82714530 *ref = fn_8267C5B0(src);
+        release_82714530(*slot);
+        *slot = ref;
+    } else {
+        release_82714530(*slot);
+        *slot = 0;
+    }
+}

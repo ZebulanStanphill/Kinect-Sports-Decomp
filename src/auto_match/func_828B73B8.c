@@ -1,25 +1,12 @@
-extern int fn_82230360();
-extern int fn_828C0038();
-extern int fn_828C0068();
-extern unsigned int lbl_8200DFF4;
+extern float fn_828C0038(int id);
+extern char *fn_828C0068(int id);
+extern void fn_82230360(void *str, const char *s, unsigned int len);
+extern unsigned int strlen(const char *);
 
-
-__int64 fn_828B73B8(unsigned __int64 param_1,unsigned __int64 param_2)
-
+__int64 fn_828B73B8(void *self, void *name)
 {
-  char cVar1;
-  char *pcVar2;
-  char *pcVar3;
-  double dVar4;
-  
-  dVar4 = (double)fn_828C0038(6);
-  pcVar2 = (char *)fn_828C0068(6);
-  pcVar3 = pcVar2;
-  do {
-    cVar1 = *pcVar3;
-    pcVar3 = pcVar3 + 1;
-  } while (cVar1 != '\0');
-  fn_82230360(param_2,pcVar2,pcVar3 + (-1 - (int)pcVar2));
-  return (__int64)(dVar4 * (double)lbl_8200DFF4);
+    float seconds = fn_828C0038(6);
+    char *s = fn_828C0068(6);
+    fn_82230360(name, s, strlen(s));
+    return (__int64)(seconds * 1000.0f);
 }
-

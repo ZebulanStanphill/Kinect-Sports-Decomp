@@ -1,25 +1,26 @@
-extern int fn_825207D0();
-extern int fn_826311B8();
-extern int XMemCpy();
+typedef struct Device_82543C70 {
+    void *hw;
+} Device_82543C70;
 
+typedef struct Vec4_82543C70 {
+    float v[4];
+} Vec4_82543C70;
 
-void fn_82543C70(__int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
+extern int fn_825207D0(const void *a, const void *b, unsigned int n);
+extern void *XMemCpy(void *dst, const void *src, unsigned long size);
+extern void fn_826311B8(void *hw, unsigned int start, const float *data, unsigned int count,
+                        unsigned __int64 mask);
 
+void fn_82543C70(Device_82543C70 *device, unsigned int start, const float *data, unsigned int count)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  __int64 lVar3;
-  
-  lVar3 = (param_2 + 0x906 & 0xfffffff) * 0x10 + param_1;
-  iVar2 = fn_825207D0(lVar3,param_3,(param_4 & 0xfffffff) << 4);
-  if (iVar2 != 0) {
-    XMemCpy(lVar3);
-    uVar1 = (param_2 & 0xffffffff) >> 2;
-    fn_826311B8(*(unsigned int *)param_1,param_2,param_3,param_4,
-                 (unsigned __int64)
-                 (-0x8000000000000000 >>
-                 ((((param_2 + param_4) - 1 & 0xffffffff) >> 2) - uVar1 & 0x7f)) >> (uVar1 & 0x7f));
-  }
-  return;
+    Vec4_82543C70 *dst = (Vec4_82543C70 *)device + (start + 0x906);
+    if (fn_825207D0(dst, data, count * 16) != 0) {
+        XMemCpy(dst, data, count * 16);
+        {
+            unsigned int first = start / 4;
+            unsigned int last = (start + count - 1) / 4;
+            fn_826311B8(device->hw, start, data, count,
+                        (unsigned __int64)((__int64)0x8000000000000000 >> (last - first)) >> first);
+        }
+    }
 }
-

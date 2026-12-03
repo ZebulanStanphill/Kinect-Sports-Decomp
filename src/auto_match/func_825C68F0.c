@@ -1,37 +1,52 @@
-extern int fn_8251FA58();
-extern int fn_82522ED8();
-extern unsigned int lbl_821C1424;
-extern unsigned int lbl_821C9134;
+/* Destructor body: release the owned list, then two buffers, then restore
+   the base vtable. */
+typedef struct Obj_825C68F0 {
+    void (**vt)(struct Obj_825C68F0 *self, int flags);
+} Obj_825C68F0;
 
+typedef struct Node_825C68F0 {
+    Obj_825C68F0 *obj;
+    struct Node_825C68F0 *next;
+} Node_825C68F0;
 
-void fn_825C68F0(unsigned int *param_1)
+typedef struct Owner_825C68F0 {
+    void *vt;
+    int f4;
+    Node_825C68F0 *list;
+    int fc;
+    void *buf10;
+    void *buf14;
+} Owner_825C68F0;
 
+extern void fn_82522ED8(void *p);
+extern void fn_8251FA58(void *p);
+extern char lbl_821C9134[];
+extern char lbl_821C1424[];
+
+void fn_825C68F0(Owner_825C68F0 *self)
 {
-  int *piVar1;
-  int *piVar2;
-  
-  *param_1 = &lbl_821C9134;
-  piVar2 = (int *)param_1[2];
-  while (piVar2 != (int *)0x0) {
-    piVar1 = (int *)*piVar2;
-    if (piVar1 != (int *)0x0) {
-      (**(int (***)())(*piVar1 + 0xc))(piVar1,1);
-      *piVar2 = 0;
-    }
-    piVar1 = (int *)piVar2[1];
-    fn_82522ED8(piVar2);
-    piVar2 = piVar1;
-  }
-  param_1[2] = 0;
-  if (param_1[4] != 0) {
-    fn_8251FA58();
-    param_1[4] = 0;
-  }
-  if (param_1[5] != 0) {
-    fn_8251FA58();
-    param_1[5] = 0;
-  }
-  *param_1 = &lbl_821C1424;
-  return;
-}
+    Node_825C68F0 *node;
+    Node_825C68F0 *dead;
 
+    self->vt = lbl_821C9134;
+    node = self->list;
+    while (node != 0) {
+        if (node->obj != 0) {
+            node->obj->vt[3](node->obj, 1);
+            node->obj = 0;
+        }
+        dead = node;
+        node = node->next;
+        fn_82522ED8(dead);
+    }
+    self->list = 0;
+    if (self->buf10 != 0) {
+        fn_8251FA58(self->buf10);
+        self->buf10 = 0;
+    }
+    if (self->buf14 != 0) {
+        fn_8251FA58(self->buf14);
+        self->buf14 = 0;
+    }
+    self->vt = lbl_821C1424;
+}

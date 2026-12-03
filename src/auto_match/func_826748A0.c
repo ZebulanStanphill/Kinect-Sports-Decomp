@@ -1,35 +1,49 @@
-extern unsigned int *auStack_2c;
-extern int fn_8260D428();
-extern int fn_82674828();
-extern unsigned int uStack_30;
+typedef struct Str_826748A0 {
+    union {
+        char *p;
+        char buf[16];
+    } u;
 
+    unsigned int size;
+    unsigned int cap;
+} Str_826748A0;
 
-unsigned int * fn_826748A0(unsigned int *param_1,int param_2,int param_3)
+typedef struct Node_826748A0 {
+    struct Node_826748A0 *left, *parent, *right;
+    Str_826748A0 key;
+} Node_826748A0;
 
+typedef struct Tree_826748A0 {
+    int pad;
+    Node_826748A0 *head;
+} Tree_826748A0;
+
+extern Node_826748A0 *fn_82674828(Tree_826748A0 *, Str_826748A0 *);
+extern int fn_8260D428(Str_826748A0 *, int, unsigned int, const char *, unsigned int);
+
+static const char *cstr(Str_826748A0 *s)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  unsigned int uStack_30;
-  unsigned int auStack_2c [1];
-  
-  uStack_30 = fn_82674828(param_2,param_3);
-  if (uStack_30 != *(unsigned int *)(param_2 + 4)) {
-    puVar2 = (unsigned int *)(uStack_30 + 0xc);
-    if (0xf < *(unsigned int *)(uStack_30 + 0x20)) {
-      puVar2 = (unsigned int *)*puVar2;
-    }
-    iVar1 = fn_8260D428(param_3,0,*(unsigned int *)(param_3 + 0x10),puVar2,
-                         *(unsigned int *)(uStack_30 + 0x1c));
-    if (-1 < iVar1) {
-      puVar3 = &uStack_30;
-      goto LAB_8267491c;
-    }
-  }
-  puVar3 = auStack_2c;
-  auStack_2c[0] = *(unsigned int *)(param_2 + 4);
-LAB_8267491c:
-  *param_1 = *puVar3;
-  return param_1;
+    return s->cap >= 0x10 ? s->u.p : s->u.buf;
 }
 
+static int cmp(Str_826748A0 *a, Str_826748A0 *b)
+{
+    unsigned int len = b->size;
+    const char *p = cstr(b);
+    return fn_8260D428(a, 0, a->size, p, len);
+}
+
+Node_826748A0 **fn_826748A0(Node_826748A0 **out, Tree_826748A0 *tree, Str_826748A0 *key)
+{
+    Node_826748A0 *where = fn_82674828(tree, key);
+    Node_826748A0 **pp;
+    Node_826748A0 *endn;
+    if (where != tree->head && cmp(key, &where->key) >= 0) {
+        pp = &where;
+    } else {
+        endn = tree->head;
+        pp = &endn;
+    }
+    *out = *pp;
+    return out;
+}
