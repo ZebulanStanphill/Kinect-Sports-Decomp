@@ -1,99 +1,49 @@
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_b0;
-extern unsigned int fStack_100;
-extern unsigned int fStack_b8;
-extern unsigned int fStack_bc;
-extern unsigned int fStack_c0;
-extern unsigned int fStack_c4;
-extern unsigned int fStack_d4;
-extern unsigned int fStack_e4;
-extern unsigned int fStack_f8;
-extern unsigned int fStack_fc;
-extern int fn_8280ADB0();
-extern int fn_8280B240();
-extern int fn_8280CB70();
-extern int fn_8281CAE8();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_b4;
-extern unsigned int uStack_c8;
-extern unsigned int uStack_cc;
-extern unsigned int uStack_d0;
-extern unsigned int uStack_d8;
-extern unsigned int uStack_dc;
-extern unsigned int uStack_e0;
-extern unsigned int uStack_e8;
-extern unsigned int uStack_ec;
-extern unsigned int uStack_f0;
+extern void fn_8280B240(float *m, float x, float y, float z);
+extern void fn_8280CB70(float *a, float *b, float *out);
+extern void fn_8280ADB0(float *m, float *v, float *out);
+extern void fn_8281CAE8(float *m, float *v, float *out);
 
-
-void fn_827EAD18(unsigned int *param_1,float *param_2,float *param_3,float *param_4)
-
+void fn_827EAD18(float *rotation, float *center, float *plane, float *out)
 {
-  double dVar1;
-  struct { float first; float second; } stack_pair_100;
+    float point[3];
+    float rotate[16];
+    float translate[16];
+    float transform[16];
 
-  float fStack_f8;
-  unsigned int uStack_f0;
-  unsigned int uStack_ec;
-  unsigned int uStack_e8;
-  float fStack_e4;
-  unsigned int uStack_e0;
-  unsigned int uStack_dc;
-  unsigned int uStack_d8;
-  float fStack_d4;
-  unsigned int uStack_d0;
-  unsigned int uStack_cc;
-  unsigned int uStack_c8;
-  float fStack_c4;
-  float fStack_c0;
-  float fStack_bc;
-  float fStack_b8;
-  unsigned int uStack_b4;
-  unsigned char auStack_b0 [64];
-  unsigned char auStack_70 [112];
-  
-  dVar1 = (double)lbl_821AAD20;
-  if ((double)*param_3 == dVar1) {
-    if ((double)param_3[1] != dVar1) {
-      stack_pair_100.second = (float)((double)param_3[3] / (double)param_3[1]);
-      stack_pair_100.first = lbl_821AAD20;
-      fStack_f8 = lbl_821AAD20;
-      goto LAB_827eada4;
+    if (plane[0] != 0.0f) {
+        point[0] = plane[3] / plane[0];
+        point[1] = 0.0f;
+        point[2] = 0.0f;
+    } else if (plane[1] != 0.0f) {
+        point[0] = 0.0f;
+        point[1] = plane[3] / plane[1];
+        point[2] = 0.0f;
+    } else if (plane[2] != 0.0f) {
+        point[0] = 0.0f;
+        point[1] = 0.0f;
+        point[2] = plane[3] / plane[2];
     }
-    if ((double)param_3[2] == dVar1) goto LAB_827eada4;
-    fStack_f8 = (float)((double)param_3[3] / (double)param_3[2]);
-    stack_pair_100.first = lbl_821AAD20;
-  }
-  else {
-    stack_pair_100.first = (float)((double)param_3[3] / (double)*param_3);
-    fStack_f8 = lbl_821AAD20;
-  }
-  stack_pair_100.second = lbl_821AAD20;
-LAB_827eada4:
-  fn_8280B240(-(double)*param_2,-(double)param_2[1],-(double)param_2[2],auStack_b0);
-  uStack_e0 = param_1[1];
-  uStack_d0 = param_1[2];
-  uStack_ec = param_1[3];
-  uStack_dc = param_1[4];
-  uStack_cc = param_1[5];
-  uStack_b4 = lbl_82002AE0;
-  uStack_e8 = param_1[6];
-  uStack_d8 = param_1[7];
-  uStack_c8 = param_1[8];
-  fStack_c0 = (float)dVar1;
-  fStack_bc = (float)dVar1;
-  fStack_b8 = (float)dVar1;
-  fStack_e4 = (float)dVar1;
-  fStack_d4 = (float)dVar1;
-  fStack_c4 = (float)dVar1;
-  uStack_f0 = *param_1;
-  fn_8280CB70(&uStack_f0,auStack_b0,auStack_70);
-  fn_8280B240((double)*param_2,(double)param_2[1],(double)param_2[2],auStack_b0);
-  fn_8280CB70(auStack_b0,auStack_70,auStack_70);
-  fn_8280ADB0(auStack_70,&stack_pair_100.first,&stack_pair_100.first);
-  fn_8281CAE8(param_1,param_3,param_4);
-  param_4[3] = *param_4 * stack_pair_100.first + param_4[2] * fStack_f8 + param_4[1] * stack_pair_100.second;
-  return;
+    fn_8280B240(translate, -center[0], -center[1], -center[2]);
+    rotate[0] = rotation[0];
+    rotate[4] = rotation[1];
+    rotate[8] = rotation[2];
+    rotate[12] = 0.0f;
+    rotate[1] = rotation[3];
+    rotate[5] = rotation[4];
+    rotate[9] = rotation[5];
+    rotate[13] = 0.0f;
+    rotate[2] = rotation[6];
+    rotate[6] = rotation[7];
+    rotate[10] = rotation[8];
+    rotate[14] = 0.0f;
+    rotate[3] = 0.0f;
+    rotate[7] = 0.0f;
+    rotate[11] = 0.0f;
+    rotate[15] = 1.0f;
+    fn_8280CB70(rotate, translate, transform);
+    fn_8280B240(translate, center[0], center[1], center[2]);
+    fn_8280CB70(translate, transform, transform);
+    fn_8280ADB0(transform, point, point);
+    fn_8281CAE8(rotation, plane, out);
+    out[3] = out[1] * point[1] + out[2] * point[2] + out[0] * point[0];
 }
-

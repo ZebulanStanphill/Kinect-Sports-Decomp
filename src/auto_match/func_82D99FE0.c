@@ -1,22 +1,33 @@
-void fn_82D99FE0(int param_1)
+typedef struct Item_82D99FE0 Item_82D99FE0;
+typedef struct Owner_82D99FE0 Owner_82D99FE0;
 
+typedef struct {
+    void *slot0;
+    void *slot1;
+    void *slot2;
+    void *slot3;
+    void (*fn10)(Item_82D99FE0 *self, Owner_82D99FE0 *owner);
+} ItemVtbl_82D99FE0;
+
+struct Item_82D99FE0 {
+    ItemVtbl_82D99FE0 *vt;
+};
+
+struct Owner_82D99FE0 {
+    unsigned char pad[0x98];
+    Item_82D99FE0 **items;
+    int count;
+};
+
+void fn_82D99FE0(Owner_82D99FE0 *o)
 {
-  int *piVar1;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  
-  uVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x9c) - 1;
-  if (-1 < (__int64)uVar2) {
-    lVar3 = (uVar2 & 0x3fffffff) << 2;
-    do {
-      piVar1 = *(int **)(*(int *)(param_1 + 0x98) + (int)lVar3);
-      if (piVar1 != (int *)0x0) {
-        (**(int (***)())(*piVar1 + 0x10))(piVar1,param_1);
-      }
-      uVar2 = uVar2 - 1;
-      lVar3 = lVar3 + -4;
-    } while (-1 < (__int64)uVar2);
-  }
-  return;
-}
+    int i;
+    Item_82D99FE0 *item;
 
+    for (i = o->count - 1; i >= 0; i--) {
+        if (o->items[i]) {
+            item = o->items[i];
+            item->vt->fn10(item, o);
+        }
+    }
+}

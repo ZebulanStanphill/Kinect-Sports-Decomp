@@ -1,23 +1,16 @@
-extern int fn_82AA66A8();
-extern int fn_82AE5600();
-extern int fn_82AE5778();
+extern unsigned char fn_82AE5600(int *p, int a, int b);
+extern void fn_82AE5778(int *p, int a, int b);
+extern void fn_82AA66A8(int a, int b, int c);
 
-
-void fn_82AE5AC8(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+void fn_82AE5AC8(int *self, int a, int b)
 {
-  char cVar1;
-  __int64 lVar2;
-  __int64 lVar3;
-  
-  lVar3 = (param_2 & 0x3fffffff) * 4;
-  lVar2 = (param_3 & 0x3fffffff) * 4 + lVar3 + -1;
-  cVar1 = fn_82AE5600(param_1 + 2,lVar3,lVar2);
-  if (cVar1 != '\0') {
-                    /* WARNING: Subroutine does not return */
-    fn_82AA66A8(*param_1,0xdc6,param_2);
-  }
-  fn_82AE5778(param_1 + 2,lVar3,lVar2);
-  return;
+    int *p = self + 2;
+    int s = a * 4;
+    int e = b * 4 + s - 1;
+    if (!fn_82AE5600(p, s, e)) {
+        fn_82AE5778(p, s, e);
+        return;
+    }
+    fn_82AA66A8(*self, 0xdc6, a);
+    fn_82AE5778(p, s, e);
 }
-

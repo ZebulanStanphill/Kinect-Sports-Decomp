@@ -1,25 +1,27 @@
-extern unsigned int *auStack_120;
+struct Obj_82C05070;
 
+typedef struct VT_82C05070 {
+    int pad[0x6c / 4];
+    void (*f6c)(struct Obj_82C05070 *, char *, int, int, int, int, int);
+} VT_82C05070;
 
-void fn_82C05070(int *param_1,short *param_2)
+typedef struct Obj_82C05070 {
+    VT_82C05070 *vt;
+} Obj_82C05070;
 
+static void Narrow_82C05070(char *dst, const unsigned short *src)
 {
-  short sVar1;
-  short sVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned char auStack_120 [264];
-  
-  sVar1 = *param_2;
-  for (uVar4 = 0; (sVar1 != 0 && (uVar4 < 0x103)); uVar4 = uVar4 + 1) {
-    sVar2 = *param_2;
-    param_2 = param_2 + 1;
-    sVar1 = *param_2;
-    auStack_120[uVar4] = (char)sVar2;
-  }
-  iVar3 = *param_1;
-  auStack_120[uVar4] = 0;
-  (**(int (***)())(iVar3 + 0x6c))(param_1,auStack_120);
-  return;
+    unsigned int i;
+    for (i = 0; *src != 0 && i < 0x103; i++) {
+        dst[i] = (char)*src;
+        src++;
+    }
+    dst[i] = 0;
 }
 
+void fn_82C05070(Obj_82C05070 *self, unsigned short *src, int a0, int a1, int a2, int a3, int a4)
+{
+    char buf[264];
+    Narrow_82C05070(buf, src);
+    self->vt->f6c(self, buf, a0, a1, a2, a3, a4);
+}

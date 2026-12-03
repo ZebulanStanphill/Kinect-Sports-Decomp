@@ -1,24 +1,37 @@
-extern int fn_825266F8();
-extern int fn_8265CA20();
-extern unsigned int lbl_832967A8;
+typedef struct Node_8313F520 Node_8313F520;
 
+typedef struct Set_8313F520 {
+    int comp;
+    Node_8313F520 *head;
+    unsigned int size;
+} Set_8313F520;
 
-void fn_8313F520(void)
+typedef struct Entry_8313F520 {
+    int owner;
+    Set_8313F520 first;
+    int pad10;
+    Set_8313F520 second;
+    char rest[0x150];
+} Entry_8313F520;
 
+extern Entry_8313F520 lbl_832961E0[4];
+void fn_825266F8(Set_8313F520 *set);
+void fn_8265CA20(void *p);
+
+static __forceinline void DestroySet(Set_8313F520 *set)
 {
-  __int64 lVar1;
-  unsigned int *puVar2;
-  
-  lVar1 = 3;
-  puVar2 = &lbl_832967A8;
-  do {
-    fn_825266F8(puVar2 + -0x59);
-    fn_8265CA20(puVar2[-0x58]);
-    fn_825266F8(puVar2 + -0x5d);
-    fn_8265CA20(puVar2[-0x5c]);
-    lVar1 = lVar1 + -1;
-    puVar2 = puVar2 + -0x5c;
-  } while (-1 < lVar1);
-  return;
+    fn_825266F8(set);
+    fn_8265CA20(set->head);
 }
 
+void fn_8313F520(void)
+{
+    Entry_8313F520 *entry = &lbl_832961E0[4];
+    int i = 3;
+    do {
+        entry--;
+        DestroySet(&entry->second);
+        DestroySet(&entry->first);
+        i--;
+    } while (i >= 0);
+}

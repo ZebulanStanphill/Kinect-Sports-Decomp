@@ -1,23 +1,33 @@
-extern int fn_82A1F238();
-extern unsigned int *lbl_831D44D4;
-extern unsigned int lbl_831D44E0;
-extern unsigned int lbl_831D44E4;
+/* Frees every block on the global free list: blocks at the start of a 64 KB page release the page
+   (fn_82A1F238) and decrement the page count; every block decrements the block count. */
+typedef struct Block_8313F5B0 {
+    struct Block_8313F5B0 *next;
+} Block_8313F5B0;
 
+typedef struct Pool_8313F5B0 {
+    Block_8313F5B0 *head;
+    int f4;
+    int f8;
+    int pages;
+    int blocks;
+} Pool_8313F5B0;
+
+extern Pool_8313F5B0 lbl_831D44D4;
+extern void fn_82A1F238(Block_8313F5B0 *page);
 
 void fn_8313F5B0(void)
-
 {
-  unsigned int *puVar1;
-  
-  while (lbl_831D44D4 != (unsigned int *)0x0) {
-    puVar1 = (unsigned int *)*lbl_831D44D4;
-    if (lbl_831D44D4 == (unsigned int *)((unsigned int)lbl_831D44D4 & 0xffff0000)) {
-      fn_82A1F238();
-      lbl_831D44E0 = lbl_831D44E0 + -1;
-    }
-    lbl_831D44E4 = lbl_831D44E4 + -1;
-    lbl_831D44D4 = puVar1;
-  }
-  return;
-}
+    Block_8313F5B0 *p;
+    Block_8313F5B0 *next;
 
+    while (lbl_831D44D4.head != 0) {
+        p = lbl_831D44D4.head;
+        next = p->next;
+        if ((unsigned int)p - ((unsigned int)p & 0xffff0000) == 0) {
+            fn_82A1F238(p);
+            lbl_831D44D4.pages--;
+        }
+        lbl_831D44D4.head = next;
+        lbl_831D44D4.blocks--;
+    }
+}

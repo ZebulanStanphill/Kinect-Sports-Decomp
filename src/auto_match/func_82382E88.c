@@ -1,63 +1,91 @@
-extern unsigned int *auStack_30;
-extern unsigned int *auStack_40;
-extern int fn_822315A0();
-extern int fn_822D79D8();
-extern int fn_822D7FE0();
-extern int fn_8265C9E0();
-extern int fn_828E2B28();
-extern int fn_828E9D40();
-extern int fn_828E9D90();
-extern unsigned int iStack_4c;
-extern unsigned int uStack_50;
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
+typedef struct Mgr Mgr;
 
-void fn_82382E88(int *param_1)
+typedef struct MgrVtbl {
+    void *pad0[4];
+    void (*f10)(Mgr *self, void *item, void *arg);
+    void (*f14)(Mgr *self, void *item, void *out);
+} MgrVtbl;
 
+struct Mgr {
+    MgrVtbl *vtbl;
+};
+
+typedef struct Listener Listener;
+
+typedef struct ListenerVtbl {
+    void *pad0;
+    void (*f4)(Listener *self, __vector4 v);
+} ListenerVtbl;
+
+struct Listener {
+    ListenerVtbl *vtbl;
+};
+
+typedef struct Inner {
+    char pad0[0x48];
+    Listener *listener;
+    char pad4c[0x1c];
+    Mgr *mgr;
+} Inner;
+
+typedef struct Ptr {
+    void *p;
+    void *rc;
+} Ptr;
+
+struct Outer;
+
+typedef struct OuterVtbl {
+    char pad0[0x4c];
+    struct Outer *(*f4c)(struct Outer *self);
+} OuterVtbl;
+
+typedef struct Outer {
+    OuterVtbl *vtbl;
+    char pad4[0x3bc];
+    Inner inner;
+} Outer;
+
+extern void fn_822315A0(void *p);
+extern void fn_822D79D8(Ptr *sp, void *p);
+extern void *fn_822D7FE0(void *mem);
+extern void *fn_8265C9E0(int size);
+extern void fn_828E2B28(Inner *o, Ptr *sp);
+extern void fn_828E9D40(void *p);
+extern void fn_828E9D90(void *p);
+
+void fn_82382E88(Outer *self, __vector4 v)
 {
-  unsigned int *puVar1;
-  int in_r0;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar2;
-  unsigned int in_register_00010010;
-  unsigned int in_register_00010014;
-  unsigned int in_register_00010018;
-  unsigned int in_vr1;
-  struct { unsigned int first; int second; } stack_pair_50;
+    __vector4 arg = v;
+    Outer *o = self->vtbl->f4c(self);
+    Inner *in = &o->inner;
+    void *mem;
+    void *item;
+    Ptr sp;
+    int *base;
+    __vector4 out;
 
-  unsigned char auStack_40 [16];
-  unsigned char auStack_30 [24];
-  
-  iVar3 = *param_1;
-  puVar1 = (unsigned int *)((unsigned int)(auStack_40 + in_r0) & 0xfffffff0);
-  *puVar1 = in_register_00010010;
-  puVar1[1] = in_register_00010014;
-  puVar1[2] = in_register_00010018;
-  puVar1[3] = in_vr1;
-  iVar3 = (**(int (***)())(iVar3 + 0x4c))();
-  iVar4 = fn_8265C9E0(0x28);
-  if (iVar4 == 0) {
-    uVar2 = 0;
-  }
-  else {
-    uVar2 = fn_822D7FE0();
-  }
-  stack_pair_50.first = 0;
-  stack_pair_50.second = 0;
-  fn_822D79D8(&stack_pair_50.first,uVar2);
-  (**(int (***)())(**(int **)(iVar3 + 0x428) + 0x10))(*(int **)(iVar3 + 0x428),stack_pair_50.first,auStack_40);
-  if (*(int *)(iVar3 + 0x408) != 0) {
-    fn_828E9D90(stack_pair_50.first);
-    fn_828E9D40(stack_pair_50.first);
-    (**(int (***)())(**(int **)(iVar3 + 0x428) + 0x14))(*(int **)(iVar3 + 0x428),stack_pair_50.first,auStack_30);
-    if (*(int *)(iVar3 + 0x408) != 0) {
-      (**(int (***)())(**(int **)(iVar3 + 0x408) + 4))();
+    mem = fn_8265C9E0(0x28);
+    item = mem ? fn_822D7FE0(mem) : 0;
+    sp.p = 0;
+    sp.rc = 0;
+    fn_822D79D8(&sp, item);
+    in->mgr->vtbl->f10(in->mgr, sp.p, &arg);
+    if (in->listener != 0) {
+        fn_828E9D90(sp.p);
+        fn_828E9D40(sp.p);
+        base = (int *)((char *)in + 0x38);
+        in->mgr->vtbl->f14(in->mgr, sp.p, &out);
+        if (*(Listener **)(base + 4) != 0) {
+            (*(Listener **)((int)(base + 4)))->vtbl->f4(*(Listener **)((int)(base + 4)), out);
+        }
     }
-  }
-  fn_828E2B28(iVar3 + 0x3c0,&stack_pair_50.first);
-  if (stack_pair_50.second != 0) {
-    fn_822315A0();
-  }
-  return;
+    fn_828E2B28(in, &sp);
+    if (sp.rc != 0) {
+        fn_822315A0(sp.rc);
+    }
 }
-

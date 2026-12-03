@@ -1,24 +1,33 @@
-unsigned __int64 fn_82C08058(int param_1,int param_2,unsigned __int64 param_3,int param_4)
+typedef struct Obj_82C08058 {
+    char pad[0x38];
+    int active;
+    int index;
+} Obj_82C08058;
 
+typedef struct Out_82C08058 {
+    char pad[0x260];
+    void *table;
+} Out_82C08058;
+
+extern long fn_82C106C8(void *table, int index);
+
+long fn_82C08058(void *self, Obj_82C08058 *obj, int unused, Out_82C08058 *out)
 {
-  unsigned int *puVar1;
-  
-  if (((param_1 == 0) || (param_2 == 0)) || (param_4 == 0)) {
-    return 0xffffffff80070057;
-  }
-  if (*(int *)(param_2 + 0x38) == 0) {
-    return 0;
-  }
-  if (*(int *)(param_4 + 0x260) == 0) {
-    return 0;
-  }
-  if (0x7e < *(int *)(param_2 + 0x3c)) {
-    return 0xffffffff80070057;
-  }
-  puVar1 = (unsigned int *)(*(int *)(param_2 + 0x3c) * 0xc + *(int *)(param_4 + 0x260));
-  *puVar1 = 0;
-  puVar1[1] = 0;
-  puVar1[2] = 0;
-  return 0;
+    long hr = 0;
+    if (self == 0) {
+        hr = 0x80070057;
+        goto done;
+    }
+    if (obj == 0) {
+        hr = 0x80070057;
+        goto done;
+    }
+    if (out == 0) {
+        hr = 0x80070057;
+        goto done;
+    }
+    if (obj->active != 0)
+        hr = fn_82C106C8(out->table, obj->index);
+done:
+    return hr;
 }
-

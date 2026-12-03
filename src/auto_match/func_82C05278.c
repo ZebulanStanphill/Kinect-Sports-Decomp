@@ -1,59 +1,108 @@
-extern int fn_8265C940();
-extern int fn_82C10278();
-extern int fn_82C10320();
+typedef struct Sample_82C05278 Sample_82C05278;
 
+typedef struct SampleVtbl_82C05278 {
+    void *slots06[6];
+    void (*setOwner)(Sample_82C05278 *self, void *owner); /* 0x18 */
+    void *slots07[2];
+    int (*setBuffer)(Sample_82C05278 *self, unsigned char *data, unsigned int size); /* 0x24 */
+} SampleVtbl_82C05278;
 
-unsigned __int64 fn_82C05278(int *param_1,unsigned __int64 param_2,unsigned int param_3,unsigned __int64 param_4,int param_5)
+struct Sample_82C05278 {
+    SampleVtbl_82C05278 *vtable;
+};
 
+typedef struct Pool_82C05278 Pool_82C05278;
+
+typedef struct PoolVtbl_82C05278 {
+    void *slots00[12];
+    void (*reset)(Pool_82C05278 *self); /* 0x30 */
+    void *slots0d[17];
+    int (*start)(Pool_82C05278 *self); /* 0x78 */
+} PoolVtbl_82C05278;
+
+struct Pool_82C05278 {
+    PoolVtbl_82C05278 *vtable; /* 0x00 */
+    char pad04[0x30 - 0x04];
+    int unk30; /* 0x30 */
+    char pad34[0x40 - 0x34];
+    unsigned __int64 maxBytes; /* 0x40 */
+    char pad48[0x68 - 0x48];
+    unsigned int sampleSize; /* 0x68 */
+    int sampleCount;         /* 0x6c */
+    char pad70[0x74 - 0x70];
+    unsigned int alignment; /* 0x74 */
+    char pad78[0x7c - 0x78];
+    unsigned char *storage; /* 0x7c */
+    char pad80[0x84 - 0x80];
+    char owner[1]; /* 0x84 */
+};
+
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern void *fn_82C10278(unsigned int size);
+extern Sample_82C05278 *fn_82C10320(void *memory);
+
+int fn_82C05278(Pool_82C05278 *self, unsigned char *data, unsigned int sampleSize, unsigned int count,
+                unsigned int alignment)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  int *piVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  
-  uVar1 = (unsigned __int64)param_3;
-  uVar4 = 0;
-  uVar5 = 0;
-  if (*(unsigned __int64 *)(param_1 + 0x10) < (param_4 & 0xffffffff) * uVar1) {
-    trapDoubleWordImmediate(6,uVar1,0);
-    param_4 = ((*(unsigned __int64 *)(param_1 + 0x10) + uVar1) - 1) / uVar1 & 0xffffffff;
-  }
-  param_1[0xc] = 0;
-  param_1[0x1a] = param_3;
-  if (param_5 == 0) {
-    param_5 = 1;
-  }
-  param_1[0x1d] = param_5;
-  if ((param_2 & 0xffffffff) == 0) {
-    param_2 = fn_8265C940((__int64)(int)param_3 * (__int64)(int)param_4,0x208c800a);
-    param_1[0x1f] = (int)param_2;
-    if ((param_2 & 0xffffffff) == 0) {
-      uVar5 = 0xffffffff8007000e;
-    }
-    if ((int)uVar5 < 0) goto LAB_82c053bc;
-  }
-  if ((param_4 & 0xffffffff) != 0) {
-    do {
-      iVar2 = fn_82C10278(0x60);
-      if ((iVar2 == 0) || (piVar3 = (int *)fn_82C10320(), piVar3 == (int *)0x0)) {
-        uVar5 = 0xffffffff8007000e;
-        goto LAB_82c053bc;
-      }
-      (**(int (***)())(*piVar3 + 0x18))(piVar3,param_1 + 0x21);
-      param_1[0x1b] = param_1[0x1b] + 1;
-      uVar5 = (**(int (***)())(*piVar3 + 0x24))(piVar3,param_2,param_1[0x1a]);
-      if ((int)uVar5 < 0) goto LAB_82c053bc;
-      uVar4 = uVar4 + 1;
-      param_2 = (unsigned int)param_1[0x1a] + param_2;
-    } while ((uVar4 & 0xffffffff) < (param_4 & 0xffffffff));
-  }
-  uVar5 = (**(int (***)())(*param_1 + 0x78))(param_1);
-  if (-1 < (int)uVar5) {
-    return uVar5;
-  }
-LAB_82c053bc:
-  (**(int (***)())(*param_1 + 0x30))(param_1);
-  return uVar5;
-}
+    int hr;
+    unsigned int i;
+    void *memory;
+    unsigned char *buffer;
+    unsigned char *current;
+    Sample_82C05278 *sample;
 
+    hr = 0;
+    if ((unsigned __int64)count * sampleSize > self->maxBytes) {
+        count = (unsigned int)((self->maxBytes + sampleSize - 1) / sampleSize);
+    }
+    self->unk30 = 0;
+    self->sampleSize = sampleSize;
+    if (alignment == 0) {
+        alignment = 1;
+    }
+    self->alignment = alignment;
+    if (data != 0) {
+        buffer = data;
+        i = 0;
+    } else {
+        buffer = fn_8265C940(sampleSize * count, 0x208c800a);
+        self->storage = buffer;
+        if (buffer == 0) {
+            hr = 0x8007000e;
+        }
+        i = 0;
+    }
+    if (hr >= 0) {
+        current = buffer;
+        if (i < count) {
+            do {
+                memory = fn_82C10278(0x60);
+                if (memory == 0) {
+                    goto oom;
+                }
+                sample = fn_82C10320(memory);
+                if (sample == 0) {
+                    goto oom;
+                }
+                sample->vtable->setOwner(sample, self->owner);
+                self->sampleCount++;
+                hr = sample->vtable->setBuffer(sample, current, self->sampleSize);
+                if (hr < 0) {
+                    goto fail;
+                }
+                current += self->sampleSize;
+            } while (++i < count);
+        }
+    }
+    if (hr >= 0) {
+        hr = self->vtable->start(self);
+    }
+    if (hr < 0) {
+    fail:
+        self->vtable->reset(self);
+    }
+    return hr;
+oom:
+    hr = 0x8007000e;
+    goto fail;
+}
