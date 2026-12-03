@@ -99788,14 +99788,17 @@
           "/O1"
         ]
       },
-      "auto_match/func_826CA110.c": {
-        "status": "NonMatching",
+      "auto_match/func_826CA110.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "helper_Mat23TransformPoint": "?TransformPoint@Mat23@@QBAXAAUVec2@@ABU2@@Z"
+        }
       },
-      "auto_match/func_826CA328.c": {
-        "status": "NonMatching",
+      "auto_match/func_826CA328.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -134598,13 +134601,13 @@
         }
       },
       "auto_match/func_8280EA40.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
       "auto_match/func_8280EC58.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]

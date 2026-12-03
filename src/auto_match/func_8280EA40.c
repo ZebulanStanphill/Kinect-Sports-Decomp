@@ -1,68 +1,51 @@
-extern int fn_8280A550();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_821AAD20;
+extern float fn_8280A550(float x);
 
-
-void fn_8280EA40(float *param_1,float *param_2)
-
+void fn_8280EA40(const float *m, float *q)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  double dVar5;
-  double dVar6;
-  
-  fVar1 = param_1[4];
-  fVar2 = *param_1;
-  fVar3 = param_1[8];
-  fVar4 = fVar2 + fVar1 + fVar3;
-  if (lbl_821AAD20 <= fVar4) {
-    dVar6 = (double)(fVar4 + lbl_82002AE0);
-    dVar5 = (double)fn_8280A550(dVar6);
-    dVar5 = (double)(float)(dVar5 * (double)lbl_82002C5C);
-    param_2[3] = (float)(dVar5 * dVar6);
-    *param_2 = (float)((double)(param_1[5] - param_1[7]) * dVar5);
-    param_2[1] = (float)((double)(param_1[6] - param_1[2]) * dVar5);
-    param_2[2] = (float)((double)(param_1[1] - param_1[3]) * dVar5);
-    return;
-  }
-  if (fVar1 <= fVar2) {
-    if (fVar2 < fVar3) goto LAB_8280ebd0;
-    dVar6 = (double)(((fVar2 - fVar1) - fVar3) + lbl_82002AE0);
-    dVar5 = (double)fn_8280A550(dVar6);
-    dVar5 = (double)(float)(dVar5 * (double)lbl_82002C5C);
-    *param_2 = (float)(dVar5 * dVar6);
-    param_2[1] = (float)((double)(param_1[3] + param_1[1]) * dVar5);
-    param_2[2] = (float)((double)(param_1[6] + param_1[2]) * dVar5);
-    fVar2 = param_1[7];
-    fVar1 = param_1[5];
-  }
-  else {
-    if (fVar3 <= fVar1) {
-      dVar6 = (double)(((fVar1 - fVar3) - fVar2) + lbl_82002AE0);
-      dVar5 = (double)fn_8280A550(dVar6);
-      dVar5 = (double)(float)(dVar5 * (double)lbl_82002C5C);
-      param_2[1] = (float)(dVar5 * dVar6);
-      param_2[2] = (float)((double)(param_1[7] + param_1[5]) * dVar5);
-      *param_2 = (float)((double)(param_1[3] + param_1[1]) * dVar5);
-      fVar1 = param_1[6] - param_1[2];
-      goto LAB_8280ec34;
-    }
-LAB_8280ebd0:
-    dVar6 = (double)(((fVar3 - fVar1) - fVar2) + lbl_82002AE0);
-    dVar5 = (double)fn_8280A550(dVar6);
-    dVar5 = (double)(float)(dVar5 * (double)lbl_82002C5C);
-    param_2[2] = (float)(dVar5 * dVar6);
-    *param_2 = (float)((double)(param_1[6] + param_1[2]) * dVar5);
-    param_2[1] = (float)((double)(param_1[7] + param_1[5]) * dVar5);
-    fVar1 = param_1[1];
-    fVar2 = param_1[3];
-  }
-  fVar1 = fVar1 - fVar2;
-LAB_8280ec34:
-  param_2[3] = (float)((double)fVar1 * dVar5);
-  return;
-}
+    float trace = m[0] + m[4] + m[8];
+    float d0 = m[0];
+    float d1 = m[4];
+    float d2 = m[8];
+    float s, r, a, b;
 
+    if (trace >= 0.0f) {
+        s = trace + 1.0f;
+        r = fn_8280A550(s) * 0.5f;
+        q[3] = r * s;
+        q[0] = (m[5] - m[7]) * r;
+        q[1] = (m[6] - m[2]) * r;
+        q[2] = (m[1] - m[3]) * r;
+        return;
+    }
+    if (d1 > d0) {
+        if (d2 <= d1) {
+            s = d1 - d2 - d0 + 1.0f;
+            r = fn_8280A550(s) * 0.5f;
+            q[1] = r * s;
+            q[2] = (m[7] + m[5]) * r;
+            q[0] = (m[3] + m[1]) * r;
+            a = m[6] - m[2];
+            goto done;
+        }
+    } else if (d2 <= d0) {
+        s = d0 - d1 - d2 + 1.0f;
+        r = fn_8280A550(s) * 0.5f;
+        q[0] = r * s;
+        q[1] = (m[3] + m[1]) * r;
+        q[2] = (m[6] + m[2]) * r;
+        b = m[7];
+        a = m[5];
+        goto sub;
+    }
+    s = d2 - d1 - d0 + 1.0f;
+    r = fn_8280A550(s) * 0.5f;
+    q[2] = r * s;
+    q[0] = (m[6] + m[2]) * r;
+    q[1] = (m[7] + m[5]) * r;
+    a = m[1];
+    b = m[3];
+sub:
+    a = a - b;
+done:
+    q[3] = a * r;
+}

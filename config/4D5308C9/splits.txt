@@ -62449,11 +62449,11 @@ auto_match/func_826CA070.c:
 	.pdata      start:0x821F76C8 end:0x821F76D0
 	.text       start:0x826CA070 end:0x826CA110
 
-auto_match/func_826CA110.c:
+auto_match/func_826CA110.cpp:
 	.pdata      start:0x821F76D0 end:0x821F76D8
 	.text       start:0x826CA110 end:0x826CA328
 
-auto_match/func_826CA328.c:
+auto_match/func_826CA328.cpp:
 	.pdata      start:0x821F76D8 end:0x821F76E0
 	.text       start:0x826CA328 end:0x826CA540
 
