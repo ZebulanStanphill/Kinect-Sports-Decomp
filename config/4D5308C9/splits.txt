@@ -152251,7 +152251,7 @@ auto_match/func_82DAFAD0.cpp:
 	.pdata      start:0x82219C08 end:0x82219C10
 	.text       start:0x82DAFAD0 end:0x82DAFB54
 
-auto_match/func_82DAFB58.c:
+auto_match/func_82DAFB58.cpp:
 	.pdata      start:0x82219C10 end:0x82219C18
 	.text       start:0x82DAFB58 end:0x82DAFBC0
 

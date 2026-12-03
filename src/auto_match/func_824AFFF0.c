@@ -1,23 +1,25 @@
-int fn_824AFFF0(int param_1)
-{
-    int *ptr;
-    int iVar1;
-    int iVar2;
-    int iVar3;
+typedef struct Ring_824AFFF0 {
+    unsigned begin, end, cur, pad, count;
+} Ring_824AFFF0;
 
-    ptr = *(int **)(param_1 + 0x3c);
-    iVar3 = 0;
-    if (*(int *)(ptr + 0x14) > 0) {
-        do {
-            iVar3 = iVar3 + 1;
-            iVar2 = *(int *)(ptr + 0xc) + 0xd0;
-            *(int *)(ptr + 0xc) = iVar2;
-            if (iVar2 == *(int *)(ptr + 8)) {
-                *(int *)(ptr + 0xc) = *(int *)(ptr + 4);
-            }
-        } while (iVar3 < *(int *)(ptr + 0x14));
+typedef struct Owner_824AFFF0 {
+    int pad[0xf];
+    char *obj;
+} Owner_824AFFF0;
+
+int fn_824AFFF0(Owner_824AFFF0 *param_1)
+{
+    Ring_824AFFF0 *r = (Ring_824AFFF0 *)(param_1->obj + 4);
+    unsigned i;
+    i = 0;
+    while (i < r->count) {
+        unsigned *pc = &r->cur;
+        i++;
+        *pc = *pc + 0xd0;
+        if (*pc == r->end)
+            *pc = r->begin;
     }
-    *(int *)(ptr + 0x14) = 0;
-    *(int *)(*(int *)(param_1 + 0x3c) + 0x30) = 0;
+    r->count = 0;
+    *(int *)(param_1->obj + 0x30) = 0;
     return 0;
 }

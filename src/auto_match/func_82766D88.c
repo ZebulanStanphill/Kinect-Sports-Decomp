@@ -1,24 +1,34 @@
-void fn_82766D88(unsigned int *param_1)
+typedef struct {
+    int count;
+    int mask;
+} Tab_82766D88;
 
+typedef struct {
+    Tab_82766D88 *tab;
+} Hash_82766D88;
+
+typedef struct {
+    int next;
+    int pad4;
+} Ent_82766D88;
+
+typedef struct {
+    Hash_82766D88 *hash;
+    int index;
+} It_82766D88;
+
+#define E(t, i) (((Ent_82766D88 *)((t) + 1))[i])
+
+void fn_82766D88(It_82766D88 *it)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  
-  piVar1 = (int *)*param_1;
-  if (*(int *)(*piVar1 + 4) < (int)param_1[1]) {
-    return;
-  }
-  uVar2 = param_1[1] + 1;
-  param_1[1] = uVar2;
-  if (*(unsigned int *)(*piVar1 + 4) < uVar2) {
-    return;
-  }
-  do {
-    if (*(int *)((param_1[1] + 1) * 8 + *piVar1) != -2) {
-      return;
-    }
-    param_1[1] = param_1[1] + 1;
-  } while ((unsigned int)param_1[1] <= *(unsigned int *)(*(int *)*param_1 + 4));
-  return;
-}
+    Hash_82766D88 *h = it->hash;
 
+    if (it->index <= h->tab->mask) {
+        it->index++;
+        while ((unsigned int)it->index <= (unsigned int)it->hash->tab->mask) {
+            if (E(h->tab, it->index).next != -2)
+                break;
+            it->index++;
+        }
+    }
+}

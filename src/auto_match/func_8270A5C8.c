@@ -1,29 +1,29 @@
-extern unsigned int *auStack_30;
-extern int fn_8267B890();
-extern int fn_8267BE38();
-extern unsigned int lbl_831E7E64;
+typedef struct Arr_8270A5C8 {
+    void *data;
+    int count;
+    unsigned int capacity;
+} Arr_8270A5C8;
 
+extern void fn_8267BE38(void *p);
+extern void *fn_8267B890(int heap, unsigned int size, unsigned int *flags);
+extern int lbl_831E7E64;
 
-void fn_8270A5C8(unsigned int *param_1,unsigned __int64 param_2,__int64 param_3)
-
+void fn_8270A5C8(Arr_8270A5C8 *a, unsigned int n, int grow)
 {
-  unsigned int uVar1;
-  unsigned int auStack_30;
-  
-  if ((unsigned __int64)(unsigned int)param_1[2] < (param_2 & 0xffffffff)) {
-    fn_8267BE38(*param_1);
-    param_2 = param_2 + param_3;
-    param_1[2] = (int)param_2;
-    if (param_2 == 0) {
-      uVar1 = 0;
+    unsigned int tag;
+    unsigned int bytes;
+    void *p;
+    if (n > a->capacity) {
+        fn_8267BE38(a->data);
+        a->capacity = n + grow;
+        if (a->capacity != 0) {
+            bytes = a->capacity * 4;
+            tag = 2;
+            p = fn_8267B890(lbl_831E7E64, bytes, &tag);
+        } else {
+            p = 0;
+        }
+        a->data = p;
     }
-    else {
-      auStack_30 = 2;
-      uVar1 = fn_8267B890(lbl_831E7E64,(param_2 & 0x3fffffff) << 2,&auStack_30);
-    }
-    *param_1 = uVar1;
-  }
-  param_1[1] = 0;
-  return;
+    a->count = 0;
 }
-

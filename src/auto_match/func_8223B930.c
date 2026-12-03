@@ -1,18 +1,45 @@
-extern int fn_82240DB8();
+extern void fn_82240DB8(void *p, int a);
 extern unsigned int lbl_82197534;
 
+typedef struct {
+    unsigned char b;
+    int v5c;
+    int v60;
+    int v64;
+} Sub;
 
-unsigned int * fn_8223B930(unsigned int *param_1)
+typedef struct {
+    int a8;
+    int ac;
+} Sub2;
 
+typedef struct {
+    void *vt;
+    int pad4;
+    Sub2 s2;
+    char pad[0x58 - 0x10];
+    Sub s;
+} Obj;
+
+static void Sub_init(Sub *s)
 {
-  fn_82240DB8(param_1,1);
-  *(unsigned char *)(param_1 + 0x16) = 0;
-  param_1[0x17] = 0;
-  param_1[0x18] = 0xffffffff;
-  param_1[0x19] = 0x20;
-  param_1[2] = 4;
-  param_1[3] = 0;
-  *param_1 = &lbl_82197534;
-  return param_1;
+    s->b = 0;
+    s->v5c = 0;
+    s->v60 = -1;
+    s->v64 = 0x20;
 }
 
+static void Sub2_init(Sub2 *s)
+{
+    s->a8 = 4;
+    s->ac = 0;
+}
+
+Obj *fn_8223B930(Obj *p)
+{
+    fn_82240DB8(p, 1);
+    Sub_init(&p->s);
+    Sub2_init(&p->s2);
+    *(void **)p = &lbl_82197534;
+    return p;
+}

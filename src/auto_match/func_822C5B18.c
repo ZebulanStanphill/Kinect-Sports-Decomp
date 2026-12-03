@@ -1,20 +1,26 @@
-int fn_822C5B18(int param_1,int param_2)
+typedef struct Impl_822C5B18 Impl_822C5B18;
 
+typedef struct {
+    Impl_822C5B18 *(*copy)(Impl_822C5B18 *self, void *where);
+} ImplVt_822C5B18;
+
+struct Impl_822C5B18 {
+    ImplVt_822C5B18 *vt;
+};
+
+typedef struct {
+    int space[4];
+    Impl_822C5B18 *impl;
+} Func_822C5B18;
+
+Func_822C5B18 *fn_822C5B18(Func_822C5B18 *self, Func_822C5B18 *other)
 {
-  unsigned int uVar1;
-  int iVar2;
-  
-  if (*(int *)(param_2 + 0x10) == 0) {
-    *(unsigned int *)(param_1 + 0x10) = 0;
-  }
-  else {
-    iVar2 = param_1;
-    if (*(int *)(param_2 + 0x10) != param_2) {
-      iVar2 = 0;
+    if (other->impl == 0) {
+        self->impl = 0;
+    } else if ((void *)other->impl == (void *)other) {
+        self->impl = other->impl->vt->copy(other->impl, self);
+    } else {
+        self->impl = other->impl->vt->copy(other->impl, 0);
     }
-    uVar1 = (**(int (***)())**(unsigned int **)(param_2 + 0x10))(*(unsigned int **)(param_2 + 0x10),iVar2);
-    *(unsigned int *)(param_1 + 0x10) = uVar1;
-  }
-  return param_1;
+    return self;
 }
-

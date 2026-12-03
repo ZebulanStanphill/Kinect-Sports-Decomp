@@ -1,23 +1,29 @@
-extern int fn_83008328();
+typedef struct Obj_83035338 {
+    void *vt;
+    char pad[0xc];
+    int f10, f14, f18, f1c, f20, f24;
+    float f28;
+} Obj_83035338;
+
+extern void fn_83008328(Obj_83035338 *);
 extern unsigned int lbl_8217D1E0;
-extern unsigned int lbl_821AAD20;
 
-
-unsigned int * fn_83035338(unsigned int *param_1)
-
+Obj_83035338 *fn_83035338(Obj_83035338 *o)
 {
-  unsigned int uVar1;
-  
-  fn_83008328();
-  *param_1 = &lbl_8217D1E0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  uVar1 = lbl_821AAD20;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[10] = uVar1;
-  param_1[8] = 0;
-  param_1[9] = 0;
-  return param_1;
+    fn_83008328(o);
+    o->vt = &lbl_8217D1E0;
+    {
+        int *pF10 = &o->f10;
+        *pF10 = 0;
+    }
+    o->f14 = 0;
+    o->f18 = 0;
+    {
+        int *pF1c = &o->f1c;
+        *pF1c = 0;
+    }
+    o->f28 = 0.0f;
+    o->f20 = 0;
+    o->f24 = 0;
+    return o;
 }
-

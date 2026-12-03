@@ -1,28 +1,27 @@
-extern unsigned int *auStack_30;
-extern int fn_8267BE38();
-extern int fn_8267BED0();
+typedef struct {
+    void *data;
+    unsigned len;
+    unsigned cap;
+} Vec_82788F20;
 
+extern void fn_8267BE38(void *);
+extern void *fn_8267BED0(Vec_82788F20 *, unsigned, unsigned *);
 
-void fn_82788F20(unsigned int *param_1,unsigned __int64 param_2,__int64 param_3)
-
+void fn_82788F20(Vec_82788F20 *v, unsigned n, unsigned m)
 {
-  unsigned int uVar1;
-  unsigned int auStack_30;
-  
-  if ((unsigned __int64)(unsigned int)param_1[2] < (param_2 & 0xffffffff)) {
-    fn_8267BE38(*param_1);
-    param_2 = param_2 + param_3;
-    param_1[2] = (int)param_2;
-    if (param_2 == 0) {
-      uVar1 = 0;
+    unsigned tag;
+    void *p;
+    unsigned b;
+    if (n > v->cap) {
+        fn_8267BE38(v->data);
+        v->cap = n + m;
+        if (v->cap != 0) {
+            b = v->cap * 4;
+            tag = 2;
+            p = fn_8267BED0(v, b, &tag);
+        } else
+            p = 0;
+        v->data = p;
     }
-    else {
-      auStack_30 = 2;
-      uVar1 = fn_8267BED0(param_1,(param_2 & 0x3fffffff) << 2,&auStack_30);
-    }
-    *param_1 = uVar1;
-  }
-  param_1[1] = 0;
-  return;
+    v->len = 0;
 }
-
