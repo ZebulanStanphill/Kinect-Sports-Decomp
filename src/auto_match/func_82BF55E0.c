@@ -1,54 +1,47 @@
-typedef unsigned char bool;
-#define false 0
-extern int fn_82BA02A8();
-extern int fn_82BE5B80();
-extern int fn_82BE5C30();
-extern int fn_82BE5CC0();
-extern int fn_82BE5F40();
-extern int fn_82BE68A0();
-extern int fn_82BE68F0();
+typedef struct Reader_82BF55E0 {
+    char pad0[0x20];
+    unsigned int pos; /* 0x20 */
+    char pad24[0xc];
+    int name; /* 0x30 */
+} Reader_82BF55E0;
 
+extern int fn_82BE68A0(Reader_82BF55E0 *self);
+extern unsigned char fn_82BE5C30(Reader_82BF55E0 *self);
+extern unsigned int fn_82BE5CC0(Reader_82BF55E0 *self);
+extern int fn_82BE5F40(Reader_82BF55E0 *self, unsigned char tag);
+extern void fn_82BE68F0(Reader_82BF55E0 *self);
+/* An empty logging stub; the call still passes its arguments. */
+extern void fn_82BA02A8();
+extern int fn_82BE5B80(Reader_82BF55E0 *self);
 
-bool fn_82BF55E0(int param_1)
-
+unsigned char fn_82BF55E0(Reader_82BF55E0 *self)
 {
-  int iVar3;
-  char cVar6;
-  unsigned int uVar4;
-  unsigned __int64 uVar1;
-  int iVar5;
-  __int64 lVar2;
-  char cVar8;
-  unsigned int uVar7;
-  
-  cVar8 = '\0';
-  *(unsigned int *)(param_1 + 0x20) = 0;
-  iVar3 = fn_82BE68A0();
-  if ((iVar3 != 0) && (cVar6 = fn_82BE5C30(param_1), cVar6 == -0x2c)) {
-    uVar4 = fn_82BE5CC0(param_1);
-    iVar3 = *(int *)(param_1 + 0x20);
-    uVar7 = 0;
-    while (uVar7 < uVar4) {
-      uVar1 = fn_82BE5C30(param_1);
-      if ((uVar1 & 0xff) == 0x1e) {
-        fn_82BE68F0(param_1,uVar1);
-        fn_82BA02A8(param_1,*(unsigned int *)(param_1 + 0x30),0x14);
-        uVar4 = uVar4 - 0x16;
-        cVar8 = cVar8 + '\x01';
-      }
-      else {
-        iVar5 = fn_82BE5F40();
-        if (iVar5 == 0) {
-          return false;
-        }
-      }
-      uVar7 = *(int *)(param_1 + 0x20) - iVar3;
-    }
-    if (cVar8 == '\x01') {
-      lVar2 = fn_82BE5B80(param_1);
-      return lVar2 != 0;
-    }
-  }
-  return false;
-}
+    unsigned char found;
+    unsigned int length;
+    unsigned int start;
+    unsigned char tag;
 
+    found = 0;
+    self->pos = 0;
+    if (fn_82BE68A0(self) != 0 && fn_82BE5C30(self) == 0xd4) {
+        length = fn_82BE5CC0(self);
+        start = self->pos;
+        while (self->pos - start < length) {
+            tag = fn_82BE5C30(self);
+            if (tag != 0x1e) {
+                if (fn_82BE5F40(self, tag) == 0) {
+                    return 0;
+                }
+            } else {
+                fn_82BE68F0(self);
+                fn_82BA02A8(self, self->name, 0x14);
+                length -= 0x16;
+                found++;
+            }
+        }
+        if (found == 1) {
+            return fn_82BE5B80(self) != 0;
+        }
+    }
+    return 0;
+}

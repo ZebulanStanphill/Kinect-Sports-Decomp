@@ -1,17 +1,13 @@
-extern int fn_826A2A40();
+extern void fn_826A2A40(char *p);
 
-
-void fn_826A4B58(__int64 param_1,__int64 param_2)
-
+void fn_826A4B58(char *base, unsigned n)
 {
-  param_1 = param_2 * 0x1c + param_1;
-  if ((int)param_2 != 0) {
-    do {
-      param_1 = param_1 + -0x1c;
-      fn_826A2A40(param_1);
-      param_2 = param_2 + -1;
-    } while (param_2 != 0);
-  }
-  return;
+    char *p = base + n * 28 - 28;
+    if (n != 0) {
+        unsigned count = n;
+        do {
+            fn_826A2A40(p);
+            p -= 28;
+        } while (--count != 0);
+    }
 }
-

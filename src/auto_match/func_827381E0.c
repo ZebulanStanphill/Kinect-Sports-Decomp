@@ -1,21 +1,16 @@
-extern int fn_8267C498();
+extern void fn_8267C498(void *);
 
-
-void fn_827381E0(int param_1,__int64 param_2)
-
+void fn_827381E0(void **a, unsigned n)
 {
-  int *piVar1;
-  
-  piVar1 = (int *)((int)param_2 * 8 + param_1);
-  if ((int)param_2 != 0) {
-    do {
-      piVar1 = piVar1 + -2;
-      if (*piVar1 != 0) {
-        fn_8267C498();
-      }
-      param_2 = param_2 + -1;
-    } while (param_2 != 0);
-  }
-  return;
+    void **p = a + n * 2 - 2;
+    int i;
+    if (n != 0) {
+        i = n;
+        do {
+            if (*p != 0)
+                fn_8267C498(*p);
+            i--;
+            p -= 2;
+        } while (i != 0);
+    }
 }
-

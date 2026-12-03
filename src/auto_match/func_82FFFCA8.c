@@ -1,13 +1,17 @@
-extern int fn_830049F8();
+typedef struct Obj Obj;
 
+typedef struct {
+    void *s[77];
+    int (*get)(Obj *o);
+} Vt;
 
-void fn_82FFFCA8(unsigned __int64 param_1,int *param_2)
+struct Obj {
+    Vt *vt;
+};
 
+extern void fn_830049F8(Obj *o, int id, float f, int a, int b, int c);
+
+void fn_82FFFCA8(Obj *o, int id, int a, float f, int b, int c)
 {
-  unsigned __int64 uVar1;
-  
-  uVar1 = (**(int (***)())(*param_2 + 0x134))();
-  fn_830049F8(param_1,param_2,uVar1);
-  return;
+    fn_830049F8(o, o->vt->get(o), f, a, b, c);
 }
-

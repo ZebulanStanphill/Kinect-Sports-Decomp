@@ -1,19 +1,13 @@
-extern int fn_82711F20();
+extern void fn_82711F20(char *p, int flags);
 
-
-void fn_826D85F0(__int64 param_1,unsigned __int64 param_2)
-
+void fn_826D85F0(char *base, unsigned n)
 {
-  unsigned __int64 uVar1;
-  
-  param_1 = param_2 * 0xc + param_1;
-  uVar1 = param_2 & 0xffffffff;
-  while (uVar1 != 0) {
-    param_1 = param_1 + -0xc;
-    fn_82711F20(param_1,0);
-    param_2 = param_2 - 1;
-    uVar1 = param_2;
-  }
-  return;
+    char *p = base + n * 12 - 12;
+    if (n != 0) {
+        unsigned count = n;
+        do {
+            fn_82711F20(p, 0);
+            p -= 12;
+        } while (--count != 0);
+    }
 }
-
