@@ -1,66 +1,66 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern int fn_8265CA20();
-extern int fn_828E9D28();
-extern int fn_828E9D90();
-extern int fn_828E9DA8();
-extern int fn_828E9FF8();
-extern unsigned int iStack_38;
-extern unsigned int lbl_82024D28;
-extern unsigned int lbl_82024D64;
-extern unsigned int uStack_30;
-extern unsigned int uStack_34;
-extern unsigned int uStack_3c;
+typedef struct Obj_828B0ED0 {
+    struct Vt_828B0ED0 *vt;
+} Obj_828B0ED0;
 
+typedef struct Vt_828B0ED0 {
+    char pad[0x38];
+    void (*f38)(Obj_828B0ED0 *, unsigned char *, unsigned);
+    void (*f3c)(Obj_828B0ED0 *, unsigned char *);
+    void (*f40)(Obj_828B0ED0 *, unsigned char *);
+} Vt_828B0ED0;
 
-unsigned __int64 fn_828B0ED0(int *param_1,int param_2,int param_3)
+typedef struct W_828B0ED0 {
+    int h[4];
+    unsigned char *p;
+    int n;
+    void *heap;
+    int a;
+    int b;
+} W_828B0ED0;
 
+extern unsigned lbl_82024D64[];
+extern unsigned lbl_82024D28[];
+extern void fn_828E9D28(W_828B0ED0 *, unsigned char *, int);
+extern int fn_828E9DA8(W_828B0ED0 *);
+extern int fn_828E9D90(W_828B0ED0 *);
+extern int fn_828E9FF8(W_828B0ED0 *, int);
+extern void fn_8265CA20(void *);
+
+int fn_828B0ED0(Obj_828B0ED0 *o, int idx, unsigned flag)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned char auStack_60 [16];
-  unsigned char auStack_50 [16];
-  unsigned char *puStack_40;
-  unsigned int uStack_3c;
-  int iStack_38;
-  unsigned int uStack_34;
-  unsigned int uStack_30;
-  
-  uVar1 = *(unsigned int *)(&lbl_82024D64 + param_2 * 4);
-  if (param_3 == 0) {
-    (**(int (***)())(*param_1 + 0x40))(param_1,auStack_60);
-  }
-  else {
-    (**(int (***)())(*param_1 + 0x38))();
-  }
-  uVar5 = 0;
-  puStack_40 = auStack_60 + (uVar1 >> 3);
-  iStack_38 = 0;
-  uStack_34 = 0;
-  uStack_30 = 0;
-  uStack_3c = 1;
-  fn_828E9D28(auStack_50,puStack_40,1);
-  if ((uVar1 & 7) != 0) {
-    iVar2 = fn_828E9DA8(auStack_50);
-    iVar3 = fn_828E9D90(auStack_50);
-    if ((int)(uVar1 & 7) <= iVar2 - iVar3) {
-      fn_828E9FF8(auStack_50,uVar1 & 7);
+    unsigned char arr[16];
+    W_828B0ED0 w;
+    unsigned v = lbl_82024D64[idx];
+    unsigned off = v >> 3;
+    unsigned rem = v & 7;
+    int res;
+    unsigned k;
+    if (flag != 0)
+        o->vt->f38(o, arr, flag);
+    else
+        o->vt->f40(o, arr);
+    w.p = arr + off;
+    w.heap = 0;
+    w.a = 0;
+    w.b = 0;
+    w.n = 1;
+    fn_828E9D28(&w, w.p, 1);
+    if (rem != 0) {
+        int avail = fn_828E9DA8(&w);
+        if ((int)rem <= avail - fn_828E9D90(&w))
+            fn_828E9FF8(&w, rem);
     }
-  }
-  iVar2 = *(int *)(&lbl_82024D28 + param_2 * 4);
-  if (iVar2 != 0) {
-    iVar3 = fn_828E9DA8(auStack_50);
-    iVar4 = fn_828E9D90(auStack_50);
-    if (iVar2 <= iVar3 - iVar4) {
-      uVar5 = fn_828E9FF8(auStack_50,iVar2);
+    k = lbl_82024D28[idx];
+    if (k != 0) {
+        int avail = fn_828E9DA8(&w);
+        if ((int)k <= avail - fn_828E9D90(&w))
+            res = fn_828E9FF8(&w, k);
+        else
+            res = 0;
+    } else {
+        res = 0;
     }
-  }
-  if (iStack_38 != 0) {
-    fn_8265CA20();
-  }
-  return uVar5;
+    if (w.heap != 0)
+        fn_8265CA20(w.heap);
+    return res;
 }
-
