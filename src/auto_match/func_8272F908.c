@@ -1,23 +1,12 @@
-extern int fn_8272DED0();
+extern int fn_8272DED0(void *a, void *b, unsigned n);
 
-
-void fn_8272F908(int param_1,unsigned __int64 param_2)
-
+void fn_8272F908(int *p, unsigned n)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  
-  uVar1 = *(unsigned int *)(param_1 + 4);
-  fn_8272DED0(param_1,param_1,param_2);
-  if ((unsigned __int64)uVar1 < (param_2 & 0xffffffff)) {
-    param_2 = param_2 - uVar1;
-    uVar2 = 0;
-    if (param_2 != 0) {
-      do {
-        uVar2 = uVar2 + 1;
-      } while ((uVar2 & 0xffffffff) < (param_2 & 0xffffffff));
+    unsigned cur = p[1];
+    unsigned i;
+    fn_8272DED0(p, p, n);
+    if (n > cur) {
+        for (i = 0; i < n - cur; i++)
+            ;
     }
-  }
-  return;
 }
-

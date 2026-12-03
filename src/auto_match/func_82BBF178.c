@@ -1,85 +1,41 @@
-extern int fn_82BBE320();
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_8200D8DC;
-extern unsigned int lbl_820288C8;
-extern unsigned int lbl_820288E0;
-extern unsigned int lbl_82054184;
+#include <string.h>
 
+typedef struct Color_82BBF178 {
+    float r, g, b, a;
+} Color_82BBF178;
 
-unsigned int fn_82BBF178(unsigned __int64 param_1,float *param_2,unsigned __int64 param_3)
+extern int fn_82BBE320(void *, const Color_82BBF178 *, int, int);
 
+/* Dithers the alpha channel of a 4x4 block with Floyd-Steinberg error diffusion before encoding it. */
+int fn_82BBF178(void *dst, const Color_82BBF178 *src, int dither)
 {
-  int iVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  unsigned int uVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  unsigned int uVar11;
-  float *pfVar12;
-  __int64 *plVar13;
-  float *pfVar14;
-  float *pfVar15;
-  __int64 lVar16;
-  __int64 lStack_168;
-  float afStack_15c [15];
-  float afStack_120 [60];
-  
-  if ((int)param_3 != 0) {
-    plVar13 = &lStack_168;
-    lVar16 = 8;
-    do {
-      plVar13 = plVar13 + 1;
-      *plVar13 = 0;
-      fVar10 = lbl_82054184;
-      fVar9 = lbl_820288E0;
-      fVar8 = lbl_820288C8;
-      fVar7 = lbl_8200D8DC;
-      fVar6 = lbl_82002C5C;
-      lVar16 = lVar16 + -1;
-    } while (lVar16 != 0);
-    pfVar15 = param_2 + 3;
-    lVar16 = 0x10;
-    uVar11 = 0;
-    pfVar14 = afStack_15c;
-    pfVar12 = afStack_120 + 1;
-    do {
-      fVar2 = *pfVar15;
-      uVar5 = uVar11 & 3;
-      fVar3 = pfVar14[-1];
-      pfVar12[-1] = pfVar15[-3];
-      fVar4 = pfVar15[-1];
-      *pfVar12 = pfVar15[-2];
-      pfVar12[1] = fVar4;
-      iVar1 = (int)(fVar3 + fVar2 + fVar6);
-      lStack_168 = (__int64)iVar1;
-      *(float *)(((int)afStack_120 - (int)param_2) + (int)pfVar15) = (float)(__int64)iVar1;
-      fVar2 = (fVar3 + fVar2) - (float)(__int64)iVar1;
-      if (uVar5 != 3) {
-        *pfVar14 = fVar2 * fVar10 + *pfVar14;
-      }
-      if (uVar11 < 0xc) {
-        if (uVar5 != 0) {
-          pfVar14[2] = fVar2 * fVar8 + pfVar14[2];
+    Color_82BBF178 block[16];
+    float error[16];
+    int hr;
+    if (dither != 0) {
+        unsigned int i;
+        memset(error, 0, sizeof(error));
+        for (i = 0; i < 16; i++) {
+            float alpha;
+            float diff;
+            block[i].r = src[i].r;
+            block[i].g = src[i].g;
+            alpha = error[i] + src[i].a;
+            block[i].b = src[i].b;
+            block[i].a = (float)(int)(alpha + 0.5f);
+            diff = alpha - block[i].a;
+            if ((i & 3) != 3)
+                error[i + 1] += diff * (7.0f / 16.0f);
+            if (i < 12) {
+                if ((i & 3) != 0)
+                    error[i + 3] += diff * (3.0f / 16.0f);
+                error[i + 4] += diff * (5.0f / 16.0f);
+                if ((i & 3) != 3)
+                    error[i + 5] += diff * (1.0f / 16.0f);
+            }
         }
-        pfVar14[3] = fVar2 * fVar9 + pfVar14[3];
-        if (uVar5 != 3) {
-          pfVar14[4] = fVar2 * fVar7 + pfVar14[4];
-        }
-      }
-      uVar11 = uVar11 + 1;
-      pfVar12 = pfVar12 + 4;
-      pfVar15 = pfVar15 + 4;
-      pfVar14 = pfVar14 + 1;
-      lVar16 = lVar16 + -1;
-    } while (lVar16 != 0);
-    param_2 = afStack_120;
-  }
-  uVar11 = fn_82BBE320(param_1,param_2,1,param_3);
-  return (int)uVar11 >> 0x1f & uVar11;
+        src = block;
+    }
+    hr = fn_82BBE320(dst, src, 1, dither);
+    return hr < 0 ? hr : 0;
 }
-

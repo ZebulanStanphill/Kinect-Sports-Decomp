@@ -1,91 +1,70 @@
-typedef unsigned char bool;
-extern int fn_826A8E58();
-extern int fn_827741E8();
-extern int fn_8278C110();
-extern int fn_8278C980();
-extern int fn_8278DB90();
-extern unsigned int iStack_3c;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
+typedef struct {
+    unsigned count;
+} Table_8278E4C0;
 
+typedef struct {
+    int *entries;
+    int index;
+} Iter_8278E4C0;
 
-bool fn_8278E4C0(int param_1,char param_2)
+typedef struct {
+    unsigned lo, hi;
+} End_8278E4C0;
 
+typedef struct {
+    char pad[0x8];
+    Table_8278E4C0 *table;
+    unsigned fc;
+    unsigned limit;
+} Set_8278E4C0;
+
+extern void fn_8278C110(Iter_8278E4C0 *, Table_8278E4C0 **);
+extern unsigned char fn_826A8E58(Iter_8278E4C0 *, End_8278E4C0 *);
+extern void fn_8278C980(Iter_8278E4C0 *);
+extern void fn_827741E8(Iter_8278E4C0 *);
+extern void fn_8278DB90(Table_8278E4C0 **, Table_8278E4C0 **, unsigned);
+
+int fn_8278E4C0(Set_8278E4C0 *self, unsigned char noShrink)
 {
-  unsigned int *puVar1;
-  char cVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  int *piVar7;
-  int *piStack_40;
-  int iStack_3c;
-  struct { unsigned int first; unsigned int second; } stack_pair_38;
-
-  
-  piVar7 = (int *)(param_1 + 8);
-  iVar6 = 0;
-  if (*(int **)(param_1 + 8) != (int *)0x0) {
-    iVar6 = **(int **)(param_1 + 8);
-  }
-  fn_8278C110(&piStack_40,piVar7);
-  stack_pair_38.first = 0;
-  stack_pair_38.second = 0;
-  cVar2 = fn_826A8E58(&piStack_40,&stack_pair_38.first);
-  if (cVar2 == '\0') {
-    stack_pair_38.first = 0;
-    stack_pair_38.second = 0;
-    do {
-      if (*(int *)(*(int *)(iStack_3c * 0xc + *piStack_40 + 0x10) + 4) == 1) {
-        fn_8278C980(&piStack_40);
-      }
-      fn_827741E8(&piStack_40);
-      cVar2 = fn_826A8E58(&piStack_40,&stack_pair_38.first);
-    } while (cVar2 == '\0');
-  }
-  if (param_2 == '\0') {
-    puVar1 = (unsigned int *)*piVar7;
-    uVar3 = 0;
-    if (puVar1 != (unsigned int *)0x0) {
-      uVar3 = (unsigned __int64)*puVar1;
+    Table_8278E4C0 **table = &self->table;
+    unsigned before;
+    unsigned n, m;
+    Iter_8278E4C0 it;
+    End_8278E4C0 end;
+    before = self->table == 0 ? 0 : self->table->count;
+    fn_8278C110(&it, table);
+    end.lo = 0;
+    end.hi = 0;
+    if (!fn_826A8E58(&it, &end)) {
+        end.lo = 0;
+        end.hi = 0;
+        do {
+            int *e = *(int **)(it.index * 12 + *it.entries + 0x10);
+            if (e[1] == 1)
+                fn_8278C980(&it);
+            fn_827741E8(&it);
+        } while (!fn_826A8E58(&it, &end));
     }
-    if (puVar1 == (unsigned int *)0x0) {
-      uVar4 = 0;
+    if (!noShrink) {
+        n = 0;
+        if (*table != 0)
+            n = (*table)->count;
+        n = n * 5 >> 2;
+        m = *table == 0 ? 0 : (*table)->count;
+        if (n > m)
+            fn_8278DB90(table, table, n);
     }
-    else {
-      uVar4 = *puVar1;
+    n = 0;
+    if (*table != 0)
+        n = (*table)->count;
+    if (n >= self->limit) {
+        m = *table == 0 ? 0 : (*table)->count;
+        self->limit = m + 10;
+        m = *table == 0 ? 0 : (*table)->count;
+        return m - before != 0;
     }
-    if ((unsigned __int64)uVar4 < (uVar3 * 5 & 0xffffffff) >> 2) {
-      fn_8278DB90(piVar7,piVar7);
-    }
-  }
-  puVar1 = (unsigned int *)*piVar7;
-  uVar4 = 0;
-  if (puVar1 != (unsigned int *)0x0) {
-    uVar4 = *puVar1;
-  }
-  if (uVar4 < *(unsigned int *)(param_1 + 0x10)) {
-    if ((puVar1 != (unsigned int *)0x0) && (100 < *puVar1)) goto LAB_8278e60c;
-    iVar5 = 100;
-  }
-  else {
-    if (puVar1 == (unsigned int *)0x0) {
-      uVar4 = 0;
-    }
-    else {
-      uVar4 = *puVar1;
-    }
-    iVar5 = uVar4 + 10;
-  }
-  *(int *)(param_1 + 0x10) = iVar5;
-LAB_8278e60c:
-  if ((int *)*piVar7 == (int *)0x0) {
-    iVar5 = 0;
-  }
-  else {
-    iVar5 = *(int *)*piVar7;
-  }
-  return iVar5 != iVar6;
+    if (*table == 0 || (*table)->count <= 100)
+        self->limit = 100;
+    m = *table == 0 ? 0 : (*table)->count;
+    return m - before != 0;
 }
-

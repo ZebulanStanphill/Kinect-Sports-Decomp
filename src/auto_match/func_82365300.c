@@ -1,53 +1,74 @@
-extern int fn_82356F98();
-extern int fn_8223AAC0();
-extern int fn_82356F98();
+typedef struct SharedPtr_82365300 {
+    int px;
+    void *rep;
+} SharedPtr_82365300;
 
+typedef struct State_82365300 {
+    char pad[0x40];
+    unsigned int kind;
+} State_82365300;
 
-int * fn_82365300(int *param_1,int param_2)
+typedef struct Owner_82365300 {
+    char pad[0xa0];
+    int state;
+    char padA4[0x7d8 - 0xa4];
+    SharedPtr_82365300 target;
+} Owner_82365300;
 
+extern void fn_82356F98(SharedPtr_82365300 *);
+extern unsigned char fn_8223AAC0(void *);
+extern void fn_822315A0(void *);
+
+static __forceinline void SwapPtr(void **a, void **b)
 {
-  int iVar1;
-  char cVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int aiStack_50 [4];
+    void *t = *a;
+    *a = *b;
+    *b = t;
+}
 
-  iVar5 = *(int *)(param_2 + 0x7d8);
-  if (iVar5 == 0) {
-LAB_823653cc:
-    fn_82356F98(param_1);
-  }
-  else {
-    iVar1 = *(int *)(param_2 + 0xa0);
-    if (iVar1 != 0) {
-      if ((*(int *)(iVar1 + 0x40) == 1) || ((iVar1 != 0 && (*(int *)(iVar1 + 0x40) == 2))))
-      goto LAB_823653cc;
+static __forceinline void SwapInt(int *a, int *b)
+{
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+static __forceinline void Swap(SharedPtr_82365300 *a, SharedPtr_82365300 *b)
+{
+    SwapPtr(&a->rep, &b->rep);
+    SwapInt(&a->px, &b->px);
+}
+
+SharedPtr_82365300 *fn_82365300(SharedPtr_82365300 *result, Owner_82365300 *owner)
+{
+    SharedPtr_82365300 *target = &owner->target;
+    int px = target->px;
+    if (px != 0 && (owner->state == 0 || ((State_82365300 *)owner->state)->kind != 1) &&
+        (owner->state == 0 || ((State_82365300 *)owner->state)->kind != 2)) {
+        SharedPtr_82365300 locked;
+        void *rep = target->rep;
+        locked.px = 0;
+        locked.rep = 0;
+        if (rep != 0 && fn_8223AAC0(rep)) {
+            locked.rep = rep;
+            locked.px = px;
+        }
+        {
+            SharedPtr_82365300 empty;
+            empty.px = 0;
+            empty.rep = 0;
+            Swap(&empty, target);
+            if (empty.rep != 0)
+                fn_822315A0(empty.rep);
+        }
+        result->px = 0;
+        result->rep = 0;
+        if (result != &locked)
+            Swap(result, &locked);
+        if (locked.rep != 0)
+            fn_822315A0(locked.rep);
+        return result;
     }
-    iVar1 = *(int *)(param_2 + 0x7dc);
-    iVar3 = 0;
-    iVar4 = 0;
-    if ((iVar1 != 0) && (cVar2 = fn_8223AAC0(iVar1), cVar2 != '\0')) {
-      iVar3 = iVar5;
-      iVar4 = iVar1;
-    }
-    iVar5 = *(int *)(param_2 + 0x7dc);
-    *(unsigned int *)(param_2 + 0x7dc) = 0;
-    *(unsigned int *)(param_2 + 0x7d8) = 0;
-    if (iVar5 != 0) {
-      fn_82356F98();
-    }
-    *param_1 = 0;
-    param_1[1] = 0;
-    iVar5 = iVar4;
-    if (param_1 != aiStack_50) {
-      iVar5 = 0;
-      param_1[1] = iVar4;
-      *param_1 = iVar3;
-    }
-    if (iVar5 != 0) {
-      fn_82356F98(iVar5);
-    }
-  }
-  return param_1;
+    fn_82356F98(result);
+    return result;
 }

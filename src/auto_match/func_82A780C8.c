@@ -1,33 +1,44 @@
-extern int fn_82A4F4E0();
+typedef struct Node_82A780C8 {
+    struct Node_82A780C8 *next;
+} Node_82A780C8;
 
+typedef struct Link_82A780C8 {
+    struct Link_82A780C8 *f0;
+    struct Link_82A780C8 *f4;
+} Link_82A780C8;
 
-void fn_82A780C8(int *param_1)
+typedef struct Obj_82A780C8 {
+    Link_82A780C8 *f0;
+    Node_82A780C8 *f4;
+    char inl[0x10];
+    char pad_82A780C8[0xc];
+    Link_82A780C8 *head;
+    int f1c;
+    int f20;
+} Obj_82A780C8;
 
+extern void fn_82A4F4E0(void *p);
+
+void fn_82A780C8(Obj_82A780C8 *o)
 {
-  int iVar1;
-  int *piVar2;
-  int iVar3;
-  
-  while (param_1[9] != 0) {
-    iVar3 = param_1[9];
-    iVar1 = *(int *)(iVar3 + 4);
-    *(int *)(iVar3 + 4) = *param_1;
-    *param_1 = iVar3;
-    param_1[9] = iVar1;
-  }
-  param_1[0xb] = 0;
-  param_1[10] = 0;
-  if (param_1[1] != 0) {
-    do {
-      piVar2 = (int *)param_1[1];
-      iVar3 = *piVar2;
-      if ((piVar2 != param_1 + 2) && (piVar2 != (int *)0x0)) {
-        fn_82A4F4E0();
-        param_1[1] = 0;
-      }
-      param_1[1] = iVar3;
-    } while (iVar3 != 0);
-  }
-  return;
+    Node_82A780C8 *n;
+    Node_82A780C8 *next;
+    while (o->head != 0) {
+        Link_82A780C8 *l = o->head;
+        Link_82A780C8 *t = l->f4;
+        l->f4 = o->f0;
+        o->f0 = l;
+        o->head = t;
+    }
+    o->f20 = 0;
+    o->f1c = 0;
+    while (o->f4 != 0) {
+        n = o->f4;
+        next = n->next;
+        if (n != (Node_82A780C8 *)o->inl && o->f4 != 0) {
+            fn_82A4F4E0(n);
+            o->f4 = 0;
+        }
+        o->f4 = next;
+    }
 }
-

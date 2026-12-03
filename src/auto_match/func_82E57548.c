@@ -1,40 +1,34 @@
-extern unsigned int *auStack_30;
-extern int fn_82E50BE8();
-extern int fn_82E57480();
+typedef struct Object_82E57548 {
+    struct Vtable_82E57548 *vt;
+} Object_82E57548;
 
+typedef struct Vtable_82E57548 {
+    int (*QueryInterface)(Object_82E57548 *, void *, void **);
+    int pad[7];
+    void (*Delete)(Object_82E57548 *, int);
+} Vtable_82E57548;
 
-unsigned __int64 fn_82E57548(unsigned __int64 param_1,unsigned int *param_2)
+extern void *fn_82E50BE8(int, int, int, int, int);
+extern Object_82E57548 *fn_82E57480(void *, int, int *);
+extern char lbl_8215468C[];
 
+int fn_82E57548(int arg, void **out)
 {
-  unsigned __int64 uVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  unsigned int auStack_30;
-  
-  uVar3 = 0;
-  auStack_30 = 0;
-  if (param_2 == (unsigned int *)0x0) {
-    uVar3 = 0xffffffff80070057;
-  }
-  else {
-    *param_2 = 0;
-    uVar1 = fn_82E50BE8(0xb0,0,0,0,0);
-    if ((uVar1 & 0xffffffff) == 0) {
-      piVar2 = (int *)0x0;
+    int hr = 0;
+    void *mem;
+    Object_82E57548 *obj;
+    if (out == 0)
+        return 0x80070057;
+    *out = 0;
+    mem = fn_82E50BE8(0xb0, 0, 0, 0, 0);
+    if (mem != 0)
+        obj = fn_82E57480(mem, arg, &hr);
+    else
+        obj = 0;
+    if (obj == 0) {
+        hr = 0x8007000e;
+    } else if (hr < 0 || (hr = obj->vt->QueryInterface(obj, lbl_8215468C, out)) < 0) {
+        obj->vt->Delete(obj, 1);
     }
-    else {
-      piVar2 = (int *)fn_82E57480(uVar1,param_1,&auStack_30);
-      uVar3 = (unsigned __int64)auStack_30;
-    }
-    if (piVar2 == (int *)0x0) {
-      uVar3 = 0xffffffff8007000e;
-    }
-    else if (((int)uVar3 < 0) ||
-            (uVar3 = (**(int (***)())*piVar2)(piVar2,0xffffffff8215468c,param_2), (__int64)uVar3 < 0))
-    {
-      (**(int (***)())(*piVar2 + 0x20))(piVar2,1);
-    }
-  }
-  return uVar3;
+    return hr;
 }
-

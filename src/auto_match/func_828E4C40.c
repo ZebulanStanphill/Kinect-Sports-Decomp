@@ -1,61 +1,88 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_30;
-extern int fn_8289F270();
-extern int fn_828E4B88();
+struct Item_828E4C40;
 
+typedef struct {
+    char pad[8];
+    void (*Begin)(struct Item_828E4C40 *);
+    void (*End)(struct Item_828E4C40 *);
+} ItemVt_828E4C40;
 
-void fn_828E4C40(int *param_1)
+typedef struct {
+    int pad;
+    int ready;
+} Child_828E4C40;
 
+typedef struct Item_828E4C40 {
+    ItemVt_828E4C40 *vt;
+    unsigned char needsChild;
+    char pad[7];
+    Child_828E4C40 *child;
+} Item_828E4C40;
+
+typedef struct Node_828E4C40 {
+    struct Node_828E4C40 *next;
+    int pad;
+    Item_828E4C40 *item;
+} Node_828E4C40;
+
+typedef struct {
+    char pad[0x58];
+    unsigned pending;
+} Queue_828E4C40;
+
+typedef struct {
+    int pad0;
+    Queue_828E4C40 queue;
+    char pad1[8];
+    int withChild;
+    int withoutChild;
+} Owner_828E4C40;
+
+typedef struct {
+    Node_828E4C40 *cur;
+    Node_828E4C40 *end;
+    Owner_828E4C40 *owner;
+    Node_828E4C40 *stop;
+} Runner_828E4C40;
+
+extern void fn_8289F270(Queue_828E4C40 *, unsigned, char *);
+extern void fn_828E4B88(Item_828E4C40 *, Queue_828E4C40 *);
+
+void fn_828E4C40(Runner_828E4C40 *r)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  bool bVar4;
-  unsigned char auStack_30 [1];
-  
-  if (*param_1 != param_1[3]) {
-    if (*param_1 != param_1[1]) {
-      do {
-        piVar1 = *(int **)(*param_1 + 8);
-        (**(int (***)())(*piVar1 + 8))(piVar1);
-        iVar2 = param_1[2];
-        iVar3 = *(int *)(iVar2 + 0x5c);
-        if (iVar3 != 0) {
-          fn_8289F270(iVar2 + 4,iVar3,auStack_30);
-          *(int *)(iVar2 + 0x5c) = *(int *)(iVar2 + 0x5c) - iVar3;
+    Item_828E4C40 *item;
+    unsigned pending;
+    unsigned char ok;
+    Queue_828E4C40 *q;
+    char scratch;
+    if (r->cur != r->stop) {
+        while (r->cur != r->end) {
+            item = r->cur->item;
+            item->vt->Begin(item);
+            q = &r->owner->queue;
+            pending = q->pending;
+            if (pending != 0) {
+                fn_8289F270(q, pending, &scratch);
+                q->pending = q->pending - pending;
+            }
+            fn_828E4B88(r->cur->item, &r->owner->queue);
+            if (r->cur->item->needsChild != 0)
+                r->owner->withChild = r->owner->withChild + 1;
+            else
+                r->owner->withoutChild = r->owner->withoutChild + 1;
+            if (r->cur->item->needsChild == 0 ||
+                (r->cur->item->child != 0 && r->cur->item->child->ready != 0))
+                ok = 1;
+            else
+                ok = 0;
+            if (!ok) {
+                r->stop = r->cur;
+                item->vt->End(item);
+                break;
+            }
+            item->vt->End(item);
+            r->cur = r->cur->next;
         }
-        fn_828E4B88(*(unsigned int *)(*param_1 + 8),(unsigned __int64)(unsigned int)param_1[2] + 4);
-        iVar2 = param_1[2];
-        if (*(char *)(*(int *)(*param_1 + 8) + 4) == '\0') {
-          *(int *)(iVar2 + 0x6c) = *(int *)(iVar2 + 0x6c) + 1;
-        }
-        else {
-          *(int *)(iVar2 + 0x68) = *(int *)(iVar2 + 0x68) + 1;
-        }
-        iVar2 = *(int *)(*param_1 + 8);
-        if ((*(char *)(iVar2 + 4) == '\0') ||
-           ((iVar2 = *(int *)(iVar2 + 0xc), iVar2 != 0 && (*(int *)(iVar2 + 4) != 0)))) {
-          bVar4 = true;
-        }
-        else {
-          bVar4 = false;
-        }
-        if (!bVar4) {
-          param_1[3] = *param_1;
-          (**(int (***)())(*piVar1 + 0xc))(piVar1);
-          break;
-        }
-        (**(int (***)())(*piVar1 + 0xc))(piVar1);
-        iVar2 = *(int *)*param_1;
-        *param_1 = iVar2;
-      } while (iVar2 != param_1[1]);
+        if (r->cur == r->end)
+            r->stop = r->end;
     }
-    if (*param_1 == param_1[1]) {
-      param_1[3] = param_1[1];
-    }
-  }
-  return;
 }
-
