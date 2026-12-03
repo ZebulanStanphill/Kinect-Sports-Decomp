@@ -1,20 +1,32 @@
-double fn_82CECC88(double param_1)
-
+/* Havok hkMath::floor: floor(r) with integer operations on the float's bits. */
+float fn_82CECC88(float r)
 {
-  unsigned int uVar1;
-  float fVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  
-  fVar2 = (float)param_1;
-  uVar5 = ((unsigned int)fVar2 >> 0x17 & 0xff) - 0x7f;
-  uVar1 = (int)(0x17 - uVar5) >> 0x1f;
-  uVar3 = ~uVar1;
-  uVar4 = (unsigned int)fVar2 & ~((int)ABS(fVar2) + -1 >> 0x1f);
-  uVar1 = -0x800000 >> ((uVar3 & 0x17) - (uVar3 & 0x17 - uVar5) & 0x3f) | uVar1;
-  return (double)(float)((0x800000 >> (uVar5 & 0x3f) & ~((uVar4 & ~uVar1) - 1) & (int)uVar4 >> 0x1f)
-                         + uVar4 & ~((int)uVar5 >> 0x1f) & uVar1 |
-                        (int)(uVar5 & uVar4) >> 0x1f & 0xbf800000U);
-}
+    union {
+        float f;
+        int i;
+    } u;
 
+    int exponent;
+    int notBig;
+    int bits;
+    int shift;
+    int intMask;
+    int sign;
+    int fraction;
+    int negSmall;
+    int mantissaBits;
+
+    u.f = r;
+    exponent = (int)(((unsigned int)u.i >> 23) & 0xff) - 127;
+    mantissaBits = 23 - exponent;
+    notBig = ~(mantissaBits >> 31);
+    bits = u.i & ~(((u.i & 0x7fffffff) - 1) >> 31);
+    shift = (notBig & 23) - (notBig & mantissaBits);
+    intMask = ((int)0xff800000 >> shift) | ~notBig;
+    sign = bits >> 31;
+    fraction = bits & ~intMask;
+    negSmall = (exponent & bits) >> 31;
+    u.i = ((((0x800000 >> exponent) & ~(fraction - 1) & sign) + bits) & ~(exponent >> 31) & intMask) |
+          (negSmall & 0xbf800000);
+    return u.f;
+}

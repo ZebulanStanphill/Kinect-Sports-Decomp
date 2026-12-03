@@ -1,33 +1,41 @@
-extern int fn_82FA5B20();
-extern int fn_82FA5BC0();
-extern unsigned int uStack_20;
+typedef struct Pool_82FA61A0 Pool_82FA61A0;
 
+extern unsigned int _CountLeadingZeros(unsigned int);
+extern void *fn_82FA5B20(Pool_82FA61A0 *pool, int *firstLevel, int *secondLevel);
+extern void fn_82FA5BC0(Pool_82FA61A0 *pool, void *block, int firstLevel, int secondLevel);
 
-unsigned __int64 fn_82FA61A0(unsigned __int64 param_1,unsigned int param_2)
-
+/* Rounds size up to the next list size, then maps it to its first- and second-level index. */
+static __forceinline void MappingSearch(unsigned int size, int *firstLevel, int *secondLevel)
 {
-  unsigned __int64 uVar1;
-  unsigned int uStack_20;
-  int aiStack_1c;
-  
-  uVar1 = 0;
-  if (param_2 != 0) {
-    if (0x1f < param_2) {
-      param_2 = ((1 << (0x1aU - (int)LZCOUNT(param_2) & 0x3f)) + param_2) - 1;
+    int fl;
+    int sl;
+    if (size >= 0x20) {
+        size = size + (1 << (31 - _CountLeadingZeros(size) - 5)) - 1;
     }
-    if (param_2 < 0x80) {
-      aiStack_1c = 0;
-      uStack_20 = param_2 >> 2;
+    if (size < 0x80) {
+        fl = 0;
+        sl = size >> 2;
+    } else {
+        fl = 31 - _CountLeadingZeros(size);
+        sl = (size >> (fl - 5)) ^ 0x20;
+        fl -= 6;
     }
-    else {
-      aiStack_1c = -(int)LZCOUNT(param_2) + 0x19;
-      uStack_20 = param_2 >> (-(int)LZCOUNT(param_2) + 0x1aU & 0x3f) ^ 0x20;
-    }
-    uVar1 = fn_82FA5B20(param_1,&aiStack_1c,&uStack_20);
-    if ((uVar1 & 0xffffffff) != 0) {
-      fn_82FA5BC0(param_1,uVar1,aiStack_1c,uStack_20);
-    }
-  }
-  return uVar1;
+    *firstLevel = fl;
+    *secondLevel = sl;
 }
 
+void *fn_82FA61A0(Pool_82FA61A0 *pool, unsigned int size)
+{
+    int fl;
+    int sl;
+    void *block = 0;
+
+    if (size) {
+        MappingSearch(size, &fl, &sl);
+        block = fn_82FA5B20(pool, &fl, &sl);
+        if (block) {
+            fn_82FA5BC0(pool, block, fl, sl);
+        }
+    }
+    return block;
+}

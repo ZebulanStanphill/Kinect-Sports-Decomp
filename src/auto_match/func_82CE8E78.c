@@ -1,64 +1,71 @@
-#define TBLr 0
-extern unsigned int *auStack_c0;
-extern int fn_82CE86F0();
-extern int fn_82CE9810();
-extern int fn_82CE98C8();
-extern int fn_82CE9978();
-extern unsigned int lbl_82132BC4;
+typedef struct ProfTls_82CE8E78 {
+    unsigned int pad0;
+    unsigned int *cur;
+    unsigned int pad8;
+    unsigned int *end;
+} ProfTls_82CE8E78;
+
+typedef struct Sched_82CE8E78 Sched_82CE8E78;
+
+struct Sched_82CE8E78 {
+    unsigned char cs[0x1c];
+    unsigned char *base;
+    unsigned int pad20;
+    int (*getJob)(Sched_82CE8E78 *self, unsigned char *base, unsigned char *job, unsigned int *out);
+};
+
+unsigned __int64 __mftb(void);
+extern void *KeTlsGetValue(unsigned int index);
+extern void RtlEnterCriticalSection(void *cs);
 extern unsigned int lbl_8323B4A0;
+extern int fn_82CE86F0(Sched_82CE8E78 *self, unsigned char *buf);
+extern void fn_82CE9810(unsigned char *dst, unsigned char *buf);
+extern void fn_82CE98C8(unsigned char *dst, unsigned char *buf);
+extern int fn_82CE9978(Sched_82CE8E78 *self, int idx, unsigned char *base, int a, int b);
 
-
-unsigned __int64 fn_82CE8E78(int param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+int fn_82CE8E78(Sched_82CE8E78 *self, unsigned char *job, int param_3, int param_4)
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  unsigned char *pbVar3;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 uVar4;
-  int aiStack_d0 [4];
-  unsigned char auStack_c0 [112];
-  
-  iVar5 = KeTlsGetValue(lbl_8323B4A0);
-  puVar1 = *(unsigned int **)(iVar5 + 4);
-  if (puVar1 < *(unsigned int **)(iVar5 + 0xc)) {
-    *puVar1 = "TtGetNextJob";
-    uVar4 = TBLr;
-    puVar1[1] = (int)uVar4;
-    *(unsigned int **)(iVar5 + 4) = puVar1 + 3;
-  }
-  do {
-    RtlEnterCriticalSection(param_1);
-    iVar7 = -1;
-    iVar5 = *(int *)(param_1 + 0x1c);
-    if (param_2 != 0) {
-      iVar6 = (**(int (***)())(param_1 + 0x24))(param_1,iVar5,param_2,aiStack_d0);
-      if (iVar6 == 0) {
-        iVar7 = fn_82CE86F0(param_1,auStack_c0);
-        if (aiStack_d0[0] == 0) {
-          fn_82CE98C8();
-        }
-        else {
-          fn_82CE9810(iVar7 * 0x14 + iVar5 + 0x2c,auStack_c0);
-        }
-      }
-      pbVar3 = (unsigned char *)(param_2 + 1);
-      param_2 = 0;
-      iVar6 = (unsigned int)*pbVar3 * 2;
-      *(short *)(iVar6 + iVar5) = *(short *)(iVar6 + iVar5) + -1;
-    }
-    uVar4 = fn_82CE9978(param_1,iVar7,iVar5,param_4,param_3);
-  } while ((int)uVar4 == -1);
-  iVar5 = KeTlsGetValue(lbl_8323B4A0);
-  puVar1 = *(unsigned int **)(iVar5 + 4);
-  if (puVar1 < *(unsigned int **)(iVar5 + 0xc)) {
-    *puVar1 = &lbl_82132BC4;
-    uVar2 = TBLr;
-    puVar1[1] = (int)uVar2;
-    *(unsigned int **)(iVar5 + 4) = puVar1 + 3;
-  }
-  return uVar4;
-}
+    ProfTls_82CE8E78 *t;
+    unsigned int *e;
+    unsigned char *base;
+    unsigned char *dst;
+    int idx;
+    int r;
+    unsigned int found;
+    unsigned char buf[0x80];
 
+    t = (ProfTls_82CE8E78 *)KeTlsGetValue(lbl_8323B4A0);
+    e = t->cur;
+    if (e < t->end) {
+        e[0] = (unsigned int)"TtGetNextJob";
+        e[1] = (unsigned int)__mftb();
+        t->cur = e + 3;
+    }
+    do {
+        RtlEnterCriticalSection(self);
+        idx = -1;
+        base = self->base;
+        if (job != 0) {
+            if (self->getJob(self, base, job, &found) == 0) {
+                idx = fn_82CE86F0(self, buf);
+                dst = base + idx * 0x14 + 0x2c;
+                if (found == 0) {
+                    fn_82CE98C8(dst, buf);
+                } else {
+                    fn_82CE9810(dst, buf);
+                }
+            }
+            ((short *)base)[job[1]]--;
+            job = 0;
+        }
+        r = fn_82CE9978(self, idx, base, param_4, param_3);
+    } while (r == -1);
+    t = (ProfTls_82CE8E78 *)KeTlsGetValue(lbl_8323B4A0);
+    e = t->cur;
+    if (e < t->end) {
+        e[0] = (unsigned int)"Et";
+        e[1] = (unsigned int)__mftb();
+        t->cur = e + 3;
+    }
+    return r;
+}

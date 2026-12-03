@@ -1,67 +1,102 @@
-extern unsigned int *auStack_40;
-extern int fn_82E2D9C0();
-extern int fn_82E4FE40();
-extern int fn_82E569B0();
-extern int fn_82E57CA0();
-extern int fn_82E77000();
-extern int fn_82E77258();
-extern int fn_82E77398();
-extern int fn_82E78ED8();
-extern int fn_82EEB538();
-extern unsigned int lbl_82154D80;
-extern unsigned int lbl_8215F018;
-extern unsigned int lbl_8215F020;
+typedef struct ListNode_82E7A5B0 {
+    unsigned short value;
+    void *data;
+    struct ListNode_82E7A5B0 *next;
+} ListNode_82E7A5B0;
 
+typedef struct List_82E7A5B0 {
+    ListNode_82E7A5B0 *head; /* 0x08 */
+    ListNode_82E7A5B0 *tail; /* 0x0c */
+    int f10;                 /* 0x10 */
+    unsigned int count;      /* 0x14 */
+    ListNode_82E7A5B0 *free; /* 0x18 */
+} List_82E7A5B0;
 
-void fn_82E7A5B0(unsigned int *param_1)
+typedef struct Table_82E7A5B0 {
+    void *vt;
+    void *ready;
+} Table_82E7A5B0;
 
+typedef struct Parser_82E7A5B0 {
+    void *vt; /* 0x00 */
+    int f04;
+    List_82E7A5B0 list; /* 0x08 */
+    char pad1c[0x178 - 0x1c];
+    Table_82E7A5B0 nodes; /* 0x178 */
+    char pad180[0x1e4 - 0x180];
+    char f1e4[0x34];   /* 0x1e4 */
+    char reader[0x24]; /* 0x218 */
+    void *buffer;      /* 0x23c */
+    int pad240;
+    Table_82E7A5B0 queue; /* 0x244 */
+} Parser_82E7A5B0;
+
+extern char lbl_8215F020[];
+extern char lbl_8215F018[];
+extern char lbl_82154D80[];
+
+extern void fn_82E78ED8(Parser_82E7A5B0 *self);
+extern int fn_82E77000(List_82E7A5B0 *list, unsigned int index, unsigned short *value, void **data);
+extern void fn_82E77398(void *data);
+extern void fn_82E4FE40(void *memory);
+extern int fn_82E77258(void *queue, int keep);
+extern void fn_82E57CA0(void *reader);
+extern void fn_82EEB538(void *p);
+extern int fn_82E569B0(void *nodes, int keep);
+extern void fn_82E2D9C0(void *pool);
+
+static __forceinline void QueueDestroy(Table_82E7A5B0 *queue)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned char auStack_40 [4];
-  int aiStack_3c;
+    queue->vt = lbl_8215F018;
+    if (queue->ready == 0)
+        fn_82E77258(queue, 0);
+}
 
-  *param_1 = &lbl_8215F020;
-  fn_82E78ED8();
-  uVar3 = 0;
-  if (param_1[5] != 0) {
-    do {
-      aiStack_3c = 0;
-      fn_82E77000(param_1 + 2,uVar3,auStack_40,&aiStack_3c);
-      iVar2 = aiStack_3c;
-      if (aiStack_3c != 0) {
-        fn_82E77398(aiStack_3c);
-        fn_82E4FE40(iVar2);
-      }
-      uVar3 = uVar3 + 1;
-    } while ((uVar3 & 0xffffffff) < (unsigned __int64)(unsigned int)param_1[5]);
-  }
-  iVar2 = param_1[2];
-  while (iVar2 != 0) {
-    iVar1 = param_1[2];
-    iVar2 = *(int *)(iVar1 + 8);
-    *(unsigned int *)(iVar1 + 8) = param_1[6];
-    param_1[6] = iVar1;
-    param_1[2] = iVar2;
-  }
-  param_1[5] = 0;
-  param_1[4] = 0;
-  param_1[3] = 0;
-  if (param_1[0x8f] != 0) {
-    fn_82E4FE40();
-  }
-  param_1[0x8f] = 0;
-  param_1[0x91] = &lbl_8215F018;
-  if (param_1[0x92] == 0) {
-    fn_82E77258(param_1 + 0x91,0);
-  }
-  fn_82E57CA0(param_1 + 0x86);
-  fn_82EEB538(param_1 + 0x79);
-  param_1[0x5e] = &lbl_82154D80;
-  if (param_1[0x5f] == 0) {
-    fn_82E569B0(param_1 + 0x5e,0);
-  }
-  fn_82E2D9C0(param_1 + 6);
-  return;
+static __forceinline void NodesDestroy(Table_82E7A5B0 *nodes)
+{
+    nodes->vt = lbl_82154D80;
+    if (nodes->ready == 0)
+        fn_82E569B0(nodes, 0);
+}
+
+static __forceinline void ListRemoveAll(List_82E7A5B0 *list)
+{
+    ListNode_82E7A5B0 *node;
+    ListNode_82E7A5B0 *next;
+
+    while (list->head != 0) {
+        node = list->head;
+        next = node->next;
+        node->next = list->free;
+        list->free = node;
+        list->head = next;
+    }
+    list->count = 0;
+    list->f10 = 0;
+    list->tail = 0;
+}
+
+void fn_82E7A5B0(Parser_82E7A5B0 *self)
+{
+    unsigned int i;
+    self->vt = lbl_8215F020;
+    fn_82E78ED8(self);
+    for (i = 0; i < self->list.count; i++) {
+        unsigned short value;
+        void *data = 0;
+        fn_82E77000(&self->list, i, &value, &data);
+        if (data != 0) {
+            fn_82E77398(data);
+            fn_82E4FE40(data);
+        }
+    }
+    ListRemoveAll(&self->list);
+    if (self->buffer != 0)
+        fn_82E4FE40(self->buffer);
+    self->buffer = 0;
+    QueueDestroy(&self->queue);
+    fn_82E57CA0(self->reader);
+    fn_82EEB538(self->f1e4);
+    NodesDestroy(&self->nodes);
+    fn_82E2D9C0(&self->list.free);
 }

@@ -1,58 +1,64 @@
-extern int fn_82E76C40();
-extern int fn_82E798F8();
+typedef struct Parser_82E7AB58 {
+    char pad0[0x148];
+    unsigned int dataSize; /* 0x148 */
+    unsigned int f14c;     /* 0x14c */
+    unsigned char f150;    /* 0x150 */
+    unsigned char f151;    /* 0x151 */
+    unsigned char f152;    /* 0x152 */
+    unsigned char f153;    /* 0x153 */
+    unsigned int f154;     /* 0x154 */
+    unsigned char f158;    /* 0x158 */
+    unsigned char f159;    /* 0x159 */
+    unsigned char f15a;    /* 0x15a */
+    unsigned char f15b;    /* 0x15b */
+    unsigned char f15c;    /* 0x15c */
+    unsigned char f15d;    /* 0x15d */
+    char pad15e[2];
+    unsigned int f160; /* 0x160 */
+    unsigned int f164; /* 0x164 */
+    unsigned int f168; /* 0x168 */
+} Parser_82E7AB58;
 
+extern unsigned int fn_82E76C40(Parser_82E7AB58 *self);
+extern unsigned int fn_82E798F8(Parser_82E7AB58 *self);
 
-unsigned __int64 fn_82E7AB58(int param_1)
-
+long fn_82E7AB58(Parser_82E7AB58 *self)
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  
-  uVar4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x148);
-  *(unsigned int *)(param_1 + 0x14c) = 1;
-  *(unsigned char *)(param_1 + 0x150) = 3;
-  if (*(unsigned int *)(param_1 + 0x148) == 0xffffffff) {
-    *(unsigned char *)(param_1 + 0x151) = 2;
-  }
-  else {
-    *(unsigned char *)(param_1 + 0x151) = 0;
-  }
-  *(unsigned char *)(param_1 + 0x153) = 0;
-  *(unsigned char *)(param_1 + 0x152) = 2;
-  *(unsigned int *)(param_1 + 0x154) = 0;
-  *(unsigned char *)(param_1 + 0x158) = 4;
-  *(unsigned char *)(param_1 + 0x159) = 3;
-  *(unsigned char *)(param_1 + 0x15a) = 1;
-  *(unsigned char *)(param_1 + 0x15b) = 1;
-  *(unsigned char *)(param_1 + 0x15c) = 1;
-  *(unsigned char *)(param_1 + 0x15d) = 1;
-  *(unsigned int *)(param_1 + 0x164) = 0;
-  lVar1 = fn_82E76C40(param_1);
-  if ((uVar4 & 0xffffffff) < (lVar1 + 3U & 0xffffffff)) {
-    uVar2 = 0xffffffffc00d3a9a;
-  }
-  else {
-    lVar5 = (uVar4 + 1) - (uVar4 + (uVar4 + 1 == 0));
-    if (lVar5 == 0) {
-      uVar3 = fn_82E798F8(param_1);
-      *(unsigned int *)(param_1 + 0x160) = uVar3;
-      *(unsigned int *)(param_1 + 0x148) = uVar3;
-    }
-    else {
-      *(unsigned int *)(param_1 + 0x160) = 0;
-    }
-    if ((int)lVar5 == 0) {
-      *(unsigned int *)(param_1 + 0x168) = 0;
-      *(unsigned char *)(param_1 + 0x152) = 0;
-    }
-    else {
-      *(int *)(param_1 + 0x168) = *(int *)(param_1 + 0x148) - (int)(lVar1 + 3U);
-    }
-    uVar2 = 0;
-  }
-  return uVar2;
-}
+    int dataSize = self->dataSize;
+    unsigned int headerSize;
+    int known;
 
+    self->f14c = 1;
+    self->f150 = 3;
+    if (dataSize != -1)
+        self->f151 = 0;
+    else
+        self->f151 = 2;
+    self->f153 = 0;
+    self->f152 = 2;
+    self->f154 = 0;
+    self->f158 = 4;
+    self->f159 = 3;
+    self->f15a = 1;
+    self->f15b = 1;
+    self->f15c = 1;
+    self->f15d = 1;
+    self->f164 = 0;
+    headerSize = fn_82E76C40(self) + 3;
+    if (headerSize > (unsigned int)dataSize)
+        return 0xc00d3a9a;
+    known = dataSize != -1;
+    if (known) {
+        self->f160 = 0;
+    } else {
+        self->f160 = fn_82E798F8(self);
+        self->dataSize = self->f160;
+    }
+    if (known) {
+        self->f168 = self->dataSize - headerSize;
+    } else {
+        self->f168 = 0;
+        self->f152 = 0;
+    }
+    return 0;
+}

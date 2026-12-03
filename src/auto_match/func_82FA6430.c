@@ -1,26 +1,36 @@
-extern int fn_82FA5D50();
-extern int fn_82FA62E0();
+typedef struct Block_82FA6430 {
+    struct Block_82FA6430 *prev;
+    unsigned int size;
+} Block_82FA6430;
 
+typedef struct Control_82FA6430 {
+    char tables[0xc60];
+    Block_82FA6430 first;
+} Control_82FA6430;
 
-int fn_82FA6430(unsigned __int64 param_1,int param_2)
+extern void fn_82FA62E0(Control_82FA6430 *control);
+extern void fn_82FA5D50(Control_82FA6430 *control, Block_82FA6430 *block);
 
+static __forceinline unsigned int AlignDown(unsigned int x)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  
-  uVar3 = (param_2 - 0xc6cU) - (param_2 - 0xc6cU & 3);
-  if ((0xb < uVar3) && (uVar3 < 0x40000001)) {
-    iVar1 = fn_82FA62E0();
-    iVar4 = iVar1 + 0xc60;
-    *(unsigned int *)(iVar1 + 0xc64) = uVar3 - (uVar3 & 3) & 0xfffffffc | 1;
-    iVar2 = fn_82FA5D50(iVar1,iVar4);
-    iVar1 = (*(unsigned int *)(iVar2 + 0xc64) & 0xfffffffc) + iVar4;
-    *(int *)(iVar1 + 4) = iVar4;
-    *(unsigned int *)(iVar1 + 8) = 2;
-    return iVar2;
-  }
-  return 0;
+    return x - (x & 3);
 }
 
+Control_82FA6430 *fn_82FA6430(Control_82FA6430 *mem, unsigned int bytes)
+{
+    unsigned int size = AlignDown(bytes - 0xc6c);
+    Block_82FA6430 *block;
+    Block_82FA6430 *next;
+
+    if (size < 0xc || size > 0x40000000) {
+        return 0;
+    }
+    fn_82FA62E0(mem);
+    block = &mem->first;
+    block->size = (AlignDown(size) & ~3) | 1;
+    fn_82FA5D50(mem, block);
+    next = (Block_82FA6430 *)((char *)block + (block->size & ~3) + 4);
+    next->prev = block;
+    next->size = 2;
+    return mem;
+}

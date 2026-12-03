@@ -1,33 +1,43 @@
-extern int fn_82FA5060();
-extern int fn_82FAA318();
-extern unsigned int lbl_831BC768;
+typedef struct Node_82FAD1F0 {
+    int unk0;
+    struct Node_82FAD1F0 *next;
+} Node_82FAD1F0;
 
+typedef struct List_82FAD1F0 {
+    Node_82FAD1F0 *head;
+    Node_82FAD1F0 *tail;
+    int count;
+} List_82FAD1F0;
 
-int fn_82FAD1F0(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+typedef struct Owner_82FAD1F0 {
+    int unk0;
+    List_82FAD1F0 list;
+    int unk10;
+    Node_82FAD1F0 *last;
+} Owner_82FAD1F0;
 
+extern void *fn_82FA5060(void *heap, unsigned int size);
+extern Node_82FAD1F0 *fn_82FAA318(void *mem, void *a, void *b);
+extern void *lbl_831BC768;
+
+Node_82FAD1F0 *fn_82FAD1F0(Owner_82FAD1F0 *o, void *a, void *b)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  
-  uVar1 = fn_82FA5060(lbl_831BC768,0x50);
-  if ((uVar1 & 0xffffffff) == 0) {
-    iVar2 = 0;
-  }
-  else {
-    iVar2 = fn_82FAA318(uVar1,param_2,param_3);
-    if (iVar2 != 0) {
-      *(unsigned int *)(iVar2 + 4) = 0;
-      if (*(int *)(param_1 + 8) == 0) {
-        *(int *)(param_1 + 4) = iVar2;
-      }
-      else {
-        *(int *)(*(int *)(param_1 + 8) + 4) = iVar2;
-      }
-      *(int *)(param_1 + 8) = iVar2;
-      *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + 1;
-      *(int *)(param_1 + 0x14) = iVar2;
-    }
-  }
-  return iVar2;
-}
+    void *mem;
+    Node_82FAD1F0 *n;
 
+    mem = fn_82FA5060(lbl_831BC768, 0x50);
+    n = mem ? fn_82FAA318(mem, a, b) : 0;
+    if (n != 0) {
+        List_82FAD1F0 *l = &o->list;
+        n->next = 0;
+        if (l->tail == 0) {
+            l->head = n;
+        } else {
+            l->tail->next = n;
+        }
+        l->tail = n;
+        l->count++;
+        o->last = n;
+    }
+    return n;
+}

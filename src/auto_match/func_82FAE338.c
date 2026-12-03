@@ -1,23 +1,20 @@
-unsigned __int64 fn_82FAE338(int param_1,int param_2,int param_3,int param_4,int *param_5)
+typedef struct Obj_82FAE338 {
+    char pad[0xa0];
+    int *begin;
+    int *end;
+} Obj_82FAE338;
 
+int fn_82FAE338(Obj_82FAE338 *obj, int limit, int step, int start, int *out)
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar1 = *(int *)(*(int *)(param_1 + 0xa0) + 4);
-  iVar2 = *(int *)(*(int *)(param_1 + 0xa4) + -4);
-  *param_5 = param_4;
-  iVar2 = iVar2 - iVar1;
-  while (param_4 < param_2) {
-    if (iVar2 < *param_5) {
-      return 2;
+    int range = obj->end[-1] - obj->begin[1];
+    *out = start;
+    for (; *out < limit; *out += step) {
+        if (*out > range) {
+            return 2;
+        }
     }
-    param_4 = *param_5 + param_3;
-    *param_5 = param_4;
-  }
-  if (iVar2 < *param_5) {
+    if (*out <= range) {
+        return 1;
+    }
     return 2;
-  }
-  return 1;
 }
-

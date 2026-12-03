@@ -1,26 +1,31 @@
-extern int fn_82EEB368();
-extern int memset();
+typedef struct Node_82EEB4D8 {
+    int f0;
+    int f4;
+    int f8;
+    struct Node_82EEB4D8 *next;
+} Node_82EEB4D8;
 
+typedef struct Owner_82EEB4D8 {
+    Node_82EEB4D8 *lists[3];
+    int rest[10];
+} Owner_82EEB4D8;
 
-void fn_82EEB4D8(int *param_1)
+extern void fn_82EEB368(Owner_82EEB4D8 *owner, Node_82EEB4D8 *node);
+extern void *memset(void *dst, int c, unsigned int n);
 
+void fn_82EEB4D8(Owner_82EEB4D8 *owner)
 {
-  int iVar1;
-  __int64 lVar2;
-  int *piVar3;
-  
-  lVar2 = 3;
-  piVar3 = param_1;
-  do {
-    iVar1 = *piVar3;
-    while (iVar1 != 0) {
-      iVar1 = *(int *)(iVar1 + 0xc);
-      fn_82EEB368(param_1);
-    }
-    lVar2 = lVar2 + -1;
-    piVar3 = piVar3 + 1;
-  } while (lVar2 != 0);
-                    /* WARNING: Subroutine does not return */
-  memset(param_1,0,0x34);
-}
+    int i;
+    Node_82EEB4D8 *node;
+    Node_82EEB4D8 *next;
 
+    for (i = 0; i < 3; i++) {
+        node = owner->lists[i];
+        while (node != 0) {
+            next = node->next;
+            fn_82EEB368(owner, node);
+            node = next;
+        }
+    }
+    memset(owner, 0, 0x34);
+}

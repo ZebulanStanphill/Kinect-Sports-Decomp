@@ -1,47 +1,59 @@
-extern unsigned int *auStack_30;
-extern int fn_82E4FE40();
-extern int fn_82EE1048();
-extern int fn_82EE10E0();
+typedef struct Item_82EE1848 {
+    int pad0[3];
+    void *buf0; /* 0x0c */
+    int pad10;
+    void *buf1; /* 0x14 */
+} Item_82EE1848;
 
+typedef struct Container_82EE1848 {
+    char pad[0x20c];
+    unsigned int count; /* 0x20c */
+} Container_82EE1848;
 
-unsigned __int64 fn_82EE1848(int param_1,unsigned int param_2)
+typedef struct Owner_82EE1848 {
+    char pad[0x48];
+    Container_82EE1848 list; /* 0x48 */
+} Owner_82EE1848;
 
+extern int fn_82EE1048(Container_82EE1848 *c, unsigned int idx, Item_82EE1848 **out);
+extern void fn_82E4FE40(void *p);
+extern int fn_82EE10E0(Container_82EE1848 *c, unsigned int idx);
+
+static __forceinline int Remove_82EE1848(Container_82EE1848 *c, unsigned int idx, unsigned int n)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned int auStack_30 [12];
-  
-  param_2 = param_2 & 0xffff;
-  if (param_2 < *(unsigned int *)(param_1 + 0x254)) {
-    uVar2 = fn_82EE1048(param_1 + 0x48,param_2,auStack_30);
-    uVar2 = ((uVar2 & 0xffffffff) >> 0x1f) - 1 & (unsigned __int64)auStack_30[0];
-    if (uVar2 == 0) {
-      uVar1 = 0xffffffffc00d36bb;
+    unsigned int i;
+    int hr;
+    if (idx + n > c->count)
+        return 0;
+    hr = 0;
+    for (i = 0; i < n; i++) {
+        hr = fn_82EE10E0(c, idx);
+        if (hr < 0)
+            break;
+        c->count--;
     }
-    else {
-      iVar3 = (int)uVar2;
-      if (*(int *)(iVar3 + 0xc) != 0) {
-        fn_82E4FE40();
-      }
-      *(unsigned int *)(iVar3 + 0xc) = 0;
-      if (*(int *)(iVar3 + 0x14) != 0) {
-        fn_82E4FE40();
-      }
-      *(unsigned int *)(iVar3 + 0x14) = 0;
-      if ((*(unsigned int *)(param_1 + 0x254) < param_2 + 1) ||
-         (iVar3 = fn_82EE10E0(param_1 + 0x48,param_2), iVar3 < 0)) {
-        uVar1 = 0xffffffff80004005;
-      }
-      else {
-        *(int *)(param_1 + 0x254) = *(int *)(param_1 + 0x254) + -1;
-        uVar1 = 0;
-      }
-    }
-  }
-  else {
-    uVar1 = 0xffffffff80070057;
-  }
-  return uVar1;
+    return hr >= 0;
 }
 
+int fn_82EE1848(Owner_82EE1848 *o, unsigned short idx)
+{
+    Item_82EE1848 *item;
+    Item_82EE1848 *tmp;
+    int hr;
+
+    if (idx >= o->list.count)
+        return 0x80070057;
+    hr = fn_82EE1048(&o->list, idx, &tmp);
+    item = hr >= 0 ? tmp : 0;
+    if (item == 0)
+        return 0xC00D36BB;
+    if (item->buf0 != 0)
+        fn_82E4FE40(item->buf0);
+    item->buf0 = 0;
+    if (item->buf1 != 0)
+        fn_82E4FE40(item->buf1);
+    item->buf1 = 0;
+    if (!Remove_82EE1848(&o->list, idx, 1))
+        return 0x80004005;
+    return 0;
+}

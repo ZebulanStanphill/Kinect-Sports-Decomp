@@ -1,44 +1,53 @@
-extern int fn_82FA8F10();
-extern int fn_82FACFD8();
-extern int fn_82FAE0B0();
-extern int fn_82FB0888();
-extern int fn_82FB3480();
-extern int fn_8300D168();
+typedef struct Obj_82FACE68 Obj_82FACE68;
 
+typedef int (*CountFn_82FACE68)(Obj_82FACE68 *self);
 
-unsigned __int64 fn_82FACE68(int param_1)
+typedef struct Vtbl_82FACE68 {
+    char pad[0x158];
+    CountFn_82FACE68 getCount;
+} Vtbl_82FACE68;
 
+struct Obj_82FACE68 {
+    Vtbl_82FACE68 *vt;
+};
+
+typedef struct Self_82FACE68 {
+    char pad0[0x38];
+    char sub38[0x28];
+    Obj_82FACE68 *obj; /* 0x60 */
+    char pad64[8];
+    char sub6c[4]; /* 0x6c */
+} Self_82FACE68;
+
+extern void fn_82FA8F10(Self_82FACE68 *self);
+extern int fn_82FB3480(void *p);
+extern int fn_8300D168(void *p, unsigned short n);
+extern void *fn_82FAE0B0(Obj_82FACE68 *obj, unsigned short i);
+extern unsigned short fn_82FB0888(void *p);
+extern unsigned short *fn_82FACFD8(void *p);
+
+int fn_82FACE68(Self_82FACE68 *self)
 {
-  unsigned __int64 uVar1;
-  unsigned short uVar4;
-  int iVar2;
-  unsigned short uVar5;
-  unsigned short *puVar3;
-  unsigned short uVar6;
-  
-  fn_82FA8F10();
-  uVar1 = fn_82FB3480(param_1 + 0x38);
-  if ((int)uVar1 == 1) {
-    uVar4 = (**(int (***)())(**(int **)(param_1 + 0x60) + 0x158))();
-    iVar2 = fn_8300D168(param_1 + 0x6c,uVar4);
-    if (iVar2 == 1) {
-      if (uVar4 != 0) {
-        uVar6 = 0;
-        do {
-          fn_82FAE0B0(*(unsigned int *)(param_1 + 0x60),uVar6);
-          uVar5 = fn_82FB0888();
-          puVar3 = (unsigned short *)fn_82FACFD8(param_1 + 0x6c);
-          if (puVar3 != (unsigned short *)0x0) {
-            *puVar3 = uVar5;
-          }
-          uVar6 = uVar6 + 1;
-        } while (uVar6 < uVar4);
-      }
-    }
-    else {
-      uVar1 = 0x34;
-    }
-  }
-  return uVar1;
-}
+    int r;
+    unsigned int n;
+    unsigned short i;
+    unsigned short v;
+    unsigned short *dst;
 
+    fn_82FA8F10(self);
+    r = fn_82FB3480(self->sub38);
+    if (r == 1) {
+        n = (unsigned short)self->obj->vt->getCount(self->obj);
+        if (fn_8300D168(self->sub6c, n) != 1) {
+            return 0x34;
+        }
+        for (i = 0; i < n; i++) {
+            v = fn_82FB0888(fn_82FAE0B0(self->obj, i));
+            dst = fn_82FACFD8(self->sub6c);
+            if (dst != 0) {
+                *dst = v;
+            }
+        }
+    }
+    return r;
+}

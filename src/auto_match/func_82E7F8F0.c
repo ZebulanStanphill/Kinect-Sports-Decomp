@@ -1,51 +1,50 @@
-extern unsigned int *auStack_30;
-extern int fn_82E7E7E0();
-extern int fn_82E7ED68();
-extern int fn_82E7F868();
-extern int memcpy();
-extern unsigned int uStack_18;
-extern unsigned int uStack_20;
+#include <string.h>
 
+typedef struct PropVariant_82E7F8F0 {
+    unsigned short vt;
+    unsigned short reserved[3];
 
-__int64 fn_82E7F8F0(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+    union {
+        void *pointer;
+        unsigned __int64 value;
+    } u; /* 0x8 */
+} PropVariant_82E7F8F0;
 
+extern long fn_82E7ED68(const PropVariant_82E7F8F0 *pv, unsigned int index, void **out);
+extern long fn_82E7F868(PropVariant_82E7F8F0 *pv, unsigned int index, const void *src);
+extern long fn_82E7E7E0(PropVariant_82E7F8F0 *pv);
+
+long fn_82E7F8F0(const PropVariant_82E7F8F0 *array, unsigned int index, PropVariant_82E7F8F0 *element)
 {
-  unsigned short uVar1;
-  unsigned short *puVar2;
-  __int64 lVar3;
-  unsigned int auStack_30;
-  unsigned __int64 uStack_20;
-  unsigned __int64 uStack_18;
-  
-  auStack_30 = 0;
-  uStack_20 = 0;
-  uStack_18 = 0;
-  if (((param_3 & 0xffffffff) == 0) || ((param_1 & 0xffffffff) == (param_3 & 0xffffffff))) {
-    lVar3 = -0x7fffbffd;
-  }
-  else {
-    *(unsigned __int64 *)param_3 = 0;
-    ((unsigned __int64 *)param_3)[1] = 0;
-    lVar3 = fn_82E7ED68(param_1,param_2,&auStack_30);
-    if (-1 < lVar3) {
-      uVar1 = *(unsigned short *)param_1 & 0xfff;
-      if (uVar1 == 0xc) {
-        memcpy(param_3,auStack_30,0x10);
-      }
-      else {
-        puVar2 = (unsigned short *)param_3;
-        if (uVar1 == 0x48) {
-          *puVar2 = 0x48;
-          *(unsigned int *)(puVar2 + 4) = auStack_30;
-        }
-        else {
-          *puVar2 = uVar1;
-          lVar3 = fn_82E7F868(param_3,0,auStack_30);
-        }
-      }
-    }
-  }
-  fn_82E7E7E0(&uStack_20);
-  return lVar3;
-}
+    long hr;
+    void *data = 0;
+    PropVariant_82E7F8F0 empty;
+    unsigned short vt;
 
+    memset(&empty, 0, sizeof(empty));
+    if (element == 0) {
+        hr = 0x80004003;
+        goto done;
+    }
+    if (array == element) {
+        hr = 0x80004003;
+        goto done;
+    }
+    memset(element, 0, sizeof(*element));
+    hr = fn_82E7ED68(array, index, &data);
+    if (hr >= 0) {
+        vt = array->vt & 0xfff;
+        if (vt == 0xc) {
+            memcpy(element, data, 0x10);
+        } else if (vt == 0x48) {
+            element->vt = 0x48;
+            element->u.pointer = data;
+        } else {
+            element->vt = vt;
+            hr = fn_82E7F868(element, 0, data);
+        }
+    }
+done:
+    fn_82E7E7E0(&empty);
+    return hr;
+}

@@ -1,49 +1,66 @@
-extern int fn_82A1E968();
-extern unsigned int lbl_8326459C;
+typedef struct Info_82FA7FC8 {
+    int value;
+    int a;
+    int b;
+    int c;
+    int d;
+} Info_82FA7FC8;
 
+typedef struct Record_82FA7FC8 {
+    Info_82FA7FC8 info;
+    int pad14;
+    __int64 stamp;
+} Record_82FA7FC8;
 
-unsigned __int64 fn_82FA7FC8(unsigned int *param_1,int param_2,int *param_3)
+typedef struct Entry_82FA7FC8 {
+    unsigned int id;
+    int pad4;
+    Record_82FA7FC8 record;
+} Entry_82FA7FC8;
 
+typedef struct Registry_82FA7FC8 {
+    Entry_82FA7FC8 *begin;
+    Entry_82FA7FC8 *end;
+    int pad8;
+    char lock[0x1c];
+} Registry_82FA7FC8;
+
+extern void fn_82A1E968(__int64 *now);
+extern float lbl_8326459C;
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+
+static __forceinline int Valid(Entry_82FA7FC8 *p, Entry_82FA7FC8 *e)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  int *piVar3;
-  int *piVar4;
-  unsigned int *puVar5;
-  unsigned int uVar6;
-  __int64 lVar7;
-  __int64 lStack_40;
-  __int64 lStack_38;
-  
-  puVar5 = param_1 + 3;
-  RtlEnterCriticalSection(puVar5);
-  for (piVar4 = (int *)*param_1; (piVar4 != (int *)param_1[1] && (*piVar4 != param_2));
-      piVar4 = piVar4 + 10) {
-  }
-  uVar6 = -(unsigned int)((int *)param_1[1] != piVar4) & (unsigned int)(piVar4 + 2);
-  if (uVar6 == 0) {
-    RtlLeaveCriticalSection(puVar5);
-    uVar2 = 2;
-  }
-  else {
-    piVar4 = (int *)(uVar6 - 4);
-    piVar3 = param_3 + -1;
-    lVar7 = 5;
-    do {
-      piVar4 = piVar4 + 1;
-      piVar3 = piVar3 + 1;
-      *piVar3 = *piVar4;
-      lVar7 = lVar7 + -1;
-    } while (lVar7 != 0);
-    if (((0 < param_3[2]) || (0 < param_3[1])) || (0 < param_3[3])) {
-      fn_82A1E968(&lStack_40);
-      iVar1 = (int)((float)(lStack_40 - *(__int64 *)(uVar6 + 0x18)) / lbl_8326459C);
-      lStack_38 = (__int64)iVar1;
-      *param_3 = iVar1 + *param_3;
-    }
-    RtlLeaveCriticalSection(puVar5);
-    uVar2 = 1;
-  }
-  return uVar2;
+    return p != e;
 }
 
+static __forceinline Record_82FA7FC8 *Found(Entry_82FA7FC8 *p, Entry_82FA7FC8 *e)
+{
+    return Valid(p, e) ? &p->record : 0;
+}
+
+int fn_82FA7FC8(Registry_82FA7FC8 *reg, unsigned int id, Info_82FA7FC8 *out)
+{
+    Entry_82FA7FC8 *p;
+    Entry_82FA7FC8 *e;
+    Record_82FA7FC8 *record;
+    __int64 now;
+
+    RtlEnterCriticalSection(reg->lock);
+    e = reg->end;
+    for (p = reg->begin; p != e && p->id != id; p++) {
+    }
+    record = Found(p, e);
+    if (record == 0) {
+        RtlLeaveCriticalSection(reg->lock);
+        return 2;
+    }
+    *out = record->info;
+    if (out->b > 0 || out->a > 0 || out->c > 0) {
+        fn_82A1E968(&now);
+        out->value += (int)((float)(now - record->stamp) / lbl_8326459C);
+    }
+    RtlLeaveCriticalSection(reg->lock);
+    return 1;
+}

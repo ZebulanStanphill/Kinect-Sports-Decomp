@@ -1,25 +1,36 @@
-int fn_82CECD18(double param_1)
-
+/* Havok hkMath: floor(r) as an int, with integer operations on the float's bits. */
+int fn_82CECD18(float r)
 {
-  unsigned int uVar1;
-  float fVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  
-  fVar2 = (float)param_1;
-  uVar6 = (unsigned int)fVar2 >> 0x17 & 0xff;
-  uVar7 = uVar6 - 0x7f;
-  uVar1 = (int)(uVar6 - 0x97) >> 0x1f;
-  uVar3 = 0x17 - uVar7 & uVar1;
-  uVar4 = (unsigned int)fVar2 & ~((int)ABS(fVar2) + -1 >> 0x1f);
-  uVar5 = -0x800000 >> ((uVar1 & 0x17) - uVar3 & 0x3f) | ~uVar1;
-  uVar5 = (((int)(uVar7 & uVar4) >> 0x1f | ~((int)uVar7 >> 0x1f)) & 0x800000U |
-          (0x800000 >> (uVar7 & 0x3f) & ~((uVar4 & ~uVar5) - 1) & (int)uVar4 >> 0x1f) +
-          (~((int)uVar7 >> 0x1f) & uVar4) & 0x7fffff) & uVar5;
-  return ((int)(((uVar5 * 2 - 1 | (int)uVar4 >> 0x1f) - uVar5) + 1) >> (uVar3 & 0x3f)) <<
-         (~uVar1 & uVar6 - 0x96 & 0x3f);
-}
+    union {
+        float f;
+        int i;
+    } u;
 
+    int exponent;
+    int shiftUp;
+    int notBig;
+    int shiftDown;
+    int bits;
+    int intMask;
+    int fraction;
+    int sign;
+    int negExponent;
+    int floorBits;
+    int hidden;
+    int integer;
+
+    u.f = r;
+    exponent = (int)(((unsigned int)u.i >> 23) & 0xff) - 127;
+    shiftUp = exponent - 23;
+    notBig = (shiftUp - 1) >> 31;
+    shiftDown = notBig & (23 - exponent);
+    bits = u.i & ~(((u.i & 0x7fffffff) - 1) >> 31);
+    intMask = ((int)0xff800000 >> ((notBig & 23) - shiftDown)) | ~notBig;
+    fraction = bits & ~intMask;
+    sign = bits >> 31;
+    negExponent = exponent >> 31;
+    floorBits = ((0x800000 >> exponent) & ~(fraction - 1) & sign) + (bits & ~negExponent);
+    hidden = (negExponent & sign) | ~negExponent;
+    integer = ((floorBits & 0x7fffff) | (hidden & 0x800000)) & intMask;
+    return (((((integer << 1) - 1) | sign) - integer + 1) >> shiftDown) << (~notBig & shiftUp);
+}

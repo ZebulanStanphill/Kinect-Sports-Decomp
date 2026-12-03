@@ -1,26 +1,27 @@
-extern int _blkmov();
+typedef struct Elem_82FADF28 {
+    int a;
+    int b;
+} Elem_82FADF28;
 
+typedef struct Vec_82FADF28 {
+    Elem_82FADF28 *first;
+    Elem_82FADF28 *last;
+} Vec_82FADF28;
 
-void fn_82FADF28(int param_1)
+typedef struct Obj_82FADF28 {
+    char pad[0xa0];
+    Vec_82FADF28 points;
+} Obj_82FADF28;
 
+void fn_82FADF28(Obj_82FADF28 *self)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  
-  for (iVar4 = *(int *)(param_1 + 0xa4) - *(int *)(param_1 + 0xa0); 2 < (unsigned int)(iVar4 >> 3);
-      iVar4 = iVar4 - *(unsigned int *)(param_1 + 0xa0)) {
-    uVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0xa0);
-    uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0xa4) - 8;
-    uVar1 = uVar2 + 8;
-    if ((uVar1 & 0xffffffff) < (uVar3 & 0xffffffff)) {
-      _blkmov(uVar1,uVar2 + 0x10,
-                   ((((uVar3 - uVar1) - 1 & 0xffffffff) >> 3) + 1) * 8 & 0xfffffff8);
+    Vec_82FADF28 *v = &self->points;
+    while ((unsigned int)(v->last - v->first) > 2) {
+        Elem_82FADF28 *end = v->last - 1;
+        Elem_82FADF28 *dst;
+        for (dst = v->first + 1; dst < end; dst++) {
+            *dst = dst[1];
+        }
+        v->last--;
     }
-    iVar4 = *(int *)(param_1 + 0xa4) + -8;
-    *(int *)(param_1 + 0xa4) = iVar4;
-  }
-  return;
 }
-

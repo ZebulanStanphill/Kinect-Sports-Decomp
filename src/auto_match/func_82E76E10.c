@@ -1,23 +1,30 @@
-extern int fn_82E76DC8();
+#pragma pack(push, 1)
 
+typedef struct Packet_82E76E10 {
+    unsigned short streamNumber; /* 0x00 */
+    char pad2[4];
+    unsigned char sequence; /* 0x06 */
+    char pad7[8];
+    unsigned int time; /* 0x0f */
+    char pad13[0x12c - 0x13];
+    int valid; /* 0x12c */
+} Packet_82E76E10;
 
-__int64 fn_82E76E10(unsigned __int64 param_1,short *param_2,short *param_3)
+#pragma pack(pop)
 
+typedef struct Parser_82E76E10 Parser_82E76E10;
+
+extern int fn_82E76DC8(Parser_82E76E10 *self, Packet_82E76E10 *packet);
+
+int fn_82E76E10(Parser_82E76E10 *self, Packet_82E76E10 *prev, Packet_82E76E10 *next)
 {
-  int iVar2;
-  __int64 lVar1;
-  
-  if ((((param_2 == (short *)0x0) || (param_3 == (short *)0x0)) || (*(int *)(param_2 + 0x96) == 0))
-     || (((iVar2 = fn_82E76DC8(param_1,param_3), iVar2 == 0 || (*param_2 != *param_3)) ||
-         (*(unsigned char *)(param_2 + 3) + 1 + ((int)(*(unsigned char *)(param_2 + 3) + 1) >> 8) * -0x100 !=
-          (unsigned int)*(unsigned char *)(param_3 + 3))))) {
-    lVar1 = 0;
-  }
-  else {
-    lVar1 = -((unsigned __int64)
-              (0xff < (unsigned __int64)*(unsigned int *)((int)param_3 + 0xf) -
-                      (unsigned __int64)*(unsigned int *)((int)param_2 + 0xf)) - 1);
-  }
-  return lVar1;
+    if (prev == 0 || next == 0 || prev->valid == 0)
+        return 0;
+    if (fn_82E76DC8(self, next) == 0)
+        return 0;
+    if (prev->streamNumber != next->streamNumber)
+        return 0;
+    if ((prev->sequence + 1) % 256 != next->sequence)
+        return 0;
+    return next->time - prev->time <= 0xff;
 }
-

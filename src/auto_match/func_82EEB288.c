@@ -1,44 +1,58 @@
-extern int fn_82A28568();
-extern int fn_82A2A360();
+typedef struct Node_82EEB288 {
+    struct Blk_82EEB288 *blk;   /* 0x00 */
+    struct Node_82EEB288 *next; /* 0x04 */
+} Node_82EEB288;
 
+typedef struct Blk_82EEB288 {
+    unsigned int base;         /* 0x00 */
+    unsigned int used;         /* 0x04 */
+    Node_82EEB288 *freeList;   /* 0x08 */
+    struct Blk_82EEB288 *next; /* 0x0c */
+    struct Blk_82EEB288 *prev; /* 0x10 */
+} Blk_82EEB288;
 
-void fn_82EEB288(int param_1)
+typedef struct Pool_82EEB288 {
+    Blk_82EEB288 *empty;   /* 0x00 */
+    Blk_82EEB288 *partial; /* 0x04 */
+    Blk_82EEB288 *full;    /* 0x08 */
+    unsigned int size;     /* 0x0c */
+    unsigned int count;    /* 0x10 */
+    unsigned int off;      /* 0x14 */
+    int stride;            /* 0x18 */
+    int nblocks;           /* 0x1c */
+    unsigned int trim;     /* 0x20 */
+    unsigned int enabled;  /* 0x24 */
+    unsigned int align;    /* 0x28 */
+    int pad2c;
+    int total; /* 0x30 */
+} Pool_82EEB288;
 
+extern void *fn_82A2A360(void);
+extern Blk_82EEB288 *fn_82A28568(void *heap, int flags, unsigned int size);
+
+Blk_82EEB288 *fn_82EEB288(Pool_82EEB288 *p)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  unsigned int *puVar4;
-  int iVar5;
-  unsigned int *puVar6;
-  unsigned int uVar7;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0xc);
-  uVar2 = fn_82A2A360();
-  piVar3 = (int *)fn_82A28568(uVar2,0,uVar1);
-  if (piVar3 != (int *)0x0) {
-    puVar6 = (unsigned int *)0x0;
-    *(int *)(param_1 + 0x30) = *(int *)(param_1 + 0x30) + *(int *)(param_1 + 0xc);
-    uVar7 = 0;
-    *piVar3 = (int)(((unsigned __int64)*(unsigned int *)(param_1 + 0x28) + (__int64)(int)piVar3 + 0x1f >> 5 &
-                    0xffffffff) << 5);
-    puVar4 = puVar6;
-    if (*(int *)(param_1 + 0x10) != 0) {
-      do {
-        iVar5 = *(int *)(param_1 + 0x18) * uVar7;
-        uVar7 = uVar7 + 1;
-        puVar6 = (unsigned int *)(iVar5 + *(int *)(param_1 + 0x14) + *piVar3);
-        puVar6[1] = puVar4;
-        *puVar6 = piVar3;
-        puVar4 = puVar6;
-      } while (uVar7 < *(unsigned int *)(param_1 + 0x10));
-    }
-    piVar3[2] = (int)puVar6;
-    piVar3[3] = 0;
-    piVar3[4] = 0;
-    piVar3[1] = 0;
-    *(int *)(param_1 + 0x1c) = *(int *)(param_1 + 0x1c) + 1;
-  }
-  return;
-}
+    Blk_82EEB288 *b;
+    Node_82EEB288 *prev;
+    Node_82EEB288 *n;
+    unsigned int i;
 
+    b = fn_82A28568(fn_82A2A360(), 0, p->size);
+    if (b == 0)
+        return 0;
+    prev = 0;
+    p->total += p->size;
+    b->base = (unsigned int)(((unsigned __int64)p->align + (__int64)(int)b + 0x1f) >> 5) << 5;
+    for (i = 0; i < p->count; i++) {
+        n = (Node_82EEB288 *)(p->stride * i + p->off + b->base);
+        n->next = prev;
+        n->blk = b;
+        prev = n;
+    }
+    b->freeList = prev;
+    b->next = 0;
+    b->prev = 0;
+    b->used = 0;
+    p->nblocks++;
+    return b;
+}
