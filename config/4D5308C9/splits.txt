@@ -20368,7 +20368,7 @@ auto_match/func_823864B8.cpp:
 	.pdata      start:0x821E5BD8 end:0x821E5BE0
 	.text       start:0x823864B8 end:0x823865C4
 
-auto_match/func_823865C8.c:
+auto_match/func_823865C8.cpp:
 	.pdata      start:0x821E5BE0 end:0x821E5BE8
 	.text       start:0x823865C8 end:0x823866C0
 
