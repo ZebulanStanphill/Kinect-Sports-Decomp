@@ -1,30 +1,27 @@
-extern unsigned int *auStack_20;
-extern int fn_82A44370();
-extern int fn_82A476E0();
-extern int fn_82A4F4E0();
+typedef struct Obj_82A48AA8 {
+    char pad0[0x1ec];
+    char pool[8]; /* 0x1ec */
+    char list[8]; /* 0x1f4 */
+} Obj_82A48AA8;
 
+extern int fn_82A476E0(void *pool, void **out);
+extern unsigned int fn_82A44370(void *list, void *item);
+extern void fn_82A4F4E0(void *item);
 
-__int64 fn_82A48AA8(__int64 param_1)
-
+int fn_82A48AA8(Obj_82A48AA8 *self)
 {
-  unsigned int uVar1;
-  __int64 lVar2;
-  int iVar3;
-  unsigned int auStack_20 [2];
-  
-  auStack_20[0] = 0;
-  lVar2 = fn_82A476E0(param_1 + 0x1ec,auStack_20);
-  uVar1 = auStack_20[0];
-  if (-1 < lVar2) {
-    iVar3 = fn_82A44370(param_1 + 500,auStack_20[0]);
-    if (iVar3 == 0) {
-      lVar2 = -0x7ff8fff2;
-      fn_82A4F4E0(uVar1);
-    }
-    else {
-      lVar2 = 0;
-    }
-  }
-  return lVar2;
-}
+    void *item;
+    int hr;
 
+    item = 0;
+    hr = fn_82A476E0(self->pool, &item);
+    if (hr >= 0) {
+        if (fn_82A44370(self->list, item) != 0) {
+            hr = 0;
+        } else {
+            hr = 0x8007000e;
+            fn_82A4F4E0(item);
+        }
+    }
+    return hr;
+}

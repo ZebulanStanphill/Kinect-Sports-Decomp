@@ -1,24 +1,27 @@
-extern unsigned int *auStack_20;
-extern int fn_826BCD88();
-extern int fn_826BCE88();
-extern unsigned int lbl_8200AA62;
+/* Case mapping of a UTF-16 code unit: a bitmap says whether the character has a mapping,
+   and a binary search (lower bound) finds it in a table of (from, to) pairs. */
 
+typedef struct CaseMap_826BCF78 {
+    unsigned short from;
+    unsigned short to;
+} CaseMap_826BCF78;
 
-unsigned __int64 fn_826BCF78(unsigned __int64 param_1)
+typedef unsigned char (*Less_826BCF78)(const CaseMap_826BCF78 *elem, unsigned short key);
 
+extern CaseMap_826BCF78 lbl_8200AA60[];
+
+extern int fn_826BCD88(const unsigned short *bitmap, unsigned short c);
+extern int fn_826BCE88(const CaseMap_826BCF78 *table, int begin, int end, const unsigned short *key,
+                       Less_826BCF78 less);
+extern unsigned char fn_826BCDF0(const CaseMap_826BCF78 *elem, unsigned short key);
+
+int fn_826BCF78(unsigned short c)
 {
-  int iVar1;
-  unsigned short auStack_20 [4];
-  
-  iVar1 = fn_826BCD88(0xffffffff82009ce8,param_1);
-  if (iVar1 == 0) {
-    param_1 = param_1 & 0xffff;
-  }
-  else {
-    auStack_20[0] = (unsigned short)param_1;
-    iVar1 = fn_826BCE88(0xffffffff8200aa60,0,0x2a1,auStack_20,0xffffffff826bcdf0);
-    param_1 = (unsigned __int64)*(unsigned short *)(&lbl_8200AA62 + iVar1 * 4);
-  }
-  return param_1;
-}
+    unsigned short key;
 
+    if (fn_826BCD88((const unsigned short *)lbl_8200AA60 - 0x6bc, c) != 0) {
+        key = c;
+        return lbl_8200AA60[fn_826BCE88(lbl_8200AA60, 0, 0x2a1, &key, fn_826BCDF0)].to;
+    }
+    return c;
+}

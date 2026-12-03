@@ -1,27 +1,29 @@
-extern unsigned int *auStack_30;
-extern int fn_826A5E90();
-extern int fn_826A5F00();
-extern unsigned int iStack_3c;
-extern unsigned int uStack_40;
+typedef struct Functor_826A6098 {
+    int words[7];
+} Functor_826A6098;
 
+typedef struct Vec_826A6098 {
+    char *data;
+    unsigned int size;
+} Vec_826A6098;
 
-unsigned __int64 fn_826A6098(int param_1)
+typedef struct Obj_826A6098 {
+    char pad0[0x34];
+    Vec_826A6098 items; /* 0x34 */
+} Obj_826A6098;
 
+extern Functor_826A6098 *fn_826A5E90(Functor_826A6098 *dst, const Functor_826A6098 *src);
+extern int fn_826A5F00(Vec_826A6098 *items, Functor_826A6098 *pred);
+
+int fn_826A6098(Obj_826A6098 *self, const Functor_826A6098 *pred)
 {
-  unsigned __int64 uVar1;
-  unsigned int uStack_40;
-  int iStack_3c;
-  unsigned char auStack_30 [32];
-  
-  iStack_3c = *(int *)(param_1 + 0x38);
-  if (iStack_3c == 0) {
-    uVar1 = 1;
-  }
-  else {
-    uStack_40 = *(unsigned int *)(param_1 + 0x34);
-    uVar1 = fn_826A5E90(auStack_30);
-    uVar1 = fn_826A5F00(&uStack_40,uVar1);
-  }
-  return uVar1;
-}
+    Functor_826A6098 copy;
 
+    if (self->items.size != 0) {
+        Vec_826A6098 items;
+        items.data = self->items.data;
+        items.size = self->items.size;
+        return fn_826A5F00(&items, fn_826A5E90(&copy, pred));
+    }
+    return 1;
+}

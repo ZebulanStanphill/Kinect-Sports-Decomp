@@ -1,28 +1,35 @@
-void fn_82FF4618(int *param_1,int param_2)
+typedef struct Node_82FF4618 Node_82FF4618;
 
+typedef struct Table_82FF4618 {
+    int pad0;
+    Node_82FF4618 *buckets[0x1f];
+} Table_82FF4618;
+
+typedef struct Iter_82FF4618 {
+    Node_82FF4618 **tbl;
+    unsigned int bucket;
+    Node_82FF4618 *node;
+} Iter_82FF4618;
+
+void fn_82FF4618(Iter_82FF4618 *it, Table_82FF4618 *t)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  
-  iVar1 = *(int *)(param_2 + 4);
-  *param_1 = param_2 + 4;
-  param_1[1] = 0;
-  param_1[2] = iVar1;
-  if (iVar1 != 0) {
-    return;
-  }
-  uVar3 = 0;
-  do {
-    uVar2 = uVar3 + 1;
-    param_1[1] = uVar2;
-    if (0x1e < uVar2) {
-      return;
-    }
-    iVar1 = *(int *)((uVar3 + 2) * 4 + param_2);
-    param_1[2] = iVar1;
-    uVar3 = uVar2;
-  } while (iVar1 == 0);
-  return;
+    Node_82FF4618 *n;
+    unsigned int i, j;
+    n = t->buckets[0];
+    it->tbl = t->buckets;
+    it->bucket = 0;
+    it->node = n;
+    if (n != 0)
+        return;
+    i = 0;
+    do {
+        Node_82FF4618 **slot;
+        j = i + 1;
+        it->bucket = j;
+        if (j >= 0x1f)
+            return;
+        slot = &it->node;
+        *slot = t->buckets[j];
+        i = j;
+    } while (it->node == 0);
 }
-

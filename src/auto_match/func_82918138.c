@@ -1,22 +1,12 @@
-extern int fn_82631350();
+extern void fn_82631350(void *device, unsigned int start, const float *data, unsigned int count);
 
-
-unsigned __int64
-fn_82918138(unsigned __int64 param_1,unsigned __int64 param_2,int param_3,int *param_4,unsigned __int64 param_5)
-
+int fn_82918138(void *device, unsigned int start, const float *data, int *values, unsigned int count)
 {
-  __int64 lVar1;
-  
-  lVar1 = (param_5 & 0x3fffffff) << 2;
-  if ((param_5 & 0x3fffffff) != 0) {
-    param_3 = param_3 - (int)param_4;
-    do {
-      *param_4 = (int)*(float *)(param_3 + (int)param_4);
-      param_4 = param_4 + 1;
-      lVar1 = lVar1 + -1;
-    } while (lVar1 != 0);
-  }
-  fn_82631350();
-  return 0;
-}
+    unsigned int i, n = count * 4;
 
+    for (i = 0; i < n; i++) {
+        values[i] = (int)data[i];
+    }
+    fn_82631350(device, start, data, count);
+    return 0;
+}

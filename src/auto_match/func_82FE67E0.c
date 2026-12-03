@@ -1,31 +1,30 @@
-extern unsigned int *auStack_40;
-extern unsigned int fStack_38;
-extern int fn_8300F1F0();
-extern int fn_8300F208();
-extern unsigned int lbl_821AAD20;
+extern int fn_8300F1F0(void);
+extern int fn_8300F208(unsigned int queue, void *msg, unsigned short size);
 extern unsigned int lbl_832642E4;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_3e;
 
+/* The message is packed: the float field is stored through an integer
+   register (stfs/lwz/stw), as the compiler does for an unaligned float. */
+#pragma pack(push, 1)
 
-unsigned __int64 fn_82FE67E0(double param_1,unsigned int param_2)
+typedef struct {
+    unsigned short f0;
+    unsigned short type;
+    unsigned int id;
+    float value;
+    unsigned char pad[0x24];
+} Msg_82FE67E0;
 
+#pragma pack(pop)
+
+int fn_82FE67E0(unsigned int id, float value)
 {
-  unsigned short uVar2;
-  unsigned __int64 uVar1;
-  unsigned char auStack_40 [2];
-  unsigned short uStack_3e;
-  unsigned int uStack_3c;
-  float fStack_38;
-  
-  if (param_1 <= (double)lbl_821AAD20) {
-    return 0x1f;
-  }
-  fStack_38 = (float)param_1;
-  uStack_3e = 0x22;
-  uStack_3c = param_2;
-  uVar2 = fn_8300F1F0();
-  uVar1 = fn_8300F208(lbl_832642E4,auStack_40,uVar2);
-  return uVar1;
-}
+    Msg_82FE67E0 m;
 
+    if (value <= 0.0f) {
+        return 0x1f;
+    }
+    m.type = 0x22;
+    m.id = id;
+    m.value = value;
+    return fn_8300F208(lbl_832642E4, &m, fn_8300F1F0());
+}

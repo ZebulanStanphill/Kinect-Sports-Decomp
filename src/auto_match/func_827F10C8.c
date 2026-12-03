@@ -1,24 +1,44 @@
-extern int fn_827F3770();
-extern int fn_827F4248();
-extern unsigned int lbl_8201DD0C;
+/* Constructor: base constructor (fn_827F4248) with the embedded member at 0xf4, then the
+   vtable, the fields fn_827F0EF0 resets, and the member's own constructor. */
 
+typedef struct Pair_827F10C8 {
+    unsigned short a;
+    unsigned short b;
+} Pair_827F10C8;
 
-unsigned int * fn_827F10C8(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+typedef struct Obj_827F10C8 {
+    void *vtbl;
+    char pad4[0xe0 - 4];
+    unsigned short fe0[4];     /* 0xe0 */
+    Pair_827F10C8 fe8;         /* 0xe8: b holds flags */
+    Pair_827F10C8 fec;         /* 0xec */
+    unsigned int ff0;          /* 0xf0 */
+    char member[0x188 - 0xf4]; /* 0xf4 */
+    unsigned char f188;        /* 0x188 */
+} Obj_827F10C8;
 
+extern char lbl_8201DD0C[];
+extern void fn_827F4248(Obj_827F10C8 *self, void *member, void *arg, int a, int b);
+extern void fn_827F3770(void *member, void *arg);
+
+static __forceinline void ClearPair_827F10C8(Pair_827F10C8 *p)
 {
-  fn_827F4248(param_1,param_1 + 0x3d,param_3,0,0);
-  *(unsigned short *)(param_1 + 0x38) = 0;
-  *param_1 = &lbl_8201DD0C;
-  *(unsigned short *)((int)param_1 + 0xe2) = 0;
-  *(unsigned short *)(param_1 + 0x39) = 0;
-  *(unsigned short *)((int)param_1 + 0xe6) = 0;
-  *(unsigned short *)(param_1 + 0x3a) = 0;
-  *(unsigned short *)((int)param_1 + 0xea) = 0;
-  *(unsigned short *)(param_1 + 0x3b) = 0;
-  *(unsigned short *)((int)param_1 + 0xee) = 0;
-  param_1[0x3c] = 0xffff;
-  fn_827F3770(param_1 + 0x3d,param_2);
-  *(unsigned char *)(param_1 + 0x62) = 0;
-  return param_1;
+    p->a = 0;
+    p->b = 0;
 }
 
+Obj_827F10C8 *fn_827F10C8(Obj_827F10C8 *self, void *arg1, void *arg2)
+{
+    fn_827F4248(self, self->member, arg2, 0, 0);
+    self->vtbl = lbl_8201DD0C;
+    self->fe0[0] = 0;
+    self->fe0[1] = 0;
+    self->fe0[2] = 0;
+    self->fe0[3] = 0;
+    ClearPair_827F10C8(&self->fe8);
+    ClearPair_827F10C8(&self->fec);
+    self->ff0 = 0xffff;
+    fn_827F3770(self->member, arg1);
+    self->f188 = 0;
+    return self;
+}

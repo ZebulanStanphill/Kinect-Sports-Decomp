@@ -1,21 +1,33 @@
-extern int fn_82381BC0();
-extern int fn_828976D0();
+typedef struct {
+    char pad[0x4c];
+    int x;
+} Item_828CF4A8;
 
+typedef struct Node_828CF4A8 {
+    struct Node_828CF4A8 *left;
+    struct Node_828CF4A8 *parent;
+    struct Node_828CF4A8 *right;
+    int key;
+    Item_828CF4A8 *item;
+} Node_828CF4A8;
 
-void fn_828CF4A8(unsigned __int64 param_1,int param_2)
+typedef struct {
+    char pad[0x220];
+    Node_828CF4A8 *head;
+} Obj_828CF4A8;
 
+extern void fn_828976D0(int x);
+extern void fn_82381BC0(Node_828CF4A8 **it);
+
+void fn_828CF4A8(void *self, Obj_828CF4A8 *o)
 {
-  int aiStack_20 [4];
-  
-  aiStack_20[0] = **(int **)(param_2 + 0x220);
-  if ((int *)aiStack_20[0] != *(int **)(param_2 + 0x220)) {
-    do {
-      if (*(int *)(*(int *)(aiStack_20[0] + 0x10) + 0x4c) != 0) {
-        fn_828976D0();
-      }
-      fn_82381BC0(aiStack_20);
-    } while (aiStack_20[0] != *(int *)(param_2 + 0x220));
-  }
-  return;
+    Node_828CF4A8 *it;
+    for (it = o->head->left; it != o->head;) {
+        if (it->item->x != 0) {
+            fn_828976D0(it->item->x);
+            fn_82381BC0(&it);
+        } else {
+            fn_82381BC0(&it);
+        }
+    }
 }
-

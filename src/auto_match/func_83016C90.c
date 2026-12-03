@@ -1,28 +1,35 @@
-void fn_83016C90(int *param_1,int param_2)
+typedef struct Node_83016C90 Node_83016C90;
 
+typedef struct Table_83016C90 {
+    int pad0;
+    Node_83016C90 *buckets[0xc1];
+} Table_83016C90;
+
+typedef struct Iter_83016C90 {
+    Node_83016C90 **tbl;
+    unsigned int bucket;
+    Node_83016C90 *node;
+} Iter_83016C90;
+
+void fn_83016C90(Iter_83016C90 *it, Table_83016C90 *t)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  
-  iVar1 = *(int *)(param_2 + 4);
-  *param_1 = param_2 + 4;
-  param_1[1] = 0;
-  param_1[2] = iVar1;
-  if (iVar1 != 0) {
-    return;
-  }
-  uVar3 = 0;
-  do {
-    uVar2 = uVar3 + 1;
-    param_1[1] = uVar2;
-    if (0xc0 < uVar2) {
-      return;
-    }
-    iVar1 = *(int *)((uVar3 + 2) * 4 + param_2);
-    param_1[2] = iVar1;
-    uVar3 = uVar2;
-  } while (iVar1 == 0);
-  return;
+    Node_83016C90 *n;
+    unsigned int i, j;
+    n = t->buckets[0];
+    it->tbl = t->buckets;
+    it->bucket = 0;
+    it->node = n;
+    if (n != 0)
+        return;
+    i = 0;
+    do {
+        Node_83016C90 **slot;
+        j = i + 1;
+        it->bucket = j;
+        if (j >= 0xc1)
+            return;
+        slot = &it->node;
+        *slot = t->buckets[j];
+        i = j;
+    } while (it->node == 0);
 }
-

@@ -1,30 +1,24 @@
-extern unsigned int *auStack_40;
-extern int fn_8300F118();
-extern int fn_8300F208();
-extern unsigned int iStack_3c;
+extern int fn_8300F118(void);
+extern int fn_8300F208(unsigned int queue, void *msg, unsigned short size);
 extern unsigned int lbl_832642E4;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3e;
 
+typedef struct {
+    unsigned short f0;
+    unsigned short type;
+    unsigned int handle;
+    unsigned int value;
+    unsigned char pad[0x24];
+} Msg_82FE7008;
 
-unsigned __int64 fn_82FE7008(int param_1)
-
+int fn_82FE7008(unsigned int handle)
 {
-  unsigned short uVar2;
-  unsigned __int64 uVar1;
-  unsigned char auStack_40 [2];
-  unsigned short uStack_3e;
-  int iStack_3c;
-  unsigned int uStack_38;
-  
-  if ((param_1 != 0) && (param_1 != -1)) {
-    uStack_3e = 6;
-    uStack_38 = 0;
-    iStack_3c = param_1;
-    uVar2 = fn_8300F118();
-    uVar1 = fn_8300F208(lbl_832642E4,auStack_40,uVar2);
-    return uVar1;
-  }
-  return 2;
-}
+    Msg_82FE7008 m;
 
+    if (handle == 0 || handle == 0xffffffff) {
+        return 2;
+    }
+    m.type = 6;
+    m.handle = handle;
+    m.value = 0;
+    return fn_8300F208(lbl_832642E4, &m, fn_8300F118());
+}

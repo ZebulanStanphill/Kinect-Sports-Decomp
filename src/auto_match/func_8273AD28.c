@@ -1,25 +1,21 @@
-extern int fn_82681898();
-extern int fn_82695468();
-extern int fn_826954C0();
+typedef struct Owner_8273AD28 {
+    int unk0;
+    int out;    /* 0x4 */
+    char *item; /* 0x8: points 0x10 bytes into the object */
+} Owner_8273AD28;
 
+extern void fn_82681898(int out, double value);
+extern unsigned char fn_82695468(Owner_8273AD28 *self, int id);
+extern void fn_826954C0(Owner_8273AD28 *self, const char *name, int a, int b);
 
-void fn_8273AD28(int param_1)
-
+void fn_8273AD28(Owner_8273AD28 *self)
 {
-  char cVar1;
-  int iVar2;
-  
-  cVar1 = fn_82695468(param_1,0x23);
-  if (cVar1 == '\0') {
-    fn_826954C0(param_1,0xffffffff8200eeb4,0,0);
-  }
-  else {
-    iVar2 = *(int *)(param_1 + 8) + -0x10;
-    if (*(int *)(param_1 + 8) == 0) {
-      iVar2 = 0;
-    }
-    fn_82681898((double)(__int64)*(int *)(iVar2 + 0x3c),*(unsigned int *)(param_1 + 4));
-  }
-  return;
-}
+    char *obj;
 
+    if (fn_82695468(self, 0x23) == 0) {
+        fn_826954C0(self, "Date", 0, 0);
+    } else {
+        obj = self->item ? self->item - 0x10 : 0;
+        fn_82681898(self->out, (double)*(int *)(obj + 0x3c));
+    }
+}

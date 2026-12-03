@@ -1,27 +1,27 @@
-extern int fn_824B4310();
-extern int fn_8265C9E0();
-extern unsigned int lbl_821C030C;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Obj_824B5018 {
+    void *vtable;
+    char pad4[0x44];
+    float x;
+    float y;
+    float z;
+} Obj_824B5018;
 
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_824B4310(Obj_824B5018 *self, int arg);
+extern char lbl_821C030C[];
 
-unsigned int * fn_824B5018(unsigned __int64 param_1)
-
+Obj_824B5018 *fn_824B5018(int arg)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  
-  puVar2 = (unsigned int *)fn_8265C9E0(0x54);
-  if (puVar2 == (unsigned int *)0x0) {
-    puVar2 = (unsigned int *)0x0;
-  }
-  else {
-    fn_824B4310(puVar2,param_1);
-    uVar1 = ltcg_pool_0_0f;
-    *puVar2 = &lbl_821C030C;
-    puVar2[0x12] = uVar1;
-    puVar2[0x13] = uVar1;
-    puVar2[0x14] = uVar1;
-  }
-  return puVar2;
-}
+    Obj_824B5018 *obj;
 
+    obj = (Obj_824B5018 *)fn_8265C9E0(0x54);
+    if (obj != 0) {
+        fn_824B4310(obj, arg);
+        obj->vtable = lbl_821C030C;
+        obj->x = 0.0f;
+        obj->y = 0.0f;
+        obj->z = 0.0f;
+        return obj;
+    }
+    return 0;
+}

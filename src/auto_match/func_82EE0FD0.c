@@ -1,19 +1,24 @@
-extern int fn_82EE0958();
+typedef struct Value_82EE0FD0 {
+    unsigned char bytes[0x18];
+} Value_82EE0FD0;
 
+typedef struct List_82EE0FD0 {
+    char pad0[0x20c];
+    unsigned int count;
+} List_82EE0FD0;
 
-unsigned int fn_82EE0FD0(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned int *param_5)
+extern int fn_82EE0958(List_82EE0FD0 *list, unsigned int index, Value_82EE0FD0 value);
 
+int fn_82EE0FD0(List_82EE0FD0 *list, Value_82EE0FD0 value, unsigned int *outIndex)
 {
-  unsigned int uVar1;
-  
-  if (param_5 != (unsigned int *)0x0) {
-    *param_5 = *(unsigned int *)(param_1 + 0x20c);
-  }
-  uVar1 = fn_82EE0958(param_1,*(unsigned int *)(param_1 + 0x20c),param_2,param_3,param_4);
-  if (-1 < (int)uVar1) {
-    *(int *)(param_1 + 0x20c) = *(int *)(param_1 + 0x20c) + 1;
-  }
-  return uVar1 >> 0x1f ^ 1;
-}
+    int hr;
 
+    if (outIndex != 0) {
+        *outIndex = list->count;
+    }
+    hr = fn_82EE0958(list, list->count, value);
+    if (hr >= 0) {
+        list->count++;
+    }
+    return hr >= 0;
+}
