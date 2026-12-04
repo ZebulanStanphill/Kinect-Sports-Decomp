@@ -1,51 +1,46 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AA66A8();
-extern int fn_82B467D8();
-extern int fn_82B46A70();
-extern int fn_82B4A328();
-extern int fn_82B4A7C0();
+typedef struct Value_82B4A978 {
+    int pad00;
+    int kind;
+    char pad08[0x3c - 8];
+    void *swizzle;
+} Value_82B4A978;
 
+typedef struct Item_82B4A978 {
+    char pad00[0x18];
+    Value_82B4A978 *value;
+} Item_82B4A978;
 
-void fn_82B4A978(unsigned __int64 param_1,unsigned __int64 param_2,__int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned int *param_7)
+__declspec(noreturn) extern void fn_82AA66A8(void *ctx, int code, ...);
+extern Item_82B4A978 *fn_82B4A7C0(void *ctx, const char *name, unsigned int index, unsigned int count,
+                                  int type, int rows, int columns, void **statements);
+extern void *fn_82B4A328(void *ctx, unsigned int kind, unsigned int index);
+extern void *fn_82B46A70(void *ctx, unsigned int reg, unsigned int index, int columns);
+extern void *fn_82B467D8(void *ctx, void *value, void *next, const char *name);
 
+static unsigned char IsPowerOfTwo_82B4A978(unsigned int value)
 {
-  bool bVar1;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  
-  if ((param_4 & 0xffffffff) == 0) goto LAB_82b4aa68;
-  uVar5 = param_4 + 1;
-  if (uVar5 == 0) {
-LAB_82b4a9c0:
-    bVar1 = false;
-  }
-  else {
-    bVar1 = true;
-    if (uVar5 != (uVar5 & ~param_4)) goto LAB_82b4a9c0;
-  }
-  if (bVar1) {
-    lVar6 = 0x20 - LZCOUNT((int)param_4);
-    iVar3 = fn_82B4A7C0(param_1,0,param_3 + 0x260,1,0xc,1,lVar6);
-    iVar3 = *(int *)(iVar3 + 0x18);
-    if ((iVar3 != 0) && (*(int *)(iVar3 + 4) == 0xb)) {
-      uVar4 = fn_82B4A328(param_1,(param_5 & 0xffffffff) >> 4,param_5 & 0xf);
-      *(unsigned int *)(iVar3 + 0x3c) = uVar4;
-      uVar2 = fn_82B46A70(param_1,param_3,param_3 + 0x260,lVar6);
-      uVar4 = fn_82B467D8(param_1,uVar2,*param_7,0xffffffff8202df2c);
-      *param_7 = uVar4;
-      return;
-    }
-                    /* WARNING: Subroutine does not return */
-    fn_82AA66A8(param_1,0x12c1);
-  }
-LAB_82b4aa68:
-                    /* WARNING: Subroutine does not return */
-  fn_82AA66A8(param_1,0xdac,param_2);
+    return value != 0 && value - (value & ~(value - 1)) == 0;
 }
 
+void fn_82B4A978(void *ctx, const char *name, unsigned int reg, unsigned int mask, unsigned int source,
+                 void **statements, void **list)
+{
+    unsigned int kind = source >> 4;
+    unsigned int component = source & 0xf;
+
+    if (mask != 0 && IsPowerOfTwo_82B4A978(mask + 1)) {
+        int columns = 32 - _CountLeadingZeros(mask);
+        unsigned int index = reg + 0x260;
+        void *stmt;
+        Value_82B4A978 *value = fn_82B4A7C0(ctx, 0, index, 1, 0xc, 1, columns, statements)->value;
+
+        if (value == 0 || value->kind != 0xb) {
+            fn_82AA66A8(ctx, 0x12c1);
+        }
+        value->swizzle = fn_82B4A328(ctx, kind, component);
+        stmt = fn_82B46A70(ctx, reg, index, columns);
+        *list = fn_82B467D8(ctx, stmt, *list, "Stmts");
+        return;
+    }
+    fn_82AA66A8(ctx, 0xdac, name);
+}

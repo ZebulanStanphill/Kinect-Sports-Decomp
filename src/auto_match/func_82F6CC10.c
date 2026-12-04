@@ -1,64 +1,72 @@
-extern int _initterm();
-extern int fn_82F6CD94();
-extern int _lock();
-extern int iRam832633b0;
-extern int iRam832633b4;
-extern unsigned int iStack0000001c;
-extern unsigned int lbl_832633AC;
-extern unsigned int lbl_8329F724;
-extern unsigned int lbl_8329F728;
+typedef void (*ExitFn_82F6CC10)(void);
 
+extern int _C_Exit_Done;
+extern int _C_Termination_Done;
+extern char _exitflag;
+extern ExitFn_82F6CC10 *__onexitbegin;
+extern ExitFn_82F6CC10 *__onexitend;
+extern ExitFn_82F6CC10 __xp_a[];
+extern ExitFn_82F6CC10 __xp_z[];
+extern ExitFn_82F6CC10 __xt_a[];
+extern ExitFn_82F6CC10 __xt_z[];
+extern void _lock(int lock);
+extern void _unlock(int lock);
+extern void _initterm(ExitFn_82F6CC10 *first, ExitFn_82F6CC10 *last);
+__declspec(noreturn) extern void KeBugCheck(unsigned int code);
 
-void doexit(int param_1,int param_2)
-
+void doexit(int quick, int returnToCaller)
 {
-  int (**pcVar1)();
-  int iVar2;
-  int *piVar3;
-  int *piVar4;
-  int *piVar5;
-  int *piVar6;
-  int iStack0000001c;
-  
-  iStack0000001c = param_2;
-  _lock(8);
-  if (iRam832633b4 != 1) {
-    iVar2 = -0x7cda0000;
-    if (iRam832633b0 == 1) {
-      iVar2 = -0x7cda0000;
-      KeBugCheck(0);
-    }
-    *(unsigned int *)(iVar2 + 0x33b0) = 1;
-    lbl_832633AC = (unsigned char)param_2;
-    if (param_1 == 0) {
-      piVar4 = lbl_8329F728;
-      piVar5 = lbl_8329F728;
-      piVar3 = lbl_8329F724;
-      piVar6 = lbl_8329F724;
-      if (lbl_8329F728 != (int *)0x0) {
-        while (piVar6 = piVar6 + -1, piVar4 <= piVar6) {
-          if (*piVar6 != 0) {
-            if (piVar6 < piVar4) break;
-            pcVar1 = (int (**)())*piVar6;
-            *piVar6 = 0;
-            (*pcVar1)();
-            if ((piVar5 != lbl_8329F728) || (piVar3 != lbl_8329F724)) {
-              piVar4 = lbl_8329F728;
-              piVar5 = lbl_8329F728;
-              piVar3 = lbl_8329F724;
-              piVar6 = lbl_8329F724;
+    _lock(8);
+    __try {
+        if (_C_Exit_Done != 1) {
+            if (_C_Termination_Done == 1) {
+                KeBugCheck(0);
             }
-          }
-        }
-      }
-      _initterm(0xffffffff83153548,0xffffffff83153554);
-    }
-    _initterm(0xffffffff83153558,0xffffffff8315355c);
-  }
-  fn_82F6CD94();
-  if (iStack0000001c == 0) {
-    KeBugCheck(0);
-  }
-  return;
-}
+            _C_Termination_Done = 1;
+            _exitflag = (char)returnToCaller;
+            if (!quick) {
+                ExitFn_82F6CC10 *cursor;
+                ExitFn_82F6CC10 *seenBegin;
+                ExitFn_82F6CC10 *begin = __onexitbegin;
+                ExitFn_82F6CC10 *seenEnd;
 
+                if (begin != 0) {
+                    seenBegin = begin;
+                    cursor = __onexitend;
+                    seenEnd = cursor;
+                    for (;;) {
+                        ExitFn_82F6CC10 fn;
+                        ExitFn_82F6CC10 *newBegin;
+                        ExitFn_82F6CC10 *newEnd;
+
+                        while (--cursor >= begin && *cursor == 0) {
+                        }
+                        if (cursor < begin) {
+                            break;
+                        }
+                        fn = *cursor;
+                        *cursor = 0;
+                        fn();
+                        newBegin = __onexitbegin;
+                        newEnd = __onexitend;
+                        if (seenBegin != newBegin || seenEnd != newEnd) {
+                            seenBegin = newBegin;
+                            begin = newBegin;
+                            seenEnd = newEnd;
+                            cursor = newEnd;
+                        }
+                    }
+                }
+                _initterm(__xp_a, __xp_z);
+            }
+            _initterm(__xt_a, __xt_z);
+        }
+    } __finally {
+        if (returnToCaller) {
+            _unlock(8);
+        }
+    }
+    if (!returnToCaller) {
+        KeBugCheck(0);
+    }
+}

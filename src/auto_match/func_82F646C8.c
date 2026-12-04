@@ -1,63 +1,70 @@
-extern int fn_82F63C78();
-extern int free();
-extern int fn_82F64818();
-extern int fn_82F664B0();
-extern int malloc();
-extern int fn_82F71CD0();
-extern int fn_82F78020();
-extern unsigned int iStack00000014;
+typedef struct NameNode_82F646C8 {
+    char *name;
+    struct NameNode_82F646C8 *next;
+} NameNode_82F646C8;
 
+typedef struct NameList_82F646C8 {
+    int pad0;
+    NameNode_82F646C8 *head;
+} NameList_82F646C8;
 
-unsigned int fn_82F646C8(int param_1,int param_2)
+typedef struct TypeName_82F646C8 {
+    void *vtable;
+    char *undecorated;
+    char decorated[1];
+} TypeName_82F646C8;
 
+typedef void *(*AllocFn_82F646C8)(unsigned int size);
+typedef void (*FreeFn_82F646C8)(void *block);
+
+extern unsigned int strlen(const char *s);
+#pragma intrinsic(strlen)
+extern void *malloc(unsigned int size);
+extern void free(void *block);
+extern void _lock(int lock);
+extern void _unlock(int lock);
+extern char *fn_82F78020(char *buffer, const char *decorated, int length, AllocFn_82F646C8 alloc,
+                         FreeFn_82F646C8 release, unsigned short flags);
+extern int fn_82F664B0(char *dst, unsigned int size, const char *src);
+extern void fn_82F63C78(const void *expression, const void *function, const void *file, unsigned int line,
+                        unsigned int reserved);
+
+char *fn_82F646C8(TypeName_82F646C8 *self, NameList_82F646C8 *list)
 {
-  char cVar1;
-  char *pcVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar2;
-  int iVar5;
-  char *pcVar6;
-  char *pcVar7;
-  int iStack00000014;
-  
-  if (*(int *)(param_1 + 4) == 0) {
-    iStack00000014 = param_1;
-    pcVar3 = (char *)fn_82F78020(0,param_1 + 9,0,0xffffffff82f68bf0,0xffffffff82f641f8,0x2800);
-    pcVar6 = pcVar3;
-    if (pcVar3 == (char *)0x0) {
-      return 0;
-    }
-    do {
-      cVar1 = *pcVar6;
-      pcVar6 = pcVar6 + 1;
-    } while (cVar1 != '\0');
-    pcVar6 = pcVar6 + (-1 - (int)pcVar3);
-    while ((pcVar6 != (char *)0x0 && (pcVar7 = pcVar6 + -1, pcVar3[(int)pcVar7] == ' '))) {
-      pcVar3[(int)pcVar7] = '\0';
-      pcVar6 = pcVar7;
-    }
-    fn_82F71CD0(0xe);
-    if ((*(int *)(param_1 + 4) == 0) &&
-       (puVar4 = (unsigned int *)malloc(8), puVar4 != (unsigned int *)0x0)) {
-      uVar2 = malloc(pcVar6 + 1);
-      *(int *)(param_1 + 4) = (int)uVar2;
-      if ((uVar2 & 0xffffffff) == 0) {
-        free(puVar4);
-      }
-      else {
-        iVar5 = fn_82F664B0(uVar2,pcVar6 + 1,pcVar3);
-        if (iVar5 != 0) {
-                    /* WARNING: Subroutine does not return */
-          fn_82F63C78(0,0,0,0,0);
-        }
-        *puVar4 = *(unsigned int *)(param_1 + 4);
-        puVar4[1] = *(unsigned int *)(param_2 + 4);
-        *(unsigned int **)(param_2 + 4) = puVar4;
-      }
-    }
-    free(pcVar3);
-    fn_82F64818();
-  }
-  return *(unsigned int *)(param_1 + 4);
-}
+    if (self->undecorated == 0) {
+        char *name = fn_82F78020(0, self->decorated + 1, 0, malloc, free, 0x2800);
+        unsigned int last;
 
+        if (name == 0) {
+            return 0;
+        }
+        last = strlen(name);
+        while (last-- != 0 && name[last] == ' ') {
+            name[last] = 0;
+        }
+        _lock(0xe);
+        __try {
+            if (self->undecorated == 0) {
+                NameNode_82F646C8 *node = (NameNode_82F646C8 *)malloc(sizeof(NameNode_82F646C8));
+
+                if (node != 0) {
+                    self->undecorated = (char *)malloc(last + 2);
+                    if (self->undecorated != 0) {
+                        if (fn_82F664B0(self->undecorated, last + 2, name) != 0) {
+                            fn_82F63C78(0, 0, 0, 0, 0);
+                        }
+                        node->name = self->undecorated;
+                        node->next = list->head;
+                        list->head = node;
+                    } else {
+                        free(node);
+                    }
+                }
+            }
+            free(name);
+        } __finally {
+            _unlock(0xe);
+        }
+    }
+    return self->undecorated;
+}

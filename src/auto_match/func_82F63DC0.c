@@ -1,53 +1,49 @@
-extern int fn_82F63EA4();
-extern int _lockexit();
-extern int realloc();
-extern int _msize();
-extern unsigned int lbl_8329F724;
-extern unsigned int lbl_8329F728;
-extern unsigned int uStack_60;
+typedef int (*ExitFn_82F63DC0)(void);
 
+extern ExitFn_82F63DC0 *__onexitbegin;
+extern ExitFn_82F63DC0 *__onexitend;
+extern void _lockexit(void);
+extern void _unlockexit(void);
+extern unsigned int _msize(void *block);
+extern void *realloc(void *block, unsigned int size);
 
-unsigned int _onexit(unsigned int param_1)
-
+ExitFn_82F63DC0 _onexit(ExitFn_82F63DC0 func)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int uStack_60;
-  
-  _lockexit();
-  puVar1 = lbl_8329F728;
-  puVar3 = lbl_8329F724;
-  if (lbl_8329F728 <= lbl_8329F724) {
-    iVar4 = (int)lbl_8329F724 - (int)lbl_8329F728;
-    uVar5 = iVar4 + 4;
-    if (3 < uVar5) {
-      uVar2 = _msize(lbl_8329F728);
-      if (uVar2 < uVar5) {
-        uVar5 = uVar2;
-        if (0x7ff < uVar2) {
-          uVar5 = 0x800;
-        }
-        if (((uVar5 + uVar2 < uVar2) ||
-            (puVar3 = (unsigned int *)realloc(puVar1), puVar3 == (unsigned int *)0x0)) &&
-           ((uVar2 + 0x10 < uVar2 ||
-            (puVar3 = (unsigned int *)realloc(puVar1), puVar3 == (unsigned int *)0x0))))
-        goto LAB_82f63e84;
-        lbl_8329F728 = puVar3;
-        puVar3 = lbl_8329F728 + (iVar4 >> 2);
-      }
-      lbl_8329F724 = puVar3 + 1;
-      *puVar3 = param_1;
-      uStack_60 = param_1;
-      goto LAB_82f63e8c;
-    }
-  }
-LAB_82f63e84:
-  uStack_60 = 0;
-LAB_82f63e8c:
-  fn_82F63EA4();
-  return uStack_60;
-}
+    ExitFn_82F63DC0 result;
 
+    _lockexit();
+    __try {
+        ExitFn_82F63DC0 *end = __onexitend;
+        ExitFn_82F63DC0 *begin = __onexitbegin;
+        unsigned int needed;
+        unsigned int capacity;
+        unsigned int grow;
+        ExitFn_82F63DC0 *table;
+
+        if (end < begin || (needed = (unsigned int)((char *)end - (char *)begin) + sizeof(ExitFn_82F63DC0)) <
+                               sizeof(ExitFn_82F63DC0)) {
+            result = 0;
+            __leave;
+        }
+        capacity = _msize(begin);
+        if (capacity < needed) {
+            grow = capacity < 0x800 ? capacity : 0x800;
+            if (capacity + grow < capacity ||
+                (table = (ExitFn_82F63DC0 *)realloc(begin, capacity + grow)) == 0) {
+                if (capacity + 16 < capacity ||
+                    (table = (ExitFn_82F63DC0 *)realloc(begin, capacity + 16)) == 0) {
+                    result = 0;
+                    __leave;
+                }
+            }
+            __onexitbegin = table;
+            end = table + (end - begin);
+        }
+        *end = func;
+        result = func;
+        __onexitend = end + 1;
+    } __finally {
+        _unlockexit();
+    }
+    return result;
+}

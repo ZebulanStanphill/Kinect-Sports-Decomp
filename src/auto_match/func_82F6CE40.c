@@ -1,84 +1,80 @@
-extern int fn_82F63BA0();
-extern int fn_82F68240();
-extern int _lock_file();
-extern int fn_82F6CFD0();
-extern int fn_82F709B8();
-extern int fn_82F7C468();
-extern int fn_82F816D0();
-extern int fn_82F817C0();
-extern unsigned int lbl_831BBF60;
-extern unsigned int lbl_8329F620;
-extern unsigned int stack0x00000020;
-extern unsigned int uStack00000020;
-extern unsigned int uStack00000028;
-extern unsigned int uStack00000030;
-extern unsigned int uStack00000038;
-extern unsigned int uStack00000040;
-extern unsigned int uStack00000048;
-extern unsigned int uStack_40;
+typedef char *va_list;
+void __cdecl __va_start(va_list *, ...);
 
+typedef struct Stream_82F6CE40 {
+    char *ptr;
+    int count;
+    char *base;
+    int flags;
+} Stream_82F6CE40;
 
-unsigned __int64 fprintf(int param_1,__int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                       unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+typedef struct HandleInfo_82F6CE40 {
+    int handle;
+    char mode;
+    char pad5[0x28 - 5];
+    char textMode : 7;
+    char unicode : 1;
+    char pad29[0x48 - 0x29];
+} HandleInfo_82F6CE40;
 
+extern HandleInfo_82F6CE40 *lbl_8329F620[];
+extern HandleInfo_82F6CE40 lbl_831BBF60;
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern void _lock_file(Stream_82F6CE40 *stream);
+extern void fn_82F6AD40(Stream_82F6CE40 *stream);
+extern int fn_82F7C468(Stream_82F6CE40 *stream);
+extern int fn_82F816D0(Stream_82F6CE40 *stream);
+extern int fn_82F709B8(Stream_82F6CE40 *stream, const char *format, void *locale, va_list args);
+extern void fn_82F817C0(int buffered, Stream_82F6CE40 *stream);
+
+#define HANDLE_INFO(fd) ((fd) == -1 || (fd) == -2 ? &lbl_831BBF60 : &lbl_8329F620[(fd) >> 5][(fd) & 31])
+
+int fprintf(Stream_82F6CE40 *stream, const char *format, ...)
 {
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar1;
-  unsigned char *puVar4;
-  unsigned char *puVar5;
-  int iVar6;
-  unsigned __int64 uStack00000020;
-  unsigned __int64 uStack00000028;
-  unsigned __int64 uStack00000030;
-  unsigned __int64 uStack00000038;
-  unsigned __int64 uStack00000040;
-  unsigned __int64 uStack00000048;
-  unsigned int uStack_40;
-  
-  iVar6 = 0;
-  uStack_40 = 0;
-  uStack00000020 = param_3;
-  uStack00000028 = param_4;
-  uStack00000030 = param_5;
-  uStack00000038 = param_6;
-  uStack00000040 = param_7;
-  uStack00000048 = param_8;
-  if ((param_1 == 0) || (param_2 == param_2 + -1 + (unsigned __int64)(param_2 == 0))) {
-    puVar2 = (unsigned int *)fn_82F68240();
-    *puVar2 = 0x16;
-    fn_82F63BA0();
-    return 0xffffffffffffffff;
-  }
-  _lock_file(param_1);
-  if ((*(unsigned int *)(param_1 + 0xc) & 0x40) == 0) {
-    uVar3 = fn_82F7C468(param_1);
-    if ((uVar3 == 0xffffffff) || (uVar3 == 0xfffffffe)) {
-      puVar4 = &lbl_831BBF60;
-    }
-    else {
-      puVar4 = (unsigned char *)((&lbl_8329F620)[(int)uVar3 >> 5] + (uVar3 & 0x1f) * 0x48);
-    }
-    puVar5 = &lbl_831BBF60;
-    if ((puVar4[0x28] & 0xfe) == 0) {
-      if ((uVar3 != 0xffffffff) && (uVar3 != 0xfffffffe)) {
-        puVar5 = (unsigned char *)((&lbl_8329F620)[(int)uVar3 >> 5] + (uVar3 & 0x1f) * 0x48);
-      }
-      if ((puVar5[0x28] & 1) == 0) goto LAB_82f6cf80;
-    }
-    puVar2 = (unsigned int *)fn_82F68240();
-    *puVar2 = 0x16;
-    fn_82F63BA0();
-    iVar6 = -1;
-    uStack_40 = 0xffffffff;
-  }
-LAB_82f6cf80:
-  if (iVar6 == 0) {
-    uVar1 = fn_82F816D0(param_1);
-    uStack_40 = fn_82F709B8(param_1,param_2,0,&stack0x00000020);
-    fn_82F817C0(uVar1,param_1);
-  }
-  fn_82F6CFD0();
-  return (unsigned __int64)uStack_40;
-}
+    int result = 0;
+    va_list args;
+    Stream_82F6CE40 *locked;
 
+    {
+        int ok = stream != 0;
+
+        if (!ok) {
+            *_errno() = 22;
+            _invalid_parameter_noinfo();
+            return -1;
+        }
+    }
+    {
+        int ok = format != 0;
+
+        if (!ok) {
+            *_errno() = 22;
+            _invalid_parameter_noinfo();
+            return -1;
+        }
+    }
+    __va_start(&args, format);
+    locked = stream;
+    _lock_file(stream);
+    __try {
+        if (!(stream->flags & 0x40)) {
+            int fd = fn_82F7C468(stream);
+
+            if (HANDLE_INFO(fd)->textMode != 0 || HANDLE_INFO(fd)->unicode) {
+                *_errno() = 22;
+                _invalid_parameter_noinfo();
+                result = -1;
+            }
+        }
+        if (result == 0) {
+            int buffered = fn_82F816D0(stream);
+
+            result = fn_82F709B8(stream, format, 0, args);
+            fn_82F817C0(buffered, stream);
+        }
+    } __finally {
+        fn_82F6AD40(locked);
+    }
+    return result;
+}

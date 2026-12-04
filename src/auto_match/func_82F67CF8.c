@@ -1,32 +1,33 @@
-extern int fn_82F63BA0();
-extern int _fwrite_nolock();
-extern int fn_82F67DAC();
-extern int fn_82F68240();
-extern int _lock_file();
-extern unsigned int uStack0000002c;
+typedef struct Stream_82F67CF8 Stream_82F67CF8;
 
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern void _lock_file(Stream_82F67CF8 *stream);
+extern void fn_82F6AD40(Stream_82F67CF8 *stream);
+extern unsigned int _fwrite_nolock(const void *buffer, unsigned int size, unsigned int count,
+                                   Stream_82F67CF8 *stream);
 
-unsigned int
-fwrite(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,__int64 param_4,
-             unsigned __int64 param_5,unsigned __int64 param_6)
-
+unsigned int fwrite(const void *buffer, unsigned int size, unsigned int count, Stream_82F67CF8 *stream)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int uStack0000002c;
-  
-  uStack0000002c = (unsigned int)param_4;
-  if (((param_2 & 0xffffffff) != 0) && ((param_3 & 0xffffffff) != 0)) {
-    if (param_4 != 0) {
-      _lock_file(param_4);
-      uVar2 = _fwrite_nolock(param_1,param_2,param_3,param_4,param_5,param_6);
-      fn_82F67DAC();
-      return uVar2;
-    }
-    puVar1 = (unsigned int *)fn_82F68240();
-    *puVar1 = 0x16;
-    fn_82F63BA0();
-  }
-  return 0;
-}
+    unsigned int result;
 
+    if (size == 0 || count == 0) {
+        return 0;
+    }
+    {
+        int ok = stream != 0;
+
+        if (!ok) {
+            *_errno() = 22;
+            _invalid_parameter_noinfo();
+            return 0;
+        }
+    }
+    _lock_file(stream);
+    __try {
+        result = _fwrite_nolock(buffer, size, count, stream);
+    } __finally {
+        fn_82F6AD40(stream);
+    }
+    return result;
+}

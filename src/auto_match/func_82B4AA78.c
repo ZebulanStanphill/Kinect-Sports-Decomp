@@ -1,44 +1,40 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AA66A8();
-extern int fn_82B4A328();
-extern int fn_82B4A7C0();
+typedef struct Value_82B4AA78 {
+    int pad00;
+    int kind;
+    char pad08[0x2c - 8];
+    unsigned int flags;
+    char pad30[0x3c - 0x30];
+    void *swizzle;
+} Value_82B4AA78;
 
+typedef struct Item_82B4AA78 {
+    char pad00[0x18];
+    Value_82B4AA78 *value;
+} Item_82B4AA78;
 
-void fn_82B4AA78(unsigned __int64 param_1,unsigned __int64 param_2,__int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6)
+__declspec(noreturn) extern void fn_82AA66A8(void *ctx, int code, ...);
+extern Item_82B4AA78 *fn_82B4A7C0(void *ctx, const char *name, unsigned int index, unsigned int count,
+                                  int type, int rows, int columns, void **statements);
+extern void *fn_82B4A328(void *ctx, unsigned int kind, unsigned int index);
 
+static unsigned char IsPowerOfTwo_82B4AA78(unsigned int value)
 {
-  bool bVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  
-  if ((param_4 & 0xffffffff) == 0) goto LAB_82b4ab34;
-  uVar4 = param_4 + 1;
-  if (uVar4 == 0) {
-LAB_82b4aab8:
-    bVar1 = false;
-  }
-  else {
-    bVar1 = true;
-    if (uVar4 != (uVar4 & ~param_4)) goto LAB_82b4aab8;
-  }
-  if (bVar1) {
-    iVar2 = fn_82B4A7C0(param_1,0,param_3 + 0x270,1,0xc,1,0x20 - LZCOUNT((int)param_4));
-    iVar2 = *(int *)(iVar2 + 0x18);
-    if ((iVar2 != 0) && (*(int *)(iVar2 + 4) == 0xb)) {
-      *(unsigned int *)(iVar2 + 0x2c) = *(unsigned int *)(iVar2 + 0x2c) | 0x20;
-      uVar3 = fn_82B4A328(param_1,param_5,param_6);
-      *(unsigned int *)(iVar2 + 0x3c) = uVar3;
-      return;
-    }
-                    /* WARNING: Subroutine does not return */
-    fn_82AA66A8(param_1,0x12c1);
-  }
-LAB_82b4ab34:
-                    /* WARNING: Subroutine does not return */
-  fn_82AA66A8(param_1,0xdac,param_2);
+    return value != 0 && value - (value & ~(value - 1)) == 0;
 }
 
+void fn_82B4AA78(void *ctx, const char *name, unsigned int reg, unsigned int mask, unsigned int kind,
+                 unsigned int component, void **statements)
+{
+    if (mask != 0 && IsPowerOfTwo_82B4AA78(mask + 1)) {
+        Value_82B4AA78 *value =
+            fn_82B4A7C0(ctx, 0, reg + 0x270, 1, 0xc, 1, 32 - _CountLeadingZeros(mask), statements)->value;
+
+        if (value == 0 || value->kind != 0xb) {
+            fn_82AA66A8(ctx, 0x12c1);
+        }
+        value->flags |= 0x20;
+        value->swizzle = fn_82B4A328(ctx, kind, component);
+        return;
+    }
+    fn_82AA66A8(ctx, 0xdac, name);
+}

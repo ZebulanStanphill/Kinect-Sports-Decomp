@@ -1,85 +1,63 @@
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_70;
-extern unsigned int fStack_6c;
-extern unsigned int fStack_78;
-extern unsigned int fStack_7c;
-extern unsigned int fStack_80;
-extern int fn_82F53548();
-extern int fn_82F564D8();
-extern int fn_82F59C30();
-extern int fn_82F59F48();
-extern int fn_8306ED28();
-extern int fn_8306ED30();
-extern unsigned int lbl_821AAD20;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Vec_82F511A8 {
+    __vector4 v;
+} Vec_82F511A8;
 
-void fn_82F511A8(int param_1,float *param_2,float *param_3,float *param_4,int param_5)
+typedef struct Angles_82F511A8 {
+    float x;
+    float y;
+    float z;
+} Angles_82F511A8;
 
+typedef struct Skeleton_82F511A8 {
+    const __vector4 *joints;
+} Skeleton_82F511A8;
+
+typedef struct Obj_82F511A8 {
+    int pad0;
+    Skeleton_82F511A8 *skeleton;
+} Obj_82F511A8;
+
+extern const __vector4 lbl_82165AE0;
+extern Vec_82F511A8 fn_82F564D8(const __vector4 *joints, int index);
+extern __vector4 fn_8306ED30(__vector4 a, __vector4 b);
+extern __vector4 fn_8306ED28(__vector4 a, __vector4 b);
+extern __vector4 fn_82F53548(__vector4 v);
+extern __vector4 fn_82F59F48(__vector4 a, __vector4 b);
+/* Returns the angles through the hidden result pointer, so the call fills the local in place. */
+extern void fn_82F59C30(Angles_82F511A8 *angles, __vector4 q);
+
+void fn_82F511A8(Obj_82F511A8 *self, float *x, float *y, float *z, int enabled)
 {
-  unsigned int *puVar1;
-  float fVar2;
-  int in_r0;
-  int iVar3;
-  double dVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  float fStack_80;
-  float fStack_7c;
-  float fStack_78;
-  unsigned char auStack_70 [4];
-  float fStack_6c;
-  unsigned char auStack_60 [96];
-  
-  fVar2 = lbl_821AAD20;
-  if (param_5 == 0) {
-    *param_2 = lbl_821AAD20;
-    *param_3 = fVar2;
-    fStack_78 = fVar2;
-  }
-  else {
-    uVar5 = **(unsigned int **)(param_1 + 4);
-    fn_82F564D8(auStack_70,uVar5,4);
-    iVar3 = fn_82F564D8(auStack_60,uVar5,8);
-    puVar1 = (unsigned int *)(in_r0 + iVar3 & 0xfffffff0);
-    uVar5 = *puVar1;
-    uVar6 = puVar1[1];
-    uVar7 = puVar1[2];
-    uVar8 = puVar1[3];
-    fn_8306ED30();
-    puVar1 = (unsigned int *)((unsigned int)(auStack_70 + in_r0) & 0xfffffff0);
-    *puVar1 = uVar5;
-    puVar1[1] = uVar6;
-    puVar1[2] = uVar7;
-    puVar1[3] = uVar8;
-    dVar4 = (double)lbl_821AAD20;
-    fStack_6c = lbl_821AAD20;
-    fn_82F53548();
-    uVar5 = **(unsigned int **)(param_1 + 4);
-    fn_82F564D8(auStack_60,uVar5,0xc);
-    iVar3 = fn_82F564D8(auStack_70,uVar5,0x10);
-    puVar1 = (unsigned int *)(in_r0 + iVar3 & 0xfffffff0);
-    uVar5 = *puVar1;
-    uVar6 = puVar1[1];
-    uVar7 = puVar1[2];
-    uVar8 = puVar1[3];
-    fn_8306ED30();
-    puVar1 = (unsigned int *)((unsigned int)(auStack_70 + in_r0) & 0xfffffff0);
-    *puVar1 = uVar5;
-    puVar1[1] = uVar6;
-    puVar1[2] = uVar7;
-    puVar1[3] = uVar8;
-    fStack_6c = (float)dVar4;
-    fn_82F53548();
-    fn_8306ED28();
-    fn_82F53548();
-    fn_82F59F48();
-    fn_82F59C30(&fStack_80);
-    *param_2 = fStack_80;
-    *param_3 = fStack_7c;
-  }
-  *param_4 = fStack_78;
-  return;
-}
+    __vector4 first;
+    __vector4 facing;
+    __vector4 second;
+    Angles_82F511A8 angles;
 
+    if (enabled == 0) {
+        *x = 0.0f;
+        *y = 0.0f;
+        *z = 0.0f;
+    } else {
+        {
+            const __vector4 *joints = self->skeleton->joints;
+            __vector4 dir = fn_8306ED30(fn_82F564D8(joints, 8).v, fn_82F564D8(joints, 4).v);
+
+            dir.y = 0.0f;
+            first = fn_82F53548(dir);
+        }
+        {
+            const __vector4 *joints = self->skeleton->joints;
+            __vector4 dir = fn_8306ED30(fn_82F564D8(joints, 16).v, fn_82F564D8(joints, 12).v);
+
+            dir.y = 0.0f;
+            second = fn_82F53548(dir);
+        }
+        facing = fn_82F53548(fn_8306ED28(second, first));
+        fn_82F59C30(&angles, fn_82F59F48(facing, lbl_82165AE0));
+        *x = angles.x;
+        *y = angles.y;
+        *z = angles.z;
+    }
+}

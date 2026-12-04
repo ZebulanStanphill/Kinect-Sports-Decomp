@@ -1,147 +1,84 @@
-extern unsigned int fStack_9c;
-extern unsigned int fStack_b4;
-extern unsigned int fStack_c0;
-extern unsigned int fStack_cc;
-extern unsigned int fStack_d8;
-extern int fn_8280AD30();
-extern int fn_8280B0E8();
-extern int fn_82810280();
-extern unsigned int lbl_8200133C;
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_80;
-extern unsigned int uStack_84;
-extern unsigned int uStack_88;
-extern unsigned int uStack_90;
-extern unsigned int uStack_94;
-extern unsigned int uStack_98;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_a4;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_bc;
-extern unsigned int uStack_c4;
-extern unsigned int uStack_c8;
-extern unsigned int uStack_d0;
-extern unsigned int uStack_d4;
-extern unsigned int uStack_dc;
-extern unsigned int uStack_e0;
+typedef struct Vec3_82861380 {
+    float x; /* 0x0 */
+    float y; /* 0x4 */
+    float z; /* 0x8 */
+} Vec3_82861380;
 
+typedef struct Plane_82861380 {
+    Vec3_82861380 normal; /* 0x0 */
+    float d;              /* 0xc */
+} Plane_82861380;
 
-void fn_82861380(unsigned int *param_1,unsigned __int64 param_2,int param_3)
+typedef struct Bounds_82861380 {
+    float top;    /* 0x0 */
+    float bottom; /* 0x4 */
+    float left;   /* 0x8 */
+    float right;  /* 0xc */
+    float nearZ;  /* 0x10 */
+    float farZ;   /* 0x14 */
+} Bounds_82861380;
 
+typedef struct Frustum_82861380 {
+    Vec3_82861380 points[6];  /* 0x0 */
+    Plane_82861380 planes[6]; /* 0x48 */
+} Frustum_82861380;
+
+extern void fn_8280AD30(const float *matrix, const Vec3_82861380 *in, Vec3_82861380 *out);
+extern void fn_8280B0E8(const float *matrix, const Plane_82861380 *in, Plane_82861380 *out);
+extern float fn_82810280(const Vec3_82861380 *a, const Vec3_82861380 *b);
+
+void fn_82861380(const Bounds_82861380 *bounds, const float *matrix, Frustum_82861380 *frustum)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  __int64 lVar3;
-  double dVar4;
-  struct { unsigned int first; unsigned int second; } stack_pair_e0;
+    Frustum_82861380 local;
+    int i;
 
-  float fStack_d8;
-  unsigned int uStack_d4;
-  unsigned int uStack_d0;
-  float fStack_cc;
-  unsigned int uStack_c8;
-  unsigned int uStack_c4;
-  float fStack_c0;
-  unsigned int uStack_bc;
-  unsigned int uStack_b8;
-  float fStack_b4;
-  unsigned int uStack_a4;
-  unsigned int uStack_a0;
-  float fStack_9c;
-  struct { unsigned int first; unsigned int second; } stack_pair_98;
+    local.points[0].x = bounds->left;
+    local.points[0].y = bounds->top;
+    local.points[0].z = -bounds->farZ;
+    local.points[1].x = bounds->right;
+    local.points[1].y = bounds->top;
+    local.points[1].z = -bounds->farZ;
+    local.points[2].x = bounds->left;
+    local.points[2].y = bounds->bottom;
+    local.points[2].z = -bounds->farZ;
+    local.points[3].x = bounds->right;
+    local.points[3].y = bounds->bottom;
+    local.points[3].z = -bounds->farZ;
+    local.points[5].x = 0.0f;
+    local.points[5].y = 0.0f;
+    local.points[5].z = -bounds->nearZ;
 
-  unsigned int uStack_90;
-  unsigned int uStack_88;
-  unsigned int uStack_84;
-  unsigned int uStack_80;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned int uStack_70;
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  unsigned int uStack_50;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  unsigned int uStack_40;
+    local.planes[0].normal.x = -1.0f;
+    local.planes[0].normal.y = 0.0f;
+    local.planes[0].normal.z = 0.0f;
+    local.planes[1].normal.x = 1.0f;
+    local.planes[1].normal.y = 0.0f;
+    local.planes[1].normal.z = 0.0f;
+    local.planes[2].normal.x = 0.0f;
+    local.planes[2].normal.y = 1.0f;
+    local.planes[2].normal.z = 0.0f;
+    local.planes[3].normal.x = 0.0f;
+    local.planes[3].normal.y = -1.0f;
+    local.planes[3].normal.z = 0.0f;
+    local.planes[4].normal.x = 0.0f;
+    local.planes[4].normal.y = 0.0f;
+    local.planes[4].normal.z = -1.0f;
+    local.planes[5].normal.x = 0.0f;
+    local.planes[5].normal.y = 0.0f;
+    local.planes[5].normal.z = 1.0f;
 
-  fStack_d8 = -(float)param_1[5];
-  fStack_9c = -(float)param_1[4];
-  stack_pair_e0.first = param_1[2];
-  iVar2 = 0;
-  puVar1 = &stack_pair_e0.first;
-  stack_pair_e0.second = *param_1;
-  uStack_d4 = param_1[3];
-  uStack_c4 = param_1[1];
-  uStack_a4 = lbl_821AAD20;
-  uStack_a0 = lbl_821AAD20;
-  stack_pair_98.first = lbl_8200133C;
-  stack_pair_98.second = lbl_821AAD20;
-  uStack_90 = lbl_821AAD20;
-  uStack_88 = lbl_82002AE0;
-  uStack_84 = lbl_821AAD20;
-  uStack_80 = lbl_821AAD20;
-  uStack_78 = lbl_821AAD20;
-  uStack_74 = lbl_82002AE0;
-  uStack_70 = lbl_821AAD20;
-  uStack_68 = lbl_821AAD20;
-  uStack_64 = lbl_8200133C;
-  uStack_60 = lbl_821AAD20;
-  uStack_58 = lbl_821AAD20;
-  uStack_54 = lbl_821AAD20;
-  uStack_50 = lbl_8200133C;
-  uStack_48 = lbl_821AAD20;
-  uStack_44 = lbl_821AAD20;
-  uStack_40 = lbl_82002AE0;
-  uStack_d0 = stack_pair_e0.second;
-  fStack_cc = fStack_d8;
-  uStack_c8 = stack_pair_e0.first;
-  fStack_c0 = fStack_d8;
-  uStack_bc = uStack_d4;
-  uStack_b8 = uStack_c4;
-  fStack_b4 = fStack_d8;
-  do {
-    if (iVar2 != 4) {
-      fn_8280AD30(param_2,puVar1,(param_3 - (int)&stack_pair_e0.first) + (int)puVar1);
+    for (i = 0; i < 6; i++) {
+        if (i != 4) {
+            fn_8280AD30(matrix, &local.points[i], &frustum->points[i]);
+        }
     }
-    iVar2 = iVar2 + 1;
-    puVar1 = puVar1 + 3;
-  } while (iVar2 < 6);
-  puVar1 = &stack_pair_98.first;
-  lVar3 = 6;
-  iVar2 = param_3 + 0x48;
-  do {
-    fn_8280B0E8(param_2,puVar1,iVar2);
-    lVar3 = lVar3 + -1;
-    iVar2 = iVar2 + 0x10;
-    puVar1 = puVar1 + 4;
-  } while (lVar3 != 0);
-  dVar4 = (double)fn_82810280(param_3 + 0x48,param_3);
-  *(float *)(param_3 + 0x54) = (float)dVar4;
-  dVar4 = (double)fn_82810280(param_3 + 0x58,param_3 + 0xc);
-  *(float *)(param_3 + 100) = (float)dVar4;
-  dVar4 = (double)fn_82810280(param_3 + 0x68,param_3);
-  *(float *)(param_3 + 0x74) = (float)dVar4;
-  dVar4 = (double)fn_82810280(param_3 + 0x78,param_3 + 0x18);
-  *(float *)(param_3 + 0x84) = (float)dVar4;
-  dVar4 = (double)fn_82810280(param_3 + 0x88,param_3);
-  *(float *)(param_3 + 0x94) = (float)dVar4;
-  dVar4 = (double)fn_82810280(param_3 + 0x98,param_3 + 0x3c);
-  *(float *)(param_3 + 0xa4) = (float)dVar4;
-  return;
+    for (i = 0; i < 6; i++) {
+        fn_8280B0E8(matrix, &local.planes[i], &frustum->planes[i]);
+    }
+    frustum->planes[0].d = fn_82810280(&frustum->planes[0].normal, &frustum->points[0]);
+    frustum->planes[1].d = fn_82810280(&frustum->planes[1].normal, &frustum->points[1]);
+    frustum->planes[2].d = fn_82810280(&frustum->planes[2].normal, &frustum->points[0]);
+    frustum->planes[3].d = fn_82810280(&frustum->planes[3].normal, &frustum->points[2]);
+    frustum->planes[4].d = fn_82810280(&frustum->planes[4].normal, &frustum->points[0]);
+    frustum->planes[5].d = fn_82810280(&frustum->planes[5].normal, &frustum->points[5]);
 }

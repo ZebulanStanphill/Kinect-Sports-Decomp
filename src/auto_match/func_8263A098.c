@@ -1,26 +1,37 @@
-extern int fn_8262FE50();
+typedef struct Resource_8263A098 {
+    unsigned int pad00[6];
+    unsigned int address;
+} Resource_8263A098;
 
+typedef struct Fetch_8263A098 {
+    unsigned int address;
+    unsigned int size;
+} Fetch_8263A098;
 
-unsigned __int64 fn_8263A098(int param_1,__int64 param_2,int *param_3,int *param_4)
+typedef struct Device_8263A098 {
+    Fetch_8263A098 fetch[0xf0];
+    unsigned char pad780[0x315c - 0x780];
+    Resource_8263A098 *streams[0x11];
+    unsigned char strides[0x10];
+} Device_8263A098;
 
+extern void fn_8262FE50(Resource_8263A098 *resource);
+
+Resource_8263A098 *fn_8263A098(Device_8263A098 *device, unsigned int index, int *offset, unsigned int *stride)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  
-  iVar2 = (int)param_2;
-  iVar4 = 0;
-  uVar1 = *(unsigned int *)((int)((param_2 + 0xc57U & 0xffffffff) << 2) + param_1);
-  uVar3 = (unsigned __int64)uVar1;
-  if (uVar3 != 0) {
-    uVar1 = *(unsigned int *)(uVar1 + 0x18);
-    iVar4 = (*(int *)((int)((0xefU - param_2 & 0xffffffff) << 3) + param_1) -
-            ((uVar1 >> 0x14) + 0x200 & 0x1000)) - (uVar1 & 0x1fffffff);
-    fn_8262FE50(uVar3);
-  }
-  *param_3 = iVar4;
-  *param_4 = (unsigned int)*(unsigned char *)(param_1 + iVar2 + 0x31a0) << 2;
-  return uVar3;
-}
+    Resource_8263A098 *buffer;
+    int bufferOffset;
+    unsigned int address;
 
+    buffer = device->streams[index];
+    bufferOffset = 0;
+    if (buffer != 0) {
+        address = buffer->address;
+        bufferOffset = device->fetch[0xef - index].address - (((address >> 20) + 0x200) & 0x1000) -
+                       (address & 0x1fffffff);
+        fn_8262FE50(buffer);
+    }
+    *offset = bufferOffset;
+    *stride = device->strides[index] << 2;
+    return buffer;
+}

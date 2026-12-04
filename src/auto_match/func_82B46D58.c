@@ -1,57 +1,60 @@
-extern int fn_82AA66A8();
-extern int fn_82B467D8();
-extern int fn_82B46988();
+typedef struct Node_82B46D58 {
+    int pad00;
+    int kind;
+    struct Node_82B46D58 *operand;
+    struct Node_82B46D58 *next;
+    int flag;
+    char pad14[0x30 - 0x14];
+    unsigned int op;
+    unsigned int subOp;
+} Node_82B46D58;
 
+typedef struct Ctx_82B46D58 {
+    char pad00[0x28];
+    unsigned int flags;
+} Ctx_82B46D58;
 
-int fn_82B46D58(int param_1,int param_2)
+__declspec(noreturn) extern void fn_82AA66A8(void *ctx, int code, ...);
+extern Node_82B46D58 *fn_82B467D8(Ctx_82B46D58 *ctx, Node_82B46D58 *node, Node_82B46D58 *list,
+                                  const char *name);
+extern Node_82B46D58 *fn_82B46988(Ctx_82B46D58 *ctx);
 
+Node_82B46D58 *fn_82B46D58(Ctx_82B46D58 *ctx, Node_82B46D58 *arg)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int iVar7;
-  
-  iVar3 = 0;
-  if ((param_2 != 0) && (*(int *)(param_2 + 4) == 1)) {
-    if (*(int *)(param_2 + 0xc) != 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_1,0x12c1);
-    }
-    iVar6 = 0;
-    for (iVar1 = *(int *)(param_2 + 8); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0xc)) {
-      iVar3 = fn_82B467D8(param_1,iVar1,iVar3,0xffffffff8202df2c);
-      iVar7 = iVar6;
-      if (((((*(unsigned int *)(param_1 + 0x28) & 0x10000) != 0) && (*(int *)(iVar1 + 4) == 0x1b)) &&
-          (*(int *)(iVar1 + 0x30) == 5)) &&
-         (((iVar4 = *(int *)(iVar1 + 0x34), iVar7 = iVar3, iVar4 == 2 || (iVar4 == 4)) ||
-          ((iVar4 == 6 || (iVar4 == 0xe)))))) {
-        iVar4 = fn_82B46988(param_1);
-        *(unsigned int *)(iVar4 + 0x10) = 1;
-        if (iVar6 == 0) {
-          iVar6 = *(int *)(iVar3 + 0xc);
-          iVar2 = iVar3;
-          while (iVar6 != 0) {
-            iVar2 = *(int *)(iVar2 + 0xc);
-            iVar6 = *(int *)(iVar2 + 0xc);
-          }
-          iVar6 = fn_82B467D8(param_1,iVar4,0,0xffffffff8202df2c);
-          *(int *)(iVar2 + 0xc) = iVar6;
-        }
-        else {
-          uVar5 = fn_82B467D8(param_1,*(unsigned int *)(iVar6 + 8),*(unsigned int *)(iVar6 + 0xc),
-                                0xffffffff8202df2c);
-          *(unsigned int *)(iVar6 + 0xc) = uVar5;
-          *(int *)(iVar6 + 8) = iVar4;
-        }
-      }
-      iVar6 = iVar7;
-    }
-    return iVar3;
-  }
-                    /* WARNING: Subroutine does not return */
-  fn_82AA66A8(param_1,0x12c1);
-}
+    Node_82B46D58 *list = 0;
+    Node_82B46D58 *pending;
+    Node_82B46D58 *node;
 
+    if (arg == 0 || arg->kind != 1) {
+        fn_82AA66A8(ctx, 0x12c1);
+    }
+    if (arg->next != 0) {
+        fn_82AA66A8(ctx, 0x12c1);
+    }
+    pending = 0;
+    for (node = arg->operand; node != 0; node = node->next) {
+        list = fn_82B467D8(ctx, node, list, "Stmts");
+        if ((ctx->flags & 0x10000) && node->kind == 0x1b && node->op == 5) {
+            if (node->subOp == 2 || node->subOp == 4 || node->subOp == 6 || node->subOp == 14) {
+                Node_82B46D58 *extra = fn_82B46988(ctx);
+
+                extra->flag = 1;
+                if (pending != 0) {
+                    Node_82B46D58 *moved = pending->operand;
+
+                    pending->next = fn_82B467D8(ctx, moved, pending->next, "Stmts");
+                    pending->operand = extra;
+                } else {
+                    Node_82B46D58 **tail = &list->next;
+
+                    while (*tail != 0) {
+                        tail = &(*tail)->next;
+                    }
+                    *tail = fn_82B467D8(ctx, extra, 0, "Stmts");
+                }
+            }
+            pending = list;
+        }
+    }
+    return list;
+}

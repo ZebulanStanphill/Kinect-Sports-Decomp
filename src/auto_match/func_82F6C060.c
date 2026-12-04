@@ -1,34 +1,38 @@
-extern int fn_82F63BA0();
-extern int fn_82F68240();
-extern int _lock_file();
-extern int _fseek_nolock();
-extern int fn_82F6C114();
-extern unsigned int uStack00000014;
+typedef struct Stream_82F6C060 Stream_82F6C060;
 
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern void _lock_file(Stream_82F6C060 *stream);
+extern void fn_82F6AD40(Stream_82F6C060 *stream);
+extern int _fseek_nolock(Stream_82F6C060 *stream, long offset, int origin);
 
-unsigned __int64 fseek(__int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                       unsigned __int64 param_5,unsigned __int64 param_6)
-
+int fseek(Stream_82F6C060 *stream, long offset, int origin)
 {
-  unsigned int *puVar2;
-  unsigned __int64 uVar1;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uStack00000014;
-  
-  uStack00000014 = (unsigned int)param_1;
-  if ((param_1 == 0) || (((iVar4 = (int)param_3, iVar4 != 0 && (iVar4 != 1)) && (iVar4 != 2)))) {
-    puVar2 = (unsigned int *)fn_82F68240();
-    *puVar2 = 0x16;
-    fn_82F63BA0();
-    uVar1 = 0xffffffffffffffff;
-  }
-  else {
-    _lock_file(param_1);
-    uVar3 = _fseek_nolock(param_1,param_2,param_3,param_4,param_5,param_6);
-    fn_82F6C114();
-    uVar1 = (unsigned __int64)uVar3;
-  }
-  return uVar1;
-}
+    int result;
 
+    {
+        int ok = stream != 0;
+
+        if (!ok) {
+            *_errno() = 22;
+            _invalid_parameter_noinfo();
+            return -1;
+        }
+    }
+    {
+        int ok = origin == 0 || origin == 1 || origin == 2;
+
+        if (!ok) {
+            *_errno() = 22;
+            _invalid_parameter_noinfo();
+            return -1;
+        }
+    }
+    _lock_file(stream);
+    __try {
+        result = _fseek_nolock(stream, offset, origin);
+    } __finally {
+        fn_82F6AD40(stream);
+    }
+    return result;
+}

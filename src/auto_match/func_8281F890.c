@@ -1,50 +1,60 @@
-#define TBLr 0
-extern int fn_8281F588();
-extern int fn_82F6B030();
-extern unsigned int lbl_821AAD20;
+typedef struct Timer_8281F588 {
+    float delta;
+    float unk4;
+    unsigned __int64 lastDelta;
+    char pad10[0x10];
+    float accum;
+    int unk24;
+    unsigned __int64 totalTicks;
+    unsigned __int64 unk30;
+} Timer_8281F588;
 
+typedef struct Clock_8281F890 {
+    int unk0;
+    int unk4;
+    Timer_8281F588 real;
+    Timer_8281F588 scaled;
+    int frameCount;
+    float unk7C;
+    char pad80[0x8];
+    float timeScale;
+    char pad8C[0x4];
+    unsigned __int64 maxScaledDelta;
+    int fixedSteps;
+    unsigned char paused;
+    unsigned char clampScaled;
+} Clock_8281F890;
 
-void fn_8281F890(int param_1,char param_2)
+unsigned __int64 __mftb(void);
+extern void fn_8281F588(Clock_8281F890 *clock, Timer_8281F588 *timer, unsigned __int64 delta);
 
+void fn_8281F890(Clock_8281F890 *clock, unsigned char reset)
 {
-  int iVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  
-  lVar2 = TBLr;
-  lVar2 = (unsigned __int64)(lVar2 * 0x4e2) / 0xf38b - *(__int64 *)(param_1 + 0x30);
-  if ((param_2 != '\0') || (-1 < *(int *)(param_1 + 0x98))) {
-    lVar2 = 0x8235;
-  }
-  dVar5 = (double)lbl_821AAD20;
-  if ((*(char *)(param_1 + 0x9c) == '\0') &&
-     (dVar6 = (double)*(float *)(param_1 + 0x88), dVar6 != dVar5)) {
-    dVar4 = (double)fn_82F6B030(lVar2);
-    uVar3 = (unsigned __int64)(dVar6 * dVar4);
-  }
-  else {
-    uVar3 = 0;
-  }
-  if ((*(char *)(param_1 + 0x9d) != '\0') && (*(unsigned __int64 *)(param_1 + 0x90) < uVar3)) {
-    uVar3 = *(unsigned __int64 *)(param_1 + 0x90);
-  }
-  fn_8281F588(param_1,param_1 + 8,lVar2);
-  fn_8281F588(param_1,param_1 + 0x40,uVar3);
-  if (param_2 == '\0') {
-    iVar1 = *(int *)(param_1 + 0x78) + 1;
-  }
-  else {
-    *(float *)(param_1 + 0x60) = (float)dVar5;
-    iVar1 = 0;
-    *(float *)(param_1 + 0x28) = (float)dVar5;
-  }
-  *(int *)(param_1 + 0x78) = iVar1;
-  if (-1 < *(int *)(param_1 + 0x98)) {
-    *(int *)(param_1 + 0x98) = *(int *)(param_1 + 0x98) + -1;
-  }
-  return;
-}
+    unsigned __int64 delta;
+    unsigned __int64 scaledDelta;
 
+    delta = (unsigned __int64)(__mftb() * 1250) / 62347 - clock->real.totalTicks;
+    if (reset || clock->fixedSteps >= 0) {
+        delta = 33333;
+    }
+    if (!clock->paused && clock->timeScale != 0.0f) {
+        scaledDelta = (__int64)(clock->timeScale * (double)delta);
+    } else {
+        scaledDelta = 0;
+    }
+    if (clock->clampScaled && scaledDelta > clock->maxScaledDelta) {
+        scaledDelta = clock->maxScaledDelta;
+    }
+    fn_8281F588(clock, &clock->real, delta);
+    fn_8281F588(clock, &clock->scaled, scaledDelta);
+    if (reset) {
+        clock->scaled.accum = 0.0f;
+        clock->real.accum = 0.0f;
+        clock->frameCount = 0;
+    } else {
+        clock->frameCount++;
+    }
+    if (clock->fixedSteps >= 0) {
+        clock->fixedSteps--;
+    }
+}

@@ -1,135 +1,81 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int fStack_4c;
-extern unsigned int fStack_50;
-extern unsigned int fStack_5c;
-extern unsigned int fStack_60;
-extern unsigned int fStack_6c;
-extern unsigned int fStack_70;
-extern int fn_82F535C8();
-extern int fn_82F5A598();
-extern int fn_82F5A628();
-extern int fn_8306ED30();
-extern unsigned int lbl_82002C2C;
-extern unsigned int lbl_820288E4;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_831BAFD0;
-extern unsigned int lbl_83263010;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Weights_82F5A8C0 {
+    float values[20];
+} Weights_82F5A8C0;
 
-void fn_82F5A8C0(unsigned __int64 param_1,__int64 param_2,__int64 param_3,int param_4)
+typedef struct Slot_82F5A8C0 {
+    int mode;
+    char pad4[0x1C];
+    __vector4 positions[20];
+    int states[20];
+    char pad1B0[0x10];
+} Slot_82F5A8C0;
 
+typedef struct Object_82F5A8C0 {
+    char pad0[0x10];
+    __vector4 floor;
+    char pad20[0x10];
+    Slot_82F5A8C0 slots[1];
+} Object_82F5A8C0;
+
+extern float lbl_820288E4;
+extern unsigned char lbl_83263010;
+extern float lbl_831BAFD0;
+extern unsigned char fn_82F5A598(__vector4 joint, __vector4 floor, float limit);
+extern unsigned char fn_82F5A628(Slot_82F5A8C0 *slot, float threshold);
+extern __vector4 fn_8306ED30(__vector4 a, __vector4 b);
+extern float fn_82F535C8(__vector4 v);
+
+void fn_82F5A8C0(void *self, Object_82F5A8C0 *object, int index, Weights_82F5A8C0 *out)
 {
-  float fVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  bool bVar4;
-  int in_r0;
-  char cVar5;
-  unsigned int *puVar6;
-  bool bVar7;
-  __int64 lVar8;
-  double dVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  unsigned int uVar14;
-  unsigned int uVar15;
-  unsigned int uVar16;
-  float fStack_70;
-  float fStack_6c;
-  float fStack_60;
-  float fStack_5c;
-  float fStack_50;
-  float fStack_4c;
-  
-  puVar6 = (unsigned int *)(param_4 + -4);
-  lVar8 = 0x14;
-  do {
-    puVar6 = puVar6 + 1;
-    *puVar6 = 0x3f800000;
-    lVar8 = lVar8 + -1;
-  } while (lVar8 != 0);
-  lVar8 = param_3 * 0x1c0 + param_2 + 0x30;
-  dVar9 = (double)lbl_82002C2C;
-  cVar5 = fn_82F5A598(dVar9);
-  if (cVar5 == '\0') {
-    cVar5 = fn_82F5A598(dVar9);
-    bVar4 = true;
-    if (cVar5 == '\0') goto LAB_82f5a950;
-  }
-  bVar4 = false;
-LAB_82f5a950:
-  cVar5 = fn_82F5A628((double)lbl_820288E4,lVar8);
-  if (lbl_83263010 != '\0') {
-    if ((bVar4) || (cVar5 != '\0')) {
-      cVar5 = '\x01';
-    }
-    else {
-      cVar5 = '\0';
-    }
-  }
-  if (cVar5 != '\0') {
-    iVar2 = (int)lVar8;
-    puVar6 = (unsigned int *)(iVar2 + 0x20U & 0xfffffff0);
-    uVar10 = puVar6[1];
-    uVar11 = puVar6[2];
-    uVar12 = puVar6[3];
-    puVar3 = (unsigned int *)(iVar2 + 0xf0U & 0xfffffff0);
-    uVar13 = *puVar3;
-    uVar14 = puVar3[1];
-    uVar15 = puVar3[2];
-    uVar16 = puVar3[3];
-    puVar3 = (unsigned int *)((int)&fStack_70 + in_r0 & 0xfffffff0);
-    *puVar3 = *puVar6;
-    puVar3[1] = uVar10;
-    puVar3[2] = uVar11;
-    puVar3[3] = uVar12;
-    bVar4 = false;
-    puVar6 = (unsigned int *)((int)&fStack_60 + in_r0 & 0xfffffff0);
-    *puVar6 = uVar13;
-    puVar6[1] = uVar14;
-    puVar6[2] = uVar15;
-    puVar6[3] = uVar16;
-    fStack_5c = lbl_821AAD20;
-    puVar6 = (unsigned int *)(iVar2 + 0x130U & 0xfffffff0);
-    uVar10 = puVar6[1];
-    uVar11 = puVar6[2];
-    uVar12 = puVar6[3];
-    bVar7 = lbl_821AAD20 <= fStack_60 - fStack_70;
-    puVar3 = (unsigned int *)((int)&fStack_50 + in_r0 & 0xfffffff0);
-    *puVar3 = *puVar6;
-    puVar3[1] = uVar10;
-    puVar3[2] = uVar11;
-    puVar3[3] = uVar12;
-    fStack_6c = fStack_5c;
-    fStack_4c = fStack_5c;
-    if (bVar7) {
-      if (fStack_5c < fStack_50 - fStack_70) {
-        bVar4 = false;
-      }
-    }
-    else {
-      bVar4 = true;
-    }
-    fn_8306ED30();
-    dVar9 = (double)fn_82F535C8();
-    fVar1 = (float)((double)lbl_831BAFD0 / (double)(float)(dVar9 + (double)lbl_831BAFD0));
-    if (bVar4) {
-      *(float *)(param_4 + 0x3c) = fVar1;
-      *(float *)(param_4 + 0x38) = fVar1;
-      *(float *)(param_4 + 0x34) = fVar1;
-      *(float *)(param_4 + 0x30) = fVar1;
-    }
-    else {
-      *(float *)(param_4 + 0x4c) = fVar1;
-      *(float *)(param_4 + 0x48) = fVar1;
-      *(float *)(param_4 + 0x44) = fVar1;
-      *(float *)(param_4 + 0x40) = fVar1;
-    }
-  }
-  return;
-}
+    int i;
+    Slot_82F5A8C0 *slot;
+    unsigned char airborne;
+    unsigned char still;
+    unsigned char apply;
+    __vector4 leftFoot;
+    __vector4 rightFoot;
 
+    for (i = 0; i < 20; i++) {
+        out->values[i] = 1.0f;
+    }
+    slot = &object->slots[index];
+    leftFoot = slot->positions[15];
+    rightFoot = slot->positions[19];
+    airborne = !(fn_82F5A598(leftFoot, object->floor, 0.2f) || fn_82F5A598(rightFoot, object->floor, 0.2f));
+    still = fn_82F5A628(slot, lbl_820288E4);
+    apply = lbl_83263010 ? (airborne || still) : still;
+    if (apply) {
+        __vector4 left = slot->positions[13];
+        __vector4 hip = slot->positions[0];
+        __vector4 right = slot->positions[17];
+        unsigned char useLeft = 0;
+        float weight;
+
+        left.y = 0.0f;
+        hip.y = 0.0f;
+        right.y = 0.0f;
+        if (left.x - hip.x < 0.0f) {
+            useLeft = 1;
+        } else if (right.x - hip.x > 0.0f) {
+            useLeft = 0;
+        }
+        if (useLeft) {
+            weight = lbl_831BAFD0 / (fn_82F535C8(fn_8306ED30(left, hip)) + lbl_831BAFD0);
+        } else {
+            weight = lbl_831BAFD0 / (fn_82F535C8(fn_8306ED30(right, hip)) + lbl_831BAFD0);
+        }
+        if (useLeft) {
+            out->values[15] = weight;
+            out->values[14] = weight;
+            out->values[13] = weight;
+            out->values[12] = weight;
+        } else {
+            out->values[19] = weight;
+            out->values[18] = weight;
+            out->values[17] = weight;
+            out->values[16] = weight;
+        }
+    }
+}

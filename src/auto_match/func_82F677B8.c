@@ -1,37 +1,34 @@
-extern int fn_82F63BA0();
-extern int _fread_nolock_s();
-extern int fn_82F6788C();
-extern int fn_82F68240();
-extern int fn_82F691F0();
-extern int _lock_file();
-extern unsigned int uStack00000034;
+typedef struct Stream_82F677B8 Stream_82F677B8;
 
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern void *memset(void *dst, int value, unsigned int size);
+extern void _lock_file(Stream_82F677B8 *stream);
+extern void fn_82F6AD40(Stream_82F677B8 *stream);
+extern unsigned int _fread_nolock_s(void *buffer, unsigned int bufferSize, unsigned int elementSize,
+                                    unsigned int count, Stream_82F677B8 *stream);
 
-unsigned int
-fread_s(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,unsigned __int64 param_6)
-
+unsigned int fread_s(void *buffer, unsigned int bufferSize, unsigned int elementSize, unsigned int count,
+                     Stream_82F677B8 *stream)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int uStack00000034;
-  
-  uStack00000034 = (unsigned int)param_5;
-  if (((param_3 & 0xffffffff) != 0) && ((param_4 & 0xffffffff) != 0)) {
-    if ((param_5 & 0xffffffff) != 0) {
-      _lock_file(param_5);
-      uVar2 = _fread_nolock_s(param_1,param_2,param_3,param_4,param_5,param_6);
-      fn_82F6788C();
-      return uVar2;
-    }
-    if ((int)param_2 != -1) {
-                    /* WARNING: Subroutine does not return */
-      fn_82F691F0(param_1,0,param_2);
-    }
-    puVar1 = (unsigned int *)fn_82F68240();
-    *puVar1 = 0x16;
-    fn_82F63BA0();
-  }
-  return 0;
-}
+    unsigned int result = 0;
 
+    if (elementSize == 0 || count == 0) {
+        return 0;
+    }
+    if (stream == 0) {
+        if (bufferSize != (unsigned int)-1) {
+            memset(buffer, 0, bufferSize);
+        }
+        *_errno() = 22;
+        _invalid_parameter_noinfo();
+        return 0;
+    }
+    _lock_file(stream);
+    __try {
+        result = _fread_nolock_s(buffer, bufferSize, elementSize, count, stream);
+    } __finally {
+        fn_82F6AD40(stream);
+    }
+    return result;
+}

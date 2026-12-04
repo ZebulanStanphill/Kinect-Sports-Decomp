@@ -1,116 +1,43 @@
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005748;
-extern unsigned int lbl_82005CCC;
-extern unsigned int lbl_8200D898;
-extern unsigned int lbl_82015B38;
-extern unsigned int lbl_82015BDC;
-extern unsigned int lbl_82027070;
-extern unsigned int lbl_82028800;
-extern unsigned int lbl_8207F25C;
-extern unsigned int lbl_82089F08;
-extern unsigned int lbl_8208DDA8;
-extern unsigned int lbl_82167C5C;
-extern unsigned int lbl_82167C60;
-extern unsigned int lbl_82167C64;
-extern unsigned int lbl_82167C68;
-extern unsigned int lbl_82167C6C;
-extern unsigned int lbl_821AAD20;
+typedef struct Range_82F5D230 {
+    float value;
+    float min;
+    float max;
+} Range_82F5D230;
 
+typedef struct Settings_82F5D230 {
+    Range_82F5D230 ranges[23];
+} Settings_82F5D230;
 
-void fn_82F5D230(unsigned int *param_1)
-
+static void SetRange(Range_82F5D230 *range, float value, float min, float max)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  
-  uVar10 = lbl_821AAD20;
-  uVar5 = lbl_82015BDC;
-  *param_1 = lbl_82015BDC;
-  param_1[1] = uVar10;
-  uVar3 = lbl_82005CCC;
-  param_1[2] = lbl_82005CCC;
-  param_1[4] = uVar10;
-  param_1[5] = uVar3;
-  uVar4 = lbl_82015B38;
-  param_1[3] = lbl_82015B38;
-  param_1[6] = lbl_82027070;
-  param_1[7] = uVar10;
-  param_1[8] = uVar3;
-  param_1[9] = lbl_8200D898;
-  param_1[10] = uVar10;
-  param_1[0xb] = uVar3;
-  uVar8 = lbl_82089F08;
-  param_1[0xc] = lbl_82089F08;
-  param_1[0xd] = uVar10;
-  param_1[0xe] = uVar3;
-  uVar7 = lbl_8207F25C;
-  uVar1 = lbl_82002AE0;
-  param_1[0xf] = lbl_8207F25C;
-  param_1[0x10] = uVar1;
-  param_1[0x11] = uVar3;
-  param_1[0x12] = lbl_8208DDA8;
-  uVar6 = lbl_82028800;
-  param_1[0x13] = uVar10;
-  param_1[0x14] = uVar6;
-  param_1[0x15] = lbl_82167C6C;
-  param_1[0x16] = uVar10;
-  param_1[0x17] = uVar6;
-  param_1[0x18] = lbl_82167C68;
-  param_1[0x19] = uVar10;
-  param_1[0x1a] = uVar6;
-  uVar9 = lbl_82167C64;
-  uVar2 = lbl_82005748;
-  param_1[0x1b] = lbl_82167C64;
-  param_1[0x1c] = uVar10;
-  param_1[0x1d] = uVar2;
-  param_1[0x1e] = uVar9;
-  param_1[0x1f] = uVar10;
-  param_1[0x20] = uVar2;
-  param_1[0x21] = uVar9;
-  param_1[0x22] = uVar10;
-  param_1[0x23] = uVar2;
-  uVar2 = lbl_82167C60;
-  param_1[0x24] = lbl_82167C60;
-  param_1[0x25] = uVar10;
-  param_1[0x26] = uVar6;
-  param_1[0x27] = uVar2;
-  param_1[0x28] = uVar10;
-  param_1[0x29] = uVar6;
-  param_1[0x2a] = lbl_82167C5C;
-  param_1[0x2b] = uVar10;
-  param_1[0x2c] = uVar6;
-  param_1[0x2d] = uVar4;
-  param_1[0x2e] = uVar10;
-  param_1[0x2f] = uVar3;
-  param_1[0x30] = uVar5;
-  param_1[0x31] = uVar10;
-  param_1[0x32] = uVar3;
-  param_1[0x33] = uVar8;
-  param_1[0x34] = uVar10;
-  param_1[0x35] = uVar3;
-  param_1[0x36] = uVar7;
-  param_1[0x37] = uVar1;
-  param_1[0x38] = uVar3;
-  param_1[0x39] = uVar8;
-  param_1[0x3a] = uVar10;
-  param_1[0x3b] = uVar3;
-  param_1[0x3c] = uVar7;
-  param_1[0x3d] = uVar1;
-  param_1[0x3e] = uVar3;
-  param_1[0x3f] = uVar8;
-  param_1[0x40] = uVar10;
-  param_1[0x41] = uVar3;
-  param_1[0x42] = uVar7;
-  param_1[0x43] = uVar1;
-  param_1[0x44] = uVar3;
-  return;
+    range->value = value;
+    range->min = min;
+    range->max = max;
 }
 
+void fn_82F5D230(Settings_82F5D230 *settings)
+{
+    SetRange(&settings->ranges[0], 80.0f, 0.0f, 255.0f);
+    SetRange(&settings->ranges[1], 30.0f, 0.0f, 255.0f);
+    SetRange(&settings->ranges[2], 15.0f, 0.0f, 255.0f);
+    SetRange(&settings->ranges[3], 10.0f, 0.0f, 255.0f);
+    SetRange(&settings->ranges[4], 110.0f, 0.0f, 255.0f);
+    SetRange(&settings->ranges[5], 50.0f, 1.0f, 255.0f);
+    SetRange(&settings->ranges[6], 2.91f, 0.0f, 6.0f);
+    SetRange(&settings->ranges[7], 2.88f, 0.0f, 6.0f);
+    SetRange(&settings->ranges[8], 3.48f, 0.0f, 6.0f);
+    SetRange(&settings->ranges[9], 0.041766f, 0.0f, 100.0f);
+    SetRange(&settings->ranges[10], 0.041766f, 0.0f, 100.0f);
+    SetRange(&settings->ranges[11], 0.041766f, 0.0f, 100.0f);
+    SetRange(&settings->ranges[12], 4.05f, 0.0f, 6.0f);
+    SetRange(&settings->ranges[13], 4.05f, 0.0f, 6.0f);
+    SetRange(&settings->ranges[14], 4.85f, 0.0f, 6.0f);
+    SetRange(&settings->ranges[15], 30.0f, 0.0f, 255.0f);
+    SetRange(&settings->ranges[16], 80.0f, 0.0f, 255.0f);
+    SetRange(&settings->ranges[17], 110.0f, 0.0f, 255.0f);
+    SetRange(&settings->ranges[18], 50.0f, 1.0f, 255.0f);
+    SetRange(&settings->ranges[19], 110.0f, 0.0f, 255.0f);
+    SetRange(&settings->ranges[20], 50.0f, 1.0f, 255.0f);
+    SetRange(&settings->ranges[21], 110.0f, 0.0f, 255.0f);
+    SetRange(&settings->ranges[22], 50.0f, 1.0f, 255.0f);
+}

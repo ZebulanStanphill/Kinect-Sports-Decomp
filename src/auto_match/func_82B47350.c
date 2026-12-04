@@ -1,44 +1,51 @@
-extern unsigned int *auStack_10;
-extern int fn_82AA66A8();
-extern int fn_82B8AB60();
-extern unsigned int uStack_c;
+typedef struct Ref_82B47350 {
+    unsigned int *target;
+    unsigned int bits;
+} Ref_82B47350;
 
+typedef struct Reg_82B47350 {
+    int pad00;
+    unsigned int flags;
+    char pad08[0x28 - 8];
+} Reg_82B47350;
 
-unsigned int fn_82B47350(int param_1,unsigned int *param_2)
+typedef struct Ctx_82B47350 {
+    int pad00;
+    unsigned int owner;
+    int pad08;
+    Reg_82B47350 *regs;
+    char pad10[0x2c - 0x10];
+    unsigned int flags;
+    char pad30[0x234 - 0x30];
+    unsigned int current;
+} Ctx_82B47350;
 
+__declspec(noreturn) extern void fn_82AA66A8(void *ctx, int code, ...);
+extern Ref_82B47350 *fn_82B8AB60(Ref_82B47350 *out, Ctx_82B47350 *ctx, unsigned int reg, unsigned int index);
+
+unsigned int fn_82B47350(Ctx_82B47350 *ctx, Ref_82B47350 *ref)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned char auStack_10 [4];
-  unsigned int uStack_c;
-  
-  uVar1 = param_2[1];
-  uVar2 = uVar1 & 3;
-  if ((uVar1 & 3) == 0) {
-    if (*(unsigned int *)(param_1 + 0x234) !=
-        (-(unsigned int)((*(unsigned int *)(param_1 + 4) & 1) == 0) & *(unsigned int *)(param_1 + 4))) {
-      if ((*(unsigned int *)((uVar1 >> 0x11) * 0x28 + *(int *)(param_1 + 0xc) + 4) & 4) != 0) {
-        return 0;
-      }
-      if ((*(unsigned int *)(param_1 + 0x2c) & 2) != 0) {
-        return 0;
-      }
-    }
-    fn_82B8AB60(auStack_10,param_1,(unsigned int)param_2[1] >> 0x11,(unsigned int)param_2[1] >> 2 & 0x3fff);
-  }
-  else {
-    uStack_c = uVar1;
-    if (uVar2 != 1) {
-      if (uVar2 < 3) {
-        return (*(unsigned int *)*param_2 >> 5 & 0xff) >> (uVar1 >> 1 & 0x3e) & 3;
-      }
-      if (uVar2 == 3) {
-        return 0;
-      }
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_1,0x12c0);
-    }
-  }
-  return uStack_c >> 2 & 0x3fff;
-}
+    unsigned int bits = ref->bits;
 
+    switch (bits & 3) {
+    case 0: {
+        Ref_82B47350 resolved;
+
+        if (ctx->current != ((ctx->owner & 1) ? 0 : ctx->owner)) {
+            if ((ctx->regs[bits >> 17].flags & 4) || (ctx->flags & 2)) {
+                return 0;
+            }
+        }
+        fn_82B8AB60(&resolved, ctx, ref->bits >> 17, (ref->bits >> 2) & 0x3fff);
+        return (resolved.bits >> 2) & 0x3fff;
+    }
+    case 1:
+        return (bits >> 2) & 0x3fff;
+    case 2:
+        return ((*ref->target >> 5) & 0xff) >> (((bits >> 2) & 0x3fff) * 2) & 3;
+    case 3:
+        return 0;
+    default:
+        fn_82AA66A8(ctx, 0x12c0);
+    }
+}

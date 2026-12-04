@@ -1,102 +1,79 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_828229C8();
-extern int fn_82822A38();
-extern unsigned int lbl_8320A778;
+typedef struct Node_82822AA8 {
+    struct Node_82822AA8 *parent;
+    struct Node_82822AA8 *left;
+    struct Node_82822AA8 *right;
+    int color;
+} Node_82822AA8;
 
+enum {
+    RED_82822AA8 = 0,
+    BLACK_82822AA8 = 1
+};
 
-void fn_82822BE0(unsigned __int64 param_1)
+extern Node_82822AA8 *lbl_8320A778;
+extern void fn_828229C8(Node_82822AA8 *node);
+extern void fn_82822A38(Node_82822AA8 *node);
 
+void fn_82822BE0(Node_82822AA8 *x)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned int *puVar7;
-  unsigned int uVar9;
-  unsigned __int64 uVar8;
-  unsigned int uVar6;
-  
-  puVar7 = (unsigned int *)param_1;
-  uVar5 = 1;
-  uVar6 = 1;
-  uVar3 = (unsigned __int64)lbl_8320A778;
-  if (*puVar7 != uVar3) {
-    uVar4 = 0;
-    do {
-      uVar6 = (unsigned int)uVar5;
-      puVar7 = (unsigned int *)param_1;
-      if (puVar7[3] != 1) break;
-      uVar9 = *puVar7;
-      uVar2 = *(unsigned int *)(uVar9 + 4);
-      if ((param_1 & 0xffffffff) == (unsigned __int64)uVar2) {
-        uVar2 = *(unsigned int *)(uVar9 + 8);
-        if (*(int *)(uVar2 + 0xc) == 0) {
-          *(unsigned int *)(uVar2 + 0xc) = uVar6;
-          *(int *)(*puVar7 + 0xc) = (int)uVar4;
-          fn_828229C8(*puVar7);
-          uVar9 = *(unsigned int *)param_1;
-          uVar2 = *(unsigned int *)(uVar9 + 8);
-        }
-        puVar7 = (unsigned int *)param_1;
-        if ((*(int *)(*(int *)(uVar2 + 4) + 0xc) == 1) && (*(int *)(*(int *)(uVar2 + 8) + 0xc) == 1)
-           ) {
-LAB_82822d1c:
-          *(int *)(uVar2 + 0xc) = (int)uVar4;
-          param_1 = (unsigned __int64)*puVar7;
-        }
-        else {
-          if (*(int *)(*(int *)(uVar2 + 8) + 0xc) == 1) {
-            *(int *)(*(int *)(uVar2 + 4) + 0xc) = (int)uVar5;
-            *(int *)(uVar2 + 0xc) = (int)uVar4;
-            fn_82822A38();
-            uVar9 = *(unsigned int *)param_1;
-            uVar2 = *(unsigned int *)(uVar9 + 8);
-          }
-          *(unsigned int *)(uVar2 + 0xc) = *(unsigned int *)(uVar9 + 0xc);
-          *(int *)(*(int *)param_1 + 0xc) = (int)uVar5;
-          *(int *)(*(int *)(uVar2 + 8) + 0xc) = (int)uVar5;
-          fn_828229C8(*(int *)param_1);
-          puVar1 = (unsigned int *)*(unsigned int *)param_1;
-          for (; uVar8 = ZEXT48(puVar1), uVar8 != (uVar3 & 0xffffffff);
-              puVar1 = (unsigned int *)*puVar1) {
-            param_1 = uVar8;
-          }
-        }
-      }
-      else {
-        if (*(int *)(uVar2 + 0xc) == 0) {
-          *(unsigned int *)(uVar2 + 0xc) = uVar6;
-          *(int *)(*puVar7 + 0xc) = (int)uVar4;
-          fn_82822A38(*puVar7);
-          uVar9 = *(unsigned int *)param_1;
-          uVar2 = *(unsigned int *)(uVar9 + 4);
-        }
-        puVar7 = (unsigned int *)param_1;
-        if ((*(int *)(*(int *)(uVar2 + 8) + 0xc) == 1) && (*(int *)(*(int *)(uVar2 + 4) + 0xc) == 1)
-           ) goto LAB_82822d1c;
-        if (*(int *)(*(int *)(uVar2 + 4) + 0xc) == 1) {
-          *(int *)(*(int *)(uVar2 + 8) + 0xc) = (int)uVar5;
-          *(int *)(uVar2 + 0xc) = (int)uVar4;
-          fn_828229C8();
-          uVar9 = *(unsigned int *)param_1;
-          uVar2 = *(unsigned int *)(uVar9 + 4);
-        }
-        *(unsigned int *)(uVar2 + 0xc) = *(unsigned int *)(uVar9 + 0xc);
-        *(int *)(*(int *)param_1 + 0xc) = (int)uVar5;
-        *(int *)(*(int *)(uVar2 + 4) + 0xc) = (int)uVar5;
-        fn_82822A38(*(int *)param_1);
-        puVar1 = (unsigned int *)*(unsigned int *)param_1;
-        for (; uVar8 = ZEXT48(puVar1), uVar8 != (uVar3 & 0xffffffff); puVar1 = (unsigned int *)*puVar1
-            ) {
-          param_1 = uVar8;
-        }
-      }
-      uVar6 = (unsigned int)uVar5;
-      puVar7 = (unsigned int *)param_1;
-    } while ((unsigned __int64)*puVar7 != (uVar3 & 0xffffffff));
-  }
-  puVar7[3] = uVar6;
-  return;
-}
+    Node_82822AA8 *nil = lbl_8320A778;
+    Node_82822AA8 *w;
+    Node_82822AA8 *up;
 
+    while (x->parent != nil && x->color == BLACK_82822AA8) {
+        if (x == x->parent->left) {
+            w = x->parent->right;
+            if (w->color == RED_82822AA8) {
+                w->color = BLACK_82822AA8;
+                x->parent->color = RED_82822AA8;
+                fn_828229C8(x->parent);
+                w = x->parent->right;
+            }
+            if (w->left->color == BLACK_82822AA8 && w->right->color == BLACK_82822AA8) {
+                w->color = RED_82822AA8;
+                x = x->parent;
+            } else {
+                if (w->right->color == BLACK_82822AA8) {
+                    w->left->color = BLACK_82822AA8;
+                    w->color = RED_82822AA8;
+                    fn_82822A38(w);
+                    w = x->parent->right;
+                }
+                w->color = x->parent->color;
+                x->parent->color = BLACK_82822AA8;
+                w->right->color = BLACK_82822AA8;
+                fn_828229C8(x->parent);
+                for (up = x->parent; up != nil; up = up->parent) {
+                    x = up;
+                }
+            }
+        } else {
+            w = x->parent->left;
+            if (w->color == RED_82822AA8) {
+                w->color = BLACK_82822AA8;
+                x->parent->color = RED_82822AA8;
+                fn_82822A38(x->parent);
+                w = x->parent->left;
+            }
+            if (w->right->color == BLACK_82822AA8 && w->left->color == BLACK_82822AA8) {
+                w->color = RED_82822AA8;
+                x = x->parent;
+            } else {
+                if (w->left->color == BLACK_82822AA8) {
+                    w->right->color = BLACK_82822AA8;
+                    w->color = RED_82822AA8;
+                    fn_828229C8(w);
+                    w = x->parent->left;
+                }
+                w->color = x->parent->color;
+                x->parent->color = BLACK_82822AA8;
+                w->left->color = BLACK_82822AA8;
+                fn_82822A38(x->parent);
+                for (up = x->parent; up != nil; up = up->parent) {
+                    x = up;
+                }
+            }
+        }
+    }
+    x->color = BLACK_82822AA8;
+}
