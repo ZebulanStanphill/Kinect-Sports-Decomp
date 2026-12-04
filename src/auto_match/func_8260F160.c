@@ -1,32 +1,37 @@
-extern int fn_82569980();
+typedef struct Entry_8260F160 {
+    char pad0[0x18];
+    int active;
+    char pad1c[0x14];
+} Entry_8260F160;
 
+typedef struct Owner_8260F160 {
+    char pad0[0xd8];
+    Entry_8260F160 *entries;
+} Owner_8260F160;
 
-void fn_8260F160(unsigned __int64 param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,int param_5)
+typedef struct Msg_8260F160 {
+    char pad0[0x10];
+    unsigned short id;
+} Msg_8260F160;
 
+extern int fn_82569980(Owner_8260F160 *owner, unsigned char id);
+
+void fn_8260F160(Owner_8260F160 *owner, int unused, Msg_8260F160 *msg, int unused2, unsigned int state)
 {
-  int iVar1;
-  unsigned int uVar2;
-  
-  if (param_5 == 0) {
-    iVar1 = fn_82569980(param_1,*(unsigned short *)(param_3 + 0x10) & 0xff);
-    if (iVar1 == -1) {
-      return;
-    }
-    iVar1 = *(int *)((int)param_1 + 0xd8) + iVar1 * 0x30;
-    uVar2 = 1;
-  }
-  else {
-    if (param_5 != 1) {
-      return;
-    }
-    iVar1 = fn_82569980(param_1,*(unsigned short *)(param_3 + 0x10) & 0xff);
-    if (iVar1 == -1) {
-      return;
-    }
-    iVar1 = *(int *)((int)param_1 + 0xd8) + iVar1 * 0x30;
-    uVar2 = 0;
-  }
-  *(unsigned int *)(iVar1 + 0x18) = uVar2;
-  return;
-}
+    int idx;
 
+    switch (state) {
+    case 0:
+        idx = fn_82569980(owner, (unsigned char)msg->id);
+        if (idx != -1) {
+            owner->entries[idx].active = 1;
+        }
+        break;
+    case 1:
+        idx = fn_82569980(owner, (unsigned char)msg->id);
+        if (idx != -1) {
+            owner->entries[idx].active = 0;
+        }
+        break;
+    }
+}

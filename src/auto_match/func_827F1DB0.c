@@ -1,38 +1,53 @@
-extern int fn_827F1D18();
+typedef struct Node_827F1DB0 {
+    int value;
+    struct Node_827F1DB0 *prev;
+    struct Node_827F1DB0 *next;
+} Node_827F1DB0;
 
+typedef struct List_827F1DB0 {
+    char pad0[8];
+    Node_827F1DB0 *end;
+    char pad0c[8];
+    Node_827F1DB0 *free;
+} List_827F1DB0;
 
-void fn_827F1DB0(int param_1,int param_2,unsigned int *param_3)
+extern void fn_827F1D18(List_827F1DB0 *list);
 
+static __forceinline void Unlink(Node_827F1DB0 *node)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  
-  iVar1 = *(int *)(param_1 + 0x14);
-  if (param_2 == iVar1) {
-    if (iVar1 == *(int *)(param_1 + 8)) {
-      fn_827F1D18();
-    }
-    puVar2 = *(unsigned int **)(param_1 + 0x14);
-    *(unsigned int *)(param_1 + 0x14) = puVar2[2];
-    if (puVar2 == (unsigned int *)0x0) {
-      return;
-    }
-  }
-  else {
-    if (iVar1 == *(int *)(param_1 + 8)) {
-      fn_827F1D18(param_1);
-    }
-    puVar2 = *(unsigned int **)(param_1 + 0x14);
-    *(unsigned int *)(param_1 + 0x14) = puVar2[2];
-    *(unsigned int *)(puVar2[1] + 8) = puVar2[2];
-    *(unsigned int *)(puVar2[2] + 4) = puVar2[1];
-    iVar1 = *(int *)(param_2 + 4);
-    puVar2[1] = iVar1;
-    *(unsigned int **)(iVar1 + 8) = puVar2;
-    puVar2[2] = param_2;
-    *(unsigned int **)(param_2 + 4) = puVar2;
-  }
-  *puVar2 = *param_3;
-  return;
+    node->prev->next = node->next;
+    node->next->prev = node->prev;
 }
 
+static __forceinline void LinkBefore(Node_827F1DB0 *node, Node_827F1DB0 *where)
+{
+    Node_827F1DB0 *prev = where->prev;
+    node->prev = prev;
+    prev->next = node;
+    node->next = where;
+    where->prev = node;
+}
+
+Node_827F1DB0 *fn_827F1DB0(List_827F1DB0 *list, Node_827F1DB0 *where, const int *value)
+{
+    Node_827F1DB0 *node;
+
+    if (where == list->free) {
+        if (list->free == list->end)
+            fn_827F1D18(list);
+        node = list->free;
+        list->free = list->free->next;
+        if (node != 0)
+            node->value = *value;
+        return node;
+    } else {
+        if (list->free == list->end)
+            fn_827F1D18(list);
+        node = list->free;
+        list->free = list->free->next;
+        Unlink(node);
+        LinkBefore(node, where);
+        node->value = *value;
+        return node;
+    }
+}

@@ -1,58 +1,69 @@
-extern unsigned int *auStack_30;
-extern int fn_826BCFF8();
-extern int fn_826BD398();
+typedef struct Locale_826EF508 {
+    char pad0[0x14];
+    unsigned int plusSign;
+    unsigned int minusSign;
+} Locale_826EF508;
 
+typedef struct Provider_826EF508 Provider_826EF508;
 
-void fn_826EF508(int param_1,char param_2)
+typedef struct ProviderVtbl_826EF508 {
+    void *slot0[2];
+    Locale_826EF508 *(*GetLocale)(Provider_826EF508 *self);
+} ProviderVtbl_826EF508;
 
+struct Provider_826EF508 {
+    ProviderVtbl_826EF508 *vt;
+};
+
+typedef struct Context_826EF508 {
+    char pad0[0x14];
+    int provider;
+} Context_826EF508;
+
+typedef struct Formatter_826EF508 {
+    int pad0;
+    Context_826EF508 *context;
+    char pad8[0xd];
+    unsigned char flags;
+    char pad16[2];
+    char *pos;
+    char pad1c[0x14];
+    char buffer[1];
+} Formatter_826EF508;
+
+extern int fn_826BCFF8(unsigned int ch);
+extern void fn_826BD398(char *dst, int *index, unsigned int ch);
+
+static __forceinline void PutCode(Formatter_826EF508 *self, unsigned int code)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  unsigned char uVar4;
-  unsigned char *puVar5;
-  unsigned int uVar6;
-  unsigned int auStack_30;
-  
-  if ((*(int *)(param_1 + 4) != 0) &&
-     (piVar1 = *(int **)(*(int *)(param_1 + 4) + 0x14), piVar1 != (int *)0x0)) {
-    iVar2 = (**(int (***)())(*piVar1 + 8))();
-    if (param_2 == '\0') {
-      if ((*(unsigned char *)(param_1 + 0x15) & 1) == 0) {
-        return;
-      }
-      iVar2 = *(int *)(iVar2 + 0x14);
+    char *pos = self->pos;
+    if (code != 0) {
+        pos -= fn_826BCFF8(code);
+        if (self->buffer > pos) {
+            pos = 0;
+        } else {
+            int index = 0;
+            fn_826BD398(pos, &index, code);
+        }
     }
-    else {
-      iVar2 = *(int *)(iVar2 + 0x18);
-    }
-    uVar6 = *(unsigned int *)(param_1 + 0x18);
-    if (iVar2 != 0) {
-      iVar3 = fn_826BCFF8(iVar2);
-      uVar6 = uVar6 - iVar3;
-      if (uVar6 < param_1 + 0x30U) {
-        uVar6 = 0;
-      }
-      else {
-        auStack_30 = 0;
-        fn_826BD398(uVar6,&auStack_30,iVar2);
-      }
-    }
-    *(unsigned int *)(param_1 + 0x18) = uVar6;
-    return;
-  }
-  if (param_2 == '\0') {
-    if ((*(unsigned char *)(param_1 + 0x15) & 1) == 0) {
-      return;
-    }
-    uVar4 = 0x2b;
-  }
-  else {
-    uVar4 = 0x2d;
-  }
-  puVar5 = (unsigned char *)(*(int *)(param_1 + 0x18) + -1);
-  *(unsigned char **)(param_1 + 0x18) = puVar5;
-  *puVar5 = uVar4;
-  return;
+    self->pos = pos;
 }
 
+void fn_826EF508(Formatter_826EF508 *self, unsigned char negative)
+{
+    if (self->context != 0 && self->context->provider != 0) {
+        Provider_826EF508 *provider = (Provider_826EF508 *)self->context->provider;
+        Locale_826EF508 *locale = provider->vt->GetLocale(provider);
+        if (negative) {
+            PutCode(self, locale->minusSign);
+        } else if (self->flags & 1) {
+            PutCode(self, locale->plusSign);
+        }
+    } else {
+        if (negative) {
+            *--self->pos = '-';
+        } else if (self->flags & 1) {
+            *--self->pos = '+';
+        }
+    }
+}

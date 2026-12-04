@@ -1,27 +1,25 @@
-extern int fn_82F6B0C0();
+typedef struct Item_82573530 {
+    char pad0[0x110];
+    char name[0x80]; /* 0x110 */
+} Item_82573530;
 
+typedef struct List_82573530 {
+    char pad0[0x8];
+    Item_82573530 **items; /* 0x08 */
+    int pad0c;
+    unsigned int count; /* 0x10 */
+} List_82573530;
 
-unsigned int fn_82573530(int param_1,unsigned __int64 param_2)
+extern int fn_82F6B0C0(const char *a, const char *b, unsigned int n);
 
+/* Returns the first item whose name matches (up to 0x80 characters), or 0. */
+Item_82573530 *fn_82573530(List_82573530 *self, const char *name)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  
-  uVar3 = 0;
-  if (*(int *)(param_1 + 0x10) != 0) {
-    iVar4 = 0;
-    do {
-      uVar1 = *(unsigned int *)(*(int *)(param_1 + 8) + iVar4);
-      if ((uVar1 != 0) &&
-         (iVar2 = fn_82F6B0C0((unsigned __int64)uVar1 + 0x110,param_2,0x80), iVar2 == 0)) {
-        return *(unsigned int *)(uVar3 * 4 + *(int *)(param_1 + 8));
-      }
-      uVar3 = uVar3 + 1;
-      iVar4 = iVar4 + 4;
-    } while (uVar3 < *(unsigned int *)(param_1 + 0x10));
-  }
-  return 0;
-}
+    unsigned int i;
 
+    for (i = 0; i < self->count; i++) {
+        if (self->items[i] != 0 && fn_82F6B0C0(self->items[i]->name, name, 0x80) == 0)
+            return self->items[i];
+    }
+    return 0;
+}

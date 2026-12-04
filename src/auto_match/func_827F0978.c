@@ -1,13 +1,31 @@
-void fn_827F0978(int param_1,unsigned int param_2,char param_3)
+typedef struct Stack_827F0978 {
+    char pad0[0xa0];
+    unsigned int items[16];
+    unsigned short slots[4];
+    unsigned short count;
+    unsigned short flags;
+    unsigned short bits0;
+    unsigned short bits1;
+    unsigned int mark;
+} Stack_827F0978;
 
+static __forceinline void SetFlag(unsigned short *f, unsigned short v)
 {
-  *(unsigned int *)((*(unsigned short *)(param_1 + 0xe8) + 0x28) * 4 + param_1) = param_2;
-  *(unsigned short *)(param_1 + 0xea) = *(unsigned short *)(param_1 + 0xea) & 0xfffe;
-  if (param_3 != '\0') {
-    *(unsigned int *)(param_1 + 0xf0) = (unsigned int)*(unsigned short *)(param_1 + 0xe8);
-    *(unsigned short *)(param_1 + 0xea) = *(unsigned short *)(param_1 + 0xea) | 2;
-  }
-  *(short *)(param_1 + 0xe8) = *(short *)(param_1 + 0xe8) + 1;
-  return;
+    *f |= v;
 }
 
+static __forceinline void ClearFlag(unsigned short *f, unsigned short v)
+{
+    *f &= ~v;
+}
+
+unsigned short fn_827F0978(Stack_827F0978 *self, unsigned int value, unsigned char mark)
+{
+    self->items[self->count] = value;
+    ClearFlag(&self->flags, 1);
+    if (mark) {
+        self->mark = self->count;
+        SetFlag(&self->flags, 2);
+    }
+    return self->count++;
+}

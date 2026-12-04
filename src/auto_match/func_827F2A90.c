@@ -1,30 +1,51 @@
-void fn_827F2A90(int param_1)
+typedef struct Itf_827F2A90 Itf_827F2A90;
 
+struct Itf_827F2A90 {
+    struct {
+        void (*f0)(Itf_827F2A90 *, int);
+    } *vt;
+};
+
+typedef struct Obj_827F2A90 {
+    char pad0[0x20];
+    Itf_827F2A90 *a[4];
+    Itf_827F2A90 *b[4];
+    char padb[0x10];
+    unsigned char f50;
+    unsigned char bits0[1];
+    unsigned char bits1[1];
+    unsigned char pad53[1];
+    unsigned char idx;
+} Obj_827F2A90;
+
+static __forceinline void Clr(unsigned char *bits, unsigned char index)
 {
-  unsigned char bVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  
-  bVar1 = *(unsigned char *)(param_1 + 0x54);
-  if ((*(unsigned char *)((unsigned int)(bVar1 >> 3) + param_1 + 0x51) >> (bVar1 & 7) & 1) != 0) {
-    puVar2 = *(unsigned int **)((bVar1 + 8) * 4 + param_1);
-    if (puVar2 != (unsigned int *)0x0) {
-      (**(int (***)())*puVar2)(puVar2,1);
-    }
-  }
-  puVar2 = *(unsigned int **)((*(unsigned char *)(param_1 + 0x54) + 0xc) * 4 + param_1);
-  if (puVar2 != (unsigned int *)0x0) {
-    (**(int (***)())*puVar2)(puVar2,1);
-  }
-  *(unsigned int *)((*(unsigned char *)(param_1 + 0x54) + 8) * 4 + param_1) = 0;
-  *(unsigned int *)((*(unsigned char *)(param_1 + 0x54) + 0xc) * 4 + param_1) = 0;
-  uVar3 = (unsigned int)(*(unsigned char *)(param_1 + 0x54) >> 3);
-  *(unsigned char *)(uVar3 + param_1 + 0x51) =
-       *(unsigned char *)(uVar3 + param_1 + 0x51) & ~(unsigned char)(1 << (*(unsigned char *)(param_1 + 0x54) & 7));
-  uVar3 = (unsigned int)(*(unsigned char *)(param_1 + 0x54) >> 3);
-  *(unsigned char *)(uVar3 + param_1 + 0x52) =
-       *(unsigned char *)(uVar3 + param_1 + 0x52) & ~(unsigned char)(1 << (*(unsigned char *)(param_1 + 0x54) & 7));
-  *(unsigned char *)(param_1 + 0x50) = 1;
-  return;
+    unsigned int word = index >> 3;
+    unsigned char mask = ~(1 << (index & 7));
+    bits[word] &= mask;
 }
 
+static __forceinline int TestBit(unsigned char *bits, unsigned char index)
+{
+    unsigned int word = index >> 3;
+    return (bits[word] >> (index & 7)) & 1;
+}
+
+void fn_827F2A90(Obj_827F2A90 *o)
+{
+    unsigned int i = o->idx;
+    Itf_827F2A90 *p;
+    if (TestBit(o->bits0, i)) {
+        p = o->a[i];
+        if (p != 0)
+            p->vt->f0(p, 1);
+    }
+    p = o->b[o->idx];
+    if (p != 0)
+        p->vt->f0(p, 1);
+    o->a[o->idx] = 0;
+    o->b[o->idx] = 0;
+    Clr(o->bits0, o->idx);
+    Clr(o->bits1, o->idx);
+    o->f50 = 1;
+}

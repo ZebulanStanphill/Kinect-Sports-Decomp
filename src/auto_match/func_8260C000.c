@@ -1,54 +1,54 @@
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_70;
-extern int fn_822315A0();
-extern int fn_82569C38();
-extern int fn_8265BF48();
-extern int fn_827D5070();
+#include <string.h>
 
+typedef struct Param_8260C000 {
+    unsigned int kind;
+    const char *name; /* 0x4 */
+    unsigned int pad8;
+    unsigned int offset; /* 0xc */
+} Param_8260C000;
 
-void fn_8260C000(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+typedef struct ParamTable_8260C000 {
+    Param_8260C000 *params;
+    unsigned int count;
+} ParamTable_8260C000;
 
+typedef struct Shader_8260C000 {
+    char pad0[0x24];
+    ParamTable_8260C000 *table; /* 0x24 */
+    unsigned int data;          /* 0x28 */
+} Shader_8260C000;
+
+typedef struct Self_8260C000 {
+    unsigned int handle;   /* 0x0 */
+    unsigned int resource; /* 0x4 */
+} Self_8260C000;
+
+/* "R1::shaderTextureInstance" */
+extern const char lbl_821CAA5C[];
+
+extern Shader_8260C000 *fn_827D5070(unsigned int handle);
+extern unsigned int fn_8265BF48(unsigned int address, int flags);
+extern void fn_82569C38(unsigned int *value, void *buffer, unsigned int arg);
+extern void fn_822315A0(unsigned int resource);
+
+void fn_8260C000(Self_8260C000 *self, int unused, unsigned int arg)
 {
-  char cVar1;
-  char cVar2;
-  int *piVar3;
-  int iVar4;
-  char *pcVar5;
-  char *pcVar6;
-  unsigned int uVar7;
-  int iVar8;
-  unsigned int auStack_70 [4];
-  unsigned char auStack_60 [96];
-  
-  iVar4 = fn_827D5070(*param_1);
-  piVar3 = *(int **)(iVar4 + 0x24);
-  uVar7 = 0;
-  if (piVar3[1] != 0) {
-    iVar8 = 0;
-    do {
-      pcVar6 = *(char **)(iVar8 + *piVar3 + 4);
-      pcVar5 = "R1::shaderTextureInstance";
-      do {
-        cVar1 = *pcVar6;
-        cVar2 = *pcVar5;
-        if (cVar1 == '\0') break;
-        pcVar6 = pcVar6 + 1;
-        pcVar5 = pcVar5 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        auStack_70[0] =
-             fn_8265BF48((unsigned __int64)*(unsigned int *)(iVar8 + *piVar3 + 0xc) +
-                               (unsigned __int64)*(unsigned int *)(iVar4 + 0x28),0);
-        fn_82569C38(auStack_70,auStack_60,param_3);
-      }
-      piVar3 = *(int **)(iVar4 + 0x24);
-      uVar7 = uVar7 + 1;
-      iVar8 = iVar8 + 0x10;
-    } while (uVar7 < (unsigned int)piVar3[1]);
-  }
-  if (param_1[1] != 0) {
-    fn_822315A0();
-  }
-  return;
-}
+    Shader_8260C000 *shader = fn_827D5070(self->handle);
+    unsigned int value[4];
+    char buffer[32];
+    unsigned int i;
 
+    for (i = 0; i < shader->table->count; i++) {
+        Param_8260C000 *param = &shader->table->params[i];
+
+        if (strcmp(param->name, lbl_821CAA5C) == 0) {
+            unsigned int address = param->offset + shader->data;
+
+            value[0] = fn_8265BF48(address, 0);
+            fn_82569C38(value, buffer, arg);
+        }
+    }
+    if (self->resource != 0) {
+        fn_822315A0(self->resource);
+    }
+}

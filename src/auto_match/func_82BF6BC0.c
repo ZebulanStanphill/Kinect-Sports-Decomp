@@ -1,44 +1,59 @@
-extern int fn_82BE8D50();
+typedef struct Node_82BF6BC0 {
+    int pad0[2];
+    struct Node_82BF6BC0 *next; /* 0x08 */
+    struct Node_82BF6BC0 *prev; /* 0x0c */
+} Node_82BF6BC0;
 
+typedef struct List_82BF6BC0 {
+    int pad0[2];
+    Node_82BF6BC0 *head; /* 0x08 */
+    Node_82BF6BC0 *tail; /* 0x0c */
+    int count;           /* 0x10 */
+} List_82BF6BC0;
 
-unsigned __int64 fn_82BF6BC0(int param_1,int param_2)
+extern void fn_82BE8D50(void *obj);
 
+static __forceinline int Contains(List_82BF6BC0 *list, Node_82BF6BC0 *node)
 {
-  int iVar1;
-  int iVar2;
-  
-  if (param_2 != 0) {
-    iVar1 = *(int *)(param_1 + 8);
-    for (iVar2 = iVar1; iVar2 != 0; iVar2 = *(int *)(iVar2 + 8)) {
-      if (param_2 == iVar2) {
-        if ((iVar1 == param_2) || (*(int *)(param_1 + 0xc) == param_2)) {
-          if (iVar1 == param_2) {
-            iVar1 = *(int *)(iVar1 + 8);
-            *(int *)(param_1 + 8) = iVar1;
-            if (iVar1 != 0) {
-              *(unsigned int *)(iVar1 + 0xc) = 0;
-            }
-          }
-          if (*(int *)(param_1 + 0xc) == param_2) {
-            iVar1 = *(int *)(*(int *)(param_1 + 0xc) + 0xc);
-            if (iVar1 != 0) {
-              *(unsigned int *)(iVar1 + 8) = 0;
-            }
-            *(unsigned int *)(param_1 + 0xc) = *(unsigned int *)(*(int *)(param_1 + 0xc) + 0xc);
-          }
+    Node_82BF6BC0 *p;
+
+    for (p = list->head; p != 0; p = p->next) {
+        if (node == p) {
+            return 1;
         }
-        else {
-          iVar1 = *(int *)(param_2 + 0xc);
-          iVar2 = *(int *)(param_2 + 8);
-          *(int *)(iVar1 + 8) = iVar2;
-          *(int *)(iVar2 + 0xc) = iVar1;
-        }
-        fn_82BE8D50(param_2);
-        *(int *)(param_1 + 0x10) = *(int *)(param_1 + 0x10) + -1;
-        return 1;
-      }
     }
-  }
-  return 0;
+    return 0;
 }
 
+int fn_82BF6BC0(List_82BF6BC0 *list, Node_82BF6BC0 *node)
+{
+    if (node == 0) {
+        return 0;
+    }
+    if (!Contains(list, node)) {
+        return 0;
+    }
+    if (list->head == node || list->tail == node) {
+        if (list->head == node) {
+            list->head = list->head->next;
+            if (list->head != 0) {
+                list->head->prev = 0;
+            }
+        }
+        if (list->tail == node) {
+            /* the original tests this pointer as a signed int (cmpwi) */
+            if ((int)list->tail->prev != 0) {
+                list->tail->prev->next = 0;
+            }
+            list->tail = list->tail->prev;
+        }
+    } else {
+        Node_82BF6BC0 *prev = node->prev;
+        Node_82BF6BC0 *next = node->next;
+        prev->next = next;
+        next->prev = prev;
+    }
+    fn_82BE8D50(node);
+    list->count--;
+    return 1;
+}

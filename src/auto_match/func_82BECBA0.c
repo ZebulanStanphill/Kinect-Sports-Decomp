@@ -1,33 +1,39 @@
-extern int fn_82BE8D50();
-extern int fn_82BF7370();
-extern int fn_82BF7630();
-extern unsigned int iStack_30;
+typedef struct HashTable_82BECBA0 {
+    int unk0;                 /* 0x00 */
+    int unk4;                 /* 0x04 */
+    void **buckets;           /* 0x08 */
+    unsigned int bucketCount; /* 0x0c */
+    unsigned int count;       /* 0x10 */
+} HashTable_82BECBA0;
 
+typedef struct Owner_82BECBA0 {
+    char pad0[0xc];
+    HashTable_82BECBA0 objects; /* 0x0c */
+    char pad20[0x50 - 0x20];
+    int state; /* 0x50 */
+} Owner_82BECBA0;
 
-/* WARNING: Type propagation algorithm not settling */
+extern void fn_82BF7630(HashTable_82BECBA0 *table, unsigned int *pos, unsigned int *key, void **value);
+extern void fn_82BF7370(HashTable_82BECBA0 *table);
+extern void fn_82BE8D50(void *obj);
 
-void fn_82BECBA0(int param_1)
-
+void fn_82BECBA0(Owner_82BECBA0 *self)
 {
-  __int64 lVar1;
-  int iStack_30;
-  int aiStack_2c [2];
-  
-  if (*(int *)(param_1 + 0x50) != 2) {
-    lVar1 = -(unsigned __int64)(*(int *)(param_1 + 0x1c) != 0);
-    aiStack_2c[0] = (int)lVar1;
-    if (lVar1 != 0) {
-      do {
-        aiStack_2c[1] = 0;
-        iStack_30 = 0;
-        fn_82BF7630(param_1 + 0xc,aiStack_2c,aiStack_2c + 1,&iStack_30);
-        if (iStack_30 != 0) {
-          fn_82BE8D50();
-        }
-      } while (aiStack_2c[0] != 0);
-    }
-    fn_82BF7370(param_1 + 0xc);
-  }
-  return;
-}
+    unsigned int pos;
+    unsigned int key;
+    void *obj;
 
+    if (self->state == 2) {
+        return;
+    }
+    pos = self->objects.count != 0 ? -1 : 0;
+    while (pos != 0) {
+        key = 0;
+        obj = 0;
+        fn_82BF7630(&self->objects, &pos, &key, &obj);
+        if (obj != 0) {
+            fn_82BE8D50(obj);
+        }
+    }
+    fn_82BF7370(&self->objects);
+}

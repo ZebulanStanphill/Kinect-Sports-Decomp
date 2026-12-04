@@ -1,15 +1,23 @@
-unsigned int fn_82BE5CC0(int param_1)
+typedef struct Reader_82BE5CC0 {
+    char pad[0x1c];
+    unsigned char *data; /* 0x1c */
+    int pos;             /* 0x20 */
+    int end;             /* 0x24 */
+    int count;           /* 0x28 */
+} Reader_82BE5CC0;
 
+static __forceinline int CanRead(Reader_82BE5CC0 *r, int n)
 {
-  int iVar1;
-  unsigned int uVar2;
-  
-  if (((*(int *)(param_1 + 0x1c) != 0) && (0 < *(int *)(param_1 + 0x28))) &&
-     (iVar1 = *(int *)(param_1 + 0x20), 3 < *(int *)(param_1 + 0x24) - iVar1)) {
-    uVar2 = *(unsigned int *)(iVar1 + *(int *)(param_1 + 0x1c));
-    *(int *)(param_1 + 0x20) = iVar1 + 4;
-    return uVar2;
-  }
-  return 0;
+    return r->data != 0 && r->count > 0 && r->end - r->pos >= n;
 }
 
+unsigned int fn_82BE5CC0(Reader_82BE5CC0 *r)
+{
+    unsigned int v;
+    if (!CanRead(r, 4)) {
+        return 0;
+    }
+    v = *(unsigned int *)(r->data + r->pos);
+    r->pos += 4;
+    return v;
+}

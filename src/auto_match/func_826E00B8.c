@@ -1,15 +1,25 @@
-extern int fn_82764078();
-extern unsigned int lbl_8200CA08;
+typedef struct Header_826E00B8 {
+    int refs;
+    int f8;
+    int capacity;
+} Header_826E00B8;
 
+typedef struct Obj_826E00B8 {
+    void *vtbl;
+    Header_826E00B8 header;
+    char body[4];
+} Obj_826E00B8;
 
-unsigned int * fn_826E00B8(unsigned int *param_1)
+extern void fn_82764078(void *body);
+extern char lbl_8200CA08[];
 
+Obj_826E00B8 *fn_826E00B8(Obj_826E00B8 *self)
 {
-  param_1[1] = 1;
-  param_1[2] = 0;
-  param_1[3] = 0x40000;
-  *param_1 = &lbl_8200CA08;
-  fn_82764078(param_1 + 4);
-  return param_1;
+    Header_826E00B8 *header = &self->header;
+    header->refs = 1;
+    header->f8 = 0;
+    header->capacity = 0x40000;
+    self->vtbl = lbl_8200CA08;
+    fn_82764078(self->body);
+    return self;
 }
-

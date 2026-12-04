@@ -1,93 +1,114 @@
-extern int fn_825121F0();
-extern int fn_8251C7F0();
-extern int fn_82522838();
-extern int fn_82526778();
-extern int fn_825269D0();
-extern int fn_82528D90();
-extern int fn_8252DC18();
-extern int fn_825306A0();
-extern int fn_82540108();
-extern int fn_825522C0();
-extern int fn_82557FA8();
-extern int fn_82558ED0();
-extern int fn_8259C110();
-extern int fn_8262FEC8();
-extern int fn_8265CA20();
-extern int fn_82864E90();
-extern int iRam8326b900;
-extern int iRam8326b904;
-extern unsigned int lbl_8326B908;
+typedef struct Timer_82558D48 {
+    unsigned int count;
+    int arg;
+    void (*fn)(int);
+} Timer_82558D48;
+
+typedef struct State_82558D48 {
+    int frames;
+    int updates;
+    float time;
+    Timer_82558D48 t[20];
+} State_82558D48;
+
+typedef struct Node_82558D48 {
+    struct Node_82558D48 *next;
+    struct Node_82558D48 *prev;
+    int data;
+    int count;
+} Node_82558D48;
+
+typedef struct List_82558D48 {
+    Node_82558D48 *head;
+    int size;
+} List_82558D48;
+
+typedef struct Obj_82558D48 Obj_82558D48;
+
+typedef struct ObjVt_82558D48 {
+    void (*f0)(Obj_82558D48 *);
+} ObjVt_82558D48;
+
+struct Obj_82558D48 {
+    ObjVt_82558D48 *vt;
+};
+
+extern void fn_825121F0(int);
+extern void fn_8251C7F0(void);
+extern void fn_82522838(void);
+extern void fn_82526778(void);
+extern void fn_825269D0(int, int);
+extern void fn_82528D90(void);
+extern void fn_8252DC18(int);
+extern void fn_825306A0(int);
+extern void fn_82540108(void);
+extern void fn_825522C0(void);
+extern void fn_82557FA8(void);
+extern void fn_82558ED0(void);
+extern void fn_8259C110(void);
+extern void fn_8262FEC8(int);
+extern void fn_8265CA20(void *);
+extern Obj_82558D48 *fn_82864E90(void);
+
+extern State_82558D48 lbl_8326B900;
 extern unsigned int lbl_832767CC;
-extern unsigned int lbl_8327F880;
-extern unsigned int *lbl_83281124;
+extern float lbl_8327F880;
+extern List_82558D48 *lbl_83281124;
 
-
-unsigned __int64 fn_82558D48(void)
-
+int fn_82558D48(void)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  int *piVar4;
-  unsigned int *puVar5;
-  __int64 lVar6;
-  unsigned int *puVar7;
-  
-  fn_82540108();
-  puVar7 = (unsigned int *)0x8326b90c;
-  lbl_8326B908 = lbl_8327F880 + lbl_8326B908;
-  iRam8326b904 = iRam8326b904 + 1;
-  iRam8326b900 = iRam8326b900 + 1;
-  do {
-    if (((unsigned __int64)*puVar7 != 0) &&
-       (lVar6 = (unsigned __int64)*puVar7 - 1, *puVar7 = (unsigned int)lVar6, lVar6 == 0)) {
-      (*(int (**)())puVar7[2])(puVar7[1]);
-      puVar7[1] = 0;
-      puVar7[2] = 0;
-    }
-    puVar7 = puVar7 + 3;
-  } while ((int)puVar7 < -0x7cd94604);
-  fn_825306A0(0);
-  fn_82557FA8();
-  puVar5 = (unsigned int *)fn_82864E90();
-  (**(int (***)())*puVar5)();
-  fn_8259C110();
-  if (lbl_832767CC == 0) {
-    fn_82522838();
-  }
-  fn_82528D90();
-  fn_825269D0(0x15,0);
-  fn_82558ED0();
-  fn_82526778();
-  fn_8252DC18(0);
-  fn_8251C7F0();
-  fn_825121F0(0);
-  puVar5 = lbl_83281124;
-  if (lbl_83281124 != (unsigned int *)0x0) {
-    piVar1 = (int *)*lbl_83281124;
-    piVar4 = (int *)*piVar1;
-    while (piVar4 != piVar1) {
-      uVar2 = piVar4[3];
-      piVar4[3] = (int)((unsigned __int64)uVar2 - 1);
-      if ((__int64)((unsigned __int64)uVar2 - 1) < 0) {
-        fn_8262FEC8(piVar4[2]);
-        piVar4[2] = 0;
-        piVar3 = (int *)*piVar4;
-        if (piVar4 != (int *)*puVar5) {
-          *(int **)piVar4[1] = piVar3;
-          *(int *)(*piVar4 + 4) = piVar4[1];
-          fn_8265CA20(piVar4);
-          puVar5[1] = puVar5[1] + -1;
-        }
-      }
-      else {
-        piVar3 = (int *)*piVar4;
-      }
-      piVar4 = piVar3;
-      piVar1 = (int *)*puVar5;
-    }
-  }
-  fn_825522C0();
-  return 1;
-}
+    int i;
+    Obj_82558D48 *o;
+    List_82558D48 *list;
+    Node_82558D48 *n;
+    Node_82558D48 *next;
 
+    fn_82540108();
+    lbl_8326B900.time = lbl_8326B900.time + lbl_8327F880;
+    lbl_8326B900.frames = lbl_8326B900.frames + 1;
+    lbl_8326B900.updates = lbl_8326B900.updates + 1;
+    for (i = 0; i < 20; i++) {
+        if (lbl_8326B900.t[i].count != 0 && --lbl_8326B900.t[i].count == 0) {
+            lbl_8326B900.t[i].fn(lbl_8326B900.t[i].arg);
+            lbl_8326B900.t[i].arg = 0;
+            lbl_8326B900.t[i].fn = 0;
+        }
+    }
+    fn_825306A0(0);
+    fn_82557FA8();
+    o = fn_82864E90();
+    o->vt->f0(o);
+    fn_8259C110();
+    if (lbl_832767CC == 0) {
+        fn_82522838();
+    }
+    fn_82528D90();
+    fn_825269D0(0x15, 0);
+    fn_82558ED0();
+    fn_82526778();
+    fn_8252DC18(0);
+    fn_8251C7F0();
+    fn_825121F0(0);
+    list = lbl_83281124;
+    if (list != 0) {
+        n = list->head->next;
+        while (n != list->head) {
+            if (--n->count < 0) {
+                fn_8262FEC8(n->data);
+                n->data = 0;
+                next = n->next;
+                if (n != list->head) {
+                    n->prev->next = next;
+                    n->next->prev = n->prev;
+                    fn_8265CA20(n);
+                    list->size--;
+                }
+                n = next;
+            } else {
+                n = n->next;
+            }
+        }
+    }
+    fn_825522C0();
+    return 1;
+}

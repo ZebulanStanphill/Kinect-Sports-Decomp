@@ -1,42 +1,40 @@
-extern int fn_82BE5C78();
-extern int fn_82BE5CC0();
-extern unsigned int lbl_831751D0;
+typedef struct Reader_82BE5C78 {
+    char pad[0x1c];
+    unsigned char *data; /* 0x1c */
+    int pos;             /* 0x20 */
+    int end;             /* 0x24 */
+    int count;           /* 0x28 */
+} Reader_82BE5C78;
 
+extern unsigned short fn_82BE5C78(Reader_82BE5C78 *r);
+extern unsigned int fn_82BE5CC0(Reader_82BE5C78 *r);
+extern void *(*lbl_831751D0)(unsigned int size);
 
-void fn_82BE5DC0(int param_1,int *param_2,unsigned short *param_3)
-
+static __forceinline int CanRead(Reader_82BE5C78 *r, int n)
 {
-  unsigned __int64 uVar1;
-  unsigned short uVar4;
-  int iVar2;
-  unsigned int uVar3;
-  int *piVar5;
-  unsigned short *puVar6;
-  unsigned __int64 uVar7;
-  
-  if (param_3 != (unsigned short *)0x0) {
-    puVar6 = param_3;
-    piVar5 = param_2;
-    uVar4 = fn_82BE5C78();
-    *puVar6 = uVar4;
-    if (uVar4 == 0) {
-      *piVar5 = 0;
-    }
-    else if (((*(int *)(param_1 + 0x1c) != 0) && (0 < *(int *)(param_1 + 0x28))) &&
-            ((int)(unsigned int)uVar4 <= *(int *)(param_1 + 0x24) - *(int *)(param_1 + 0x20))) {
-      iVar2 = (*(int (**)())lbl_831751D0)((unsigned __int64)uVar4 << 2);
-      *param_2 = iVar2;
-      if ((iVar2 != 0) && (*param_3 != 0)) {
-        uVar7 = 0;
-        do {
-          uVar3 = fn_82BE5CC0(param_1);
-          uVar1 = uVar7 & 0xffffffff;
-          uVar7 = uVar7 + 1 & 0xffff;
-          *(unsigned int *)((int)(uVar1 << 2) + *param_2) = uVar3;
-        } while (uVar7 < *param_3);
-      }
-    }
-  }
-  return;
+    return r->data != 0 && r->count > 0 && r->end - r->pos >= n;
 }
 
+void fn_82BE5DC0(Reader_82BE5C78 *r, unsigned int **out, unsigned short *count)
+{
+    unsigned short i;
+
+    if (count == 0) {
+        return;
+    }
+    *count = fn_82BE5C78(r);
+    if (*count == 0) {
+        *out = 0;
+        return;
+    }
+    if (!CanRead(r, *count)) {
+        return;
+    }
+    *out = (unsigned int *)lbl_831751D0(*count * 4);
+    if (*out == 0) {
+        return;
+    }
+    for (i = 0; i < *count; i++) {
+        (*out)[i] = fn_82BE5CC0(r);
+    }
+}

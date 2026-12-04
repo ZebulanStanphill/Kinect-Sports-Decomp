@@ -1,23 +1,49 @@
-extern int fn_827F6AC0();
-extern int fn_827F6BA0();
-extern int fn_827F6F58();
-extern int fn_827FA1F0();
-extern int fn_82F691F0();
+typedef struct Sub_827F3828 {
+    unsigned char pad0[0xc];
+    float weight;
+    unsigned char pad10[0x10];
+} Sub_827F3828;
 
+typedef struct Obj_827F3828 {
+    unsigned char pad0[0x34];
+    Sub_827F3828 first;
+    Sub_827F3828 second;
+} Obj_827F3828;
 
-void fn_827F3828(__int64 param_1,int param_2)
+typedef struct Source_827F3828 {
+    unsigned char pad0[0x20];
+    unsigned short f20;
+    unsigned char pad22[0x2c];
+    unsigned short f4e;
+    unsigned char pad50[0x2];
+    unsigned short f52;
+} Source_827F3828;
 
+extern void fn_827F6F58(Obj_827F3828 *o, void *desc);
+extern void fn_827F6BA0(Obj_827F3828 *o, unsigned short v);
+extern void fn_827F6AC0(Obj_827F3828 *o, unsigned short v);
+extern void fn_827FA1F0(Obj_827F3828 *o, unsigned short v);
+void *memset(void *dst, int c, unsigned int n);
+
+static __forceinline void InitPair(Sub_827F3828 *first, Sub_827F3828 *second)
 {
-  unsigned short uVar1;
-  unsigned short uVar2;
-  
-  fn_827F6F58(param_1,0);
-  uVar1 = *(unsigned short *)(param_2 + 0x4e);
-  uVar2 = *(unsigned short *)(param_2 + 0x52);
-  fn_827F6BA0(param_1,*(unsigned short *)(param_2 + 0x20));
-  fn_827F6AC0(param_1,uVar1);
-  fn_827FA1F0(param_1,uVar2);
-                    /* WARNING: Subroutine does not return */
-  fn_82F691F0(param_1 + 0x34,0,0x20);
+    memset(first, 0, sizeof(*first));
+    memset(second, 0, sizeof(*second));
+    second->weight = 1.0f;
+    first->weight = 1.0f;
 }
 
+Obj_827F3828 *fn_827F3828(Obj_827F3828 *o, Source_827F3828 *src)
+{
+    unsigned short b;
+    unsigned short c;
+
+    fn_827F6F58(o, 0);
+    b = src->f4e;
+    c = src->f52;
+    fn_827F6BA0(o, src->f20);
+    fn_827F6AC0(o, b);
+    fn_827FA1F0(o, c);
+    InitPair(&o->first, &o->second);
+    return o;
+}

@@ -1,29 +1,37 @@
-extern int fn_827F05E0();
+typedef struct Obj_827F08E8 {
+    unsigned char pad0[0xe8];
+    unsigned short count;  /* 0xe8 */
+    unsigned short flags;  /* 0xea */
+    unsigned char pad1[4]; /* 0xec */
+    int index;             /* 0xf0 */
+} Obj_827F08E8;
 
-
-void fn_827F08E8(int param_1)
-
+static __forceinline void SetFlag(unsigned short *f, unsigned short v)
 {
-  unsigned short uVar1;
-  char cVar2;
-  unsigned __int64 uVar3;
-  
-  uVar3 = (unsigned __int64)*(unsigned short *)(param_1 + 0xe8);
-  if (uVar3 == 0) {
-    *(unsigned int *)(param_1 + 0xf0) = 0xffff;
-  }
-  else {
-    do {
-      uVar3 = uVar3 - 1;
-      if ((__int64)uVar3 < 0) goto LAB_827f0948;
-      cVar2 = fn_827F05E0(param_1,uVar3 & 0xffff);
-    } while (cVar2 != '\0');
-    *(int *)(param_1 + 0xf0) = (int)uVar3;
-  }
-LAB_827f0948:
-  uVar1 = *(unsigned short *)(param_1 + 0xea);
-  *(unsigned short *)(param_1 + 0xea) = uVar1 | 2;
-  *(unsigned short *)(param_1 + 0xea) = uVar1 & 0xfffe | 2;
-  return;
+    *f |= v;
 }
 
+static __forceinline void ClearFlag(unsigned short *f, unsigned short v)
+{
+    *f &= ~v;
+}
+
+extern unsigned char fn_827F05E0(Obj_827F08E8 *p, unsigned short i);
+
+void fn_827F08E8(Obj_827F08E8 *p)
+{
+    int i;
+
+    if (p->count == 0) {
+        p->index = 0xffff;
+    } else {
+        for (i = p->count - 1; i >= 0; i--) {
+            if (fn_827F05E0(p, (unsigned short)i) == 0) {
+                p->index = i;
+                break;
+            }
+        }
+    }
+    SetFlag(&p->flags, 2);
+    ClearFlag(&p->flags, 1);
+}

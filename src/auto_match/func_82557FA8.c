@@ -1,75 +1,96 @@
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_80;
-extern int fn_82593FC8();
-extern int fn_82594108();
-extern int fn_825B6D50();
-extern int fn_8260BA88();
-extern int fn_82A1E850();
-extern unsigned int lbl_8218EFD4;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_8326B4BC;
-extern unsigned int lbl_8326B4C8;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
+void *memset(void *, int, unsigned int);
 
+typedef struct Gamepad_82557FA8 {
+    unsigned int packet;        /* 0x00 */
+    unsigned short buttons;     /* 0x04 */
+    unsigned char leftTrigger;  /* 0x06 */
+    unsigned char rightTrigger; /* 0x07 */
+    short thumbLX;              /* 0x08 */
+    short thumbLY;              /* 0x0a */
+    short thumbRX;              /* 0x0c */
+    short thumbRY;              /* 0x0e */
+} Gamepad_82557FA8;
+
+typedef struct Vec2_82557FA8 {
+    float x;
+    float y;
+} Vec2_82557FA8;
+
+typedef struct Triggers_82557FA8 {
+    float left;
+    float right;
+} Triggers_82557FA8;
+
+typedef struct Input_82557FA8 {
+    unsigned int pressed;       /* 0x00 */
+    unsigned int released;      /* 0x04 */
+    unsigned int held;          /* 0x08 */
+    unsigned int buttons;       /* 0x0c */
+    Vec2_82557FA8 sticks[2];    /* 0x10 */
+    Triggers_82557FA8 triggers; /* 0x20 */
+} Input_82557FA8;
+
+typedef struct History_82557FA8 {
+    int index;                /* 0x00 */
+    Input_82557FA8 inputs[1]; /* 0x04 */
+} History_82557FA8;
+
+typedef struct Pad_82557FA8 {
+    int port; /* 0x00 */
+    char pad04[0x30];
+    History_82557FA8 history; /* 0x34 */
+} Pad_82557FA8;
+
+typedef struct Pads_82557FA8 {
+    unsigned int connected; /* 0x00 */
+    char pad04[0x8];
+    Pad_82557FA8 *pad[4]; /* 0x0c */
+} Pads_82557FA8;
+
+extern Pads_82557FA8 lbl_8326B4BC;
+extern const unsigned int lbl_8218EFD4[4];
+
+extern unsigned int fn_82A1E850(unsigned int port, Gamepad_82557FA8 *state);
+extern void fn_82593FC8(void);
+extern void fn_825B6D50(Pad_82557FA8 *pad, Gamepad_82557FA8 *state);
+extern void fn_8260BA88(History_82557FA8 *history, Input_82557FA8 *input);
+extern void fn_82594108(int port);
 
 void fn_82557FA8(void)
-
 {
-  unsigned int *puVar1;
-  int iVar2;
-  float *pfVar3;
-  __int64 lVar4;
-  unsigned int *puVar5;
-  int *piVar6;
-  double dVar7;
-  unsigned char auStack_80 [16];
-  unsigned char auStack_70 [16];
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  float afStack_58 [7];
-  unsigned int uStack_3c;
-  
-  puVar5 = (unsigned int *)&lbl_8218EFD4;
-  lbl_8326B4BC = 0;
-  lVar4 = 0;
-  do {
-    iVar2 = fn_82A1E850(lVar4,auStack_70);
-    if (iVar2 == 0) {
-      lbl_8326B4BC = *puVar5 | lbl_8326B4BC;
-    }
-    puVar5 = puVar5 + 1;
-    lVar4 = lVar4 + 1;
-  } while ((int)puVar5 < -0x7de7101c);
-  fn_82593FC8();
-  piVar6 = &lbl_8326B4C8;
-  dVar7 = (double)ltcg_pool_0_0f;
-  do {
-    puVar1 = (unsigned int *)*piVar6;
-    iVar2 = fn_82A1E850(*puVar1,auStack_80);
-    if (iVar2 == 0) {
-      fn_825B6D50(puVar1,auStack_80);
-    }
-    else if (iVar2 == 0x48f) {
-      afStack_58[1] = 0.0;
-      uStack_60 = 0;
-      pfVar3 = afStack_58;
-      uStack_5c = 0;
-      afStack_58[0] = 0.0;
-      lVar4 = 2;
-      do {
-        pfVar3[3] = (float)dVar7;
-        pfVar3 = pfVar3 + 2;
-        *pfVar3 = (float)dVar7;
-        lVar4 = lVar4 + -1;
-      } while (lVar4 != 0);
-      uStack_3c = 0;
-      fn_8260BA88(puVar1 + 0xd,&uStack_60);
-    }
-    fn_82594108(*(unsigned int *)*piVar6);
-    piVar6 = piVar6 + 1;
-  } while ((int)piVar6 < -0x7cd94b28);
-  return;
-}
+    Gamepad_82557FA8 state;
+    Gamepad_82557FA8 probe;
+    Input_82557FA8 input;
+    int i;
+    int j;
 
+    lbl_8326B4BC.connected = 0;
+    for (i = 0; i < 4; i++) {
+        if (fn_82A1E850(i, &probe) == 0) {
+            lbl_8326B4BC.connected |= lbl_8218EFD4[i];
+        }
+    }
+    fn_82593FC8();
+    for (i = 0; i < 4; i++) {
+        Pad_82557FA8 *pad = lbl_8326B4BC.pad[i];
+        unsigned int error = fn_82A1E850(pad->port, &state);
+
+        if (error != 0) {
+            if (error == 0x48f) {
+                input.buttons = 0;
+                input.pressed = 0;
+                input.released = 0;
+                input.held = 0;
+                for (j = 0; j < 2; j++) {
+                    input.sticks[j].y = 0.0f;
+                    input.sticks[j].x = 0.0f;
+                }
+                memset(&input.triggers, 0, sizeof(input.triggers));
+                fn_8260BA88(&pad->history, &input);
+            }
+        } else {
+            fn_825B6D50(pad, &state);
+        }
+        fn_82594108(lbl_8326B4BC.pad[i]->port);
+    }
+}

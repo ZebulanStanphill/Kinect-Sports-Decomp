@@ -1,42 +1,31 @@
-extern unsigned int *auStack_10;
+typedef struct Bits_827F1F30 {
+    unsigned short words[1];
+} Bits_827F1F30;
 
-
-void fn_827F1F30(unsigned short *param_1,unsigned int param_2,unsigned short *param_3)
-
+void fn_827F1F30(Bits_827F1F30 *out, unsigned int n, const Bits_827F1F30 *src)
 {
-  unsigned short uVar1;
-  unsigned short uVar2;
-  unsigned int uVar3;
-  unsigned short *puVar4;
-  __int64 lVar5;
-  unsigned short auStack_10 [8];
-  
-  if (param_2 == 0) {
-    auStack_10[0] = *param_3;
-  }
-  else {
-    auStack_10[0] = 0;
-    if (param_2 < 0x10) {
-      lVar5 = -(unsigned __int64)(param_2 >> 4);
-      uVar3 = param_2 & 0xf;
-      puVar4 = auStack_10;
-      param_3 = (unsigned short *)((int)param_3 - (param_2 >> 3 & 0x1ffffffe));
-      if (-1 < (int)lVar5 + -1) {
-        uVar2 = *param_3;
-        do {
-          param_3 = param_3 + -1;
-          uVar1 = *param_3;
-          *puVar4 = uVar2 << uVar3;
-          *puVar4 = uVar1 >> (0x10 - uVar3 & 0x3f) | *puVar4;
-          puVar4 = puVar4 + -1;
-          lVar5 = lVar5 + -1;
-          uVar2 = uVar1;
-        } while (lVar5 != 0);
-      }
-      *puVar4 = *param_3 << uVar3;
-    }
-  }
-  *param_1 = auStack_10[0];
-  return;
-}
+    Bits_827F1F30 tmp;
 
+    if (n == 0) {
+        *out = *src;
+        return;
+    }
+    tmp.words[0] = 0;
+    if (n < 16) {
+        unsigned int words = n >> 4;
+        int i = (int)(0 - words) - 1;
+        unsigned int bits = n & 15;
+        unsigned short *d = &tmp.words[0];
+        const unsigned short *s = &src->words[0] - words;
+
+        for (; i >= 0; --i) {
+            unsigned short rbits = (unsigned short)(16 - bits);
+            *d = (unsigned short)(*s << bits);
+            --s;
+            *d |= (unsigned short)(*s >> rbits);
+            --d;
+        }
+        *d = (unsigned short)(*s << bits);
+    }
+    *out = tmp;
+}

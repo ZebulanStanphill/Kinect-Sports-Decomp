@@ -1,64 +1,49 @@
-extern int fn_82BE5240();
-extern int fn_82BE52B8();
-extern int fn_82BE56B0();
-extern int fn_82BE56C0();
-extern int fn_82BE5B48();
-extern int fn_82BEA200();
-extern int fn_82BEA230();
-extern int fn_82BEB628();
-extern int fn_82BEB640();
+typedef struct RequestManager_82BE73C8 {
+    char pad0[0x10];
+    int unk10;           /* 0x10 */
+    char requests[0x10]; /* 0x14 */
+    int enabled;         /* 0x24 */
+    char pad28[0x2c - 0x28];
+    char lock[0x10]; /* 0x2c */
+} RequestManager_82BE73C8;
 
+extern int fn_82BE5B48(void *request);
+extern int fn_82BEA200(void *lock, const char *owner);
+extern int fn_82BEA230(void *lock, const char *owner);
+extern void *fn_82BE56B0(unsigned int size);
+extern void *fn_82BEB628(void *mem, void *request);
+extern int fn_82BE5240(RequestManager_82BE73C8 *self, int code, const char *fmt, ...);
+extern int fn_82BE52B8(void *list, void *node);
+extern void fn_82BEB640(void *node);
+extern void fn_82BE56C0(void *mem);
 
-unsigned __int64 fn_82BE73C8(int param_1,unsigned __int64 param_2)
-
+int fn_82BE73C8(RequestManager_82BE73C8 *self, void *request)
 {
-  unsigned __int64 uVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  int iVar4;
-  
-  if (*(int *)(param_1 + 0x24) == 0) {
-    uVar1 = 0x2bd;
-  }
-  else {
-    iVar3 = fn_82BE5B48(param_2);
-    if (iVar3 == 0) {
-      uVar1 = 700;
-    }
-    else {
-      iVar4 = param_1 + 0x2c;
-      iVar3 = fn_82BEA200(iVar4,0xffffffff820e98f4);
-      if (iVar3 == 0) {
-        uVar1 = 0x2c0;
-      }
-      else {
-        uVar2 = fn_82BE56B0(0xc);
-        if ((uVar2 & 0xffffffff) == 0) {
-          uVar2 = 0;
-        }
-        else {
-          uVar2 = fn_82BEB628(uVar2,param_2);
-        }
-        if ((uVar2 & 0xffffffff) == 0) {
-          fn_82BEA230(iVar4,0xffffffff820e98f4);
-          *(unsigned int *)(param_1 + 0x10) = 0;
-          uVar1 = fn_82BE5240(param_1,0x65,0xffffffff820e98d0);
-        }
-        else {
-          iVar3 = fn_82BE52B8(param_1 + 0x14,uVar2);
-          if (iVar3 == 0) {
-            fn_82BEB640(uVar2);
-            fn_82BE56C0(uVar2);
-            uVar1 = 0x2be;
-          }
-          else {
-            uVar1 = 0;
-          }
-          fn_82BEA230(iVar4,0xffffffff820e98f4);
-        }
-      }
-    }
-  }
-  return uVar1;
-}
+    void *mem;
+    void *node;
 
+    if (self->enabled == 0) {
+        return 0x2bd;
+    }
+    if (fn_82BE5B48(request) == 0) {
+        return 0x2bc;
+    }
+    if (fn_82BEA200(self->lock, "CRequestManager::SubmitRequest") == 0) {
+        return 0x2c0;
+    }
+    mem = fn_82BE56B0(0xc);
+    node = mem != 0 ? fn_82BEB628(mem, request) : 0;
+    if (node == 0) {
+        fn_82BEA230(self->lock, "CRequestManager::SubmitRequest");
+        self->unk10 = 0;
+        return fn_82BE5240(self, 0x65, "CMassiveListNode in SubmitRequest()");
+    }
+    if (fn_82BE52B8(self->requests, node) == 0) {
+        fn_82BEB640(node);
+        fn_82BE56C0(node);
+        fn_82BEA230(self->lock, "CRequestManager::SubmitRequest");
+        return 0x2be;
+    }
+    fn_82BEA230(self->lock, "CRequestManager::SubmitRequest");
+    return 0;
+}

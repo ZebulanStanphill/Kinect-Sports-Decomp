@@ -1,18 +1,22 @@
-extern int fn_827F2C38();
+typedef struct Obj_827F2DD0 {
+    unsigned char pad[0x51];
+    unsigned char a[1];
+    unsigned char b[1];
+    unsigned char bit;
+} Obj_827F2DD0;
 
+extern void fn_827F2C38(Obj_827F2DD0 *p);
 
-void fn_827F2DD0(int param_1)
-
+static __forceinline void ClearBit(unsigned char *bits, unsigned char index)
 {
-  unsigned int uVar1;
-  
-  fn_827F2C38();
-  uVar1 = (unsigned int)(*(unsigned char *)(param_1 + 0x53) >> 3);
-  *(unsigned char *)(uVar1 + param_1 + 0x51) =
-       *(unsigned char *)(uVar1 + param_1 + 0x51) & ~(unsigned char)(1 << (*(unsigned char *)(param_1 + 0x53) & 7));
-  uVar1 = (unsigned int)(*(unsigned char *)(param_1 + 0x53) >> 3);
-  *(unsigned char *)(uVar1 + param_1 + 0x52) =
-       *(unsigned char *)(uVar1 + param_1 + 0x52) & ~(unsigned char)(1 << (*(unsigned char *)(param_1 + 0x53) & 7));
-  return;
+    unsigned int word = index >> 3;
+    unsigned char mask = ~(1 << (index & 7));
+    bits[word] &= mask;
 }
 
+void fn_827F2DD0(Obj_827F2DD0 *p)
+{
+    fn_827F2C38(p);
+    ClearBit(p->a, p->bit);
+    ClearBit(p->b, p->bit);
+}

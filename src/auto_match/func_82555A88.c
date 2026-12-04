@@ -1,48 +1,44 @@
-int fn_82555A88(int *param_1,char *param_2)
+#include <string.h>
 
+typedef struct List_82555A88 List_82555A88;
+typedef struct Entry_82555A88 Entry_82555A88;
+typedef struct Obj_82555A88 Obj_82555A88;
+
+struct List_82555A88 {
+    Entry_82555A88 *data;
+    int count;
+};
+
+struct Entry_82555A88 {
+    Obj_82555A88 *obj;  /* 0x000 */
+    int pad04[8];       /* 0x004 */
+    unsigned int flags; /* 0x024 */
+    int pad28[93];      /* 0x028 */
+    char *name;         /* 0x19c */
+}; /* 0x1a0 */
+
+struct Obj_82555A88 {
+    char pad[0x98];
+    List_82555A88 list; /* 0x098 */
+};
+
+Entry_82555A88 *fn_82555A88(List_82555A88 *list, const char *name)
 {
-  char cVar1;
-  char cVar2;
-  int iVar3;
-  int iVar4;
-  char *pcVar5;
-  char *pcVar6;
-  int iVar7;
-  
-  iVar7 = param_1[1];
-  iVar4 = 0;
-  if (0 < iVar7) {
-    iVar3 = 0;
-    do {
-      pcVar6 = *(char **)(iVar3 + *param_1 + 0x19c);
-      pcVar5 = param_2;
-      do {
-        cVar1 = *pcVar6;
-        cVar2 = *pcVar5;
-        if (cVar1 == '\0') break;
-        pcVar6 = pcVar6 + 1;
-        pcVar5 = pcVar5 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        return iVar3 + *param_1;
-      }
-      iVar4 = iVar4 + 1;
-      iVar3 = iVar3 + 0x1a0;
-    } while (iVar4 < iVar7);
-  }
-  iVar4 = 0;
-  if (0 < iVar7) {
-    iVar7 = 0;
-    do {
-      if (((((unsigned int *)(*param_1 + iVar7))[9] & 0x40000000) != 0) &&
-         (iVar3 = fn_82555A88((unsigned __int64)*(unsigned int *)(*param_1 + iVar7) + 0x98,param_2), iVar3 != 0))
-      {
-        return iVar3;
-      }
-      iVar4 = iVar4 + 1;
-      iVar7 = iVar7 + 0x1a0;
-    } while (iVar4 < param_1[1]);
-  }
-  return 0;
+    int i;
+    Entry_82555A88 *found;
+    for (i = 0; i < list->count; i++) {
+        Entry_82555A88 *e = &list->data[i];
+        if (strcmp(e->name, name) == 0) {
+            return e;
+        }
+    }
+    for (i = 0; i < list->count; i++) {
+        if ((list->data[i].flags & 0x40000000) != 0) {
+            found = fn_82555A88(&list->data[i].obj->list, name);
+            if (found != 0) {
+                return found;
+            }
+        }
+    }
+    return 0;
 }
-

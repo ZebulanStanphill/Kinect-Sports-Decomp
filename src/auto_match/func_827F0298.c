@@ -1,61 +1,75 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern int fn_827EFFE8();
-extern int fn_827F2EB0();
-extern int fn_827F3A60();
-extern int fn_827F3B30();
-extern int fn_827F3C20();
-extern int fn_827F3EB0();
-extern int fn_827F94B0();
-extern int fn_82811080();
-extern int fn_82811438();
-extern int memcpy();
-extern unsigned int lbl_8201DCF8;
+typedef struct Obj_827F0298 {
+    void *vtbl; /* 0x000 */
+    char pad004[0x110 - 0x4];
+    char *f110; /* 0x110 */
+    int f114;   /* 0x114 */
+    char *f118; /* 0x118 */
+    int f11c;   /* 0x11c */
+    int f120;   /* 0x120 */
+    short f124; /* 0x124 */
+    short pad126;
+    char *f128; /* 0x128 */
+    short f12c; /* 0x12c */
+    short pad12e;
+} Obj_827F0298;
 
+typedef struct Src_827F0298 {
+    char pad[0x2c];
+    void *data; /* 0x2c */
+} Src_827F0298;
 
-unsigned int * fn_827F0298(unsigned int *param_1,int param_2)
+typedef struct Buf_827F0298 {
+    int v[4];
+} Buf_827F0298;
 
+extern void fn_827F2EB0(Obj_827F0298 *self, Src_827F0298 *src, int a3, int a4, int a5, int a6);
+extern void fn_82811438(Buf_827F0298 *buf, int *init, int size);
+extern unsigned int fn_827F3EB0(Obj_827F0298 *self);
+extern int fn_827F3A60(Obj_827F0298 *self);
+extern char *fn_82811080(void *heap, unsigned int size, Buf_827F0298 *buf);
+extern void fn_827F3B30(Obj_827F0298 *self, char *p);
+extern void *fn_827F3C20(Obj_827F0298 *self);
+extern void fn_827F94B0(void *a, char *b);
+extern void fn_827EFFE8(Obj_827F0298 *self);
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern char lbl_8201DCF8[];
+extern char lbl_8320A3E0[];
+
+Obj_827F0298 *fn_827F0298(Obj_827F0298 *self, Src_827F0298 *src, int a3)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  __int64 lVar4;
-  __int64 lVar5;
-  int iVar7;
-  unsigned __int64 uVar6;
-  __int64 lVar8;
-  unsigned int auStack_60 [4];
-  unsigned char auStack_50 [16];
-  
-  fn_827F2EB0();
-  param_1[0x45] = 0;
-  *param_1 = &lbl_8201DCF8;
-  param_1[0x47] = 0;
-  param_1[0x48] = 0;
-  *(unsigned short *)(param_1 + 0x49) = 0;
-  param_1[0x4a] = 0;
-  param_1[0x44] = 0;
-  *(unsigned short *)(param_1 + 0x4b) = 0;
-  auStack_60[0] = 0;
-  fn_82811438(auStack_50,auStack_60,0x10);
-  uVar2 = fn_827F3EB0(param_1);
-  lVar8 = (uVar2 & 0x3ffffff) * 0x40;
-  lVar3 = fn_827F3A60(param_1);
-  lVar4 = fn_827F3EB0(param_1);
-  lVar5 = fn_82811080(0xffffffff8320a3e0,lVar4 * 0x34 + lVar3 + lVar8,auStack_50);
-  param_1[0x4a] = (int)lVar5;
-  iVar7 = fn_827F3EB0(param_1);
-  if (iVar7 != 0) {
-    param_1[0x44] = (int)lVar5;
-    lVar5 = lVar5 + lVar8;
-  }
-  fn_827F3B30(param_1,lVar5);
-  param_1[0x46] = (int)(lVar5 + lVar3);
-  memcpy(lVar5 + lVar3,*(unsigned int *)(param_2 + 0x2c),lVar4 * 0x34);
-  uVar1 = param_1[0x46];
-  uVar6 = fn_827F3C20(param_1);
-  fn_827F94B0(uVar6,uVar1);
-  fn_827EFFE8(param_1);
-  return param_1;
-}
+    Buf_827F0298 buf;
+    int init;
+    unsigned int a;
+    int b;
+    unsigned int c;
+    char *p;
+    char *v;
 
+    fn_827F2EB0(self, src, a3, 0, 0, 0);
+    self->f114 = 0;
+    self->vtbl = lbl_8201DCF8;
+    self->f11c = 0;
+    self->f120 = 0;
+    self->f124 = 0;
+    self->f128 = 0;
+    self->f110 = 0;
+    self->f12c = 0;
+    init = 0;
+    fn_82811438(&buf, &init, 0x10);
+    a = fn_827F3EB0(self) * 64;
+    b = fn_827F3A60(self);
+    c = fn_827F3EB0(self) * 0x34;
+    p = fn_82811080(lbl_8320A3E0, c + b + a, &buf);
+    self->f128 = p;
+    if (fn_827F3EB0(self) != 0) {
+        self->f110 = p;
+        p = p + a;
+    }
+    fn_827F3B30(self, p);
+    self->f118 = p + b;
+    memcpy(p + b, src->data, c);
+    v = self->f118;
+    fn_827F94B0(fn_827F3C20(self), v);
+    fn_827EFFE8(self);
+    return self;
+}

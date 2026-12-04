@@ -1,26 +1,23 @@
-extern int fn_827FF0D0();
-extern unsigned int uStack_1a;
+typedef struct Format_827FF9C0 {
+    char pad0[0x24];
+    unsigned int *data;
+    float scale;
+} Format_827FF9C0;
 
+typedef struct Stream_827FF9C0 {
+    char pad0[0x22];
+    unsigned short count;
+    char pad24[0xc];
+    Format_827FF9C0 *format;
+} Stream_827FF9C0;
 
-void fn_827FF9C0(int *param_1,unsigned __int64 param_2,int *param_3)
+extern unsigned int fn_827FF0D0(Stream_827FF9C0 **self);
 
+void fn_827FF9C0(Stream_827FF9C0 **self, float t, unsigned int **out)
 {
-  int iVar1;
-  int iVar2;
-  unsigned short uVar3;
-  double extraout_f1;
-  unsigned short uStack_1a;
-  
-  iVar2 = *(int *)(*param_1 + 0x30);
-  if (iVar2 == 0) {
-    uVar3 = 0;
-  }
-  else {
-    uVar3 = *(unsigned short *)(*param_1 + 0x22);
-  }
-  iVar1 = fn_827FF0D0();
-  uStack_1a = (unsigned short)(__int64)((double)(*(float *)(iVar2 + 0x28) * (float)uVar3) * extraout_f1);
-  *param_3 = iVar1 * (unsigned int)uStack_1a * 4 + *(int *)(iVar2 + 0x24);
-  return;
-}
+    Format_827FF9C0 *format = (*self)->format;
+    unsigned short count = format != 0 ? (*self)->count : 0;
+    unsigned int stride = fn_827FF0D0(self);
 
+    *out = format->data + stride * (unsigned short)(format->scale * count * t);
+}
