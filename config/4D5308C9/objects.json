@@ -147854,10 +147854,15 @@
         ]
       },
       "auto_match/func_82860A68.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "pool_aliases": {
+          "$SG385": "??_C@_04BMLLALEL@ADV?$DL?$AA@",
+          "$SG387": "??_C@_04BMLLALEL@ADV?$DL?$AA@+0x8"
+        }
       },
       "auto_match/func_82860B08.c": {
         "status": "Matching",
@@ -150337,11 +150342,16 @@
           "helper_GetPlaying": "?GetInstance@?$Singleton_c@VEventHandle_PLAYING_c@Soundscape@R1@@@Soundscape@R1@@SAPAVEventHandle_PLAYING_c@23@XZ"
         }
       },
-      "auto_match/func_8286C330.c": {
-        "status": "NonMatching",
+      "auto_match/func_8286C330.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "pool_aliases": {
+          "$SG2604": "??_C@_04HBFELFIL@?4?4?4?$CJ?$AA@",
+          "$SG2606": "??_C@_04HBFELFIL@?4?4?4?$CJ?$AA@+0x8"
+        }
       },
       "auto_match/func_8286C430.c": {
         "status": "NonMatching",
@@ -152697,11 +152707,16 @@
           "/O1"
         ]
       },
-      "auto_match/func_82877A00.c": {
-        "status": "NonMatching",
+      "auto_match/func_82877A00.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "pool_aliases": {
+          "$SG2606": "??_C@_02HMLFPPOG@?5?$CJ?$AA@",
+          "$SG2608": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x4"
+        }
       },
       "auto_match/func_82877B20.c": {
         "status": "Matching",
