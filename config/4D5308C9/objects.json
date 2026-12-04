@@ -78284,10 +78284,15 @@
         ]
       },
       "auto_match/func_825F6F38.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/QVMXReserve"
+        ],
+        "ltcg_units": [
+          "auto_match/func_8255DA40.c"
+        ],
+        "ltcg_pool": true
       },
       "auto_match/func_825F7028.c": {
         "status": "NonMatching",
@@ -121194,11 +121199,18 @@
           "?GetNearestParagraphByIndex@StyledText_82791138@@QAA?AUParagraphsIterator_82791138@@IPAI@Z": "fn_82791138"
         }
       },
-      "auto_match/func_827911E8.c": {
-        "status": "NonMatching",
+      "auto_match/func_827911E8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [
+          "auto_match/func_8278FD18.c",
+          "auto_match/func_82791070.cpp"
+        ],
+        "pool_aliases": {
+          "?GetParagraphByIndex@StyledText_82791070@@QAA?AUParagraphsIterator_82791070@@IPAI@Z": "fn_82791070"
+        }
       },
       "auto_match/func_827912D8.c": {
         "status": "Matching",
@@ -121350,11 +121362,18 @@
           "/O1"
         ]
       },
-      "auto_match/func_827921B8.c": {
-        "status": "NonMatching",
+      "auto_match/func_827921B8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [
+          "auto_match/func_8278FD18.c",
+          "auto_match/func_82791070.cpp"
+        ],
+        "pool_aliases": {
+          "?GetParagraphByIndex@StyledText_82791070@@QAA?AUParagraphsIterator_82791070@@IPAI@Z": "fn_82791070"
+        }
       },
       "auto_match/func_827922E8.c": {
         "status": "Matching",
@@ -161748,11 +161767,18 @@
           "?push_back@?$vector@V?$shared_ptr@USession_828B80C8@@@tr1@std@@V?$allocator@V?$shared_ptr@USession_828B80C8@@@tr1@std@@@3@@std@@QAAXABV?$shared_ptr@USession_828B80C8@@@tr1@2@@Z": "fn_828B80C8"
         }
       },
-      "auto_match/func_828B81B0.c": {
-        "status": "NonMatching",
+      "auto_match/func_828B81B0.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "vc_include": true,
+        "ltcg_units": [
+          "auto_match/func_828B6E50.cpp"
+        ],
+        "pool_aliases": {
+          "??$_Unguarded_partition@PAUEntry_828B6E50@@UGreater_828B6E50@@@std@@YA?AU?$pair@PAUEntry_828B6E50@@PAU1@@0@PAUEntry_828B6E50@@0UGreater_828B6E50@@@Z": "fn_828B6E50"
+        }
       },
       "auto_match/func_828B82D0.c": {
         "status": "NonMatching",
