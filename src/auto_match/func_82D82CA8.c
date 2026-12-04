@@ -1,34 +1,42 @@
-void fn_82D82CA8(int param_1,int *param_2)
+typedef struct Item_82D82CA8 {
+    char pad00[0xc];
+    int baseSize; /* 0x0c */
+    char pad10[4];
+    int numA; /* 0x14 */
+    char pad18[4];
+    int numB; /* 0x1c */
+    char pad20[0x2c];
+    int numC; /* 0x4c */
+} Item_82D82CA8;
 
+typedef struct Owner_82D82CA8 {
+    char pad00[0x28];
+    Item_82D82CA8 **items; /* 0x28 */
+    int numItems;          /* 0x2c */
+} Owner_82D82CA8;
+
+typedef struct SizeInfo_82D82CA8 {
+    int largestSize;
+    int totalSize;
+    Item_82D82CA8 *largestItem;
+} SizeInfo_82D82CA8;
+
+/* Sums the memory size of every item and remembers the largest one. */
+void fn_82D82CA8(Owner_82D82CA8 *self, SizeInfo_82D82CA8 *info)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  
-  *param_2 = 0;
-  param_2[1] = 0;
-  param_2[2] = 0;
-  uVar4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x2c);
-  if (-1 < (__int64)(uVar4 - 1)) {
-    lVar5 = (uVar4 - 1 & 0x3fffffff) << 2;
-    do {
-      iVar1 = *(int *)(*(int *)(param_1 + 0x28) + (int)lVar5);
-      uVar3 = ((__int64)(*(int *)(iVar1 + 0x1c) / 0x50) + 4U & 0x7fffffff) * 2;
-      iVar2 = ((int)((uVar3 + (uVar3 & 0x7fffffff) * 2 + (unsigned __int64)*(unsigned int *)(iVar1 + 0x14) &
-                     0xffffffff) << 2) + 0x17U & 0xfffffff0) +
-              (int)((((unsigned __int64)*(unsigned int *)(iVar1 + 0x4c) & 0x1fffffff) * 8 + uVar3 + 10 & 0xffffffff
-                    ) << 4) + *(int *)(iVar1 + 0xc);
-      param_2[1] = param_2[1] + iVar2;
-      if (*param_2 < iVar2) {
-        *param_2 = iVar2;
-        param_2[2] = iVar1;
-      }
-      lVar5 = lVar5 + -4;
-      uVar4 = uVar4 - 1;
-    } while (uVar4 != 0);
-  }
-  return;
+    int i;
+    info->largestSize = 0;
+    info->totalSize = 0;
+    info->largestItem = 0;
+    for (i = self->numItems - 1; i >= 0; i--) {
+        Item_82D82CA8 *item = self->items[i];
+        int n = (item->numB / 80 + 4) * 2;
+        int size =
+            ((((n * 3 + item->numA) * 4) + 0x17) & ~0xf) + (item->numC * 8 + n + 10) * 16 + item->baseSize;
+        info->totalSize += size;
+        if (size > info->largestSize) {
+            info->largestSize = size;
+            info->largestItem = item;
+        }
+    }
 }
-

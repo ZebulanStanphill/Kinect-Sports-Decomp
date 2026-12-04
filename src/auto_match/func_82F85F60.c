@@ -1,77 +1,97 @@
-extern int fn_82F6E1C8();
-extern int fn_82F71A70();
-extern int fn_82F71B90();
-extern int fn_82F71CD0();
-extern int fn_82F85E30();
-extern int fn_82F86178();
-extern int fn_82F8619C();
-extern unsigned int lbl_8329F60C;
-extern unsigned int lbl_8329F620;
-extern unsigned int uStack_60;
+typedef struct CritSec_82F85F60 {
+    int words[7];
+} CritSec_82F85F60;
 
+typedef struct IoInfo_82F85F60 {
+    int osfhnd;
+    char osfile;
+    char pipech;
+    int lockinitflag;
+    CritSec_82F85F60 lock;
+    char pad[0x20];
+} IoInfo_82F85F60;
 
-unsigned __int64 fn_82F85F60(void)
+int fn_82F71B90(int locknum);
+void _lock(int locknum);
+void _unlock(int locknum);
+void *fn_82F6E1C8(unsigned int count, unsigned int size);
+int fn_82F71A70(CritSec_82F85F60 *lock, unsigned int spinCount);
+int fn_82F85E30(int fh);
+void RtlEnterCriticalSection(CritSec_82F85F60 *lock);
+void RtlLeaveCriticalSection(CritSec_82F85F60 *lock);
+extern IoInfo_82F85F60 *lbl_8329F620[];
+extern int lbl_8329F60C;
 
+int fn_82F85F60(void)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned int uStack_60;
-  
-  uStack_60 = 0xffffffff;
-  iVar2 = fn_82F71B90(0xb);
-  if (iVar2 == 0) {
-    uVar1 = 0xffffffffffffffff;
-  }
-  else {
-    fn_82F71CD0(0xb);
-    for (iVar2 = 0; iVar2 < 0x40; iVar2 = iVar2 + 1) {
-      puVar4 = (unsigned int *)(&lbl_8329F620)[iVar2];
-      if (puVar4 == (unsigned int *)0x0) {
-        puVar4 = (unsigned int *)fn_82F6E1C8(0x20,0x48);
-        if (puVar4 != (unsigned int *)0x0) {
-          (&lbl_8329F620)[iVar2] = puVar4;
-          lbl_8329F60C = lbl_8329F60C + 0x20;
-          for (; puVar4 < (unsigned int *)((&lbl_8329F620)[iVar2] + 0x900); puVar4 = puVar4 + 0x12) {
-            *(unsigned char *)(puVar4 + 1) = 0;
-            *puVar4 = 0xffffffff;
-            *(unsigned char *)((int)puVar4 + 5) = 10;
-            puVar4[2] = 0;
-          }
-          uStack_60 = iVar2 << 5;
-          *(unsigned char *)((&lbl_8329F620)[(int)uStack_60 >> 5] + 4) = 1;
-          iVar2 = fn_82F85E30();
-          if (iVar2 == 0) {
-            uStack_60 = 0xffffffff;
-          }
-        }
-        break;
-      }
-      for (; puVar4 < (unsigned int *)((&lbl_8329F620)[iVar2] + 0x900); puVar4 = puVar4 + 0x12) {
-        if ((*(unsigned char *)(puVar4 + 1) & 1) == 0) {
-          if (puVar4[2] == 0) {
-            fn_82F71CD0(10);
-            if ((puVar4[2] == 0) && (iVar3 = fn_82F71A70(puVar4 + 3,4000), iVar3 != 0)) {
-              puVar4[2] = puVar4[2] + 1;
-            }
-            fn_82F8619C();
-          }
-          RtlEnterCriticalSection(puVar4 + 3);
-          if ((*(unsigned char *)(puVar4 + 1) & 1) == 0) {
-            *(unsigned char *)(puVar4 + 1) = 1;
-            *puVar4 = 0xffffffff;
-            uStack_60 = ((int)puVar4 - (&lbl_8329F620)[iVar2]) / 0x48 + iVar2 * 0x20;
-            break;
-          }
-          RtlLeaveCriticalSection(puVar4 + 3);
-        }
-      }
-      if (uStack_60 != 0xffffffff) break;
-    }
-    fn_82F86178();
-    uVar1 = (unsigned __int64)uStack_60;
-  }
-  return uVar1;
-}
+    int fh = -1;
+    int failed = 0;
+    int i;
+    IoInfo_82F85F60 *pio;
 
+    if (!fn_82F71B90(0xb)) {
+        return -1;
+    }
+    _lock(0xb);
+    __try {
+        for (i = 0; i < 64; i++) {
+            if (lbl_8329F620[i] != 0) {
+                for (pio = lbl_8329F620[i]; pio < lbl_8329F620[i] + 32; pio++) {
+                    if ((pio->osfile & 1) == 0) {
+                        if (pio->lockinitflag == 0) {
+                            _lock(10);
+                            __try {
+                                if (pio->lockinitflag == 0) {
+                                    if (!fn_82F71A70(&pio->lock, 4000)) {
+                                        failed = 1;
+                                    } else {
+                                        pio->lockinitflag++;
+                                    }
+                                }
+                            } __finally {
+                                _unlock(10);
+                            }
+                        }
+                        if (!failed) {
+                            RtlEnterCriticalSection(&pio->lock);
+                            if (pio->osfile & 1) {
+                                RtlLeaveCriticalSection(&pio->lock);
+                                continue;
+                            }
+                        }
+                        if (!failed) {
+                            pio->osfile = 1;
+                            pio->osfhnd = -1;
+                            fh = i * 32 + (int)(pio - lbl_8329F620[i]);
+                            break;
+                        }
+                    }
+                }
+                if (fh != -1) {
+                    break;
+                }
+            } else {
+                pio = (IoInfo_82F85F60 *)fn_82F6E1C8(32, sizeof(IoInfo_82F85F60));
+                if (pio != 0) {
+                    lbl_8329F620[i] = pio;
+                    lbl_8329F60C += 32;
+                    for (; pio < lbl_8329F620[i] + 32; pio++) {
+                        pio->osfile = 0;
+                        pio->osfhnd = -1;
+                        pio->pipech = 10;
+                        pio->lockinitflag = 0;
+                    }
+                    fh = i << 5;
+                    lbl_8329F620[fh >> 5][fh & 0x1f].osfile = 1;
+                    if (!fn_82F85E30(fh)) {
+                        fh = -1;
+                    }
+                }
+                break;
+            }
+        }
+    } __finally {
+        _unlock(0xb);
+    }
+    return fh;
+}

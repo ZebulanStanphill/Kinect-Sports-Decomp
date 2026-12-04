@@ -1,39 +1,49 @@
-extern int free();
-extern int fclose();
-extern int fn_82F71CD0();
-extern int fn_82F818F0();
-extern unsigned int lbl_8329F734;
-extern unsigned int lbl_8329F738;
-extern unsigned int uStack_40;
+// Closes every open stream after the three standard ones and frees the dynamically
+// allocated stream slots; returns how many streams it closed.
 
+typedef struct Stream_82F81830 {
+    char *ptr;
+    int cnt;
+    char *base;
+    int flag;
+    int file;
+    int charbuf;
+    int bufsiz;
+    char *tmpfname;
+} Stream_82F81830;
+
+extern int lbl_8329F738;    /* stream table size */
+extern void **lbl_8329F734; /* stream table */
+
+extern void _lock(int locknum);
+extern void _unlock(int locknum);
+extern int fclose(Stream_82F81830 *stream);
+extern void free(void *block);
+
+#define IN_USE(s) ((s)->flag & 0x83)
 
 int fn_82F81830(void)
-
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uStack_40;
-  
-  iVar3 = 0;
-  uStack_40 = 0;
-  fn_82F71CD0(1);
-  for (iVar4 = 3; iVar4 < lbl_8329F738; iVar4 = iVar4 + 1) {
-    iVar1 = iVar4 * 4;
-    if (*(int *)(iVar1 + lbl_8329F734) != 0) {
-      if (((*(unsigned int *)(*(int *)(iVar1 + lbl_8329F734) + 0xc) & 0x83) != 0) &&
-         (iVar2 = fclose(), iVar2 != -1)) {
-        iVar3 = iVar3 + 1;
-        uStack_40 = iVar3;
-      }
-      if (0x13 < iVar4) {
-        free(*(unsigned int *)(iVar1 + lbl_8329F734));
-        *(unsigned int *)(iVar1 + lbl_8329F734) = 0;
-      }
-    }
-  }
-  fn_82F818F0();
-  return uStack_40;
-}
+    int count = 0;
+    int i;
 
+    _lock(1);
+    __try {
+        for (i = 3; i < lbl_8329F738; i++) {
+            if (lbl_8329F734[i] != 0) {
+                if (IN_USE((Stream_82F81830 *)lbl_8329F734[i])) {
+                    if (fclose((Stream_82F81830 *)lbl_8329F734[i]) != -1) {
+                        count++;
+                    }
+                }
+                if (i >= 20) {
+                    free(lbl_8329F734[i]);
+                    lbl_8329F734[i] = 0;
+                }
+            }
+        }
+    } __finally {
+        _unlock(1);
+    }
+    return count;
+}

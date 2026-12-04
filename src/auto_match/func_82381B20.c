@@ -1,28 +1,41 @@
-extern int fn_822ABA88();
-extern int fn_822CEE40();
+typedef struct Item_82381B20 {
+    void **maps;
+    int pad4[3];
+    int index;
+} Item_82381B20;
 
+typedef struct Entry_82381B20 {
+    unsigned char pad0[0x28];
+    int value;
+    unsigned char pad2C[0x2A4 - 0x2C];
+    int group;
+} Entry_82381B20;
 
-unsigned int fn_82381B20(int param_1,int param_2,unsigned __int64 param_3)
+typedef struct Table_82381B20 {
+    unsigned char pad0[8];
+    Item_82381B20 ***items;
+} Table_82381B20;
 
+typedef struct Self_82381B20 {
+    int pad0;
+    Table_82381B20 *table;
+} Self_82381B20;
+
+extern Entry_82381B20 *fn_822ABA88(void *map, unsigned int key);
+extern Entry_82381B20 *fn_822CEE40(Entry_82381B20 *entry);
+
+int fn_82381B20(Self_82381B20 *self, int side, unsigned int key)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int *piVar5;
-  
-  iVar4 = **(int **)(*(int *)(param_1 + 4) + 8);
-  piVar2 = *(int **)(param_2 * 4 + iVar4);
-  piVar5 = *(int **)(((unsigned int)((unsigned __int64)LZCOUNT(param_2) >> 3) & 4) + iVar4);
-  uVar3 = fn_822ABA88(*(unsigned int *)(piVar2[4] * 4 + *piVar2),0);
-  iVar4 = fn_822ABA88(*(unsigned int *)(piVar5[4] * 4 + *piVar5),param_3);
-  if ((*(int *)((int)uVar3 + 0x2a4) == *(int *)(iVar4 + 0x2a4)) &&
-     (iVar4 = fn_822CEE40(uVar3), iVar4 != 0)) {
-    uVar1 = *(unsigned int *)(iVar4 + 0x28);
-  }
-  else {
-    uVar1 = *(unsigned int *)((int)uVar3 + 0x28);
-  }
-  return uVar1;
+    Item_82381B20 **items = *self->table->items;
+    Item_82381B20 *item = items[side];
+    Item_82381B20 *other = items[side == 0];
+    Entry_82381B20 *entry = fn_822ABA88(item->maps[item->index], 0);
+    Entry_82381B20 *otherEntry = fn_822ABA88(other->maps[other->index], key);
+    Entry_82381B20 *linked;
+    if (entry->group == otherEntry->group) {
+        linked = fn_822CEE40(entry);
+        if (linked != 0)
+            return linked->value;
+    }
+    return entry->value;
 }
-

@@ -1,54 +1,52 @@
-extern unsigned int lbl_82057B9C;
-extern unsigned int lbl_82057BC8;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_832187F4;
+typedef struct Rect_829E5AB0 {
+    unsigned int left;   /* 0x0 */
+    unsigned int top;    /* 0x4 */
+    unsigned int right;  /* 0x8 */
+    unsigned int bottom; /* 0xc */
+} Rect_829E5AB0;
 
+typedef struct Detector_829E5AB0 {
+    char pad0[0xc];
+    Rect_829E5AB0 region; /* 0xc */
+    char pad1c[0x14];
+    unsigned int width;  /* 0x30 */
+    unsigned int height; /* 0x34 */
+} Detector_829E5AB0;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Integral_829E5AB0 {
+    float sum;   /* 0x0 */
+    float sumSq; /* 0x4 */
+} Integral_829E5AB0;
 
-double fn_829E5AB0(int param_1,int param_2,int param_3)
+extern const float lbl_82057BC8;       /* (float)0x8000FFFF */
+extern const float lbl_82057B9C;       /* 1.0f */
+extern const float lbl_82057BA4[3][3]; /* cell weights */
+extern float lbl_832187F4;
 
+float fn_829E5AB0(Detector_829E5AB0 *self, const Integral_829E5AB0 *table, unsigned int count)
 {
-  float fVar1;
-  int iVar2;
-  float *pfVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  int iVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  
-  fVar1 = lbl_82057BC8;
-  if (param_3 == *(int *)(param_1 + 0x34) * *(int *)(param_1 + 0x30)) {
-    lVar11 = 3;
-    uVar9 = (((unsigned __int64)*(unsigned int *)(param_1 + 0x14) - (unsigned __int64)*(unsigned int *)(param_1 + 0xc)) + 1 &
-            0xffffffff) / 3;
-    uVar7 = (((unsigned __int64)*(unsigned int *)(param_1 + 0x18) - (unsigned __int64)*(unsigned int *)(param_1 + 0x10)) + 1 &
-            0xffffffff) / 3;
-    iVar8 = (int)uVar7;
-    iVar4 = *(int *)(param_1 + 0x30) + 1;
-    lVar6 = 0;
-    pfVar3 = (float *)&lbl_82057B9C;
-    fVar1 = lbl_821AAD20;
-    do {
-      iVar2 = (int)lVar6;
-      pfVar3 = pfVar3 + 3;
-      lVar6 = lVar6 + uVar7;
-      uVar5 = (__int64)(int)(iVar2 + *(unsigned int *)(param_1 + 0x10)) * (__int64)iVar4 +
-              (unsigned __int64)*(unsigned int *)(param_1 + 0xc) + uVar9;
-      uVar10 = (__int64)iVar4 * (__int64)iVar8 + uVar5;
-      fVar1 = (((*(float *)((int)((uVar10 + uVar9 & 0xffffffff) << 3) + param_2) -
-                *(float *)((int)((uVar10 & 0xffffffff) << 3) + param_2)) -
-               *(float *)((int)((uVar5 + uVar9 & 0xffffffff) << 3) + param_2)) +
-              *(float *)((int)((uVar5 & 0xffffffff) << 3) + param_2)) * *pfVar3 *
-              (lbl_82057B9C / (float)(unsigned int)(iVar8 * (int)uVar9)) + fVar1;
-      lVar11 = lVar11 + -1;
-    } while (lVar11 != 0);
-    fVar1 = fVar1 / lbl_832187F4;
-  }
-  return (double)fVar1;
-}
+    unsigned int cellWidth;
+    unsigned int cellHeight;
+    unsigned int index;
+    unsigned int below;
+    float inverseArea;
+    float total;
+    float cell;
+    int i;
 
+    if (count != self->height * self->width) {
+        return lbl_82057BC8;
+    }
+    cellWidth = (self->region.right - self->region.left + 1) / 3;
+    cellHeight = (self->region.bottom - self->region.top + 1) / 3;
+    total = 0.0f;
+    inverseArea = lbl_82057B9C / (float)(cellHeight * cellWidth);
+    for (i = 0; i < 3; i++) {
+        index = (self->region.top + i * cellHeight) * (self->width + 1) + self->region.left + cellWidth;
+        below = index + (self->width + 1) * cellHeight;
+        cell =
+            table[below + cellWidth].sum - table[below].sum - table[index + cellWidth].sum + table[index].sum;
+        total += cell * lbl_82057BA4[i][1] * inverseArea;
+    }
+    return total / lbl_832187F4;
+}

@@ -1,71 +1,83 @@
-extern int fn_829E5AB0();
-extern int fn_829E5DD0();
-extern unsigned int lbl_82002C2C;
-extern unsigned int lbl_82005344;
-extern unsigned int lbl_82057B94;
-extern unsigned int lbl_821AAD20;
+#include <math.h>
 
+typedef struct Stats_829E5E50 {
+    float grid[25]; /* 0x0 */
+} Stats_829E5E50;
 
-unsigned __int64
-fn_829E5E50(double param_1,double param_2,int *param_3,unsigned __int64 param_4,int param_5,
-             unsigned __int64 param_6,unsigned __int64 param_7,float *param_8,int *param_9,int *param_10)
+typedef struct Frame_829E5E50 {
+    int pad0;
+    Stats_829E5E50 *stats; /* 0x4 */
+} Frame_829E5E50;
 
+typedef struct Detector_829E5E50 {
+    Frame_829E5E50 *frame; /* 0x0 */
+    char pad4[0x2c];
+    unsigned int width;  /* 0x30 */
+    unsigned int height; /* 0x34 */
+    char pad38[0xc];
+    float level; /* 0x44 */
+} Detector_829E5E50;
+
+typedef struct Integral_829E5E50 Integral_829E5E50;
+
+/* The original loads 0.0f and 2.0f from the standalone __real@ constants (LTCG would pool the
+   literals into a based table here); the 0.2f scale is a file constant. */
+extern const float zero_829E5E50;
+extern const float two_829E5E50;
+static const float fifth_829E5E50 = 0.2f;
+extern float lbl_82057B94;
+extern float fn_829E5AB0(Detector_829E5E50 *self, const Integral_829E5E50 *table, unsigned int count);
+extern unsigned char fn_829E5DD0(Detector_829E5E50 *self, float level, float brightness);
+
+int fn_829E5E50(Detector_829E5E50 *self, const Integral_829E5E50 *table, unsigned int count, float reference,
+                float tolerance, float *brightnessOut, int *directionOut, int *stateOut)
 {
-  float fVar1;
-  unsigned __int64 uVar2;
-  char cVar3;
-  int iVar4;
-  float *pfVar5;
-  int iVar6;
-  __int64 lVar7;
-  double dVar8;
-  double dVar9;
-  double extraout_f1;
-  double dVar10;
-  
-  iVar6 = *param_3;
-  if ((iVar6 == 0) || (param_5 != param_3[0xd] * param_3[0xc])) {
-    uVar2 = 0xffffffff8000ffff;
-  }
-  else {
-    dVar8 = (double)fn_829E5AB0(param_3);
-    if (ABS((float)(dVar8 - param_1)) <= (float)(param_1 * param_2)) {
-      iVar4 = 0;
-    }
-    else {
-      iVar4 = (-(unsigned int)(dVar8 < param_1) & 2) + 1;
-    }
-    pfVar5 = (float *)(*(int *)(iVar6 + 4) + -4);
-    lVar7 = 5;
-    fVar1 = lbl_821AAD20;
-    do {
-      pfVar5 = pfVar5 + 1;
-      fVar1 = *pfVar5 + fVar1;
-      lVar7 = lVar7 + -1;
-    } while (lVar7 != 0);
-    dVar10 = (double)(fVar1 * lbl_82002C2C);
-    if (iVar4 == 2) {
-      iVar6 = 3;
-    }
-    else {
-      dVar9 = (double)lbl_82057B94;
-      if ((double)lbl_82057B94 <= dVar10) {
-        dVar9 = dVar10;
-      }
-      cVar3 = fn_829E5DD0(dVar9,param_3);
-      if (cVar3 == '\0') {
-        iVar6 = ((unsigned int)LZCOUNT((unsigned int)(lbl_82005344 < (float)(dVar8 / extraout_f1))) >> 5 ^ 1) + 1;
-      }
-      else {
-        iVar6 = 0;
-      }
-    }
-    param_3[0x11] = (int)(float)dVar10;
-    uVar2 = 0;
-    *param_8 = (float)dVar8;
-    *param_9 = iVar4;
-    *param_10 = iVar6;
-  }
-  return uVar2;
-}
+    float brightness;
+    float sum;
+    float level;
+    float floor;
+    const float *grid;
+    unsigned char changed;
+    unsigned char darker;
+    unsigned char bright;
+    int direction;
+    int state;
+    int i;
 
+    if (self->frame == 0) {
+        return 0x8000FFFF;
+    }
+    if (count != self->height * self->width) {
+        return 0x8000FFFF;
+    }
+    brightness = fn_829E5AB0(self, table, count);
+    changed = fabsf(brightness - reference) > reference * tolerance;
+    if (changed) {
+        darker = brightness < reference;
+        direction = darker ? 3 : 1;
+    } else {
+        direction = 0;
+    }
+    sum = zero_829E5E50;
+    grid = self->frame->stats->grid;
+    for (i = 0; i < 5; i++) {
+        sum += grid[i];
+    }
+    level = sum * fifth_829E5E50;
+    if (direction == 2) {
+        state = 3;
+    } else {
+        floor = level < lbl_82057B94 ? lbl_82057B94 : level;
+        if (fn_829E5DD0(self, floor, brightness)) {
+            state = 0;
+        } else {
+            bright = brightness / floor > two_829E5E50;
+            state = bright ? 2 : 1;
+        }
+    }
+    self->level = level;
+    *brightnessOut = brightness;
+    *directionOut = direction;
+    *stateOut = state;
+    return 0;
+}

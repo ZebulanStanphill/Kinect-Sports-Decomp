@@ -1,37 +1,45 @@
-extern int fn_829E5BC0();
-extern unsigned int lbl_82002C2C;
-extern unsigned int lbl_821AAD20;
+typedef struct Stats_829E5D38 {
+    float grid[25]; /* 0x0 */
+} Stats_829E5D38;
 
+typedef struct Frame_829E5D38 {
+    int pad0;
+    Stats_829E5D38 *stats; /* 0x4 */
+} Frame_829E5D38;
 
-unsigned __int64 fn_829E5D38(unsigned __int64 param_1,unsigned int *param_2,unsigned int *param_3)
+typedef struct Detector_829E5D38 {
+    Frame_829E5D38 *frame; /* 0x0 */
+    char pad4[0x40];
+    float level; /* 0x44 */
+} Detector_829E5D38;
 
+/* The original loads 0.0f from the standalone __real@00000000 constant (LTCG would pool a literal
+   into a based table here); the 0.2f scale is a file constant. */
+extern const float zero_829E5D38;
+static const float fifth_829E5D38 = 0.2f;
+
+extern unsigned char fn_829E5BC0(Detector_829E5D38 *self, float level);
+
+int fn_829E5D38(Detector_829E5D38 *self, int *ready, int *state)
 {
-  float fVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  float *pfVar4;
-  __int64 lVar5;
-  double dVar6;
-  
-  if (*(int *)param_1 == 0) {
-    uVar2 = 0xffffffff8000ffff;
-  }
-  else {
-    pfVar4 = (float *)(*(int *)(*(int *)param_1 + 4) + -4);
-    lVar5 = 5;
-    fVar1 = lbl_821AAD20;
-    do {
-      pfVar4 = pfVar4 + 1;
-      fVar1 = *pfVar4 + fVar1;
-      lVar5 = lVar5 + -1;
-    } while (lVar5 != 0);
-    dVar6 = (double)(fVar1 * lbl_82002C2C);
-    uVar3 = fn_829E5BC0(dVar6,param_1);
-    *(float *)((int)param_1 + 0x44) = (float)dVar6;
-    uVar2 = 0;
-    *param_2 = (unsigned int)LZCOUNT(uVar3 & 0xff) >> 5;
-    *param_3 = 4;
-  }
-  return uVar2;
-}
+    float sum;
+    float level;
+    int i;
+    const float *grid;
+    unsigned char busy;
 
+    if (self->frame == 0) {
+        return 0x8000FFFF;
+    }
+    sum = zero_829E5D38;
+    grid = self->frame->stats->grid;
+    for (i = 0; i < 5; i++) {
+        sum += grid[i];
+    }
+    level = sum * fifth_829E5D38;
+    busy = fn_829E5BC0(self, level);
+    self->level = level;
+    *ready = busy == 0;
+    *state = 4;
+    return 0;
+}

@@ -1,55 +1,75 @@
-extern unsigned int *auStack_30;
-extern int fn_822ABA88();
-extern float lbl_82192604;
-extern unsigned int lbl_821CA460;
+typedef struct Option_823882F0 {
+    int action;
+    int style;
+} Option_823882F0;
+
+typedef struct Player_823882F0 {
+    unsigned char pad0[0x2e0];
+    int role;
+} Player_823882F0;
+
+typedef struct Team_823882F0 {
+    void *pad0;
+    void *pad4;
+    unsigned int size;
+} Team_823882F0;
+
+typedef struct Item_823882F0 {
+    Team_823882F0 **maps;
+    int pad4[3];
+    int index;
+} Item_823882F0;
+
+typedef struct Match_823882F0 {
+    unsigned char pad0[8];
+    Item_823882F0 ***teams;
+} Match_823882F0;
+
+typedef struct Self_823882F0 {
+    unsigned char pad0[8];
+    Match_823882F0 *match;
+} Self_823882F0;
+
+extern const float lbl_821CA45C[2];
+extern const float lbl_82192604;
 extern unsigned int lbl_83265A28;
 
+extern Player_823882F0 *fn_822ABA88(Team_823882F0 *map, unsigned int key);
 
-void fn_823882F0(int param_1,unsigned int *param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+void fn_823882F0(Self_823882F0 *self, int *action, int *flag, int *style)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned int auStack_30 [8];
-  
-  puVar5 = (unsigned int *)param_3;
-  puVar6 = (unsigned int *)param_4;
-  auStack_30[0] = 0x15;
-  auStack_30[1] = 1;
-  auStack_30[3] = 2;
-  auStack_30[4] = 0x17;
-  uVar4 = 0;
-  auStack_30[2] = 0x16;
-  auStack_30[5] = 3;
-  piVar1 = *(int **)(**(int **)(*(int *)(param_1 + 8) + 8) + 4);
-  uVar8 = (unsigned __int64)*(unsigned int *)(*(int *)(piVar1[4] * 4 + *piVar1) + 8);
-  if (uVar8 != 0) {
-    uVar7 = (unsigned __int64)*(unsigned int *)(piVar1[4] * 4 + *piVar1);
-    do {
-      iVar3 = fn_822ABA88(uVar7);
-      puVar5 = (unsigned int *)param_3;
-      puVar6 = (unsigned int *)param_4;
-      if (*(int *)(iVar3 + 0x2e0) == 0x15) {
-        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-        iVar3 = 1 - ((int)(-lbl_83265A28 & ~lbl_83265A28) >> 0x1f);
-        goto code_r0x823883ec;
-      }
-      uVar4 = uVar4 + 1;
-    } while ((uVar4 & 0xffffffff) < (uVar8 & 0xffffffff));
-  }
-  lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  iVar3 = (int)(((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - lbl_821CA460) * lbl_82192604);
-code_r0x823883ec:
-  uVar2 = auStack_30[iVar3 * 2 + 1];
-  *param_2 = auStack_30[iVar3 * 2];
-  *puVar6 = uVar2;
-  *puVar5 = 0;
-  return;
-}
+    union {
+        unsigned int bits;
+        float value;
+    } random;
 
+    Option_823882F0 options[3];
+    Item_823882F0 *item;
+    unsigned int count;
+    unsigned int i;
+    int index;
+
+    options[0].action = 21;
+    options[0].style = 1;
+    options[1].action = 22;
+    options[1].style = 2;
+    options[2].action = 23;
+    options[2].style = 3;
+    item = (*self->match->teams)[1];
+    count = item->maps[item->index]->size;
+    for (i = 0; i < count; i++) {
+        item = (*self->match->teams)[1];
+        if (fn_822ABA88(item->maps[item->index], i)->role == 21) {
+            lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+            index = ((int)lbl_83265A28 > 0) + 1;
+            goto chosen;
+        }
+    }
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    random.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    index = (int)((random.value - lbl_821CA45C[1]) * lbl_82192604);
+chosen:
+    *action = options[index].action;
+    *style = options[index].style;
+    *flag = 0;
+}

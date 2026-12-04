@@ -1,34 +1,37 @@
-extern int fn_829E3D98();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005730;
+typedef struct Settings_829E43B8 {
+    unsigned char pad0[0xc8];
+    unsigned char level; /* 0xc8 */
+} Settings_829E43B8;
 
+typedef struct Exposure_829E43B8 {
+    Settings_829E43B8 *settings; /* 0x0 */
+    unsigned char pad4[0xf4];
+    float limit; /* 0xf8 */
+} Exposure_829E43B8;
 
-unsigned __int64
-fn_829E43B8(double param_1,double param_2,int *param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-             int param_6,int param_7)
+/* The 1.0f and 0.5 literals: LTCG pools adjacent literals into one based table, but the
+   original loads each standalone __real@ constant; these declarations name those constants. */
+extern const float one_829E43B8;
+extern const double half_829E43B8;
 
+extern float fn_829E3D98(Exposure_829E43B8 *image, unsigned char threshold);
+
+int fn_829E43B8(Exposure_829E43B8 *exposure, float current, float target, int mode, int kind)
 {
-  unsigned __int64 uVar1;
-  double dVar2;
-  double dVar3;
-  
-  dVar3 = (double)(float)param_3[0x3e];
-  uVar1 = 0;
-  if ((double)lbl_82002AE0 <= dVar3) {
-    return 0;
-  }
-  if ((param_6 != 0) || (param_7 != 3)) {
-    if (param_1 < param_2) {
-      return 0;
-    }
-    dVar2 = (double)fn_829E3D98(param_3,(__int64)
-                                          ((double)((float)*(unsigned char *)(*param_3 + 200) /
-                                                   (float)(param_1 / param_2)) + lbl_82005730) &
-                                          0xff);
-    if (dVar2 <= dVar3) {
-      return uVar1;
-    }
-  }
-  return 1;
-}
+    int result = 0;
+    float limit = exposure->limit;
 
+    if (limit < one_829E43B8) {
+        if (mode == 0 && kind == 3) {
+            result = 1;
+        } else if (target <= current) {
+            float ratio = current / target;
+            unsigned char threshold = (unsigned char)(exposure->settings->level / ratio + half_829E43B8);
+
+            if (fn_829E3D98(exposure, threshold) > limit) {
+                result = 1;
+            }
+        }
+    }
+    return result;
+}

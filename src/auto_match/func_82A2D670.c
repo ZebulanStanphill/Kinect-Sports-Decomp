@@ -1,64 +1,84 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_5c;
-extern int fn_82A2B9A0();
-extern int fn_82A2C990();
-extern int fn_82A2CF08();
-extern int fn_82A2D260();
-extern int fn_82F68CC0();
-extern unsigned int uStack_60;
+#include <string.h>
 
+typedef struct Page_82A2D670 {
+    unsigned int offset;      /* 0x0 */
+    unsigned char references; /* 0x4 */
+    unsigned char next;       /* 0x5 */
+    unsigned char previous;   /* 0x6 */
+    unsigned char flags;      /* 0x7 */
+} Page_82A2D670;
 
-__int64 fn_82A2D670(int param_1,unsigned __int64 param_2,unsigned int *param_3)
+typedef struct Volume_82A2D670 {
+    char pad0[0x20];
+    unsigned __int64 dataOffset; /* 0x20 */
+    char pad28[0x8];
+    Page_82A2D670 *pages;  /* 0x30 */
+    unsigned char *memory; /* 0x34 */
+    char pad38[0x74];
+    unsigned int firstBlock;      /* 0xac */
+    unsigned char rootHash[0x14]; /* 0xb0 */
+    char padc4[0x6];
+    unsigned char rootLevel; /* 0xca */
+} Volume_82A2D670;
 
+extern const unsigned int lbl_82089378[3];
+extern unsigned int fn_82A2C990(Volume_82A2D670 *volume, unsigned int block, unsigned int level);
+extern int fn_82A2B9A0(Volume_82A2D670 *volume, unsigned int offset, unsigned int kind, unsigned int *index,
+                       Page_82A2D670 **page);
+extern int fn_82A2CF08(Volume_82A2D670 *volume, const void *data, unsigned int size,
+                       unsigned __int64 position);
+extern void fn_82A2D260(Volume_82A2D670 *volume, int status);
+extern void XeCryptSha(const void *data1, unsigned int size1, const void *data2, unsigned int size2,
+                       const void *data3, unsigned int size3, unsigned char *digest, unsigned int digestSize);
+
+static __forceinline void ReleasePage(Volume_82A2D670 *volume, unsigned char *data)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  __int64 lVar5;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  unsigned int uStack_60;
-  unsigned char auStack_5c [12];
-  unsigned char auStack_50 [80];
-  
-  uVar3 = (unsigned __int64)*(unsigned char *)((int)param_3 + 7);
-  uVar7 = (unsigned __int64)*param_3;
-  uVar2 = uVar3 & 3;
-  lVar5 = (param_2 & 0xfffff) * 0x1000 + (unsigned __int64)*(unsigned int *)(param_1 + 0x34);
-  if ((*(unsigned char *)((int)param_3 + 7) & 3) == 0) {
-    lVar6 = *(unsigned int *)(param_1 + 0xac) + uVar7;
-  }
-  else {
-    lVar6 = fn_82A2C990(param_1,uVar7,uVar2 - 1);
-  }
-  if ((uVar3 & 0x10) != 0) {
-    XeCryptSha(lVar5,0x1000,0,0,0,0,auStack_50,0x14);
-    if (uVar2 == (unsigned __int64)*(unsigned char *)(param_1 + 0xca) + 1) {
-      fn_82F68CC0(param_1 + 0xb0,auStack_50,0x14);
-    }
-    else {
-      fn_82A2B9A0(param_1,uVar7,(*(unsigned char *)((int)param_3 + 7) & 3) + 1,&uStack_60,auStack_5c);
-      trapWord(6,(unsigned __int64)*(unsigned int *)("XLNI_DET_MEDIA" + (int)(uVar2 << 2) + 0xc),0);
-      lVar8 = ((unsigned __int64)uStack_60 & 0xfffff) * 0x1000 + (unsigned __int64)*(unsigned int *)(param_1 + 0x34);
-      fn_82F68CC0((((unsigned __int64)*param_3 /
-                    (unsigned __int64)*(unsigned int *)("XLNI_DET_MEDIA" + (int)(uVar2 << 2) + 0xc)) % 0xaa) * 0x18
-                   + lVar8,auStack_50,0x14);
-      uVar4 = (int)lVar8 - *(int *)(param_1 + 0x34);
-      iVar1 = (((int)uVar4 >> 0xc) + (unsigned int)((int)uVar4 < 0 && (uVar4 & 0xfff) != 0)) * 8 +
-              *(int *)(param_1 + 0x30);
-      *(char *)(iVar1 + 4) = *(char *)(iVar1 + 4) + -1;
-    }
-    *(unsigned char *)((int)param_3 + 7) = *(unsigned char *)((int)param_3 + 7) & 0xef;
-  }
-  lVar5 = fn_82A2CF08(param_1,lVar5,0x1000,
-                            ((((unsigned __int64)(*(unsigned char *)((int)param_3 + 7) >> 5) & 1) + lVar6) * 0x1000
-                            & 0xffffffff000) + *(__int64 *)(param_1 + 0x20));
-  if (lVar5 < 0) {
-    fn_82A2D260(param_1,lVar5);
-  }
-  *(unsigned char *)((int)param_3 + 7) = *(unsigned char *)((int)param_3 + 7) & 0xbf;
-  return lVar5;
+    Page_82A2D670 *entry = &volume->pages[(data - volume->memory) / 4096];
+
+    entry->references--;
 }
 
+int fn_82A2D670(Volume_82A2D670 *volume, unsigned int index, Page_82A2D670 *page)
+{
+    unsigned char digest[0x14];
+    unsigned char *data;
+    unsigned char *parentData;
+    unsigned int offset;
+    unsigned int flags;
+    unsigned int slot;
+    unsigned int kind;
+    unsigned int block;
+    unsigned int parentIndex;
+    Page_82A2D670 *parent;
+    int status;
+
+    data = volume->memory + index * 4096;
+    flags = page->flags;
+    offset = page->offset;
+    kind = flags & 3;
+    if (kind == 0) {
+        block = volume->firstBlock + offset;
+    } else {
+        block = fn_82A2C990(volume, offset, kind - 1);
+    }
+    if (flags & 0x10) {
+        XeCryptSha(data, 0x1000, 0, 0, 0, 0, digest, sizeof(digest));
+        if (kind == volume->rootLevel + 1u) {
+            memcpy(volume->rootHash, digest, sizeof(digest));
+        } else {
+            fn_82A2B9A0(volume, offset, (page->flags & 3) + 1, &parentIndex, &parent);
+            slot = page->offset / lbl_82089378[kind - 1] % 170;
+            parentData = volume->memory + parentIndex * 4096;
+            memcpy(parentData + slot * 0x18, digest, sizeof(digest));
+            ReleasePage(volume, parentData);
+        }
+        page->flags &= ~0x10;
+    }
+    status = fn_82A2CF08(volume, data, 0x1000,
+                         ((unsigned __int64)(block + ((page->flags >> 5) & 1)) << 12) + volume->dataOffset);
+    if (status < 0) {
+        fn_82A2D260(volume, status);
+    }
+    page->flags &= ~0x40;
+    return status;
+}

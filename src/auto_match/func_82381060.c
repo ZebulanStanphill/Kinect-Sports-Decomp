@@ -1,42 +1,36 @@
-typedef unsigned char bool;
-extern int fn_823737B8();
-extern int fn_82375CA8();
-extern int fn_823815D0();
-extern int fn_82381948();
-extern int fn_82381B20();
+typedef struct Entry_82381060 {
+    unsigned char pad0[0x28];
+    int value;
+    int id;
+} Entry_82381060;
 
+typedef struct Self_82381060 {
+    int pad0;
+    void *table;
+} Self_82381060;
 
-void fn_82381060(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+extern void fn_823815D0(Self_82381060 *self, int side, int value, int mode);
+extern Entry_82381060 *fn_823737B8(void *table, int side);
+extern int fn_82381948(Self_82381060 *self, int side, int other, unsigned int key, int flag);
+extern int fn_82381B20(Self_82381060 *self, int side, unsigned int key);
+extern int fn_82375CA8(void *table, int id, int flag);
 
+void fn_82381060(Self_82381060 *self, int side, unsigned int key)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  __int64 lVar3;
-  __int64 lVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  
-  bVar2 = (int)param_2 == 0;
-  fn_823815D0(param_1,bVar2,param_3,4);
-  uVar1 = *(unsigned int *)(param_1 + 4);
-  lVar3 = fn_823737B8(uVar1,param_2);
-  if (lVar3 == 0) {
-    iVar5 = fn_82381948(param_1,param_2,bVar2,param_3,1);
-    if (iVar5 != 0) {
-      return;
-    }
-    uVar6 = 2;
-    lVar4 = -1;
-  }
-  else {
-    lVar4 = fn_82381B20(param_1,param_2,param_3);
-    if (((int)lVar4 != *(int *)((int)lVar3 + 0x28)) &&
-       (iVar5 = fn_82375CA8(uVar1,*(unsigned int *)((int)lVar3 + 0x2c),1), iVar5 != 0)) {
-      lVar4 = 1 - lVar4;
-    }
-    uVar6 = 0xd;
-  }
-  fn_823815D0(param_1,param_2,lVar4,uVar6);
-  return;
-}
+    int other = side == 0;
+    void *table;
+    Entry_82381060 *entry;
+    int value;
 
+    fn_823815D0(self, other, key, 4);
+    table = self->table;
+    entry = fn_823737B8(table, side);
+    if (entry != 0) {
+        value = fn_82381B20(self, side, key);
+        if (value != entry->value && fn_82375CA8(table, entry->id, 1) != 0)
+            value = 1 - value;
+        fn_823815D0(self, side, value, 13);
+    } else if (fn_82381948(self, side, other, key, 1) == 0) {
+        fn_823815D0(self, side, -1, 2);
+    }
+}

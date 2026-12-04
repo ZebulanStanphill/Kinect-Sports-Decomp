@@ -1,38 +1,28 @@
-extern int fn_82A20370();
-extern unsigned int iStack00000014;
-extern unsigned int iStack0000001c;
-extern unsigned int stack0x00000014;
-extern unsigned int stack0x0000001c;
+typedef struct PathParts_82A204C8 {
+    const char *directory;        /* 0x0 */
+    unsigned int directoryLength; /* 0x4 */
+    const char *name;             /* 0x8 */
+    unsigned int nameLength;      /* 0xc */
+    const char *extension;        /* 0x10 */
+    unsigned int extensionLength; /* 0x14 */
+} PathParts_82A204C8;
 
+extern int fn_82A20370(const char **cursor, unsigned int *remaining, char delimiter);
 
-void fn_82A204C8(int param_1,int param_2,unsigned __int64 param_3)
-
+void fn_82A204C8(const char *cursor, unsigned int remaining, PathParts_82A204C8 *parts)
 {
-  int iVar1;
-  int *piVar2;
-  int iStack00000014;
-  int iStack0000001c;
-  
-  iStack00000014 = param_1;
-  iStack0000001c = param_2;
-  fn_82A20370(&stack0x00000014,&stack0x0000001c,0x3a);
-  *(int *)param_3 = iStack00000014;
-  do {
-    iVar1 = fn_82A20370(&stack0x00000014,&stack0x0000001c,0x5c);
-    piVar2 = (int *)param_3;
-  } while (iVar1 != 0);
-  piVar2[2] = iStack00000014;
-  piVar2[3] = iStack0000001c;
-  piVar2[1] = iStack00000014 - *piVar2;
-  iVar1 = fn_82A20370(&stack0x00000014,&stack0x0000001c,0x2e);
-  if (iVar1 == 0) {
-    iStack00000014 = 0;
-    piVar2[5] = 0;
-  }
-  else {
-    piVar2[5] = iStack0000001c;
-  }
-  piVar2[4] = iStack00000014;
-  return;
+    fn_82A20370(&cursor, &remaining, ':');
+    parts->directory = cursor;
+    while (fn_82A20370(&cursor, &remaining, '\\')) {
+    }
+    parts->name = cursor;
+    parts->nameLength = remaining;
+    parts->directoryLength = cursor - parts->directory;
+    if (fn_82A20370(&cursor, &remaining, '.')) {
+        parts->extension = cursor;
+        parts->extensionLength = remaining;
+    } else {
+        parts->extension = 0;
+        parts->extensionLength = 0;
+    }
 }
-

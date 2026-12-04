@@ -1,41 +1,36 @@
-typedef unsigned char bool;
-extern unsigned int lbl_82079AE8;
-extern unsigned int lbl_82079AEC;
+extern const int lbl_82079AE8[];
 
-
-void fn_829ECEE8(unsigned __int64 param_1,unsigned int *param_2,__int64 param_3,unsigned int param_4)
-
+/* Returns the end of the converted run (the callers ignore it). */
+int *fn_829ECEE8(void *self, int *values, int count, unsigned short scale)
 {
-  bool bVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  
-  if (0 < (int)param_3) {
-    do {
-      iVar3 = (int)*param_2 / (int)(param_4 & 0xffff);
-      bVar1 = -1 < iVar3;
-      if (!bVar1) {
-        iVar3 = -iVar3;
-      }
-      if (iVar3 < 0x90000) {
-        iVar3 = (iVar3 << 8) / 9;
-        iVar2 = (iVar3 >> 0x10) * 4;
-        uVar4 = iVar3 >> 8 & 0xff;
-        uVar4 = (int)(*(int *)(&lbl_82079AE8 + iVar2) * (0x100 - uVar4) +
-                     *(int *)(&lbl_82079AEC + iVar2) * uVar4) >> 8;
-        if (!bVar1) {
-          uVar4 = 0x10000 - uVar4;
-        }
-      }
-      else {
-        uVar4 = -(unsigned int)bVar1 & 0x10000;
-      }
-      *param_2 = uVar4;
-      param_2 = param_2 + 1;
-      param_3 = param_3 + -1;
-    } while (param_3 != 0);
-  }
-  return;
-}
+    int i;
+    int value;
+    int negative;
+    int position;
+    int index;
+    int fraction;
 
+    for (i = 0; i < count; i++) {
+        value = *values / scale;
+        if (value < 0) {
+            negative = 1;
+            value = -value;
+        } else {
+            negative = 0;
+        }
+        if (value >= 0x90000) {
+            value = negative ? 0 : 0x10000;
+        } else {
+            position = (value << 8) / 9;
+            index = position >> 16;
+            fraction = (position >> 8) & 0xff;
+            value = (lbl_82079AE8[index] * (0x100 - fraction) + lbl_82079AE8[index + 1] * fraction) >> 8;
+            if (negative) {
+                value = 0x10000 - value;
+            }
+        }
+        *values = value;
+        values++;
+    }
+    return values;
+}

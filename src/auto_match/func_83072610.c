@@ -1,149 +1,55 @@
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_b0;
-extern unsigned int fStack_6c;
-extern unsigned int fStack_b4;
-extern unsigned int fStack_b8;
-extern unsigned int fStack_bc;
-extern unsigned int fStack_c0;
-extern int fn_82539560();
-extern int fn_82F6A540();
-extern int fn_82F6A58C();
-extern int fn_8306E888();
-extern int fn_8306EA28();
-extern int fn_8306EAD0();
-extern int fn_83075D30();
-extern unsigned int lbl_8200132C;
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_82021534;
-extern unsigned int lbl_820579A8;
-extern unsigned int lbl_82057B54;
-extern unsigned int lbl_82196080;
-extern unsigned int lbl_821AAD20;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Tracker_83072610 {
+    char pad0[0xd14];
+    float scale; /* 0xd14 */
+    char pad0d18[0xc];
+    int useHeight; /* 0xd24 */
+} Tracker_83072610;
 
-void fn_83072610(unsigned __int64 param_1,unsigned __int64 param_2,float *param_3,float *param_4)
+extern const float lbl_82196080; /* 1e-05f */
 
+extern void fn_83075D30(__vector4 *out, void *joints, int index);
+extern float fn_8306EA28(float y, float x); /* atan2 */
+extern float fn_8306E888(float x);          /* fabs */
+extern int fn_8306EAD0(float *angle, __vector4 a, __vector4 b);
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
+
+static __forceinline __vector4 Replicate(float v)
 {
-  float *pfVar1;
-  float fVar2;
-  int in_r0;
-  int iVar3;
-  int iVar4;
-  double dVar5;
-  unsigned __int64 uVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  double dVar12;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs38 [16];
-  unsigned char in_vs39 [16];
-  unsigned char in_vs40 [16];
-  unsigned char in_vs41 [16];
-  unsigned char in_vs42 [16];
-  unsigned char in_vs43 [16];
-  float in_register_000103b0;
-  float in_register_000103b4;
-  float in_register_000103b8;
-  float in_vr59;
-  float in_register_000103c0;
-  float in_register_000103c4;
-  float in_register_000103c8;
-  float in_vr60;
-  float in_register_000103d0;
-  float in_register_000103d4;
-  float in_register_000103d8;
-  float in_vr61;
-  float in_register_000103e0;
-  float in_register_000103e4;
-  float in_register_000103e8;
-  float in_vr62;
-  float in_register_000103f0;
-  float in_register_000103f4;
-  float in_register_000103f8;
-  float in_vr63;
-  float afStack_d0 [4];
-  float fStack_c0;
-  float fStack_bc;
-  float fStack_b8;
-  float fStack_b4;
-  unsigned char auStack_b0 [16];
-  unsigned char auStack_a0 [16];
-  unsigned char auStack_90 [16];
-  unsigned char auStack_80 [16];
-  unsigned char auStack_70 [4];
-  float fStack_6c;
-  
-  iVar3 = fn_82F6A540();
-  fn_83075D30(auStack_a0);
-  fn_83075D30(auStack_b0,param_2,8);
-  fn_83075D30(auStack_90,param_2,0xc);
-  fn_83075D30(auStack_80,param_2,0x10);
-  fVar2 = lbl_82002C5C;
-  dVar12 = (double)lbl_82002C5C;
-  altv207_13(in_vs32,in_vs41);
-  altv207_13(in_vs32,in_vs40);
-  altv207_13(in_vs32,in_vs39);
-  altv207_13(in_vs32,in_vs42);
-  fStack_b8 = lbl_82002C5C;
-  altv207_13(in_vs32,in_vs43);
-  in_register_000103f0 = (in_register_000103d0 + in_register_000103c0) * in_register_000103f0;
-  in_register_000103f4 = (in_register_000103d4 + in_register_000103c4) * in_register_000103f4;
-  in_register_000103f8 = (in_register_000103d8 + in_register_000103c8) * in_register_000103f8;
-  in_vr63 = (in_vr61 + in_vr60) * in_vr63;
-  fStack_bc = lbl_82002C5C;
-  fStack_b4 = lbl_82002C5C;
-  fStack_c0 = lbl_82002C5C;
-  altv207_13(in_vs32,in_vs38);
-  pfVar1 = (float *)((unsigned int)(auStack_70 + in_r0) & 0xfffffff0);
-  *pfVar1 = in_register_000103f0;
-  pfVar1[1] = in_register_000103f4;
-  pfVar1[2] = in_register_000103f8;
-  pfVar1[3] = in_vr63;
-  pfVar1 = (float *)((int)&fStack_c0 + in_r0 & 0xfffffff0);
-  *pfVar1 = (in_register_000103b0 + in_register_000103c0) * in_register_000103e0 -
-            in_register_000103f0;
-  pfVar1[1] = (in_register_000103b4 + in_register_000103c4) * in_register_000103e4 -
-              in_register_000103f4;
-  pfVar1[2] = (in_register_000103b8 + in_register_000103c8) * in_register_000103e8 -
-              in_register_000103f8;
-  pfVar1[3] = (in_vr59 + in_vr60) * in_vr62 - in_vr63;
-  dVar9 = (double)fVar2;
-  dVar11 = (double)fVar2;
-  dVar5 = (double)fn_8306EA28(dVar11,dVar9);
-  *param_3 = (float)dVar5;
-  dVar7 = (double)fStack_c0;
-  dVar5 = (double)fn_8306EA28(dVar7,dVar9);
-  *param_4 = (float)dVar5;
-  dVar5 = (double)fn_8306E888(dVar11);
-  dVar8 = (double)lbl_821AAD20;
-  dVar10 = (double)lbl_82002AE0;
-  dVar9 = (double)lbl_82057B54;
-  if ((double)lbl_82196080 < dVar5) {
-    uVar6 = fn_8306E888((double)(float)(dVar7 / dVar11));
-    dVar5 = (double)fn_82539560(uVar6,dVar9,(double)lbl_8200132C,dVar10,dVar8);
-    *param_3 = (float)(dVar5 * (double)*param_3);
-  }
-  iVar4 = fn_8306EAD0(afStack_d0);
-  if (iVar4 != 0) {
-    uVar6 = fn_8306E888((double)afStack_d0[0]);
-    dVar5 = (double)fn_82539560(uVar6,dVar12,(double)lbl_82021534,dVar10,dVar8);
-    *param_3 = (float)(dVar5 * (double)*param_3);
-  }
-  if (*(int *)(iVar3 + 0xd24) != 0) {
-    dVar5 = (double)fn_82539560((double)fStack_6c,
-                                 (double)(float)((double)*(float *)(iVar3 + 0xd14) * dVar9),
-                                 (double)(float)((double)*(float *)(iVar3 + 0xd14) *
-                                                (double)lbl_820579A8),dVar8,dVar10);
-    *param_3 = (float)(dVar5 * (double)*param_3);
-  }
-  fn_82F6A58C();
-  return;
+    __vector4 r;
+
+    r.vector4_f32[0] = r.vector4_f32[1] = r.vector4_f32[2] = r.vector4_f32[3] = v;
+    return r;
 }
 
+/* The lean of the line between the centres of joints 4/8 and 12/16: *lean is its angle in the z/y
+   plane, *side in the x/y plane; *lean is then scaled down by three confidence ramps. */
+void fn_83072610(Tracker_83072610 *self, void *joints, float *lean, float *side)
+{
+    __vector4 a;
+    __vector4 b;
+    __vector4 c;
+    __vector4 d;
+    __vector4 lower;
+    __vector4 dir;
+    float angle;
+
+    fn_83075D30(&a, joints, 4);
+    fn_83075D30(&b, joints, 8);
+    fn_83075D30(&c, joints, 12);
+    fn_83075D30(&d, joints, 16);
+    lower = __vmulfp(__vaddfp(c, d), Replicate(0.5f));
+    dir = __vsubfp(__vmulfp(__vaddfp(a, b), Replicate(0.5f)), lower);
+    *lean = fn_8306EA28(dir.vector4_f32[2], dir.vector4_f32[1]);
+    *side = fn_8306EA28(dir.vector4_f32[0], dir.vector4_f32[1]);
+    if (fn_8306E888(dir.vector4_f32[2]) > lbl_82196080) {
+        *lean *= fn_82539560(fn_8306E888(dir.vector4_f32[0] / dir.vector4_f32[2]), 0.7f, 1.2f, 1.0f, 0.0f);
+    }
+    if (fn_8306EAD0(&angle, a, b)) {
+        *lean *= fn_82539560(fn_8306E888(angle), 0.5f, 0.75f, 1.0f, 0.0f);
+    }
+    if (self->useHeight) {
+        *lean *= fn_82539560(lower.vector4_f32[1], self->scale * 0.7f, self->scale * 0.8f, 0.0f, 1.0f);
+    }
+}

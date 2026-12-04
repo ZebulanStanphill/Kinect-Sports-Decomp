@@ -1,47 +1,87 @@
-int fn_82D2C0B8(int param_1,int *param_2)
+typedef struct Vertex_82D2C0B8 {
+    char pad00[8];
+    int x; /* 0x08 */
+    int y; /* 0x0c */
+} Vertex_82D2C0B8;
 
+typedef struct Triangle_82D2C0B8 {
+    char pad00[8];
+    Vertex_82D2C0B8 *vertices[3]; /* 0x08 */
+} Triangle_82D2C0B8;
+
+typedef struct EdgeRef_82D2C0B8 {
+    int triangle; /* a Triangle_82D2C0B8 pointer, tested as an int */
+    int edge;
+} EdgeRef_82D2C0B8;
+
+typedef struct EdgeEntry_82D2C0B8 {
+    Vertex_82D2C0B8 *start;
+    Vertex_82D2C0B8 *end;
+    int value;
+} EdgeEntry_82D2C0B8;
+
+typedef struct EdgeBucket_82D2C0B8 {
+    EdgeEntry_82D2C0B8 *entries;
+    int count;
+    int capacity;
+} EdgeBucket_82D2C0B8;
+
+typedef struct EdgeMap_82D2C0B8 {
+    EdgeBucket_82D2C0B8 *buckets;
+    unsigned int bucketCount;
+} EdgeMap_82D2C0B8;
+
+typedef struct Owner_82D2C0B8 {
+    char pad000[0x24c];
+    EdgeMap_82D2C0B8 *edgeMap; /* 0x24c */
+} Owner_82D2C0B8;
+
+static __forceinline int NextEdge(int e)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  int *piVar8;
-  int *piVar9;
-  
-  iVar1 = *param_2;
-  if ((iVar1 != 0) && (piVar9 = *(int **)(param_1 + 0x24c), piVar9 != (int *)0x0)) {
-    uVar7 = (unsigned __int64)(unsigned int)param_2[1];
-    uVar2 = piVar9[1];
-    iVar3 = *(int *)((int)((uVar7 + 2 & 0xffffffff) << 2) + iVar1);
-    iVar4 = *(int *)((int)(((-(unsigned __int64)(uVar7 != 2) & uVar7 + 1) + 2 & 0xffffffff) << 2) + iVar1);
-    iVar6 = 0;
-    trapWord(6,(unsigned __int64)uVar2,0);
-    uVar5 = *(int *)(iVar3 + 0xc) * 0x3442a5 + *(int *)(iVar3 + 8) * 0x21528000 ^
-            *(int *)(iVar4 + 0xc) * 0x1958e9 + *(int *)(iVar4 + 8) * -0x538b8000;
-    piVar9 = (int *)((uVar5 - (uVar5 / uVar2) * uVar2) * 0xc + *piVar9);
-    iVar1 = piVar9[1];
-    if (0 < iVar1) {
-      piVar9 = (int *)*piVar9;
-      piVar8 = piVar9;
-      do {
-        if ((*piVar8 == iVar3) && (piVar8[1] == iVar4)) {
-          if (iVar6 == -1) {
-            return 0;
-          }
-          piVar9 = piVar9 + iVar6 * 3;
-          if (piVar9 == (int *)0x0) {
-            return 0;
-          }
-          return piVar9[2];
-        }
-        iVar6 = iVar6 + 1;
-        piVar8 = piVar8 + 3;
-      } while (iVar6 < iVar1);
-    }
-  }
-  return 0;
+    return e == 2 ? 0 : e + 1;
 }
 
+static __forceinline unsigned int HashEdge(const Vertex_82D2C0B8 *start, const Vertex_82D2C0B8 *end)
+{
+    unsigned int a = start->y * 0x3442a5 + start->x * 0x21528000;
+    unsigned int b = end->y * 0x1958e9 - end->x * 0x538b8000;
+    return a ^ b;
+}
+
+static __forceinline int FindEntry(const EdgeBucket_82D2C0B8 *bucket, const Vertex_82D2C0B8 *start,
+                                   const Vertex_82D2C0B8 *end)
+{
+    int count = bucket->count;
+    int i = 0;
+    if (i < count) {
+        const EdgeEntry_82D2C0B8 *entry = bucket->entries;
+        for (; i < count; i++, entry++) {
+            if (entry->start == start && entry->end == end) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
+static __forceinline EdgeEntry_82D2C0B8 *GetEntry(EdgeMap_82D2C0B8 *map, Vertex_82D2C0B8 *start,
+                                                  Vertex_82D2C0B8 *end)
+{
+    EdgeBucket_82D2C0B8 *bucket = &map->buckets[HashEdge(start, end) % map->bucketCount];
+    int index = FindEntry(bucket, start, end);
+    return index == -1 ? 0 : &bucket->entries[index];
+}
+
+/* Looks up the value stored for the directed edge (start, end) of a triangle. */
+int fn_82D2C0B8(Owner_82D2C0B8 *self, EdgeRef_82D2C0B8 *ref)
+{
+    if (ref->triangle != 0 && self->edgeMap != 0) {
+        Triangle_82D2C0B8 *triangle = (Triangle_82D2C0B8 *)ref->triangle;
+        EdgeEntry_82D2C0B8 *entry =
+            GetEntry(self->edgeMap, triangle->vertices[ref->edge], triangle->vertices[NextEdge(ref->edge)]);
+        if (entry != 0) {
+            return entry->value;
+        }
+    }
+    return 0;
+}

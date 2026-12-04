@@ -1,109 +1,84 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82F7C468();
-extern int fn_82F857F8();
-extern int fn_82F85978();
-extern unsigned int lbl_831BBF60;
-extern unsigned int lbl_8329F620;
-extern unsigned int stack0x00000000;
-extern unsigned int uStack00000016;
-extern unsigned int uStack_50;
+typedef struct Stream_82F88978 {
+    char *ptr;
+    int cnt;
+    char *base;
+    unsigned int flag;
+    int file;
+    int charbuf;
+    int bufsiz;
+} Stream_82F88978;
 
+typedef struct IoInfo_82F88978 {
+    int osfhnd;
+    char osfile;
+    char pad[0x23];
+    char textmode : 7;
+    char unicode : 1;
+    char pad2[0x1f];
+} IoInfo_82F88978;
 
-unsigned __int64 fn_82F88978(unsigned __int64 param_1,unsigned int *param_2)
+int fn_82F7C468(Stream_82F88978 *stream);
+void fn_82F857F8(Stream_82F88978 *stream);
+int fn_82F85978(int *size, char *mbc, unsigned int sizeInBytes, unsigned short ch);
+extern IoInfo_82F88978 *lbl_8329F620[];
+extern IoInfo_82F88978 lbl_831BBF60;
 
+#define IOINFO(fhexpr)                                                                                       \
+    (((fhexpr) != -1 && (fhexpr) != -2) ? &lbl_8329F620[(fhexpr) >> 5][(fhexpr) & 0x1f] : &lbl_831BBF60)
+
+unsigned short fn_82F88978(unsigned short ch, Stream_82F88978 *stream)
 {
-  unsigned char uVar1;
-  unsigned __int64 uVar2;
-  unsigned short uVar5;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  unsigned char *puVar8;
-  unsigned char *puVar9;
-  unsigned short *puVar10;
-  unsigned short uStack00000016;
-  unsigned int uStack_50;
-  
-  uVar2 = ZEXT48(&stack0x00000000);
-  uVar5 = (unsigned short)param_1;
-  if (((param_1 & 0xffff) == 0xffff) ||
-     ((uVar4 = param_2[3], (uVar4 & 1) == 0 && (((uVar4 & 0x80) == 0 || ((uVar4 & 2) != 0)))))) {
-LAB_82f88bc4:
-    param_1 = 0xffffffffffffffff;
-  }
-  else {
-    uStack00000016 = uVar5;
-    if (param_2[2] == 0) {
-      fn_82F857F8(param_2);
+    if (ch == 0xffff || (!(stream->flag & 0x1) && !((stream->flag & 0x80) && !(stream->flag & 0x2)))) {
+        return 0xffff;
     }
-    if ((param_2[3] & 0x40) == 0) {
-      iVar3 = fn_82F7C468(param_2);
-      puVar9 = &lbl_831BBF60;
-      puVar8 = puVar9;
-      if ((iVar3 != -1) && (iVar3 = fn_82F7C468(param_2), iVar3 != -2)) {
-        iVar3 = fn_82F7C468(param_2);
-        uVar4 = fn_82F7C468(param_2);
-        puVar8 = (unsigned char *)((uVar4 & 0x1f) * 0x48 + (&lbl_8329F620)[iVar3 >> 5]);
-      }
-      if ((puVar8[4] & 0x80) != 0) {
-        iVar3 = fn_82F7C468(param_2);
-        if ((iVar3 != -1) && (iVar3 = fn_82F7C468(param_2), iVar3 != -2)) {
-          iVar3 = fn_82F7C468(param_2);
-          uVar4 = fn_82F7C468(param_2);
-          puVar9 = (unsigned char *)((uVar4 & 0x1f) * 0x48 + (&lbl_8329F620)[iVar3 >> 5]);
-        }
-        if ((puVar9[0x28] & 0xfe) == 0) {
-          iVar3 = fn_82F85978(uVar2 - 0x50,uVar2 - 0x4c,5,param_1);
-          if (iVar3 != 0) goto LAB_82f88bc4;
-          uVar6 = (unsigned __int64)uStack_50;
-        }
-        else {
-          uVar6 = 2;
-          uStack_50 = 2;
-        }
-        if ((param_2[2] + uVar6 & 0xffffffff) <= (unsigned __int64)*param_2) {
-LAB_82f88b0c:
-          if (-1 < (__int64)(uVar6 - 1)) {
-            lVar7 = (uVar6 - 1) + (uVar2 - 0x4b);
-            do {
-              uVar4 = *param_2;
-              lVar7 = lVar7 + -1;
-              uVar1 = *(unsigned char *)lVar7;
-              *param_2 = uVar4 - 1;
-              *(unsigned char *)(uVar4 - 1) = uVar1;
-              uVar6 = uVar6 - 1;
-            } while (uVar6 != 0);
-            uVar6 = (unsigned __int64)uStack_50;
-          }
-          param_2[1] = param_2[1] + (int)uVar6;
-          param_2[3] = param_2[3] & 0xffffffee | 1;
-          return param_1;
-        }
-        if ((param_2[1] == 0) && ((int)uVar6 <= (int)param_2[6])) {
-          *param_2 = (unsigned int)(param_2[2] + uVar6);
-          goto LAB_82f88b0c;
-        }
-        goto LAB_82f88bc4;
-      }
+    if (stream->base == 0) {
+        fn_82F857F8(stream);
     }
-    if (*param_2 < param_2[2] + 2) {
-      if ((param_2[1] != 0) || (param_2[6] < 2)) goto LAB_82f88bc4;
-      *param_2 = param_2[2] + 2;
+    if (!(stream->flag & 0x40)) {
+        if (IOINFO(fn_82F7C468(stream))->osfile & 0x80) {
+            char mbc[5];
+            int size;
+            int i;
+            if (IOINFO(fn_82F7C468(stream))->textmode != 0) {
+                size = 2;
+                mbc[0] = ((char *)&ch)[0];
+                mbc[1] = ((char *)&ch)[1];
+            } else if (fn_82F85978(&size, mbc, 5, ch) != 0) {
+                return 0xffff;
+            }
+            if (stream->ptr < stream->base + size) {
+                if (stream->cnt != 0 || size > stream->bufsiz) {
+                    return 0xffff;
+                }
+                stream->ptr = stream->base + size;
+            }
+            for (i = size - 1; i >= 0; i--) {
+                *--stream->ptr = mbc[i];
+            }
+            stream->cnt += size;
+            stream->flag &= ~0x10;
+            stream->flag |= 0x1;
+            return ch;
+        }
     }
-    uVar4 = *param_2;
-    puVar10 = (unsigned short *)(uVar4 - 2);
-    *param_2 = (unsigned int)puVar10;
-    if ((param_2[3] & 0x40) == 0) {
-      *puVar10 = uVar5;
+    if (stream->ptr < stream->base + 2) {
+        if (stream->cnt != 0 || (unsigned int)stream->bufsiz < sizeof(unsigned short)) {
+            return 0xffff;
+        }
+        stream->ptr = stream->base + 2;
     }
-    else if ((unsigned __int64)*puVar10 != (param_1 & 0xffff)) {
-      *param_2 = uVar4;
-      goto LAB_82f88bc4;
+    if (stream->flag & 0x40) {
+        stream->ptr -= 2;
+        if (*(unsigned short *)stream->ptr != ch) {
+            stream->ptr += 2;
+            return 0xffff;
+        }
+    } else {
+        stream->ptr -= 2;
+        *(unsigned short *)stream->ptr = ch;
     }
-    param_2[1] = param_2[1] + 2;
-    param_2[3] = param_2[3] & 0xffffffee | 1;
-  }
-  return param_1;
+    stream->cnt += 2;
+    stream->flag &= ~0x10;
+    stream->flag |= 0x1;
+    return ch;
 }
-

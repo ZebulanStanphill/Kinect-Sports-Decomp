@@ -1,99 +1,61 @@
-extern int fn_82F63C78();
-extern int fn_82F82DA8();
-extern unsigned int lbl_831BC078;
-extern unsigned int lbl_831BC07C;
-extern unsigned int lbl_831BC080;
-extern unsigned int lbl_831BC084;
-extern unsigned int lbl_831BC088;
-extern unsigned int lbl_831BC08C;
+typedef struct TransitionDate_82F83058 {
+    int yr;
+    int yd;
+    int ms;
+} TransitionDate_82F83058;
 
+int fn_82F82DA8(int *dstbias);
+__declspec(noreturn) void fn_82F63C78(const unsigned short *expression, const unsigned short *function,
+                                      const unsigned short *file, unsigned int line, unsigned int reserved);
+extern TransitionDate_82F83058 lbl_831BC078[2];
+extern int lbl_831BC59C[13];
+extern int lbl_831BC5D0[13];
 
-/* WARNING: Removing unreachable block (ram,0x82f83270) */
+#define IS_LEAP_YEAR(y) (((y) % 4 == 0 && (y) % 100 != 0) || ((y) + 1900) % 400 == 0)
 
-void fn_82F83058(int param_1,int param_2,unsigned __int64 param_3,int param_4,int param_5,int param_6,
-                  int param_7,int param_8)
-
+void fn_82F83058(int trantype, int datetype, int year, int month, int week, int dayofweek, int date, int hour,
+                 int min, int sec, int msec)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  __int64 lVar4;
-  int iVar5;
-  int in_stack_00000054;
-  int in_stack_0000005c;
-  int in_stack_00000064;
-  int aiStack_40 [16];
-  
-  aiStack_40[0] = 0;
-  iVar5 = (int)param_3;
-  if (param_2 == 1) {
-    lVar4 = param_3 + ((__int64)(iVar5 >> 2) + (unsigned __int64)(iVar5 < 0 && (param_3 & 3) != 0) &
-                      0x3fffffff) * -4;
-    if (((lVar4 == 0) && (param_3 != (__int64)(iVar5 / 100) * 100)) ||
-       (param_3 + 0x76c == (__int64)((int)(param_3 + 0x76c) / 400) * 400)) {
-      iVar1 = param_4 * 4 + -0x7ce43a64;
-    }
-    else {
-      iVar1 = param_4 * 4 + -0x7ce43a30;
-    }
-    uVar2 = iVar5 - 1;
-    iVar3 = *(int *)(iVar1 + -4) + 1;
-    iVar1 = (int)(((iVar5 + 299) / 400 - (int)uVar2 / 100) +
-                  ((int)uVar2 >> 2) + (unsigned int)((int)uVar2 < 0 && (uVar2 & 3) != 0) + iVar5 * 0x16d +
-                  iVar3 + -0x63db) % 7;
-    param_7 = (param_5 * 7 - iVar1) + iVar3 + param_6;
-    if (iVar1 <= param_6) {
-      param_7 = param_7 + -7;
-    }
-    if (param_5 == 5) {
-      if ((((int)lVar4 == 0) && (param_3 != (__int64)(iVar5 / 100) * 100)) ||
-         (param_3 + 0x76c == (__int64)((int)(param_3 + 0x76c) / 400) * 400)) {
-        iVar1 = *(int *)(param_4 * 4 + -0x7ce43a64);
-      }
-      else {
-        iVar1 = *(int *)(param_4 * 4 + -0x7ce43a30);
-      }
-      if (iVar1 < param_7) {
-        param_7 = param_7 + -7;
-      }
-    }
-  }
-  else {
-    if (((param_3 ==
-          ((__int64)(iVar5 >> 2) + (unsigned __int64)(iVar5 < 0 && (param_3 & 3) != 0) & 0x3fffffff) << 2)
-        && (param_3 != (__int64)(iVar5 / 100) * 100)) ||
-       (param_3 + 0x76c == (__int64)((int)(param_3 + 0x76c) / 400) * 400)) {
-      iVar1 = -0x7ce43a64;
-    }
-    else {
-      iVar1 = -0x7ce43a30;
-    }
-    param_7 = *(int *)(param_4 * 4 + iVar1 + -4) + param_7;
-  }
-  in_stack_00000064 =
-       ((param_8 * 0x3c + in_stack_00000054) * 0x3c + in_stack_0000005c) * 1000 + in_stack_00000064;
-  iVar1 = iVar5;
-  if (param_1 != 1) {
-    lbl_831BC088 = param_7;
-    lbl_831BC08C = in_stack_00000064;
-    iVar1 = fn_82F82DA8(aiStack_40);
-    if (iVar1 != 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82F63C78(0,0,0,0,0);
-    }
-    lbl_831BC08C = aiStack_40[0] * 1000 + lbl_831BC08C;
-    iVar1 = lbl_831BC078;
-    param_7 = lbl_831BC07C;
-    in_stack_00000064 = lbl_831BC080;
-    lbl_831BC084 = iVar5;
-    if (86399999 < lbl_831BC08C) {
-      lbl_831BC088 = lbl_831BC088 + 1;
-      lbl_831BC08C = lbl_831BC08C + -86400000;
-    }
-  }
-  lbl_831BC080 = in_stack_00000064;
-  lbl_831BC07C = param_7;
-  lbl_831BC078 = iVar1;
-  return;
-}
+    int yearday;
+    int monthdow;
+    int dstbias = 0;
 
+    if (datetype == 1) {
+        yearday = 1 + (IS_LEAP_YEAR(year) ? lbl_831BC59C[month - 1] : lbl_831BC5D0[month - 1]);
+        monthdow = (yearday + (year - 70) * 365 + (year - 1) / 4 - 17 +
+                    ((year + 299) / 400 - (year - 1) / 100) + 4) %
+                   7;
+        if (monthdow > dayofweek) {
+            yearday += dayofweek - monthdow + week * 7;
+        } else {
+            yearday += dayofweek - monthdow + (week - 1) * 7;
+        }
+        if (week == 5 && yearday > (IS_LEAP_YEAR(year) ? lbl_831BC59C[month] : lbl_831BC5D0[month])) {
+            yearday -= 7;
+        }
+    } else {
+        yearday = (IS_LEAP_YEAR(year) ? lbl_831BC59C[month - 1] : lbl_831BC5D0[month - 1]) + date;
+    }
+
+    if (trantype == 1) {
+        lbl_831BC078[0].yd = yearday;
+        lbl_831BC078[0].ms = msec + 1000 * (sec + 60 * (min + 60 * hour));
+        lbl_831BC078[0].yr = year;
+    } else {
+        lbl_831BC078[1].yd = yearday;
+        lbl_831BC078[1].ms = msec + 1000 * (sec + 60 * (min + 60 * hour));
+        if (fn_82F82DA8(&dstbias) == 0) {
+            lbl_831BC078[1].ms += dstbias * 1000;
+            if (lbl_831BC078[1].ms < 0) {
+                lbl_831BC078[1].ms += 86400000;
+                lbl_831BC078[1].yd--;
+            } else if (lbl_831BC078[1].ms >= 86400000) {
+                lbl_831BC078[1].ms -= 86400000;
+                lbl_831BC078[1].yd++;
+            }
+            lbl_831BC078[1].yr = year;
+            return;
+        }
+        fn_82F63C78(0, 0, 0, 0, 0);
+    }
+}

@@ -1,74 +1,135 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_90;
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_822B6788();
-extern int fn_822C5B18();
-extern int fn_822C8C08();
-extern int fn_822FB198();
-extern int fn_823000E0();
-extern int fn_82368CD8();
-extern unsigned int iStack_a0;
-extern unsigned int lbl_821922D0;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+#include "xdk/vectorintrinsics.h"
+
+typedef struct String_82314B78 {
+    union {
+        char buf[16];
+        char *ptr;
+    } u;
+
+    unsigned int size;
+    unsigned int res;
+} String_82314B78;
+
+typedef struct Function_82314B78 {
+    int space[4];
+    void *impl;
+} Function_82314B78;
+
+typedef struct Info_82314B78 {
+    unsigned int first;
+    unsigned int second;
+    unsigned int third;
+} Info_82314B78;
+
+typedef struct Animator_82314B78 {
+    char pad0[0xc0];
+    void *idleSet; /* 0xc0 */
+} Animator_82314B78;
+
+typedef struct Body_82314B78 {
+    char pad0[0x114];
+    Animator_82314B78 *animator; /* 0x114 */
+} Body_82314B78;
+
+typedef struct Controller_82314B78 {
+    char pad0[0x578];
+    int mask; /* 0x578 */
+} Controller_82314B78;
+
+typedef struct Player_82314B78 {
+    char pad0[0x28];
+    unsigned int id; /* 0x28 */
+    char pad2C[0xe8];
+    Animator_82314B78 *animator; /* 0x114 */
+    char pad118[0xd0];
+    Controller_82314B78 *controller; /* 0x1e8 */
+    char pad1EC[0x8];
+    float blend; /* 0x1f4 */
+} Player_82314B78;
+
+typedef struct Game_82314B78 {
+    char pad0[0x978];
+    Function_82314B78 onThrow; /* 0x978 */
+} Game_82314B78;
+
+typedef struct Self_82314B78 {
+    char pad0[0xc];
+    Player_82314B78 *player; /* 0x0c */
+    Game_82314B78 *game;     /* 0x10 */
+    int state;               /* 0x14 */
+    int side;                /* 0x18 */
+    char pad1C[0x1c];
+    float timer; /* 0x38 */
+    int count;   /* 0x3c */
+    int phase;   /* 0x40 */
+    float delay; /* 0x44 */
+} Self_82314B78;
+
 extern unsigned int lbl_83265A28;
 
+extern int fn_82368CD8(Game_82314B78 *game, __vector4 *position, __vector4 *direction, float *scale,
+                       Info_82314B78 *info);
+extern int fn_822B6788(Player_82314B78 *player);
+extern void fn_82230110(String_82314B78 *s, const char *text);
+extern void fn_822FB198(void *idleSet, String_82314B78 *name);
+extern void fn_82230300(String_82314B78 *s, int release, unsigned int size);
+extern void fn_822C8C08(Animator_82314B78 *animator, const char *name);
+extern Function_82314B78 *fn_822C5B18(Function_82314B78 *self, Function_82314B78 *other);
+extern void fn_823000E0(Controller_82314B78 *controller, Function_82314B78 *callback);
 
-void fn_82314B78(int param_1)
-
+static __forceinline float Random01(void)
 {
-  int iVar2;
-  unsigned char *puVar3;
-  unsigned __int64 uVar1;
-  unsigned int uVar4;
-  double dVar5;
-  float afStack_b0 [2];
-  int aiStack_a8 [2];
-  int iStack_a0;
-  unsigned char auStack_90 [16];
-  unsigned char auStack_80 [32];
-  unsigned char auStack_60 [32];
-  unsigned char auStack_40 [24];
-  
-  uVar4 = 0;
-  dVar5 = (double)ltcg_pool_0_0f;
-  *(float *)(param_1 + 0x38) = ltcg_pool_0_0f;
-  *(unsigned int *)(param_1 + 0x14) = 0;
-  *(unsigned int *)(param_1 + 0x3c) = 0;
-  *(unsigned int *)(param_1 + 0x40) = 2;
-  lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  afStack_b0[0] = (float)(lbl_83265A28 & 0x7fffff | 0x3f800000);
-  *(float *)(param_1 + 0x44) = (afStack_b0[0] - lbl_821CA460) * lbl_821922D0;
-  fn_82368CD8(*(unsigned int *)(param_1 + 0x10),auStack_80,auStack_90,afStack_b0,aiStack_a8);
-  *(unsigned int *)(param_1 + 0x18) = 1;
-  iVar2 = *(int *)(*(int *)(param_1 + 0xc) + 0x28);
-  if (aiStack_a8[0] == iVar2) {
-    *(unsigned int *)(param_1 + 0x18) = uVar4;
-  }
-  else if (iStack_a0 == iVar2) {
-    *(unsigned int *)(param_1 + 0x18) = 2;
-  }
-  iVar2 = fn_822B6788();
-  if (iVar2 == 0) {
-    fn_82230110(auStack_60,0xffffffff821af674);
-    fn_822FB198(*(unsigned int *)(*(int *)(*(int *)(param_1 + 0xc) + 0x114) + 0xc0),auStack_60);
-    puVar3 = auStack_60;
-  }
-  else {
-    fn_82230110(auStack_40,0xffffffff821af684);
-    fn_822FB198(*(unsigned int *)(*(int *)(*(int *)(param_1 + 0xc) + 0x114) + 0xc0),auStack_40);
-    puVar3 = auStack_40;
-  }
-  fn_82230300(puVar3,1,0);
-  fn_822C8C08(*(unsigned int *)(*(int *)(param_1 + 0xc) + 0x114),0xffffffff821aca8c);
-  *(float *)(*(int *)(param_1 + 0xc) + 500) = (float)dVar5;
-  iVar2 = *(int *)(*(int *)(param_1 + 0xc) + 0x1e8);
-  *(unsigned int *)(iVar2 + 0x578) = 0x7fe;
-  uVar1 = fn_822C5B18(auStack_80,(unsigned __int64)*(unsigned int *)(param_1 + 0x10) + 0x978);
-  fn_823000E0(iVar2,uVar1);
-  return;
+    union {
+        unsigned int u;
+        float f;
+    } r;
+
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    r.u = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return r.f - 1.0f;
 }
 
+void fn_82314B78(Self_82314B78 *self)
+{
+    Controller_82314B78 *controller;
+    float scale;
+    Info_82314B78 info;
+    __vector4 direction;
+    String_82314B78 wall;
+    String_82314B78 femaleWall;
+
+    self->timer = 0.0f;
+    self->state = 0;
+    self->count = 0;
+    self->phase = 2;
+    self->delay = Random01() * 10.0f;
+    {
+        __vector4 position;
+
+        fn_82368CD8(self->game, &position, &direction, &scale, &info);
+    }
+    self->side = 1;
+    if (info.first == self->player->id) {
+        self->side = 0;
+    } else if (info.third == self->player->id) {
+        self->side = 2;
+    }
+    if (fn_822B6788(self->player) == 0) {
+        fn_82230110(&wall, "idleset_wall");
+        fn_822FB198(self->player->animator->idleSet, &wall);
+        fn_82230300(&wall, 1, 0);
+    } else {
+        fn_82230110(&femaleWall, "idleset_femalewall");
+        fn_822FB198(self->player->animator->idleSet, &femaleWall);
+        fn_82230300(&femaleWall, 1, 0);
+    }
+    fn_822C8C08(self->player->animator, "idle");
+    self->player->blend = 0.0f;
+    controller = self->player->controller;
+    controller->mask = 0x7fe;
+    {
+        Function_82314B78 callback;
+
+        fn_823000E0(controller, fn_822C5B18(&callback, &self->game->onThrow));
+    }
+}

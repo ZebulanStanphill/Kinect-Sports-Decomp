@@ -1,38 +1,34 @@
-extern int fn_829E43B8();
-extern unsigned int lbl_82057B24;
-extern unsigned int lbl_82057B4C;
-extern unsigned int lbl_82057B50;
+typedef struct Exposure_829E4700 {
+    unsigned char pad0[0x84];
+    float brightScale; /* 0x84 */
+    float darkScale;   /* 0x88 */
+} Exposure_829E4700;
 
+extern const float lbl_82057B24;
+/* File constants of the exposure unit (non-static: two static constants would share one base). */
+const float targetStep_829E4700 = 1.09f;
+const float scaleStep_829E4700 = 0.91f;
+extern int fn_829E43B8(Exposure_829E4700 *exposure, float current, float target, int mode, int kind);
 
-unsigned __int64
-fn_829E4700(double param_1,double param_2,int param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-             float *param_6,unsigned __int64 param_7,unsigned __int64 param_8,int param_9,float *param_10)
-
+int fn_829E4700(Exposure_829E4700 *exposure, float value, float gain, float *scaleOut, int mode, int kind,
+                int bright, float *targetOut)
 {
-  float fVar1;
-  int iVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  
-  if (param_9 == 0) {
-    fVar1 = *(float *)(param_3 + 0x88);
-  }
-  else {
-    fVar1 = *(float *)(param_3 + 0x84);
-  }
-  dVar5 = (double)fVar1;
-  dVar3 = (double)(float)((double)(float)(param_1 / dVar5) * param_2);
-  dVar4 = (double)lbl_82057B24;
-  if ((double)lbl_82057B24 <= dVar3) {
-    dVar4 = dVar3;
-  }
-  if ((param_9 == 0) && (iVar2 = fn_829E43B8(), iVar2 != 0)) {
-    dVar5 = (double)(float)(dVar5 * (double)lbl_82057B50);
-    dVar4 = (double)(float)(dVar4 * (double)lbl_82057B4C);
-  }
-  *param_6 = (float)dVar5;
-  *param_10 = (float)dVar4;
-  return 0;
-}
+    float scale;
+    float target;
+    float ratio;
 
+    if (bright == 0) {
+        scale = exposure->darkScale;
+    } else {
+        scale = exposure->brightScale;
+    }
+    ratio = value / scale * gain;
+    target = ratio < lbl_82057B24 ? lbl_82057B24 : ratio;
+    if (bright == 0 && fn_829E43B8(exposure, gain, target, mode, kind) != 0) {
+        scale *= scaleStep_829E4700;
+        target *= targetStep_829E4700;
+    }
+    *scaleOut = scale;
+    *targetOut = target;
+    return 0;
+}

@@ -1,130 +1,85 @@
-extern unsigned int *auStack_80;
-extern unsigned int fStack_84;
-extern int fn_82F5A730();
-extern int fn_82F5A7D0();
-extern int fn_82F5A8C0();
-extern int fn_82F5AC80();
-extern unsigned int lbl_82165FD8;
-extern unsigned int lbl_821AAD20;
+typedef struct Weights_82F5AF98 {
+    float values[20];
+} Weights_82F5AF98;
 
+typedef struct Slot_82F5AF98 {
+    int state;
+    char padding4[0x15c];
+    int states[20]; // 0x160
+    char padding1b0[0x10];
+} Slot_82F5AF98;
 
-void fn_82F5AF98(double param_1,unsigned int *param_2,int param_3,int param_4)
+typedef struct Object_82F5AF98 {
+    char padding[0x30];
+    Slot_82F5AF98 slots[1]; // 0x30
+} Object_82F5AF98;
 
+typedef struct Tracker_82F5AF98 {
+    unsigned int flags;
+    char padding4[0x1cc];
+    float weights[20]; // 0x1d0
+    float timers[20];  // 0x220
+    float averages[3]; // 0x270
+} Tracker_82F5AF98;
+
+extern const int lbl_82165FD8[20][3];
+
+extern void fn_82F5A730(Tracker_82F5AF98 *self, Object_82F5AF98 *object, int index, Weights_82F5AF98 *out);
+extern void fn_82F5A7D0(Tracker_82F5AF98 *self, Object_82F5AF98 *object, int index, Weights_82F5AF98 *out);
+extern void fn_82F5AC80(Tracker_82F5AF98 *self, Object_82F5AF98 *object, int index, Weights_82F5AF98 *out);
+extern void fn_82F5A8C0(Tracker_82F5AF98 *self, Object_82F5AF98 *object, int index, Weights_82F5AF98 *out);
+
+void fn_82F5AF98(Tracker_82F5AF98 *self, Object_82F5AF98 *object, int index, float dt)
 {
-  float *pfVar1;
-  float fVar2;
-  float fVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  float *pfVar6;
-  unsigned int *puVar7;
-  float *pfVar8;
-  int *piVar9;
-  int iVar10;
-  __int64 lVar11;
-  __int64 lVar12;
-  float fStack_84;
-  unsigned char auStack_80 [128];
-  
-  lVar11 = 0x14;
-  puVar7 = param_2 + 0x73;
-  do {
-    puVar7 = puVar7 + 1;
-    *puVar7 = 0x3f800000;
-    lVar11 = lVar11 + -1;
-  } while (lVar11 != 0);
-  if (*(int *)(param_4 * 0x1c0 + param_3 + 0x30) == 2) {
-    if ((*param_2 & 1) != 0) {
-      fn_82F5A730(param_2,param_3,param_4,auStack_80);
-      pfVar8 = &fStack_84;
-      pfVar6 = (float *)(param_2 + 0x73);
-      lVar11 = 0x14;
-      do {
-        pfVar1 = pfVar6 + 1;
-        pfVar8 = pfVar8 + 1;
-        pfVar6 = pfVar6 + 1;
-        *pfVar6 = *pfVar1 * *pfVar8;
-        lVar11 = lVar11 + -1;
-      } while (lVar11 != 0);
-    }
-    if ((*param_2 >> 1 & 1) != 0) {
-      fn_82F5A7D0(param_2,param_3,param_4,auStack_80);
-      pfVar8 = &fStack_84;
-      pfVar6 = (float *)(param_2 + 0x73);
-      lVar11 = 0x14;
-      do {
-        pfVar1 = pfVar6 + 1;
-        pfVar8 = pfVar8 + 1;
-        pfVar6 = pfVar6 + 1;
-        *pfVar6 = *pfVar1 * *pfVar8;
-        lVar11 = lVar11 + -1;
-      } while (lVar11 != 0);
-    }
-    if ((*param_2 >> 2 & 1) != 0) {
-      fn_82F5AC80(param_2,param_3,param_4,auStack_80);
-      pfVar8 = &fStack_84;
-      pfVar6 = (float *)(param_2 + 0x73);
-      lVar11 = 0x14;
-      do {
-        pfVar1 = pfVar6 + 1;
-        pfVar8 = pfVar8 + 1;
-        pfVar6 = pfVar6 + 1;
-        *pfVar6 = *pfVar1 * *pfVar8;
-        lVar11 = lVar11 + -1;
-      } while (lVar11 != 0);
-    }
-    if ((*param_2 >> 3 & 1) != 0) {
-      fn_82F5A8C0(param_2,param_3,param_4,auStack_80);
-      pfVar8 = &fStack_84;
-      pfVar6 = (float *)(param_2 + 0x73);
-      lVar11 = 0x14;
-      do {
-        pfVar1 = pfVar6 + 1;
-        pfVar8 = pfVar8 + 1;
-        pfVar6 = pfVar6 + 1;
-        *pfVar6 = *pfVar1 * *pfVar8;
-        lVar11 = lVar11 + -1;
-      } while (lVar11 != 0);
-    }
-  }
-  fVar3 = lbl_821AAD20;
-  pfVar8 = (float *)(param_2 + 0x9b);
-  piVar9 = (int *)&lbl_82165FD8;
-  lVar11 = 3;
-  do {
-    uVar5 = 0;
-    lVar12 = 0x14;
-    fVar2 = fVar3;
-    piVar4 = piVar9;
-    pfVar6 = (float *)(param_2 + 0x74);
-    do {
-      if (*piVar4 != 0) {
-        uVar5 = uVar5 + 1;
-        fVar2 = *pfVar6 + fVar2;
-      }
-      pfVar6 = pfVar6 + 1;
-      piVar4 = piVar4 + 3;
-      lVar12 = lVar12 + -1;
-    } while (lVar12 != 0);
-    lVar11 = lVar11 + -1;
-    piVar9 = piVar9 + 1;
-    pfVar8 = pfVar8 + 1;
-    *pfVar8 = fVar2 / (float)uVar5;
-  } while (lVar11 != 0);
-  lVar11 = 0x14;
-  iVar10 = 0;
-  pfVar8 = (float *)(param_2 + 0x88);
-  do {
-    if (*(int *)((param_4 * 0x70 + 100 + iVar10) * 4 + param_3) == 2) {
-      *pfVar8 = fVar3;
-    }
-    else {
-      *pfVar8 = (float)((double)*pfVar8 + param_1);
-    }
-    iVar10 = iVar10 + 1;
-    pfVar8 = pfVar8 + 1;
-    lVar11 = lVar11 + -1;
-  } while (lVar11 != 0);
-  return;
-}
+    Weights_82F5AF98 factors;
+    int i;
+    unsigned int group;
 
+    for (i = 0; i < 20; i++) {
+        self->weights[i] = 1.0f;
+    }
+    if (object->slots[index].state == 2) {
+        if (self->flags & 1) {
+            fn_82F5A730(self, object, index, &factors);
+            for (i = 0; i < 20; i++) {
+                self->weights[i] = self->weights[i] * factors.values[i];
+            }
+        }
+        if ((unsigned char)(self->flags >> 1) & 1) {
+            fn_82F5A7D0(self, object, index, &factors);
+            for (i = 0; i < 20; i++) {
+                self->weights[i] = self->weights[i] * factors.values[i];
+            }
+        }
+        if ((unsigned char)(self->flags >> 2) & 1) {
+            fn_82F5AC80(self, object, index, &factors);
+            for (i = 0; i < 20; i++) {
+                self->weights[i] = self->weights[i] * factors.values[i];
+            }
+        }
+        if ((unsigned char)(self->flags >> 3) & 1) {
+            fn_82F5A8C0(self, object, index, &factors);
+            for (i = 0; i < 20; i++) {
+                self->weights[i] = self->weights[i] * factors.values[i];
+            }
+        }
+    }
+    for (group = 0; group < 3; group++) {
+        float sum = 0.0f;
+        unsigned int count = 0;
+        for (i = 0; i < 20; i++) {
+            if (lbl_82165FD8[i][group] != 0) {
+                count++;
+                sum = self->weights[i] + sum;
+            }
+        }
+        self->averages[group] = sum / (float)count;
+    }
+    for (i = 0; i < 20; i++) {
+        if (object->slots[index].states[i] != 2) {
+            self->timers[i] = self->timers[i] + dt;
+        } else {
+            self->timers[i] = 0.0f;
+        }
+    }
+}
