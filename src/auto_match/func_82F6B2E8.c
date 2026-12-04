@@ -1,141 +1,147 @@
-extern unsigned int *auStack_190;
-extern int fn_82A1E658();
-extern int fn_82A2A438();
-extern int fn_82A2AAA8();
-extern int fn_82F63BA0();
-extern int fn_82F68240();
-extern int fn_82F68278();
-extern int fn_82F682B0();
-extern int fn_82F82330();
-extern int fn_82F82460();
-extern int fn_82F82708();
-extern int fn_82F82750();
-extern int fn_8306C788();
-extern unsigned int iStack_160;
-extern unsigned int iStack_164;
-extern unsigned int iStack_168;
-extern unsigned int iStack_16c;
-extern unsigned int iStack_170;
-extern unsigned int iStack_174;
-extern unsigned int iStack_178;
-extern unsigned int iStack_17c;
-extern unsigned int uStack_180;
-extern unsigned int uStack_194;
-extern unsigned int uStack_196;
-extern unsigned int uStack_198;
-extern unsigned int uStack_19a;
-extern unsigned int uStack_19e;
-extern unsigned int uStack_1a0;
+typedef struct FileTime_82F6B2E8 {
+    unsigned int low;
+    unsigned int high;
+} FileTime_82F6B2E8;
 
+typedef struct SystemTime_82F6B2E8 {
+    unsigned short year;
+    unsigned short month;
+    unsigned short dayOfWeek;
+    unsigned short day;
+    unsigned short hour;
+    unsigned short minute;
+    unsigned short second;
+    unsigned short milliseconds;
+} SystemTime_82F6B2E8;
 
-unsigned __int64 fn_82F6B2E8(char *param_1,int *param_2)
+typedef struct FindData_82F6B2E8 {
+    unsigned int attributes;
+    FileTime_82F6B2E8 creationTime;
+    FileTime_82F6B2E8 lastAccessTime;
+    FileTime_82F6B2E8 lastWriteTime;
+    unsigned int sizeHigh;
+    unsigned int sizeLow;
+    unsigned int reserved0;
+    unsigned int reserved1;
+    char fileName[260];
+    char alternateFileName[14];
+} FindData_82F6B2E8;
 
-{
-  unsigned int *puVar3;
-  int iVar4;
-  unsigned __int64 uVar1;
-  int iVar5;
-  unsigned __int64 uVar2;
-  unsigned short uVar6;
-  unsigned __int64 uVar7;
-  unsigned short uStack_1a0;
-  unsigned short uStack_19e;
-  unsigned short uStack_19a;
-  unsigned short uStack_198;
-  unsigned short uStack_196;
-  unsigned short uStack_194;
-  unsigned char auStack_190 [16];
-  unsigned int uStack_180;
-  int iStack_17c;
-  int iStack_178;
-  int iStack_174;
-  int iStack_170;
-  int iStack_16c;
-  int iStack_168;
-  int iStack_164;
-  int iStack_160;
-  
-  uVar7 = 0;
-  if ((param_1 == (char *)0x0) || (param_2 == (int *)0x0)) {
-    puVar3 = (unsigned int *)fn_82F68278();
-    *puVar3 = 0;
-    puVar3 = (unsigned int *)fn_82F68240();
-    *puVar3 = 0x16;
-    fn_82F63BA0();
-    return 0xffffffffffffffff;
-  }
-  iVar4 = fn_82F82750(param_1,0xffffffff8216838c);
-  if (iVar4 != 0) {
-LAB_82f6b348:
-    puVar3 = (unsigned int *)fn_82F68240();
-    *puVar3 = 2;
-    puVar3 = (unsigned int *)fn_82F68278();
-    *puVar3 = 2;
-    return 0xffffffffffffffff;
-  }
-  if (param_1[1] == ':') {
-    if ((*param_1 != '\0') && (param_1[2] == '\0')) goto LAB_82f6b348;
-    iVar4 = fn_82F82708();
-    iVar4 = iVar4 + -0x60;
-  }
-  else {
-    iVar4 = 0;
-  }
-  uVar1 = fn_82A2A438(param_1,&uStack_180);
-  if ((int)uVar1 == -1) goto LAB_82f6b348;
-  if ((iStack_168 == 0) && (iStack_16c == 0)) {
-    param_2[8] = 0;
-    param_2[9] = 0;
-  }
-  else {
-    iVar5 = fn_8306C788(&iStack_16c,auStack_190);
-    if ((iVar5 == 0) || (iVar5 = fn_82A2AAA8(auStack_190,&uStack_1a0), iVar5 == 0))
-    goto LAB_82f6b558;
-    uVar2 = fn_82F82460(uStack_1a0,uStack_19e,uStack_19a,uStack_198,uStack_196,uStack_194,
-                            0xffffffffffffffff);
-    *(unsigned __int64 *)(param_2 + 8) = uVar2;
-  }
-  if ((iStack_170 == 0) && (iStack_174 == 0)) {
-    *(unsigned __int64 *)(param_2 + 6) = *(unsigned __int64 *)(param_2 + 8);
-  }
-  else {
-    iVar5 = fn_8306C788(&iStack_174,auStack_190);
-    if ((iVar5 == 0) || (iVar5 = fn_82A2AAA8(auStack_190,&uStack_1a0), iVar5 == 0))
-    goto LAB_82f6b558;
-    uVar2 = fn_82F82460(uStack_1a0,uStack_19e,uStack_19a,uStack_198,uStack_196,uStack_194,
-                            0xffffffffffffffff);
-    *(unsigned __int64 *)(param_2 + 6) = uVar2;
-  }
-  if ((iStack_178 == 0) && (iStack_17c == 0)) {
-    *(unsigned __int64 *)(param_2 + 10) = *(unsigned __int64 *)(param_2 + 8);
-  }
-  else {
-    iVar5 = fn_8306C788(&iStack_17c,auStack_190);
-    if ((iVar5 == 0) || (iVar5 = fn_82A2AAA8(auStack_190,&uStack_1a0), iVar5 == 0)) {
-LAB_82f6b558:
-      thunk_FUN_82a2b798();
-      fn_82F682B0();
-      fn_82A1E658(uVar1);
-      return 0xffffffffffffffff;
+typedef struct Stat_82F6B2E8 {
+    unsigned int dev;
+    unsigned short ino;
+    unsigned short mode;
+    short nlink;
+    short uid;
+    short gid;
+    unsigned int rdev;
+    long size;
+    __int64 atime;
+    __int64 mtime;
+    __int64 ctime;
+} Stat_82F6B2E8;
+
+int *_errno(void);
+void _invalid_parameter_noinfo(void);
+unsigned long *fn_82F68278(void);
+void fn_82F682B0(unsigned long error);
+char *fn_82F82750(const char *text, const char *set);
+int fn_82F82708(int c);
+void *fn_82A2A438(const char *name, FindData_82F6B2E8 *data);
+int fn_82A1E658(void *handle);
+unsigned long fn_82A1F470(void);
+int fn_8306C788(const FileTime_82F6B2E8 *fileTime, FileTime_82F6B2E8 *localTime);
+int fn_82A2AAA8(const FileTime_82F6B2E8 *fileTime, SystemTime_82F6B2E8 *systemTime);
+__int64 fn_82F82460(int yr, int mo, int dy, int hr, int mn, int sc, int dstflag);
+unsigned short fn_82F82330(unsigned int attributes, const char *name);
+
+#define REQUIRE(cond)                                                                                        \
+    {                                                                                                        \
+        int ok_ = !!(cond);                                                                                  \
+        if (!ok_) {                                                                                          \
+            *fn_82F68278() = 0;                                                                              \
+            *_errno() = 22;                                                                                  \
+            _invalid_parameter_noinfo();                                                                     \
+            return -1;                                                                                       \
+        }                                                                                                    \
     }
-    uVar2 = fn_82F82460(uStack_1a0,uStack_19e,uStack_19a,uStack_198,uStack_196,uStack_194,
-                            0xffffffffffffffff);
-    *(unsigned __int64 *)(param_2 + 10) = uVar2;
-  }
-  fn_82A1E658(uVar1);
-  uVar6 = fn_82F82330(uStack_180,param_1);
-  *(unsigned short *)((int)param_2 + 6) = uVar6;
-  *(unsigned short *)(param_2 + 2) = 1;
-  param_2[5] = iStack_160;
-  if (iStack_164 != 0) {
-    uVar7 = 0xffffffffffffffff;
-    param_2[5] = 0;
-  }
-  *(unsigned short *)(param_2 + 1) = 0;
-  *(unsigned short *)(param_2 + 3) = 0;
-  *param_2 = iVar4 + -1;
-  *(unsigned short *)((int)param_2 + 10) = 0;
-  param_2[4] = iVar4 + -1;
-  return uVar7;
-}
 
+int fn_82F6B2E8(const char *name, Stat_82F6B2E8 *buf)
+{
+    int drive;
+    void *handle;
+    int result = 0;
+    FindData_82F6B2E8 findData;
+    FileTime_82F6B2E8 localTime;
+    SystemTime_82F6B2E8 systemTime;
+
+    REQUIRE(name != 0);
+    REQUIRE(buf != 0);
+    if (fn_82F82750(name, "?*") != 0) {
+        *_errno() = 2;
+        *fn_82F68278() = 2;
+        return -1;
+    }
+    if (name[1] == ':') {
+        if (*name && name[2] == '\0') {
+            *_errno() = 2;
+            *fn_82F68278() = 2;
+            return -1;
+        }
+        drive = fn_82F82708(*name) - 'a' + 1;
+    } else {
+        drive = 0;
+    }
+
+    handle = fn_82A2A438(name, &findData);
+    if (handle == (void *)-1) {
+        *_errno() = 2;
+        *fn_82F68278() = 2;
+        return -1;
+    }
+
+    if (findData.lastWriteTime.high || findData.lastWriteTime.low) {
+        if (!fn_8306C788(&findData.lastWriteTime, &localTime) || !fn_82A2AAA8(&localTime, &systemTime)) {
+            goto failed;
+        }
+        buf->mtime = fn_82F82460(systemTime.year, systemTime.month, systemTime.day, systemTime.hour,
+                                 systemTime.minute, systemTime.second, -1);
+    } else {
+        buf->mtime = 0;
+    }
+    if (findData.lastAccessTime.high || findData.lastAccessTime.low) {
+        if (!fn_8306C788(&findData.lastAccessTime, &localTime) || !fn_82A2AAA8(&localTime, &systemTime)) {
+            goto failed;
+        }
+        buf->atime = fn_82F82460(systemTime.year, systemTime.month, systemTime.day, systemTime.hour,
+                                 systemTime.minute, systemTime.second, -1);
+    } else {
+        buf->atime = buf->mtime;
+    }
+    if (findData.creationTime.high || findData.creationTime.low) {
+        if (!fn_8306C788(&findData.creationTime, &localTime) || !fn_82A2AAA8(&localTime, &systemTime)) {
+            goto failed;
+        }
+        buf->ctime = fn_82F82460(systemTime.year, systemTime.month, systemTime.day, systemTime.hour,
+                                 systemTime.minute, systemTime.second, -1);
+    } else {
+        buf->ctime = buf->mtime;
+    }
+
+    fn_82A1E658(handle);
+    buf->mode = fn_82F82330(findData.attributes, name);
+    buf->nlink = 1;
+    buf->size = findData.sizeLow;
+    if (findData.sizeHigh != 0) {
+        result = -1;
+        buf->size = 0;
+    }
+    buf->uid = buf->gid = buf->ino = 0;
+    buf->rdev = buf->dev = drive - 1;
+    return result;
+
+failed:
+    fn_82F682B0(fn_82A1F470());
+    fn_82A1E658(handle);
+    return -1;
+}

@@ -1,38 +1,55 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern int fn_822B3058();
-extern int fn_82321D30();
-extern int fn_8240DC58();
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Body_8240DB68 {
+    char pad0[0x5b0];
+    int context; /* 0x5b0 */
+} Body_8240DB68;
 
-void fn_8240DB68(int param_1)
+typedef struct Pair_8240DB68 Pair_8240DB68;
 
+typedef struct PairVtbl_8240DB68 {
+    void *slot0;
+    Body_8240DB68 *(*GetFirst)(Pair_8240DB68 *self);
+    Body_8240DB68 *(*GetSecond)(Pair_8240DB68 *self);
+} PairVtbl_8240DB68;
+
+struct Pair_8240DB68 {
+    const PairVtbl_8240DB68 *vt;
+};
+
+typedef struct Separator_8240DB68 {
+    char pad0[0x10];
+    __vector4 offset;    /* 0x10 */
+    float scale;         /* 0x20 */
+    Pair_8240DB68 *pair; /* 0x24 */
+    char pad28[0x40 - 0x28];
+    const __vector4 *frame; /* 0x40 */
+    char pad44[0x50 - 0x44];
+    __vector4 push; /* 0x50 */
+} Separator_8240DB68;
+
+extern const __vector4 lbl_82196750;
+__vector4 *fn_822B3058(__vector4 *out, const __vector4 *frame, __vector4 scale, __vector4 q);
+__vector4 *fn_82321D30(__vector4 *out, int context, Body_8240DB68 *body, __vector4 v);
+void fn_8240DC58(Separator_8240DB68 *self, __vector4 first, __vector4 second);
+
+void fn_8240DB68(Separator_8240DB68 *self)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  unsigned char auStack_60 [1];
-  unsigned char auStack_50 [16];
-  unsigned char auStack_40 [32];
+    __vector4 second;
+    __vector4 scratch;
+    __vector4 first;
+    __vector4 rotated;
+    Pair_8240DB68 *pair;
+    Body_8240DB68 *body;
 
-  uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x24);
-  fn_822B3058(auStack_60,*(unsigned int *)(param_1 + 0x40));
-  iVar2 = (**(int (***)())(*(int *)uVar3 + 4))(uVar3);
-  fn_82321D30(auStack_50,*(unsigned int *)(iVar2 + 0x5b0),iVar2);
-  uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x24);
-  fn_822B3058(auStack_40,*(unsigned int *)(param_1 + 0x40));
-  iVar2 = (**(int (***)())(*(int *)uVar3 + 8))(uVar3);
-  fn_82321D30(auStack_60,*(unsigned int *)(iVar2 + 0x5b0),iVar2);
-  fn_8240DC58(param_1);
-  puVar1 = (unsigned int *)(param_1 + 0x10U & 0xfffffff0);
-  *puVar1 = in_register_000104d0;
-  puVar1[1] = in_register_000104d4;
-  puVar1[2] = in_register_000104d8;
-  puVar1[3] = in_vr77;
-  return;
+    pair = self->pair;
+    rotated = *fn_822B3058(&second, self->frame, self->push, lbl_82196750);
+    body = pair->vt->GetFirst(pair);
+    fn_82321D30(&first, body->context, body, rotated);
+    pair = self->pair;
+    rotated = *fn_822B3058(&scratch, self->frame, __vsubfp(__VMXGetReg(75), self->push), lbl_82196750);
+    body = pair->vt->GetSecond(pair);
+    fn_82321D30(&second, body->context, body, rotated);
+    fn_8240DC58(self, first, second);
+    self->offset = __VMXGetReg(77);
 }

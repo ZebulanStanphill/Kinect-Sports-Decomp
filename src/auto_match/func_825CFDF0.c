@@ -1,46 +1,67 @@
-#define true 1
-extern int fn_825200A8();
-extern int fn_82523148();
-extern int fn_825269D0();
-extern int fn_82527168();
-extern int fn_82558A18();
-extern int fn_825CFEA0();
-extern unsigned int lbl_83266104;
+typedef struct Name_825CFDF0 {
+    unsigned int hash;
+} Name_825CFDF0;
 
+typedef struct Node_825CFDF0 {
+    int pad0;
+    struct Node_825CFDF0 *next;
+    Name_825CFDF0 name;
+} Node_825CFDF0;
 
-void fn_825CFDF0(unsigned __int64 param_1,int *param_2)
+typedef struct Registry_825CFDF0 {
+    int pad0;
+    Node_825CFDF0 *head;
+} Registry_825CFDF0;
 
+typedef struct Binding_825CFDF0 {
+    Name_825CFDF0 *key;
+    Node_825CFDF0 *match;
+} Binding_825CFDF0;
+
+typedef struct Scene_825CFDF0 {
+    Name_825CFDF0 name;
+    int f4;
+    int f8;
+    char padc[0xd40 - 0xc];
+    Binding_825CFDF0 binding;
+} Scene_825CFDF0;
+
+extern Registry_825CFDF0 lbl_83266100;
+extern void fn_82558A18(void);
+extern void fn_82527168(Scene_825CFDF0 *scene, Name_825CFDF0 *name);
+extern int fn_825200A8(const Name_825CFDF0 *a, const Name_825CFDF0 *b);
+extern void fn_825CFEA0(void *owner, Scene_825CFDF0 *scene);
+extern void fn_82523148(Node_825CFDF0 *node);
+extern int fn_825269D0(int index, Scene_825CFDF0 *scene);
+
+void fn_825CFDF0(void *owner, Scene_825CFDF0 *scene)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  
-  param_2[1] = 0;
-  param_2[2] = 0;
-  fn_82558A18();
-  uVar1 = lbl_83266104;
-  if (*param_2 != 0) {
-    fn_82527168(param_2,param_2);
-    uVar1 = lbl_83266104;
-  }
-  do {
-    uVar3 = (unsigned __int64)uVar1;
-    if (uVar3 == 0) {
-LAB_825cfe6c:
-      fn_825CFEA0(param_1,param_2);
-      if (param_2[0x351] != 0) {
-        fn_82523148();
-        param_2[0x351] = 0;
-      }
-      fn_825269D0(0x18,param_2);
-      return;
-    }
-    iVar2 = fn_825200A8(uVar3 + 8);
-    if (iVar2 != 0) {
-      param_2[0x351] = (int)uVar3;
-      goto LAB_825cfe6c;
-    }
-    uVar1 = *(unsigned int *)((int)uVar3 + 4);
-  } while( true );
-}
+    Binding_825CFDF0 *binding;
+    Node_825CFDF0 *node;
 
+    scene->f4 = 0;
+    scene->f8 = 0;
+    fn_82558A18();
+    if (scene->name.hash != 0) {
+        fn_82527168(scene, &scene->name);
+    }
+    binding = &scene->binding;
+    if (lbl_83266100.head != 0) {
+        node = lbl_83266100.head;
+        do {
+            if (fn_825200A8(&node->name, binding->key) != 0) {
+                binding->match = node;
+                break;
+            }
+            node = node->next;
+        } while (node != 0);
+    }
+    fn_825CFEA0(owner, scene);
+    if (binding->match != 0) {
+        fn_82523148(binding->match);
+        binding->match = 0;
+        fn_825269D0(0x18, scene);
+    } else {
+        fn_825269D0(0x18, scene);
+    }
+}

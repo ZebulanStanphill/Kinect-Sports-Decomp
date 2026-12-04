@@ -1,85 +1,86 @@
-extern int fn_82F63BA0();
-extern int fn_82F68240();
-extern int fn_82F6856C();
-extern int _lock_file();
-extern int fn_82F7BAF0();
-extern int fn_82F7C468();
-extern unsigned int lbl_831BBF60;
-extern unsigned int lbl_8329F620;
+typedef struct File_82F68370 {
+    char *cursor; /* 0x00 */
+    int count;    /* 0x04 */
+    char *base;   /* 0x08 */
+    int flags;    /* 0x0c */
+    int handle;   /* 0x10 */
+} File_82F68370;
 
+typedef struct HandleInfo_82F68370 {
+    char pad[0x28];
+    char textMode : 7; /* 0x28 */
+    char unicode : 1;
+    char pad29[0x1f];
+} HandleInfo_82F68370;
 
-char * fn_82F68370(char *param_1,__int64 param_2,unsigned int *param_3)
+extern HandleInfo_82F68370 *lbl_8329F620[];
+extern HandleInfo_82F68370 lbl_831BBF60;
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern void _lock_file(File_82F68370 *stream);
+extern void fn_82F6AD40(File_82F68370 *stream);
+extern int fn_82F7C468(File_82F68370 *stream);
+extern int fn_82F7BAF0(File_82F68370 *stream);
 
+#define REQUIRE(cond)                                                                                        \
+    {                                                                                                        \
+        int ok_ = !!(cond);                                                                                  \
+        if (!ok_) {                                                                                          \
+            *_errno() = 22;                                                                                  \
+            _invalid_parameter_noinfo();                                                                     \
+            return 0;                                                                                        \
+        }                                                                                                    \
+    }
+
+#define HANDLE_INFO(fd) ((fd) == -1 || (fd) == -2 ? &lbl_831BBF60 : &lbl_8329F620[(fd) >> 5][(fd) & 31])
+
+char *fgets(char *string, int count, File_82F68370 *file)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned char *puVar4;
-  unsigned char *puVar5;
-  char *pcVar6;
-  char *pcStack_50;
-  
-  iVar3 = (int)param_2;
-  if ((((param_1 == (char *)0x0) && (iVar3 != 0)) || (iVar3 < 0)) ||
-     (param_3 == (unsigned int *)((int)param_3 + ((param_3 == (unsigned int *)0x0) - 1)))) {
-    puVar1 = (unsigned int *)fn_82F68240();
-    *puVar1 = 0x16;
-    fn_82F63BA0();
-  }
-  else if (iVar3 != 0) {
-    _lock_file(param_3);
-    pcStack_50 = param_1;
-    if ((param_3[3] & 0x40) == 0) {
-      uVar2 = fn_82F7C468(param_3);
-      if ((uVar2 == 0xffffffff) || (uVar2 == 0xfffffffe)) {
-        puVar4 = &lbl_831BBF60;
-      }
-      else {
-        puVar4 = (unsigned char *)((&lbl_8329F620)[(int)uVar2 >> 5] + (uVar2 & 0x1f) * 0x48);
-      }
-      puVar5 = &lbl_831BBF60;
-      if ((puVar4[0x28] & 0xfe) == 0) {
-        if ((uVar2 != 0xffffffff) && (uVar2 != 0xfffffffe)) {
-          puVar5 = (unsigned char *)((&lbl_8329F620)[(int)uVar2 >> 5] + (uVar2 & 0x1f) * 0x48);
-        }
-        if ((puVar5[0x28] & 1) == 0) goto LAB_82f684b0;
-      }
-      puVar1 = (unsigned int *)fn_82F68240();
-      *puVar1 = 0x16;
-      fn_82F63BA0();
-      pcStack_50 = (char *)0x0;
-    }
-LAB_82f684b0:
-    pcVar6 = param_1;
-    if (pcStack_50 != (char *)0x0) {
-      do {
-        param_2 = param_2 + -1;
-        if (param_2 == 0) break;
-        uVar2 = param_3[1];
-        param_3[1] = (int)((unsigned __int64)uVar2 - 1);
-        if ((__int64)((unsigned __int64)uVar2 - 1) < 0) {
-          uVar2 = fn_82F7BAF0(param_3);
-        }
-        else {
-          uVar2 = (unsigned int)*(unsigned char *)*param_3;
-          *param_3 = (unsigned char *)*param_3 + 1;
-        }
-        if (uVar2 == 0xffffffff) {
-          if (pcVar6 == param_1) {
-            pcStack_50 = (char *)0x0;
-            goto LAB_82f68534;
-          }
-          break;
-        }
-        *pcVar6 = (char)uVar2;
-        pcVar6 = pcVar6 + 1;
-      } while ((char)uVar2 != '\n');
-      *pcVar6 = '\0';
-    }
-LAB_82f68534:
-    fn_82F6856C();
-    return pcStack_50;
-  }
-  return (char *)0x0;
-}
+    char *pointer = string;
+    char *result = string;
+    File_82F68370 *stream;
+    int ch;
 
+    REQUIRE(string != 0 || count == 0);
+    REQUIRE(count >= 0);
+    REQUIRE(file != 0);
+    if (count == 0) {
+        return 0;
+    }
+    stream = file;
+    _lock_file(stream);
+    __try {
+        if ((stream->flags & 0x40) == 0) {
+            int fd = fn_82F7C468(stream);
+            if (HANDLE_INFO(fd)->textMode != 0 || HANDLE_INFO(fd)->unicode != 0) {
+                *_errno() = 22;
+                _invalid_parameter_noinfo();
+                result = 0;
+            }
+        }
+        if (result != 0) {
+            while (--count != 0) {
+                if (--stream->count >= 0) {
+                    ch = (unsigned char)*stream->cursor++;
+                } else {
+                    ch = fn_82F7BAF0(stream);
+                }
+                if (ch == -1) {
+                    if (pointer == string) {
+                        result = 0;
+                        goto done;
+                    }
+                    break;
+                }
+                if ((*pointer++ = (char)ch) == '\n') {
+                    break;
+                }
+            }
+            *pointer = 0;
+        }
+    done:;
+    } __finally {
+        fn_82F6AD40(stream);
+    }
+    return result;
+}

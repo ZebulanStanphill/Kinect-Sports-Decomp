@@ -1,56 +1,74 @@
-extern int fn_8240D930();
-extern int fn_82610EF0();
-extern int fn_8265CAA0();
-extern int fn_82E1D550();
-extern int fn_82E1DE08();
-extern int fn_82E1E4A0();
-extern int fn_82E1E590();
-extern int fn_82E1E5E0();
-extern int fn_82E1E680();
-extern int fn_82E1EC90();
-extern int fn_82E1EDA0();
-extern int fn_82E20380();
-extern unsigned int uStack_3f;
-extern unsigned int uStack_40;
+/* Vince telemetry log: writes the log's opening record. A Unicode log starts with its byte order mark; the
+   record carries the project and build from the settings, the machine name, the start time, the Vince
+   version, the game session id and the sequence number. */
 
+typedef struct Settings_82E1EE88 Settings_82E1EE88;
 
-void fn_82E1EE88(int param_1)
+typedef struct Config_82E1EE88 {
+    unsigned char pad00[0x8];
+    Settings_82E1EE88 *settings; /* 0x08 */
+} Config_82E1EE88;
 
+typedef struct Session_82E1EE88 {
+    unsigned char pad00[0x4];
+    int sequenceNumber; /* 0x04 */
+} Session_82E1EE88;
+
+typedef struct Log_82E1EE88 {
+    unsigned char pad00[0xd];
+    unsigned char unicode; /* 0x0d */
+    unsigned char pad0e[0x46];
+    Session_82E1EE88 *session; /* 0x54 */
+} Log_82E1EE88;
+
+extern const char lbl_82005EA4[]; /* "String" */
+extern const char lbl_8202F488[]; /* "int" */
+extern const char lbl_8214BA28[]; /* "SequenceNumber" */
+
+extern void fn_82E1EC90(Log_82E1EE88 *log, const void *data, unsigned int size);
+extern Config_82E1EE88 *fn_82E1D550(void);
+extern const char *fn_82E1DE08(Settings_82E1EE88 *settings, const char *key, const char *fallback);
+extern char *fn_82E20380(void);
+extern void fn_82E1E680(Log_82E1EE88 *log, const char *name);
+extern void fn_82E1E4A0(Log_82E1EE88 *log, const char *name, const char *type, const char *value);
+extern void fn_82E1E5E0(Log_82E1EE88 *log, const char *name, const char *type, unsigned long value);
+extern void fn_82E1E590(Log_82E1EE88 *log, const char *name, const char *type, int value);
+extern const char *fn_82610EF0(Session_82E1EE88 *session);
+extern unsigned long fn_8240D930(void);
+extern void fn_82E1EDA0(Log_82E1EE88 *log);
+extern void fn_8265CAA0(void *block);
+
+void fn_82E1EE88(Log_82E1EE88 *log)
 {
-  unsigned int uVar1;
-  int iVar5;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned char uStack_40;
-  unsigned char uStack_3f;
-  
-  if (*(char *)(param_1 + 0xd) != '\0') {
-    uStack_40 = 0xfe;
-    uStack_3f = 0xff;
-    fn_82E1EC90(param_1,&uStack_40,2);
-  }
-  iVar5 = fn_82E1D550();
-  uVar1 = *(unsigned int *)(iVar5 + 8);
-  uVar2 = fn_82E1DE08(uVar1,0xffffffff8214b90c,0xffffffff821a6774);
-  uVar3 = fn_82E1DE08(uVar1,0xffffffff8214b7bc,0xffffffff821a6774);
-  uVar4 = fn_82E20380();
-  fn_82E1E680(param_1,0xffffffff8214ba74);
-  fn_82E1E4A0(param_1,0xffffffff8214b90c,0xffffffff82005ea4,uVar2);
-  fn_82E1E4A0(param_1,0xffffffff8214b7bc,0xffffffff82005ea4,uVar3);
-  uVar2 = fn_82610EF0(*(unsigned int *)(param_1 + 0x54));
-  fn_82E1E4A0(param_1,0xffffffff82023c40,0xffffffff82005ea4,uVar2);
-  fn_82E1E4A0(param_1,0xffffffff8214ba68,0xffffffff82005ea4,uVar4);
-  fn_82E1E4A0(param_1,0xffffffff8214ba48,0xffffffff82005ea4,0xffffffff8214ba58);
-  fn_82E1D550();
-  uVar2 = fn_8240D930();
-  fn_82E1E5E0(param_1,0xffffffff8214ba38,0xffffffff8214b748,uVar2);
-  fn_82E1E590(param_1,0xffffffff8214ba28,0xffffffff8202f488,
-                (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x54) + 4) - 1);
-  fn_82E1EDA0(param_1);
-  if ((uVar4 & 0xffffffff) != 0) {
-    fn_8265CAA0(uVar4);
-  }
-  return;
-}
+    Settings_82E1EE88 *settings;
+    const char *project;
+    const char *build;
+    char *dateTime;
 
+    if (log->unicode) {
+        unsigned char byteOrderMark[2];
+        byteOrderMark[0] = 0xfe;
+        byteOrderMark[1] = 0xff;
+        fn_82E1EC90(log, byteOrderMark, 2);
+    }
+
+    settings = fn_82E1D550()->settings;
+    project = fn_82E1DE08(settings, "Project", "Unknown");
+    build = fn_82E1DE08(settings, "Build", "Unknown");
+    dateTime = fn_82E20380();
+
+    fn_82E1E680(log, "LogStart");
+    fn_82E1E4A0(log, "Project", lbl_82005EA4, project);
+    fn_82E1E4A0(log, "Build", lbl_82005EA4, build);
+    fn_82E1E4A0(log, "Machine", lbl_82005EA4, fn_82610EF0(log->session));
+    fn_82E1E4A0(log, "DateTime", lbl_82005EA4, dateTime);
+    fn_82E1E4A0(log, "VinceVersion", lbl_82005EA4, "02.03.08.0801");
+    fn_82E1D550();
+    fn_82E1E5E0(log, "GameSessionID", "DWORD", fn_8240D930());
+    fn_82E1E590(log, lbl_8214BA28, lbl_8202F488, log->session->sequenceNumber - 1);
+    fn_82E1EDA0(log);
+
+    if (dateTime) {
+        fn_8265CAA0(dateTime);
+    }
+}

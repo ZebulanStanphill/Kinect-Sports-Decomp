@@ -1,74 +1,85 @@
-#define true 1
-extern int free();
-extern int malloc();
-extern int fn_82F6ACF0();
-extern int fn_82F6AD80();
-extern int fn_82F71A70();
-extern int fn_82F71B90();
-extern int fn_82F71CD0();
-extern int fn_82F7BACC();
-extern unsigned int lbl_8329F734;
-extern unsigned int lbl_8329F738;
+// Finds a free stream slot (or allocates a new one with its own critical section), returns it
+// locked and reset, or 0 when none can be had.
 
+#include <stdlib.h>
 
-unsigned int * fn_82F7B940(void)
+typedef struct Stream_82F7B940 {
+    char *ptr;
+    int cnt;
+    char *base;
+    int flag;
+    int file;
+    int charbuf;
+    int bufsiz;
+    char *tmpfname;
+} Stream_82F7B940;
 
+typedef struct LockedStream_82F7B940 {
+    Stream_82F7B940 stream;
+    char lock[0x1c];
+} LockedStream_82F7B940;
+
+extern int lbl_8329F738;    /* stream table size */
+extern void **lbl_8329F734; /* stream table */
+
+extern void _lock(int locknum);
+extern void _unlock(int locknum);
+extern int fn_82F71B90(int locknum);
+extern int fn_82F71A70(void *cs, unsigned long spinCount);
+extern void RtlEnterCriticalSection(void *cs);
+extern void fn_82F6ACF0(int index, Stream_82F7B940 *stream);
+extern void fn_82F6AD80(int index, Stream_82F7B940 *stream);
+
+#define IN_USE(s) ((s)->flag & 0x83)
+
+Stream_82F7B940 *fn_82F7B940(void)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int *puStack_50;
-  
-  puStack_50 = (unsigned int *)0x0;
-  fn_82F71CD0(1);
-  iVar4 = 0;
-  do {
-    iVar3 = lbl_8329F734;
-    puVar2 = puStack_50;
-    if (lbl_8329F738 <= iVar4) {
-LAB_82f7ba88:
-      puStack_50 = puVar2;
-      if (puStack_50 != (unsigned int *)0x0) {
-        puStack_50[3] = puStack_50[3] & 0x8000;
-        puStack_50[1] = 0;
-        puStack_50[2] = 0;
-        *puStack_50 = 0;
-        puStack_50[7] = 0;
-        puStack_50[4] = 0xffffffff;
-      }
-      fn_82F7BACC();
-      return puStack_50;
-    }
-    iVar5 = iVar4 * 4;
-    if (*(int *)(iVar5 + lbl_8329F734) == 0) {
-      iVar4 = malloc(0x3c);
-      *(int *)(iVar5 + iVar3) = iVar4;
-      if (iVar4 != 0) {
-        iVar4 = fn_82F71A70((unsigned __int64)*(unsigned int *)(iVar5 + lbl_8329F734) + 0x20,4000);
-        if (iVar4 == 0) {
-          free(*(unsigned int *)(iVar5 + lbl_8329F734));
-          *(unsigned int *)(iVar5 + lbl_8329F734) = 0;
-        }
-        else {
-          RtlEnterCriticalSection((unsigned __int64)*(unsigned int *)(iVar5 + lbl_8329F734) + 0x20);
-          puVar2 = *(unsigned int **)(iVar5 + lbl_8329F734);
-          puVar2[3] = 0;
-        }
-      }
-      goto LAB_82f7ba88;
-    }
-    uVar1 = *(unsigned int *)(*(int *)(iVar5 + lbl_8329F734) + 0xc);
-    if (((uVar1 & 0x83) == 0) && ((uVar1 & 0x8000) == 0)) {
-      if ((2 < iVar4) && ((iVar4 < 0x14 && (iVar3 = fn_82F71B90(iVar4 + 0x10), iVar3 == 0))))
-      goto LAB_82f7ba88;
-      fn_82F6ACF0(iVar4,*(unsigned int *)(iVar5 + lbl_8329F734));
-      puVar2 = *(unsigned int **)(iVar5 + lbl_8329F734);
-      if (((*(unsigned int **)(iVar5 + lbl_8329F734))[3] & 0x83) == 0) goto LAB_82f7ba88;
-      fn_82F6AD80(iVar4);
-    }
-    iVar4 = iVar4 + 1;
-  } while( true );
-}
+    Stream_82F7B940 *retval = 0;
+    int i;
 
+    _lock(1);
+    __try {
+        for (i = 0; i < lbl_8329F738; i++) {
+            if (lbl_8329F734[i] != 0) {
+                if (!IN_USE((Stream_82F7B940 *)lbl_8329F734[i]) &&
+                    !(((Stream_82F7B940 *)lbl_8329F734[i])->flag & 0x8000)) {
+                    if (i > 2 && i < 20) {
+                        if (!fn_82F71B90(16 + i)) {
+                            break;
+                        }
+                    }
+                    fn_82F6ACF0(i, (Stream_82F7B940 *)lbl_8329F734[i]);
+                    if (IN_USE((Stream_82F7B940 *)lbl_8329F734[i])) {
+                        fn_82F6AD80(i, (Stream_82F7B940 *)lbl_8329F734[i]);
+                        continue;
+                    }
+                    retval = (Stream_82F7B940 *)lbl_8329F734[i];
+                    break;
+                }
+            } else {
+                if ((lbl_8329F734[i] = malloc(sizeof(LockedStream_82F7B940))) != 0) {
+                    if (!fn_82F71A70(((LockedStream_82F7B940 *)lbl_8329F734[i])->lock, 4000)) {
+                        free(lbl_8329F734[i]);
+                        lbl_8329F734[i] = 0;
+                        break;
+                    }
+                    RtlEnterCriticalSection(((LockedStream_82F7B940 *)lbl_8329F734[i])->lock);
+                    retval = (Stream_82F7B940 *)lbl_8329F734[i];
+                    retval->flag = 0;
+                }
+                break;
+            }
+        }
+        if (retval != 0) {
+            retval->flag &= 0x8000;
+            retval->cnt = 0;
+            retval->base = 0;
+            retval->ptr = 0;
+            retval->tmpfname = 0;
+            retval->file = -1;
+        }
+    } __finally {
+        _unlock(1);
+    }
+    return retval;
+}

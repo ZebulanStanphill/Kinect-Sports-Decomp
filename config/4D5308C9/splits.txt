@@ -26884,7 +26884,7 @@ auto_match/func_82407508.c:
 	.pdata      start:0x821E87C8 end:0x821E87D0
 	.text       start:0x82407508 end:0x82407688
 
-auto_match/func_82407688.c:
+auto_match/func_82407688.cpp:
 	.pdata      start:0x821E87D0 end:0x821E87D8
 	.text       start:0x82407688 end:0x8240773C
 
@@ -137422,7 +137422,7 @@ auto_match/func_82CE3460.c:
 auto_match/func_82CE3488.cpp:
 	.text       start:0x82CE3488 end:0x82CE34D8
 
-auto_match/func_82CE34D8.c:
+auto_match/func_82CE34D8.cpp:
 	.pdata      start:0x822155A8 end:0x822155B0
 	.text       start:0x82CE34D8 end:0x82CE35B0
 
@@ -151616,7 +151616,7 @@ auto_match/func_82DA50D8.c:
 	.pdata      start:0x82219868 end:0x82219870
 	.text       start:0x82DA50D8 end:0x82DA5130
 
-auto_match/func_82DA5130.c:
+auto_match/func_82DA5130.cpp:
 	.pdata      start:0x82219870 end:0x82219878
 	.text       start:0x82DA5130 end:0x82DA5308
 
@@ -152728,7 +152728,7 @@ auto_match/func_82DB6110.cpp:
 	.pdata      start:0x82219E90 end:0x82219E98
 	.text       start:0x82DB6110 end:0x82DB61C8
 
-Havok/Physics/Dynamics/World/Simulation/Continuous/hkpContinuousSimulation/func_82DB61C8.c:
+Havok/Physics/Dynamics/World/Simulation/Continuous/hkpContinuousSimulation/func_82DB61C8.cpp:
 	.pdata      start:0x82219E98 end:0x82219EA0
 	.text       start:0x82DB61C8 end:0x82DB6394
 
@@ -156118,7 +156118,7 @@ auto_match/func_82DFD358.c:
 	.pdata      start:0x8221B000 end:0x8221B008
 	.text       start:0x82DFD358 end:0x82DFD514
 
-auto_match/func_82DFD518.c:
+auto_match/func_82DFD518.cpp:
 	.pdata      start:0x8221B008 end:0x8221B010
 	.text       start:0x82DFD518 end:0x82DFD6CC
 
@@ -157717,7 +157717,7 @@ auto_match/func_82E0ADB8.cpp:
 	.pdata      start:0x8221B738 end:0x8221B740
 	.text       start:0x82E0ADB8 end:0x82E0B0D0
 
-auto_match/func_82E0B0D0.c:
+auto_match/func_82E0B0D0.cpp:
 	.pdata      start:0x8221B740 end:0x8221B748
 	.text       start:0x82E0B0D0 end:0x82E0B220
 
@@ -174541,7 +174541,7 @@ auto_match/func_82F802D8.cpp:
 	.pdata      start:0x82221F90 end:0x82221F98
 	.text       start:0x82F802D8 end:0x82F8035C
 
-auto_match/func_82F80368.c:
+auto_match/func_82F80368.cpp:
 	.pdata      start:0x82221F98 end:0x82221FB0
 	.text       start:0x82F80368 end:0x82F80548
 
@@ -174576,7 +174576,7 @@ auto_match/func_82F80D88.c:
 	.pdata      start:0x82221FF8 end:0x82222000
 	.text       start:0x82F80D88 end:0x82F81038
 
-auto_match/func_82F81040.c:
+auto_match/func_82F81040.cpp:
 	.pdata      start:0x82222000 end:0x82222010
 	.text       start:0x82F81040 end:0x82F81254
 
@@ -192869,7 +192869,7 @@ auto_match/func_8308AAA8.c:
 auto_match/func_8308ACE0.c:
 	.text       start:0x8308ACE0 end:0x8308AD7C
 
-auto_match/func_8308AD80.c:
+auto_match/func_8308AD80.cpp:
 	.pdata      start:0x82228A00 end:0x82228A08
 	.text       start:0x8308AD80 end:0x8308AEB4
 
@@ -193674,7 +193674,7 @@ auto_match/func_830A21A8.c:
 auto_match/func_830A21E8.c:
 	.text       start:0x830A21E8 end:0x830A2224
 
-auto_match/func_830A2228.c:
+auto_match/func_830A2228.cpp:
 	.pdata      start:0x82228EB8 end:0x82228EC0
 	.text       start:0x830A2228 end:0x830A2398
 
