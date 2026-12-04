@@ -1,58 +1,53 @@
-__int64 fn_82A3CD78(int param_1,unsigned int param_2,int param_3,unsigned int param_4)
+typedef struct Encoder_82A3CD78 {
+    char pad0[0x24];
+    unsigned int *distances;
+    unsigned char *lengths;
+    unsigned char *isMatch;
+    char pad30[0x454 - 0x30];
+    unsigned char slotOf[0x28e8 - 0x454];
+    unsigned short literalFreq[256];
+    unsigned short mainFreq[0x3c00 / 2 - 0x2ae8 / 2];
+    unsigned short lengthFreq[256];
+} Encoder_82A3CD78;
 
+int fn_82A3CD78(Encoder_82A3CD78 *e, unsigned int start, int match, unsigned int end)
 {
-  __int64 lVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  
-  lVar1 = 0;
-  if (param_4 <= param_2) {
-    return lVar1;
-  }
-  iVar2 = param_4 - param_2;
-  param_3 = param_3 << 2;
-  do {
-    if ((1 << (param_2 & 7) & (unsigned int)*(unsigned char *)((param_2 >> 3) + *(int *)(param_1 + 0x2c))) == 0) {
-      lVar1 = lVar1 + 1;
-      iVar4 = (*(unsigned char *)(*(int *)(param_1 + 0x28) + param_2) + 0x1474) * 2;
-      *(short *)(iVar4 + param_1) = *(short *)(iVar4 + param_1) + 1;
-    }
-    else {
-      uVar3 = *(unsigned int *)(*(int *)(param_1 + 0x24) + param_3);
-      if (*(unsigned char *)(*(int *)(param_1 + 0x28) + param_2) < 7) {
-        if (uVar3 < 0x400) {
-          uVar3 = (unsigned int)*(unsigned char *)(uVar3 + param_1 + 0x454);
-        }
-        else if (uVar3 < 0x80000) {
-          uVar3 = *(unsigned char *)((uVar3 >> 9) + param_1 + 0x454) + 0x12;
-        }
-        else {
-          uVar3 = (uVar3 >> 0x11 & 0xff) + 0x22;
-        }
-        iVar4 = (unsigned int)*(unsigned char *)(*(int *)(param_1 + 0x28) + param_2) + uVar3 * 8 + 0x1574;
-      }
-      else {
-        if (uVar3 < 0x400) {
-          uVar3 = (unsigned int)*(unsigned char *)(*(int *)(*(int *)(param_1 + 0x24) + param_3) + param_1 + 0x454);
-        }
-        else if (uVar3 < 0x80000) {
-          uVar3 = *(unsigned char *)((uVar3 >> 9) + param_1 + 0x454) + 0x12;
-        }
-        else {
-          uVar3 = (uVar3 >> 0x11 & 0xff) + 0x22;
-        }
-        iVar4 = uVar3 * 0x10 + param_1;
-        *(short *)(iVar4 + 0x2af6) = *(short *)(iVar4 + 0x2af6) + 1;
-        iVar4 = *(unsigned char *)(*(int *)(param_1 + 0x28) + param_2) + 0x1e00;
-      }
-      param_3 = param_3 + 4;
-      *(short *)(iVar4 * 2 + param_1) = *(short *)(iVar4 * 2 + param_1) + 1;
-      lVar1 = (unsigned __int64)*(unsigned char *)(*(int *)(param_1 + 0x28) + param_2) + lVar1 + 2;
-    }
-    param_2 = param_2 + 1;
-    iVar2 = iVar2 + -1;
-  } while (iVar2 != 0);
-  return lVar1;
-}
+    int count = 0;
+    unsigned int slot;
+    unsigned int pos;
 
+    for (pos = start; pos < end; pos++) {
+        if ((e->isMatch[pos >> 3] & (1 << (pos & 7))) == 0) {
+            unsigned char len = e->lengths[pos];
+            count++;
+            e->literalFreq[len]++;
+        } else {
+            unsigned int dist;
+            if (e->lengths[pos] < 7) {
+                dist = e->distances[match];
+                if (dist < 0x400) {
+                    slot = e->slotOf[e->distances[match]];
+                } else if (dist < 0x80000) {
+                    slot = e->slotOf[dist >> 9] + 0x12;
+                } else {
+                    slot = ((dist >> 17) & 0xff) + 0x22;
+                }
+                e->mainFreq[slot * 8 + e->lengths[pos]]++;
+            } else {
+                dist = e->distances[match];
+                if (dist < 0x400) {
+                    slot = e->slotOf[e->distances[match]];
+                } else if (dist < 0x80000) {
+                    slot = e->slotOf[dist >> 9] + 0x12;
+                } else {
+                    slot = ((dist >> 17) & 0xff) + 0x22;
+                }
+                e->mainFreq[slot * 8 + 7]++;
+                e->lengthFreq[e->lengths[pos]]++;
+            }
+            match++;
+            count = e->lengths[pos] + count + 2;
+        }
+    }
+    return count;
+}

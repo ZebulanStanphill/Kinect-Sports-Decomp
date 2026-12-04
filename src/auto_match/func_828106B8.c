@@ -1,61 +1,47 @@
-extern unsigned int lbl_821AAD20;
+typedef struct Vec3_828106B8 {
+    float x, y, z;
+} Vec3_828106B8;
 
-
-void fn_828106B8(float *param_1,float *param_2,float *param_3)
-
+void fn_828106B8(const Vec3_828106B8 *v, Vec3_828106B8 *perp, Vec3_828106B8 *cross)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  
-  fVar4 = lbl_821AAD20;
-  fVar1 = *param_1;
-  if (fVar1 < lbl_821AAD20) {
-    fVar1 = -fVar1;
-  }
-  fVar2 = param_1[1];
-  fVar5 = fVar2;
-  if (fVar2 < lbl_821AAD20) {
-    fVar5 = -fVar2;
-  }
-  fVar3 = param_1[2];
-  fVar6 = fVar3;
-  if (fVar3 < lbl_821AAD20) {
-    fVar6 = -fVar3;
-  }
-  if ((fVar5 < fVar1) || (fVar6 < fVar1)) {
-    if ((fVar1 < fVar5) || (fVar6 < fVar5)) {
-      *param_2 = fVar2;
-      param_2[1] = -*param_1;
-      param_2[2] = fVar4;
-      goto LAB_82810764;
-    }
-    param_2[1] = lbl_821AAD20;
-    *param_2 = -fVar3;
-    fVar1 = *param_1;
-  }
-  else {
-    *param_2 = lbl_821AAD20;
-    param_2[1] = param_1[2];
-    fVar1 = -param_1[1];
-  }
-  param_2[2] = fVar1;
-LAB_82810764:
-  if (param_3 != (float *)0x0) {
-    fVar1 = param_2[2];
-    fVar4 = *param_1;
-    fVar2 = param_1[2];
-    fVar5 = param_2[1];
-    fVar3 = *param_2;
-    fVar6 = param_1[1];
-    param_3[1] = fVar3 * fVar2 - fVar1 * fVar4;
-    *param_3 = fVar6 * fVar1 - fVar5 * fVar2;
-    param_3[2] = fVar5 * fVar4 - fVar6 * fVar3;
-    return;
-  }
-  return;
-}
+    float ax = v->x < 0.0f ? -v->x : v->x;
+    float y;
+    float z;
+    float ay;
+    float az;
 
+    y = v->y;
+    if (y >= 0.0f) {
+        ay = y;
+    } else {
+        ay = -y;
+    }
+    z = v->z;
+    if (z >= 0.0f) {
+        az = z;
+    } else {
+        az = -z;
+    }
+
+    if (ax <= ay && ax <= az) {
+        perp->x = 0.0f;
+        perp->y = v->z;
+        perp->z = -v->y;
+    } else if (ay <= ax && ay <= az) {
+        perp->y = 0.0f;
+        perp->x = -z;
+        perp->z = v->x;
+    } else {
+        perp->x = y;
+        perp->y = -v->x;
+        perp->z = 0.0f;
+    }
+    if (cross != 0) {
+        float cx = v->y * perp->z - v->z * perp->y;
+        float cy = v->z * perp->x - v->x * perp->z;
+        float cz = v->x * perp->y - v->y * perp->x;
+        cross->x = cx;
+        cross->y = cy;
+        cross->z = cz;
+    }
+}

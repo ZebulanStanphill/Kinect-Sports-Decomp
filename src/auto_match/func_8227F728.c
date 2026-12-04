@@ -1,22 +1,30 @@
-extern float fRam831d115c;
+typedef struct Vec2_8227F728 {
+    float x;
+    float y;
+} Vec2_8227F728;
 
+typedef struct Obj_8227F728 {
+    char pad[0x1c];
+    Vec2_8227F728 first;
+    Vec2_8227F728 second;
+} Obj_8227F728;
 
-unsigned __int64 fn_8227F728(int param_1,float *param_2,float *param_3)
+extern float lbl_831D1158[];
 
+static __forceinline int NearlyEqual(const Vec2_8227F728 *u, const Vec2_8227F728 *v)
 {
-  float fVar1;
-  float fVar2;
-  
-  fVar1 = *(float *)(param_1 + 0x1c) - *param_2;
-  fVar2 = -fRam831d115c;
-  if (((((fVar2 <= fVar1) && (fVar1 <= fRam831d115c)) &&
-       (fVar1 = *(float *)(param_1 + 0x20) - param_2[1], fVar2 <= fVar1)) &&
-      ((fVar1 <= fRam831d115c && (fVar1 = *(float *)(param_1 + 0x24) - *param_3, fVar2 <= fVar1))))
-     && ((fVar1 <= fRam831d115c &&
-         ((fVar1 = *(float *)(param_1 + 0x28) - param_3[1], fVar2 <= fVar1 &&
-          (fVar1 <= fRam831d115c)))))) {
+    float d = u->x - v->x;
+    if (d < -lbl_831D1158[1] || d > lbl_831D1158[1])
+        return 0;
+    d = u->y - v->y;
+    if (d < -lbl_831D1158[1] || d > lbl_831D1158[1])
+        return 0;
     return 1;
-  }
-  return 0;
 }
 
+int fn_8227F728(Obj_8227F728 *self, Vec2_8227F728 *first, Vec2_8227F728 *second)
+{
+    if (NearlyEqual(&self->first, first) && NearlyEqual(&self->second, second))
+        return 1;
+    return 0;
+}

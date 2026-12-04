@@ -1,19 +1,19 @@
-extern int fn_82A302E8();
+typedef struct {
+    char pad0[0x38];
+    char sub[0x1c];
+    unsigned int next;
+} Ctx_82A30690;
 
+extern int fn_82A302E8(Ctx_82A30690 *ctx, void *sub, unsigned int size, int flags, int *b, int *c, int *d);
 
-void fn_82A30690(int param_1,unsigned __int64 param_2,int *param_3,unsigned __int64 param_4,int *param_5,
-                  unsigned __int64 param_6)
-
+int fn_82A30690(Ctx_82A30690 *ctx, unsigned int size, int *out, int *b, int *c, int *d)
 {
-  int iVar1;
-  
-  iVar1 = fn_82A302E8(param_1,param_1 + 0x38,param_2,0,param_4,param_5,param_6);
-  if (-1 < iVar1) {
-    *param_3 = ((unsigned int)param_2 & 0xfff) + *param_5;
-    if ((param_2 & 0xffffffff) == (unsigned __int64)*(unsigned int *)(param_1 + 0x54)) {
-      *(unsigned int *)(param_1 + 0x54) = *(unsigned int *)(param_1 + 0x54) + 0x1000;
+    int hr = fn_82A302E8(ctx, ctx->sub, size, 0, b, c, d);
+    if (hr >= 0) {
+        *out = (size & 0xfff) + *c;
+        if (size == ctx->next) {
+            ctx->next += 0x1000;
+        }
     }
-  }
-  return;
+    return hr;
 }
-

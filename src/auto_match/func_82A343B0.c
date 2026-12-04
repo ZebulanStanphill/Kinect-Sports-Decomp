@@ -1,27 +1,50 @@
-extern unsigned int *__imp__KeDebugMonitorData;
-extern unsigned int *__imp__XboxHardwareInfo;
-extern unsigned int *auStack_20;
-extern int fn_82F691F0();
+typedef struct DebugProcs_82A343B0 {
+    char pad0[0x34];
+    void *procs[6];
+} DebugProcs_82A343B0;
 
+extern unsigned int *__imp_KeDebugMonitorData;
+extern unsigned int *__imp_XboxHardwareInfo;
+extern int XexGetModuleHandle(const char *name, void **module);
+extern int XexGetProcedureAddress(void *module, unsigned int ordinal, void *address);
+extern void *memset(void *dst, int value, unsigned int size);
 
-__int64 fn_82A343B0(__int64 param_1)
-
+static __forceinline int IsDevKit(void)
 {
-  __int64 lVar1;
-  unsigned int auStack_20 [2];
-  
-  auStack_20[0] = 0;
-  if ((((((*__imp__KeDebugMonitorData != 0) && ((*__imp__XboxHardwareInfo & 0x10) != 0)) &&
-        (lVar1 = XexGetModuleHandle(0xffffffff820893b8,auStack_20), -1 < lVar1)) &&
-       ((lVar1 = XexGetProcedureAddress(auStack_20[0],0x9b,param_1 + 0x34), -1 < lVar1 &&
-        (lVar1 = XexGetProcedureAddress(auStack_20[0],0x9c,param_1 + 0x38), -1 < lVar1)))) &&
-      ((lVar1 = XexGetProcedureAddress(auStack_20[0],0x9d,param_1 + 0x3c), -1 < lVar1 &&
-       ((lVar1 = XexGetProcedureAddress(auStack_20[0],0x9e,param_1 + 0x40), -1 < lVar1 &&
-        (lVar1 = XexGetProcedureAddress(auStack_20[0],0x9f,param_1 + 0x44), -1 < lVar1)))))) &&
-     (lVar1 = XexGetProcedureAddress(auStack_20[0],0xa0,param_1 + 0x48), -1 < lVar1)) {
-    return lVar1;
-  }
-                    /* WARNING: Subroutine does not return */
-  fn_82F691F0(param_1 + 0x34,0,0x18);
+    return *__imp_KeDebugMonitorData != 0 && (*__imp_XboxHardwareInfo & 0x10) != 0;
 }
 
+int fn_82A343B0(DebugProcs_82A343B0 *p)
+{
+    void *module = 0;
+    int hr;
+
+    if (!IsDevKit()) {
+        hr = 0xC0000225;
+        goto fail;
+    }
+    hr = XexGetModuleHandle("xbdm.xex", &module);
+    if (hr < 0)
+        goto fail;
+    hr = XexGetProcedureAddress(module, 155, &p->procs[0]);
+    if (hr < 0)
+        goto fail;
+    hr = XexGetProcedureAddress(module, 156, &p->procs[1]);
+    if (hr < 0)
+        goto fail;
+    hr = XexGetProcedureAddress(module, 157, &p->procs[2]);
+    if (hr < 0)
+        goto fail;
+    hr = XexGetProcedureAddress(module, 158, &p->procs[3]);
+    if (hr < 0)
+        goto fail;
+    hr = XexGetProcedureAddress(module, 159, &p->procs[4]);
+    if (hr < 0)
+        goto fail;
+    hr = XexGetProcedureAddress(module, 160, &p->procs[5]);
+    if (hr >= 0)
+        return hr;
+fail:
+    memset(p->procs, 0, sizeof(p->procs));
+    return hr;
+}

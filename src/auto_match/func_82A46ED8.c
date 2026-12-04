@@ -1,75 +1,104 @@
-extern int fn_82A44520();
-extern unsigned int lbl_82089874;
-extern unsigned int lbl_820898A0;
-extern unsigned int lbl_82089910;
+typedef struct Link_82A46ED8 {
+    struct Link_82A46ED8 *prev;
+    struct Link_82A46ED8 *next;
+} Link_82A46ED8;
 
+typedef struct Node_82A46ED8 {
+    int a;
+    Link_82A46ED8 link;
+    int d;
+} Node_82A46ED8;
 
-unsigned int * fn_82A46ED8(unsigned int *param_1)
+typedef struct Pool_82A46ED8 {
+    Link_82A46ED8 *head;    /* 0x00 */
+    Node_82A46ED8 *cur;     /* 0x04 */
+    Node_82A46ED8 sentinel; /* 0x08 */
+    int x18;
+    int x1c;
+    int x20;
+    int count; /* 0x24 */
+} Pool_82A46ED8;
 
+typedef struct Obj_82A46ED8 {
+    void *vt0; /* 0x000 */
+    void *vt4; /* 0x004 */
+    char pad8[0x8c - 0x8];
+    void *vt8c; /* 0x08c */
+    char pad90[0x1d4 - 0x90];
+    int x1d4;
+    int x1d8;
+    int x1dc;
+    int x1e0;
+    int x1e4;
+    int x1e8;
+    int pad1ec;
+    __int64 x1f0;
+    int x1f8;
+    Pool_82A46ED8 pool1; /* 0x1fc */
+    Pool_82A46ED8 pool2; /* 0x224 */
+    int x24c;
+    int x250;
+    int x254;
+    int x258;
+    int x25c;
+    int x260;
+    int x264;
+    int x268;
+    int x26c;
+    Pool_82A46ED8 pool3; /* 0x270 */
+    Pool_82A46ED8 pool4; /* 0x298 */
+} Obj_82A46ED8;
+
+extern void fn_82A44520(Obj_82A46ED8 *self);
+extern char lbl_82089874[];
+extern char lbl_820898A0[];
+extern char lbl_82089910[];
+
+static __forceinline void Pool_Push_82A46ED8(Pool_82A46ED8 *l)
 {
-  int iVar1;
-  
-  fn_82A44520();
-  *param_1 = &lbl_82089910;
-  param_1[0x75] = 0;
-  param_1[1] = &lbl_820898A0;
-  param_1[0x23] = &lbl_82089874;
-  param_1[0x76] = 0;
-  param_1[0x77] = 0;
-  param_1[0x78] = 0;
-  param_1[0x79] = 0;
-  param_1[0x7a] = 0;
-  *(unsigned __int64 *)(param_1 + 0x7c) = 0;
-  param_1[0x7e] = 0;
-  param_1[0x80] = param_1 + 0x81;
-  param_1[0x7f] = 0;
-  param_1[0x85] = 0;
-  param_1[0x86] = 0;
-  param_1[0x87] = 0;
-  param_1[0x88] = 1;
-  param_1[0x81] = 0;
-  iVar1 = param_1[0x80];
-  *(unsigned int *)(iVar1 + 8) = param_1[0x7f];
-  param_1[0x7f] = iVar1 + 4;
-  param_1[0x8a] = param_1 + 0x8b;
-  param_1[0x89] = 0;
-  param_1[0x8f] = 0;
-  param_1[0x90] = 0;
-  param_1[0x91] = 0;
-  param_1[0x92] = 1;
-  param_1[0x8b] = 0;
-  iVar1 = param_1[0x8a];
-  *(unsigned int *)(iVar1 + 8) = param_1[0x89];
-  param_1[0x89] = iVar1 + 4;
-  param_1[0x93] = 0;
-  param_1[0x94] = 0;
-  param_1[0x95] = 0;
-  param_1[0x96] = 0;
-  param_1[0x97] = 0;
-  param_1[0x99] = 1;
-  param_1[0x98] = 0;
-  param_1[0x9a] = 0;
-  param_1[0x9b] = 0;
-  param_1[0x9c] = 0;
-  param_1[0x9d] = param_1 + 0x9e;
-  param_1[0xa2] = 0;
-  param_1[0xa3] = 0;
-  param_1[0xa4] = 0;
-  param_1[0xa5] = 1;
-  param_1[0x9e] = 0;
-  iVar1 = param_1[0x9d];
-  *(unsigned int *)(iVar1 + 8) = param_1[0x9c];
-  param_1[0x9c] = iVar1 + 4;
-  param_1[0xa6] = 0;
-  param_1[0xa7] = param_1 + 0xa8;
-  param_1[0xac] = 0;
-  param_1[0xad] = 0;
-  param_1[0xae] = 0;
-  param_1[0xaf] = 1;
-  param_1[0xa8] = 0;
-  iVar1 = param_1[0xa7];
-  *(unsigned int *)(iVar1 + 8) = param_1[0xa6];
-  param_1[0xa6] = iVar1 + 4;
-  return param_1;
+    Link_82A46ED8 *link = &l->cur->link;
+    link->next = l->head;
+    l->head = link;
 }
 
+static __forceinline void Pool_Init_82A46ED8(Pool_82A46ED8 *l)
+{
+    l->head = 0;
+    l->x18 = 0;
+    l->x1c = 0;
+    l->x20 = 0;
+    l->cur = &l->sentinel;
+    l->count = 1;
+    l->cur->a = 0;
+    Pool_Push_82A46ED8(l);
+}
+
+Obj_82A46ED8 *fn_82A46ED8(Obj_82A46ED8 *p)
+{
+    fn_82A44520(p);
+    p->vt0 = lbl_82089910;
+    p->vt4 = lbl_820898A0;
+    p->vt8c = lbl_82089874;
+    p->x1d4 = 0;
+    p->x1d8 = 0;
+    p->x1dc = 0;
+    p->x1e0 = 0;
+    p->x1e4 = 0;
+    p->x1e8 = 0;
+    p->x1f0 = 0;
+    p->x1f8 = 0;
+    Pool_Init_82A46ED8(&p->pool1);
+    Pool_Init_82A46ED8(&p->pool2);
+    p->x24c = 0;
+    p->x250 = 0;
+    p->x254 = 0;
+    p->x258 = 0;
+    p->x25c = 0;
+    p->x264 = 1;
+    p->x260 = 0;
+    p->x268 = 0;
+    p->x26c = 0;
+    Pool_Init_82A46ED8(&p->pool3);
+    Pool_Init_82A46ED8(&p->pool4);
+    return p;
+}

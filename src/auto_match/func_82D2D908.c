@@ -1,46 +1,61 @@
-extern int fn_82D2BFD0();
+/* The default triangulator's triangle list: allocates a triangle (from the first pool, or from a new pool
+ * when there is none with free items), copies the given triangle into it and links it in front of the list.
+ * The triangle's flag word is three bit-fields, copied one by one. */
+typedef struct Triangle_82D2D908 {
+    struct Triangle_82D2D908 *next;
+    struct Triangle_82D2D908 *prev;
+    void *vertices[3];
+    unsigned int links[3];
+    unsigned short sets : 3;
+    unsigned short marker : 1;
+    unsigned short data : 12;
+    unsigned short extra;
+} Triangle_82D2D908;
 
+typedef struct Pool_82D2D908 {
+    Triangle_82D2D908 items[32];
+    Triangle_82D2D908 *free;
+    int used;
+} Pool_82D2D908;
 
-unsigned int * fn_82D2D908(unsigned int *param_1,int param_2)
+typedef struct TriangleList_82D2D908 {
+    Pool_82D2D908 **pools;
+    int numPools;
+    int poolCapacity;
+    Triangle_82D2D908 *used;
+    int numUsed;
+} TriangleList_82D2D908;
 
+extern Pool_82D2D908 *fn_82D2BFD0(TriangleList_82D2D908 *list);
+
+Triangle_82D2D908 *fn_82D2D908(TriangleList_82D2D908 *list, Triangle_82D2D908 *src)
 {
-  unsigned short uVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned short uVar4;
-  unsigned short uVar5;
-  int iVar6;
-  
-  if (param_1[1] != 0) {
-    iVar6 = *(int *)*param_1;
-    if (*(int *)(iVar6 + 0x480) != 0) goto LAB_82d2d94c;
-  }
-  iVar6 = fn_82D2BFD0(param_1);
-LAB_82d2d94c:
-  puVar2 = *(unsigned int **)(iVar6 + 0x480);
-  uVar3 = *puVar2;
-  *(int *)(iVar6 + 0x484) = *(int *)(iVar6 + 0x484) + 1;
-  *(unsigned int *)(iVar6 + 0x480) = uVar3;
-  puVar2[2] = *(unsigned int *)(param_2 + 8);
-  puVar2[3] = *(unsigned int *)(param_2 + 0xc);
-  puVar2[4] = *(unsigned int *)(param_2 + 0x10);
-  puVar2[5] = *(unsigned int *)(param_2 + 0x14);
-  puVar2[6] = *(unsigned int *)(param_2 + 0x18);
-  puVar2[7] = *(unsigned int *)(param_2 + 0x1c);
-  uVar1 = *(unsigned short *)(puVar2 + 8);
-  uVar4 = *(unsigned short *)(param_2 + 0x20) & 0xe000;
-  *(unsigned short *)(puVar2 + 8) = uVar1 & 0x1fff | uVar4;
-  uVar5 = *(unsigned short *)(param_2 + 0x20) & 0x1000;
-  *(unsigned short *)(puVar2 + 8) = uVar5 | uVar1 & 0xfff | uVar4;
-  *(unsigned short *)(puVar2 + 8) = uVar5 | uVar4 | *(unsigned short *)(param_2 + 0x20) & 0xfff;
-  *(unsigned short *)((int)puVar2 + 0x22) = *(unsigned short *)(param_2 + 0x22);
-  puVar2[1] = 0;
-  *puVar2 = param_1[3];
-  if (param_1[3] != 0) {
-    *(unsigned int **)(param_1[3] + 4) = puVar2;
-  }
-  param_1[3] = puVar2;
-  param_1[4] = param_1[4] + 1;
-  return puVar2;
-}
+    Pool_82D2D908 *pool;
+    Triangle_82D2D908 *t;
+    Triangle_82D2D908 *next;
+    int i;
 
+    if (list->numPools == 0 || (pool = *list->pools)->free == 0) {
+        pool = fn_82D2BFD0(list);
+    }
+    t = pool->free;
+    next = t->next;
+    pool->used++;
+    pool->free = next;
+    for (i = 0; i < 3; i++)
+        t->vertices[i] = src->vertices[i];
+    for (i = 0; i < 3; i++)
+        t->links[i] = src->links[i];
+    t->sets = src->sets;
+    t->marker = src->marker;
+    t->data = src->data;
+    t->extra = src->extra;
+    t->prev = 0;
+    t->next = list->used;
+    if (list->used != 0) {
+        list->used->prev = t;
+    }
+    list->used = t;
+    list->numUsed++;
+    return t;
+}

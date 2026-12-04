@@ -1,30 +1,43 @@
-extern int fn_82A374A0();
+typedef struct Slot_82A37560 {
+    int f0;
+    int f4;
+    unsigned char *buffer;
+    int fc;
+    int status;
+    int f14;
+    int f18;
+    int f1c;
+    int f20;
+    void *event;
+} Slot_82A37560;
 
+typedef struct Obj_82A37560 {
+    int f0;
+    Slot_82A37560 slots[2];
+    int f54;
+    int ownsBuffers;
+} Obj_82A37560;
 
-__int64 fn_82A37560(unsigned int *param_1,unsigned int param_2,int param_3,unsigned __int64 param_4,
-                      int param_5)
+extern void fn_82A374A0(Obj_82A37560 *o);
+extern int NtCreateEvent(void **event, void *attributes, int type, int state);
 
+int fn_82A37560(Obj_82A37560 *o, int value, void *buffers, int size, int stride)
 {
-  __int64 lVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  
-  uVar2 = 0;
-  puVar3 = param_1 + 1;
-  do {
-    puVar3[2] = param_3;
-    *puVar3 = 0;
-    lVar1 = NtCreateEvent(puVar3 + 9,0,1,0);
-    if (lVar1 < 0) {
-      fn_82A374A0(param_1);
-      return lVar1;
-    }
-    uVar2 = uVar2 + 1;
-    param_3 = param_3 + param_5;
-    puVar3 = puVar3 + 10;
-  } while (uVar2 < 2);
-  *param_1 = param_2;
-  param_1[0x15] = 0;
-  return 0;
-}
+    unsigned char *buffer = (unsigned char *)buffers;
+    unsigned int i;
+    int status;
 
+    for (i = 0; i < 2; i++) {
+        o->slots[i].buffer = buffer;
+        o->slots[i].f0 = 0;
+        status = NtCreateEvent(&o->slots[i].event, 0, 1, 0);
+        if (status < 0) {
+            fn_82A374A0(o);
+            return status;
+        }
+        buffer += stride;
+    }
+    o->f0 = value;
+    o->f54 = 0;
+    return 0;
+}

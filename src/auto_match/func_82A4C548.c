@@ -1,90 +1,102 @@
-extern int fn_82A1DDC0();
-extern int memcpy();
-extern int memset();
-extern unsigned int iStack_3c;
-extern unsigned int iStack_40;
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_44;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef union Bits_82A4C548 {
+    float f;
+    unsigned int u;
+} Bits_82A4C548;
 
+typedef struct Packet_82A4C548 {
+    float *data;
+    unsigned int frames;
+    unsigned int blocks;
+} Packet_82A4C548;
 
-void fn_82A4C548(int param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned __int64 param_4,
-                  unsigned int *param_5)
+typedef struct Convert_82A4C548 {
+    float *src;
+    float *dst;
+    float *ratio;
+    int x0c;
+    int format;
+    unsigned int count;
+    unsigned int channelsIn;
+    unsigned int channelsOut;
+    int x20;
+    int x24;
+} Convert_82A4C548;
 
+typedef struct Stream_82A4C548 {
+    float *src;            /* 0x28 */
+    float *dst;            /* 0x2c */
+    float *history;        /* 0x30 */
+    unsigned int level;    /* 0x34 */
+    unsigned int ratio;    /* 0x38 */
+    int format;            /* 0x3c */
+    unsigned int count;    /* 0x40 */
+    unsigned int total;    /* 0x44 */
+    unsigned int channels; /* 0x48 */
+    int x4c;               /* 0x4c */
+} Stream_82A4C548;
+
+typedef struct Obj_82A4C548 {
+    char pad0[0x28];
+    Stream_82A4C548 stream;                     /* 0x28 */
+    void (*resample)(Stream_82A4C548 *stream);  /* 0x50 */
+    void (*convert)(Convert_82A4C548 *convert); /* 0x54 */
+    int x58;
+    float x5c;
+    float x60;
+} Obj_82A4C548;
+
+extern void fn_82A1DDC0(void *dst, void *src, unsigned int size);
+void *memcpy(void *dst, const void *src, unsigned int n);
+void *memset(void *dst, int c, unsigned int n);
+
+void fn_82A4C548(Obj_82A4C548 *p, int unused, Packet_82A4C548 *in, int unused2, Packet_82A4C548 *out)
 {
-  unsigned int uVar1;
-  float fVar2;
-  unsigned int *puVar3;
-  double dVar4;
-  float afStack_60 [4];
-  struct { unsigned int first; unsigned int second; } stack_pair_50;
+    unsigned int count = p->stream.count;
 
-  float *pfStack_48;
-  unsigned int uStack_44;
-  int iStack_40;
-  int iStack_3c;
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  unsigned int uStack_30;
-  unsigned int uStack_2c;
-  
-  if (param_3[1] != 0) {
-    puVar3 = (unsigned int *)(param_1 + 0x28);
-    afStack_60[0] = *(float *)(param_1 + 0x38);
-    *(unsigned int *)(param_1 + 0x28) = *param_3;
-    fVar2 = lbl_82002AE0;
-    uVar1 = *param_5;
-    dVar4 = (double)lbl_82002AE0;
-    *(unsigned int *)(param_1 + 0x2c) = uVar1;
-    if ((double)afStack_60[0] == dVar4) {
-      if (*(int *)(param_1 + 0x3c) == 7) {
-        fn_82A1DDC0(uVar1,*puVar3,*(int *)(param_1 + 0x40) << 2);
-      }
-      else {
-        uStack_38 = *(unsigned int *)(param_1 + 0x48);
-        stack_pair_50.first = *puVar3;
-        pfStack_48 = afStack_60;
-        afStack_60[0] = fVar2;
-        uStack_44 = 0;
-        uStack_30 = 0;
-        uStack_2c = 1;
-        stack_pair_50.second = uVar1;
-        iStack_40 = *(int *)(param_1 + 0x3c);
-        iStack_3c = *(int *)(param_1 + 0x40);
-        uStack_34 = uStack_38;
-        (**(int (***)())(param_1 + 0x54))(&stack_pair_50.first);
-      }
-      if ((unsigned __int64)*(unsigned int *)(param_1 + 0x44) != 0) {
-        memcpy(*(unsigned int *)(param_1 + 0x30),
-                     ((unsigned __int64)*(unsigned int *)(param_1 + 0x44) - (unsigned __int64)*(unsigned int *)(param_1 + 0x48) &
-                     0x3fffffff) * 4 + (unsigned __int64)*(unsigned int *)(param_1 + 0x2c),
-                     *(unsigned int *)(param_1 + 0x48) << 2);
-        memcpy(((unsigned __int64)*(unsigned int *)(param_1 + 0x48) & 0x3fffffff) * 4 +
-                     (unsigned __int64)*(unsigned int *)(param_1 + 0x30),
-                     ((unsigned __int64)*(unsigned int *)(param_1 + 0x44) - (unsigned __int64)*(unsigned int *)(param_1 + 0x48) &
-                     0x3fffffff) * 4 + (unsigned __int64)*(unsigned int *)(param_1 + 0x2c));
-      }
+    if (in->frames >= 1) {
+        float *dst;
+        Bits_82A4C548 ratio;
+        p->stream.src = in->data;
+        dst = out->data;
+        p->stream.dst = dst;
+        ratio.u = p->stream.ratio;
+        if (ratio.f == 1.0f) {
+            if (p->stream.format != 7) {
+                Convert_82A4C548 c;
+                float one;
+                c.src = p->stream.src;
+                c.dst = dst;
+                one = 1.0f;
+                c.ratio = &one;
+                c.x0c = 0;
+                c.format = p->stream.format;
+                c.count = count;
+                c.channelsIn = p->stream.channels;
+                c.channelsOut = p->stream.channels;
+                c.x20 = 0;
+                c.x24 = 1;
+                p->convert(&c);
+            } else {
+                fn_82A1DDC0(dst, p->stream.src, count * 4);
+            }
+            if (p->stream.total != 0) {
+                memcpy(p->stream.history, p->stream.dst + (p->stream.total - p->stream.channels),
+                       p->stream.channels * 4);
+                memcpy(p->stream.history + p->stream.channels,
+                       p->stream.dst + (p->stream.total - p->stream.channels), p->stream.channels * 4);
+            }
+        } else {
+            p->resample(&p->stream);
+            if (p->x5c == 1.0f && p->x60 == 1.0f) {
+                Bits_82A4C548 zero;
+                p->stream.x4c = 0;
+                zero.f = 0.0f;
+                p->stream.level = zero.u;
+            }
+        }
+    } else {
+        memset(p->stream.history, 0, p->stream.channels * 12);
     }
-    else {
-      (**(int (***)())(param_1 + 0x50))(puVar3);
-      if (((double)*(float *)(param_1 + 0x5c) == dVar4) &&
-         ((double)*(float *)(param_1 + 0x60) == dVar4)) {
-        *(unsigned int *)(param_1 + 0x4c) = 0;
-        *(unsigned int *)(param_1 + 0x34) = lbl_821AAD20;
-      }
-    }
-    trapWord(6,(unsigned __int64)*(unsigned int *)(param_1 + 0x48),0);
-    param_5[2] = *(unsigned int *)(param_1 + 0x44) / *(unsigned int *)(param_1 + 0x48);
-    param_5[1] = param_3[1];
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  memset(*(unsigned int *)(param_1 + 0x30),0,(unsigned __int64)*(unsigned int *)(param_1 + 0x48) * 0xc);
+    out->blocks = p->stream.total / p->stream.channels;
+    out->frames = in->frames;
 }
-

@@ -1,48 +1,50 @@
-extern int fn_82A3D4D8();
-extern int fn_82A3D618();
+typedef struct Child_82A3D700 {
+    short left;
+    short right;
+} Child_82A3D700;
 
+typedef struct Huffman_82A3D700 {
+    char pad0[0x994];
+    unsigned short *sortPtr; /* 0x994 */
+    char pad998[0x99c - 0x998];
+    short heap[0x3c6 * 2 - 0x4ce];             /* 0x99c */
+    Child_82A3D700 tree[(0x2518 - 0xf18) / 4]; /* 0xf18 */
+    int numSymbols;                            /* 0x2518 */
+    short heapLength;                          /* 0x251c */
+} Huffman_82A3D700;
 
-void fn_82A3D700(int param_1,short param_2,int param_3,unsigned int param_4)
+extern void fn_82A3D618(Huffman_82A3D700 *s, short k);
+extern void fn_82A3D4D8(Huffman_82A3D700 *s, short root);
 
+void fn_82A3D700(Huffman_82A3D700 *s, short avail, unsigned short *freq, unsigned short *sorted)
 {
-  short sVar1;
-  unsigned short uVar2;
-  int iVar3;
-  short sVar4;
-  short sVar5;
-  unsigned __int64 uVar6;
-  
-  for (sVar4 = *(short *)(param_1 + 0x251c) >> 1; 0 < sVar4; sVar4 = sVar4 + -1) {
-    param_1 = fn_82A3D618();
-  }
-  *(unsigned int *)(param_1 + 0x994) = param_4;
-  do {
-    sVar5 = param_2;
-    sVar4 = *(short *)(param_1 + 0x99e);
-    if ((int)sVar4 < *(int *)(param_1 + 0x2518)) {
-      **(short **)(param_1 + 0x994) = sVar4;
-      *(int *)(param_1 + 0x994) = *(int *)(param_1 + 0x994) + 2;
-    }
-    uVar2 = *(unsigned short *)((*(short *)(param_1 + 0x251c) + 0x4ce) * 2 + param_1);
-    *(short *)(param_1 + 0x251c) = *(short *)(param_1 + 0x251c) + -1;
-    *(unsigned short *)(param_1 + 0x99e) = uVar2;
-    iVar3 = fn_82A3D618(param_1,1);
-    sVar1 = *(short *)(iVar3 + 0x99e);
-    if ((int)sVar1 < *(int *)(iVar3 + 0x2518)) {
-      **(short **)(iVar3 + 0x994) = sVar1;
-      *(int *)(iVar3 + 0x994) = *(int *)(iVar3 + 0x994) + 2;
-    }
-    uVar6 = (unsigned __int64)sVar5;
-    *(short *)((int)((uVar6 & 0xffffffff) << 1) + param_3) =
-         *(short *)(sVar1 * 2 + param_3) + *(short *)(sVar4 * 2 + param_3);
-    *(short *)(iVar3 + 0x99e) = sVar5;
-    param_1 = fn_82A3D618(iVar3,1);
-    *(short *)((int)((uVar6 + 0x3c6 & 0xffffffff) << 2) + param_1) = sVar4;
-    *(short *)((int)((uVar6 & 0xffffffff) << 2) + param_1 + 0xf1a) = sVar1;
-    param_2 = sVar5 + 1;
-  } while (1 < *(short *)(param_1 + 0x251c));
-  *(unsigned int *)(param_1 + 0x994) = param_4;
-  fn_82A3D4D8(param_1,sVar5);
-  return;
-}
+    short i;
+    short a;
+    short b;
+    short node;
 
+    for (i = s->heapLength >> 1; i >= 1; i--) {
+        fn_82A3D618(s, i);
+    }
+    s->sortPtr = sorted;
+    do {
+        a = s->heap[1];
+        if (a < s->numSymbols) {
+            *s->sortPtr++ = a;
+        }
+        s->heap[1] = s->heap[s->heapLength--];
+        fn_82A3D618(s, 1);
+        b = s->heap[1];
+        if (b < s->numSymbols) {
+            *s->sortPtr++ = b;
+        }
+        node = avail++;
+        freq[node] = freq[b] + freq[a];
+        s->heap[1] = node;
+        fn_82A3D618(s, 1);
+        s->tree[node].left = a;
+        s->tree[node].right = b;
+    } while (s->heapLength > 1);
+    s->sortPtr = sorted;
+    fn_82A3D4D8(s, node);
+}

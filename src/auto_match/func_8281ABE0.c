@@ -1,29 +1,49 @@
-extern int fn_8281BA78();
-extern int fn_828233A8();
-extern unsigned int iStack_30;
+typedef struct Entry_8281ABE0 {
+    char pad0[0x24];
+    unsigned int f24;
+    unsigned int len;
+    char pad2c[0x10];
+    unsigned int id;
+} Entry_8281ABE0;
 
+typedef struct Obj_8281ABE0 {
+    char pad0[0xc];
+    unsigned int flags;
+    char pad10[0x68];
+    unsigned int offset;
+    char pad7c[0xc];
+    char sub[4];
+} Obj_8281ABE0;
 
-unsigned __int64 fn_8281ABE0(int param_1,unsigned __int64 param_2)
+extern void fn_828192C8(void);
+extern void fn_828233A8(void *sub, Entry_8281ABE0 **out, void *fn, unsigned int key);
+extern void fn_8281BA78(Obj_8281ABE0 *obj, unsigned int pos, unsigned int len, int arg);
 
+int fn_8281ABE0(Obj_8281ABE0 *obj, unsigned int key)
 {
-  unsigned __int64 uVar1;
-  int iStack_30;
-  int aiStack_2c;
-  
-  fn_828233A8(param_1 + 0x88,&iStack_30,0xffffffff828192c8,param_2);
-  if (iStack_30 != 0) {
-    fn_828233A8(param_1 + 0x88,&aiStack_2c,0xffffffff828192c8,param_2);
-    uVar1 = (unsigned __int64)*(unsigned int *)(aiStack_2c + 0x28);
-    if (((uVar1 != 0) && (*(int *)(aiStack_2c + 0x24) != 0)) &&
-       ((param_2 & 0xffffffff) == (unsigned __int64)*(unsigned int *)(aiStack_2c + 0x3c))) {
-      if ((*(unsigned int *)(param_1 + 0xc) & 4) != 0) {
-        param_2 = *(unsigned int *)(param_1 + 0x78) + param_2;
-        uVar1 = uVar1 + ((unsigned __int64)*(unsigned int *)(param_1 + 0x78) & 0x7fffffff) * -2;
-      }
-      fn_8281BA78(param_1,param_2,uVar1,0);
-      return 1;
-    }
-  }
-  return 0;
-}
+    void *sub = obj->sub;
+    Entry_8281ABE0 *first;
+    Entry_8281ABE0 *e;
+    unsigned int len;
+    unsigned int pos;
+    int invalid;
 
+    fn_828233A8(sub, &first, (void *)fn_828192C8, key);
+    if (first == 0) {
+        return 0;
+    }
+    fn_828233A8(sub, &e, (void *)fn_828192C8, key);
+    len = e->len;
+    invalid = len == 0 || e->f24 == 0 || key != e->id;
+    if (invalid) {
+        return 0;
+    }
+    pos = key;
+    if ((obj->flags & 4) != 0) {
+        unsigned int off = obj->offset;
+        pos = off + key;
+        len = len - off * 2;
+    }
+    fn_8281BA78(obj, pos, len, 0);
+    return 1;
+}

@@ -1,20 +1,25 @@
-void fn_82A33C50(unsigned int *param_1)
+typedef void (*Completion_82A33C50)(unsigned int error, unsigned int count, void *context);
 
+typedef struct Request_82A33C50 {
+    int status;
+    Completion_82A33C50 routine;
+} Request_82A33C50;
+
+extern unsigned int RtlNtStatusToDosError(int status);
+
+void fn_82A33C50(Request_82A33C50 *req)
 {
-  int (**pcVar1)();
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  
-  uVar3 = *param_1;
-  pcVar1 = (int (**)())param_1[1];
-  if ((uVar3 & 0x80000000) == 0) {
-    uVar2 = 0;
-  }
-  else {
-    uVar2 = RtlNtStatusToDosError(uVar3);
-    uVar3 = 0;
-  }
-  (*pcVar1)(uVar2,uVar3,param_1);
-  return;
-}
+    int status = req->status;
+    Completion_82A33C50 routine = req->routine;
+    unsigned int error;
+    unsigned int count;
 
+    if (status & 0x80000000) {
+        error = RtlNtStatusToDosError(status);
+        count = 0;
+    } else {
+        error = 0;
+        count = status;
+    }
+    routine(error, count, req);
+}

@@ -1,54 +1,36 @@
-extern unsigned int lbl_8208949C;
+typedef struct State_82A3BF58 {
+    unsigned char pad0[0x868];
+    unsigned int slots; /* 0x868 */
+    unsigned char pad86c[0x2530 - 0x86c];
+    unsigned char mainLen[0x2bd]; /* 0x2530 */
+    unsigned char lenLen[0xf9];   /* 0x27ed */
+    unsigned char pad28e6[2];
+    unsigned short mainFreq[0x993]; /* 0x28e8 */
+    unsigned short lenFreq[0xf9];   /* 0x3c0e */
+} State_82A3BF58;
 
+extern unsigned char lbl_8208949C[];
 
-unsigned __int64 fn_82A3BF58(int param_1)
-
+unsigned int fn_82A3BF58(State_82A3BF58 *s)
 {
-  unsigned char *pbVar1;
-  unsigned int uVar2;
-  unsigned short *puVar3;
-  __int64 lVar4;
-  int iVar5;
-  __int64 lVar6;
-  
-  lVar4 = 0x4b0;
-  iVar5 = 0;
-  puVar3 = (unsigned short *)(param_1 + 0x28e6);
-  lVar6 = 0x100;
-  do {
-    pbVar1 = (unsigned char *)(param_1 + 0x2530 + iVar5);
-    iVar5 = iVar5 + 1;
-    puVar3 = puVar3 + 1;
-    lVar4 = (__int64)(int)(unsigned int)*pbVar1 * (__int64)(int)(unsigned int)*puVar3 + lVar4;
-    lVar6 = lVar6 + -1;
-  } while (lVar6 != 0);
-  if (*(unsigned int *)(param_1 + 0x868) != 0) {
-    uVar2 = 0;
-    do {
-      iVar5 = (uVar2 + 0x20) * 8;
-      lVar6 = 8;
-      puVar3 = (unsigned short *)((iVar5 + 0x1473) * 2 + param_1);
-      do {
-        pbVar1 = (unsigned char *)(param_1 + 0x2530 + iVar5);
-        iVar5 = iVar5 + 1;
-        puVar3 = puVar3 + 1;
-        lVar4 = (__int64)(int)((unsigned int)*pbVar1 + (unsigned int)(unsigned char)(&lbl_8208949C)[uVar2]) *
-                (__int64)(int)(unsigned int)*puVar3 + lVar4;
-        lVar6 = lVar6 + -1;
-      } while (lVar6 != 0);
-      uVar2 = uVar2 + 1 & 0xff;
-    } while (uVar2 < *(unsigned int *)(param_1 + 0x868));
-  }
-  iVar5 = 0;
-  puVar3 = (unsigned short *)(param_1 + 0x3c0c);
-  lVar6 = 0xf9;
-  do {
-    pbVar1 = (unsigned char *)(param_1 + 0x27ed + iVar5);
-    iVar5 = iVar5 + 1;
-    puVar3 = puVar3 + 1;
-    lVar4 = (__int64)(int)(unsigned int)*pbVar1 * (__int64)(int)(unsigned int)*puVar3 + lVar4;
-    lVar6 = lVar6 + -1;
-  } while (lVar6 != 0);
-  return (lVar4 + 7U & 0xffffffff) >> 3;
-}
+    unsigned int total = 0x4b0;
+    unsigned char slot;
+    int i;
 
+    for (i = 0; i < 0x100; i++) {
+        total += s->mainLen[i] * s->mainFreq[i];
+    }
+    for (slot = 0; slot < s->slots; slot++) {
+        unsigned int extra = lbl_8208949C[slot];
+        int j = (slot + 0x20) * 8;
+        int n;
+        for (n = 0; n < 8; n++) {
+            total += (s->mainLen[j] + extra) * s->mainFreq[j];
+            j++;
+        }
+    }
+    for (i = 0; i < 0xf9; i++) {
+        total += s->lenLen[i] * s->lenFreq[i];
+    }
+    return (total + 7) >> 3;
+}

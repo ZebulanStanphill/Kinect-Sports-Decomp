@@ -1,39 +1,30 @@
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005344;
+typedef struct Quat_8281DA78 {
+    float x, y, z, w;
+} Quat_8281DA78;
 
-
-void fn_8281DA78(float *param_1,float *param_2)
-
+void fn_8281DA78(float *m, const Quat_8281DA78 *q)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  
-  fVar9 = lbl_82002AE0;
-  fVar1 = param_2[1];
-  fVar2 = *param_2;
-  fVar3 = param_2[2];
-  fVar4 = param_2[3];
-  fVar7 = lbl_82005344 / (fVar4 * fVar4 + fVar3 * fVar3 + fVar2 * fVar2 + fVar1 * fVar1);
-  fVar8 = fVar3 * fVar7;
-  fVar5 = fVar1 * fVar7;
-  fVar6 = fVar2 * fVar2 * fVar7;
-  fVar7 = fVar4 * fVar2 * fVar7;
-  param_1[3] = fVar2 * fVar5 - fVar4 * fVar8;
-  param_1[1] = fVar2 * fVar5 + fVar4 * fVar8;
-  param_1[6] = fVar2 * fVar8 + fVar4 * fVar5;
-  param_1[7] = fVar1 * fVar8 - fVar7;
-  param_1[2] = fVar2 * fVar8 - fVar4 * fVar5;
-  *param_1 = fVar9 - (fVar3 * fVar8 + fVar1 * fVar5);
-  param_1[4] = fVar9 - (fVar3 * fVar8 + fVar6);
-  param_1[5] = fVar1 * fVar8 + fVar7;
-  param_1[8] = fVar9 - (fVar1 * fVar5 + fVar6);
-  return;
-}
+    float s = 2.0f / (q->x * q->x + q->y * q->y + q->z * q->z + q->w * q->w);
+    float xs = q->x * s;
+    float ys = q->y * s;
+    float zs = q->z * s;
+    float xx = q->x * xs;
+    float yy = q->y * ys;
+    float zz = q->z * zs;
+    float wx = q->w * xs;
+    float wy = q->w * ys;
+    float wz = q->w * zs;
+    float xy = q->x * ys;
+    float xz = q->x * zs;
+    float yz = q->y * zs;
 
+    m[6] = xz + wy;
+    m[3] = xy - wz;
+    m[1] = xy + wz;
+    m[7] = yz - wx;
+    m[2] = xz - wy;
+    m[0] = 1.0f - (zz + yy);
+    m[4] = 1.0f - (zz + xx);
+    m[5] = yz + wx;
+    m[8] = 1.0f - (yy + xx);
+}

@@ -1,14 +1,25 @@
-extern unsigned int iStack00000014;
+unsigned long __cdecl _exception_code(void);
+#define GetExceptionCode _exception_code
 
+typedef struct _RTL_CRITICAL_SECTION {
+    int words[7];
+} RTL_CRITICAL_SECTION;
 
-unsigned __int64 fn_82A40070(int param_1)
+void RtlInitializeCriticalSection(RTL_CRITICAL_SECTION *cs);
 
+typedef struct Lock_82A40070 {
+    int f0;
+    RTL_CRITICAL_SECTION cs; /* 0x04 */
+    int initialized;         /* 0x20 */
+} Lock_82A40070;
+
+long fn_82A40070(Lock_82A40070 *self)
 {
-  int iStack00000014;
-  
-  iStack00000014 = param_1;
-  RtlInitializeCriticalSection(param_1 + 4);
-  *(unsigned int *)(param_1 + 0x20) = 1;
-  return 0;
+    __try {
+        RtlInitializeCriticalSection(&self->cs);
+    } __except (GetExceptionCode() == 0xC0000017L) {
+        return (long)0x8007000EL;
+    }
+    self->initialized = 1;
+    return 0;
 }
-

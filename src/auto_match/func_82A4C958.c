@@ -1,28 +1,28 @@
-extern int fn_82A4F4E0();
-extern int fn_82F691F0();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_820143E0;
-extern unsigned int lbl_821AAD20;
+typedef struct Obj_82A4C958 {
+    char pad0[0x28];
+    int f28[2];
+    void *f30;
+    char pad34[0x50 - 0x34];
+    int f50;
+    int f54;
+    float f58;
+    float f5c;
+    float f60;
+} Obj_82A4C958;
 
+extern void fn_82A4F4E0(void *p);
+void *memset(void *dst, int c, unsigned int n);
 
-void fn_82A4C958(int param_1)
-
+void fn_82A4C958(Obj_82A4C958 *p)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  
-  uVar2 = lbl_820143E0;
-  uVar1 = lbl_82002AE0;
-  *(unsigned int *)(param_1 + 0x58) = lbl_821AAD20;
-  *(unsigned int *)(param_1 + 0x50) = 0;
-  *(unsigned int *)(param_1 + 0x5c) = uVar2;
-  *(unsigned int *)(param_1 + 0x54) = 0;
-  *(unsigned int *)(param_1 + 0x60) = uVar1;
-  if (*(int *)(param_1 + 0x30) != 0) {
-    fn_82A4F4E0();
-    *(unsigned int *)(param_1 + 0x30) = 0;
-  }
-                    /* WARNING: Subroutine does not return */
-  fn_82F691F0(param_1 + 0x28,0,0x28);
+    p->f58 = 0.0f;
+    p->f50 = 0;
+    p->f5c = 0.0009765625f;
+    p->f54 = 0;
+    p->f60 = 1.0f;
+    if (p->f30 != 0) {
+        fn_82A4F4E0(p->f30);
+        p->f30 = 0;
+    }
+    memset(&p->f28, 0, 0x28);
 }
-

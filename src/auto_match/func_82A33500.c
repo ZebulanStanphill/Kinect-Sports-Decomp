@@ -1,81 +1,71 @@
-#define CONCAT24(h,l) ((unsigned __int64)((((unsigned short)(h)) << 32) | ((unsigned int)(l))))
-#define CONCAT26(h,l) ((unsigned __int64)((((unsigned short)(h)) << 48) | ((unsigned __int64)(l))))
-#define _uStack_58 ((*(unsigned __int64*)&uStack_58))
-extern unsigned int *auStack_48;
-extern unsigned int *auStack_60;
-extern unsigned int iStack_54;
-extern unsigned int lbl_8315D3D0;
-extern unsigned int uStack_38;
-extern unsigned int uStack_40;
-extern unsigned int uStack_4e;
-extern unsigned int uStack_50;
-extern unsigned int uStack_56;
-extern unsigned int uStack_58;
+typedef struct STRING_82A33500 {
+    unsigned short Length;
+    unsigned short MaximumLength;
+    char *Buffer;
+} STRING_82A33500;
 
+typedef struct OBJATTR_82A33500 {
+    void *RootDirectory;
+    STRING_82A33500 *ObjectName;
+    unsigned int Attributes;
+} OBJATTR_82A33500;
 
-unsigned __int64 fn_82A33500(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,
-                       unsigned int *param_4)
+typedef struct IOSB_82A33500 {
+    int Status;
+    unsigned int Information;
+} IOSB_82A33500;
 
+typedef struct FileApi_82A33500 {
+    void *f[6];
+    int (*QueryDirectory)(void *h, void *ev, void *apc, void *ctx, IOSB_82A33500 *iosb, void *info,
+                          unsigned int len, STRING_82A33500 *mask, int restart);
+} FileApi_82A33500;
+
+extern FileApi_82A33500 *lbl_8315D3D0;
+
+extern int NtOpenFile(void **h, unsigned int access, OBJATTR_82A33500 *oa, IOSB_82A33500 *iosb,
+                      unsigned int share, unsigned int options);
+extern int NtClose(void *h);
+
+int fn_82A33500(OBJATTR_82A33500 *p, void *info, unsigned int length, void **out)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int auStack_60 [2];
-  unsigned short uStack_58;
-  unsigned short uStack_56;
-  int iStack_54;
-  unsigned short uStack_50;
-  unsigned short uStack_4e;
-  char *pcStack_4c;
-  unsigned int auStack_48;
-  unsigned int uStack_40;
-  unsigned short *puStack_3c;
-  unsigned int uStack_38;
-  
-  uStack_40 = *param_1;
-  uStack_38 = param_1[2];
-  puStack_3c = &uStack_58;
-  auStack_60[0] = 0;
-  uStack_58 = (unsigned short)((unsigned __int64)*(unsigned __int64 *)param_1[1] >> 0x30);
-  uVar2 = (unsigned int)uStack_58;
-  iStack_54 = (int)*(unsigned __int64 *)param_1[1];
-  uVar3 = uVar2;
-  if (uVar2 != 0) {
-    do {
-      if (*(char *)(iStack_54 + -1 + uVar3) == '\\') break;
-      uVar3 = uVar3 - 1;
-    } while (uVar3 != 0);
-  }
-  uStack_4e = (unsigned short)(uVar2 - uVar3);
-  uVar2 = uVar2 - uVar3 & 0xffff;
-  pcStack_4c = (char *)(iStack_54 + uVar3);
-  _uStack_58 = CONCAT26((short)uVar3,CONCAT24((short)uVar3,iStack_54));
-  if (((uVar3 & 0xffff) == 0) || (uVar2 == 0)) {
-    uVar1 = 0xffffffffc000000d;
-  }
-  else {
-    uStack_50 = uStack_4e;
-    if (((uVar2 == 3) && (*pcStack_4c == '*')) && (pcStack_4c[1] == '.')) {
-      uStack_50 = -(unsigned short)(pcStack_4c[2] != '*') & uStack_4e;
-    }
-    uVar1 = NtOpenFile(auStack_60,0x100001,&uStack_40,&auStack_48,3,0x4021);
-    if (-1 < (int)uVar1) {
-      uVar1 = (**(int (***)())(lbl_8315D3D0 + 0x18))
-                        (auStack_60[0],0,0,0,&auStack_48,param_2,param_3,&uStack_50);
-      if ((__int64)uVar1 < 0) {
-        NtClose(auStack_60[0]);
-      }
-      else {
-        if (param_4 == (unsigned int *)0x0) {
-          NtClose(auStack_60[0]);
-        }
-        else {
-          *param_4 = auStack_60[0];
-        }
-        uVar1 = (unsigned __int64)auStack_48;
-      }
-    }
-  }
-  return uVar1;
-}
+    void *h;
+    STRING_82A33500 dir;
+    STRING_82A33500 mask;
+    IOSB_82A33500 iosb;
+    OBJATTR_82A33500 oa;
+    unsigned int len;
+    unsigned int i;
+    int status;
 
+    h = 0;
+    dir = *p->ObjectName;
+    oa.RootDirectory = p->RootDirectory;
+    oa.ObjectName = &dir;
+    oa.Attributes = p->Attributes;
+    len = dir.Length;
+    for (i = len; i != 0; i--) {
+        if (dir.Buffer[i - 1] == '\\')
+            break;
+    }
+    dir.MaximumLength = dir.Length = (unsigned short)i;
+    mask.MaximumLength = mask.Length = (unsigned short)(len - i);
+    mask.Buffer = dir.Buffer + i;
+    if (dir.Length == 0 || mask.Length == 0)
+        return (int)0xC000000D;
+    if (mask.Length == 3 && mask.Buffer[0] == '*' && mask.Buffer[1] == '.' && mask.Buffer[2] == '*')
+        mask.Length = 0;
+    status = NtOpenFile(&h, 0x100001, &oa, &iosb, 3, 0x4021);
+    if (status < 0)
+        return status;
+    status = lbl_8315D3D0->QueryDirectory(h, 0, 0, 0, &iosb, info, length, &mask, 0);
+    if (status < 0) {
+        NtClose(h);
+        return status;
+    }
+    if (out != 0)
+        *out = h;
+    else
+        NtClose(h);
+    return iosb.Status;
+}

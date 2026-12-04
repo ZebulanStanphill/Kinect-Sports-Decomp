@@ -1,30 +1,48 @@
-extern int fn_82A46670();
+typedef struct Stream_82A46E30 {
+    unsigned int owner;
+    unsigned char *data;
+    unsigned int remaining;
+    unsigned int chunk;
+    unsigned int flag;
+} Stream_82A46E30;
 
+typedef struct Block_82A46E30 {
+    unsigned char *data;
+    unsigned int size;
+    unsigned int one;
+    unsigned int last;
+    unsigned int x10;
+    unsigned int x14;
+    unsigned __int64 x18;
+    unsigned int x20;
+    unsigned int x24;
+} Block_82A46E30;
 
-unsigned __int64 fn_82A46E30(unsigned int *param_1,unsigned int *param_2)
+extern void fn_82A46670(unsigned int owner);
 
+int fn_82A46E30(Stream_82A46E30 *s, Block_82A46E30 *out)
 {
-  *param_2 = param_1[1];
-  if (param_1[1] == 0) {
-    param_2[1] = 0;
-    param_2[3] = 1;
-  }
-  else if ((unsigned int)param_1[3] < (unsigned int)param_1[2]) {
-    param_2[1] = param_1[3];
-    param_1[1] = param_1[1] + param_1[3];
-    param_1[2] = param_1[2] - param_1[3];
-    param_2[3] = 0;
-  }
-  else {
-    param_2[1] = param_1[2];
-    param_2[3] = param_1[4];
-    fn_82A46670(*param_1);
-  }
-  param_2[2] = 1;
-  param_2[4] = 0;
-  *(unsigned __int64 *)(param_2 + 6) = 0;
-  param_2[8] = 0;
-  param_2[9] = 0;
-  return 0;
+    Stream_82A46E30 *self = s;
+    out->data = self->data;
+    if (self->data != 0) {
+        if (self->remaining > self->chunk) {
+            out->size = self->chunk;
+            self->data += self->chunk;
+            self->remaining -= self->chunk;
+            out->last = 0;
+        } else {
+            out->size = self->remaining;
+            out->last = self->flag;
+            fn_82A46670(self->owner);
+        }
+    } else {
+        out->size = 0;
+        out->last = 1;
+    }
+    out->one = 1;
+    out->x10 = 0;
+    out->x18 = 0;
+    out->x20 = 0;
+    out->x24 = 0;
+    return 0;
 }
-
