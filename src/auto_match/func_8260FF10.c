@@ -1,161 +1,142 @@
-typedef unsigned char bool;
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int *auStack_20;
-extern unsigned int *auStack_30;
-extern unsigned int *auStack_40;
-extern int fn_82552F88();
-extern unsigned int ltcg_pool_0_0f;
-extern V16 loadVectorLeftIndexed128();
+#include "xdk/vectorintrinsics.h"
 
+typedef union Color_8260FF10 {
+    __vector4 v;
 
-void fn_8260FF10(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5)
+    struct {
+        float r;
+        float g;
+        float b;
+        float a;
+    } c;
+} Color_8260FF10;
 
+typedef struct Light_8260FF10 {
+    int type;           /* 0x00 */
+    float direction[3]; /* 0x04 */
+    float params[4];    /* 0x10 */
+    __vector4 color;    /* 0x20 */
+    __vector4 ambient;  /* 0x30 */
+    __vector4 specular; /* 0x40 */
+    float position[3];  /* 0x50 */
+    char pad5c[4];
+} Light_8260FF10;
+
+typedef struct Lighting_8260FF10 {
+    char pad0[0xb0];
+    Light_8260FF10 lights[2]; /* 0xb0 */
+    char pad170[0x60];
+    float fadeIn;  /* 0x1d0 */
+    float time;    /* 0x1d4 */
+    float fadeOut; /* 0x1d8 */
+    int fadingIn;  /* 0x1dc */
+} Lighting_8260FF10;
+
+typedef struct Scene_8260FF10 {
+    char pad0[0x1a8];
+    Lighting_8260FF10 *lighting; /* 0x1a8 */
+} Scene_8260FF10;
+
+typedef struct Self_8260FF10 {
+    char pad0[0x60];
+    Scene_8260FF10 **scene; /* 0x60 */
+} Self_8260FF10;
+
+typedef struct Msg_8260FF10 {
+    char pad0[0x10];
+    int type;              /* 0x10 */
+    float position[3];     /* 0x14 */
+    float direction[3];    /* 0x20 */
+    unsigned int color;    /* 0x2c */
+    float fadeIn;          /* 0x30 */
+    float fadeOut;         /* 0x34 */
+    float params[4];       /* 0x38 */
+    unsigned int ambient;  /* 0x48 */
+    unsigned int specular; /* 0x4c */
+    float specularScale;   /* 0x50 */
+} Msg_8260FF10;
+
+extern void fn_82552F88(unsigned int packed, Color_8260FF10 *out);
+
+static __forceinline __vector4 ReplicatePtr(const float *p)
 {
-  float fVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  int iVar8;
-  unsigned int *puVar9;
-  float *pfVar10;
-  unsigned int *puVar11;
-  float fVar12;
-  int in_r0;
-  int iVar13;
-  bool bVar14;
-  float in_register_00010000;
-  float in_ACC;
-  float in_register_00010008;
-  float in_vr0;
-  float fVar15;
-  unsigned int uVar16;
-  float fVar17;
-  unsigned int uVar18;
-  unsigned int uVar19;
-  float fVar20;
-  unsigned int uVar21;
-  unsigned int uVar22;
-  float fVar23;
-  unsigned int uVar24;
-  unsigned int uVar25;
-  unsigned int uVar26;
-  unsigned int uVar27;
-  unsigned int uVar28;
-  unsigned int uVar29;
-  unsigned char auStack_40 [16];
-  unsigned char auStack_30 [16];
-  unsigned char auStack_20 [32];
-  
-  if ((param_5 == 0) || (param_5 == 3)) {
-    iVar13 = *(int *)(**(int **)(param_1 + 0x60) + 0x1a8);
-    fn_82552F88(*(unsigned int *)((int)param_3 + 0x2c),auStack_40);
-    fn_82552F88(*(unsigned int *)((int)param_3 + 0x48),auStack_20);
-    fn_82552F88(*(unsigned int *)((int)param_3 + 0x4c),auStack_30);
-    fVar12 = ltcg_pool_0_0f;
-    iVar8 = (int)param_3;
-    loadVectorLeftIndexed128(param_3,0x50);
-    puVar9 = (unsigned int *)((unsigned int)(auStack_20 + in_r0) & 0xfffffff0);
-    uVar26 = *puVar9;
-    uVar27 = puVar9[1];
-    uVar28 = puVar9[2];
-    uVar29 = puVar9[3];
-    pfVar10 = (float *)((unsigned int)(auStack_30 + in_r0) & 0xfffffff0);
-    fVar15 = *pfVar10;
-    fVar17 = pfVar10[1];
-    fVar20 = pfVar10[2];
-    fVar23 = pfVar10[3];
-    if (ltcg_pool_0_0f < *(float *)(iVar8 + 0x30)) {
-      fVar1 = *(float *)(iVar8 + 0x34);
-      uVar7 = *(unsigned int *)(iVar8 + 0x10);
-      uVar18 = *(unsigned int *)(iVar8 + 0x44);
-      bVar14 = fVar1 <= ltcg_pool_0_0f;
-      uVar21 = *(unsigned int *)(iVar8 + 0x40);
-      uVar24 = *(unsigned int *)(iVar8 + 0x3c);
-      uVar2 = *(unsigned int *)(iVar8 + 0x38);
-      uVar3 = *(unsigned int *)(iVar8 + 0x20);
-      uVar4 = *(unsigned int *)(iVar8 + 0x28);
-      uVar5 = *(unsigned int *)(iVar8 + 0x24);
-      uVar6 = *(unsigned int *)(iVar8 + 0x18);
-      uVar16 = *(unsigned int *)(iVar8 + 0x14);
-      uVar19 = *(unsigned int *)(iVar8 + 0x1c);
-      *(float *)(iVar13 + 0x1d0) = *(float *)(iVar8 + 0x30);
-      *(float *)(iVar13 + 0x1d8) = fVar1;
-      *(float *)(iVar13 + 0x1d4) = fVar12;
-      *(unsigned int *)(iVar13 + 0x168) = uVar19;
-      *(unsigned int *)(iVar13 + 0x160) = uVar16;
-      *(unsigned int *)(iVar13 + 0x1dc) = (unsigned int)bVar14;
-      puVar9 = (unsigned int *)((unsigned int)(auStack_40 + in_r0) & 0xfffffff0);
-      uVar16 = *puVar9;
-      uVar19 = puVar9[1];
-      uVar22 = puVar9[2];
-      uVar25 = puVar9[3];
-      *(unsigned int *)(iVar13 + 0x110) = uVar7;
-      *(unsigned int *)(iVar13 + 0x164) = uVar6;
-      *(unsigned int *)(iVar13 + 0x114) = uVar5;
-      *(unsigned int *)(iVar13 + 0x118) = uVar4;
-      *(unsigned int *)(iVar13 + 0x11c) = uVar3;
-      *(unsigned int *)(iVar13 + 0x120) = uVar2;
-      *(unsigned int *)(iVar13 + 0x124) = uVar24;
-      *(unsigned int *)(iVar13 + 0x128) = uVar21;
-      *(unsigned int *)(iVar13 + 300) = uVar18;
-      puVar9 = (unsigned int *)(iVar13 + 0x130U & 0xfffffff0);
-      *puVar9 = uVar16;
-      puVar9[1] = uVar19;
-      puVar9[2] = uVar22;
-      puVar9[3] = uVar25;
-      puVar9 = (unsigned int *)(iVar13 + 0x140U & 0xfffffff0);
-      *puVar9 = uVar26;
-      puVar9[1] = uVar27;
-      puVar9[2] = uVar28;
-      puVar9[3] = uVar29;
-      pfVar10 = (float *)(iVar13 + 0x150U & 0xfffffff0);
-      *pfVar10 = fVar15 * in_register_00010000;
-      pfVar10[1] = fVar17 * in_ACC;
-      pfVar10[2] = fVar20 * in_register_00010008;
-      pfVar10[3] = fVar23 * in_vr0;
-    }
-    else {
-      puVar9 = (unsigned int *)((unsigned int)(auStack_40 + in_r0) & 0xfffffff0);
-      uVar18 = puVar9[1];
-      uVar21 = puVar9[2];
-      uVar24 = puVar9[3];
-      puVar11 = (unsigned int *)(iVar13 + 0xd0U & 0xfffffff0);
-      *puVar11 = *puVar9;
-      puVar11[1] = uVar18;
-      puVar11[2] = uVar21;
-      puVar11[3] = uVar24;
-      *(unsigned int *)(iVar13 + 0x108) = *(unsigned int *)(iVar8 + 0x1c);
-      *(unsigned int *)(iVar13 + 0x100) = *(unsigned int *)(iVar8 + 0x14);
-      *(unsigned int *)(iVar13 + 0x104) = *(unsigned int *)(iVar8 + 0x18);
-      uVar18 = *(unsigned int *)(iVar8 + 0x20);
-      uVar21 = *(unsigned int *)(iVar8 + 0x28);
-      uVar24 = *(unsigned int *)(iVar8 + 0x24);
-      *(unsigned int *)(iVar13 + 0xb0) = *(unsigned int *)(iVar8 + 0x10);
-      *(unsigned int *)(iVar13 + 0xb4) = uVar24;
-      *(unsigned int *)(iVar13 + 0xb8) = uVar21;
-      *(unsigned int *)(iVar13 + 0xbc) = uVar18;
-    }
-    uVar18 = *(unsigned int *)(iVar8 + 0x44);
-    uVar21 = *(unsigned int *)(iVar8 + 0x40);
-    uVar24 = *(unsigned int *)(iVar8 + 0x3c);
-    *(unsigned int *)(iVar13 + 0xc0) = *(unsigned int *)(iVar8 + 0x38);
-    *(unsigned int *)(iVar13 + 0xc4) = uVar24;
-    *(unsigned int *)(iVar13 + 200) = uVar21;
-    *(unsigned int *)(iVar13 + 0xcc) = uVar18;
-    puVar9 = (unsigned int *)(iVar13 + 0xe0U & 0xfffffff0);
-    *puVar9 = uVar26;
-    puVar9[1] = uVar27;
-    puVar9[2] = uVar28;
-    puVar9[3] = uVar29;
-    pfVar10 = (float *)(iVar13 + 0xf0U & 0xfffffff0);
-    *pfVar10 = fVar15 * in_register_00010000;
-    pfVar10[1] = fVar17 * in_ACC;
-    pfVar10[2] = fVar20 * in_register_00010008;
-    pfVar10[3] = fVar23 * in_vr0;
-  }
-  return;
+    __vector4 v = __lvlx(p, 0);
+    return __vspltw(v, 0);
 }
 
+static __forceinline void SetDirection(Light_8260FF10 *light, int type, float x, float y, float z)
+{
+    light->type = type;
+    light->direction[0] = x;
+    light->direction[1] = y;
+    light->direction[2] = z;
+}
+
+static __forceinline void FadeTo(Lighting_8260FF10 *lighting, float fadeIn, float z, float x, float y,
+                                 float dx, float dy, float dz, float p0, float p1, float p2, float p3,
+                                 int type, float fadeOut, __vector4 color, __vector4 ambient,
+                                 __vector4 specular)
+{
+    int fadingIn = fadeOut > 0.0f ? 0 : 1;
+
+    lighting->fadeIn = fadeIn;
+    lighting->fadeOut = fadeOut;
+    lighting->time = 0.0f;
+    lighting->lights[1].position[2] = z;
+    lighting->lights[1].position[0] = x;
+    lighting->fadingIn = fadingIn;
+    lighting->lights[1].type = type;
+    lighting->lights[1].position[1] = y;
+    lighting->lights[1].direction[0] = dx;
+    lighting->lights[1].direction[1] = dy;
+    lighting->lights[1].direction[2] = dz;
+    lighting->lights[1].params[0] = p0;
+    lighting->lights[1].params[1] = p1;
+    lighting->lights[1].params[2] = p2;
+    lighting->lights[1].params[3] = p3;
+    lighting->lights[1].color = color;
+    lighting->lights[1].ambient = ambient;
+    lighting->lights[1].specular = specular;
+}
+
+static __forceinline void SetShading(Lighting_8260FF10 *lighting, float p0, float p1, float p2, float p3,
+                                     __vector4 ambient, __vector4 specular)
+{
+    lighting->lights[0].params[0] = p0;
+    lighting->lights[0].params[1] = p1;
+    lighting->lights[0].params[2] = p2;
+    lighting->lights[0].params[3] = p3;
+    lighting->lights[0].ambient = ambient;
+    lighting->lights[0].specular = specular;
+}
+
+void fn_8260FF10(Self_8260FF10 *self, int unused, Msg_8260FF10 *msg, int unused2, int state)
+{
+    if (state == 0 || state == 3) {
+        Lighting_8260FF10 *lighting = (*self->scene)->lighting;
+        Color_8260FF10 color;
+        Color_8260FF10 ambient;
+        Color_8260FF10 specular;
+        __vector4 scaledSpecular;
+
+        fn_82552F88(msg->color, &color);
+        fn_82552F88(msg->ambient, &ambient);
+        fn_82552F88(msg->specular, &specular);
+        scaledSpecular = __vmulfp(specular.v, ReplicatePtr(&msg->specularScale));
+        if (msg->fadeIn <= 0.0f) {
+            lighting->lights[0].color = color.v;
+            lighting->lights[0].position[2] = msg->position[2];
+            lighting->lights[0].position[0] = msg->position[0];
+            lighting->lights[0].position[1] = msg->position[1];
+            SetDirection(&lighting->lights[0], msg->type, msg->direction[1], msg->direction[2],
+                         msg->direction[0]);
+        } else {
+            FadeTo(lighting, msg->fadeIn, msg->position[2], msg->position[0], msg->position[1],
+                   msg->direction[1], msg->direction[2], msg->direction[0], msg->params[0], msg->params[1],
+                   msg->params[2], msg->params[3], msg->type, msg->fadeOut, color.v, ambient.v,
+                   scaledSpecular);
+        }
+        SetShading(lighting, msg->params[0], msg->params[1], msg->params[2], msg->params[3], ambient.v,
+                   scaledSpecular);
+    }
+}

@@ -1,49 +1,67 @@
-extern unsigned int *auStack_40;
-extern int fn_825443D8();
-extern int fn_825473C0();
-extern int fn_82577208();
-extern int fn_825774D0();
-extern int fn_8263E9F0();
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_8320A898;
+typedef struct Iface_82577000 Iface_82577000;
 
+typedef struct IfaceVtbl_82577000 {
+    void *slot00;
+    void *slot04;
+    void *slot08;
+    void *slot0C;
+    void *slot10;
+    unsigned char (*Check)(Iface_82577000 *self, int idx);
+    void *slot18;
+    void (*Update)(Iface_82577000 *self, float dt, int idx);
+    void (*PostUpdate)(Iface_82577000 *self, float dt, int idx);
+} IfaceVtbl_82577000;
 
-void fn_82577000(unsigned __int64 param_1,int *param_2,unsigned __int64 param_3,int param_4)
+struct Iface_82577000 {
+    IfaceVtbl_82577000 *vt;
+};
 
+typedef struct Node_82577000 {
+    Iface_82577000 *obj;
+    struct Node_82577000 *next;
+} Node_82577000;
+
+typedef struct Obj_82577000 {
+    int *table;            /* 0x00 */
+    int pad04[8];          /* 0x04 */
+    Node_82577000 *list;   /* 0x24 */
+    int pad28[10];         /* 0x28 */
+    float value;           /* 0x50 */
+    int pad54[16];         /* 0x54 */
+    Iface_82577000 *iface; /* 0x94 */
+} Obj_82577000;
+
+extern int fn_825443D8(int idx);
+extern void fn_825473C0(int idx, char *buf, int v);
+extern void fn_82577208(Obj_82577000 *o, float v);
+extern unsigned char fn_825774D0(Obj_82577000 *o, int idx);
+extern void fn_8263E9F0(int a, int b, char *buf, int d, int e, int f, int g, int h, int i, int j, float k,
+                        int l, int m);
+extern int lbl_8320A898;
+
+void fn_82577000(Obj_82577000 *o, float dt, int idx)
 {
-  int *piVar1;
-  char cVar3;
-  unsigned __int64 uVar2;
-  double dVar4;
-  unsigned char auStack_40 [32];
-  
-  piVar1 = (int *)param_2[0x25];
-  dVar4 = (double)ltcg_pool_0_0f;
-  if (piVar1 == (int *)0x0) {
-LAB_82577054:
-    if ((*(int *)((param_4 + 0x2e9) * 4 + *param_2) == 0) &&
-       (cVar3 = fn_825774D0(param_2,param_4), cVar3 == '\0')) goto LAB_825770e0;
-  }
-  else {
-    cVar3 = (**(int (***)())(*piVar1 + 0x14))(piVar1,param_4);
-    if (cVar3 == '\0') goto LAB_82577054;
-  }
-  uVar2 = fn_825443D8(param_4);
-  fn_825473C0(param_4,auStack_40,uVar2);
-  uVar2 = fn_825443D8(param_4);
-  fn_8263E9F0(dVar4,lbl_8320A898,0,auStack_40,0,0,uVar2,0,0);
-LAB_825770e0:
-  if (dVar4 < (double)(float)param_2[0x14]) {
-    fn_82577208(param_2);
-  }
-  for (piVar1 = (int *)param_2[9]; piVar1 != (int *)0x0; piVar1 = (int *)piVar1[1]) {
-    if ((int *)*piVar1 != (int *)0x0) {
-      (**(int (***)())(*(int *)*piVar1 + 0x1c))(param_1);
-    }
-  }
-  if ((int *)param_2[0x25] != (int *)0x0) {
-    (**(int (***)())(*(int *)param_2[0x25] + 0x20))(param_1);
-  }
-  return;
-}
+    float k;
+    Node_82577000 *n;
+    char buf[16];
 
+    k = 0.0f;
+    if ((o->iface != 0 && o->iface->vt->Check(o->iface, idx) != 0) || o->table[idx + 0x2e9] != 0 ||
+        fn_825774D0(o, idx) != 0) {
+        int ret;
+        fn_825473C0(idx, buf, fn_825443D8(idx));
+        ret = fn_825443D8(idx);
+        fn_8263E9F0(lbl_8320A898, 0, buf, 0, 0, ret, 0, 0, 0, 0, k, 0, 0);
+    }
+    if (o->value > k) {
+        fn_82577208(o, o->value);
+    }
+    for (n = o->list; n != 0; n = n->next) {
+        if (n->obj != 0) {
+            n->obj->vt->Update(n->obj, dt, idx);
+        }
+    }
+    if (o->iface != 0) {
+        o->iface->vt->PostUpdate(o->iface, dt, idx);
+    }
+}

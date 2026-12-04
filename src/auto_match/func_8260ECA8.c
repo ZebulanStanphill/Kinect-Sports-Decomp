@@ -1,38 +1,73 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int fStack_18;
-extern int fn_8254A870();
-extern int fn_82552F88();
-extern int fn_82569980();
-extern unsigned int uStack_14;
-extern unsigned int uStack_20;
+/* The original copies colours as two 8-byte words (ld/std), so the type has a 64-bit view. */
+typedef union Color_8260ECA8 {
+    struct {
+        float r;
+        float g;
+        float b;
+        float a;
+    } c;
 
+    unsigned __int64 words[2];
+} Color_8260ECA8;
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct Tint_8260ECA8 {
+    char pad0[0x10];
+    float hue;        /* 0x10 */
+    float saturation; /* 0x14 */
+    float value;      /* 0x18 */
+    char pad1c[4];
+    Color_8260ECA8 color; /* 0x20 */
+} Tint_8260ECA8;
 
-void fn_8260ECA8(unsigned __int64 param_1,unsigned __int64 param_2,int param_3)
+typedef struct Model_8260ECA8 {
+    char pad0[0x20];
+    Tint_8260ECA8 tint; /* 0x20 */
+} Model_8260ECA8;
 
+typedef struct Obj_8260ECA8 {
+    char pad0[0x8c0];
+    Model_8260ECA8 *model;
+} Obj_8260ECA8;
+
+typedef struct Entry_8260ECA8 {
+    char pad0[0x10];
+    Obj_8260ECA8 *obj;
+    char pad14[0x1c];
+} Entry_8260ECA8;
+
+typedef struct Owner_8260ECA8 {
+    char pad0[0xd8];
+    Entry_8260ECA8 *entries;
+} Owner_8260ECA8;
+
+typedef struct Msg_8260ECA8 {
+    char pad0[0x10];
+    unsigned int color;
+    unsigned char id;
+} Msg_8260ECA8;
+
+extern int fn_82569980(Owner_8260ECA8 *owner, unsigned char id);
+extern void fn_82552F88(unsigned int packed, Color_8260ECA8 *out);
+extern void fn_8254A870(float red, float green, float blue, float *hue, float *saturation, float *value);
+
+void fn_8260ECA8(Owner_8260ECA8 *owner, int unused, Msg_8260ECA8 *msg)
 {
-  int iVar1;
-  unsigned __int64 uStack_20;
-  float fStack_18;
-  unsigned int uStack_14;
-  
-  iVar1 = fn_82569980(param_1,*(unsigned char *)(param_3 + 0x14));
-  if (iVar1 == -1) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = *(int *)(*(int *)((int)param_1 + 0xd8) + iVar1 * 0x30 + 0x10);
-  }
-  if (iVar1 != 0) {
-    iVar1 = *(int *)(iVar1 + 0x8c0);
-    if (iVar1 != 0) {
-      fn_82552F88(*(unsigned int *)(param_3 + 0x10),&uStack_20);
-      *(unsigned __int64 *)(iVar1 + 0x40) = uStack_20;
-      *(unsigned __int64 *)(iVar1 + 0x48) = CONCAT44(fStack_18,uStack_14);
-      fn_8254A870((double)(((unsigned __int64)(uStack_20) >> 0) & 0xFFFFFFFF),(double)(((unsigned __int64)(uStack_20) >> 32) & 0xFFFFFFFF),(double)fStack_18);
-    }
-  }
-  return;
-}
+    int idx;
+    Obj_8260ECA8 *obj;
+    Model_8260ECA8 *model;
+    Color_8260ECA8 color;
 
+    idx = fn_82569980(owner, msg->id);
+    obj = (idx != -1) ? owner->entries[idx].obj : 0;
+    if (obj != 0) {
+        model = obj->model;
+        if (model != 0) {
+            Tint_8260ECA8 *tint;
+
+            fn_82552F88(msg->color, &color);
+            tint = &model->tint;
+            tint->color = color;
+            fn_8254A870(color.c.r, color.c.g, color.c.b, &tint->hue, &tint->saturation, &tint->value);
+        }
+    }
+}

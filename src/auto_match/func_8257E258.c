@@ -1,36 +1,47 @@
-extern int fn_82539560();
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Channel_8257E258 {
+    float value; /* 0x00 */
+    float scale; /* 0x04 */
+    float level; /* 0x08 */
+} Channel_8257E258;
 
+typedef struct Fade_8257E258 {
+    char pad0[0x50];
+    float value;                  /* 0x50 */
+    float time;                   /* 0x54 */
+    float duration;               /* 0x58 */
+    float scale;                  /* 0x5c */
+    float level;                  /* 0x60 */
+    unsigned char done;           /* 0x64 */
+    unsigned char fadeIn;         /* 0x65 */
+    unsigned char paused;         /* 0x66 */
+    unsigned char setsLevel;      /* 0x67 */
+    Channel_8257E258 channels[1]; /* 0x68 */
+} Fade_8257E258;
 
-unsigned char fn_8257E258(double param_1,int param_2,unsigned __int64 param_3,int param_4)
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
 
+/* Advances the fade by dt and writes its value, scale and level to the channel. */
+unsigned char fn_8257E258(Fade_8257E258 *self, float dt, int channel)
 {
-  float fVar1;
-  unsigned char uVar2;
-  float fVar3;
-  int iVar4;
-  double dVar5;
-  
-  if (*(char *)(param_2 + 0x66) != '\0') {
-    uVar2 = *(unsigned char *)(param_2 + 100);
-    iVar4 = param_4 * 0xc + param_2;
-    *(unsigned int *)(iVar4 + 0x68) = *(unsigned int *)(param_2 + 0x50);
-    *(unsigned int *)(iVar4 + 0x70) = *(unsigned int *)(param_2 + 0x60);
-    *(unsigned int *)((param_4 + 9) * 0xc + param_2) = *(unsigned int *)(param_2 + 0x5c);
-    return uVar2;
-  }
-  fVar1 = (float)((double)*(float *)(param_2 + 0x54) + param_1);
-  dVar5 = (double)fVar1;
-  *(float *)(param_2 + 0x54) = fVar1;
-  fVar1 = lbl_821CA460;
-  fVar3 = ltcg_pool_0_0f;
-  if (*(char *)(param_2 + 0x65) != '\0') {
-    fVar1 = ltcg_pool_0_0f;
-    fVar3 = lbl_821CA460;
-  }
-                    /* WARNING: Subroutine does not return */
-  fn_82539560(dVar5,(double)ltcg_pool_0_0f,(double)*(float *)(param_2 + 0x58),(double)fVar1,
-               (double)fVar3,(double)*(float *)(param_2 + 0x58) <= dVar5);
-}
+    unsigned char done;
+    float *level = &self->level;
 
+    if (self->paused) {
+        done = self->done;
+    } else {
+        self->time += dt;
+        done = 1;
+        if (self->time < self->duration)
+            done = 0;
+        if (self->fadeIn)
+            self->value = fn_82539560(self->time, 0.0f, self->duration, 0.0f, 1.0f);
+        else
+            self->value = fn_82539560(self->time, 0.0f, self->duration, 1.0f, 0.0f);
+        if (self->setsLevel)
+            *level = self->value;
+    }
+    self->channels[channel].value = self->value;
+    self->channels[channel].level = *level;
+    self->channels[channel].scale = self->scale;
+    return done;
+}
