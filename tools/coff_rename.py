@@ -29,7 +29,10 @@ source names a place inside a symbol of symbols.txt, where the split object has
 that symbol and no addend. The symbol is renamed and the offset is added to
 every relocation on it, as cl writes an addend (REFHI: the field's high half and
 its PAIR's low half; REFLO and ADDR32: the field), so objdiff sees the same
-symbol and scripts/check_addends.py the same address.
+symbol and scripts/check_addends.py the same address. When OLD is an unreferenced
+local data symbol already at the specified positive offset from NEW (including
+another alias to NEW), keep it as a COFF label so objdiff infers NEW+offset.
+This leaves the data, instruction and relocation bytes intact.
 """
 import os
 import re
@@ -202,6 +205,64 @@ def shift_relocations(data: bytes, shifts: Dict[str, int]) -> bytes:
     return bytes(out)
 
 
+def fold_offset_labels(data, aliases, shifts, layout, symbols):
+    """Keep a local data label at BASE+offset without giving it a separate objdiff symbol.
+
+    Only unreferenced, positive-offset labels inside the same initialized data section
+    qualify. COFF label records retain their index, name, section and value. The linker
+    sees the same data and relocations; objdiff infers the reference from the base symbol.
+    """
+    symptr, _, recsize = layout(data)
+    big = recsize == 20
+    nsec = struct.unpack_from("<I" if big else "<H", data, 44 if big else 2)[0]
+    sechdr = 56 if big else 20 + struct.unpack_from("<H", data, 16)[0]
+    anchors = {}
+    local_labels = []
+    records = symbols(data)
+    for record, name in records:
+        value, sec = struct.unpack_from("<Ii" if big else "<Ih", data, record + 8)
+        cls, aux = data[record + recsize - 2:record + recsize]
+        if sec <= 0 or cls not in (2, 3):
+            continue
+        flags = struct.unpack_from("<I", data, sechdr + (sec - 1) * 40 + 36)[0]
+        if not flags & 0x40:
+            continue
+        if name not in shifts:
+            anchors.setdefault((aliases.get(name, name), sec), set()).add(value)
+        elif cls == 3 and not aux and shifts[name] > 0:
+            local_labels.append((record, name, sec, value))
+    candidates = {}
+    for record, name, sec, value in local_labels:
+        bases = anchors.get((aliases[name], sec), set())
+        if value - shifts[name] in bases:
+            candidates[(record - symptr) // recsize] = (record, name)
+    if not candidates:
+        return data, set()
+
+    for sec in range(nsec):
+        header = sechdr + sec * 40
+        relptr, _, count = struct.unpack_from("<IIH", data, header + 24)
+        flags = struct.unpack_from("<I", data, header + 36)[0]
+        first = 0
+        if count == 0xFFFF and flags & 0x01000000:
+            count, first = struct.unpack_from("<I", data, relptr)[0], 1
+        for i in range(first, count):
+            index, kind = struct.unpack_from("<IH", data, relptr + 10 * i + 4)
+            if kind != 0x12:  # PAIR contains a displacement, not a symbol index.
+                candidates.pop(index, None)
+
+    out = bytearray(data)
+    folded = {name for _, name in candidates.values()}
+    # If the same name has multiple definitions, the alias must apply to all of them.
+    for record, name in records:
+        if (record - symptr) // recsize not in candidates:
+            folded.discard(name)
+    for record, name in candidates.values():
+        if name in folded:
+            out[record + recsize - 2] = 6  # IMAGE_SYM_CLASS_LABEL
+    return bytes(out), folded
+
+
 def main(argv: List[str]) -> int:
     if len(argv) < 3 or any("=" not in a for a in argv[2:]):
         print(__doc__.split("\n\n")[0], file=sys.stderr)
@@ -218,7 +279,11 @@ def main(argv: List[str]) -> int:
                 shifts[old] = int(m.group(3), 16) * (-1 if m.group(2) == "-" else 1)
                 mapping[old] = m.group(1)
         if shifts:
-            data = shift_relocations(data, shifts)
+            data, folded = fold_offset_labels(data, mapping, shifts, layout, symbols)
+            for old in folded:
+                del mapping[old], shifts[old]
+            if shifts:
+                data = shift_relocations(data, shifts)
         result = rename(data, mapping)
     except SystemExit as e:
         print(f"{src}: {e}", file=sys.stderr)
