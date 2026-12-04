@@ -1,60 +1,73 @@
-void fn_82CA8498(int param_1,int param_2)
+typedef struct Plane_82CA8498 {
+    int columns, chromaColumns, rows, chromaRows, width, height, reserved;
+    int lumaStride, chromaStride, byteSize, offsetX, offsetY, pitch, flags;
+    int borderLeft, borderTop, borderRight, borderBottom, marginLeft, marginTop, marginBottom;
+} Plane_82CA8498;
 
+typedef struct Decoder_82CA8498 {
+    char pad[0x88];
+    int offsetX, offsetY, pitch, flags, byteSize, width, height;
+    int columns, chromaColumns, rows, chromaRows;
+    int lumaColumns, lumaStride, lumaRows;
+    int lumaChromaColumns, chromaStride, lumaChromaRows;
+    int borderFlags, borderLeft, borderTop, borderRight, borderBottom;
+    int marginLeft, marginTop, marginBottom;
+    char padEC[0xecc - 0xec];
+    unsigned int base;
+    char padED0[0x14];
+    unsigned int margin;
+    char padEE8[0x3a30 - 0xee8];
+    Plane_82CA8498 planes[(0x5118 - 0x3a30) / 0x54];
+    char gap[(0x5118 - 0x3a30) % 0x54];
+    int subsample;
+} Decoder_82CA8498;
+
+void fn_82CA8498(Decoder_82CA8498 *self, int planeIndex)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  
-  iVar7 = param_2 * 0x54 + param_1;
-  uVar1 = *(unsigned int *)(iVar7 + 0x3a30);
-  uVar2 = *(unsigned int *)(iVar7 + 0x3a38);
-  *(unsigned int *)(param_1 + 0xb4) = uVar1;
-  *(unsigned int *)(param_1 + 0xbc) = uVar2;
-  uVar3 = *(unsigned int *)(iVar7 + 0x3a34);
-  *(unsigned int *)(param_1 + 0xc0) = uVar3;
-  uVar4 = *(unsigned int *)(iVar7 + 0x3a3c);
-  *(unsigned int *)(param_1 + 200) = uVar4;
-  *(unsigned int *)(param_1 + 0xa4) = uVar1;
-  *(unsigned int *)(param_1 + 0xac) = uVar2;
-  *(unsigned int *)(param_1 + 0xa8) = uVar3;
-  *(unsigned int *)(param_1 + 0xb0) = uVar4;
-  iVar5 = *(int *)(iVar7 + 0x3a40);
-  *(int *)(param_1 + 0x9c) = iVar5;
-  iVar6 = *(int *)(iVar7 + 0x3a44);
-  *(int *)(param_1 + 0xa0) = iVar6;
-  if (*(int *)(param_1 + 0x5118) != 0) {
-    iVar5 = iVar5 + 1 >> 1;
-    iVar6 = iVar6 + 1 >> 1;
-    *(int *)(param_1 + 0xa8) = iVar5;
-    *(int *)(param_1 + 0xb0) = iVar6;
-    *(int *)(param_1 + 0xa4) = iVar5 << 1;
-    *(int *)(param_1 + 0xac) = iVar6 << 1;
-  }
-  *(unsigned int *)(param_1 + 0xb8) = *(unsigned int *)(iVar7 + 0x3a48);
-  *(unsigned int *)(param_1 + 0xc4) = *(unsigned int *)(iVar7 + 0x3a4c);
-  *(unsigned int *)(param_1 + 0x98) = *(unsigned int *)(iVar7 + 0x3a50);
-  *(unsigned int *)(param_1 + 0x88) = *(unsigned int *)(iVar7 + 0x3a54);
-  *(unsigned int *)(param_1 + 0x8c) = *(unsigned int *)(iVar7 + 0x3a58);
-  *(unsigned int *)(param_1 + 0x90) = *(unsigned int *)(iVar7 + 0x3a5c);
-  *(unsigned int *)(param_1 + 0x94) = *(unsigned int *)(iVar7 + 0x3a60);
-  *(unsigned int *)(param_1 + 0xcc) = *(unsigned int *)(iVar7 + 0x3a64);
-  *(unsigned int *)(param_1 + 0xd0) = *(unsigned int *)(iVar7 + 0x3a68);
-  *(unsigned int *)(param_1 + 0xd4) = *(unsigned int *)(iVar7 + 0x3a6c);
-  *(unsigned int *)(param_1 + 0xd8) = *(unsigned int *)(iVar7 + 0x3a70);
-  iVar5 = *(int *)(iVar7 + 0x3a74);
-  *(int *)(param_1 + 0xdc) = iVar5;
-  *(unsigned int *)(param_1 + 0xe0) = *(unsigned int *)(iVar7 + 0x3a78);
-  *(unsigned int *)(param_1 + 0xe4) = *(unsigned int *)(iVar7 + 0x3a7c);
-  *(unsigned int *)(param_1 + 0xe8) = *(unsigned int *)(iVar7 + 0x3a80);
-  if (*(int *)(param_1 + 0xecc) != 0) {
-    *(int *)(param_1 + 0xee4) = iVar5 + *(int *)(param_1 + 0xecc);
-    return;
-  }
-  *(unsigned int *)(param_1 + 0xee4) = 0;
-  return;
-}
+    Plane_82CA8498 *plane = &self->planes[planeIndex];
+    int halfWidth, halfHeight;
+    int columns, rows, chromaColumns, chromaRows;
 
+    rows = plane->rows;
+    columns = plane->columns;
+    self->lumaColumns = columns;
+    self->lumaRows = rows;
+    chromaColumns = plane->chromaColumns;
+    self->lumaChromaColumns = chromaColumns;
+    chromaRows = plane->chromaRows;
+    self->lumaChromaRows = chromaRows;
+    self->columns = self->lumaColumns;
+    self->rows = rows;
+    self->chromaColumns = self->lumaChromaColumns;
+    self->chromaRows = self->lumaChromaRows;
+    self->width = plane->width;
+    self->height = plane->height;
+    if (self->subsample != 0) {
+        halfWidth = (self->width + 1) >> 1;
+        halfHeight = (self->height + 1) >> 1;
+        self->chromaColumns = halfWidth;
+        self->chromaRows = halfHeight;
+        self->columns = ((self->width + 1) >> 1) * 2;
+        self->rows = ((self->height + 1) >> 1) * 2;
+    }
+    self->lumaStride = plane->reserved;
+    self->chromaStride = plane->lumaStride;
+    self->byteSize = plane->chromaStride;
+    self->offsetX = plane->byteSize;
+    self->offsetY = plane->offsetX;
+    self->pitch = plane->offsetY;
+    self->flags = plane->pitch;
+    self->borderFlags = plane->flags;
+    self->borderLeft = plane->borderLeft;
+    self->borderTop = plane->borderTop;
+    self->borderRight = plane->borderRight;
+    self->borderBottom = plane->borderBottom;
+    self->marginLeft = plane->marginLeft;
+    self->marginTop = plane->marginTop;
+    self->marginBottom = plane->marginBottom;
+    if (self->base != 0) {
+        self->margin = self->borderBottom + self->base;
+        return;
+    }
+    self->margin = 0;
+}

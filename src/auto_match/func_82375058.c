@@ -1,67 +1,109 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_822315A0();
-extern int fn_822AA770();
-extern int fn_8236FB68();
-extern int fn_823807F0();
-extern int fn_82508078();
-extern int fn_8288B760();
-extern unsigned int lbl_82191118;
+typedef struct Slot_82375058 {
+    char pad[0x58];
+    int cnt;
+    char pad2[0x88 - 0x5c];
+} Slot_82375058;
 
+typedef struct Stats_82375058 {
+    Slot_82375058 entries[8];
+} Stats_82375058;
 
-void fn_82375058(int param_1,int param_2,int param_3,int param_4,int param_5)
+typedef struct P3_82375058 {
+    char pad0[0x1c];
+    void *f1c;
+    char pad20[4];
+    int f24;
+    int f28;
+    int f2c;
+} P3_82375058;
 
+typedef struct Ent_82375058 {
+    char pad0[0x1c];
+    void *f1c;
+    char pad20[0x148];
+    void *f168;
+    unsigned f16c;
+} Ent_82375058;
+
+typedef struct P4_82375058 {
+    char pad0[0x1c];
+    void *f1c;
+    char pad20[0x8];
+    int f28;
+    int f2c;
+    char pad30[0x278];
+    float f2a8;
+    int f2ac;
+} P4_82375058;
+
+typedef struct Self_82375058 {
+    char pad0[0xa4];
+    void *fa4;
+    char pada8[0x154];
+    unsigned f1fc;
+    char pad200[4];
+    int f204;
+    char pad208[0x45c];
+    void *f664;
+    char pad668[0x174];
+
+    struct {
+        char pad[0x1c];
+        int f1c;
+    } *f7dc;
+
+    char pad7e0[0x234];
+    Stats_82375058 stats;
+} Self_82375058;
+
+extern float lbl_82191100[];
+extern void fn_822315A0(void *);
+extern void *fn_822AA770(void *);
+extern void *fn_8236FB68(int);
+extern void fn_823807F0(void *, unsigned int);
+extern void fn_82508078(void *, void *, int);
+extern unsigned char fn_8288B760(void *);
+
+void fn_82375058(Self_82375058 *s, unsigned *p2, P3_82375058 *p3, P4_82375058 *p4, int kind)
 {
-  bool bVar1;
-  __int64 lVar2;
-  int iVar3;
-  unsigned int uVar4;
-  
-  if ((*(int *)(param_3 + 0x2c) != *(int *)(param_4 + 0x2c)) || ((param_5 != 6 && (param_5 != 7))))
-  goto LAB_82375158;
-  if ((*(int *)(param_1 + 0x1fc) == 2) &&
-     ((*(int *)(param_4 + 0x2ac) == 0 || (lbl_82191118 < *(float *)(param_4 + 0x2a8))))) {
-    fn_822AA770(*(unsigned int *)(param_4 + 0x1c));
-  }
-  lVar2 = fn_8236FB68(0x10);
-  if (lVar2 != 0) {
-    fn_82508078(*(unsigned int *)(param_1 + 0xa4),lVar2,0);
-  }
-  lVar2 = fn_8236FB68(0x25);
-  if (lVar2 != 0) {
-    fn_82508078(*(unsigned int *)(param_1 + 0xa4),lVar2,0);
-  }
-  iVar3 = fn_822AA770(*(unsigned int *)(param_3 + 0x1c));
-  if (iVar3 == 0) {
-LAB_82375138:
-    bVar1 = false;
-  }
-  else {
-    if (*(int *)(iVar3 + 0x168) == 0) {
-      uVar4 = *(unsigned int *)(iVar3 + 0x16c);
+    if (p3->f2c == p4->f2c && (kind == 6 || kind == 7)) {
+        void *t;
+        Ent_82375058 *e;
+        int b;
+        int u;
+        unsigned k;
+        if (s->f1fc == 2 && (p4->f2ac == 0 || p4->f2a8 > lbl_82191100[6])) {
+            fn_822AA770(p4->f1c);
+        }
+        t = fn_8236FB68(0x10);
+        if (t != 0)
+            fn_82508078(s->fa4, t, 0);
+        t = fn_8236FB68(0x25);
+        if (t != 0)
+            fn_82508078(s->fa4, t, 0);
+        e = fn_822AA770(p3->f1c);
+        if (e != 0) {
+            if (e->f168 != 0)
+                u = fn_8288B760(e->f168);
+            else
+                u = e->f16c;
+        }
+        b = e != 0 && u != 0;
+        k = (!b) + 0x13;
+        if (k <= 0x1d) {
+            fn_823807F0(s->f664, k);
+        }
     }
-    else {
-      uVar4 = fn_8288B760();
-      uVar4 = uVar4 & 0xff;
+    if (p3->f24 != 0) {
+        s->f7dc->f1c = 1;
     }
-    bVar1 = true;
-    if (uVar4 == 0) goto LAB_82375138;
-  }
-  if ((unsigned char)(!bVar1 + 0x13U) < 0x1e) {
-    fn_823807F0(*(unsigned int *)(param_1 + 0x664));
-  }
-LAB_82375158:
-  if (*(int *)(param_3 + 0x24) != 0) {
-    *(unsigned int *)(*(int *)(param_1 + 0x7dc) + 0x1c) = 1;
-  }
-  if (*(int *)(param_1 + 0x204) == 0) {
-    iVar3 = (*(int *)(param_3 + 0x2c) * 2 + *(int *)(param_3 + 0x28)) * 0x88 + param_1 + 0xa14;
-    *(int *)(iVar3 + 0x58) = *(int *)(iVar3 + 0x58) + 1;
-  }
-  if (*(int *)(param_2 + 4) != 0) {
-    fn_822315A0();
-  }
-  return;
+    if (s->f204 == 0) {
+        Stats_82375058 *stats = &s->stats;
+        int row = p3->f2c;
+        int col = p3->f28;
+        stats->entries[row * 2 + col].cnt++;
+    }
+    if (p2[1] != 0) {
+        fn_822315A0((void *)p2[1]);
+    }
 }
-

@@ -1,27 +1,32 @@
-extern int fn_8251FA58();
-extern int fn_82529320();
+typedef struct Slot_825699D0 {
+    char pad00[0x10];
+    void *sound; /* 0x10 */
+    int handle;  /* 0x14 */
+    char pad18[0x10];
+    void *voice; /* 0x28 */
+    int pad2c;
+} Slot_825699D0;
 
+typedef struct Player_825699D0 {
+    char pad00[0xd8];
+    Slot_825699D0 *slots; /* 0xd8 */
+} Player_825699D0;
 
-void fn_825699D0(int param_1,int param_2)
+extern void fn_82529320(void *sound, int flags);
+extern void fn_8251FA58(int handle);
 
+void fn_825699D0(Player_825699D0 *self, int index)
 {
-  int iVar1;
-  
-  param_2 = param_2 * 0x30;
-  iVar1 = *(int *)(param_2 + *(int *)(param_1 + 0xd8) + 0x10);
-  if (iVar1 != 0) {
-    fn_82529320(iVar1,0);
-    iVar1 = *(int *)(param_2 + *(int *)(param_1 + 0xd8) + 0x28);
-    if (iVar1 != 0) {
-      fn_82529320(iVar1,0);
-      *(unsigned int *)(param_2 + *(int *)(param_1 + 0xd8) + 0x28) = 0;
+    if (self->slots[index].sound != 0) {
+        fn_82529320(self->slots[index].sound, 0);
+        if (self->slots[index].voice != 0) {
+            fn_82529320(self->slots[index].voice, 0);
+            self->slots[index].voice = 0;
+        }
+        self->slots[index].sound = 0;
     }
-    *(unsigned int *)(param_2 + *(int *)(param_1 + 0xd8) + 0x10) = 0;
-  }
-  if (*(int *)(param_2 + *(int *)(param_1 + 0xd8) + 0x14) != 0) {
-    fn_8251FA58();
-    *(unsigned int *)(param_2 + *(int *)(param_1 + 0xd8) + 0x14) = 0;
-  }
-  return;
+    if (self->slots[index].handle != 0) {
+        fn_8251FA58(self->slots[index].handle);
+        self->slots[index].handle = 0;
+    }
 }
-

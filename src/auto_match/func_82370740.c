@@ -1,66 +1,82 @@
-extern int fn_82250A18();
-extern int fn_822A1460();
-extern int fn_822AA770();
-extern int fn_8265C9E0();
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_832975B0;
+typedef struct Inst_82370740 {
+    int pad0;
+    unsigned char flag4;
+} Inst_82370740;
 
+typedef struct Sub_82370740 {
+    char pad[0x40];
+    unsigned int state;
+} Sub_82370740;
 
-unsigned int * fn_82370740(unsigned int *param_1,int param_2)
+extern Inst_82370740 *fn_82250A18(void);
+extern void *fn_822A1460(void *mem, char *owner, char *data, int type, int a, int b, int c);
+extern unsigned int fn_822AA770(void *obj);
+extern void *fn_8265C9E0(unsigned int size);
+extern Inst_82370740 *lbl_832975B0;
 
+typedef struct Options_82370740 {
+    char reserved[0x1a0];
+    float first;
+    char reserved1a4[0x9c];
+    float second;
+} Options_82370740;
+
+typedef struct Players_82370740 {
+    void **pair;
+} Players_82370740;
+
+typedef struct State_82370740 {
+    char reserved[8];
+    Players_82370740 *players;
+    char reserved00c[0x94];
+    int subMode;
+    char reserveda4[0x160];
+    int type;
+    char reserved208[0x58];
+    Options_82370740 *options;
+    char reserved264[0xd4];
+    char data[8];
+} State_82370740;
+
+static __forceinline int CheckPlayers(State_82370740 *state)
 {
-  float fVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  __int64 lVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  
-  iVar2 = *(int *)(param_2 + 0x204);
-  uVar9 = 0;
-  if (iVar2 == 1) {
-    fVar1 = *(float *)(*(int *)(param_2 + 0x260) + 0x1a0);
-LAB_82370780:
-    uVar9 = 1;
-    if (fVar1 <= ltcg_pool_0_0f) {
-      uVar9 = 0;
+    if (!(lbl_832975B0 ? lbl_832975B0 : fn_82250A18())->flag4) {
+        void **pair = state->players->pair;
+        if (fn_822AA770(pair[0]) && fn_822AA770(pair[1]))
+            return 1;
     }
-  }
-  else if (iVar2 == 2) {
-    fVar1 = *(float *)(*(int *)(param_2 + 0x260) + 0x240);
-    goto LAB_82370780;
-  }
-  lVar4 = fn_8265C9E0(0x40);
-  if (lVar4 == 0) {
-    uVar6 = 0;
-    goto LAB_8237083c;
-  }
-  if ((*(int *)(param_2 + 0xa0) == 0) || (uVar8 = 1, *(int *)(*(int *)(param_2 + 0xa0) + 0x40) != 1)
-     ) {
-    uVar8 = 0;
-  }
-  iVar5 = lbl_832975B0;
-  if (lbl_832975B0 == 0) {
-    iVar5 = fn_82250A18();
-  }
-  if (*(char *)(iVar5 + 4) == '\0') {
-    puVar3 = (unsigned int *)**(int **)(param_2 + 8);
-    iVar5 = fn_822AA770(*puVar3);
-    if (iVar5 == 0) goto LAB_82370814;
-    iVar5 = fn_822AA770(puVar3[1]);
-    uVar7 = 1;
-    if (iVar5 == 0) goto LAB_82370814;
-  }
-  else {
-LAB_82370814:
-    uVar7 = 0;
-  }
-  uVar6 = fn_822A1460(lVar4,param_2,param_2 + 0x338,iVar2,uVar7,uVar9,uVar8);
-LAB_8237083c:
-  *param_1 = uVar6;
-  return param_1;
+    return 0;
 }
 
+void **fn_82370740(void **out, State_82370740 *p)
+{
+    int type;
+    int over;
+    int sub;
+    int ok;
+    int s;
+    void *mem;
+    void *res;
+
+    type = p->type;
+    over = 0;
+    switch (type) {
+    case 1:
+        over = p->options->first > 0.0f;
+        break;
+    case 2:
+        over = p->options->second > 0.0f;
+        break;
+    }
+    mem = fn_8265C9E0(0x40);
+    if (mem != 0) {
+        s = p->subMode;
+        sub = (s != 0 && ((Sub_82370740 *)s)->state == 1) ? 1 : 0;
+        ok = CheckPlayers(p);
+        res = fn_822A1460(mem, (char *)p, p->data, type, ok, over, sub);
+    } else {
+        res = 0;
+    }
+    *out = res;
+    return out;
+}
