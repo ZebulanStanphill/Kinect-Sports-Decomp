@@ -1,121 +1,172 @@
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_c8;
-extern unsigned int *auStack_d0;
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82A20688();
-extern int fn_82A236C8();
-extern int fn_82A23980();
-extern int fn_82A242E0();
-extern int fn_82A25330();
-extern unsigned int iStack_74;
+typedef struct CacheEntry_82A25478 {
+    char pad00[8];
+    unsigned int size;
+    char pad0c[0xd];
+    unsigned char source;
+    char pad1a[2];
+    unsigned int flags;
+} CacheEntry_82A25478;
+
+typedef struct CacheFiles_82A25478 {
+    CacheEntry_82A25478 *entry;
+    unsigned int reserved;
+    int source;
+    int destination;
+} CacheFiles_82A25478;
+
+typedef struct CopyState_82A25478 {
+    unsigned int requests;
+    int status;
+    unsigned int id;
+} CopyState_82A25478;
+
+typedef struct CopyRequest_82A25478 {
+    char pad00[8];
+    unsigned int state;
+    CacheFiles_82A25478 *files;
+    void (*complete)(struct CopyRequest_82A25478 *);
+    char pad14[0x14];
+    unsigned __int64 offset;
+    char pad30[0xc];
+    struct CopyRequest_82A25478 *continuation;
+    CopyState_82A25478 *copy;
+    unsigned int reserved;
+} CopyRequest_82A25478;
+
+typedef struct Name_82A25478 {
+    unsigned short length;
+    unsigned short capacity;
+    const char *text;
+} Name_82A25478;
+
+typedef struct ObjectAttributes_82A25478 {
+    int root;
+    Name_82A25478 *name;
+    unsigned int flags;
+} ObjectAttributes_82A25478;
+
+typedef struct FileInformation_82A25478 {
+    char pad00[0x28];
+
+    union {
+        __int64 whole;
+
+        struct {
+            unsigned int high, low;
+        } words;
+    } size;
+
+    char pad30[8];
+} FileInformation_82A25478;
+
+typedef struct CacheIo_82A25478 {
+    unsigned int reserved;
+    void (*close)(int);
+    unsigned int reserved08;
+    unsigned int (*open)(int *, unsigned int, ObjectAttributes_82A25478 *, unsigned int *, void *,
+                         unsigned int, unsigned int, unsigned int, unsigned int);
+} CacheIo_82A25478;
+
+typedef struct CacheState_82A25478 {
+    CacheIo_82A25478 *io;
+    char pad04[0xc4];
+    int copying;
+} CacheState_82A25478;
+
+extern CacheState_82A25478 lbl_83219B8C;
 extern unsigned int lbl_8315D2EC;
-extern unsigned int lbl_83219B8C;
-extern unsigned int uRam83219c54;
-extern unsigned int uStack_78;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_c4;
+extern void *fn_8265C940(unsigned int, unsigned int);
+extern void fn_8265C990(void *, unsigned int);
+extern void fn_82A20688(CopyRequest_82A25478 *);
+extern const char *fn_82A236C8(CacheEntry_82A25478 *, unsigned int *);
+extern unsigned char fn_82A23980(void);
+extern unsigned int fn_82A242E0(CacheEntry_82A25478 *, __int64 *, int *, unsigned int *);
+extern void fn_82A25330(CopyRequest_82A25478 *);
+extern unsigned int NtQueryInformationFile(int, unsigned int *, void *, unsigned int, unsigned int);
 
-
-/* WARNING: Removing unreachable block (ram,0x82a256a0) */
-
-unsigned __int64 fn_82A25478(int param_1)
-
+unsigned int fn_82A25478(CacheEntry_82A25478 *entry)
 {
-  int *piVar2;
-  int *piVar3;
-  unsigned __int64 uVar1;
-  char cVar6;
-  int iVar4;
-  int iVar5;
-  int *piVar7;
-  unsigned char auStack_d0 [2];
-  short sStack_ce;
-  unsigned char auStack_c8 [2];
-  short sStack_c6;
-  unsigned int uStack_c4;
-  unsigned char auStack_c0 [8];
-  unsigned int uStack_b8;
-  unsigned char *puStack_b4;
-  unsigned int uStack_b0;
-  unsigned char auStack_a0 [40];
-  unsigned int uStack_78;
-  int iStack_74;
-  
-  uRam83219c54 = 1;
-  iVar4 = 0;
-  iVar5 = 0;
-  piVar2 = (int *)fn_8265C940(0xc,lbl_8315D2EC);
-  if (piVar2 == (int *)0x0) {
-    uRam83219c54 = 0;
-    return 0x1f;
-  }
-  piVar3 = (int *)fn_8265C940(0x10,lbl_8315D2EC);
-  if (piVar3 == (int *)0x0) goto LAB_82a256ac;
-  *piVar3 = param_1;
-  piVar3[3] = -1;
-  piVar3[2] = -1;
-  piVar7 = piVar3 + 2;
-  uStack_c4 = fn_82A236C8(param_1,auStack_d0);
-  puStack_b4 = auStack_c8;
-  sStack_c6 = sStack_ce + 1;
-  uStack_b8 = 0xfffffffd;
-  uStack_b0 = 0x40;
-  uVar1 = (**(int (***)())(lbl_83219B8C + 0xc))(piVar7,0xffffffff80100080,&uStack_b8,auStack_c0,0,0,1,1)
-  ;
-  if ((uVar1 & 0xc0000000) == 0xc0000000) {
-    *piVar7 = -1;
-  }
-  else if (((*(unsigned int *)(param_1 + 0x1c) & 0x10) != 0) ||
-          (cVar6 = fn_82A23980(), *(char *)(param_1 + 0x19) == cVar6)) {
-    if (*(int *)(param_1 + 8) == 0) {
-      uVar1 = NtQueryInformationFile(*piVar7,auStack_c0,auStack_a0,0x38,0x22);
-      if ((uVar1 & 0xc0000000) == 0xc0000000) goto LAB_82a25640;
-      *(int *)(param_1 + 8) = iStack_74;
-    }
-    else {
-      uStack_78 = 0;
-      iStack_74 = *(int *)(param_1 + 8);
-    }
-    uVar1 = fn_82A242E0(param_1,&uStack_78,piVar3 + 3,piVar2 + 2);
-    if (((uVar1 & 0xc0000000) != 0xc0000000) &&
-       (iVar4 = fn_8265C940(0x48,lbl_8315D2EC), iVar4 != 0)) {
-      *(int **)(iVar4 + 0x40) = piVar2;
-      *piVar2 = *piVar2 + 1;
-      if (*(unsigned int *)(param_1 + 8) < 0x10001) {
-LAB_82a256cc:
-        *(unsigned int *)(iVar4 + 8) = 0;
-        *(unsigned __int64 *)(iVar4 + 0x28) = 0;
-        *(int **)(iVar4 + 0xc) = piVar3;
-        *(int *)(iVar4 + 0x3c) = iVar5;
-        *(int (***)())(iVar4 + 0x10) = fn_82A25330;
-        *(unsigned int *)(param_1 + 0x1c) = *(unsigned int *)(param_1 + 0x1c) | 0x20;
-        fn_82A20688(iVar4);
-        return 0;
-      }
-      iVar5 = fn_8265C940(0x48,lbl_8315D2EC);
-      if (iVar5 != 0) {
-        *(int **)(iVar5 + 0x40) = piVar2;
-        goto LAB_82a256cc;
-      }
-    }
-  }
-LAB_82a25640:
-  if (piVar3[3] != -1) {
-    (**(int (***)())(lbl_83219B8C + 4))();
-  }
-  if (*piVar7 != -1) {
-    (**(int (***)())(lbl_83219B8C + 4))();
-  }
-  fn_8265C990(piVar3,lbl_8315D2EC);
-  if (iVar4 != 0) {
-    fn_8265C990(iVar4,lbl_8315D2EC);
-  }
-LAB_82a256ac:
-  fn_8265C990(piVar2,lbl_8315D2EC);
-  uRam83219c54 = 0;
-  return 0x1f;
-}
+    CopyState_82A25478 *state;
+    CacheFiles_82A25478 *files;
+    CopyRequest_82A25478 *request = 0;
+    CopyRequest_82A25478 *continuation = 0;
+    unsigned int length;
+    Name_82A25478 name;
+    unsigned int ioStatus[2];
+    ObjectAttributes_82A25478 attributes;
+    FileInformation_82A25478 info;
+    unsigned int status;
 
+    lbl_83219B8C.copying = 1;
+    state = fn_8265C940(sizeof(*state), lbl_8315D2EC);
+    if (state == 0)
+        goto failed;
+    files = fn_8265C940(sizeof(*files), lbl_8315D2EC);
+    if (files == 0)
+        goto free_state;
+
+    files->entry = entry;
+    files->destination = -1;
+    files->source = -1;
+    name.text = fn_82A236C8(entry, &length);
+    name.length = (unsigned short)length;
+    name.capacity = (unsigned short)(length + 1);
+    attributes.root = -3;
+    attributes.flags = 0x40;
+    attributes.name = &name;
+    status = lbl_83219B8C.io->open(&files->source, 0x80100080, &attributes, ioStatus, 0, 0, 1, 1, 8);
+    if ((status & 0xc0000000) == 0xc0000000) {
+        files->source = -1;
+        goto free_files;
+    }
+    if (!(entry->flags & 0x10) && entry->source != fn_82A23980())
+        goto free_files;
+
+    if (entry->size == 0) {
+        status = NtQueryInformationFile(files->source, ioStatus, &info, sizeof(info), 0x22);
+        if ((status & 0xc0000000) == 0xc0000000)
+            goto free_files;
+        entry->size = info.size.words.low;
+    } else {
+        info.size.words.low = entry->size;
+        info.size.words.high = 0;
+    }
+    status = fn_82A242E0(entry, &info.size.whole, &files->destination, &state->id);
+    if ((status & 0xc0000000) == 0xc0000000)
+        goto free_files;
+    request = fn_8265C940(sizeof(*request), lbl_8315D2EC);
+    if (request == 0)
+        goto free_files;
+    request->copy = state;
+    state->requests++;
+    if (entry->size > 0x10000) {
+        continuation = fn_8265C940(sizeof(*continuation), lbl_8315D2EC);
+        if (continuation == 0)
+            goto free_files;
+        continuation->copy = state;
+    }
+    request->state = 0;
+    request->offset = 0;
+    request->files = files;
+    request->continuation = continuation;
+    request->complete = fn_82A25330;
+    entry->flags |= 0x20;
+    fn_82A20688(request);
+    return 0;
+
+free_files:
+    if (files->destination != -1)
+        lbl_83219B8C.io->close(files->destination);
+    if (files->source != -1)
+        lbl_83219B8C.io->close(files->source);
+    fn_8265C990(files, lbl_8315D2EC);
+    if (request != 0)
+        fn_8265C990(request, lbl_8315D2EC);
+    if (continuation != 0)
+        fn_8265C990(continuation, lbl_8315D2EC);
+free_state:
+    fn_8265C990(state, lbl_8315D2EC);
+failed:
+    lbl_83219B8C.copying = 0;
+    return 31;
+}
