@@ -1,55 +1,45 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_60;
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_8223B688();
-extern int fn_82868378();
-extern int fn_8286DA10();
-extern int fn_82FE68F0();
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
+typedef struct Iface_8286C730 Iface_8286C730;
 
+typedef struct Vtbl_8286C730 {
+    int (*Call0)(Iface_8286C730 *self, int owner, int id, float *volumes, int flag);
+} Vtbl_8286C730;
 
-unsigned __int64 fn_8286C730(int param_1,unsigned __int64 param_2)
+struct Iface_8286C730 {
+    Vtbl_8286C730 *vt;
+};
 
+typedef struct Owner_8286C730 {
+    int pad0;
+    Iface_8286C730 *iface;
+} Owner_8286C730;
+
+extern void fn_82230110(void *str, const char *text);
+extern void fn_82230300(void *str, int a, int b);
+extern void *fn_8223B688(void *out, void *text);
+extern void *fn_82868378(void);
+extern void fn_8286DA10(void *log, void *message, int result);
+extern int fn_82FE68F0(int id, int a, int b);
+
+int fn_8286C730(Owner_8286C730 *self, int listenerId)
 {
-  int iVar4;
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned char auStack_60 [32];
-  unsigned char auStack_40 [40];
-  
-  uStack_80 = lbl_821AAD20;
-  uStack_7c = 0;
-  uStack_78 = 0;
-  uStack_74 = 0;
-  uStack_70 = 0;
-  uStack_6c = 0;
-  iVar4 = (**(int (***)())**(unsigned int **)(param_1 + 4))
-                    (*(unsigned int **)(param_1 + 4),param_1,param_2,&uStack_80,1);
-  if (-1 < iVar4) {
-    uVar1 = fn_82FE68F0(param_2,1,0);
-    if ((int)uVar1 == 1) {
-      return 0x20270000;
-    }
-    fn_82230110(auStack_60,0xffffffff82021478);
-    uVar2 = fn_8223B688(auStack_40,auStack_60);
-    uVar3 = fn_82868378();
-    fn_8286DA10(uVar3,uVar2,uVar1);
-    fn_82230300(auStack_60,1,0);
-  }
-  return 0xffffffffa0270000;
-}
+    float volumes[6] = {0};
+    unsigned char text[32];
+    unsigned char message_buf[40];
+    Iface_8286C730 *iface;
+    int result;
+    void *message;
 
+    iface = self->iface;
+    if (iface->vt->Call0(iface, (int)self, listenerId, volumes, 1) < 0) {
+        return (int)0xa0270000;
+    }
+    result = fn_82FE68F0(listenerId, 1, 0);
+    if (result != 1) {
+        fn_82230110(text, "AK::SoundEngine::SetListenerSpatialization( ... )");
+        message = fn_8223B688(message_buf, text);
+        fn_8286DA10(fn_82868378(), message, result);
+        fn_82230300(text, 1, 0);
+        return (int)0xa0270000;
+    }
+    return 0x20270000;
+}
