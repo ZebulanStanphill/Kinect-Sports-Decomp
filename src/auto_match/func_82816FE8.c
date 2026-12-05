@@ -1,32 +1,45 @@
-extern int fn_82816EF0();
+typedef struct Entry_82816FE8 {
+    unsigned int id;
+    int first;  /* 0x4 */
+    int second; /* 0x8 */
+} Entry_82816FE8;
 
+typedef struct Table_82816FE8 {
+    char pad0[0x38];
+    unsigned int count; /* 0x38 */
+    int *offsets;       /* 0x3c */
+    int base;           /* 0x40 */
+    char pad44[0x74 - 0x44];
+    unsigned int skipped; /* 0x74 */
+} Table_82816FE8;
 
-void fn_82816FE8(int param_1,unsigned int param_2,unsigned int *param_3)
+typedef struct Result_82816FE8 {
+    int first;
+    int second;
+    int address;
+} Result_82816FE8;
 
+extern void fn_82816EF0(Table_82816FE8 *table, unsigned int index, Entry_82816FE8 **out);
+
+void fn_82816FE8(Table_82816FE8 *table, unsigned int index, Result_82816FE8 *result)
 {
-  int iVar1;
-  int aiStack_30;
-  
-  fn_82816EF0(param_1,param_2,&aiStack_30);
-  if (aiStack_30 == 0) {
-    iVar1 = 0;
-    *param_3 = 0;
-    param_3[1] = 0;
-  }
-  else {
-    *param_3 = *(unsigned int *)(aiStack_30 + 4);
-    param_3[1] = *(unsigned int *)(aiStack_30 + 8);
-    if (*(int *)(param_1 + 0x38) == 0) {
-      iVar1 = 0;
-    }
-    else {
-      if ((*(unsigned int *)(param_1 + 0x74) != 0) && (*(unsigned int *)(param_1 + 0x74) <= param_2)) {
-        param_2 = param_2 + 1;
-      }
-      iVar1 = *(int *)(*(int *)(param_1 + 0x3c) + param_2 * 4 + -4) + *(int *)(param_1 + 0x40);
-    }
-  }
-  param_3[2] = iVar1;
-  return;
-}
+    Entry_82816FE8 *entry;
 
+    fn_82816EF0(table, index, &entry);
+    if (entry != 0) {
+        result->first = entry->first;
+        result->second = entry->second;
+        if (table->count != 0) {
+            if (table->skipped != 0 && index >= table->skipped) {
+                index++;
+            }
+            result->address = table->offsets[index - 1] + table->base;
+        } else {
+            result->address = 0;
+        }
+    } else {
+        result->first = 0;
+        result->second = 0;
+        result->address = 0;
+    }
+}

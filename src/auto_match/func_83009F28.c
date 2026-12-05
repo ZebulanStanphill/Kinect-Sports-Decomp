@@ -1,24 +1,45 @@
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_832645AC;
-extern unsigned int uStack_1c;
+typedef struct Obj_83009F28 Obj_83009F28;
 
+typedef struct Msg_83009F28 {
+    Obj_83009F28 *sender;
+    unsigned int kind : 2;
+    unsigned int rest : 30;
+} Msg_83009F28;
 
-void fn_83009F28(void)
+typedef struct ObjVt_83009F28 {
+    char pad[0x44];
+    void (*post)(Obj_83009F28 *self, float delay, Msg_83009F28 *msg, int count);
+} ObjVt_83009F28;
 
+struct Obj_83009F28 {
+    ObjVt_83009F28 *vt;
+    char pad[0x9c];
+    unsigned char hi : 3;
+    unsigned char busy : 1;
+    unsigned char stopping : 1;
+    unsigned char lo : 3;
+};
+
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern Obj_83009F28 *lbl_832645AC;
+extern char lbl_832645B4[];
+
+static __forceinline void Stop(Obj_83009F28 *self)
 {
-  int *piVar1;
-  int *piStack_20;
-  unsigned int uStack_1c;
-  
-  RtlEnterCriticalSection(0xffffffff832645b4);
-  piVar1 = lbl_832645AC;
-  if (lbl_832645AC != (int *)0x0) {
-    piStack_20 = lbl_832645AC;
-    uStack_1c = uStack_1c & 0x3fffffff | 0x80000000;
-    *(unsigned char *)(lbl_832645AC + 0x28) = *(unsigned char *)(lbl_832645AC + 0x28) | 8;
-    (**(int (***)())(*piVar1 + 0x44))((double)lbl_821AAD20,piVar1,uStack_1c,&piStack_20,1);
-  }
-  RtlLeaveCriticalSection(0xffffffff832645b4);
-  return;
+    Msg_83009F28 msg;
+
+    msg.kind = 2;
+    msg.sender = self;
+    self->stopping = 1;
+    self->vt->post(self, 0.0f, &msg, 1);
 }
 
+void fn_83009F28(void)
+{
+    RtlEnterCriticalSection(lbl_832645B4);
+    if (lbl_832645AC != 0) {
+        Stop(lbl_832645AC);
+    }
+    RtlLeaveCriticalSection(lbl_832645B4);
+}

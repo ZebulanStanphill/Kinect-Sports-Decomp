@@ -1,34 +1,31 @@
-extern int fn_82260560();
-extern unsigned int lbl_82192734;
-extern unsigned int uRam831c996c;
+typedef struct Match_82399AD0 {
+    char unk000[0x2a4];
+    int pending; /* 0x2A4 */
+    char unk2A8[0xbd8 - 0x2a8];
+    int status;         /* 0xBD8 */
+    float scores[4];    /* 0xBDC */
+    float durations[4]; /* 0xBEC */
+} Match_82399AD0;
 
+extern int lbl_831C996C;
+extern void fn_82260560(int matchCounter, int score0, float duration0, int score1, float duration1,
+                        int score2, float duration2, int score3, float duration3);
 
-void fn_82399AD0(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7)
-
+void fn_82399AD0(Match_82399AD0 *match)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  __int64 lVar3;
-  
-  if (*(int *)(param_1 + 0x2a4) != 0) {
-    fn_82260560((double)*(float *)(param_1 + 0xbec),(double)*(float *)(param_1 + 0xbf0),
-                      (double)*(float *)(param_1 + 0xbf4),(double)*(float *)(param_1 + 0xbf8),
-                      uRam831c996c,(int)*(float *)(param_1 + 0xbdc),param_3,
-                      (int)*(float *)(param_1 + 0xbe0),param_5,(int)*(float *)(param_1 + 0xbe4),
-                      param_7,(int)*(float *)(param_1 + 0xbe8));
-    *(unsigned int *)(param_1 + 0xbd8) = 0;
-    uVar1 = lbl_82192734;
-    lVar3 = 4;
-    puVar2 = (unsigned int *)(param_1 + 0xbe8);
-    do {
-      puVar2[-3] = uVar1;
-      puVar2 = puVar2 + 1;
-      *puVar2 = uVar1;
-      lVar3 = lVar3 + -1;
-    } while (lVar3 != 0);
-    *(unsigned int *)(param_1 + 0x2a4) = 0;
-  }
-  return;
-}
+    int i;
+    float reset;
 
+    if (match->pending != 0) {
+        fn_82260560(lbl_831C996C, (int)match->scores[0], match->durations[0], (int)match->scores[1],
+                    match->durations[1], (int)match->scores[2], match->durations[2], (int)match->scores[3],
+                    match->durations[3]);
+        match->status = 0;
+        reset = -1.0f;
+        for (i = 0; i < 4; i++) {
+            match->scores[i] = reset;
+            match->durations[i] = reset;
+        }
+        match->pending = 0;
+    }
+}

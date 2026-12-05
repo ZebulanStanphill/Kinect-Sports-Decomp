@@ -1,26 +1,56 @@
-extern int fn_8304D6F0();
-extern unsigned int iStack_20;
-extern unsigned int uStack_1c;
+typedef struct Stream_8304DD90 Stream_8304DD90;
 
+typedef struct StreamVtbl_8304DD90 {
+    void *slots[16];
+    int (*read)(Stream_8304DD90 *self, int samples, int *position);
+} StreamVtbl_8304DD90;
 
-__int64 fn_8304DD90(int *param_1,unsigned int *param_2)
+typedef struct Format_8304DD90 {
+    char pad0[0x20];
+    unsigned int rate;
+} Format_8304DD90;
 
+typedef struct Voice_8304DD90 {
+    char pad0[0x6c];
+    Format_8304DD90 *format;
+    char pad70[0x60];
+    unsigned int position;
+    char padD4[7];
+    unsigned char flags;
+} Voice_8304DD90;
+
+struct Stream_8304DD90 {
+    StreamVtbl_8304DD90 *vtbl;
+    int pad4;
+    Voice_8304DD90 *voice;
+    char padC[0x10];
+    int state;
+    char pad20[0xc];
+    unsigned int length;
+    unsigned int start;
+    char pad34[0x14];
+    int samples;
+    char pad4C[0xc];
+    unsigned char pending;
+};
+
+extern void fn_8304D6F0(Stream_8304DD90 *self, unsigned int frames, int *samples, int *state);
+
+int fn_8304DD90(Stream_8304DD90 *self, unsigned int *cursor)
 {
-  int iVar1;
-  int iStack_20;
-  unsigned int uStack_1c;
-  
-  fn_8304D6F0(param_1,((unsigned __int64)*(unsigned int *)(*(int *)(param_1[2] + 0x6c) + 0x20) *
-                       (unsigned __int64)*(unsigned int *)(param_1[2] + 0xd0)) / 48000 & 0xffffffff,&iStack_20,
-               param_1 + 7);
-  *(unsigned char *)(param_1 + 0x16) = 0;
-  param_1[0x12] = iStack_20;
-  iVar1 = (**(int (***)())(*param_1 + 0x40))(param_1,iStack_20,&uStack_1c);
-  *param_2 = iVar1 + param_1[0xc];
-  iVar1 = param_1[2];
-  *(unsigned int *)(iVar1 + 0xd0) = uStack_1c;
-  *(unsigned char *)(iVar1 + 0xdb) = *(unsigned char *)(iVar1 + 0xdb) & 0x7f;
-  return 2 - (unsigned __int64)
-             ((unsigned __int64)*param_2 < (unsigned __int64)(unsigned int)param_1[0xb] + (unsigned __int64)(unsigned int)param_1[0xc]);
-}
+    int samples;
+    int position;
+    Voice_8304DD90 *voice;
 
+    fn_8304D6F0(self,
+                (unsigned int)((unsigned __int64)self->voice->format->rate *
+                               (unsigned __int64)self->voice->position / 48000),
+                &samples, &self->state);
+    self->pending = 0;
+    self->samples = samples;
+    *cursor = self->vtbl->read(self, samples, &position) + self->start;
+    voice = self->voice;
+    voice->position = position;
+    voice->flags = voice->flags & 0x7f;
+    return (*cursor < self->length + self->start) ? 1 : 2;
+}

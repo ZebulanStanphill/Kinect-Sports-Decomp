@@ -1,24 +1,15 @@
-extern int fn_829F5398();
-extern int fn_82A0D610();
-extern unsigned int lbl_82002AE0;
+extern void fn_829F5398(void *p);
+extern void fn_82A0D610(void *p, int index, int flags, float value);
 
-
-void fn_829F5D58(int param_1)
-
+void fn_829F5D58(char *self)
 {
-  __int64 lVar1;
-  double dVar2;
-  
-  lVar1 = 0;
-  *(unsigned int *)(param_1 + 4) = 0;
-  *(unsigned int *)(param_1 + 0x10678) = 0;
-  *(unsigned int *)(param_1 + 0x10694) = 0;
-  fn_829F5398(param_1 + 0x10);
-  dVar2 = (double)lbl_82002AE0;
-  do {
-    fn_82A0D610(dVar2,param_1 + 0xb0,lVar1,0);
-    lVar1 = lVar1 + 1;
-  } while ((int)lVar1 < 3);
-  return;
+    int i = 0;
+    *(int *)(self + 0x4) = 0;
+    *(int *)(self + 0x10678) = 0;
+    *(int *)(self + 0x10694) = 0;
+    fn_829F5398(self + 0x10);
+    do {
+        fn_82A0D610(self + 0xb0, i, 0, 1.0f);
+        i++;
+    } while (i < 3);
 }
-

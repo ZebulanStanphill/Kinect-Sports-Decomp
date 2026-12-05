@@ -1,68 +1,88 @@
-extern unsigned int *auStack_40;
-extern int fn_82E50BE8();
-extern int fn_82E50CB8();
-extern int fn_82E50F10();
-extern int fn_82E561A8();
-extern int memcpy();
+/* Creates an object (0x68 bytes) copying the owner's state and its buffer of 16-bit units under the
+   owner's lock, then returns the requested interface through out (HRESULT). */
+typedef struct Quad_82E56228 {
+    int v[4];
+} Quad_82E56228;
 
+typedef struct State_82E56228 {
+    Quad_82E56228 head; /* 0x00 */
+    int unk10;          /* 0x10 */
+    int unk14;          /* 0x14 */
+    unsigned int count; /* 0x18 */
+} State_82E56228;
 
-unsigned __int64 fn_82E56228(int param_1,unsigned int *param_2)
+typedef struct Object_82E56228 Object_82E56228;
 
+typedef struct ObjectVtbl_82E56228 {
+    int (*QueryInterface)(Object_82E56228 *self, const void *iid, void **out);
+    void *slots1[10];
+    void (*Delete)(Object_82E56228 *self, int flags); /* 0x2c */
+} ObjectVtbl_82E56228;
+
+struct Object_82E56228 {
+    ObjectVtbl_82E56228 *vtable;
+    char pad4[0x44 - 0x4];
+    State_82E56228 state;  /* 0x44 */
+    unsigned int capacity; /* 0x60 */
+    unsigned short *data;  /* 0x64 */
+};
+
+typedef struct Owner_82E56228 {
+    char pad0[0x8];
+    char lock[0x44 - 0x8]; /* 0x08 */
+    State_82E56228 state;  /* 0x44 */
+    unsigned int capacity; /* 0x60 */
+    unsigned short *data;  /* 0x64 */
+} Owner_82E56228;
+
+extern char lbl_8215ED78[];
+extern void fn_82E50CB8(void *lock);
+extern void fn_82E50F10(void *lock);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern Object_82E56228 *fn_82E561A8(void *mem, int *hr);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+
+int fn_82E56228(Owner_82E56228 *owner, void **out)
 {
-  unsigned __int64 uVar1;
-  int *piVar3;
-  __int64 lVar2;
-  unsigned __int64 in_r8;
-  unsigned __int64 uVar4;
-  unsigned int auStack_40;
-  
-  uVar4 = 0;
-  auStack_40 = 0;
-  if (param_2 == (unsigned int *)0x0) {
-    return 0xffffffff80070057;
-  }
-  *param_2 = 0;
-  fn_82E50CB8(param_1 + 8);
-  uVar1 = fn_82E50BE8(0x68,0,0,0,0);
-  if ((uVar1 & 0xffffffff) == 0) {
-    piVar3 = (int *)0x0;
-  }
-  else {
-    piVar3 = (int *)fn_82E561A8(uVar1,&auStack_40);
-    uVar4 = (unsigned __int64)auStack_40;
-  }
-  if (piVar3 == (int *)0x0) {
-    uVar4 = 0xffffffff8007000e;
-  }
-  else {
-    if (-1 < (int)uVar4) {
-      piVar3[0x11] = *(int *)(param_1 + 0x44);
-      piVar3[0x12] = *(int *)(param_1 + 0x48);
-      piVar3[0x13] = *(int *)(param_1 + 0x4c);
-      piVar3[0x14] = *(int *)(param_1 + 0x50);
-      piVar3[0x15] = *(int *)(param_1 + 0x54);
-      piVar3[0x16] = *(int *)(param_1 + 0x58);
-      piVar3[0x17] = *(int *)(param_1 + 0x5c);
-      piVar3[0x18] = *(int *)(param_1 + 0x5c);
-      lVar2 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x5c) & 0x7fffffff) << 1;
-      if (0x7fffffff < *(unsigned int *)(param_1 + 0x5c)) {
-        lVar2 = -1;
-      }
-      uVar4 = fn_82E50BE8(lVar2,0,0,0,0,in_r8,piVar3 + 0x11);
-      piVar3[0x19] = (int)uVar4;
-      if ((uVar4 & 0xffffffff) == 0) {
-        uVar4 = 0xffffffff8007000e;
-      }
-      else {
-        memcpy(uVar4,*(unsigned int *)(param_1 + 100),*(int *)(param_1 + 0x5c) << 1);
-        uVar4 = (**(int (***)())*piVar3)(piVar3,0xffffffff8215ed78,param_2);
-        if (-1 < (__int64)uVar4) goto LAB_82e5639c;
-      }
-    }
-    (**(int (***)())(*piVar3 + 0x2c))(piVar3,1);
-  }
-LAB_82e5639c:
-  fn_82E50F10(param_1 + 8);
-  return uVar4;
-}
+    int hr = 0;
+    Object_82E56228 *object;
+    void *mem;
+    unsigned int count;
+    unsigned int size;
 
+    if (out == 0)
+        return 0x80070057;
+    *out = 0;
+    fn_82E50CB8(owner->lock);
+    mem = fn_82E50BE8(0x68, 0, 0, 0, 0);
+    if (mem != 0)
+        object = fn_82E561A8(mem, &hr);
+    else
+        object = 0;
+    if (object == 0) {
+        hr = 0x8007000e;
+        goto done;
+    }
+    if (hr < 0)
+        goto fail;
+    object->state.head = owner->state.head;
+    object->state.unk10 = owner->state.unk10;
+    object->state.unk14 = owner->state.unk14;
+    object->state.count = owner->state.count;
+    object->capacity = owner->state.count;
+    count = owner->state.count;
+    size = count <= 0x7fffffff ? count * 2 : 0xffffffff;
+    object->data = fn_82E50BE8(size, 0, 0, 0, 0);
+    if (object->data == 0) {
+        hr = 0x8007000e;
+        goto fail;
+    }
+    memcpy(object->data, owner->data, owner->state.count * 2);
+    if ((hr = object->vtable->QueryInterface(object, lbl_8215ED78, out)) >= 0)
+        goto done;
+fail:
+    object->vtable->Delete(object, 1);
+done:
+    fn_82E50F10(owner->lock);
+    return hr;
+}

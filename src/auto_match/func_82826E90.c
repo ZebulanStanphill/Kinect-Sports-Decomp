@@ -1,57 +1,65 @@
-extern int fn_8282D0E0();
-extern unsigned int iStack00000014;
-extern unsigned int stack0x00000014;
+typedef struct Group_82826E90 {
+    unsigned int section;
+    unsigned int count;
+    int pad8;
+    int size;
+    int pad10;
+} Group_82826E90;
 
+typedef struct File_82826E90 {
+    char pad0[0x2c];
+    unsigned int groupCount;
+    unsigned int count;
+    char pad34[0x98];
+    void *handle;
+    char padD0[0x1c];
+    Group_82826E90 *groups;
+    unsigned int *offsets;
+    char pad104[0x40];
+    unsigned char flags;
+} File_82826E90;
 
-void fn_82826E90(int param_1,unsigned int param_2,int param_3,unsigned int *param_4,int *param_5)
+extern int fn_8282D0E0(void *handle, int level, File_82826E90 **pfile);
 
+void fn_82826E90(File_82826E90 *file, unsigned int pos, unsigned int section, unsigned int *offset, int *size)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int *piVar7;
-  int iStack00000014;
-  
-  *param_4 = 0;
-  *param_5 = 0;
-  if ((*(unsigned char *)(param_1 + 0x134) & 8) == 0) {
-    iStack00000014 = param_1;
-    fn_8282D0E0(*(unsigned int *)(param_1 + 0xcc),4,&stack0x00000014);
-    param_1 = iStack00000014;
-  }
-  if (*(int *)(param_1 + 0x30) != 0) {
-    iVar4 = 0;
-    uVar3 = 0;
-    if (*(unsigned int *)(param_1 + 0x2c) != 0) {
-      piVar7 = *(int **)(param_1 + 0xec);
-      do {
-        if (*piVar7 == param_3) {
-          uVar5 = 0;
-          if (piVar7[1] != 0) {
-            iVar6 = iVar4 << 2;
-            do {
-              uVar1 = *(unsigned int *)(iVar6 + *(int *)(param_1 + 0xf0));
-              if (param_2 < uVar1) break;
-              if ((int)(param_2 - uVar1) < piVar7[3]) {
-                *param_4 = uVar1;
-                *param_5 = piVar7[3];
-                return;
-              }
-              uVar5 = uVar5 + 1;
-              iVar6 = iVar6 + 4;
-            } while (uVar5 < (unsigned int)piVar7[1]);
-          }
-        }
-        piVar2 = piVar7 + 1;
-        uVar3 = uVar3 + 1;
-        piVar7 = piVar7 + 5;
-        iVar4 = *piVar2 + iVar4;
-      } while (uVar3 < *(unsigned int *)(param_1 + 0x2c));
-    }
-  }
-  return;
-}
+    int base;
+    unsigned int g;
+    unsigned int j;
+    Group_82826E90 *group;
 
+    *offset = 0;
+    *size = 0;
+    if ((file->flags & 8) == 0) {
+        fn_8282D0E0(file->handle, 4, &file);
+    }
+    if (file->count != 0) {
+        base = 0;
+        g = 0;
+        if (file->groupCount != 0) {
+            group = file->groups;
+            do {
+                if (group->section == section) {
+                    j = 0;
+                    if (group->count != 0) {
+                        do {
+                            unsigned int start = file->offsets[base + j];
+                            if (pos < start) {
+                                break;
+                            }
+                            if ((int)(pos - start) < group->size) {
+                                *offset = start;
+                                *size = group->size;
+                                return;
+                            }
+                            j++;
+                        } while (j < group->count);
+                    }
+                }
+                g++;
+                base = group->count + base;
+                group++;
+            } while (g < file->groupCount);
+        }
+    }
+}

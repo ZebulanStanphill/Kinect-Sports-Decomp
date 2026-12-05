@@ -1,37 +1,59 @@
-extern int fn_8267BE38();
-extern int fn_8267C4F0();
-extern int fn_826DF960();
-extern int fn_8275C2C0();
+typedef struct Child_826CE308 Child_826CE308;
 
+typedef struct ChildVtbl_826CE308 {
+    void *slots[3];
+    void (*close)(Child_826CE308 *self);
+} ChildVtbl_826CE308;
 
-void fn_826CE308(int param_1)
+struct Child_826CE308 {
+    ChildVtbl_826CE308 *vtbl;
+};
 
+typedef struct Owner_826CE308 {
+    int pad0[2];
+    void *table;
+    void *tableEnd;
+    int pad10;
+    void **items;
+    unsigned int itemCount;
+    int pad1C;
+    Child_826CE308 *child;
+} Owner_826CE308;
+
+extern void fn_8267BE38(void *p);
+extern void fn_8267C4F0(void *p);
+extern void fn_826DF960(void *begin, void *end);
+extern void fn_8275C2C0(void *item);
+
+void fn_826CE308(Owner_826CE308 *self)
 {
-  unsigned int uVar1;
-  int iVar2;
-  
-  uVar1 = 0;
-  if (*(int **)(param_1 + 0x20) != (int *)0x0) {
-    (**(int (***)())(**(int **)(param_1 + 0x20) + 0xc))();
-    if (*(int *)(param_1 + 0x20) != 0) {
-      fn_8267C4F0();
-    }
-    *(unsigned int *)(param_1 + 0x20) = 0;
-  }
-  if (*(int *)(param_1 + 0x18) != 0) {
-    iVar2 = 0;
-    do {
-      fn_8275C2C0(*(unsigned int *)(iVar2 + *(int *)(param_1 + 0x14)));
-      uVar1 = uVar1 + 1;
-      iVar2 = iVar2 + 4;
-    } while (uVar1 < *(unsigned int *)(param_1 + 0x18));
-  }
-  if (*(int *)(param_1 + 0x20) != 0) {
-    fn_8267C4F0();
-  }
-  fn_8267BE38(*(unsigned int *)(param_1 + 0x14));
-  fn_826DF960(*(unsigned int *)(param_1 + 8),*(unsigned int *)(param_1 + 0xc));
-  fn_8267BE38(*(unsigned int *)(param_1 + 8));
-  return;
-}
+    unsigned int i;
+    Child_826CE308 **child;
 
+    i = 0;
+    child = &self->child;
+    if ((int)*child != 0) {
+        Child_826CE308 **slot = child;
+
+        (*slot)->vtbl->close(*slot);
+        if (*slot != 0) {
+            fn_8267C4F0(*slot);
+        }
+        *slot = 0;
+    }
+    if (self->itemCount > 0) {
+        int offset = 0;
+
+        do {
+            fn_8275C2C0(*(void **)(offset + (char *)self->items));
+            offset += 4;
+            i++;
+        } while (i < self->itemCount);
+    }
+    if (*child != 0) {
+        fn_8267C4F0(*child);
+    }
+    fn_8267BE38(self->items);
+    fn_826DF960(self->table, self->tableEnd);
+    fn_8267BE38(self->table);
+}

@@ -1,116 +1,112 @@
-#define TBLr 0
-extern int fn_82D8A4F0();
-extern unsigned int lbl_82132BC4;
+typedef struct TimerEntry_82DACAE8 {
+    const char *name;
+    unsigned int time;
+    int pad;
+} TimerEntry_82DACAE8;
+
+typedef struct TimerStream_82DACAE8 {
+    int pad0;
+    TimerEntry_82DACAE8 *current;
+    int pad8;
+    TimerEntry_82DACAE8 *end;
+} TimerStream_82DACAE8;
+
+extern unsigned __int64 __mftb();
+extern TimerStream_82DACAE8 *KeTlsGetValue(unsigned int);
 extern unsigned int lbl_8323B4A0;
 
-
-void fn_82DACAE8(int param_1)
-
+static __forceinline void timer(const char *name)
 {
-  short sVar1;
-  unsigned int *puVar2;
-  int *piVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  
-  iVar6 = *(int *)(param_1 + 0x214);
-  if ((iVar6 != 0) && (uVar7 = (unsigned __int64)*(unsigned short *)(iVar6 + 0xc) - 1, -1 < (__int64)uVar7)) {
-    lVar8 = (uVar7 & 0x3fffffff) << 2;
-    do {
-      if (*(int *)((int)lVar8 + *(int *)(iVar6 + 8)) != 0) {
-        iVar5 = KeTlsGetValue(lbl_8323B4A0);
-        puVar2 = *(unsigned int **)(iVar5 + 4);
-        if (puVar2 < *(unsigned int **)(iVar5 + 0xc)) {
-          *puVar2 = "TtentRemCb";
-          uVar4 = TBLr;
-          puVar2[1] = (int)uVar4;
-          *(unsigned int **)(iVar5 + 4) = puVar2 + 3;
-        }
-        piVar3 = *(int **)((int)lVar8 + *(int *)(iVar6 + 8));
-        (**(int (***)())(*piVar3 + 8))(piVar3,param_1);
-        iVar5 = KeTlsGetValue(lbl_8323B4A0);
-        puVar2 = *(unsigned int **)(iVar5 + 4);
-        if (puVar2 < *(unsigned int **)(iVar5 + 0xc)) {
-          *puVar2 = &lbl_82132BC4;
-          uVar4 = TBLr;
-          puVar2[1] = (int)uVar4;
-          *(unsigned int **)(iVar5 + 4) = puVar2 + 3;
-        }
-      }
-      uVar7 = uVar7 - 1;
-      lVar8 = lVar8 + -4;
-    } while (-1 < (__int64)uVar7);
-  }
-  sVar1 = *(short *)(param_1 + 0xb0);
-  while (sVar1 != 0) {
-    iVar6 = KeTlsGetValue(lbl_8323B4A0);
-    puVar2 = *(unsigned int **)(iVar6 + 4);
-    if (puVar2 < *(unsigned int **)(iVar6 + 0xc)) {
-      *puVar2 = "TtentRemCb";
-      uVar4 = TBLr;
-      puVar2[1] = (int)uVar4;
-      *(unsigned int **)(iVar6 + 4) = puVar2 + 3;
+    TimerStream_82DACAE8 *stream = KeTlsGetValue(lbl_8323B4A0);
+    if (stream->current < stream->end) {
+        TimerEntry_82DACAE8 *entry = stream->current;
+        entry->name = name;
+        entry->time = (unsigned)__mftb();
+        stream->current = entry + 1;
     }
-    (**(int (***)())(*(int *)**(unsigned int **)(param_1 + 0xac) + 0x10))
-              ((int *)**(unsigned int **)(param_1 + 0xac),param_1);
-    iVar6 = KeTlsGetValue(lbl_8323B4A0);
-    puVar2 = *(unsigned int **)(iVar6 + 4);
-    if (puVar2 < *(unsigned int **)(iVar6 + 0xc)) {
-      *puVar2 = &lbl_82132BC4;
-      uVar4 = TBLr;
-      puVar2[1] = (int)uVar4;
-      *(unsigned int **)(iVar6 + 4) = puVar2 + 3;
-    }
-    sVar1 = *(short *)(param_1 + 0xb0);
-  }
-  fn_82D8A4F0(param_1);
-  iVar6 = *(int *)(param_1 + 0xb8);
-  while (iVar6 != 0) {
-    iVar6 = KeTlsGetValue(lbl_8323B4A0);
-    puVar2 = *(unsigned int **)(iVar6 + 4);
-    if (puVar2 < *(unsigned int **)(iVar6 + 0xc)) {
-      *puVar2 = "TtentRemCb";
-      uVar4 = TBLr;
-      puVar2[1] = (int)uVar4;
-      *(unsigned int **)(iVar6 + 4) = puVar2 + 3;
-    }
-    (**(int (***)())(*(int *)**(unsigned int **)(param_1 + 0xb4) + 0x10))
-              ((int *)**(unsigned int **)(param_1 + 0xb4),param_1);
-    iVar6 = KeTlsGetValue(lbl_8323B4A0);
-    puVar2 = *(unsigned int **)(iVar6 + 4);
-    if (puVar2 < *(unsigned int **)(iVar6 + 0xc)) {
-      *puVar2 = &lbl_82132BC4;
-      uVar4 = TBLr;
-      puVar2[1] = (int)uVar4;
-      *(unsigned int **)(iVar6 + 4) = puVar2 + 3;
-    }
-    iVar6 = *(int *)(param_1 + 0xb8);
-  }
-  sVar1 = *(short *)(param_1 + 0x20c);
-  while (sVar1 != 0) {
-    iVar6 = KeTlsGetValue(lbl_8323B4A0);
-    puVar2 = *(unsigned int **)(iVar6 + 4);
-    if (puVar2 < *(unsigned int **)(iVar6 + 0xc)) {
-      *puVar2 = "TtentRemCb";
-      uVar4 = TBLr;
-      puVar2[1] = (int)uVar4;
-      *(unsigned int **)(iVar6 + 4) = puVar2 + 3;
-    }
-    (**(int (***)())(*(int *)**(unsigned int **)(param_1 + 0x208) + 0x18))
-              ((int *)**(unsigned int **)(param_1 + 0x208),param_1);
-    iVar6 = KeTlsGetValue(lbl_8323B4A0);
-    puVar2 = *(unsigned int **)(iVar6 + 4);
-    if (puVar2 < *(unsigned int **)(iVar6 + 0xc)) {
-      *puVar2 = &lbl_82132BC4;
-      uVar4 = TBLr;
-      puVar2[1] = (int)uVar4;
-      *(unsigned int **)(iVar6 + 4) = puVar2 + 3;
-    }
-    sVar1 = *(short *)(param_1 + 0x20c);
-  }
-  return;
 }
 
+struct Obj_82DACAE8;
+
+typedef struct Vt_82DACAE8 {
+    void *s0;
+    void *s1;
+    void (*v2)(void *self, struct Obj_82DACAE8 *o);
+    void *s3;
+    void (*v4)(void *self, struct Obj_82DACAE8 *o);
+    void *s5;
+    void (*v6)(void *self, struct Obj_82DACAE8 *o);
+} Vt_82DACAE8;
+
+typedef struct Cb_82DACAE8 {
+    Vt_82DACAE8 *vt;
+} Cb_82DACAE8;
+
+typedef struct VecA_82DACAE8 {
+    int pad0;
+    int pad4;
+    Cb_82DACAE8 **data;
+    unsigned short count;
+} VecA_82DACAE8;
+
+typedef struct ListS_82DACAE8 {
+    Cb_82DACAE8 **data;
+    unsigned short count;
+} ListS_82DACAE8;
+
+typedef struct ListI_82DACAE8 {
+    Cb_82DACAE8 **data;
+    int count;
+} ListI_82DACAE8;
+
+typedef struct Obj_82DACAE8 {
+    char pad0[0xac];
+    ListS_82DACAE8 a;
+    ListI_82DACAE8 b;
+    char padbc[0x208 - 0xbc];
+    ListS_82DACAE8 c;
+    char pad210[4];
+    VecA_82DACAE8 *vec;
+} Obj_82DACAE8;
+
+extern void fn_82D8A4F0(Obj_82DACAE8 *o);
+
+void fn_82DACAE8(Obj_82DACAE8 *o)
+{
+    VecA_82DACAE8 *v = o->vec;
+    int i;
+    ListS_82DACAE8 *a;
+    ListI_82DACAE8 *b;
+    ListS_82DACAE8 *c;
+
+    if (v != 0) {
+        Cb_82DACAE8 **data;
+        for (i = v->count - 1; i >= 0; i--) {
+            data = v->data;
+            if (data[i] != 0) {
+                timer("TtentRemCb");
+                v->data[i]->vt->v2(v->data[i], o);
+                timer("Et");
+            }
+        }
+    }
+    a = &o->a;
+    while (a->count != 0) {
+        timer("TtentRemCb");
+        (*a->data)->vt->v4(*a->data, o);
+        timer("Et");
+    }
+    b = &o->b;
+    fn_82D8A4F0(o);
+    while (b->count != 0) {
+        timer("TtentRemCb");
+        (*b->data)->vt->v4(*b->data, o);
+        timer("Et");
+    }
+    c = &o->c;
+    while (c->count != 0) {
+        timer("TtentRemCb");
+        (*c->data)->vt->v6(*c->data, o);
+        timer("Et");
+    }
+}

@@ -1,48 +1,78 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_70;
-extern int fn_82E49100();
-extern int fn_82E50330();
-extern int fn_82E50CB8();
-extern int fn_82E50F10();
-extern unsigned int uStack_58;
+#include <string.h>
 
+typedef struct Variant_82E63E98 {
+    unsigned __int64 a;
+    unsigned __int64 b;
+} Variant_82E63E98;
 
-__int64 fn_82E63E98(int param_1,int *param_2)
+typedef struct Stream_82E63E98 Stream_82E63E98;
 
+typedef struct StreamVtbl_82E63E98 {
+    void *slots[3];
+    int (*Read)(Stream_82E63E98 *self, void *buf, unsigned int size, unsigned int *read);
+} StreamVtbl_82E63E98;
+
+struct Stream_82E63E98 {
+    StreamVtbl_82E63E98 *vt;
+};
+
+typedef struct Sink_82E63E98 Sink_82E63E98;
+
+typedef struct SinkVtbl_82E63E98 {
+    void *slots[6];
+    int (*Add)(Sink_82E63E98 *self, void *key, Variant_82E63E98 *value);
+} SinkVtbl_82E63E98;
+
+struct Sink_82E63E98 {
+    SinkVtbl_82E63E98 *vt;
+};
+
+extern int fn_82E49100(Stream_82E63E98 *stream, Variant_82E63E98 *value);
+extern void fn_82E50330(Variant_82E63E98 *value);
+extern void fn_82E50CB8(void *lock);
+extern void fn_82E50F10(void *lock);
+
+/* PropVariantInit */
+#define VariantInit_82E63E98(pv) memset((pv), 0, sizeof(Variant_82E63E98))
+
+int fn_82E63E98(char *self, Stream_82E63E98 *stream)
 {
-  unsigned int uVar1;
-  __int64 lVar2;
-  unsigned int auStack_70 [4];
-  unsigned char auStack_60 [8];
-  unsigned __int64 uStack_58;
-  unsigned char auStack_50 [16];
-  unsigned char auStack_40 [16];
-  
-  fn_82E50CB8(param_1 + 8);
-  if (param_2 == (int *)0x0) {
-    lVar2 = -0x7fffbffd;
-  }
-  else {
-    uVar1 = 0;
-    uStack_58 = 0;
-    lVar2 = (**(int (***)())(*param_2 + 0xc))(param_2,auStack_70,4,0);
-    if ((-1 < lVar2) && (auStack_70[0] != 0)) {
-      do {
-        lVar2 = (**(int (***)())(*param_2 + 0xc))(param_2,auStack_50,0x10,0);
-        if (lVar2 < 0) break;
-        lVar2 = (**(int (***)())(*param_2 + 0xc))(param_2,auStack_40,4,0);
-        if (lVar2 < 0) break;
-        lVar2 = fn_82E49100(param_2,auStack_60);
-        if (lVar2 < 0) break;
-        lVar2 = (**(int (***)())(*(int *)(param_1 + -4) + 0x18))(param_1 + -4,auStack_50,auStack_60);
-        fn_82E50330(auStack_60);
-        uVar1 = uVar1 + 1;
-      } while (uVar1 < auStack_70[0]);
-    }
-  }
-  fn_82E50F10(param_1 + 8);
-  return lVar2;
-}
+    int hr;
+    Variant_82E63E98 value;
+    unsigned int count;
+    char key[16];
+    char extra[16];
 
+    fn_82E50CB8(self + 8);
+    if (stream == 0) {
+        hr = 0x80004003;
+    } else {
+        unsigned int i = 0;
+        VariantInit_82E63E98(&value);
+        hr = stream->vt->Read(stream, &count, 4, 0);
+        if (hr >= 0 && count != 0) {
+            do {
+                hr = stream->vt->Read(stream, key, 0x10, 0);
+                if (hr < 0) {
+                    break;
+                }
+                hr = stream->vt->Read(stream, extra, 4, 0);
+                if (hr < 0) {
+                    break;
+                }
+                hr = fn_82E49100(stream, &value);
+                if (hr < 0) {
+                    break;
+                }
+                {
+                    Sink_82E63E98 *sink = (Sink_82E63E98 *)(self - 4);
+                    hr = sink->vt->Add(sink, key, &value);
+                }
+                fn_82E50330(&value);
+                i++;
+            } while (i < count);
+        }
+    }
+    fn_82E50F10(self + 8);
+    return hr;
+}

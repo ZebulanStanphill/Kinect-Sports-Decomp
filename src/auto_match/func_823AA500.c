@@ -1,29 +1,41 @@
-extern unsigned int ltcg_pool_0_0f;
+struct Obj_823AA500;
 
+typedef struct {
+    int pad0;
+    int (*f4)(struct Obj_823AA500 *);
+    int pad1[2];
+    int (*f10)(struct Obj_823AA500 *);
+    int pad2[0x9c / 4 - 5];
+    void (*f9c)(struct Obj_823AA500 *, void *, int, int);
+} VT_823AA500;
 
-void fn_823AA500(int *param_1,unsigned __int64 param_2)
+typedef struct Obj_823AA500 {
+    VT_823AA500 *vt;
+    int pad0[5];
+    int f18;
+    int pad1;
+    int f20;
+    int pad2[3];
+    int f30, f34, f38, f3c, f40, f44, f48, f4c, f50, f54;
+    float f58;
+} Obj_823AA500;
 
+void fn_823AA500(Obj_823AA500 *o, void *p2)
 {
-  int iVar1;
-  
-  iVar1 = (**(int (***)())(*param_1 + 0x10))();
-  param_1[0x14] = iVar1;
-  iVar1 = (**(int (***)())(*param_1 + 4))(param_1);
-  param_1[0x13] = iVar1;
-  param_1[8] = 0;
-  param_1[0xc] = 0;
-  iVar1 = ltcg_pool_0_0f;
-  param_1[0xd] = 0;
-  param_1[0xe] = 0;
-  param_1[0x16] = iVar1;
-  param_1[0x10] = 0;
-  param_1[0x12] = 0;
-  param_1[6] = param_1[6] + 1;
-  param_1[0xf] = 8;
-  param_1[0x11] = 8;
-  param_1[0x15] = 9;
-  iVar1 = (**(int (***)())(*param_1 + 4))(param_1);
-  (**(int (***)())(*param_1 + 0x9c))(param_1,param_2,iVar1 == 0,8);
-  return;
+    int c;
+    o->f50 = o->vt->f10(o);
+    o->f4c = o->vt->f4(o);
+    o->f20 = 0;
+    o->f30 = 0;
+    o->f34 = 0;
+    o->f38 = 0;
+    o->f58 = 0.0f;
+    o->f40 = 0;
+    o->f48 = 0;
+    o->f18 = o->f18 + 1;
+    o->f3c = 8;
+    o->f44 = 8;
+    o->f54 = 9;
+    c = o->vt->f4(o);
+    o->vt->f9c(o, p2, c == 0, 8);
 }
-

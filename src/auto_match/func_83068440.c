@@ -1,31 +1,35 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8305E648();
+/* Walks a binary tree: a leaf node hands every item of the owner's list to fn_8305E648, an inner node
+   recurses into its children (the right one as a tail call). */
+typedef struct Item_83068440 {
+    char pad0[0x4];
+    struct Item_83068440 *next; /* 0x04 */
+    char pad8[0x8];
+    char data[1]; /* 0x10 */
+} Item_83068440;
 
+typedef struct Node_83068440 {
+    char pad0[0x30];
+    struct Node_83068440 *left;  /* 0x30 */
+    struct Node_83068440 *right; /* 0x34 */
+    char pad38[0xc];
+    Item_83068440 *items; /* 0x44 */
+} Node_83068440;
 
-void fn_83068440(int param_1,int param_2,unsigned __int64 param_3)
+extern void fn_8305E648(void *data, void *context);
 
+void fn_83068440(Node_83068440 *owner, Node_83068440 *node, void *context)
 {
-  int iVar1;
-  bool bVar2;
-  
-  do {
-    if ((*(int *)(param_2 + 0x30) != 0) || (bVar2 = true, *(int *)(param_2 + 0x34) != 0)) {
-      bVar2 = false;
-    }
-    if (bVar2) {
-      for (iVar1 = *(int *)(param_1 + 0x44); iVar1 != 0; iVar1 = *(int *)(iVar1 + 4)) {
-        fn_8305E648(iVar1 + 0x10,param_3);
-      }
-      return;
-    }
-    if (*(int *)(param_2 + 0x30) != 0) {
-      fn_83068440(*(unsigned int *)(param_2 + 0x30),*(unsigned int *)(param_2 + 0x30),param_3);
-    }
-    param_1 = *(int *)(param_2 + 0x34);
-    param_2 = param_1;
-  } while (param_1 != 0);
-  return;
-}
+    Item_83068440 *item;
+    unsigned char leaf;
 
+    leaf = node->left == 0 && node->right == 0;
+    if (leaf) {
+        for (item = owner->items; item != 0; item = item->next)
+            fn_8305E648(item->data, context);
+        return;
+    }
+    if (node->left != 0)
+        fn_83068440(node->left, node->left, context);
+    if (node->right != 0)
+        fn_83068440(node->right, node->right, context);
+}

@@ -1,29 +1,50 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_827A0BD0();
+typedef struct Entry_827A1590 {
+    unsigned int flags;
+    int pad4;
+    unsigned int value;
+} Entry_827A1590;
 
+typedef struct EntryArray_827A1590 {
+    Entry_827A1590 **data;
+    unsigned int size;
+} EntryArray_827A1590;
 
-unsigned __int64 fn_827A1590(int param_1,unsigned int param_2)
+typedef struct Table_827A1590 {
+    char pad0[0x24];
+    EntryArray_827A1590 entries;
+} Table_827A1590;
 
+extern void fn_827A0BD0(Table_827A1590 *self, unsigned int index);
+
+static __forceinline unsigned char IsPacked(const Entry_827A1590 *entry)
 {
-  int *piVar1;
-  bool bVar2;
-  
-  fn_827A0BD0();
-  if ((((int *)(param_1 + 0x24) == (int *)0x0) || (*(unsigned int *)(param_1 + 0x28) <= param_2)) ||
-     (bVar2 = false, (int)param_2 < 0)) {
-    bVar2 = true;
-  }
-  if (!bVar2) {
-    piVar1 = *(int **)(param_2 * 4 + *(int *)(param_1 + 0x24));
-    if (-1 < *piVar1) {
-      return (unsigned __int64)(unsigned int)piVar1[2];
-    }
-    if (((unsigned __int64)(unsigned int)piVar1[2] & 0xffffff) != 0xffffff) {
-      return (unsigned __int64)(unsigned int)piVar1[2] & 0xffffff;
-    }
-  }
-  return 0xffffffffffffffff;
+    return (unsigned char)(entry->flags >> 31);
 }
 
+int fn_827A1590(Table_827A1590 *self, unsigned int index)
+{
+    EntryArray_827A1590 *entries;
+    unsigned char invalid;
+    Entry_827A1590 *entry;
+    unsigned int value;
+
+    fn_827A0BD0(self, index);
+    entries = &self->entries;
+    if (entries != 0 && index < entries->size && (int)index >= 0) {
+        invalid = 0;
+    } else {
+        invalid = 1;
+    }
+    if (!invalid) {
+        entry = entries->data[index];
+        if (IsPacked(entry)) {
+            value = entry->value & 0xffffff;
+            if (value != 0xffffff) {
+                return value;
+            }
+        } else {
+            return entry->value;
+        }
+    }
+    return -1;
+}

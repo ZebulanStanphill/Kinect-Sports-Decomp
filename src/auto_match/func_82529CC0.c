@@ -1,26 +1,29 @@
-#define true 1
-extern int fn_82587B68();
+/* Runs the handler callback of each entry in a chain, skipping one equal to the previous entry's
+   callback; the chain walk is a tail call. */
+typedef void (*Callback_82529CC0)(void *context);
 
+typedef struct Handler_82529CC0 {
+    int unk0;
+    int unk4;
+    Callback_82529CC0 callback; /* 0x08 */
+} Handler_82529CC0;
 
-void fn_82529CC0(unsigned __int64 param_1,unsigned __int64 param_2,int (**param_3)())
+typedef struct Entry_82529CC0 {
+    int unk0;
+    int next;                       /* 0x04 */
+    Handler_82529CC0 *(*handler)(); /* 0x08 */
+} Entry_82529CC0;
 
+extern Entry_82529CC0 *fn_82587B68(int key);
+
+void fn_82529CC0(void *context, int key, Callback_82529CC0 previous)
 {
-  int (**pcVar1)();
-  int iVar2;
-  int iVar3;
-  
-  while( true ) {
-    iVar2 = fn_82587B68(param_2);
-    iVar2 = (**(int (***)())(iVar2 + 8))();
-    pcVar1 = *(int (***)())(iVar2 + 8);
-    if ((pcVar1 != (int (**)())0x0) && (param_3 != pcVar1)) {
-      (*pcVar1)(param_1);
-    }
-    iVar3 = fn_82587B68(param_2);
-    param_2 = (unsigned __int64)*(unsigned int *)(iVar3 + 4);
-    if (*(unsigned int *)(iVar3 + 4) == 0) break;
-    param_3 = *(int (***)())(iVar2 + 8);
-  }
-  return;
-}
+    Handler_82529CC0 *handler = fn_82587B68(key)->handler();
+    int next;
 
+    if (handler->callback != 0 && previous != handler->callback)
+        handler->callback(context);
+    next = fn_82587B68(key)->next;
+    if (next != 0)
+        fn_82529CC0(context, next, handler->callback);
+}

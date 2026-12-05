@@ -1,27 +1,22 @@
-void fn_8280E398(float *param_1,float *param_2,float *param_3)
-
+/* Quaternion product out = a * conjugate(b), components stored x, y, z, w. */
+void fn_8280E398(const float *a, const float *b, float *out)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  
-  fVar6 = -param_2[1];
-  fVar8 = -*param_2;
-  fVar7 = -param_2[2];
-  fVar1 = param_2[3];
-  fVar2 = param_1[3];
-  fVar3 = *param_1;
-  fVar4 = param_1[2];
-  fVar5 = param_1[1];
-  *param_3 = -(fVar5 * fVar7 - (fVar2 * fVar8 + fVar4 * fVar6 + fVar3 * fVar1));
-  param_3[1] = -(fVar4 * fVar8 - (fVar5 * fVar1 + fVar3 * fVar7 + fVar2 * fVar6));
-  param_3[3] = -(fVar4 * fVar7 - -(fVar5 * fVar6 - (fVar2 * fVar1 - fVar3 * fVar8)));
-  param_3[2] = -(fVar3 * fVar6 - (fVar5 * fVar8 + fVar4 * fVar1 + fVar2 * fVar7));
-  return;
-}
+    float c[4];
+    float x;
+    float y;
+    float z;
+    float w;
 
+    c[0] = -b[0];
+    c[1] = -b[1];
+    c[2] = -b[2];
+    c[3] = b[3];
+    x = a[0] * c[3] + a[2] * c[1] + a[3] * c[0] - a[1] * c[2];
+    y = a[3] * c[1] + a[0] * c[2] + a[1] * c[3] - a[2] * c[0];
+    z = a[3] * c[2] + a[2] * c[3] + a[1] * c[0] - a[0] * c[1];
+    w = a[3] * c[3] - a[0] * c[0] - a[1] * c[1] - a[2] * c[2];
+    out[0] = x;
+    out[1] = y;
+    out[3] = w;
+    out[2] = z;
+}

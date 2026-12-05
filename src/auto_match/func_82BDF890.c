@@ -1,219 +1,222 @@
-unsigned __int64 fn_82BDF890(int param_1,int param_2,unsigned int *param_3)
-
+/* Maps a codec mode and rate index to a bit rate. */
+int fn_82BDF890(int mode, unsigned int index, unsigned int *bitRate)
 {
-  unsigned int uVar1;
-  
-  if (param_1 == 1) {
-    if (param_2 == 1) {
-switchD_82bdf8e0_caseD_19:
-      uVar1 = 16000;
-      goto LAB_82bdfaf4;
-    }
-    if (param_2 != 2) {
-      if (param_2 != 3) {
-        return 5;
-      }
-      goto switchD_82bdf8e0_caseD_3a;
-    }
-  }
-  else {
-    if (param_1 != 2) {
-      if (param_1 != 3) {
-        return 6;
-      }
-      switch(param_2) {
-      case 1:
-        uVar1 = 0x2580;
-        break;
-      case 2:
-        uVar1 = 12000;
-        break;
-      case 3:
-        uVar1 = 0x3840;
-        break;
-      case 4:
-        uVar1 = 0x41a0;
-        break;
-      case 5:
-        uVar1 = 0x4b00;
-        break;
-      case 6:
-        uVar1 = 0x5460;
-        break;
-      case 7:
-        goto switchD_82bdf8e0_caseD_7;
-      case 8:
-        uVar1 = 0x6720;
-        break;
-      case 9:
-        uVar1 = 0x7080;
-        break;
-      case 10:
-        uVar1 = 0x79e0;
-        break;
-      default:
-        return 5;
-      case 0xc:
-        uVar1 = 10000;
-        break;
-      case 0xd:
-        uVar1 = 0x28a0;
-        break;
-      case 0xe:
-        uVar1 = 0x2a30;
-        break;
-      case 0xf:
-        uVar1 = 0x2bc0;
-        break;
-      case 0x10:
-        uVar1 = 0x2d50;
-        break;
-      case 0x11:
-        uVar1 = 0x3070;
-        break;
-      case 0x12:
-        uVar1 = 0x3200;
-        break;
-      case 0x13:
-        uVar1 = 0x3390;
-        break;
-      case 0x14:
-        uVar1 = 0x3520;
-        break;
-      case 0x15:
-        uVar1 = 14000;
-        break;
-      case 0x16:
-        uVar1 = 0x39d0;
-        break;
-      case 0x17:
-        uVar1 = 0x3b60;
-        break;
-      case 0x18:
-        uVar1 = 0x3cf0;
-        break;
-      case 0x19:
-        goto switchD_82bdf8e0_caseD_19;
-      case 0x1a:
-        uVar1 = 0x4010;
-        break;
-      case 0x1b:
-        uVar1 = 0x4330;
-        break;
-      case 0x1c:
-        uVar1 = 0x44c0;
-        break;
-      case 0x1d:
-        uVar1 = 18000;
-        break;
-      case 0x1e:
-        uVar1 = 0x47e0;
-        break;
-      case 0x1f:
-        uVar1 = 0x4970;
-        break;
-      case 0x20:
-        uVar1 = 0x4c90;
-        break;
-      case 0x21:
-        uVar1 = 20000;
-        break;
-      case 0x22:
-        uVar1 = 0x4fb0;
-        break;
-      case 0x23:
-        uVar1 = 0x5140;
-        break;
-      case 0x24:
-        uVar1 = 0x52d0;
-        break;
-      case 0x25:
-        uVar1 = 22000;
-        break;
-      case 0x26:
-        uVar1 = 0x5780;
-        break;
-      case 0x27:
-        uVar1 = 0x5910;
-        break;
-      case 0x28:
-        uVar1 = 0x5aa0;
-        break;
-      case 0x29:
-        uVar1 = 0x5c30;
-        break;
-      case 0x2a:
-        uVar1 = 0x5f50;
-        break;
-      case 0x2b:
-        uVar1 = 0x60e0;
-        break;
-      case 0x2c:
-        uVar1 = 0x6270;
-        break;
-      case 0x2d:
-        uVar1 = 0x6400;
-        break;
-      case 0x2e:
-        uVar1 = 26000;
-        break;
-      case 0x2f:
-        uVar1 = 0x68b0;
-        break;
-      case 0x30:
-        uVar1 = 0x6a40;
-        break;
-      case 0x31:
-        uVar1 = 0x6bd0;
-        break;
-      case 0x32:
-        uVar1 = 28000;
-        break;
-      case 0x33:
-        uVar1 = 0x6ef0;
-        break;
-      case 0x34:
-        uVar1 = 0x7210;
-        break;
-      case 0x35:
-        uVar1 = 0x73a0;
-        break;
-      case 0x36:
-        uVar1 = 30000;
-        break;
-      case 0x37:
-        uVar1 = 0x76c0;
-        break;
-      case 0x38:
-        uVar1 = 0x7850;
-        break;
-      case 0x39:
-        uVar1 = 0x7b70;
-        break;
-      case 0x3a:
-        goto switchD_82bdf8e0_caseD_3a;
-      case 0x3b:
-        uVar1 = 0x2260;
-      }
-      goto LAB_82bdfaf4;
-    }
-    if (param_2 != 1) {
-      if (param_2 != 2) {
-        if (param_2 != 3) {
-          return 5;
-        }
-        uVar1 = 48000;
-        goto LAB_82bdfaf4;
-      }
-switchD_82bdf8e0_caseD_3a:
-      uVar1 = 32000;
-      goto LAB_82bdfaf4;
-    }
-  }
-switchD_82bdf8e0_caseD_7:
-  uVar1 = 24000;
-LAB_82bdfaf4:
-  *param_3 = uVar1;
-  return 0;
-}
+    unsigned int rate;
 
+    switch (mode) {
+    case 1:
+        switch (index) {
+        case 1:
+            rate = 16000;
+            break;
+        case 2:
+            rate = 24000;
+            break;
+        case 3:
+            rate = 32000;
+            break;
+        default:
+            return 5;
+        }
+        break;
+    case 2:
+        switch (index) {
+        case 1:
+            rate = 24000;
+            break;
+        case 2:
+            rate = 32000;
+            break;
+        case 3:
+            rate = 48000;
+            break;
+        default:
+            return 5;
+        }
+        break;
+    case 3:
+        switch (index) {
+        case 59:
+            rate = 8800;
+            break;
+        case 1:
+            rate = 9600;
+            break;
+        case 12:
+            rate = 10000;
+            break;
+        case 13:
+            rate = 10400;
+            break;
+        case 14:
+            rate = 10800;
+            break;
+        case 15:
+            rate = 11200;
+            break;
+        case 16:
+            rate = 11600;
+            break;
+        case 2:
+            rate = 12000;
+            break;
+        case 17:
+            rate = 12400;
+            break;
+        case 18:
+            rate = 12800;
+            break;
+        case 19:
+            rate = 13200;
+            break;
+        case 20:
+            rate = 13600;
+            break;
+        case 21:
+            rate = 14000;
+            break;
+        case 3:
+            rate = 14400;
+            break;
+        case 22:
+            rate = 14800;
+            break;
+        case 23:
+            rate = 15200;
+            break;
+        case 24:
+            rate = 15600;
+            break;
+        case 25:
+            rate = 16000;
+            break;
+        case 26:
+            rate = 16400;
+            break;
+        case 4:
+            rate = 16800;
+            break;
+        case 27:
+            rate = 17200;
+            break;
+        case 28:
+            rate = 17600;
+            break;
+        case 29:
+            rate = 18000;
+            break;
+        case 30:
+            rate = 18400;
+            break;
+        case 31:
+            rate = 18800;
+            break;
+        case 5:
+            rate = 19200;
+            break;
+        case 32:
+            rate = 19600;
+            break;
+        case 33:
+            rate = 20000;
+            break;
+        case 34:
+            rate = 20400;
+            break;
+        case 35:
+            rate = 20800;
+            break;
+        case 36:
+            rate = 21200;
+            break;
+        case 6:
+            rate = 21600;
+            break;
+        case 37:
+            rate = 22000;
+            break;
+        case 38:
+            rate = 22400;
+            break;
+        case 39:
+            rate = 22800;
+            break;
+        case 40:
+            rate = 23200;
+            break;
+        case 41:
+            rate = 23600;
+            break;
+        case 7:
+            rate = 24000;
+            break;
+        case 42:
+            rate = 24400;
+            break;
+        case 43:
+            rate = 24800;
+            break;
+        case 44:
+            rate = 25200;
+            break;
+        case 45:
+            rate = 25600;
+            break;
+        case 46:
+            rate = 26000;
+            break;
+        case 8:
+            rate = 26400;
+            break;
+        case 47:
+            rate = 26800;
+            break;
+        case 48:
+            rate = 27200;
+            break;
+        case 49:
+            rate = 27600;
+            break;
+        case 50:
+            rate = 28000;
+            break;
+        case 51:
+            rate = 28400;
+            break;
+        case 9:
+            rate = 28800;
+            break;
+        case 52:
+            rate = 29200;
+            break;
+        case 53:
+            rate = 29600;
+            break;
+        case 54:
+            rate = 30000;
+            break;
+        case 55:
+            rate = 30400;
+            break;
+        case 56:
+            rate = 30800;
+            break;
+        case 10:
+            rate = 31200;
+            break;
+        case 57:
+            rate = 31600;
+            break;
+        case 58:
+            rate = 32000;
+            break;
+        default:
+            return 5;
+        }
+        break;
+    default:
+        return 6;
+    }
+    *bitRate = rate;
+    return 0;
+}
