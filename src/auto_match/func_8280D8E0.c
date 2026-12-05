@@ -1,16 +1,13 @@
-void fn_8280D8E0(float *param_1, float *param_2, float *param_3)
+/* Quaternion product out = a * b, components stored x, y, z, w. */
+void fn_8280D8E0(const float *a, const float *b, float *out)
 {
-    float fVar1 = param_1[3];
-    float fVar2 = param_2[1];
-    float fVar3 = param_2[2];
-    float fVar4 = param_2[0];
-    float fVar5 = param_1[0];
-    float fVar6 = param_2[3];
-    float fVar7 = param_1[2];
-    float fVar8 = param_1[1];
-    
-    param_3[1] = -(fVar5 * fVar3 - (fVar6 * fVar8 + fVar4 * fVar7 + fVar2 * fVar1));
-    param_3[2] = -(fVar4 * fVar8 - (fVar7 * fVar6 + fVar5 * fVar2 + fVar3 * fVar1));
-    param_3[3] = -(fVar3 * fVar7 - -(fVar2 * fVar8 - (fVar1 * fVar6 - fVar5 * fVar4)));
-    *param_3 = -(fVar7 * fVar2 - (fVar3 * fVar8 + fVar4 * fVar1 + fVar5 * fVar6));
+    float x = a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1];
+    float y = a[3] * b[1] + a[1] * b[3] + a[2] * b[0] - a[0] * b[2];
+    float z = a[3] * b[2] + a[2] * b[3] + a[0] * b[1] - a[1] * b[0];
+    float w = a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2];
+
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+    out[3] = w;
 }

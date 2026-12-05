@@ -1,80 +1,100 @@
-extern unsigned int *auStack_20;
-extern unsigned int *auStack_28;
-extern int fn_82AA66A8();
-extern int fn_82ACA920();
-extern int fn_82AD17B0();
-extern int fn_82B4ABF8();
-extern int fn_82B85298();
-extern int fn_82B8AB60();
-extern unsigned int uStack_30;
+typedef struct Ref_82B4BAA8 {
+    void *target;
+    unsigned int bits;
+} Ref_82B4BAA8;
 
+typedef struct Use_82B4BAA8 {
+    unsigned int high : 4;
+    unsigned int usage : 3;
+    unsigned int middle : 12;
+    unsigned int swizzle : 8;
+    unsigned int low : 5;
+} Use_82B4BAA8;
 
-void fn_82B4BAA8(int param_1,int *param_2)
+typedef struct Var_82B4BAA8 {
+    char pad00[0xc];
+    void *value;
+} Var_82B4BAA8;
 
+typedef struct Reg_82B4BAA8 {
+    int pad00;
+    unsigned int flags;
+    char pad08[0x28 - 8];
+} Reg_82B4BAA8;
+
+typedef struct Ctx_82B4BAA8 {
+    int pad00;
+    unsigned int owner;
+    int pad08;
+    Reg_82B4BAA8 *regs;
+    char pad10[0x2c - 0x10];
+    unsigned int flags;
+    char pad30[0x234 - 0x30];
+    unsigned int current;
+} Ctx_82B4BAA8;
+
+__declspec(noreturn) extern void fn_82AA66A8(void *ctx, int code, ...);
+extern Ref_82B4BAA8 *fn_82B8AB60(Ref_82B4BAA8 *out, Ctx_82B4BAA8 *ctx, unsigned int reg, unsigned int index);
+extern Ref_82B4BAA8 *fn_82B85298(Ref_82B4BAA8 *out, Ctx_82B4BAA8 *ctx, unsigned int env, unsigned int reg,
+                                 unsigned int index);
+extern void *fn_82B4ABF8(Ctx_82B4BAA8 *ctx, Ref_82B4BAA8 *ref, Ref_82B4BAA8 value, int flags);
+extern Use_82B4BAA8 *fn_82AD17B0(Ctx_82B4BAA8 *ctx, void *value);
+extern Use_82B4BAA8 *fn_82ACA920(Ctx_82B4BAA8 *ctx, void *var, void *value);
+
+/* Marks the value a reference resolves to as used; returns its use record. */
+Use_82B4BAA8 *fn_82B4BAA8(Ctx_82B4BAA8 *ctx, Ref_82B4BAA8 *ref)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int *puVar3;
-  unsigned __int64 *puVar4;
-  unsigned int uVar5;
-  unsigned __int64 uStack_30;
-  unsigned char auStack_28 [8];
-  unsigned char auStack_20 [8];
-  
-  uVar5 = param_2[1];
-  uVar1 = uVar5 & 3;
-  if ((uVar5 & 3) != 0) {
-    if (uVar1 == 1) {
-      puVar3 = (unsigned int *)fn_82AD17B0(param_1,*param_2);
-      if ((param_2[1] & 0xfffe0000U) != 0) {
-        return;
-      }
-      uVar5 = *puVar3;
-      *puVar3 = uVar5 & 0xf1ffffff | 0x2000000;
-      uVar5 = (param_2[1] & 0x3fcU) << 3 | uVar5 & 0xf1ffe01f | 0x2000000;
-    }
-    else {
-      if (uVar1 < 3) {
-        puVar3 = (unsigned int *)fn_82ACA920(param_1,*param_2,*(unsigned int *)(*param_2 + 0xc));
-        uVar5 = *puVar3;
-        if ((param_2[1] & 0xfffe0000U) != 0) {
-          return;
-        }
-        *puVar3 = uVar5 & 0xf1ffffff | 0x2000000;
-        *puVar3 = ((uVar5 >> 5 & 0xff) >> ((unsigned int)param_2[1] >> 1 & 0x3e) & 3) << 5 |
-                  uVar5 & 0xf1ffe01f | 0x2000000;
-        return;
-      }
-      if (uVar1 != 3) {
-                    /* WARNING: Subroutine does not return */
-        fn_82AA66A8(param_1,0x12c0);
-      }
-      puVar4 = (unsigned __int64 *)*param_2;
-      if ((uVar5 >> 0x10 & 1) == 0) goto LAB_82b4bc2c;
-      uVar2 = fn_82B4ABF8(param_1,puVar4,*puVar4,0);
-      puVar3 = (unsigned int *)fn_82AD17B0(param_1,uVar2);
-      uVar5 = *puVar3 & 0xf1ffffff | 0x2000000;
-    }
-    *puVar3 = uVar5;
-    return;
-  }
-  if ((*(unsigned int *)(param_1 + 0x234) ==
-       (-(unsigned int)((*(unsigned int *)(param_1 + 4) & 1) == 0) & *(unsigned int *)(param_1 + 4))) ||
-     (((*(unsigned int *)((uVar5 >> 0x11) * 0x28 + *(int *)(param_1 + 0xc) + 4) & 4) == 0 &&
-      ((*(unsigned int *)(param_1 + 0x2c) & 2) == 0)))) {
-    puVar4 = (unsigned __int64 *)
-             fn_82B8AB60(auStack_20,param_1,(unsigned int)param_2[1] >> 0x11,
-                               (unsigned int)param_2[1] >> 2 & 0x3fff);
-  }
-  else {
-    puVar4 = (unsigned __int64 *)
-             fn_82B85298(auStack_28,param_1,*(unsigned int *)(param_1 + 0x234),
-                               (unsigned int)param_2[1] >> 0x11,(unsigned int)param_2[1] >> 2 & 0x3fff);
-  }
-  uStack_30 = *puVar4;
-  puVar4 = &uStack_30;
-LAB_82b4bc2c:
-  fn_82B4BAA8(param_1,puVar4);
-  return;
-}
+    unsigned int bits = ref->bits;
 
+    switch (bits & 3) {
+    case 0: {
+        Ref_82B4BAA8 copy;
+        Ref_82B4BAA8 shadowed;
+        Ref_82B4BAA8 resolved;
+
+        if (ctx->current != ((ctx->owner & 1) ? 0 : ctx->owner) &&
+            ((ctx->regs[bits >> 17].flags & 4) || (ctx->flags & 2))) {
+            copy = *fn_82B85298(&shadowed, ctx, ctx->current, ref->bits >> 17, (ref->bits >> 2) & 0x3fff);
+        } else {
+            copy = *fn_82B8AB60(&resolved, ctx, ref->bits >> 17, (ref->bits >> 2) & 0x3fff);
+        }
+        return fn_82B4BAA8(ctx, &copy);
+    }
+    case 1: {
+        Use_82B4BAA8 *use = fn_82AD17B0(ctx, ref->target);
+
+        if ((ref->bits >> 17) == 0) {
+            use->usage = 1;
+            use->swizzle = (ref->bits >> 2) & 0x3fff;
+        }
+        return use;
+    }
+    case 2: {
+        Var_82B4BAA8 *var = (Var_82B4BAA8 *)ref->target;
+        Use_82B4BAA8 *use = fn_82ACA920(ctx, var, var->value);
+        unsigned int swizzle = use->swizzle;
+
+        if ((ref->bits >> 17) == 0) {
+            use->usage = 1;
+            use->swizzle = (swizzle >> (((ref->bits >> 2) & 0x3fff) * 2)) & 3;
+        }
+        return use;
+    }
+    case 3: {
+        Ref_82B4BAA8 *inner = (Ref_82B4BAA8 *)ref->target;
+
+        if ((unsigned char)((bits >> 16) & 1)) {
+            Use_82B4BAA8 *use = fn_82AD17B0(ctx, fn_82B4ABF8(ctx, inner, *inner, 0));
+
+            use->usage = 1;
+            return use;
+        }
+        {
+            Use_82B4BAA8 *result = fn_82B4BAA8(ctx, inner);
+            return result;
+        }
+    }
+    default:
+        fn_82AA66A8(ctx, 0x12c0);
+    }
+}

@@ -1,58 +1,85 @@
-#define true 1
-#define TBLr 0
-extern int fn_82646E80();
-extern int fn_82646F48();
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
-extern unsigned int uStack_34;
+extern unsigned long __gregister_get(unsigned int);
+extern unsigned __int64 __mftb(void);
 
+typedef struct Queue_82644388 {
+    unsigned int value; /* 0x0 */
+    char pad04[0x38];
+    unsigned int readPos; /* 0x3c */
+} Queue_82644388;
 
-unsigned int fn_82644388(int param_1,unsigned int param_2,int param_3)
+typedef struct Object_82644388 {
+    char pad0000[0x2a90];
+    Queue_82644388 *queue; /* 0x2a90 */
+    char pad2a94[0x3b08 - 0x2a94];
+    unsigned int mask; /* 0x3b08 */
+} Object_82644388;
 
+typedef struct Thread_82644388 {
+    char pad00[0x58];
+    unsigned int field58; /* 0x58 */
+} Thread_82644388;
+
+typedef struct Wait_82644388 {
+    Object_82644388 *owner; /* 0x0 */
+    unsigned int type;      /* 0x4 */
+    unsigned int value;     /* 0x8 */
+    unsigned int start;     /* 0xc */
+    unsigned int last;      /* 0x10 */
+    unsigned int time;      /* 0x14 */
+} Wait_82644388;
+
+extern int fn_82646F48(Wait_82644388 *);
+extern void fn_82646E80(Wait_82644388 *);
+
+static __forceinline int KeepWaiting(Wait_82644388 *wait)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  int in_r13;
-  unsigned int uVar4;
-  int aiStack_40 [3];
-  unsigned int uStack_34;
-  unsigned int uStack_30;
-  unsigned int uStack_2c;
-  
-  uVar4 = param_2 + param_3 & *(unsigned int *)(param_1 + 0x3b08);
-  uVar1 = (*(unsigned int **)(param_1 + 0x2a90))[0xf];
-  if (param_2 < uVar4) {
-    if (uVar1 <= param_2) {
-      return uVar4;
+    if (fn_82646F48(wait) == 0) {
+        return 0;
     }
-  }
-  else if (param_2 < uVar1) goto LAB_826443d4;
-  if (uVar4 < uVar1) {
-    return uVar4;
-  }
-LAB_826443d4:
-  aiStack_40[2] = **(unsigned int **)(param_1 + 0x2a90);
-  aiStack_40[1] = 1;
-  uStack_34 = *(unsigned int *)(*(int *)(in_r13 + 0x100) + 0x58);
-  uVar2 = TBLr;
-  uStack_2c = (unsigned int)uVar2;
-  aiStack_40[0] = param_1;
-  uStack_30 = uStack_34;
-LAB_82644400:
-  do {
-    iVar3 = fn_82646F48(aiStack_40);
-    if (iVar3 == 0) goto LAB_8264443c;
-    uVar1 = *(unsigned int *)(*(int *)(param_1 + 0x2a90) + 0x3c);
-    if (param_2 < uVar4) {
-      if (uVar1 <= param_2) goto LAB_8264443c;
-    }
-    else if (param_2 < uVar1) goto LAB_82644400;
-    if (uVar4 < uVar1) {
-LAB_8264443c:
-      fn_82646E80(aiStack_40);
-      return uVar4;
-    }
-  } while( true );
+    return 1;
 }
 
+static __forceinline Thread_82644388 *CurrentThread(void)
+{
+    return *(Thread_82644388 **)(__gregister_get(13) + 0x100);
+}
+
+/* Whether pos lies in the circular range (begin, end]. */
+static __forceinline int InRange(unsigned int begin, unsigned int end, unsigned int pos)
+{
+    if (begin < end) {
+        return begin < pos && pos <= end;
+    }
+    return begin < pos || pos <= end;
+}
+
+unsigned int fn_82644388(Object_82644388 *self, unsigned int begin, unsigned int count)
+{
+    unsigned int end = (begin + count) & self->mask;
+    Queue_82644388 *queue = self->queue;
+
+    if (InRange(begin, end, queue->readPos)) {
+        Wait_82644388 wait;
+        Thread_82644388 *thread = CurrentThread();
+        unsigned int value = queue->value;
+        unsigned int start;
+
+        wait.owner = self;
+        wait.type = 1;
+        start = thread->field58;
+        wait.value = value;
+        wait.start = start;
+        wait.last = start;
+        wait.time = (unsigned int)__mftb();
+        for (;;) {
+            if (!KeepWaiting(&wait)) {
+                break;
+            }
+            if (!InRange(begin, end, self->queue->readPos)) {
+                break;
+            }
+        }
+        fn_82646E80(&wait);
+    }
+    return end;
+}

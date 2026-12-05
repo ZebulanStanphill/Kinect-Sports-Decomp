@@ -1,27 +1,29 @@
-extern unsigned int *auStack_20;
+struct Obj_82CEBAB8;
 
+typedef struct VT_82CEBAB8 {
+    void *slots[3];
+    char *(*isOk)(char *out, struct Obj_82CEBAB8 *self);
+} VT_82CEBAB8;
 
-__int64 fn_82CEBAB8(int *param_1,__int64 param_2)
+typedef struct Obj_82CEBAB8 {
+    VT_82CEBAB8 *vt;
+    int unk4;
+    int unk8;
+    int cur;
+    int end;
+} Obj_82CEBAB8;
 
+int fn_82CEBAB8(Obj_82CEBAB8 *o, int n)
 {
-  char *pcVar1;
-  __int64 lVar2;
-  unsigned char auStack_20 [8];
-  
-  pcVar1 = (char *)(**(int (***)())(*param_1 + 0xc))(auStack_20,param_1);
-  if (*pcVar1 == '\0') {
-    lVar2 = 0;
-  }
-  else {
-    lVar2 = (unsigned __int64)(unsigned int)param_1[4] - (unsigned __int64)(unsigned int)param_1[3];
-    if ((int)param_2 < (int)lVar2) {
-      lVar2 = param_2;
+    char ok;
+    if (*o->vt->isOk(&ok, o) != 0) {
+        int avail = o->end - o->cur;
+        int v = n < avail ? n : avail;
+        o->cur += v;
+        if (v == 0 && n != 0) {
+            o->cur = o->end + 1;
+        }
+        return v;
     }
-    param_1[3] = param_1[3] + (int)lVar2;
-    if (((int)lVar2 == 0) && ((int)param_2 != 0)) {
-      param_1[3] = param_1[4] + 1;
-    }
-  }
-  return lVar2;
+    return 0;
 }
-

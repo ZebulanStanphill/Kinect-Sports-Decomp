@@ -1,38 +1,39 @@
-extern int fn_8263FB88();
-extern unsigned int lbl_82192734;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Device_8248B6D8 {
+    char pad0[0x30];
+    int vertexCursor; /* 0x30 */
+    char pad34[0x3554 - 0x34];
+    int vertexStart; /* 0x3554 */
+} Device_8248B6D8;
 
+typedef struct Vertex_8248B6D8 {
+    float x;
+    float y;
+    float u;
+    float v;
+} Vertex_8248B6D8;
 
-void fn_8248B6D8(int param_1)
+extern Vertex_8248B6D8 *fn_8263FB88(Device_8248B6D8 *device, int primitive, int count, int stride);
 
+/* Writes a full-screen quad (clip space -1..1, texture coordinates 0..1). */
+void fn_8248B6D8(Device_8248B6D8 *device)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  
-  puVar4 = (unsigned int *)fn_8263FB88(param_1,0xd,4,0x10);
-  uVar3 = ltcg_pool_0_0f;
-  uVar2 = lbl_821CA460;
-  uVar1 = lbl_82192734;
-  *puVar4 = lbl_82192734;
-  puVar4[1] = uVar2;
-  puVar4[2] = uVar2;
-  puVar4[3] = uVar3;
-  puVar4[4] = uVar2;
-  puVar4[5] = uVar2;
-  puVar4[6] = uVar3;
-  puVar4[7] = uVar3;
-  puVar4[8] = uVar2;
-  puVar4[9] = uVar1;
-  puVar4[10] = uVar3;
-  puVar4[0xb] = uVar2;
-  puVar4[0xc] = uVar1;
-  puVar4[0xd] = uVar1;
-  puVar4[0xe] = uVar2;
-  puVar4[0xf] = uVar2;
-  *(unsigned int *)(param_1 + 0x30) = *(unsigned int *)(param_1 + 0x3554);
-  return;
-}
+    Vertex_8248B6D8 *quad = fn_8263FB88(device, 0xd, 4, sizeof(Vertex_8248B6D8));
 
+    quad[0].x = -1.0f;
+    quad[0].y = 1.0f;
+    quad[0].u = 1.0f;
+    quad[0].v = 0.0f;
+    quad[1].x = 1.0f;
+    quad[1].y = 1.0f;
+    quad[1].u = 0.0f;
+    quad[1].v = 0.0f;
+    quad[2].x = 1.0f;
+    quad[2].y = -1.0f;
+    quad[2].u = 0.0f;
+    quad[2].v = 1.0f;
+    quad[3].x = -1.0f;
+    quad[3].y = -1.0f;
+    quad[3].u = 1.0f;
+    quad[3].v = 1.0f;
+    device->vertexCursor = device->vertexStart;
+}

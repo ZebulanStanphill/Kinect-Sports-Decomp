@@ -1,43 +1,38 @@
-unsigned __int64 fn_82920BD8(int *param_1)
+typedef struct Surface_82920BD8 {
+    unsigned char pad0[0x20];
+    unsigned char *bits; /* 0x20 */
+    unsigned char pad24[0x3C];
+    unsigned int pitch; /* 0x60 */
+    unsigned char pad64[0x4];
+    unsigned int width;  /* 0x68 */
+    unsigned int height; /* 0x6C */
+} Surface_82920BD8;
 
+typedef struct Filter_82920BD8 {
+    Surface_82920BD8 *src; /* 0x00 */
+    Surface_82920BD8 *dst; /* 0x04 */
+} Filter_82920BD8;
+
+/* Halves an 8-bit image in both directions, averaging each 2x2 block (rounded). */
+int fn_82920BD8(Filter_82920BD8 *filter)
 {
-  int iVar1;
-  unsigned char *pbVar2;
-  unsigned char *pbVar3;
-  __int64 lVar4;
-  unsigned char *puVar5;
-  unsigned char *pbVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned char *pbVar9;
-  unsigned int uVar10;
-  int iVar11;
-  
-  iVar1 = *param_1;
-  iVar11 = *(int *)(param_1[1] + 0x20);
-  uVar7 = *(unsigned int *)(iVar1 + 0x20);
-  uVar10 = *(int *)(iVar1 + 0x6c) * *(int *)(iVar1 + 0x60) + uVar7;
-  for (; uVar7 < uVar10; uVar7 = *(int *)(iVar1 + 0x60) * 2 + uVar7) {
-    uVar8 = *(int *)(iVar1 + 0x68) + uVar7;
-    if (uVar7 < uVar8) {
-      pbVar9 = (unsigned char *)(uVar7 + *(int *)(iVar1 + 0x60) + -1);
-      pbVar6 = (unsigned char *)(uVar7 - 1);
-      puVar5 = (unsigned char *)(iVar11 + -1);
-      lVar4 = (unsigned __int64)((uVar8 - uVar7) - 1 >> 1) + 1;
-      do {
-        pbVar2 = pbVar9 + 1;
-        pbVar9 = pbVar9 + 2;
-        pbVar3 = pbVar6 + 1;
-        pbVar6 = pbVar6 + 2;
-        puVar5 = puVar5 + 1;
-        *puVar5 = (char)((unsigned __int64)*pbVar2 + (unsigned __int64)*pbVar9 + (unsigned __int64)*pbVar3 +
-                         (unsigned __int64)*pbVar6 + 2 >> 2);
-        lVar4 = lVar4 + -1;
-      } while (lVar4 != 0);
-    }
-    iVar1 = *param_1;
-    iVar11 = *(int *)(param_1[1] + 0x60) + iVar11;
-  }
-  return 0;
-}
+    unsigned char *dst = filter->dst->bits;
+    unsigned char *src = filter->src->bits;
+    unsigned char *end = filter->src->bits + filter->src->height * filter->src->pitch;
 
+    while (src < end) {
+        unsigned char *out = dst;
+        Surface_82920BD8 *surface = filter->src;
+        unsigned char *rowEnd = src + filter->src->width;
+        unsigned char *top = src;
+        unsigned char *bottom = src + surface->pitch;
+
+        for (; top < rowEnd; top += 2) {
+            *out++ = (unsigned char)((unsigned int)(bottom[0] + bottom[1] + top[0] + top[1] + 2) >> 2);
+            bottom += 2;
+        }
+        dst += filter->dst->pitch;
+        src += filter->src->pitch * 2;
+    }
+    return 0;
+}

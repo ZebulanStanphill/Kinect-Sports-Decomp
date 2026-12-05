@@ -1,25 +1,34 @@
-typedef unsigned char bool;
-extern int select();
-extern unsigned int uStack_10c;
-extern unsigned int uStack_110;
-extern unsigned int uStack_11c;
-extern unsigned int uStack_120;
+/* Polls the socket at +0x14 for writability without waiting: 1 when select() reports it ready. */
+typedef struct FdSet_82BF2A50 {
+    unsigned int count;
+    unsigned int sockets[64];
+} FdSet_82BF2A50;
 
+typedef struct TimeVal_82BF2A50 {
+    int sec;
+    int usec;
+} TimeVal_82BF2A50;
 
-bool fn_82BF2A50(int param_1)
+typedef struct Conn_82BF2A50 {
+    int pad0[5];
+    unsigned int socket; /* 0x14 */
+} Conn_82BF2A50;
 
+extern int select(int nfds, FdSet_82BF2A50 *readfds, FdSet_82BF2A50 *writefds, FdSet_82BF2A50 *exceptfds,
+                  const TimeVal_82BF2A50 *timeout);
+
+int fn_82BF2A50(Conn_82BF2A50 *conn)
 {
-  __int64 lVar1;
-  unsigned int uStack_120;
-  unsigned int uStack_11c;
-  struct { unsigned int first; unsigned int second; } stack_pair_110;
+    FdSet_82BF2A50 writable;
+    TimeVal_82BF2A50 timeout;
+    int ready;
 
-  
-  stack_pair_110.second = *(unsigned int *)(param_1 + 0x14);
-  uStack_120 = 0;
-  uStack_11c = 0;
-  stack_pair_110.first = 1;
-  lVar1 = select(0,0,&stack_pair_110.first,0,&uStack_120);
-  return (int)lVar1 != -1 && lVar1 != 0;
+    timeout.sec = 0;
+    timeout.usec = 0;
+    writable.count = 1;
+    writable.sockets[0] = conn->socket;
+    ready = select(0, 0, &writable, 0, &timeout);
+    if (ready == -1)
+        return 0;
+    return 0 != ready;
 }
-

@@ -1,41 +1,87 @@
-extern int fn_82FF7D48();
-extern int fn_8302AE48();
+/* Removes the item stored under key2 in the group stored under key1: clears the group's current
+   item when it is the one removed, detaches and deletes it, and erases its entry. 0xf when absent. */
+typedef struct Item_82FF6678 {
+    void (**vt)(struct Item_82FF6678 *self);
+} Item_82FF6678;
 
+typedef struct ItemEntry_82FF6678 {
+    unsigned int key;
+    Item_82FF6678 *value;
+    int pad8[2];
+} ItemEntry_82FF6678;
 
-unsigned __int64 fn_82FF6678(int param_1,int param_2,unsigned __int64 param_3)
+typedef struct ItemMap_82FF6678 {
+    ItemEntry_82FF6678 *begin;
+    ItemEntry_82FF6678 *end;
+} ItemMap_82FF6678;
 
+typedef struct Group_82FF6678 {
+    int pad0[3];
+    Item_82FF6678 *current; /* 0x0c */
+    ItemMap_82FF6678 items; /* 0x10 */
+} Group_82FF6678;
+
+typedef struct GroupEntry_82FF6678 {
+    unsigned int key;
+    Group_82FF6678 *value;
+} GroupEntry_82FF6678;
+
+typedef struct Owner_82FF6678 {
+    int pad0;
+    GroupEntry_82FF6678 *begin; /* 0x04 */
+    GroupEntry_82FF6678 *end;   /* 0x08 */
+} Owner_82FF6678;
+
+extern int fn_82FF7D48(ItemMap_82FF6678 *map, unsigned int key);
+extern int fn_8302AE48(Item_82FF6678 *item);
+
+static __forceinline int GroupFound(Owner_82FF6678 *owner, GroupEntry_82FF6678 *it)
 {
-  int iVar1;
-  unsigned int uVar2;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar5;
-  int *piVar6;
-  
-  for (piVar6 = *(int **)(param_1 + 4); (piVar6 != *(int **)(param_1 + 8) && (*piVar6 != param_2));
-      piVar6 = piVar6 + 2) {
-  }
-  lVar3 = -(unsigned __int64)(*(int **)(param_1 + 8) != piVar6);
-  iVar1 = *(int *)((unsigned int)lVar3 & (unsigned int)(piVar6 + 1));
-  for (puVar5 = *(unsigned int **)(iVar1 + 0x10);
-      (puVar5 != *(unsigned int **)(iVar1 + 0x14) && ((unsigned __int64)*puVar5 != (param_3 & 0xffffffff)));
-      puVar5 = puVar5 + 4) {
-  }
-  uVar2 = (unsigned int)(*(unsigned int **)(iVar1 + 0x14) != puVar5);
-  piVar6 = (int *)(-(unsigned int)(uVar2 != 0) & (unsigned int)(puVar5 + 1));
-  if (piVar6 == (int *)0x0) {
-    uVar4 = 0xf;
-  }
-  else {
-    piVar6 = (int *)*piVar6;
-    if (*(int **)(iVar1 + 0xc) == piVar6) {
-      *(unsigned int *)(iVar1 + 0xc) = 0;
-    }
-    fn_8302AE48(piVar6,lVar3,-uVar2);
-    (**(int (***)())(*piVar6 + 8))(piVar6);
-    fn_82FF7D48(iVar1 + 0x10,param_3);
-    uVar4 = 1;
-  }
-  return uVar4;
+    return it != owner->end;
 }
 
+static __forceinline Group_82FF6678 **GroupValue(Owner_82FF6678 *owner, GroupEntry_82FF6678 *it)
+{
+    return GroupFound(owner, it) ? &it->value : 0;
+}
+
+static __forceinline int ItemFound(ItemMap_82FF6678 *map, ItemEntry_82FF6678 *it)
+{
+    return it != map->end;
+}
+
+static __forceinline Item_82FF6678 **ItemValue(ItemMap_82FF6678 *map, ItemEntry_82FF6678 *it)
+{
+    return ItemFound(map, it) ? &it->value : 0;
+}
+
+int fn_82FF6678(Owner_82FF6678 *owner, unsigned int key1, unsigned int key2)
+{
+    GroupEntry_82FF6678 *group;
+    GroupEntry_82FF6678 *groupEnd;
+    ItemEntry_82FF6678 *entry;
+    ItemEntry_82FF6678 *entryEnd;
+    Group_82FF6678 *found;
+    Item_82FF6678 *item;
+    Item_82FF6678 **slot;
+
+    groupEnd = owner->end;
+    for (group = owner->begin; group != groupEnd && group->key != key1; group++) {
+    }
+    found = *GroupValue(owner, group);
+    entryEnd = found->items.end;
+    for (entry = found->items.begin; entry != entryEnd && entry->key != key2; entry++) {
+    }
+    slot = ItemValue(&found->items, entry);
+    if (slot == 0) {
+        return 0xf;
+    }
+    item = *slot;
+    if (found->current == item) {
+        found->current = 0;
+    }
+    fn_8302AE48(item);
+    item->vt[2](item);
+    fn_82FF7D48(&found->items, key2);
+    return 1;
+}

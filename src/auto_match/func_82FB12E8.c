@@ -1,58 +1,101 @@
-extern int fn_82FA5190();
-extern int fn_82FAF408();
-extern unsigned int lbl_831BC768;
+typedef struct Item_82FB12E8 Item_82FB12E8;
 
+typedef struct ItemVtbl_82FB12E8 {
+    void (*dtor)(Item_82FB12E8 *self, int flags);
+} ItemVtbl_82FB12E8;
 
-void fn_82FB12E8(int param_1,unsigned __int64 param_2,unsigned int param_3)
+struct Item_82FB12E8 {
+    ItemVtbl_82FB12E8 *vt;
+};
 
+typedef struct Pair_82FB12E8 {
+    unsigned int key;
+    Item_82FB12E8 *value;
+} Pair_82FB12E8;
+
+typedef struct Map_82FB12E8 {
+    Pair_82FB12E8 *begin;
+    Pair_82FB12E8 *end;
+} Map_82FB12E8;
+
+typedef struct Record_82FB12E8 {
+    int unknown00;
+    unsigned int key; /* 0x04 */
+    int unknown08[4];
+} Record_82FB12E8;
+
+typedef struct Records_82FB12E8 {
+    Record_82FB12E8 *begin;
+    Record_82FB12E8 *end;
+} Records_82FB12E8;
+
+typedef struct Obj_82FB12E8 {
+    char pad[0x88];
+    Map_82FB12E8 map; /* 0x88 */
+    char pad90[8];
+    Records_82FB12E8 records; /* 0x98 */
+} Obj_82FB12E8;
+
+extern void *lbl_831BC768;
+extern void fn_82FA5190(void *heap, void *p);
+extern void fn_82FAF408(Map_82FB12E8 *m, unsigned int key);
+
+static __forceinline Item_82FB12E8 **Find_82FB12E8(Map_82FB12E8 *m, unsigned int key)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  int *piVar7;
-  __int64 lVar8;
-  
-  iVar3 = *(int *)(param_1 + 0x98);
-  if (iVar3 != *(int *)(param_1 + 0x9c)) {
-    do {
-      if ((unsigned __int64)*(unsigned int *)(iVar3 + 4) == (param_2 & 0xffffffff)) {
-        param_3 = (*(int *)(param_1 + 0x9c) - *(int *)(param_1 + 0x98)) / 0x18;
-        if (1 < param_3) {
-          puVar5 = (unsigned int *)(*(int *)(param_1 + 0x9c) + -0x1c);
-          puVar4 = (unsigned int *)(iVar3 + -4);
-          lVar8 = 6;
-          do {
-            puVar5 = puVar5 + 1;
-            puVar4 = puVar4 + 1;
-            *puVar4 = *puVar5;
-            lVar8 = lVar8 + -1;
-          } while (lVar8 != 0);
+    Pair_82FB12E8 *p;
+    unsigned char found;
+
+    for (p = m->begin; p != m->end; p++) {
+        if (p->key == key) {
+            break;
         }
-        *(int *)(param_1 + 0x9c) = *(int *)(param_1 + 0x9c) + -0x18;
-      }
-      else {
-        iVar3 = iVar3 + 0x18;
-      }
-    } while (iVar3 != *(int *)(param_1 + 0x9c));
-  }
-  uVar2 = lbl_831BC768;
-  for (puVar6 = *(unsigned int **)(param_1 + 0x88);
-      (puVar6 != *(unsigned int **)(param_1 + 0x8c) && ((unsigned __int64)*puVar6 != (param_2 & 0xffffffff)));
-      puVar6 = puVar6 + 2) {
-  }
-  uVar1 = (unsigned int)(*(unsigned int **)(param_1 + 0x8c) != puVar6);
-  piVar7 = (int *)(-(unsigned int)(uVar1 != 0) & (unsigned int)(puVar6 + 1));
-  if (piVar7 != (int *)0x0) {
-    puVar5 = (unsigned int *)*piVar7;
-    if (puVar5 != (unsigned int *)0x0) {
-      (**(int (***)())*puVar5)(puVar5,0,param_3,-uVar1);
-      fn_82FA5190(uVar2,puVar5);
     }
-    fn_82FAF408(param_1 + 0x88,param_2);
-  }
-  return;
+    found = p != m->end;
+    return found ? &p->value : 0;
 }
 
+static __forceinline void CopyRecord_82FB12E8(Record_82FB12E8 *dst, const Record_82FB12E8 *src)
+{
+    const int *s = (const int *)src;
+    int *d = (int *)dst;
+    int n = sizeof(Record_82FB12E8) / 4;
+
+    do {
+        *d++ = *s++;
+    } while (--n);
+}
+
+static __forceinline void RemoveAt_82FB12E8(Records_82FB12E8 *records, Record_82FB12E8 *r)
+{
+    if ((unsigned int)(records->end - records->begin) > 1) {
+        CopyRecord_82FB12E8(r, records->end - 1);
+    }
+    records->end--;
+}
+
+void fn_82FB12E8(Obj_82FB12E8 *o, unsigned int key)
+{
+    Record_82FB12E8 *r;
+    Item_82FB12E8 **pv;
+    Item_82FB12E8 *item;
+    void *heap;
+
+    r = o->records.begin;
+    while (r != o->records.end) {
+        if (r->key == key) {
+            RemoveAt_82FB12E8(&o->records, r);
+        } else {
+            r++;
+        }
+    }
+    pv = Find_82FB12E8(&o->map, key);
+    if (pv != 0) {
+        item = *pv;
+        heap = lbl_831BC768;
+        if (item != 0) {
+            item->vt->dtor(item, 0);
+            fn_82FA5190(heap, item);
+        }
+        fn_82FAF408(&o->map, key);
+    }
+}

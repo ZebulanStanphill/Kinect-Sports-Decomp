@@ -1,40 +1,50 @@
-extern int fn_82522838();
-extern int fn_82522BC8();
-extern int fn_82522D98();
-extern unsigned int lbl_832767CC;
+typedef struct Elem_825E7B28 {
+    int unk0;
+    char pad[0x30];
+} Elem_825E7B28;
 
+typedef struct Vec_825E7B28 {
+    Elem_825E7B28 *begin;
+    Elem_825E7B28 *end;
+    Elem_825E7B28 *cap;
+    unsigned int growBy; /* 0x0c */
+    int count;           /* 0x10 */
+} Vec_825E7B28;
 
-void fn_825E7B28(int *param_1)
+extern void *lbl_832767CC;
+extern void fn_82522838(void);
+extern Elem_825E7B28 *fn_82522BC8(void *heap, void *p, unsigned int size);
+extern Elem_825E7B28 *fn_82522D98(unsigned int size);
 
+static __forceinline Elem_825E7B28 *Alloc(Vec_825E7B28 *self)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  __int64 lVar4;
-  
-  if (param_1[1] == param_1[2]) {
-    iVar3 = *param_1;
-    iVar1 = (param_1[1] - iVar3) / 0x34;
-    lVar4 = (unsigned __int64)(unsigned int)param_1[3] + (__int64)iVar1;
-    if (iVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82522D98(lVar4 * 0x34);
+    Elem_825E7B28 *slot;
+
+    if (self->end == self->cap) {
+        Elem_825E7B28 *data = self->begin;
+        int used = self->end - data;
+        unsigned int capacity = self->growBy + used;
+
+        if (data != 0) {
+            if (lbl_832767CC == 0)
+                fn_82522838();
+            self->begin = fn_82522BC8(lbl_832767CC, data, capacity * sizeof(Elem_825E7B28));
+        } else {
+            self->begin = fn_82522D98(capacity * sizeof(Elem_825E7B28));
+        }
+        self->end = self->begin + used;
+        self->cap = self->begin + capacity;
     }
-    if (lbl_832767CC == 0) {
-      fn_82522838();
-    }
-    lVar4 = lVar4 * 0x34;
-    iVar3 = fn_82522BC8(lbl_832767CC,iVar3,lVar4);
-    *param_1 = iVar3;
-    param_1[1] = iVar1 * 0x34 + iVar3;
-    param_1[2] = (int)lVar4 + iVar3;
-  }
-  puVar2 = (unsigned int *)param_1[1];
-  param_1[1] = (int)(puVar2 + 0xd);
-  param_1[4] = param_1[4] + 1;
-  if (puVar2 != (unsigned int *)0x0) {
-    *puVar2 = 0;
-  }
-  return;
+    slot = self->end++;
+    self->count++;
+    return slot;
 }
 
+Elem_825E7B28 *fn_825E7B28(Vec_825E7B28 *self)
+{
+    Elem_825E7B28 *slot = Alloc(self);
+    if (slot != 0) {
+        slot->unk0 = 0;
+    }
+    return slot;
+}

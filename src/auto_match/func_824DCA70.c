@@ -1,37 +1,33 @@
-extern int fn_82F68CC0();
+typedef struct Ring_824DCA70 {
+    char *beg;
+    char *end;
+    char *rd;
+    char *wr;
+    unsigned int cnt;
+} Ring_824DCA70;
 
+extern void *memcpy(void *d, const void *s, unsigned int n);
 
-void fn_824DCA70(int *param_1,unsigned __int64 param_2)
-
+static void StepBack(Ring_824DCA70 *r)
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar1 = param_1[1];
-  iVar2 = *param_1;
-  if ((iVar1 - iVar2) / 0xd0 == param_1[4]) {
-    if (param_1[4] != 0) {
-      if (param_1[2] == iVar2) {
-        param_1[2] = iVar1;
-      }
-      iVar1 = param_1[2];
-      param_1[2] = iVar1 + -0xd0;
-      fn_82F68CC0(iVar1 + -0xd0,param_2,0xd0);
-      param_1[3] = param_1[2];
-    }
-  }
-  else {
-    if (param_1[2] == iVar2) {
-      param_1[2] = iVar1;
-    }
-    iVar1 = param_1[2];
-    iVar2 = iVar1 + -0xd0;
-    param_1[2] = iVar2;
-    if (iVar1 != 0xd0) {
-      fn_82F68CC0(iVar2,param_2,0xd0);
-    }
-    param_1[4] = param_1[4] + 1;
-  }
-  return;
+    char **pr = &r->rd;
+    if (*pr == r->beg)
+        *pr = r->end;
+    *pr -= 0xd0;
 }
 
+void fn_824DCA70(Ring_824DCA70 *r, const void *item)
+{
+    if ((r->end - r->beg) / 0xd0 == r->cnt) {
+        if (r->cnt != 0) {
+            StepBack(r);
+            memcpy(r->rd, item, 0xd0);
+            r->wr = r->rd;
+        }
+    } else {
+        StepBack(r);
+        if (r->rd != 0)
+            memcpy(r->rd, item, 0xd0);
+        r->cnt++;
+    }
+}

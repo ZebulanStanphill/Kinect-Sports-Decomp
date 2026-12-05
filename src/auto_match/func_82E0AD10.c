@@ -1,33 +1,49 @@
-extern int fn_82CE5338();
-extern int fn_82CE5410();
+typedef struct Owner_82E0AD10 {
+    char unknown00[0x34];
+    unsigned int *keys; /* 0x34 */
+    int numKeys;        /* 0x38 */
+} Owner_82E0AD10;
 
+typedef struct Registry_82E0AD10 {
+    char unknown00[0x10];
+    int handle; /* 0x10 */
+} Registry_82E0AD10;
 
-void fn_82E0AD10(int param_1,unsigned __int64 param_2)
+extern Registry_82E0AD10 *fn_82CE5410(void);
+extern void fn_82CE5338(int handle, unsigned int key);
 
+static __forceinline void memCpyOneAligned(void *dst, const void *src)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  
-  iVar1 = 0;
-  if (0 < *(int *)(param_1 + 0x38)) {
-    puVar2 = *(unsigned int **)(param_1 + 0x34);
-    while ((unsigned __int64)*puVar2 != (param_2 & 0xffffffff)) {
-      iVar1 = iVar1 + 1;
-      puVar2 = puVar2 + 1;
-      if (*(int *)(param_1 + 0x38) <= iVar1) {
-        return;
-      }
+    unsigned int k;
+
+    for (k = 0; k < 1; k++) {
+        ((unsigned int *)dst)[k] = ((const unsigned int *)src)[k];
     }
-    iVar3 = *(int *)(param_1 + 0x38) + -1;
-    *(int *)(param_1 + 0x38) = iVar3;
-    if (iVar3 != iVar1) {
-      *(unsigned int *)(iVar1 * 4 + *(int *)(param_1 + 0x34)) =
-           *(unsigned int *)(iVar3 * 4 + *(int *)(param_1 + 0x34));
-    }
-    iVar1 = fn_82CE5410();
-    fn_82CE5338(*(unsigned int *)(iVar1 + 0x10),param_2);
-  }
-  return;
 }
 
+void fn_82E0AD10(Owner_82E0AD10 *self, unsigned int key)
+{
+    int i;
+    int last;
+    int *numKeys;
+    unsigned int *entry;
+
+    i = 0;
+    if (0 < self->numKeys) {
+        entry = self->keys;
+        do {
+            if (*entry == key) {
+                numKeys = &self->numKeys;
+                last = *numKeys - 1;
+                *numKeys = last;
+                if (last != i) {
+                    memCpyOneAligned(self->keys + i, self->keys + last);
+                }
+                fn_82CE5338(fn_82CE5410()->handle, key);
+                return;
+            }
+            i++;
+            entry++;
+        } while (i < self->numKeys);
+    }
+}

@@ -1,30 +1,30 @@
-extern int fn_823BD380();
-extern int fn_8265C9E0();
+/* Constructor: vtable, two zeroed fields, then a freshly created child object assigned through a
+   ref-holder style setter (the old child is deleted with flag 1). */
+extern void *fn_823BD380(void *, int, int, int, int, int, int, int, int, int, int);
+extern void *fn_8265C9E0(unsigned int size);
 extern unsigned int lbl_821B9BA4;
 
+typedef struct Ref_82446A88 {
+    void (**vt)(struct Ref_82446A88 *self, int flags);
+} Ref_82446A88;
 
-unsigned int * fn_82446A88(unsigned int *param_1)
-
+unsigned int *fn_82446A88(unsigned int *self)
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  unsigned int *puVar3;
-  
-  puVar3 = (unsigned int *)0x0;
-  param_1[1] = 0;
-  *param_1 = &lbl_821B9BA4;
-  param_1[2] = 0;
-  uVar2 = fn_8265C9E0(0x14);
-  if ((uVar2 & 0xffffffff) != 0) {
-    puVar3 = (unsigned int *)fn_823BD380(uVar2,3,5,6,7,0,0,6);
-  }
-  puVar1 = (unsigned int *)param_1[2];
-  if (puVar3 != puVar1) {
-    if (puVar1 != (unsigned int *)0x0) {
-      (**(int (***)())*puVar1)(puVar1,1);
-    }
-    param_1[2] = puVar3;
-  }
-  return param_1;
-}
+    void *p;
+    Ref_82446A88 *n;
+    Ref_82446A88 *old;
 
+    self[1] = 0;
+    *self = (unsigned int)&lbl_821B9BA4;
+    self[2] = 0;
+    p = fn_8265C9E0(0x14);
+    n = (Ref_82446A88 *)(p ? fn_823BD380(p, 3, 5, 6, 7, 0, 0, 6, 7, 0, 0) : 0);
+    old = (Ref_82446A88 *)self[2];
+    if (n != old) {
+        if (old != 0) {
+            old->vt[0](old, 1);
+        }
+        self[2] = (unsigned int)n;
+    }
+    return self;
+}

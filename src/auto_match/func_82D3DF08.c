@@ -1,87 +1,127 @@
-#define TBLr 0
-extern unsigned int *auStack_80;
-extern unsigned int iStack_54;
-extern unsigned int iStack_64;
-extern unsigned int lbl_82132BC4;
+typedef struct Rec_82D3DF08 {
+    const char *name;
+    unsigned int time;
+    int pad;
+} Rec_82D3DF08;
+
+typedef struct Prof_82D3DF08 {
+    int unk0;
+    Rec_82D3DF08 *cur;
+    int unk8;
+    Rec_82D3DF08 *end;
+} Prof_82D3DF08;
+
+typedef struct Param3_82D3DF08 {
+    int unk0;
+    int unk4;
+    int value8;
+} Param3_82D3DF08;
+
+struct Item_82D3DF08;
+struct Param2_82D3DF08;
+struct Owner_82D3DF08;
+
+typedef struct Ctx_82D3DF08 {
+    struct Item_82D3DF08 *item;
+    int index;
+    int value;
+    Param3_82D3DF08 *p3;
+} Ctx_82D3DF08;
+
+typedef struct ItemVt_82D3DF08 {
+    void *slots[9];
+    void (*Process)(struct Item_82D3DF08 *self, struct Param2_82D3DF08 *p2, Ctx_82D3DF08 *ctx, void *arg);
+} ItemVt_82D3DF08;
+
+typedef struct Item_82D3DF08 {
+    ItemVt_82D3DF08 *vt;
+} Item_82D3DF08;
+
+typedef struct Entry_82D3DF08 {
+    Item_82D3DF08 *item;
+    int unk4;
+    int unk8;
+    int unkC;
+} Entry_82D3DF08;
+
+struct Filter_82D3DF08;
+
+typedef struct FilterVt_82D3DF08 {
+    char *(*Test)(char *out, struct Filter_82D3DF08 *self, struct Param2_82D3DF08 *p2,
+                  struct Owner_82D3DF08 *o, void *sub, int i);
+} FilterVt_82D3DF08;
+
+typedef struct Filter_82D3DF08 {
+    FilterVt_82D3DF08 *vt;
+} Filter_82D3DF08;
+
+typedef struct Param2_82D3DF08 {
+    int unk[9];
+    Filter_82D3DF08 *filter; /* 0x24 */
+} Param2_82D3DF08;
+
+typedef struct Owner_82D3DF08 {
+    int unk0[4];
+    int sub10[2];            /* 0x10 */
+    Entry_82D3DF08 *entries; /* 0x18 */
+    int count;               /* 0x1c */
+    int unk20[12];
+    int bits[8]; /* 0x50 */
+} Owner_82D3DF08;
+
 extern unsigned int lbl_8323B4A0;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
+void *KeTlsGetValue(unsigned int index);
+unsigned __int64 __mftb(void);
 
-
-void fn_82D3DF08(int param_1,int param_2,int param_3,unsigned __int64 param_4)
-
+static __forceinline int enabled_82D3DF08(Owner_82D3DF08 *o, unsigned int idx)
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  char *pcVar4;
-  unsigned __int64 uVar5;
-  unsigned char auStack_80 [16];
-  int *piStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
-  int iStack_64;
-  int *piStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  int iStack_54;
-  
-  iVar3 = KeTlsGetValue(lbl_8323B4A0);
-  puVar1 = *(unsigned int **)(iVar3 + 4);
-  if (puVar1 < *(unsigned int **)(iVar3 + 0xc)) {
-    *puVar1 = "TtrcList";
-    uVar2 = TBLr;
-    puVar1[1] = (int)uVar2;
-    *(unsigned int **)(iVar3 + 4) = puVar1 + 3;
-  }
-  uVar5 = 0;
-  if (*(int *)(param_2 + 0x24) == 0) {
-    if (0 < *(int *)(param_1 + 0x1c)) {
-      iVar3 = 0;
-      do {
-        if ((0xff < (uVar5 & 0xffffffff)) ||
-           ((1 << ((unsigned int)uVar5 & 0x1f) &
-            *(unsigned int *)(((int)((uVar5 & 0xffffffff) >> 5) + 0x14) * 4 + param_1)) != 0)) {
-          uStack_68 = *(unsigned int *)(param_3 + 8);
-          piStack_70 = *(int **)(*(int *)(param_1 + 0x18) + iVar3);
-          uStack_6c = (unsigned int)uVar5;
-          iStack_64 = param_3;
-          (**(int (***)())(*piStack_70 + 0x24))(piStack_70,param_2,&piStack_70,param_4);
-        }
-        uVar5 = uVar5 + 1;
-        iVar3 = iVar3 + 0x10;
-      } while ((int)uVar5 < *(int *)(param_1 + 0x1c));
-    }
-  }
-  else if (0 < *(int *)(param_1 + 0x1c)) {
-    iVar3 = 0;
-    do {
-      if (((0xff < (uVar5 & 0xffffffff)) ||
-          ((1 << ((unsigned int)uVar5 & 0x1f) &
-           *(unsigned int *)(((int)((uVar5 & 0xffffffff) >> 5) + 0x14) * 4 + param_1)) != 0)) &&
-         (pcVar4 = (char *)(**(int (***)())**(unsigned int **)(param_2 + 0x24))
-                                     (auStack_80,*(unsigned int **)(param_2 + 0x24),param_2,param_1,
-                                      param_1 + 0x10,uVar5), *pcVar4 != '\0')) {
-        uStack_58 = *(unsigned int *)(param_3 + 8);
-        piStack_60 = *(int **)(*(int *)(param_1 + 0x18) + iVar3);
-        uStack_5c = (unsigned int)uVar5;
-        iStack_54 = param_3;
-        (**(int (***)())(*piStack_60 + 0x24))(piStack_60,param_2,&piStack_60,param_4);
-      }
-      uVar5 = uVar5 + 1;
-      iVar3 = iVar3 + 0x10;
-    } while ((int)uVar5 < *(int *)(param_1 + 0x1c));
-  }
-  iVar3 = KeTlsGetValue(lbl_8323B4A0);
-  puVar1 = *(unsigned int **)(iVar3 + 4);
-  if (puVar1 < *(unsigned int **)(iVar3 + 0xc)) {
-    *puVar1 = &lbl_82132BC4;
-    uVar2 = TBLr;
-    puVar1[1] = (int)uVar2;
-    *(unsigned int **)(iVar3 + 4) = puVar1 + 3;
-  }
-  return;
+    return idx >= 0x100 || (o->bits[idx >> 5] & (1 << (idx & 31))) != 0;
 }
 
+void fn_82D3DF08(Owner_82D3DF08 *o, Param2_82D3DF08 *p2, Param3_82D3DF08 *p3, void *arg)
+{
+    Prof_82D3DF08 *prof;
+    Rec_82D3DF08 *rec;
+    int i;
+    char ok;
+    Ctx_82D3DF08 ctx;
+    Ctx_82D3DF08 ctx2;
+
+    prof = (Prof_82D3DF08 *)KeTlsGetValue(lbl_8323B4A0);
+    rec = prof->cur;
+    if (rec < prof->end) {
+        rec->name = "TtrcList";
+        rec->time = (unsigned int)__mftb();
+        prof->cur = rec + 1;
+    }
+
+    if (p2->filter == 0) {
+        for (i = 0; i < o->count; i++) {
+            if (enabled_82D3DF08(o, i)) {
+                ctx.item = o->entries[i].item;
+                ctx.p3 = p3;
+                ctx.value = p3->value8;
+                ctx.index = i;
+                ctx.item->vt->Process(ctx.item, p2, &ctx, arg);
+            }
+        }
+    } else {
+        for (i = 0; i < o->count; i++) {
+            if (enabled_82D3DF08(o, i) && *p2->filter->vt->Test(&ok, p2->filter, p2, o, o->sub10, i) != 0) {
+                ctx2.item = o->entries[i].item;
+                ctx2.p3 = p3;
+                ctx2.value = p3->value8;
+                ctx2.index = i;
+                ctx2.item->vt->Process(ctx2.item, p2, &ctx2, arg);
+            }
+        }
+    }
+
+    prof = (Prof_82D3DF08 *)KeTlsGetValue(lbl_8323B4A0);
+    rec = prof->cur;
+    if (rec < prof->end) {
+        rec->name = "Et";
+        rec->time = (unsigned int)__mftb();
+        prof->cur = rec + 1;
+    }
+}
