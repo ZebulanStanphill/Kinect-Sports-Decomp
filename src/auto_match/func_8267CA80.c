@@ -1,31 +1,41 @@
-#define true 1
-extern int SetEvent();
+typedef struct Node_8267CA80 {
+    int event;
+    struct Node_8267CA80 *next;
+    struct Node_8267CA80 *prev;
+} Node_8267CA80;
 
+typedef struct Queue_8267CA80 {
+    char lock[0x20];
+    Node_8267CA80 *head;
+    Node_8267CA80 *tail;
+} Queue_8267CA80;
 
-void fn_8267CA80(int param_1)
+extern void RtlEnterCriticalSection(void *section);
+extern void RtlLeaveCriticalSection(void *section);
+extern int SetEvent(int event);
 
+static Node_8267CA80 *PopFront(Queue_8267CA80 *queue)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  
-  RtlEnterCriticalSection();
-  while( true ) {
-    puVar1 = *(unsigned int **)(param_1 + 0x20);
-    if (puVar1 != (unsigned int *)0x0) {
-      iVar2 = puVar1[1];
-      if (iVar2 == 0) {
-        *(unsigned int *)(param_1 + 0x20) = 0;
-        *(unsigned int *)(param_1 + 0x24) = 0;
-      }
-      else {
-        *(int *)(param_1 + 0x20) = iVar2;
-        *(unsigned int *)(iVar2 + 8) = 0;
-      }
+    Node_8267CA80 *node = queue->head;
+    if (node != 0) {
+        if (node->next != 0) {
+            queue->head = queue->head->next;
+            queue->head->prev = 0;
+        } else {
+            queue->head = 0;
+            queue->tail = 0;
+        }
     }
-    if (puVar1 == (unsigned int *)0x0) break;
-    SetEvent(*puVar1);
-  }
-  RtlLeaveCriticalSection(param_1);
-  return;
+    return node;
 }
 
+void fn_8267CA80(Queue_8267CA80 *queue)
+{
+    Node_8267CA80 *node;
+
+    RtlEnterCriticalSection(queue);
+    for (node = PopFront(queue); node != 0; node = PopFront(queue)) {
+        SetEvent(node->event);
+    }
+    RtlLeaveCriticalSection(queue);
+}

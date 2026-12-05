@@ -1,66 +1,63 @@
-extern int _invalid_parameter_noinfo();
-extern int fn_82F64D58();
-extern int _errno();
+typedef unsigned int size_t;
 
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern int fn_82F64D58(unsigned short *dst, const char *src, size_t n, void *loc);
+extern char lbl_831BBCA8[];
 
-unsigned int
-fn_82F64E08(unsigned int *param_1,unsigned short *param_2,unsigned int param_3,unsigned __int64 param_4,unsigned int param_5)
-
+int fn_82F64E08(size_t *pcount, unsigned short *dst, size_t size, const char *src, size_t count)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  
-  uVar4 = 0;
-  if (param_2 == (unsigned short *)0x0) {
-    if (param_3 != 0) goto LAB_82f64e4c;
-  }
-  else {
-    if (param_3 == 0) goto LAB_82f64e4c;
-    *param_2 = 0;
-  }
-  if (param_1 != (unsigned int *)0x0) {
-    *param_1 = 0;
-  }
-  uVar3 = param_3;
-  if (param_5 <= param_3) {
-    uVar3 = param_5;
-  }
-  if (uVar3 < 0x80000000) {
-    iVar2 = fn_82F64D58(param_2,param_4,uVar3,0xffffffff831bbca8);
-    if (iVar2 == -1) {
-      if (param_2 != (unsigned short *)0x0) {
-        *param_2 = 0;
-      }
-      puVar1 = (unsigned int *)_errno();
-      return *puVar1;
-    }
-    uVar3 = iVar2 + 1;
-    if (param_2 != (unsigned short *)0x0) {
-      if (param_3 < uVar3) {
-        if (param_5 != 0xffffffff) {
-          *param_2 = 0;
-          puVar1 = (unsigned int *)_errno();
-          *puVar1 = 0x22;
-          _invalid_parameter_noinfo();
-          return 0x22;
-        }
-        uVar4 = 0x50;
-        uVar3 = param_3;
-      }
-      param_2[uVar3 - 1] = 0;
-    }
-    if (param_1 == (unsigned int *)0x0) {
-      return uVar4;
-    }
-    *param_1 = uVar3;
-    return uVar4;
-  }
-LAB_82f64e4c:
-  puVar1 = (unsigned int *)_errno();
-  *puVar1 = 0x16;
-  _invalid_parameter_noinfo();
-  return 0x16;
-}
+    int ret = 0;
+    size_t n;
+    size_t len;
+    int r;
 
+    {
+        int ok = !!((dst == 0 && size == 0) || (dst != 0 && size > 0));
+        if (!ok) {
+            *_errno() = 22;
+            _invalid_parameter_noinfo();
+            return 22;
+        }
+    }
+    if (dst != 0) {
+        *dst = 0;
+    }
+    if (pcount != 0) {
+        *pcount = 0;
+    }
+    n = (count > size) ? size : count;
+    {
+        int ok = !!(n <= 0x7fffffff);
+        if (!ok) {
+            *_errno() = 22;
+            _invalid_parameter_noinfo();
+            return 22;
+        }
+    }
+    r = fn_82F64D58(dst, src, n, lbl_831BBCA8);
+    if (r == -1) {
+        if (dst != 0) {
+            *dst = 0;
+        }
+        return *_errno();
+    }
+    len = r + 1;
+    if (dst != 0) {
+        if (len > size) {
+            if (count != (size_t)-1) {
+                *dst = 0;
+                *_errno() = 34;
+                _invalid_parameter_noinfo();
+                return 34;
+            }
+            len = size;
+            ret = 0x50;
+        }
+        dst[len - 1] = 0;
+    }
+    if (pcount != 0) {
+        *pcount = len;
+    }
+    return ret;
+}

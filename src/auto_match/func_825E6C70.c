@@ -1,36 +1,36 @@
-extern int fn_82522838();
-extern int fn_82522BC8();
-extern int fn_82522D98();
-extern unsigned int lbl_832767CC;
+typedef struct Vec_825E6C70 {
+    int *begin;
+    int *end;
+    int *cap;
+    unsigned int growBy; /* 0x0c */
+    int count;           /* 0x10 */
+} Vec_825E6C70;
 
+extern void *lbl_832767CC;
+extern void fn_82522838(void);
+extern int *fn_82522BC8(void *heap, void *p, unsigned int size);
+extern int *fn_82522D98(unsigned int size);
 
-void fn_825E6C70(int *param_1)
-
+int *fn_825E6C70(Vec_825E6C70 *self)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  
-  if (param_1[1] == param_1[2]) {
-    iVar2 = *param_1;
-    iVar1 = param_1[1] - iVar2 >> 2;
-    uVar3 = (unsigned __int64)(unsigned int)param_1[3] + (__int64)iVar1;
-    if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82522D98((uVar3 & 0x3fffffff) << 2);
-    }
-    if (lbl_832767CC == 0) {
-      fn_82522838();
-    }
-    lVar4 = (uVar3 & 0x3fffffff) << 2;
-    iVar2 = fn_82522BC8(lbl_832767CC,iVar2,lVar4);
-    *param_1 = iVar2;
-    param_1[1] = iVar1 * 4 + iVar2;
-    param_1[2] = (int)lVar4 + iVar2;
-  }
-  param_1[1] = param_1[1] + 4;
-  param_1[4] = param_1[4] + 1;
-  return;
-}
+    int *slot;
 
+    if (self->end == self->cap) {
+        int *data = self->begin;
+        int used = self->end - data;
+        unsigned int capacity = self->growBy + used;
+
+        if (data != 0) {
+            if (lbl_832767CC == 0)
+                fn_82522838();
+            self->begin = fn_82522BC8(lbl_832767CC, data, capacity * sizeof(int));
+        } else {
+            self->begin = fn_82522D98(capacity * sizeof(int));
+        }
+        self->end = self->begin + used;
+        self->cap = self->begin + capacity;
+    }
+    slot = self->end++;
+    self->count++;
+    return slot;
+}

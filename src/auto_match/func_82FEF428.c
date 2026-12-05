@@ -1,18 +1,11 @@
-extern unsigned int lbl_82006848;
-
-
-void fn_82FEF428(float *param_1,float *param_2)
-
+/* Builds a ray from a direction at +0x0 and a position at +0x18: the start is nudged 0.001 along the
+   direction and the stored direction is reversed. */
+void fn_82FEF428(const float *in, float *out)
 {
-  float fVar1;
-  
-  fVar1 = lbl_82006848;
-  *param_2 = *param_1 * lbl_82006848 + param_1[6];
-  param_2[1] = param_1[1] * fVar1 + param_1[7];
-  param_2[2] = param_1[2] * fVar1 + param_1[8];
-  param_2[3] = -*param_1;
-  param_2[4] = -param_1[1];
-  param_2[5] = -param_1[2];
-  return;
+    out[0] = in[0] * 0.001f + in[6];
+    out[1] = in[1] * 0.001f + in[7];
+    out[2] = in[2] * 0.001f + in[8];
+    out[3] = -in[0];
+    out[4] = -in[1];
+    out[5] = -in[2];
 }
-

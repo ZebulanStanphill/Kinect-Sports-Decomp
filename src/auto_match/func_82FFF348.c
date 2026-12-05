@@ -1,31 +1,33 @@
-extern int fn_82FFF250();
+typedef struct Node_82FFF348 {
+    struct Node_82FFF348 *next;
+} Node_82FFF348;
 
+typedef struct Iter_82FFF348 {
+    Node_82FFF348 **buckets;
+    unsigned int index;
+    Node_82FFF348 *node;
+    Node_82FFF348 *prev;
+} Iter_82FFF348;
 
-int * fn_82FFF348(int *param_1,unsigned __int64 param_2,int *param_3)
+typedef struct Table_82FFF348 Table_82FFF348;
 
+extern void fn_82FFF250(Table_82FFF348 *table, unsigned int index, Node_82FFF348 *node, Node_82FFF348 *prev);
+
+/* erase(it): returns the iterator to the element after it */
+Iter_82FFF348 fn_82FFF348(Table_82FFF348 *table, Iter_82FFF348 *it)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  
-  iVar1 = *(int *)param_3[2];
-  iVar2 = *param_3;
-  uVar4 = param_3[1];
-  iVar3 = param_3[3];
-  param_1[2] = iVar1;
-  *param_1 = iVar2;
-  param_1[1] = uVar4;
-  param_1[3] = iVar3;
-  while (iVar1 == 0) {
-    uVar4 = uVar4 + 1;
-    param_1[1] = uVar4;
-    if (0xc0 < uVar4) break;
-    param_1[3] = 0;
-    iVar1 = *(int *)(uVar4 * 4 + iVar2);
-    param_1[2] = iVar1;
-  }
-  fn_82FFF250(param_2);
-  return param_1;
-}
+    Iter_82FFF348 next;
 
+    next.buckets = it->buckets;
+    next.index = it->index;
+    next.prev = it->prev;
+    next.node = it->node->next;
+    while (next.node == 0) {
+        if (++next.index >= 0xc1)
+            break;
+        next.prev = 0;
+        next.node = next.buckets[next.index];
+    }
+    fn_82FFF250(table, it->index, it->node, it->prev);
+    return next;
+}

@@ -1,68 +1,86 @@
-extern int fn_82A2B760();
-extern unsigned int lbl_8315D3D0;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+typedef struct IoStatusBlock_82A2A108 {
+    int status;               /* 0x0 */
+    unsigned int information; /* 0x4 */
+} IoStatusBlock_82A2A108;
 
+typedef struct LargeInteger_82A2A108 {
+    unsigned int high; /* 0x0 */
+    unsigned int low;  /* 0x4 */
+} LargeInteger_82A2A108;
 
-unsigned __int64
-fn_82A2A108(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int *param_4,
-             unsigned int *param_5)
+typedef struct Overlapped_82A2A108 {
+    int internal;              /* 0x0 */
+    unsigned int internalHigh; /* 0x4 */
+    unsigned int offset;       /* 0x8 */
+    unsigned int offsetHigh;   /* 0xc */
+    unsigned int event;        /* 0x10 */
+} Overlapped_82A2A108;
 
+typedef int (*ReadFileFunc_82A2A108)(void *file, unsigned int event, void *apcRoutine, void *apcContext,
+                                     void *ioStatusBlock, void *buffer, unsigned int length,
+                                     LargeInteger_82A2A108 *byteOffset);
+
+typedef struct FileHooks_82A2A108 {
+    void *slots[4];
+    ReadFileFunc_82A2A108 read; /* 0x10 */
+} FileHooks_82A2A108;
+
+#define STATUS_END_OF_FILE_82A2A108 ((int)0xc0000011)
+
+extern FileHooks_82A2A108 *lbl_8315D3D0;
+extern int NtWaitForSingleObjectEx(void *handle, int waitMode, int alertable, void *timeout);
+extern void fn_82A2B760(int status);
+
+int fn_82A2A108(void *file, void *buffer, unsigned int length, unsigned int *read,
+                Overlapped_82A2A108 *overlapped)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  struct { unsigned int first; unsigned int second; } stack_pair_40;
+    IoStatusBlock_82A2A108 ioStatus;
+    LargeInteger_82A2A108 byteOffset;
+    int status;
 
-  struct { unsigned int first; unsigned int second; } stack_pair_38;
-
-
-  if (param_4 != (unsigned int *)0x0) {
-    *param_4 = 0;
-  }
-  if (param_5 != (unsigned int *)0x0) {
-    stack_pair_38.second = param_5[2];
-    stack_pair_38.first = param_5[3];
-    *param_5 = 0x103;
-    uVar1 = (**(int (***)())(lbl_8315D3D0 + 0x10))
-                      (param_1,param_5[4],0,-(unsigned int)((param_5[4] & 1) == 0) & (unsigned int)param_5,param_5,
-                       param_2,param_3,&stack_pair_38.first);
-    iVar2 = (int)uVar1;
-    if ((-1 < iVar2) && (iVar2 != 0x103)) {
-      if (param_4 != (unsigned int *)0x0) {
-        *param_4 = param_5[1];
-      }
-      return 1;
+    if (read != 0) {
+        *read = 0;
     }
-    if ((iVar2 == -0x3fffffef) && (uVar1 = 0xffffffffc0000011, param_4 != (unsigned int *)0x0)) {
-      *param_4 = 0;
+    if (overlapped != 0) {
+        byteOffset.low = overlapped->offset;
+        byteOffset.high = overlapped->offsetHigh;
+        overlapped->internal = 0x103;
+        status = lbl_8315D3D0->read(file, overlapped->event, 0, (overlapped->event & 1) == 0 ? overlapped : 0,
+                                    overlapped, buffer, length, &byteOffset);
+        if (status >= 0 && status != 0x103) {
+            if (read != 0) {
+                *read = overlapped->internalHigh;
+            }
+            return 1;
+        }
+        if (status == STATUS_END_OF_FILE_82A2A108) {
+            if (read != 0) {
+                *read = 0;
+            }
+            status = STATUS_END_OF_FILE_82A2A108;
+        }
+    } else {
+        status = lbl_8315D3D0->read(file, 0, 0, 0, &ioStatus, buffer, length, 0);
+        if (status == 0x103) {
+            status = NtWaitForSingleObjectEx(file, 1, 0, 0);
+            if (status < 0) {
+                goto failed;
+            }
+            status = ioStatus.status;
+        }
+        if (status >= 0) {
+            *read = ioStatus.information;
+            return 1;
+        }
+    failed:
+        if (status == STATUS_END_OF_FILE_82A2A108) {
+            *read = 0;
+            return 1;
+        }
+        if ((status & 0xc0000000) == 0x80000000) {
+            *read = ioStatus.information;
+        }
     }
-    goto LAB_82a2a274;
-  }
-  uVar1 = (**(int (***)())(lbl_8315D3D0 + 0x10))(param_1,0,0,0,&stack_pair_40.first,param_2,param_3,0);
-  if ((int)uVar1 == 0x103) {
-    uVar1 = NtWaitForSingleObjectEx(param_1,1,0,0);
-    if (-1 < (int)uVar1) {
-      uVar1 = (unsigned __int64)stack_pair_40.first;
-      goto LAB_82a2a228;
-    }
-  }
-  else {
-LAB_82a2a228:
-    if (-1 < (int)uVar1) {
-      *param_4 = stack_pair_40.second;
-      return 1;
-    }
-  }
-  if ((int)uVar1 == -0x3fffffef) {
-    *param_4 = 0;
-    return 1;
-  }
-  if ((uVar1 & 0xc0000000) == 0x80000000) {
-    *param_4 = stack_pair_40.second;
-  }
-LAB_82a2a274:
-  fn_82A2B760(uVar1);
-  return 0;
+    fn_82A2B760(status);
+    return 0;
 }

@@ -1,31 +1,60 @@
-extern int fn_822ABA88();
-extern int fn_822AF138();
+typedef struct Obj_823985A8 {
+    char pad0[8];
+    unsigned int count;
+} Obj_823985A8;
 
+typedef struct Elem_823985A8 {
+    Obj_823985A8 **arr;
+    int pad4[3];
+    int idx;
+} Elem_823985A8;
 
-void fn_823985A8(int param_1)
+typedef struct Vec_823985A8 {
+    Elem_823985A8 **begin;
+    Elem_823985A8 **end;
+} Vec_823985A8;
 
+typedef struct Owner_823985A8 {
+    int pad0[2];
+    Vec_823985A8 *vec;
+} Owner_823985A8;
+
+typedef struct Res_823985A8 {
+    char pad0[0x110];
+    int field110;
+} Res_823985A8;
+
+extern Res_823985A8 *fn_822ABA88(Obj_823985A8 *obj, unsigned int index);
+
+typedef struct Event_823985A8 {
+    int id;
+} Event_823985A8;
+
+extern void fn_822AF138(int target, Event_823985A8 event);
+
+void fn_823985A8(Owner_823985A8 *self)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  int iVar4;
-  
-  piVar3 = *(int **)(param_1 + 8);
-  iVar2 = 0;
-  if ((piVar3[1] - *piVar3 & 0xfffffffcU) != 0) {
-    iVar4 = 0;
-    do {
-      iVar1 = *(int *)((*(int **)(*piVar3 + iVar4))[4] * 4 + **(int **)(*piVar3 + iVar4));
-      if (*(int *)(iVar1 + 8) != 0) {
-        iVar2 = fn_822ABA88(iVar1,0);
-                    /* WARNING: Subroutine does not return */
-        fn_822AF138(*(unsigned int *)(iVar2 + 0x110),3);
-      }
-      piVar3 = *(int **)(param_1 + 8);
-      iVar2 = iVar2 + 1;
-      iVar4 = iVar4 + 4;
-    } while (iVar2 < piVar3[1] - *piVar3 >> 2);
-  }
-  return;
-}
+    int i;
+    unsigned int j;
+    Vec_823985A8 *vec;
+    Elem_823985A8 *e;
+    Event_823985A8 event;
 
+    i = 0;
+    vec = self->vec;
+    if (0 < vec->end - vec->begin) {
+        do {
+            e = vec->begin[i];
+            j = 0;
+            if (e->arr[e->idx]->count > 0) {
+                do {
+                    event.id = 3;
+                    fn_822AF138(fn_822ABA88(e->arr[e->idx], j)->field110, event);
+                    j++;
+                } while (j < e->arr[e->idx]->count);
+            }
+            vec = self->vec;
+            i++;
+        } while (i < vec->end - vec->begin);
+    }
+}

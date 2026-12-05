@@ -1,31 +1,43 @@
-extern int fn_827F03F0();
+typedef struct Node_827F1D18 {
+    int value;
+    struct Node_827F1D18 *prev;
+    struct Node_827F1D18 *next;
+} Node_827F1D18;
 
+typedef struct Block_827F1D18 {
+    Node_827F1D18 nodes[4];
+    struct Block_827F1D18 *next;
+} Block_827F1D18;
 
-void fn_827F1D18(int *param_1)
+typedef struct Pool_827F1D18 {
+    Block_827F1D18 *blocks;
+    int pad4[4];
+    Node_827F1D18 *free;
+    char allocator[1];
+} Pool_827F1D18;
 
+extern Block_827F1D18 *fn_827F03F0(void *allocator, int size, int align);
+
+/* Allocates a block of four nodes and splices them in front of the free list. */
+void fn_827F1D18(Pool_827F1D18 *pool)
 {
-  int iVar1;
-  int *piVar2;
-  int *piVar3;
-  __int64 lVar4;
-  
-  iVar1 = fn_827F03F0(param_1 + 6,0x34,4);
-  piVar3 = (int *)(iVar1 + 4);
-  *(int *)(iVar1 + 0x30) = *param_1;
-  *param_1 = iVar1;
-  lVar4 = 4;
-  piVar2 = piVar3;
-  do {
-    *piVar2 = (int)(piVar2 + -4);
-    piVar2[1] = (int)(piVar2 + 2);
-    piVar2 = piVar2 + 3;
-    lVar4 = lVar4 + -1;
-  } while (lVar4 != 0);
-  *piVar3 = *(int *)(param_1[5] + 4);
-  *(int *)(iVar1 + 0x2c) = param_1[5];
-  *(int *)(*piVar3 + 8) = iVar1;
-  *(int *)(*(int *)(iVar1 + 0x2c) + 4) = iVar1 + 0x24;
-  param_1[5] = iVar1;
-  return;
-}
+    Block_827F1D18 *block = fn_827F03F0(pool->allocator, sizeof(Block_827F1D18), 4);
+    Node_827F1D18 *nodes = block->nodes;
+    Node_827F1D18 *head;
+    Node_827F1D18 *last;
+    int i;
 
+    block->next = pool->blocks;
+    pool->blocks = block;
+    for (i = 0; i < 4; i++) {
+        nodes[i].prev = &nodes[i - 1];
+        nodes[i].next = &nodes[i + 1];
+    }
+    head = pool->free;
+    last = &nodes[3];
+    nodes[0].prev = head->prev;
+    last->next = pool->free;
+    nodes[0].prev->next = nodes;
+    last->next->prev = last;
+    pool->free = nodes;
+}

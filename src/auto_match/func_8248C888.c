@@ -1,51 +1,75 @@
-extern unsigned int *auStack_40;
-extern int fn_822315A0();
-extern int fn_82365BD8();
-extern unsigned int iStack_3c;
+struct Elem_8248C888;
 
+typedef struct {
+    void (*dtor)(struct Elem_8248C888 *self, int flags);
+} Vt_8248C888;
 
-int * fn_8248C888(int *param_1,int param_2,int param_3)
+typedef struct {
+    int *px;
+    int *rep;
+} SP_8248C888;
 
+typedef struct Elem_8248C888 {
+    Vt_8248C888 *vt;
+    int a;
+    int b;
+    int c;
+    SP_8248C888 sp;
+    int d;
+    int e;
+} Elem_8248C888;
+
+typedef struct {
+    int pad;
+    Elem_8248C888 *last;
+} Vec_8248C888;
+
+extern SP_8248C888 *fn_82365BD8(SP_8248C888 *out, SP_8248C888 *src);
+extern void fn_822315A0(int *rep);
+
+static __forceinline void SwapCount(int **mine, int **other)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned char auStack_40 [4];
-  int iStack_3c;
-  
-  iVar1 = *(int *)(param_2 + 4);
-  iVar4 = param_3 + 0x20;
-  if (iVar4 != iVar1) {
-    puVar5 = (unsigned int *)(param_3 + 0x14);
-    do {
-      puVar5[-4] = puVar5[4];
-      puVar5[-3] = puVar5[5];
-      puVar5[-2] = puVar5[6];
-      puVar3 = (unsigned int *)fn_82365BD8(auStack_40,puVar5 + 7);
-      uVar2 = puVar3[1];
-      puVar3[1] = *puVar5;
-      *puVar5 = uVar2;
-      uVar2 = *puVar3;
-      *puVar3 = puVar5[-1];
-      puVar5[-1] = uVar2;
-      if (iStack_3c != 0) {
-        fn_822315A0();
-      }
-      iVar4 = iVar4 + 0x20;
-      puVar5[1] = puVar5[9];
-      puVar5[2] = puVar5[10];
-      puVar5 = puVar5 + 8;
-    } while (iVar4 != iVar1);
-  }
-  puVar5 = *(unsigned int **)(param_2 + 4);
-  for (puVar3 = puVar5 + -8; puVar3 != puVar5; puVar3 = puVar3 + 8) {
-    (**(int (***)())*puVar3)(puVar3,0);
-  }
-  iVar1 = *(int *)(param_2 + 4);
-  *param_1 = param_3;
-  *(int *)(param_2 + 4) = iVar1 + -0x20;
-  return param_1;
+    int *x = *mine;
+    *mine = *other;
+    *other = x;
 }
 
+static __forceinline void SwapShared(SP_8248C888 *self, SP_8248C888 *other)
+{
+    int *x;
+
+    SwapCount(&self->rep, &other->rep);
+    x = self->px;
+    self->px = other->px;
+    other->px = x;
+}
+
+Elem_8248C888 **fn_8248C888(Elem_8248C888 **result, Vec_8248C888 *vec, Elem_8248C888 *where)
+{
+    Elem_8248C888 *last;
+    Elem_8248C888 *src;
+    Elem_8248C888 *dst;
+
+    last = vec->last;
+    for (src = where + 1, dst = where; src != last; src++, dst++) {
+        SP_8248C888 tmp;
+        SP_8248C888 *copy;
+
+        dst->a = src->a;
+        dst->b = src->b;
+        dst->c = src->c;
+        copy = fn_82365BD8(&tmp, &src->sp);
+        SwapShared(copy, &dst->sp);
+        if (tmp.rep != 0)
+            fn_822315A0(tmp.rep);
+        dst->d = src->d;
+        dst->e = src->e;
+    }
+    last = vec->last;
+    for (src = last - 1; src != last; src++)
+        src->vt->dtor(src, 0);
+    last = vec->last;
+    *result = where;
+    vec->last = last - 1;
+    return result;
+}

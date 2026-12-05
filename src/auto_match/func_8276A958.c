@@ -1,65 +1,74 @@
-extern int fn_8267B890();
-extern int fn_8267C4F0();
-extern int fn_82686CA8();
-extern int fn_82687270();
-extern int fn_826874B8();
-extern int fn_82687570();
-extern int fn_82687AB8();
-extern int fn_82768A90();
-extern int fn_8276A8D0();
-extern unsigned int iStack_40;
+typedef struct Obj_8276A958 Obj_8276A958;
+
+typedef struct Vtbl_8276A958 {
+    void *f0;
+    void *(*Create)(Obj_8276A958 *self, int a, int b);
+    void (*Release)(Obj_8276A958 *self, int x);
+} Vtbl_8276A958;
+
+struct Obj_8276A958 {
+    Vtbl_8276A958 *vt;
+};
+
+typedef struct Holder_8276A958 {
+    Obj_8276A958 *p;
+    int x;
+} Holder_8276A958;
+
+typedef struct Result_8276A958 {
+    int type;
+    void *value;
+} Result_8276A958;
+
+extern void *fn_8267B890(unsigned int heap, int size, int flags);
+extern void fn_8267C4F0(void *p);
+extern void *fn_82686CA8(Result_8276A958 *r);
+extern void fn_82687270(void *v);
+extern void fn_826874B8(void *v, void *obj);
+extern void fn_82687570(void *v, const char *msg);
+extern int fn_82687AB8(void *p, Result_8276A958 *r, Holder_8276A958 *h);
+extern void *fn_82768A90(void *mem, void *obj, Holder_8276A958 *h);
+extern void fn_8276A8D0(Holder_8276A958 *h, int a, int b, Obj_8276A958 *o);
 extern unsigned int lbl_831E7E64;
-extern unsigned int uStack_34;
-extern unsigned int uStack_3c;
+extern char lbl_82196582[];
 
-
-unsigned __int64 fn_8276A958(unsigned __int64 param_1,unsigned __int64 param_2,int *param_3,unsigned __int64 param_4)
-
+void *fn_8276A958(int name, int arg, Obj_8276A958 *factory, void *library)
 {
-  int iVar3;
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar4;
-  int iStack_40;
-  unsigned int uStack_3c;
-  int *piStack_38;
-  unsigned int uStack_34;
-  
-  fn_8276A8D0(&piStack_38,param_1,param_2,param_3);
-  uVar4 = 0;
-  iStack_40 = 0;
-  uStack_3c = 0;
-  iVar3 = fn_82687AB8(param_4,&iStack_40,&piStack_38);
-  if (iVar3 != 3) {
-    uVar4 = fn_82686CA8(&iStack_40);
-    goto LAB_8276aa44;
-  }
-  uVar1 = (**(int (***)())(*param_3 + 4))(param_3,param_1,param_2);
-  if (uVar1 == 0) {
-LAB_8276aa14:
-    fn_82687570(uStack_3c,0xffffffff82196582);
-  }
-  else {
-    uVar2 = fn_8267B890(lbl_831E7E64,0x2c,0);
-    if ((uVar2 & 0xffffffff) != 0) {
-      uVar4 = fn_82768A90(uVar2,uVar1,&piStack_38);
-    }
-    if ((uVar4 & 0xffffffff) == 0) goto LAB_8276aa14;
-    fn_826874B8(uStack_3c,uVar4);
-  }
-  if ((uVar1 & 0xffffffff) != 0) {
-    fn_8267C4F0(uVar1);
-  }
-LAB_8276aa44:
-  if (iStack_40 == 1) {
-    fn_82687270(uStack_3c);
-  }
-  else if (1 < iStack_40) {
-    fn_8267C4F0(uStack_3c);
-  }
-  if (piStack_38 != (int *)0x0) {
-    (**(int (***)())(*piStack_38 + 8))(piStack_38,uStack_34);
-  }
-  return uVar4;
-}
+    Holder_8276A958 h;
+    Result_8276A958 r;
+    void *res;
+    void *obj;
+    void *mem;
 
+    fn_8276A8D0(&h, name, arg, factory);
+    res = 0;
+    r.type = 0;
+    r.value = 0;
+    if (fn_82687AB8(library, &r, &h) == 3) {
+        obj = factory->vt->Create(factory, name, arg);
+        if (obj != 0) {
+            mem = fn_8267B890(lbl_831E7E64, 0x2c, 0);
+            res = mem != 0 ? fn_82768A90(mem, obj, &h) : 0;
+            if (res != 0) {
+                fn_826874B8(r.value, res);
+            }
+        }
+        if (res == 0) {
+            fn_82687570(r.value, lbl_82196582);
+        }
+        if (obj != 0) {
+            fn_8267C4F0(obj);
+        }
+    } else {
+        res = fn_82686CA8(&r);
+    }
+    if (r.type == 1) {
+        fn_82687270(r.value);
+    } else if (r.type >= 2) {
+        fn_8267C4F0(r.value);
+    }
+    if (h.p != 0) {
+        h.p->vt->Release(h.p, h.x);
+    }
+    return res;
+}

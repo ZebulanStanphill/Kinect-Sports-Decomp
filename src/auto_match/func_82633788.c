@@ -1,49 +1,59 @@
-extern int fn_82634DF8();
-extern int fn_82637090();
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82F68CC0();
+typedef struct Arr_82633788 {
+    unsigned int *data;
+    unsigned int count;
+    unsigned int cap;
+} Arr_82633788;
 
+typedef struct Obj_82633788 {
+    char pad0[0x50];
+    int hr;
+    char pad54[0xc];
+    char sub60[4];
+    unsigned int count64;
+    char pad68[0x124 - 0x68];
+    Arr_82633788 arr;
+} Obj_82633788;
 
-__int64 fn_82633788(int param_1,unsigned __int64 param_2,unsigned int param_3,unsigned int param_4)
+extern void fn_82634DF8(Obj_82633788 *o, int a, int b, int c, void *p);
+extern void fn_82637090(void *sub, void *p, int *hr);
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern void fn_8265C990(void *p, unsigned int flags);
+void *memcpy(void *dst, const void *src, unsigned int n);
 
+int fn_82633788(Obj_82633788 *o, void *p2, unsigned int a, unsigned int b)
 {
-  unsigned int uVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  int *piVar4;
-  unsigned __int64 uVar5;
-  int *piVar6;
-  
-  fn_82634DF8(param_1,1,param_4 == 0,1,param_2);
-  uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x128) + 1;
-  uVar1 = *(unsigned int *)(param_1 + 100);
-  piVar6 = (int *)(param_1 + 0x124);
-  piVar4 = (int *)(param_1 + 0x50);
-  if ((unsigned __int64)*(unsigned int *)(param_1 + 300) < (uVar3 & 0xffffffff)) {
-    uVar5 = ((unsigned __int64)*(unsigned int *)(param_1 + 300) & 0x7fffffff) << 1;
-    if (uVar5 < (uVar3 & 0xffffffff)) {
-      uVar5 = uVar3;
-    }
-    lVar2 = fn_8265C940((uVar5 & 0x3fffffff) << 2,0x64800000);
-    if (lVar2 == 0) {
-      *piVar4 = -0x7ff8fff2;
-      goto LAB_82633880;
-    }
-    *(int *)(param_1 + 300) = (int)uVar5;
-    if (*piVar6 != 0) {
-      fn_82F68CC0(lVar2,*piVar6,*(int *)(param_1 + 0x128) << 2);
-      fn_8265C990(*piVar6,0x24800000);
-    }
-    *piVar6 = (int)lVar2;
-  }
-  if (-1 < *piVar4) {
-    *(unsigned int *)(*(int *)(param_1 + 0x128) * 4 + *piVar6) =
-         (((param_4 & 1) << 6 | param_3 & 0xf) << 8 | param_3 & 0xf0) << 8 | uVar1 & 0xfff;
-    *(int *)(param_1 + 0x128) = *(int *)(param_1 + 0x128) + 1;
-  }
-LAB_82633880:
-  fn_82637090(param_1 + 0x60,param_2,piVar4);
-  return (unsigned __int64)*(unsigned int *)(param_1 + 100) - 1;
-}
+    unsigned int v;
+    unsigned int need;
+    Arr_82633788 *arr;
+    int *hr;
 
+    fn_82634DF8(o, 1, b == 0, 1, p2);
+    v = ((((b & 1) << 6 | a & 0xf) << 8 | a & 0xf0) << 8) | (o->count64 & 0xfff);
+    arr = &o->arr;
+    hr = &o->hr;
+    need = arr->count + 1;
+    if (need > arr->cap) {
+        unsigned int nc = arr->cap * 2;
+        unsigned int *nd;
+        if (nc < need)
+            nc = need;
+        nd = (unsigned int *)fn_8265C940(nc * 4, 0x64800000);
+        if (nd == 0) {
+            *hr = (int)0x8007000E;
+            goto done;
+        }
+        arr->cap = nc;
+        if (arr->data != 0) {
+            memcpy(nd, arr->data, arr->count * 4);
+            fn_8265C990(arr->data, 0x24800000);
+        }
+        arr->data = nd;
+    }
+    if (*hr >= 0) {
+        arr->data[arr->count] = v;
+        arr->count++;
+    }
+done:
+    fn_82637090(o->sub60, p2, hr);
+    return o->count64 - 1;
+}

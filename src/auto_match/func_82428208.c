@@ -1,11 +1,28 @@
-__int64 fn_82428208(int param_1,int param_2)
+typedef struct Slot_82428208 {
+    unsigned char data[0x1f0];
+} Slot_82428208;
 
+typedef struct Ring_82428208 {
+    int unk0[3];
+    Slot_82428208 *begin;
+    Slot_82428208 *end;
+} Ring_82428208;
+
+typedef struct Cursor_82428208 {
+    int unk0[16];
+    unsigned int index;
+} Cursor_82428208;
+
+static __forceinline unsigned int Size_82428208(Ring_82428208 *ring)
 {
-  unsigned int uVar1;
-  
-  uVar1 = (*(int *)(param_1 + 0x10) - *(int *)(param_1 + 0xc)) / 0x1f0;
-  return ((unsigned __int64)*(unsigned int *)(param_2 + 0x40) -
-         (__int64)(int)(*(unsigned int *)(param_2 + 0x40) / uVar1) * (__int64)(int)uVar1) * 0x1f0 +
-         (unsigned __int64)*(unsigned int *)(param_1 + 0xc);
+    Ring_82428208 *self = ring;
+
+    return self->end - self->begin;
 }
 
+Slot_82428208 *fn_82428208(Ring_82428208 *ring, Cursor_82428208 *cursor)
+{
+    Ring_82428208 *slots = ring;
+
+    return &ring->begin[cursor->index % Size_82428208(slots)];
+}

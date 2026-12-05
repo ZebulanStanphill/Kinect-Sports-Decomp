@@ -1,84 +1,88 @@
-extern int fn_822CC748();
-extern int fn_82517978();
-extern int fn_8266F628();
-extern int fn_8266F640();
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
+typedef struct Range_822CBFB8 {
+    int start;
+    int end;
+} Range_822CBFB8;
 
+typedef struct Obj_822CBFB8 {
+    void *anim;  /* 0x0 */
+    void *track; /* 0x4 */
+    char pad8[8];
+    char marker[0x50]; /* 0x10 */
+    int f60;
+    int f64;
+    int f68;
+    int f6c;
+} Obj_822CBFB8;
 
-void fn_822CBFB8(unsigned int *param_1,unsigned char *param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
+extern void fn_82517978(Range_822CBFB8 *out, void *anim, void *track, int flags);
+extern void fn_822CC748(Range_822CBFB8 *range, void *marker);
+extern void fn_8266F640(void *anim, int a);
+extern void fn_8266F628(void *anim, int a);
 
+void fn_822CBFB8(Obj_822CBFB8 *o, const unsigned char *p)
 {
-  int iVar1;
-  unsigned char *pbVar2;
-  unsigned __int64 uVar3;
-  char *pcVar4;
-  unsigned char bVar5;
-  unsigned __int64 uVar6;
-  unsigned char bVar7;
-  unsigned char bVar8;
-  struct { unsigned int first; unsigned int second; } stack_pair_30;
+    const unsigned char *q = p;
+    unsigned char c;
+    unsigned char b;
+    Range_822CBFB8 range;
 
-  
-  uVar6 = (unsigned __int64)*param_2;
-  uVar3 = 0x6d;
-  if (uVar6 == 0x6d) {
-    uVar6 = 0x6d;
-    pbVar2 = param_2;
-    do {
-      pbVar2 = pbVar2 + 1;
-      if (uVar6 == 0) goto LAB_822cc01c;
-      param_5 = (unsigned __int64)pbVar2[(int)"markerIsDirty" - (int)param_2];
-      uVar6 = (unsigned __int64)*pbVar2;
-      uVar3 = param_5;
-    } while (uVar6 == param_5);
-  }
-  if (uVar6 == uVar3) {
-LAB_822cc01c:
-    stack_pair_30.first = 0;
-    stack_pair_30.second = 0;
-    fn_82517978(&stack_pair_30.first,*param_1,param_1[1],0,param_5);
-    fn_822CC748(&stack_pair_30.first,param_1 + 4);
-  }
-  bVar8 = *param_2;
-  bVar5 = 0x68;
-  pcVar4 = "hasReachedHoldPosition";
-  bVar7 = bVar8;
-  if (bVar8 == 0x68) {
-    bVar7 = 0x68;
-    do {
-      pcVar4 = pcVar4 + 1;
-      if (bVar7 == 0) {
+    c = *p;
+    b = 0x6d;
+    if (c == 0x6d) {
+        int d = (int)"markerIsDirty" - (int)p;
+        do {
+            q++;
+            if (c == 0)
+                goto match1;
+            b = q[d];
+            c = *q;
+        } while (c == b);
+    }
+    if (c - b == 0) {
+    match1:
+        range.start = 0;
+        range.end = 0;
+        fn_82517978(&range, o->anim, o->track, 0);
+        fn_822CC748(&range, o->marker);
+    }
+    q = (const unsigned char *)"hasReachedHoldPosition";
+    c = *p;
+    b = 0x68;
+    if (c == 0x68) {
+        int d = p - q;
+        do {
+            q++;
+            if (c == 0)
+                goto match2;
+            b = *q;
+            c = q[d];
+        } while (c == b);
+    }
+    if (c - b == 0) {
+    match2:
         return;
-      }
-      bVar5 = *pcVar4;
-      bVar7 = (param_2 + 0x7de57a94)[(int)pcVar4];
-    } while (bVar7 == bVar5);
-  }
-  if (bVar7 != bVar5) {
-    bVar5 = 0x68;
-    if (bVar8 == 0x68) {
-      iVar1 = (int)"hasReachedEnd" - (int)param_2;
-      bVar8 = 0x68;
-      do {
-        param_2 = param_2 + 1;
-        if (bVar8 == 0) goto LAB_822cc0dc;
-        bVar5 = param_2[iVar1];
-        bVar8 = *param_2;
-      } while (bVar8 == bVar5);
     }
-    if (bVar8 == bVar5) {
-LAB_822cc0dc:
-      fn_8266F640(*param_1,1);
-      fn_8266F628(*param_1,1);
-      if (param_1[0x19] != 0) {
-        param_1[0x18] = 0;
-        param_1[0x1a] = 0;
-        param_1[0x1b] = 1;
-      }
+    q = p;
+    c = *p;
+    b = 0x68;
+    if (c == 0x68) {
+        int d = (int)"hasReachedEnd" - (int)p;
+        do {
+            q++;
+            if (c == 0)
+                goto match3;
+            b = q[d];
+            c = *q;
+        } while (c == b);
     }
-  }
-  return;
+    if (c - b == 0) {
+    match3:
+        fn_8266F640(o->anim, 1);
+        fn_8266F628(o->anim, 1);
+        if (o->f64 != 0) {
+            o->f60 = 0;
+            o->f68 = 0;
+            o->f6c = 1;
+        }
+    }
 }
-

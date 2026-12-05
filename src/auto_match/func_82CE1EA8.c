@@ -1,30 +1,34 @@
-extern unsigned int *auStack_20;
-extern int fn_82F6DDE0();
-extern unsigned int lbl_8323A918;
-extern unsigned int lbl_8323A91C;
+typedef struct Entry_82CE1EA8 {
+    unsigned short key;
+    unsigned short value;
+} Entry_82CE1EA8;
 
+typedef struct Table_82CE1EA8 {
+    char pad0[0x28];
+    unsigned short count;
+    Entry_82CE1EA8 *entries;
+} Table_82CE1EA8;
 
-unsigned __int64 fn_82CE1EA8(unsigned short param_1,unsigned int *param_2)
+extern Table_82CE1EA8 lbl_8323A8F0;
+extern void *fn_82F6DDE0(const void *key, const void *base, unsigned int num, unsigned int width,
+                         int (*compare)(const void *, const void *));
+extern int fn_82CE1E00(const void *a, const void *b);
 
+unsigned int fn_82CE1EA8(unsigned int key, unsigned int *value)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  unsigned short auStack_20 [8];
-  
-  if (lbl_8323A91C == 0) {
-    uVar1 = 0xffffffff80150005;
-  }
-  else {
-    auStack_20[0] = param_1;
-    iVar2 = fn_82F6DDE0(auStack_20,lbl_8323A91C,lbl_8323A918,4,0xffffffff82ce1e00);
-    if (iVar2 == 0) {
-      uVar1 = 0xffffffff8015000e;
-    }
-    else {
-      uVar1 = 0;
-      *param_2 = (unsigned int)*(unsigned short *)(iVar2 + 2);
-    }
-  }
-  return uVar1;
-}
+    Entry_82CE1EA8 *entries = lbl_8323A8F0.entries;
+    Entry_82CE1EA8 probe;
+    Entry_82CE1EA8 *found;
 
+    if (entries == 0) {
+        return 0x80150005;
+    }
+    probe.key = (unsigned short)key;
+    found = (Entry_82CE1EA8 *)fn_82F6DDE0(&probe, entries, lbl_8323A8F0.count, sizeof(Entry_82CE1EA8),
+                                          fn_82CE1E00);
+    if (found == 0) {
+        return 0x8015000e;
+    }
+    *value = found->value;
+    return 0;
+}

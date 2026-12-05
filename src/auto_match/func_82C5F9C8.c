@@ -1,41 +1,58 @@
-extern int fn_82C58F30();
-extern int fn_82C69500();
+typedef struct Triple_82C5F9C8 {
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+} Triple_82C5F9C8;
 
+typedef struct Packet_82C5F9C8 {
+    char pad0[0xdc];
+    char *base;  /* 0xdc */
+    char *base2; /* 0xe0 */
+    char pad1[0xea0 - 0xe4];
+    Triple_82C5F9C8 *first; /* 0xea0 */
+    char pad2[0xea8 - 0xea4];
+    Triple_82C5F9C8 *second; /* 0xea8 */
+    char pad3[0xec0 - 0xeac];
+    Triple_82C5F9C8 firstCopy;  /* 0xec0 */
+    Triple_82C5F9C8 secondCopy; /* 0xecc */
+    char pad4[0xee4 - 0xed8];
+    char *secondPtr; /* 0xee4 */
+    char pad5[0xf10 - 0xee8];
+    char *firstPtrs[3]; /* 0xf10 */
+    char pad6[0x39e8 - 0xf1c];
+    Triple_82C5F9C8 result; /* 0x39e8 */
+} Packet_82C5F9C8;
 
-void fn_82C5F9C8(int param_1,int param_2)
+extern void fn_82C69500(Triple_82C5F9C8 **first, Triple_82C5F9C8 **second);
+extern void fn_82C58F30(Packet_82C5F9C8 *o);
 
+void fn_82C5F9C8(Packet_82C5F9C8 *o, int notify)
 {
-  unsigned int *puVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  
-  fn_82C69500(param_1 + 0xea0,param_1 + 0xea8);
-  puVar1 = *(unsigned int **)(param_1 + 0xea0);
-  piVar2 = *(int **)(param_1 + 0xea8);
-  *(unsigned int *)(param_1 + 0xec0) = *puVar1;
-  *(unsigned int *)(param_1 + 0xec4) = puVar1[1];
-  *(unsigned int *)(param_1 + 0xec8) = puVar1[2];
-  iVar3 = *piVar2;
-  *(int *)(param_1 + 0xecc) = iVar3;
-  *(int *)(param_1 + 0xed0) = piVar2[1];
-  *(int *)(param_1 + 0xed4) = piVar2[2];
-  if (iVar3 == 0) {
-    iVar4 = 0;
-  }
-  else {
-    iVar4 = *(int *)(param_1 + 0xdc) + iVar3;
-  }
-  *(int *)(param_1 + 0xee4) = iVar4;
-  *(int *)(param_1 + 0xf10) = *(int *)(param_1 + 0xdc) + *(int *)(param_1 + 0xec0);
-  *(int *)(param_1 + 0xf14) = *(int *)(param_1 + 0xec4) + *(int *)(param_1 + 0xe0);
-  *(int *)(param_1 + 0xf18) = *(int *)(param_1 + 0xec8) + *(int *)(param_1 + 0xe0);
-  *(int *)(param_1 + 0x39e8) = iVar3;
-  *(unsigned int *)(param_1 + 0x39ec) = *(unsigned int *)(param_1 + 0xed0);
-  *(unsigned int *)(param_1 + 0x39f0) = *(unsigned int *)(param_1 + 0xed4);
-  if (param_2 != 0) {
-    fn_82C58F30(param_1);
-  }
-  return;
-}
+    Triple_82C5F9C8 *a;
+    Triple_82C5F9C8 *b;
+    unsigned int offset;
 
+    fn_82C69500(&o->first, &o->second);
+    a = o->first;
+    b = o->second;
+    o->firstCopy.a = a->a;
+    o->firstCopy.b = a->b;
+    {
+        unsigned int *pC = &o->firstCopy.c;
+        *pC = a->c;
+    }
+    o->secondCopy.a = b->a;
+    o->secondCopy.b = b->b;
+    o->secondCopy.c = b->c;
+    offset = o->secondCopy.a;
+    o->secondPtr = offset != 0 ? o->base + offset : 0;
+    o->firstPtrs[0] = o->base + o->firstCopy.a;
+    o->firstPtrs[1] = o->base2 + o->firstCopy.b;
+    o->firstPtrs[2] = o->base2 + o->firstCopy.c;
+    o->result.a = o->secondCopy.a;
+    o->result.b = o->secondCopy.b;
+    o->result.c = o->secondCopy.c;
+    if (notify != 0) {
+        fn_82C58F30(o);
+    }
+}

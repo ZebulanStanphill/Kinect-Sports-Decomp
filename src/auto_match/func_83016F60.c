@@ -1,36 +1,41 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Key_83016F60 {
+    unsigned int a;
+    int b;
+} Key_83016F60;
 
+typedef struct Node_83016F60 {
+    struct Node_83016F60 *next;
+    Key_83016F60 key;
+} Node_83016F60;
 
-void fn_83016F60(int *param_1,int *param_2,int *param_3)
+typedef struct Iter_83016F60 {
+    Node_83016F60 *node;
+    Node_83016F60 *prev;
+} Iter_83016F60;
 
+void fn_83016F60(Iter_83016F60 *it, Node_83016F60 **head, const Key_83016F60 *key)
 {
-  int iVar1;
-  int *piVar2;
-  int iVar3;
-  bool bVar4;
-  
-  iVar1 = *param_2;
-  param_1[1] = 0;
-  *param_1 = iVar1;
-  if (iVar1 == 0) {
-    return;
-  }
-  iVar1 = *param_3;
-  while( true ) {
-    piVar2 = (int *)*param_1;
-    if ((iVar1 != piVar2[1]) || (bVar4 = true, param_3[1] != piVar2[2])) {
-      bVar4 = false;
-    }
-    if (bVar4) break;
-    iVar3 = *piVar2;
-    param_1[1] = (int)piVar2;
-    *param_1 = iVar3;
-    if (iVar3 == 0) {
-      return;
-    }
-  }
-  return;
-}
+    Node_83016F60 *node = *head;
+    unsigned int a;
 
+    it->prev = 0;
+    it->node = node;
+    if (node == 0)
+        return;
+    a = key->a;
+    while (it->node != 0) {
+        Node_83016F60 *cur = it->node;
+        Node_83016F60 *next;
+        unsigned char eq;
+
+        if (a != cur->key.a || key->b != cur->key.b)
+            eq = 0;
+        else
+            eq = 1;
+        if (eq)
+            return;
+        next = cur->next;
+        it->prev = cur;
+        it->node = next;
+    }
+}

@@ -1,32 +1,33 @@
-void fn_82ED3DD8(int param_1,int param_2)
+typedef struct {
+    char pad[0x10];
+    unsigned key;
+    int flag;
+    char rest[0x402c - 0x18];
+} Item_82ED3DD8;
 
+typedef struct {
+    char pad[0x18];
+    Item_82ED3DD8 *items;
+    unsigned count;
+    char pad2[0x34 - 0x20];
+    int used;
+} Obj_82ED3DD8;
+
+static Item_82ED3DD8 *Find(Obj_82ED3DD8 *o, unsigned key)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  
-  uVar2 = 0;
-  if (*(int *)(param_1 + 0x1c) == 0) {
-    return;
-  }
-  iVar4 = *(int *)(param_1 + 0x18);
-  iVar3 = 0;
-  iVar1 = iVar4;
-  do {
-    if (*(int *)(iVar1 + 0x10) == param_2) {
-      iVar4 = uVar2 * 0x402c + iVar4;
-      if (iVar4 == 0) {
-        return;
-      }
-      *(unsigned int *)(iVar4 + 0x14) = 1;
-      *(int *)(param_1 + 0x34) = *(int *)(param_1 + 0x34) + 1;
-      return;
+    unsigned i;
+    for (i = 0; i < o->count; i++) {
+        if (o->items[i].key == key)
+            return &o->items[i];
     }
-    uVar2 = uVar2 + 1;
-    iVar3 = iVar3 + 0x402c;
-    iVar1 = iVar3 + iVar4;
-  } while (uVar2 < *(unsigned int *)(param_1 + 0x1c));
-  return;
+    return 0;
 }
 
+void fn_82ED3DD8(Obj_82ED3DD8 *o, unsigned key)
+{
+    Item_82ED3DD8 *e = Find(o, key);
+    if (e != 0) {
+        e->flag = 1;
+        o->used++;
+    }
+}

@@ -1,35 +1,51 @@
-extern int fn_8267C5B0();
+typedef struct Rc_8270F0B8 {
+    int pad[2];
+    unsigned int rc;
+} Rc_8270F0B8;
 
+typedef struct Obj_8270F0B8 {
+    Rc_8270F0B8 *a0;
+    unsigned int a4;
+    char a8;
+    int ac;
+    void *a10;
+    Rc_8270F0B8 *a14;
+    int a18;
+    int a1c;
+    int a20;
+    int a24;
+    __int64 a28;
+    int a30;
+    int a34;
+    char a38;
+    char a39;
+} Obj_8270F0B8;
 
-unsigned int * fn_8270F0B8(unsigned int *param_1,unsigned __int64 param_2,int *param_3)
+extern void *fn_8267C5B0(void *a);
 
+Obj_8270F0B8 *fn_8270F0B8(Obj_8270F0B8 *o, void *src, Rc_8270F0B8 **r)
 {
-  int iVar1;
-  unsigned int uVar2;
-  
-  *(unsigned char *)(param_1 + 2) = 0;
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[3] = 0;
-  if ((int)param_2 == 0) {
-    uVar2 = 0;
-  }
-  else {
-    uVar2 = fn_8267C5B0(param_2);
-  }
-  param_1[4] = uVar2;
-  iVar1 = *param_3;
-  param_1[5] = iVar1;
-  *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 1;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[8] = 0;
-  param_1[9] = 0;
-  *(unsigned __int64 *)(param_1 + 10) = 0;
-  param_1[0xc] = 0;
-  param_1[0xd] = 0;
-  *(unsigned char *)(param_1 + 0xe) = 1;
-  *(unsigned char *)((int)param_1 + 0x39) = 0;
-  return param_1;
-}
+    Rc_8270F0B8 *rc;
 
+    o->a8 = 0;
+    o->a0 = 0;
+    {
+        unsigned int *pA4 = &o->a4;
+        *pA4 = 0;
+    }
+    o->ac = 0;
+    o->a10 = src != 0 ? fn_8267C5B0(src) : 0;
+    rc = *r;
+    o->a14 = rc;
+    rc->rc = rc->rc + 1;
+    o->a18 = 0;
+    o->a1c = 0;
+    o->a20 = 0;
+    o->a24 = 0;
+    o->a28 = 0;
+    o->a30 = 0;
+    o->a34 = 0;
+    o->a38 = 1;
+    o->a39 = 0;
+    return o;
+}
