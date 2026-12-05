@@ -1,23 +1,22 @@
-extern int fn_82528BF8();
-extern int fn_82528EE0();
+typedef struct Obj_82358FD8 {
+    char pad[0x98];
+    unsigned int first;
+    unsigned int second;
+} Obj_82358FD8;
 
+extern int fn_82528BF8(unsigned int handle, int a, int b, int c, int d, int e);
+extern void fn_82528EE0(int a, int b, const char *format, ...);
+extern char lbl_820E975C[];
 
-__int64 fn_82358FD8(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+int fn_82358FD8(Obj_82358FD8 *self, int a, int b, int c)
 {
-  __int64 lVar1;
-  
-  if ((*(int *)(param_1 + 0x98) != 0) &&
-     (lVar1 = fn_82528BF8(*(int *)(param_1 + 0x98),param_4,param_2,param_3,0,1), lVar1 != 0))
-  {
-    return lVar1;
-  }
-  lVar1 = 0;
-  if ((*(int *)(param_1 + 0x9c) == 0) ||
-     (lVar1 = fn_82528BF8(*(int *)(param_1 + 0x9c),param_4,param_2,param_3,0,1), lVar1 == 0))
-  {
-    fn_82528EE0(param_2,param_3,0xffffffff820e975c);
-  }
-  return lVar1;
-}
+    int r = 0;
 
+    if (self->first != 0)
+        r = fn_82528BF8(self->first, c, a, b, 0, 1);
+    if (r == 0 && self->second != 0)
+        r = fn_82528BF8(self->second, c, a, b, 0, 1);
+    if (r == 0)
+        fn_82528EE0(a, b, lbl_820E975C);
+    return r;
+}

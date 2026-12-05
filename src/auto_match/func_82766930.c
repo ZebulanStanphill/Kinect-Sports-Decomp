@@ -1,20 +1,28 @@
-extern unsigned int lbl_82014C50;
+typedef struct Buffer_82766930 {
+    unsigned char *data; /* 0x0 */
+} Buffer_82766930;
 
+typedef struct Reader_82766930 {
+    Buffer_82766930 *buffer; /* 0x0 */
+} Reader_82766930;
 
-__int64 fn_82766930(unsigned int *param_1,int param_2,unsigned char *param_3)
+extern const unsigned char lbl_82014C50[16];
 
+static __forceinline unsigned char Byte(Reader_82766930 *self, unsigned int offset)
 {
-  unsigned char bVar1;
-  unsigned __int64 uVar2;
-  
-  bVar1 = *(unsigned char *)(*(int *)*param_1 + param_2);
-  *param_3 = bVar1;
-  bVar1 = (&lbl_82014C50)[bVar1 & 0xf];
-  for (uVar2 = (unsigned __int64)bVar1; uVar2 != 0; uVar2 = uVar2 - 1) {
-    param_2 = param_2 + 1;
-    param_3 = param_3 + 1;
-    *param_3 = *(unsigned char *)(*(int *)*param_1 + param_2);
-  }
-  return (unsigned __int64)bVar1 + 1;
+    return self->buffer->data[offset];
 }
 
+unsigned int fn_82766930(Reader_82766930 *self, unsigned int offset, unsigned char *out)
+{
+    unsigned int extra;
+    unsigned int i;
+
+    *out = Byte(self, offset++);
+    extra = lbl_82014C50[*out & 0xf];
+    out++;
+    for (i = 0; i < extra; i++) {
+        *out++ = Byte(self, offset++);
+    }
+    return extra + 1;
+}

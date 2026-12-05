@@ -1,83 +1,62 @@
-void fn_823A0BD0(int param_1,int param_2,int param_3,int param_4)
+typedef struct Dst_823A0BD0 {
+    char pad[0x100];
+    unsigned int *tab;
+} Dst_823A0BD0;
 
+typedef struct Obj_823A0BD0 {
+    char pad[0x2c4];
+    unsigned mode;
+} Obj_823A0BD0;
+
+static __forceinline int off_823A0BD0(unsigned mode)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x2c4);
-  iVar3 = 0;
-  iVar6 = 0;
-  if (uVar1 == 0) {
-    iVar6 = 0;
-  }
-  else if (uVar1 == 1) {
-    iVar6 = 0x66;
-  }
-  else if (uVar1 < 3) {
-    iVar6 = 0x22;
-  }
-  else if (uVar1 == 3) {
-    iVar6 = 0x44;
-  }
-  uVar4 = iVar6 + 0x24c;
-  iVar6 = 0;
-  if (uVar1 == 0) {
-    iVar6 = 0;
-  }
-  else if (uVar1 == 1) {
-    iVar6 = 0x66;
-  }
-  else if (uVar1 < 3) {
-    iVar6 = 0x22;
-  }
-  else if (uVar1 == 3) {
-    iVar6 = 0x44;
-  }
-  if (uVar4 <= iVar6 + 0x26dU) {
-    iVar5 = ((iVar6 + 0x26dU) - uVar4) + 1;
-    iVar6 = uVar4 * 4;
-    do {
-      iVar2 = *(int *)(((param_3 * 2 + param_4) * 0x2c + iVar3 + 1) * 4 + param_1);
-      if (*(int *)(*(int *)(param_2 + 0x100) + iVar6) != iVar2) {
-        *(int *)(*(int *)(param_2 + 0x100) + iVar6) = iVar2;
-      }
-      iVar3 = iVar3 + 1;
-      iVar6 = iVar6 + 4;
-      iVar5 = iVar5 + -1;
-    } while (iVar5 != 0);
-  }
-  param_1 = (param_3 * 2 + param_4) * 0xb0 + param_1;
-  if (*(int *)(*(int *)(param_2 + 0x100) + 0x90c) != *(int *)(param_1 + 0x90)) {
-    *(int *)(*(int *)(param_2 + 0x100) + 0x90c) = *(int *)(param_1 + 0x90);
-  }
-  if (*(int *)(*(int *)(param_2 + 0x100) + 0x910) != *(int *)(param_1 + 0x94)) {
-    *(int *)(*(int *)(param_2 + 0x100) + 0x910) = *(int *)(param_1 + 0x94);
-  }
-  if (*(int *)(*(int *)(param_2 + 0x100) + 0x914) != *(int *)(param_1 + 0x98)) {
-    *(int *)(*(int *)(param_2 + 0x100) + 0x914) = *(int *)(param_1 + 0x98);
-  }
-  if (*(int *)(*(int *)(param_2 + 0x100) + 0x918) != *(int *)(param_1 + 0x9c)) {
-    *(int *)(*(int *)(param_2 + 0x100) + 0x918) = *(int *)(param_1 + 0x9c);
-  }
-  if (*(int *)(*(int *)(param_2 + 0x100) + 0x91c) != *(int *)(param_1 + 0xa0)) {
-    *(int *)(*(int *)(param_2 + 0x100) + 0x91c) = *(int *)(param_1 + 0xa0);
-  }
-  if (*(int *)(*(int *)(param_2 + 0x100) + 0x920) != *(int *)(param_1 + 0xa4)) {
-    *(int *)(*(int *)(param_2 + 0x100) + 0x920) = *(int *)(param_1 + 0xa4);
-  }
-  if (*(int *)(*(int *)(param_2 + 0x100) + 0x924) != *(int *)(param_1 + 0xa8)) {
-    *(int *)(*(int *)(param_2 + 0x100) + 0x924) = *(int *)(param_1 + 0xa8);
-  }
-  if (*(int *)(*(int *)(param_2 + 0x100) + 0x928) != *(int *)(param_1 + 0xac)) {
-    *(int *)(*(int *)(param_2 + 0x100) + 0x928) = *(int *)(param_1 + 0xac);
-  }
-  if (*(int *)(*(int *)(param_2 + 0x100) + 0x92c) != *(int *)(param_1 + 0xb0)) {
-    *(int *)(*(int *)(param_2 + 0x100) + 0x92c) = *(int *)(param_1 + 0xb0);
-  }
-  return;
+    int r = 0;
+    switch (mode) {
+    case 0:
+        r = 0;
+        break;
+    case 1:
+        r = 0x66;
+        break;
+    case 2:
+        r = 0x22;
+        break;
+    case 3:
+        r = 0x44;
+        break;
+    }
+    return r;
 }
 
+static __forceinline void set_823A0BD0(unsigned int *slot, unsigned int value)
+{
+    if (*slot != value)
+        *slot = value;
+}
+
+void fn_823A0BD0(Obj_823A0BD0 *p, Dst_823A0BD0 *dst, int i, int j)
+{
+    unsigned start;
+    unsigned k;
+    unsigned end;
+    int n;
+    unsigned int *blk;
+
+    n = 0;
+    start = off_823A0BD0(p->mode) + 0x24c;
+    end = off_823A0BD0(p->mode) + 0x26d;
+    for (k = start; k <= end; k++) {
+        set_823A0BD0(&dst->tab[k], ((unsigned int *)p)[(i * 2 + j) * 0x2c + n + 1]);
+        n++;
+    }
+    blk = (unsigned int *)((char *)p + (i * 2 + j) * 0xb0);
+    set_823A0BD0(&dst->tab[0x243], blk[0x24]);
+    set_823A0BD0(&dst->tab[0x244], blk[0x25]);
+    set_823A0BD0(&dst->tab[0x245], blk[0x26]);
+    set_823A0BD0(&dst->tab[0x246], blk[0x27]);
+    set_823A0BD0(&dst->tab[0x247], blk[0x28]);
+    set_823A0BD0(&dst->tab[0x248], blk[0x29]);
+    set_823A0BD0(&dst->tab[0x249], blk[0x2a]);
+    set_823A0BD0(&dst->tab[0x24a], blk[0x2b]);
+    set_823A0BD0(&dst->tab[0x24b], blk[0x2c]);
+}

@@ -1,45 +1,65 @@
-extern int fn_82FA5190();
-extern int fn_82FFFA70();
-extern unsigned int lbl_831BC768;
-extern unsigned int lbl_832642E0;
+typedef struct Obj_82FFF7E0 Obj_82FFF7E0;
+typedef struct Child_82FFF7E0 Child_82FFF7E0;
 
+typedef struct ChildVt_82FFF7E0 {
+    char pad[0x68];
+    void (*detach)(Child_82FFF7E0 *self, int id);
+} ChildVt_82FFF7E0;
 
-__int64 fn_82FFF7E0(unsigned int *param_1)
+struct Child_82FFF7E0 {
+    ChildVt_82FFF7E0 *vt;
+};
 
+typedef struct ObjVt_82FFF7E0 {
+    void *(*destroy)(Obj_82FFF7E0 *self, int flags);
+} ObjVt_82FFF7E0;
+
+struct Obj_82FFF7E0 {
+    ObjVt_82FFF7E0 *vt;
+    int refs;
+    int pad8;
+    int id;
+    Child_82FFF7E0 *first;
+    Child_82FFF7E0 *second;
+};
+
+typedef struct G_82FFF7E0 {
+    char pad[0x4];
+    char cs[0x1c];
+    char list[4];
+} G_82FFF7E0;
+
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern void fn_82FFFA70(void *list, int id);
+extern void fn_82FA5190(int heap, void *p);
+extern G_82FFF7E0 *lbl_832642E0;
+extern int lbl_831BC768;
+
+int fn_82FFF7E0(Obj_82FFF7E0 *o)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  __int64 lVar7;
-  
-  uVar4 = (unsigned __int64)lbl_832642E0;
-  RtlEnterCriticalSection(uVar4 + 4);
-  uVar1 = param_1[1];
-  iVar6 = (int)((unsigned __int64)uVar1 - 1);
-  param_1[1] = iVar6;
-  if (iVar6 == 0) {
-    uVar5 = (unsigned __int64)lbl_832642E0;
-    uVar2 = param_1[3];
-    lVar7 = uVar5 + 4;
-    RtlEnterCriticalSection(lVar7);
-    fn_82FFFA70(uVar5 + 0x20,uVar2);
-    RtlLeaveCriticalSection(lVar7);
-    piVar3 = (int *)param_1[4];
-    if (piVar3 != (int *)0x0) {
-      (**(int (***)())(*piVar3 + 0x68))(piVar3,param_1[3]);
+    int n;
+    char *cs = lbl_832642E0->cs;
+    RtlEnterCriticalSection(cs);
+    o->refs--;
+    n = o->refs;
+    if (n == 0) {
+        char *cs2 = lbl_832642E0->cs;
+        int id = o->id;
+        int heap;
+        RtlEnterCriticalSection(cs2);
+        fn_82FFFA70(cs2 + 0x1c, id);
+        RtlLeaveCriticalSection(cs2);
+        if (o->first != 0) {
+            o->first->vt->detach(o->first, o->id);
+        }
+        if (o->second != 0) {
+            o->second->vt->detach(o->second, o->id);
+        }
+        heap = lbl_831BC768;
+        o->vt->destroy(o, 0);
+        fn_82FA5190(heap, o);
     }
-    piVar3 = (int *)param_1[5];
-    if (piVar3 != (int *)0x0) {
-      (**(int (***)())(*piVar3 + 0x68))(piVar3,param_1[3]);
-    }
-    uVar2 = lbl_831BC768;
-    (**(int (***)())*param_1)(param_1,0);
-    fn_82FA5190(uVar2,param_1);
-  }
-  RtlLeaveCriticalSection(uVar4 + 4);
-  return (unsigned __int64)uVar1 - 1;
+    RtlLeaveCriticalSection(cs);
+    return n;
 }
-

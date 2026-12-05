@@ -1,57 +1,90 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AC8910();
-extern int fn_82AC8ED0();
-extern int fn_82ACA998();
+typedef struct Key_82AC90A8 {
+    unsigned a : 20;
+    unsigned b : 8;
+    unsigned c : 4;
+} Key_82AC90A8;
 
+typedef struct NodeBits_82AC90A8 {
+    unsigned top : 1;
+    unsigned marked : 1;
+    unsigned pad : 2;
+    unsigned kind : 3;
+    unsigned rest : 25;
+} NodeBits_82AC90A8;
 
-void fn_82AC90A8(int param_1,int param_2,unsigned __int64 param_3)
+typedef struct Node_82AC90A8 {
+    union {
+        unsigned flags;
+        NodeBits_82AC90A8 bits;
+    };
 
+    int pad4;
+    struct Node_82AC90A8 *next;
+} Node_82AC90A8;
+
+typedef struct Entry_82AC90A8 {
+    int pad0;
+    Node_82AC90A8 *first;
+    unsigned flags;
+} Entry_82AC90A8;
+
+extern unsigned int fn_82AC8910(void *set, unsigned int start, int limit);
+extern unsigned int fn_82ACA998(void *self, void *other, Entry_82AC90A8 *e);
+extern void fn_82AC8ED0(void *out, Key_82AC90A8 key);
+
+static __forceinline int notNull_82AC90A8(Node_82AC90A8 *p)
 {
-  int iVar1;
-  unsigned int uVar3;
-  unsigned __int64 uVar2;
-  unsigned int *puVar4;
-  bool bVar5;
-  unsigned int *puVar6;
-  unsigned int uVar7;
-  
-  if ((*(int *)(param_2 + 0x58) != 0) &&
-     (uVar3 = fn_82AC8910(*(int *)(param_2 + 0x58),0,*(unsigned int *)(param_1 + 0x2a0)),
-     uVar3 <= *(int *)(param_1 + 0x29c) - 1U)) {
-    do {
-      iVar1 = *(int *)(uVar3 * 4 + *(int *)(param_1 + 0x2c4));
-      if ((*(unsigned int *)(iVar1 + 8) & 0x3f80) != 0x3980) {
-        puVar6 = *(unsigned int **)(iVar1 + 4);
-        for (puVar4 = puVar6; puVar4 != (unsigned int *)0x0; puVar4 = (unsigned int *)puVar4[2]) {
-          if ((*puVar4 & 0xe000000) != 0) {
-            bVar5 = true;
-            if ((*puVar4 >> 0x1e & 1) != 0) goto LAB_82ac9140;
-            break;
-          }
-        }
-        bVar5 = false;
-LAB_82ac9140:
-        if (bVar5) {
-          for (; (puVar6 != (unsigned int *)0x0 && ((*puVar6 & 0xe000000) == 0)); puVar6 = (unsigned int *)puVar6[2]
-              ) {
-          }
-          uVar7 = *puVar6;
-          uVar2 = fn_82ACA998(param_1,param_2);
-          fn_82AC8ED0(param_3,(unsigned __int64)(uVar7 >> 0xd) & 0xff0 | uVar2 & 0xffffffff0000000f);
-        }
-      }
-      uVar7 = *(int *)(param_1 + 0x29c) - 1;
-      if (uVar3 == uVar7) {
-        uVar3 = 0xffffffff;
-      }
-      else {
-        uVar3 = fn_82AC8910(*(unsigned int *)(param_2 + 0x58),uVar3 + 1,
-                              *(unsigned int *)(param_1 + 0x2a0));
-      }
-    } while (uVar3 <= uVar7);
-  }
-  return;
+    if (p != 0)
+        return 1;
+    return 0;
 }
 
+static __forceinline unsigned char hasMarked_82AC90A8(Entry_82AC90A8 *e)
+{
+    Node_82AC90A8 *n;
+
+    for (n = e->first; notNull_82AC90A8(n); n = n->next) {
+        if ((n->flags & 0xe000000) != 0) {
+            if ((unsigned char)n->bits.marked)
+                return 1;
+            break;
+        }
+    }
+    return 0;
+}
+
+void fn_82AC90A8(char *self, char *other, void *out)
+{
+    unsigned int idx;
+    unsigned int last;
+    Entry_82AC90A8 *e;
+    Node_82AC90A8 *n;
+    Key_82AC90A8 key;
+
+    if (*(void **)(other + 0x58) != 0) {
+        idx = fn_82AC8910(*(void **)(other + 0x58), 0, *(int *)(self + 0x2a0));
+        if (idx <= *(unsigned int *)(self + 0x29c) - 1) {
+            do {
+                e = (*(Entry_82AC90A8 ***)(self + 0x2c4))[idx];
+                if ((e->flags & 0x3f80) != 0x3980 && hasMarked_82AC90A8(e)) {
+                    n = e->first;
+                    while (notNull_82AC90A8(n)) {
+                        if ((n->flags & 0xe000000) != 0)
+                            break;
+                        n = n->next;
+                    }
+                    key.b = n->flags >> 17;
+                    key.a = 0;
+                    key.c = fn_82ACA998(self, other, e);
+                    fn_82AC8ED0(out, key);
+                }
+                last = *(unsigned int *)(self + 0x29c) - 1;
+                if (idx == last) {
+                    idx = 0xffffffff;
+                } else {
+                    idx = fn_82AC8910(*(void **)(other + 0x58), idx + 1, *(int *)(self + 0x2a0));
+                }
+            } while (idx <= last);
+        }
+    }
+}

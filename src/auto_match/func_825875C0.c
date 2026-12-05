@@ -1,85 +1,139 @@
-extern int fn_82587858();
-extern int fn_8265CA20();
-extern int fn_82F65C10();
+/* hash_map<unsigned, ...>::_Insert(value, node) (VS2010 xhash, _Multi = false) with the
+   key hash, list::erase, list::_Splice_same and _Insert_bucket inlined; _Check_size stays a
+   call (fn_82587858). */
+typedef struct Node_825875C0 {
+    struct Node_825875C0 *next;
+    struct Node_825875C0 *prev;
+    unsigned int key;
+} Node_825875C0;
 
+typedef struct List_825875C0 {
+    Node_825875C0 *head;
+    unsigned int size;
+} List_825875C0;
 
-int * fn_825875C0(int *param_1,int param_2,unsigned int *param_3,int *param_4)
+typedef struct Hash_825875C0 {
+    int pad0;
+    List_825875C0 list;
+    int padc;
+    Node_825875C0 **vec;
+    char pad14[0x20 - 0x14];
+    unsigned int mask;
+    unsigned int nb;
+    float maxload;
+} Hash_825875C0;
 
+typedef struct Result_825875C0 {
+    Node_825875C0 *it;
+    unsigned char ok;
+} Result_825875C0;
+
+typedef struct Ldiv_825875C0 {
+    long quot;
+    long rem;
+} Ldiv_825875C0;
+
+extern Ldiv_825875C0 fn_82F65C10(long num, long den);
+extern void fn_82587858(Hash_825875C0 *h);
+extern void fn_8265CA20(void *p);
+
+static unsigned int hash_(unsigned int key)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  int *piVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int *piVar6;
-  unsigned char uVar7;
-  unsigned int *puVar8;
-  
-  uVar4 = fn_82F65C10(*param_3 & 0x7fffffff ^ 0x5eadbeef,0x1f31d);
-  uVar4 = (uVar4 & 0xffffffff) * 0x41a7 + (uVar4 >> 0x20) * -0xb14;
-  if ((__int64)uVar4 < 0) {
-    uVar4 = uVar4 - 0x80000001;
-  }
-  uVar4 = *(unsigned int *)(param_2 + 0x20) & uVar4;
-  iVar5 = (int)uVar4;
-  if (*(unsigned int *)(param_2 + 0x24) <= uVar4) {
-    iVar5 = (iVar5 - (*(unsigned int *)(param_2 + 0x20) >> 1)) + -1;
-  }
-  iVar5 = iVar5 * 8;
-  puVar8 = *(unsigned int **)(param_2 + 4);
-  piVar6 = (int *)(iVar5 + *(int *)(param_2 + 0x10));
-  puVar1 = (unsigned int *)*piVar6;
-  if ((puVar8 != puVar1) && (puVar8 = *(unsigned int **)piVar6[1], puVar8 != puVar1)) {
-    do {
-      puVar8 = (unsigned int *)puVar8[1];
-      if ((unsigned int)puVar8[2] <= *param_3) {
-        if (*param_3 <= (unsigned int)puVar8[2]) {
-          if (param_4 != *(int **)(param_2 + 4)) {
-            *(int *)param_4[1] = *param_4;
-            *(int *)(*param_4 + 4) = param_4[1];
-            fn_8265CA20(param_4);
-            *(int *)(param_2 + 8) = *(int *)(param_2 + 8) + -1;
-          }
-          uVar7 = 0;
-          *param_1 = (int)puVar8;
-          goto LAB_8258778c;
-        }
-        puVar8 = (unsigned int *)*puVar8;
-        break;
-      }
-    } while (puVar8 != puVar1);
-  }
-  puVar1 = (unsigned int *)*param_4;
-  if (puVar8 != puVar1) {
-    *(unsigned int **)param_4[1] = puVar1;
-    *(unsigned int **)puVar1[1] = puVar8;
-    *(int **)puVar8[1] = param_4;
-    iVar2 = puVar8[1];
-    puVar8[1] = puVar1[1];
-    puVar1[1] = param_4[1];
-    param_4[1] = iVar2;
-  }
-  piVar6 = (int *)(iVar5 + *(int *)(param_2 + 0x10));
-  if ((unsigned int *)*piVar6 == *(unsigned int **)(param_2 + 4)) {
-    *piVar6 = (int)param_4;
-    *(int **)(iVar5 + *(int *)(param_2 + 0x10) + 4) = param_4;
-  }
-  else if ((unsigned int *)*piVar6 == puVar8) {
-    *piVar6 = (int)param_4;
-  }
-  else {
-    piVar3 = *(int **)piVar6[1];
-    piVar6[1] = (int)piVar3;
-    if (piVar3 != param_4) {
-      iVar5 = iVar5 + *(int *)(param_2 + 0x10);
-      *(unsigned int *)(iVar5 + 4) = *(unsigned int *)(*(int *)(iVar5 + 4) + 4);
+    Ldiv_825875C0 q = fn_82F65C10((long)((key ^ 0xdeadbeef) & 0x7fffffff), 127773);
+    q.rem = 16807 * q.rem - 2836 * q.quot;
+    if (q.rem < 0) {
+        q.rem += 0x7fffffff;
     }
-  }
-  fn_82587858(param_2);
-  uVar7 = 1;
-  *param_1 = (int)param_4;
-LAB_8258778c:
-  *(unsigned char *)(param_1 + 1) = uVar7;
-  return param_1;
+    return (unsigned int)q.rem;
 }
 
+static void erase_(List_825875C0 *l, Node_825875C0 *n)
+{
+    if (n != l->head) {
+        n->prev->next = n->next;
+        n->next->prev = n->prev;
+        fn_8265CA20(n);
+        --l->size;
+    }
+}
+
+static void splice_(Node_825875C0 *where, Node_825875C0 *first, Node_825875C0 *last)
+{
+    Node_825875C0 *p;
+    first->prev->next = last;
+    last->prev->next = where;
+    where->prev->next = first;
+    p = where->prev;
+    where->prev = last->prev;
+    last->prev = first->prev;
+    first->prev = p;
+}
+
+static Node_825875C0 **vlo_(Hash_825875C0 *h, unsigned int b)
+{
+    return &h->vec[2 * b];
+}
+
+static Node_825875C0 **vhi_(Hash_825875C0 *h, unsigned int b)
+{
+    return &h->vec[2 * b + 1];
+}
+
+static Node_825875C0 *end_(Hash_825875C0 *h, unsigned int b)
+{
+    Node_825875C0 *e = h->list.head;
+    if (*vlo_(h, b) == e) {
+        return e;
+    }
+    return (*vhi_(h, b))->next;
+}
+
+static void insert_bucket_(Hash_825875C0 *h, Node_825875C0 *p, Node_825875C0 *where, unsigned int b)
+{
+    Node_825875C0 **lo = vlo_(h, b);
+    if (*lo == h->list.head) {
+        *lo = p;
+        *vhi_(h, b) = p;
+    } else if (*lo == where) {
+        *lo = p;
+    } else {
+        Node_825875C0 **hi = &lo[1];
+        if ((*hi = (*hi)->next) != p) {
+            Node_825875C0 **phi = vhi_(h, b);
+            *phi = (*phi)->prev;
+        }
+    }
+}
+
+Result_825875C0 *fn_825875C0(Result_825875C0 *res, Hash_825875C0 *h, unsigned int *key, Node_825875C0 *nn)
+{
+    unsigned int b = hash_(*key) & h->mask;
+    Node_825875C0 *where;
+    Node_825875C0 *next;
+    if (h->nb <= b) {
+        b -= (h->mask >> 1) + 1;
+    }
+    where = end_(h, b);
+    while (where != *vlo_(h, b)) {
+        where = where->prev;
+        if (!(*key < where->key)) {
+            if (where->key < *key) {
+                where = where->next;
+                break;
+            }
+            erase_(&h->list, nn);
+            res->it = where;
+            res->ok = 0;
+            return res;
+        }
+    }
+    next = nn->next;
+    if (where != next) {
+        splice_(where, nn, next);
+    }
+    insert_bucket_(h, nn, where, b);
+    fn_82587858(h);
+    res->it = nn;
+    res->ok = 1;
+    return res;
+}

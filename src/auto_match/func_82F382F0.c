@@ -1,79 +1,67 @@
-extern int fn_82F377E8();
-extern unsigned int lbl_8202E618;
-extern unsigned int lbl_8202E628;
+typedef struct Object_82F382F0 Object_82F382F0;
 
+typedef struct Vtable_82F382F0 {
+    void *reserved[3];
+    long (*GetId)(Object_82F382F0 *self, unsigned char *id); /* 0x0c */
+} Vtable_82F382F0;
 
-unsigned __int64 fn_82F382F0(int param_1,unsigned char *param_2,unsigned int param_3,unsigned int *param_4)
+struct Object_82F382F0 {
+    Vtable_82F382F0 *vtable;
+};
 
+typedef struct List_82F382F0 {
+    char elements[0x68];
+    unsigned int count; /* 0x68 */
+} List_82F382F0;
+
+typedef struct Owner_82F382F0 {
+    void *vtable;
+    int reserved;
+    List_82F382F0 list; /* 0x8 */
+} Owner_82F382F0;
+
+extern const char lbl_8202E618[16];
+extern int memcmp(const void *, const void *, unsigned int);
+extern void fn_82F377E8(List_82F382F0 *list, unsigned int index, Object_82F382F0 ***slot);
+
+long fn_82F382F0(Owner_82F382F0 *self, const unsigned char *id, unsigned int which, unsigned int *out)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  unsigned char *pbVar7;
-  unsigned char *pbVar8;
-  unsigned int uVar9;
-  unsigned __int64 uVar10;
-  int *apiStack_70 [4];
-  unsigned char abStack_60 [16];
-  unsigned char abStack_50 [80];
-  
-  uVar3 = *(unsigned int *)(param_1 + 0x70);
-  pbVar8 = (unsigned char *)&lbl_8202E618;
-  pbVar7 = param_2;
-  do {
-    bVar1 = *pbVar8;
-    bVar2 = *pbVar7;
-    if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-    pbVar8 = pbVar8 + 1;
-    pbVar7 = pbVar7 + 1;
-  } while (pbVar8 != &lbl_8202E628);
-  if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-    if (param_3 < uVar3) {
-      *param_4 = param_3;
-      uVar5 = 0;
-    }
-    else {
-      uVar5 = 0xffffffffc00d36d5;
-    }
-  }
-  else {
-    uVar9 = 0;
-    uVar5 = 0xffffffffc00d36d5;
-    uVar10 = 0;
-    if (uVar3 != 0) {
-      do {
-        fn_82F377E8(param_1 + 8,uVar10,apiStack_70);
-        piVar4 = (int *)*apiStack_70[0];
-        if (piVar4 == (int *)0x0) {
-          return 0xffffffff8000ffff;
-        }
-        iVar6 = (**(int (***)())(*piVar4 + 0xc))(piVar4,abStack_60);
-        if (iVar6 < 0) {
-          return 0xffffffffc00d36d5;
-        }
-        pbVar8 = abStack_60;
-        pbVar7 = param_2;
-        do {
-          bVar1 = *pbVar8;
-          bVar2 = *pbVar7;
-          if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-          pbVar8 = pbVar8 + 1;
-          pbVar7 = pbVar7 + 1;
-        } while (pbVar8 != abStack_50);
-        if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-          if (uVar9 == param_3) {
-            *param_4 = (unsigned int)uVar10;
-            return 0;
-          }
-          uVar9 = uVar9 + 1;
-        }
-        uVar10 = uVar10 + 1;
-      } while ((uVar10 & 0xffffffff) < (unsigned __int64)uVar3);
-    }
-  }
-  return uVar5;
-}
+    unsigned int count;
+    unsigned int matches;
+    unsigned int index;
+    long hr;
 
+    count = self->list.count;
+    if (memcmp(lbl_8202E618, id, 16) == 0) {
+        if (which < count) {
+            *out = which;
+            return 0;
+        }
+        return 0xC00D36D5;
+    }
+    hr = 0xC00D36D5;
+    matches = 0;
+    for (index = 0; index < count; index++) {
+        Object_82F382F0 **slot;
+        Object_82F382F0 *object;
+        unsigned char objectId[16];
+
+        fn_82F377E8(&self->list, index, &slot);
+        object = *slot;
+        if (object == 0) {
+            hr = 0x8000FFFF;
+            break;
+        }
+        if (object->vtable->GetId(object, objectId) < 0)
+            break;
+        if (memcmp(objectId, id, 16) == 0) {
+            if (matches == which) {
+                *out = index;
+                hr = 0;
+                break;
+            }
+            matches++;
+        }
+    }
+    return hr;
+}

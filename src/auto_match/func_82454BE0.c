@@ -1,34 +1,47 @@
-void fn_82454BE0(int param_1,int *param_2)
+typedef struct Fn_82454BE0 Fn_82454BE0;
+typedef struct Impl_82454BE0 Impl_82454BE0;
 
+typedef struct ImplVt_82454BE0 {
+    Impl_82454BE0 *(*clone)(Impl_82454BE0 *self, Fn_82454BE0 *where);
+    void *f4;
+    void *f8;
+    void (*destroy)(Impl_82454BE0 *self, int dealloc);
+} ImplVt_82454BE0;
+
+struct Impl_82454BE0 {
+    ImplVt_82454BE0 *vt;
+};
+
+struct Fn_82454BE0 {
+    int storage[4];
+    Impl_82454BE0 *impl;
+};
+
+typedef struct Obj_82454BE0 {
+    char pad[0x8];
+    Fn_82454BE0 fn;
+} Obj_82454BE0;
+
+static __forceinline void Tidy(Fn_82454BE0 *fn)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  
-  piVar3 = (int *)(param_1 + 8);
-  if (piVar3 != param_2) {
-    piVar1 = *(int **)(param_1 + 0x18);
-    if (piVar1 != (int *)0x0) {
-      (**(int (***)())(*piVar1 + 0xc))(piVar1,piVar3 != piVar1);
-      *(unsigned int *)(param_1 + 0x18) = 0;
+    if (fn->impl != 0) {
+        fn->impl->vt->destroy(fn->impl, (Fn_82454BE0 *)fn->impl != fn);
+        fn->impl = 0;
     }
-    piVar1 = (int *)param_2[4];
-    if (piVar1 == (int *)0x0) {
-      *(unsigned int *)(param_1 + 0x18) = 0;
-    }
-    else {
-      if (piVar1 != param_2) {
-        piVar3 = (int *)0x0;
-      }
-      uVar2 = (**(int (***)())*piVar1)(piVar1,piVar3);
-      *(unsigned int *)(param_1 + 0x18) = uVar2;
-    }
-  }
-  piVar3 = (int *)param_2[4];
-  if (piVar3 != (int *)0x0) {
-    (**(int (***)())(*piVar3 + 0xc))(piVar3,param_2 != piVar3);
-    param_2[4] = 0;
-  }
-  return;
 }
 
+void fn_82454BE0(Obj_82454BE0 *self, Fn_82454BE0 *src)
+{
+    Fn_82454BE0 *dst = &self->fn;
+    if (dst != src) {
+        Tidy(dst);
+        if (src->impl == 0) {
+            dst->impl = 0;
+        } else if ((Fn_82454BE0 *)src->impl == src) {
+            dst->impl = src->impl->vt->clone(src->impl, dst);
+        } else {
+            dst->impl = src->impl->vt->clone(src->impl, 0);
+        }
+    }
+    Tidy(src);
+}

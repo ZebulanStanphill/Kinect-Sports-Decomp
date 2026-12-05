@@ -1,36 +1,52 @@
-extern unsigned int *auStack_20;
-extern int fn_827909A8();
+typedef struct Item_827A5BE8 {
+    int type;
+    unsigned short *text;
+    unsigned int length;
+} Item_827A5BE8;
 
+typedef struct ItemVec_827A5BE8 {
+    Item_827A5BE8 *data;
+    unsigned int count;
+} ItemVec_827A5BE8;
 
-void fn_827A5BE8(unsigned __int64 param_1,int *param_2,int *param_3)
+typedef struct Obj_827A5BE8 {
+    char pad0[0x20];
+    unsigned int color; /* 0x20 */
+    char pad24[6];
+    unsigned short flags; /* 0x2a */
+} Obj_827A5BE8;
 
+typedef struct ObjVec_827A5BE8 {
+    Obj_827A5BE8 **data;
+    unsigned int count;
+} ObjVec_827A5BE8;
+
+extern unsigned char fn_827909A8(unsigned int *out, unsigned short *text, unsigned int count);
+
+void fn_827A5BE8(int unused, ObjVec_827A5BE8 *objs, ItemVec_827A5BE8 *items)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  unsigned int auStack_20 [4];
-  
-  iVar2 = 0;
-  if ((*(int *)*param_3 == 2) && (iVar2 = 1, (unsigned int)param_3[1] < 2)) {
-    return;
-  }
-  piVar4 = (int *)*param_3 + iVar2 * 3;
-  if ((*piVar4 == 4) && (piVar4[2] == 7)) {
-    auStack_20[0] = 0;
-    fn_827909A8(auStack_20,(unsigned __int64)(unsigned int)piVar4[1] + 2,6);
-    uVar3 = 0;
-    if (param_2[1] != 0) {
-      iVar2 = 0;
-      do {
-        uVar3 = uVar3 + 1;
-        iVar1 = *(int *)(*param_2 + iVar2);
-        iVar2 = iVar2 + 4;
-        *(unsigned short *)(iVar1 + 0x2a) = *(unsigned short *)(iVar1 + 0x2a) | 1;
-        *(unsigned int *)(iVar1 + 0x20) = *(unsigned int *)(iVar1 + 0x20) & 0xff000000 | auStack_20[0] & 0xffffff;
-      } while (uVar3 < (unsigned int)param_2[1]);
-    }
-  }
-  return;
-}
+    int idx = 0;
+    Item_827A5BE8 *it;
 
+    if (items->data[0].type == 2) {
+        idx = 1;
+        if (items->count < 2) {
+            return;
+        }
+    }
+    it = &items->data[idx];
+    if (it->type == 4 && it->length == 7) {
+        unsigned int v;
+        unsigned int i;
+        {
+            unsigned int c = 0;
+            fn_827909A8(&c, it->text + 1, 6);
+            v = c;
+        }
+        for (i = 0; i < objs->count; i++) {
+            Obj_827A5BE8 *o = objs->data[i];
+            o->flags |= 1;
+            o->color = (o->color & 0xff000000) | (v & 0xffffff);
+        }
+    }
+}

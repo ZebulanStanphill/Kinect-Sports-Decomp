@@ -1,60 +1,39 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82F68CC0();
-extern unsigned int uStack_5c;
+typedef struct Elem_8243FCD8 {
+    int k0;
+    int pad04[16];
+    unsigned int k44;
+    int pad48[5];
+} Elem_8243FCD8;
 
-
-void fn_8243FCD8(int *param_1,int *param_2)
-
+static __forceinline unsigned char Less_8243FCD8(const Elem_8243FCD8 *a, const Elem_8243FCD8 *b)
 {
-  bool bVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  int *piVar5;
-  int *piVar6;
-  int aiStack_a0 [17];
-  unsigned int uStack_5c;
-  
-  piVar5 = param_1;
-  if (param_1 != param_2) {
-    while (piVar5 = piVar5 + 0x17, piVar5 != param_2) {
-      fn_82F68CC0(aiStack_a0,piVar5,0x5c);
-      uVar3 = uStack_5c;
-      iVar2 = aiStack_a0[0];
-      if (((unsigned int)param_1[0x11] < uStack_5c) ||
-         ((uStack_5c == param_1[0x11] && (aiStack_a0[0] < *param_1)))) {
-        bVar1 = true;
-      }
-      else {
-        bVar1 = false;
-      }
-      piVar4 = piVar5;
-      piVar6 = piVar5;
-      if (bVar1) {
-        while (piVar4 = param_1, param_1 != piVar6) {
-          fn_82F68CC0(piVar6,piVar6 + -0x17,0x5c);
-          piVar6 = piVar6 + -0x17;
-        }
-      }
-      else {
-        while( true ) {
-          piVar6 = piVar4 + -0x17;
-          if (((unsigned int)piVar4[-6] < uVar3) || ((uVar3 == piVar4[-6] && (iVar2 < *piVar6)))) {
-            bVar1 = true;
-          }
-          else {
-            bVar1 = false;
-          }
-          if (!bVar1) break;
-          fn_82F68CC0(piVar4,piVar6,0x5c);
-          piVar4 = piVar6;
-        }
-      }
-      fn_82F68CC0(piVar4,aiStack_a0,0x5c);
-    }
-  }
-  return;
+    return a->k44 > b->k44 || (a->k44 == b->k44 && a->k0 < b->k0);
 }
 
+void fn_8243FCD8(Elem_8243FCD8 *first, Elem_8243FCD8 *last)
+{
+    Elem_8243FCD8 *next;
+    Elem_8243FCD8 *next1;
+    Elem_8243FCD8 *first1;
+    Elem_8243FCD8 *dst;
+    Elem_8243FCD8 val;
+
+    if (first != last) {
+        for (next = first; ++next != last;) {
+            next1 = next;
+            val = *next;
+            if (Less_8243FCD8(&val, first)) {
+                dst = next;
+                while (first != dst) {
+                    --dst;
+                    dst[1] = dst[0];
+                }
+                *first = val;
+            } else {
+                for (first1 = next1; Less_8243FCD8(&val, --first1); next1 = first1)
+                    *next1 = *first1;
+                *next1 = val;
+            }
+        }
+    }
+}

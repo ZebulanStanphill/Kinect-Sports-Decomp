@@ -1,37 +1,61 @@
-extern int fn_823400C8();
-extern int fn_828EA608();
+typedef struct Ent_82340CC8 {
+    int key;
+    int f4;
+    int f8;
+    int fc;
+    int f10;
+    int index;
+    int f18;
+} Ent_82340CC8;
 
+typedef struct Table_82340CC8 {
+    char pad[0x100];
+    int *tab;
+} Table_82340CC8;
 
-unsigned int fn_82340CC8(int *param_1,int param_2)
+typedef struct Y_82340CC8 {
+    char pad[0x74];
+    Table_82340CC8 *table;
+} Y_82340CC8;
 
+typedef struct X_82340CC8 {
+    Ent_82340CC8 *begin;
+    Ent_82340CC8 *end;
+    char pad[0x8];
+    Y_82340CC8 *f10;
+    char pad2[0x8];
+    int f1c;
+} X_82340CC8;
+
+typedef struct Ctx_82340CC8 {
+    X_82340CC8 *x;
+} Ctx_82340CC8;
+
+extern unsigned char fn_828EA608(Table_82340CC8 *u);
+extern int fn_823400C8(Ent_82340CC8 *e);
+
+int fn_82340CC8(Ctx_82340CC8 *c, int key)
 {
-  unsigned int *puVar1;
-  char cVar5;
-  int *piVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar6;
-  
-  iVar6 = *(int *)(*(int *)(*param_1 + 0x10) + 0x74);
-  if ((iVar6 == 0) || (cVar5 = fn_828EA608(iVar6), cVar5 == '\0')) {
-    iVar6 = 0;
-  }
-  if (iVar6 == 0) {
-    uVar4 = 0;
-  }
-  else {
-    puVar1 = (unsigned int *)*param_1;
-    for (piVar2 = (int *)*puVar1; (piVar2 != (int *)puVar1[1] && (*piVar2 != param_2));
-        piVar2 = piVar2 + 7) {
-    }
-    if (puVar1[7] == 0) {
-      iVar3 = fn_823400C8();
-    }
-    else {
-      iVar3 = piVar2[5];
-    }
-    uVar4 = *(unsigned int *)(*(int *)(iVar6 + 0x100) + iVar3 * 4);
-  }
-  return uVar4;
-}
+    Table_82340CC8 *u;
+    Table_82340CC8 *u2;
+    Ent_82340CC8 *p;
+    Ent_82340CC8 *e;
+    int idx;
 
+    u2 = c->x->f10->table;
+    if (u2 != 0 && fn_828EA608(u2))
+        u = u2;
+    else
+        u = 0;
+    if (u != 0) {
+        e = c->x->end;
+        for (p = c->x->begin; p != e && p->key != key; p++) {
+        }
+        if (c->x->f1c != 0)
+            idx = p->index;
+        else
+            idx = fn_823400C8(p);
+        return u->tab[idx];
+    }
+    return 0;
+}

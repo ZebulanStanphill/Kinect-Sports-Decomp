@@ -1,28 +1,11 @@
-void fn_8301EF08(float *param_1,float *param_2,float *param_3,float *param_4)
-
+void fn_8301EF08(const float *from, const float *to, const float *m, float *out)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  
-  fVar1 = param_2[1];
-  fVar2 = param_1[1];
-  fVar3 = param_2[2];
-  fVar4 = param_1[2];
-  fVar5 = param_3[7];
-  fVar6 = *param_2;
-  fVar7 = *param_1;
-  fVar8 = param_3[8];
-  fVar9 = param_3[6];
-  *param_4 = *param_3 * (fVar6 - fVar7) +
-             param_3[2] * (fVar3 - fVar4) + param_3[1] * (fVar1 - fVar2);
-  param_4[2] = fVar9 * (fVar6 - fVar7) + fVar8 * (fVar3 - fVar4) + fVar5 * (fVar1 - fVar2);
-  return;
-}
+    float dx = to[0] - from[0];
+    float dy = to[1] - from[1];
+    float dz = to[2] - from[2];
+    float x = m[1] * dy + m[2] * dz + m[0] * dx;
+    float z = m[7] * dy + m[8] * dz + m[6] * dx;
 
+    out[2] = z;
+    out[0] = x;
+}

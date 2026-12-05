@@ -1,88 +1,110 @@
-extern int fn_829301D0();
-extern int fn_82934160();
-extern unsigned int lbl_8202F17C;
+typedef struct Node_82932D80 Node_82932D80;
 
+typedef struct NodeVtbl_82932D80 {
+    void *slot0;
+    Node_82932D80 *(*Clone)(Node_82932D80 *self);
+} NodeVtbl_82932D80;
 
-unsigned int * fn_82932D80(int param_1)
+struct Node_82932D80 {
+    NodeVtbl_82932D80 *vt;
+};
 
+typedef struct Obj_82932D80 {
+    void *vtbl;
+    int type;
+    int field08;
+    int field0c;
+    int field10;
+    Node_82932D80 *a;
+    Node_82932D80 *b;
+    Node_82932D80 *c;
+    Node_82932D80 *d;
+    Node_82932D80 *e;
+    Node_82932D80 *f;
+    Node_82932D80 *g;
+    int field30;
+} Obj_82932D80;
+
+extern void **fn_82934160(void);
+extern Obj_82932D80 *fn_829301D0(void *heap, int size, int align);
+extern char lbl_8202F17C[];
+
+static __forceinline Obj_82932D80 *Construct(Obj_82932D80 *o)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  
-  puVar1 = (unsigned int *)fn_82934160();
-  puVar1 = (unsigned int *)fn_829301D0(*puVar1,0x34,0x10);
-  if (puVar1 == (unsigned int *)0x0) {
-    puVar1 = (unsigned int *)0x0;
-  }
-  else {
-    puVar1[2] = 0;
-    puVar1[1] = 0xc;
-    *puVar1 = &lbl_8202F17C;
-    puVar1[3] = 0;
-    puVar1[4] = 0;
-    puVar1[5] = 0;
-    puVar1[6] = 0;
-    puVar1[7] = 0;
-    puVar1[8] = 0;
-    puVar1[9] = 0;
-    puVar1[10] = 0;
-    puVar1[0xb] = 0;
-    puVar1[0xc] = 0;
-  }
-  if (puVar1 != (unsigned int *)0x0) {
-    puVar1[4] = *(unsigned int *)(param_1 + 0x10);
-    puVar1[0xc] = *(unsigned int *)(param_1 + 0x30);
-    if (*(int **)(param_1 + 0x14) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x14) + 4))();
-      puVar1[5] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x18) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x18) + 4))();
-      puVar1[6] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x1c) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x1c) + 4))();
-      puVar1[7] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x20) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x20) + 4))();
-      puVar1[8] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x24) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x24) + 4))();
-      puVar1[9] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x28) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x28) + 4))();
-      puVar1[10] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x2c) == (int *)0x0) {
-      return puVar1;
-    }
-    iVar2 = (**(int (***)())(**(int **)(param_1 + 0x2c) + 4))();
-    puVar1[0xb] = iVar2;
-    if (iVar2 != 0) {
-      return puVar1;
-    }
-  }
-  return (unsigned int *)0x0;
+    o->type = 0xc;
+    o->field08 = 0;
+    o->vtbl = lbl_8202F17C;
+    o->field0c = 0;
+    o->field10 = 0;
+    o->a = 0;
+    o->b = 0;
+    o->c = 0;
+    o->d = 0;
+    o->e = 0;
+    o->f = 0;
+    o->g = 0;
+    o->field30 = 0;
+    return o;
 }
 
+Obj_82932D80 *fn_82932D80(Obj_82932D80 *self)
+{
+    Obj_82932D80 *mem = fn_829301D0(*fn_82934160(), 0x34, 0x10);
+    Obj_82932D80 *o;
+
+    if (mem != 0) {
+        o = Construct(mem);
+    } else {
+        o = 0;
+    }
+    if (o == 0) {
+        return 0;
+    }
+    o->field10 = self->field10;
+    o->field30 = self->field30;
+    if (self->a != 0) {
+        o->a = self->a->vt->Clone(self->a);
+        if (o->a == 0) {
+            goto fail;
+        }
+    }
+    if (self->b != 0) {
+        o->b = self->b->vt->Clone(self->b);
+        if (o->b == 0) {
+            goto fail;
+        }
+    }
+    if (self->c != 0) {
+        o->c = self->c->vt->Clone(self->c);
+        if (o->c == 0) {
+            goto fail;
+        }
+    }
+    if (self->d != 0) {
+        o->d = self->d->vt->Clone(self->d);
+        if (o->d == 0) {
+            goto fail;
+        }
+    }
+    if (self->e != 0) {
+        o->e = self->e->vt->Clone(self->e);
+        if (o->e == 0) {
+            goto fail;
+        }
+    }
+    if (self->f != 0) {
+        o->f = self->f->vt->Clone(self->f);
+        if (o->f == 0) {
+            goto fail;
+        }
+    }
+    if (self->g != 0) {
+        o->g = self->g->vt->Clone(self->g);
+        if (o->g == 0) {
+            goto fail;
+        }
+    }
+    return o;
+fail:
+    return 0;
+}

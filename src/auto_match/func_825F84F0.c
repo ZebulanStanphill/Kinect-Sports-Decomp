@@ -1,33 +1,42 @@
-extern int fn_82522ED8();
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Obj_825F84F0 {
+    int f0;
+    int f4;
+    void *f8;
+    float fC;
+    int f10;
+    float f14;
+    float f18;
+    int f1C;
+    float f20;
+    unsigned char b24;
+    unsigned char b25;
+    unsigned char b26;
+    unsigned char b27;
+    unsigned char b28;
+    unsigned char b29;
+    unsigned char b2A;
+    unsigned char b2B;
+} Obj_825F84F0;
 
+extern void fn_82522ED8(void *p);
 
-void fn_825F84F0(unsigned int *param_1)
-
+void fn_825F84F0(Obj_825F84F0 *p)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  
-  uVar2 = ltcg_pool_0_0f;
-  uVar1 = lbl_821CA460;
-  param_1[3] = lbl_821CA460;
-  *param_1 = 0;
-  param_1[5] = uVar1;
-  param_1[1] = 0;
-  param_1[6] = uVar1;
-  *(unsigned char *)(param_1 + 9) = 0;
-  param_1[8] = uVar2;
-  *(unsigned char *)((int)param_1 + 0x26) = 0;
-  *(unsigned char *)((int)param_1 + 0x27) = 0;
-  *(unsigned char *)(param_1 + 10) = 0;
-  *(unsigned char *)((int)param_1 + 0x2a) = 0;
-  *(unsigned char *)((int)param_1 + 0x25) = 0;
-  *(unsigned char *)((int)param_1 + 0x2b) = 0;
-  if (param_1[2] != 0) {
-    fn_82522ED8();
-    param_1[2] = 0;
-  }
-  return;
+    p->fC = 1.0f;
+    p->f0 = 0;
+    p->f14 = 1.0f;
+    p->f4 = 0;
+    p->f18 = 1.0f;
+    p->b24 = 0;
+    p->f20 = 0.0f;
+    p->b26 = 0;
+    p->b27 = 0;
+    p->b28 = 0;
+    p->b2A = 0;
+    p->b25 = 0;
+    p->b2B = 0;
+    if (p->f8 != 0) {
+        fn_82522ED8(p->f8);
+        p->f8 = 0;
+    }
 }
-

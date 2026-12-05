@@ -1,30 +1,45 @@
-#define true 1
-extern int fn_82248B90();
-extern int fn_82359C18();
-extern int fn_82F63108();
+typedef struct Node_8225DB68 {
+    struct Node_8225DB68 *next;
+    struct Node_8225DB68 *prev;
+    int pad08[2];
+    int value;
+} Node_8225DB68;
 
+typedef struct List_8225DB68 {
+    int pad;
+    Node_8225DB68 *head;
+} List_8225DB68;
 
-void fn_8225DB68(int param_1,int param_2)
+typedef struct Callable_8225DB68 Callable_8225DB68;
 
+typedef struct CallableVt_8225DB68 {
+    void *slot0;
+    void (*call)(Callable_8225DB68 *self, int value);
+} CallableVt_8225DB68;
+
+struct Callable_8225DB68 {
+    CallableVt_8225DB68 *vt;
+};
+
+typedef struct Function_8225DB68 {
+    char pad[0x10];
+    Callable_8225DB68 *impl; /* 0x10 */
+} Function_8225DB68;
+
+extern __declspec(noreturn) void fn_82F63108(void);
+extern void fn_82248B90(Node_8225DB68 **it);
+extern void fn_82359C18(Function_8225DB68 *fn);
+
+void fn_8225DB68(List_8225DB68 *list, Function_8225DB68 *fn)
 {
-  unsigned int *puVar1;
-  int *piVar2;
-  unsigned int *apuStack_20 [2];
-  
-  puVar1 = *(unsigned int **)(param_1 + 4);
-  apuStack_20[0] = (unsigned int *)*puVar1;
-  while( true ) {
-    if (apuStack_20[0] == puVar1) {
-      fn_82359C18(param_2);
-      return;
+    Node_8225DB68 *head = list->head;
+    Node_8225DB68 *it = head->next;
+    while (it != head) {
+        if (fn->impl == 0)
+            fn_82F63108();
+        fn->impl->vt->call(fn->impl, it->value);
+        fn_82248B90(&it);
+        head = list->head;
     }
-    piVar2 = *(int **)(param_2 + 0x10);
-    if (piVar2 == (int *)0x0) break;
-    (**(int (***)())(*piVar2 + 4))(piVar2,apuStack_20[0][4]);
-    fn_82248B90(apuStack_20);
-    puVar1 = *(unsigned int **)(param_1 + 4);
-  }
-                    /* WARNING: Subroutine does not return */
-  fn_82F63108();
+    fn_82359C18(fn);
 }
-
