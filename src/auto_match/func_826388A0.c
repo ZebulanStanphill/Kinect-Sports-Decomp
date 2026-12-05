@@ -1,16 +1,30 @@
-extern unsigned int lbl_82192F70;
+typedef union Value_826388A0 {
+    float scalar;
+    unsigned int bits;
+} Value_826388A0;
 
+typedef struct Object_826388A0 {
+    char padding[0x18];
+    unsigned __int64 flags; /* 0x18 */
+    char padding20[0x2944];
+    unsigned short first;
+    unsigned short second;
+    char paddingPacked[0x5bc];
+    float scalar; /* 0x2f24 */
+} Object_826388A0;
 
-void fn_826388A0(int param_1,float param_2)
-
+static __forceinline void SetFlags(unsigned __int64 *flags, unsigned __int64 mask)
 {
-  unsigned short uVar1;
-  
-  *(float *)(param_1 + 0x2f24) = param_2;
-  uVar1 = (unsigned short)(int)(param_2 * lbl_82192F70);
-  *(unsigned short *)(param_1 + 0x2966) = uVar1;
-  *(unsigned short *)(param_1 + 0x2964) = uVar1;
-  *(unsigned __int64 *)(param_1 + 0x18) = *(unsigned __int64 *)(param_1 + 0x18) | 0x40000000000000;
-  return;
+    *flags |= mask;
 }
 
+void fn_826388A0(Object_826388A0 *self, Value_826388A0 value)
+{
+    unsigned short packed;
+
+    self->scalar = value.scalar;
+    packed = (unsigned short)(int)(value.scalar * 8.0f);
+    self->second = packed;
+    self->first = packed;
+    SetFlags(&self->flags, 0x40000000000000ULL);
+}

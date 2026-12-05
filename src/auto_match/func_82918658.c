@@ -1,24 +1,24 @@
-extern int fn_82F68CC0();
+struct BufferOwner_82918658;
 
+typedef struct BufferVtable_82918658 {
+    int pad[3];
+    char *(*getBuffer)(struct BufferOwner_82918658 *);
+} BufferVtable_82918658;
 
-unsigned __int64
-fn_82918658(int *param_1,unsigned __int64 param_2,int param_3,float *param_4,unsigned __int64 param_5)
+typedef struct BufferOwner_82918658 {
+    BufferVtable_82918658 *vtable;
+} BufferOwner_82918658;
 
+extern void *memcpy(void *, const void *, unsigned);
+
+int fn_82918658(BufferOwner_82918658 *self, unsigned int start, const int *source, float *converted,
+                unsigned int count)
 {
-  int iVar1;
-  __int64 lVar2;
-  
-  lVar2 = (param_5 & 0x3fffffff) << 2;
-  if ((param_5 & 0x3fffffff) != 0) {
-    iVar1 = param_3 - (int)param_4;
-    do {
-      *param_4 = (float)(*(int *)(iVar1 + (int)param_4) != 0);
-      param_4 = param_4 + 1;
-      lVar2 = lVar2 + -1;
-    } while (lVar2 != 0);
-  }
-  lVar2 = (**(int (***)())(*param_1 + 0xc))();
-  fn_82F68CC0(lVar2 + (param_2 & 0xfffffff) * 0x10,param_3,(param_5 & 0xfffffff) << 4);
-  return 0;
+    unsigned int i;
+    unsigned int valueCount = count * 4;
+    for (i = 0; i < valueCount; i++) {
+        converted[i] = (float)(source[i] != 0);
+    }
+    memcpy(self->vtable->getBuffer(self) + start * 16, source, count * 16);
+    return 0;
 }
-

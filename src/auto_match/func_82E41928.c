@@ -1,64 +1,95 @@
-extern int fn_82E59440();
-extern int fn_82E62630();
-extern int fn_82E626B0();
-extern int fn_82E626F0();
-extern int fn_82E62730();
-extern unsigned int iStack_34;
+typedef struct IUnk_82E41928 IUnk_82E41928;
 
+typedef struct Vtbl_82E41928 {
+    int (*QueryInterface)(IUnk_82E41928 *self, void *iid, IUnk_82E41928 **out);
+    unsigned long (*AddRef)(IUnk_82E41928 *self);
+    unsigned long (*Release)(IUnk_82E41928 *self);
+    void *slot3;
+    int (*Get)(IUnk_82E41928 *self, void *id, int flags, IUnk_82E41928 **out);
+} Vtbl_82E41928;
 
-__int64 fn_82E41928(int param_1,unsigned __int64 param_2)
+struct IUnk_82E41928 {
+    Vtbl_82E41928 *vt;
+};
 
+typedef struct Obj_82E41928 {
+    char pad[0x50];
+    unsigned int value;
+    char pad54[4];
+    char format[16];
+    char metadata[16];
+} Obj_82E41928;
+
+extern char lbl_820ED018[];
+extern char lbl_82154C58[];
+extern char lbl_82154C18[];
+extern char lbl_82154AA8[];
+
+extern int fn_82E59440(void *src, void *a, void *b, IUnk_82E41928 **out);
+extern int fn_82E62630(IUnk_82E41928 *p, void *out);
+extern int fn_82E62730(IUnk_82E41928 *p, void *out);
+extern int fn_82E626B0(IUnk_82E41928 *p, unsigned int *out);
+extern int fn_82E626F0(IUnk_82E41928 *p, unsigned int *out);
+
+int fn_82E41928(Obj_82E41928 *self, void *src)
 {
-  __int64 lVar1;
-  int *piStack_40;
-  int *piStack_3c;
-  int *piStack_38;
-  int iStack_34;
-  int aiStack_30;
-  
-  if ((param_2 & 0xffffffff) == 0) {
-    lVar1 = -0x7ff8ffa9;
-  }
-  else {
-    piStack_3c = (int *)0x0;
-    piStack_38 = (int *)0x0;
-    piStack_40 = (int *)0x0;
-    lVar1 = fn_82E59440(param_2,0xffffffff820ed018,0xffffffff82154c58,&piStack_3c);
-    if (((-1 < lVar1) &&
-        (lVar1 = (**(int (***)())*piStack_3c)(piStack_3c,0xffffffff82154c18,&piStack_38), -1 < lVar1))
-       && (lVar1 = (**(int (***)())(*piStack_38 + 0x10))(piStack_38,0xffffffff82154aa8,0,&piStack_40),
-          -1 < lVar1)) {
-      iStack_34 = 0;
-      lVar1 = fn_82E626B0(piStack_40,&iStack_34);
-      if (-1 < lVar1) {
-        aiStack_30 = 0;
-        lVar1 = fn_82E626F0(piStack_40,&aiStack_30);
-        if (-1 < lVar1) {
-          if ((iStack_34 == aiStack_30) && (aiStack_30 != 0)) {
-            *(int *)(param_1 + 0x50) = aiStack_30;
-            lVar1 = fn_82E62630(piStack_40,param_1 + 0x58);
-            if (-1 < lVar1) {
-              lVar1 = fn_82E62730(piStack_40,param_1 + 0x68);
-            }
-          }
-          else {
-            lVar1 = -0x3ff2c566;
-          }
-        }
-      }
-    }
-    if (piStack_3c != (int *)0x0) {
-      (**(int (***)())(*piStack_3c + 8))();
-      piStack_3c = (int *)0x0;
-    }
-    if (piStack_38 != (int *)0x0) {
-      (**(int (***)())(*piStack_38 + 8))();
-      piStack_38 = (int *)0x0;
-    }
-    if (piStack_40 != (int *)0x0) {
-      (**(int (***)())(*piStack_40 + 8))();
-    }
-  }
-  return lVar1;
-}
+    IUnk_82E41928 *p0;
+    IUnk_82E41928 *p1;
+    IUnk_82E41928 *p2;
+    unsigned int first;
+    unsigned int second;
+    int status;
 
+    if (src == 0) {
+        return 0x80070057;
+    }
+
+    p0 = 0;
+    p1 = 0;
+    p2 = 0;
+    status = fn_82E59440(src, lbl_820ED018, lbl_82154C58, &p0);
+    if (status < 0)
+        goto cleanup;
+    status = p0->vt->QueryInterface(p0, lbl_82154C18, &p1);
+    if (status < 0)
+        goto cleanup;
+    status = p1->vt->Get(p1, lbl_82154AA8, 0, &p2);
+    if (status < 0)
+        goto cleanup;
+    first = 0;
+    status = fn_82E626B0(p2, &first);
+    if (status < 0)
+        goto cleanup;
+    second = 0;
+    status = fn_82E626F0(p2, &second);
+    if (status < 0)
+        goto cleanup;
+
+    if (first != second) {
+        status = 0xC00D3A9A;
+        goto cleanup;
+    }
+    if (!second) {
+        status = 0xC00D3A9A;
+        goto cleanup;
+    }
+    self->value = second;
+    status = fn_82E62630(p2, self->format);
+    if (status < 0)
+        goto cleanup;
+    status = fn_82E62730(p2, self->metadata);
+
+cleanup:
+    if (p0 != 0) {
+        p0->vt->Release(p0);
+        p0 = 0;
+    }
+    if (p1 != 0) {
+        p1->vt->Release(p1);
+        p1 = 0;
+    }
+    if (p2 != 0) {
+        p2->vt->Release(p2);
+    }
+    return status;
+}

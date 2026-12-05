@@ -1,61 +1,68 @@
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT21(h,l) ((unsigned int)((((unsigned short)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT31(h,l) ((unsigned int)((((unsigned int)(h)) << 8) | ((unsigned char)(l))))
-extern int fn_826C8C70();
-extern int fn_826E7800();
+typedef struct Stream_826E8858 {
+    char pad[0xc];
+    unsigned int logFlags;
+    char pad2[0x15 - 0x10];
+    unsigned char unusedBits;
+    char pad3[0x20 - 0x16];
+    int tagStack[2];
+    int tagCount;
+    int position;
+    int bufferSize;
+    int filePosition;
+    unsigned char hasData;
+    unsigned char *buffer;
+} Stream_826E8858;
 
+typedef struct Tag_826E8858 {
+    int type;
+    int off;
+    int len;
+    int pos;
+} Tag_826E8858;
 
-int fn_826E8858(int param_1,int *param_2)
+extern void fn_826E7800(Stream_826E8858 *, int);
+extern void fn_826C8C70(Stream_826E8858 *, const char *, ...);
 
+int fn_826E8858(Stream_826E8858 *r, Tag_826E8858 *out)
 {
-  unsigned char uVar1;
-  unsigned char uVar2;
-  unsigned char uVar3;
-  unsigned char uVar4;
-  int iVar5;
-  unsigned short uVar6;
-  int iVar7;
-  unsigned char *puVar8;
-  __int64 lVar9;
-  unsigned int uVar10;
-  
-  *(unsigned char *)(param_1 + 0x15) = 0;
-  lVar9 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x34) - (unsigned __int64)*(unsigned int *)(param_1 + 0x30)) +
-          (unsigned __int64)*(unsigned int *)(param_1 + 0x2c);
-  if ((int)(*(unsigned int *)(param_1 + 0x30) - *(unsigned int *)(param_1 + 0x2c)) < 2) {
-    fn_826E7800(param_1,2);
-  }
-  iVar7 = *(int *)(param_1 + 0x2c) + 2;
-  puVar8 = (unsigned char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-  uVar1 = puVar8[1];
-  uVar2 = *puVar8;
-  *(int *)(param_1 + 0x2c) = iVar7;
-  uVar6 = CONCAT11(uVar1,uVar2);
-  uVar10 = uVar6 & 0x3f;
-  iVar5 = (int)(unsigned int)uVar6 >> 6;
-  if (uVar10 == 0x3f) {
-    *(unsigned char *)(param_1 + 0x15) = 0;
-    if (*(int *)(param_1 + 0x30) - iVar7 < 4) {
-      fn_826E7800(param_1,4);
+    int off;
+    unsigned tag;
+    int len, type;
+    unsigned char *p;
+    unsigned b0, b1, b2, b3;
+    r->unusedBits = 0;
+    off = (r->filePosition - r->bufferSize) + r->position;
+    if (r->bufferSize - r->position < 2) {
+        fn_826E7800(r, 2);
     }
-    puVar8 = (unsigned char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-    uVar1 = puVar8[3];
-    uVar2 = puVar8[2];
-    uVar3 = puVar8[1];
-    uVar4 = *puVar8;
-    *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + 4;
-    uVar10 = CONCAT31(CONCAT21(CONCAT11(uVar1,uVar2),uVar3),uVar4);
-  }
-  param_2[1] = (int)lVar9;
-  *param_2 = iVar5;
-  param_2[2] = uVar10;
-  param_2[3] = (*(int *)(param_1 + 0x34) - *(int *)(param_1 + 0x30)) + *(int *)(param_1 + 0x2c);
-  if ((*(unsigned int *)(param_1 + 0xc) & 1) != 0) {
-    fn_826C8C70(param_1,0xffffffff8200d6e0,iVar5,uVar10,lVar9);
-  }
-  *(unsigned int *)((*(int *)(param_1 + 0x28) + 8) * 4 + param_1) =
-       (*(int *)(param_1 + 0x34) - *(int *)(param_1 + 0x30)) + *(int *)(param_1 + 0x2c) + uVar10;
-  *(int *)(param_1 + 0x28) = *(int *)(param_1 + 0x28) + 1;
-  return iVar5;
+    p = r->buffer + r->position;
+    b1 = p[1];
+    b0 = p[0];
+    tag = ((b1 << 8) | b0) & 0xffff;
+    len = tag & 0x3f;
+    type = (int)tag >> 6;
+    r->position = r->position + 2;
+    if (len == 0x3f) {
+        r->unusedBits = 0;
+        if (r->bufferSize - r->position < 4) {
+            fn_826E7800(r, 4);
+        }
+        p = r->buffer + r->position;
+        b3 = p[3];
+        b2 = p[2];
+        b1 = p[1];
+        b0 = p[0];
+        len = (((((b3 << 8) | b2) << 8) | b1) << 8) | b0;
+        r->position = r->position + 4;
+    }
+    out->off = off;
+    out->type = type;
+    out->len = len;
+    out->pos = (r->filePosition - r->bufferSize) + r->position;
+    if ((r->logFlags & 1) != 0) {
+        fn_826C8C70(r, "---------------Tag type = %d, Tag length = %d, offset = %d\n", type, len, off);
+    }
+    r->tagStack[r->tagCount] = (r->filePosition - r->bufferSize) + r->position + len;
+    r->tagCount = r->tagCount + 1;
+    return type;
 }
-

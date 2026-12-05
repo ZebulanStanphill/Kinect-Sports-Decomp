@@ -1,40 +1,47 @@
-extern int fn_82BFC0B0();
-extern int fn_82BFC2D0();
+typedef struct Options_82BFE9D8 {
+    unsigned int flags; /* 0x0 */
+    unsigned int arg4;  /* 0x4 */
+    int pad8;
+    unsigned int argC; /* 0xc */
+    int pad10;
+    unsigned int arg14; /* 0x14 */
+} Options_82BFE9D8;
 
+typedef struct Object_82BFE9D8 {
+    char pad[0x38];
+    int magic; /* 0x38 */
+    char pad3c[0x44 - 0x3c];
+    Options_82BFE9D8 *options; /* 0x44 */
+} Object_82BFE9D8;
 
-unsigned __int64 fn_82BFE9D8(int param_1,unsigned __int64 param_2)
+extern int fn_82BFC0B0(Object_82BFE9D8 *self, unsigned int value);
+extern unsigned int fn_82BFC2D0(Object_82BFE9D8 *self, unsigned int value, unsigned int arg4,
+                                unsigned int arg14, unsigned int bit4, unsigned int argC, unsigned int bit6);
 
+int fn_82BFE9D8(Object_82BFE9D8 *self, unsigned int value)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  
-  if ((param_1 != 0) && (*(int *)(param_1 + 0x38) == 0x4c665374)) {
-    puVar1 = *(unsigned int **)(param_1 + 0x44);
-    uVar5 = 0;
-    if ((puVar1 == (unsigned int *)0x0) || (uVar2 = *puVar1, (uVar2 & 4) == 0)) {
-      iVar4 = fn_82BFC0B0();
-      if (iVar4 == 0) {
-        return 0xffffffff80310001;
-      }
-    }
-    else {
-      uVar3 = fn_82BFC2D0(param_1,param_2,puVar1[1],puVar1[5],uVar2 >> 4 & 1,puVar1[3],
-                            uVar2 >> 6 & 1);
-      if ((uVar3 & 0xffffffff) != 0) {
-        if ((uVar3 & 0xffffffff) == 0x102) {
-          return 0xffffffff80310001;
-        }
-        uVar5 = uVar3;
-        if (0 < (int)uVar3) {
-          uVar5 = uVar3 & 0xffff | 0x80070000;
-        }
-      }
-    }
-    return uVar5;
-  }
-  return 0xffffffff80070057;
-}
+    int hr = 0;
+    unsigned int status;
+    Options_82BFE9D8 *options;
 
+    if (self == 0 || self->magic != 0x4c665374) {
+        return 0x80070057;
+    }
+    options = self->options;
+    if (options != 0 && (options->flags & 4) != 0) {
+        status = fn_82BFC2D0(self, value, options->arg4, options->arg14, (options->flags >> 4) & 1,
+                             options->argC, (options->flags >> 6) & 1);
+        if (status != 0) {
+            if (status == 0x102) {
+                goto failure;
+            }
+            hr = (int)status <= 0 ? (int)status : (int)((status & 0xffff) | 0x80070000);
+        }
+    } else if (fn_82BFC0B0(self, value) == 0) {
+        goto failure;
+    }
+    return hr;
+
+failure:
+    return 0x80310001;
+}

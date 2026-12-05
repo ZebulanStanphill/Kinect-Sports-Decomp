@@ -1,37 +1,37 @@
-extern int fn_827EFC90();
-extern unsigned int lbl_821CA460;
-extern unsigned int *lbl_832767EC;
-extern unsigned int uRam8327f254;
+extern float lbl_821CA45C[];
+extern unsigned int **lbl_832767EC;
+extern int lbl_8327F254;
+extern void fn_827EFC90(void *, int, int, void *);
 
+typedef struct Position_82524D30 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Position_82524D30;
 
-unsigned __int64 fn_82524D30(int param_1,int param_2)
-
+int fn_82524D30(void *self, int target)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  double dVar5;
-  
-  puVar1 = (unsigned int *)*lbl_832767EC;
-  if (*puVar1 != 0) {
-    uVar4 = 0;
-    dVar5 = (double)lbl_821CA460;
-    do {
-      iVar2 = (uVar4 + 0x195) * 0x10;
-      if (((((double)*(float *)(iVar2 + param_1) != dVar5) ||
-           (iVar3 = uVar4 * 0x10 + param_1, (double)*(float *)(iVar3 + 0x1954) != dVar5)) ||
-          ((double)*(float *)(iVar3 + 0x1958) != dVar5)) &&
-         ((*(int *)(param_1 + 0x319b8) == 0 ||
-          (((((uVar4 != 0 && (uVar4 != 0x1c)) &&
-             ((uVar4 != 0x1d && ((uVar4 != 8 && (uVar4 != 0x24)))))) && (uVar4 != 1)) &&
-           (uVar4 != 2)))))) {
-        fn_827EFC90(*(unsigned int *)((param_2 + 0x2db) * 4 + param_1),uVar4,uRam8327f254,
-                          iVar2 + param_1);
-      }
-      uVar4 = uVar4 + 1 & 0xffff;
-    } while (uVar4 < *puVar1);
-  }
-  return 0;
+    unsigned int *count = *lbl_832767EC;
+    int argumentIndex = 0;
+    if (*count > 0) {
+        float empty = lbl_821CA45C[1];
+        int index = 0;
+        do {
+            Position_82524D30 *position =
+                (Position_82524D30 *)((char *)self + (index + 0x195) * sizeof(Position_82524D30));
+            if ((position->x != empty ||
+                 *(float *)((char *)self + index * sizeof(Position_82524D30) + 0x1954) != empty ||
+                 *(float *)((char *)self + index * sizeof(Position_82524D30) + 0x1958) != empty) &&
+                (*(int *)((char *)self + 0x319b8) == 0 ||
+                 (index != 0 && index != 0x1c && index != 0x1d && index != 8 &&
+                  index != 0x24 && index != 1 && index != 2))) {
+                void *handle = *(void **)((char *)self + (target + 0x2db) * sizeof(void *));
+                fn_827EFC90(handle, argumentIndex, lbl_8327F254, position);
+            }
+            argumentIndex = (index + 1) & 0xffff;
+            index = argumentIndex;
+        } while (argumentIndex < *count);
+    }
+    return 0;
 }
-

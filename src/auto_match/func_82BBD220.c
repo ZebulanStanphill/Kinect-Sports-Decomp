@@ -1,160 +1,161 @@
-unsigned __int64 fn_82BBD220(unsigned int *param_1,unsigned int param_2)
-
+int fn_82BBD220(unsigned int *layout, unsigned int format)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  
-  switch(param_2) {
-  case 0:
-  case 1:
-  case 0x21:
-  case 0x24:
-    uVar2 = 0x20;
-    break;
-  case 2:
-  case 8:
-  case 9:
-  case 0x2b:
-    uVar2 = 8;
-    break;
-  case 3:
-    uVar3 = 5;
-    uVar2 = 1;
-    goto code_r0x82bbd270;
-  case 4:
-    uVar3 = 5;
-    *param_1 = 5;
-    param_1[1] = 6;
-    uVar1 = 3;
-    param_1[3] = 0;
-    goto code_r0x82bbd3b0;
-  case 5:
-    uVar3 = 5;
-    uVar2 = 6;
-    goto code_r0x82bbd2a8;
-  case 6:
-  case 0xb:
-  case 0xc:
-  case 0xe:
-  case 0x27:
-  case 0x28:
-  case 0x2c:
-  case 0x2d:
-  case 0x32:
-    uVar2 = 8;
-    goto code_r0x82bbd2f8;
-  case 7:
-  case 0x36:
-    uVar3 = 10;
-    uVar2 = 2;
-code_r0x82bbd270:
-    *param_1 = uVar3;
-    uVar1 = 4;
-    param_1[3] = uVar2;
-    goto code_r0x82bbd3ac;
-  case 10:
-    uVar2 = 8;
-    goto code_r0x82bbd2c8;
-  default:
-    uVar3 = 0;
-    uVar1 = 0;
-    goto code_r0x82bbd3a4;
-  case 0xf:
-    uVar3 = 4;
-    uVar1 = 4;
-code_r0x82bbd3a4:
-    *param_1 = uVar3;
-    goto code_r0x82bbd3a8;
-  case 0x10:
-  case 0x37:
-    uVar3 = 0xb;
-    uVar2 = 10;
-code_r0x82bbd2a8:
-    *param_1 = uVar3;
-    param_1[1] = uVar3;
-    param_1[2] = uVar2;
-    param_1[3] = 0;
-    return 3;
-  case 0x11:
-  case 0x38:
-    uVar3 = 0xb;
-    *param_1 = 10;
-    uVar1 = 3;
-    param_1[3] = 0;
-    goto code_r0x82bbd3ac;
-  case 0x12:
-  case 0x22:
-  case 0x25:
-  case 0x33:
-  case 0x3a:
-  case 0x3b:
-  case 0x3c:
-  case 0x3d:
-    uVar2 = 0x20;
-    goto code_r0x82bbd2c8;
-  case 0x13:
-  case 0x14:
-  case 0x23:
-  case 0x26:
-  case 0x31:
-  case 0x34:
-  case 0x35:
-    uVar2 = 0x20;
-    goto code_r0x82bbd2f8;
-  case 0x16:
-  case 0x17:
-    uVar2 = 8;
-    param_1[1] = 0x18;
-    goto code_r0x82bbd2cc;
-  case 0x18:
-  case 0x1b:
-  case 0x1e:
-  case 0x29:
-  case 0x2e:
-  case 0x2f:
-    uVar2 = 0x10;
-    break;
-  case 0x19:
-  case 0x1c:
-  case 0x1f:
-  case 0x2a:
-  case 0x30:
-    uVar2 = 0x10;
-code_r0x82bbd2c8:
-    param_1[1] = uVar2;
-code_r0x82bbd2cc:
-    uVar3 = 0;
-    *param_1 = uVar2;
-    uVar1 = 2;
-    param_1[3] = 0;
-    goto code_r0x82bbd3b0;
-  case 0x1a:
-  case 0x1d:
-  case 0x20:
-    uVar2 = 0x10;
-code_r0x82bbd2f8:
-    *param_1 = uVar2;
-    param_1[1] = uVar2;
-    param_1[2] = uVar2;
-    param_1[3] = uVar2;
-    return 4;
-  case 0x39:
-    *param_1 = 0x20;
-    param_1[1] = 0x20;
-    param_1[2] = 0x20;
-    param_1[3] = 0;
-    return 3;
-  }
-  uVar3 = 0;
-  *param_1 = uVar2;
-  uVar1 = 1;
-code_r0x82bbd3a8:
-  param_1[3] = uVar3;
-code_r0x82bbd3ac:
-  param_1[1] = uVar3;
-code_r0x82bbd3b0:
-  param_1[2] = uVar3;
-  return uVar1;
+    switch (format) {
+    case 2:
+    case 8:
+    case 9:
+    case 43:
+        layout[0] = 8;
+        layout[3] = 0;
+        layout[1] = 0;
+        layout[2] = 0;
+        return 1;
+    case 3:
+        layout[0] = 5;
+        layout[3] = 1;
+        layout[1] = 5;
+        layout[2] = 5;
+        return 4;
+    case 4:
+        layout[0] = 5;
+        layout[1] = 6;
+        layout[3] = 0;
+        layout[2] = 5;
+        return 3;
+    case 5:
+        layout[0] = 5;
+        layout[1] = 5;
+        layout[2] = 6;
+        layout[3] = 0;
+        return 3;
+    case 10:
+        layout[1] = 8;
+        layout[0] = 8;
+        layout[3] = 0;
+        layout[2] = 0;
+        return 2;
+    case 15:
+        layout[0] = 4;
+        layout[3] = 4;
+        layout[1] = 4;
+        layout[2] = 4;
+        return 4;
+    case 24:
+    case 27:
+    case 30:
+    case 41:
+    case 46:
+    case 47:
+        layout[0] = 16;
+        layout[3] = 0;
+        layout[1] = 0;
+        layout[2] = 0;
+        return 1;
+    case 6:
+    case 11:
+    case 12:
+    case 14:
+    case 39:
+    case 40:
+    case 44:
+    case 45:
+    case 50:
+        layout[0] = 8;
+        layout[1] = 8;
+        layout[2] = 8;
+        layout[3] = 8;
+        return 4;
+    case 7:
+    case 54:
+        layout[0] = 10;
+        layout[3] = 2;
+        layout[1] = 10;
+        layout[2] = 10;
+        return 4;
+    case 16:
+    case 55:
+        layout[0] = 11;
+        layout[1] = 11;
+        layout[2] = 10;
+        layout[3] = 0;
+        return 3;
+    case 17:
+    case 56:
+        layout[0] = 10;
+        layout[3] = 0;
+        layout[1] = 11;
+        layout[2] = 11;
+        return 3;
+    case 25:
+    case 28:
+    case 31:
+    case 42:
+    case 48:
+        layout[1] = 16;
+        layout[0] = 16;
+        layout[3] = 0;
+        layout[2] = 0;
+        return 2;
+    case 0:
+    case 1:
+    case 33:
+    case 36:
+        layout[0] = 32;
+        layout[3] = 0;
+        layout[1] = 0;
+        layout[2] = 0;
+        return 1;
+    case 22:
+    case 23:
+        layout[2] = 0;
+        layout[0] = 8;
+        layout[1] = 24;
+        layout[3] = 0;
+        return 2;
+    case 26:
+    case 29:
+    case 32:
+        layout[0] = 16;
+        layout[1] = 16;
+        layout[2] = 16;
+        layout[3] = 16;
+        return 4;
+    case 18:
+    case 34:
+    case 37:
+    case 51:
+    case 58:
+    case 59:
+    case 60:
+    case 61:
+        layout[1] = 32;
+        layout[0] = 32;
+        layout[3] = 0;
+        layout[2] = 0;
+        return 2;
+    case 19:
+    case 20:
+    case 35:
+    case 38:
+    case 49:
+    case 52:
+    case 53:
+        layout[0] = 32;
+        layout[1] = 32;
+        layout[2] = 32;
+        layout[3] = 32;
+        return 4;
+    case 57:
+        layout[0] = 32;
+        layout[1] = 32;
+        layout[2] = 32;
+        layout[3] = 0;
+        return 3;
+    default:
+        layout[0] = 0;
+        layout[3] = 0;
+        layout[1] = 0;
+        layout[2] = 0;
+        return 0;
+    }
 }
-

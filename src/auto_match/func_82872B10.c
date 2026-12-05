@@ -1,23 +1,30 @@
-extern int fn_8259BDA8();
+extern void fn_8259BDA8(void *);
 
+typedef struct Node_82872B10 {
+    char pad[0xc];
+    unsigned id;
+} Node_82872B10;
 
-int * fn_82872B10(int *param_1,int param_2,int param_3,int *param_4)
+typedef struct {
+    Node_82872B10 *node;
+} It_82872B10;
 
+Node_82872B10 **fn_82872B10(Node_82872B10 **out, Node_82872B10 *first, Node_82872B10 *last, unsigned *id)
 {
-  int iVar1;
-  int aiStack_30;
-  
-  if (param_2 != param_3) {
-    iVar1 = *param_4;
-    aiStack_30 = param_2;
-    do {
-      param_2 = aiStack_30;
-      if (*(int *)(aiStack_30 + 0xc) == iVar1) break;
-      fn_8259BDA8(&aiStack_30);
-      param_2 = aiStack_30;
-    } while (aiStack_30 != param_3);
-  }
-  *param_1 = param_2;
-  return param_1;
+    It_82872B10 it;
+    Node_82872B10 *n;
+    unsigned v;
+    it.node = first;
+    n = it.node;
+    if (n != last) {
+        v = *id;
+        do {
+            if (n->id == v)
+                break;
+            fn_8259BDA8(&it);
+            n = it.node;
+        } while (n != last);
+    }
+    *out = n;
+    return out;
 }
-

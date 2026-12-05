@@ -1,47 +1,53 @@
-unsigned __int64 fn_8227EC78(int param_1)
+typedef struct Item_8227EC78 {
+    char pad0[0x18];
+    unsigned int priority; /* 0x18 */
+    char pad1C[0x6c - 0x1c];
+    unsigned int flagsPad : 30;
+    unsigned int disabled : 1; /* 0x6c, bit 1 */
+    unsigned int hidden : 1;   /* 0x6c, bit 0 */
+} Item_8227EC78;
 
+typedef struct Manager_8227EC78 {
+    char pad0[0xc];
+    Item_8227EC78 **begin; /* 0xc */
+    Item_8227EC78 **end;   /* 0x10 */
+    char pad14[0x2c - 0x14];
+    int current; /* 0x2c */
+} Manager_8227EC78;
+
+int fn_8227EC78(Manager_8227EC78 *manager)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  int *piVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x2c);
-  uVar4 = 0;
-  uVar3 = 0xffffffff;
-  if (uVar1 != 0xffffffff) {
-    uVar4 = *(int *)(*(int *)(uVar1 * 4 + *(int *)(param_1 + 0xc)) + 0x18) + 1;
-  }
-  piVar7 = *(int **)(param_1 + 0xc);
-  uVar5 = 0;
-  uVar8 = 0xffffffffffffffff;
-  if (piVar7 != *(int **)(param_1 + 0x10)) {
-    do {
-      uVar6 = (unsigned __int64)*(unsigned int *)(*piVar7 + 0x6c);
-      uVar9 = uVar8;
-      if ((((~uVar6 & 0xffffffff) >> 1 & 1) != 0) && ((~uVar6 & 1) != 0)) {
-        uVar2 = *(unsigned int *)(*piVar7 + 0x18);
-        uVar9 = uVar5;
-        if (uVar2 == uVar4) break;
-        uVar9 = uVar8;
-        if ((uVar2 < uVar3) && (uVar4 < uVar2)) {
-          uVar9 = uVar5;
-          uVar3 = uVar2;
-        }
-      }
-      piVar7 = piVar7 + 1;
-      uVar5 = uVar5 + 1;
-      uVar8 = uVar9;
-    } while (piVar7 != *(int **)(param_1 + 0x10));
-    if ((int)uVar9 != -1) {
-      return uVar9;
-    }
-  }
-  return (unsigned __int64)uVar1;
-}
+    int current;
+    unsigned int best;
+    unsigned int limit;
+    unsigned int result;
+    unsigned int index;
+    unsigned int priority;
+    Item_8227EC78 **it;
 
+    current = manager->current;
+    best = 0xffffffff;
+    limit = 0;
+    result = 0xffffffff;
+    if (current != -1) {
+        limit = manager->begin[current]->priority + 1;
+    }
+    index = 0;
+    for (it = manager->begin; it != manager->end; it++, index++) {
+        if ((unsigned char)!(*it)->disabled && (unsigned char)!(*it)->hidden) {
+            priority = (*it)->priority;
+            if (priority == limit) {
+                result = index;
+                break;
+            }
+            if (best > priority && priority > limit) {
+                best = priority;
+                result = index;
+            }
+        }
+    }
+    if (result != 0xffffffff) {
+        return result;
+    }
+    return current;
+}

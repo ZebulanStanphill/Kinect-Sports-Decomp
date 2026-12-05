@@ -1,31 +1,46 @@
-extern int fn_82FFF908();
-extern int fn_82FFF990();
+extern int fn_82FFF908(void *);
+extern int fn_82FFF990(void *);
 
+typedef struct Entry_82FAF788 {
+    int padding;
+    void *object;
+    int tail[3];
+} Entry_82FAF788;
 
-unsigned __int64 fn_82FAF788(int param_1)
+typedef struct List_82FAF788 {
+    Entry_82FAF788 *begin;
+    Entry_82FAF788 *end;
+} List_82FAF788;
 
+typedef struct ListOwner_82FAF788 {
+    int padding;
+    List_82FAF788 entries;
+} ListOwner_82FAF788;
+
+typedef struct Owner_82FAF788 {
+    char padding[0x9c];
+    ListOwner_82FAF788 *list;
+} Owner_82FAF788;
+
+int fn_82FAF788(Owner_82FAF788 *self)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  int iVar3;
-  
-  iVar2 = *(int *)(param_1 + 0x9c);
-  uVar1 = 1;
-  if (iVar2 != 0) {
-    iVar3 = *(int *)(iVar2 + 4);
-    if (iVar3 != *(int *)(iVar2 + 8)) {
-      do {
-        uVar1 = fn_82FFF908(*(unsigned int *)(iVar3 + 4));
-        if ((int)uVar1 != 1) {
-          for (iVar2 = *(int *)(iVar2 + 4); iVar2 != iVar3; iVar2 = iVar2 + 0x14) {
-            fn_82FFF990(*(unsigned int *)(iVar2 + 4));
-          }
-          return uVar1;
+    ListOwner_82FAF788 *list = self->list;
+    int result = 1;
+    if (list != 0) {
+        List_82FAF788 *entries = &list->entries;
+        Entry_82FAF788 *entry;
+        for (entry = entries->begin; entry != entries->end; ++entry) {
+            result = fn_82FFF908(entry->object);
+            if (result != 1) {
+                break;
+            }
         }
-        iVar3 = iVar3 + 0x14;
-      } while (iVar3 != *(int *)(iVar2 + 8));
+        if (result != 1) {
+            Entry_82FAF788 *prior;
+            for (prior = entries->begin; prior != entry; ++prior) {
+                fn_82FFF990(prior->object);
+            }
+        }
     }
-  }
-  return uVar1;
+    return result;
 }
-

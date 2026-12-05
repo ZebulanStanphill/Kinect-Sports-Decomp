@@ -5387,7 +5387,7 @@ auto_match/func_82254A78.c:
 	.pdata      start:0x821DF2B0 end:0x821DF2B8
 	.text       start:0x82254A78 end:0x82254C04
 
-auto_match/func_82254C08.c:
+auto_match/func_82254C08.cpp:
 	.pdata      start:0x821DF2B8 end:0x821DF2C0
 	.text       start:0x82254C08 end:0x82254E3C
 
@@ -8979,7 +8979,7 @@ auto_match/func_82294B38.c:
 auto_match/func_82294BD8.cpp:
 	.text       start:0x82294BD8 end:0x82294C78
 
-auto_match/func_82294C78.c:
+auto_match/func_82294C78.cpp:
 	.text       start:0x82294C78 end:0x82294EAC
 
 auto_match/func_82294EB0.cpp:
@@ -29831,7 +29831,7 @@ auto_match/func_824507E0.c:
 	.pdata      start:0x821E9B68 end:0x821E9B70
 	.text       start:0x824507E0 end:0x824508A4
 
-auto_match/func_824508A8.c:
+auto_match/func_824508A8.cpp:
 	.pdata      start:0x821E9B70 end:0x821E9B78
 	.text       start:0x824508A8 end:0x82450ADC
 
@@ -33614,7 +33614,7 @@ auto_match/func_824974E8.cpp:
 	.pdata      start:0x821EB530 end:0x821EB538
 	.text       start:0x824974E8 end:0x824977B4
 
-auto_match/func_824977B8.c:
+auto_match/func_824977B8.cpp:
 	.pdata      start:0x821EB538 end:0x821EB540
 	.text       start:0x824977B8 end:0x824978B4
 
@@ -67677,7 +67677,7 @@ auto_match/func_82714C08.c:
 	.pdata      start:0x821F9970 end:0x821F9978
 	.text       start:0x82714C08 end:0x82714C54
 
-auto_match/func_82714C58.c:
+auto_match/func_82714C58.cpp:
 	.pdata      start:0x821F9978 end:0x821F9980
 	.text       start:0x82714C58 end:0x82714CD8
 
@@ -68652,7 +68652,7 @@ auto_match/func_82721C18.cpp:
 auto_match/func_82721C20.c:
 	.text       start:0x82721C20 end:0x82721C28
 
-auto_match/func_82721C28.c:
+auto_match/func_82721C28.cpp:
 	.pdata      start:0x821FA038 end:0x821FA040
 	.text       start:0x82721C28 end:0x82721CAC
 
@@ -137442,7 +137442,7 @@ auto_match/func_82CE3730.cpp:
 auto_match/func_82CE37E0.c:
 	.text       start:0x82CE37E0 end:0x82CE3814
 
-auto_match/func_82CE3818.c:
+auto_match/func_82CE3818.cpp:
 	.pdata      start:0x822155B8 end:0x822155C0
 	.text       start:0x82CE3818 end:0x82CE3870
 
@@ -139536,7 +139536,7 @@ auto_match/func_82CF7878.c:
 auto_match/func_82CF7AE8.c:
 	.text       start:0x82CF7AE8 end:0x82CF7AF0
 
-auto_match/func_82CF7AF0.c:
+auto_match/func_82CF7AF0.cpp:
 	.pdata      start:0x82215ED0 end:0x82215ED8
 	.text       start:0x82CF7AF0 end:0x82CF7BC8
 
@@ -139813,7 +139813,7 @@ auto_match/func_82CFA770.cpp:
 	.pdata      start:0x82216050 end:0x82216058
 	.text       start:0x82CFA770 end:0x82CFA7F0
 
-auto_match/func_82CFA7F0.c:
+auto_match/func_82CFA7F0.cpp:
 	.pdata      start:0x82216058 end:0x82216060
 	.text       start:0x82CFA7F0 end:0x82CFA85C
 
@@ -141176,7 +141176,7 @@ auto_match/func_82D052F0.cpp:
 	.pdata      start:0x822166A8 end:0x822166B0
 	.text       start:0x82D052F0 end:0x82D05388
 
-auto_match/func_82D05388.c:
+auto_match/func_82D05388.cpp:
 	.pdata      start:0x822166B0 end:0x822166B8
 	.text       start:0x82D05388 end:0x82D05468
 
@@ -181003,7 +181003,7 @@ auto_match/func_82FF5F30.c:
 	.pdata      start:0x82224840 end:0x82224848
 	.text       start:0x82FF5F30 end:0x82FF5F98
 
-auto_match/func_82FF5F98.c:
+auto_match/func_82FF5F98.cpp:
 	.pdata      start:0x82224848 end:0x82224850
 	.text       start:0x82FF5F98 end:0x82FF6060
 
@@ -182454,7 +182454,7 @@ auto_match/func_830085B8.c:
 auto_match/func_830085E0.c:
 	.text       start:0x830085E0 end:0x83008600
 
-auto_match/func_83008600.c:
+auto_match/func_83008600.cpp:
 	.text       start:0x83008600 end:0x83008654
 
 auto_match/func_83008658.c:
@@ -184051,7 +184051,7 @@ auto_match/func_8301A490.c:
 	.pdata      start:0x82225B08 end:0x82225B10
 	.text       start:0x8301A490 end:0x8301A4F8
 
-auto_match/func_8301A4F8.c:
+auto_match/func_8301A4F8.cpp:
 	.pdata      start:0x82225B10 end:0x82225B18
 	.text       start:0x8301A4F8 end:0x8301A5CC
 
@@ -186797,7 +186797,7 @@ auto_match/func_83037D58.c:
 	.pdata      start:0x822269C8 end:0x822269D0
 	.text       start:0x83037D58 end:0x83037EB4
 
-auto_match/func_83037EB8.c:
+auto_match/func_83037EB8.cpp:
 	.pdata      start:0x822269D0 end:0x822269D8
 	.text       start:0x83037EB8 end:0x83037F70
 

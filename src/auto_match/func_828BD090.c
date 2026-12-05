@@ -1,27 +1,35 @@
-extern int fn_828E9D90();
-extern int fn_828E9DA8();
-extern int fn_828E9FF8();
+extern int fn_828E9D90(void *);
+extern int fn_828E9DA8(void *);
+extern unsigned int fn_828E9FF8(void *, int);
 
+typedef struct Output_828BD090 {
+    int padding;
+    int kind;
+    float value;
+} Output_828BD090;
 
-void fn_828BD090(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,int param_4)
+typedef union NumberBits_828BD090 {
+    unsigned int bits;
+    float value;
+} NumberBits_828BD090;
 
+void fn_828BD090(void *self, void *context, void *stream, Output_828BD090 *out)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  
-  iVar1 = fn_828E9DA8(param_3);
-  iVar2 = fn_828E9D90(param_3);
-  if (iVar1 - iVar2 < 0x20) {
-    uVar3 = 0;
-  }
-  else {
-    uVar3 = fn_828E9FF8(param_3,0x20);
-  }
-  if (param_4 != 0) {
-    *(unsigned int *)(param_4 + 4) = 5;
-    *(unsigned int *)(param_4 + 8) = uVar3;
-  }
-  return;
+    unsigned int bits;
+    int end = fn_828E9DA8(stream);
+    int position = fn_828E9D90(stream);
+    if (end - position >= 32) {
+        bits = fn_828E9FF8(stream, 32);
+    } else {
+        bits = 0;
+    }
+    if (out != 0) {
+        NumberBits_828BD090 decoded;
+        decoded.bits = bits;
+        {
+            int *pKind = &out->kind;
+            *pKind = 5;
+        }
+        out->value = decoded.value;
+    }
 }
-

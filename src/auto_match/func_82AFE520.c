@@ -1,109 +1,186 @@
-extern int fn_82AD1B28();
-extern int fn_82AD6090();
-extern int fn_82ADD120();
-extern int fn_82AFA378();
-extern int fn_82B0FC78();
-extern int fn_82B8AC10();
+struct Container_82AFE520;
 
+typedef union EntryFlags_82AFE520 {
+    unsigned int word;
 
-void fn_82AFE520(int param_1,unsigned int *param_2,unsigned int *param_3,unsigned int param_4,char param_5,char param_6)
+    struct {
+        unsigned int reserved : 1;
+        unsigned int pinned : 1;
+        unsigned int unused : 30;
+    } bits;
+} EntryFlags_82AFE520;
 
+typedef struct Entry_82AFE520 {
+    EntryFlags_82AFE520 flags;
+    struct Entry_82AFE520 *nextPrimary;
+    struct Entry_82AFE520 *nextSecondary;
+    struct Container_82AFE520 *secondaryOwner;
+    struct Container_82AFE520 *primaryOwner;
+} Entry_82AFE520;
+
+typedef union ContainerFlags_82AFE520 {
+    unsigned int word;
+
+    struct {
+        unsigned int reserved : 7;
+        unsigned int dirty : 1;
+        unsigned int indexed : 1;
+        unsigned int unused : 23;
+    } bits;
+} ContainerFlags_82AFE520;
+
+typedef union Range_82AFE520 {
+    unsigned int word;
+
+    struct {
+        unsigned short flagsAndCount;
+        unsigned short start;
+    } halves;
+} Range_82AFE520;
+
+typedef struct Container_82AFE520 {
+    Entry_82AFE520 *primary;
+    Entry_82AFE520 *secondary;
+    ContainerFlags_82AFE520 flags;
+    unsigned int reserved;
+    Range_82AFE520 range;
+} Container_82AFE520;
+
+typedef struct Chunk_82AFE520 {
+    unsigned int reserved[2];
+    unsigned int count;
+    unsigned int capacity;
+    Container_82AFE520 *items[];
+} Chunk_82AFE520;
+
+typedef struct Pool_82AFE520 {
+    unsigned int taggedChunk;
+    unsigned int flags;
+} Pool_82AFE520;
+
+typedef struct Context_82AFE520 {
+    char padding[0x28c];
+    int format;
+    char padding290[4];
+    Pool_82AFE520 *pool;
+    char padding298[0x2c4 - 0x298];
+    Container_82AFE520 **table;
+} Context_82AFE520;
+
+extern void fn_82AD1B28(Container_82AFE520 *);
+extern Chunk_82AFE520 *fn_82AD6090(Pool_82AFE520 *, int);
+extern unsigned short fn_82ADD120(Container_82AFE520 *);
+extern void fn_82AFA378(Context_82AFE520 *, Container_82AFE520 *);
+extern void fn_82B0FC78(Context_82AFE520 *, Container_82AFE520 *);
+extern void fn_82B8AC10(Context_82AFE520 *, Container_82AFE520 *, int, int);
+
+static int HasEntry(Entry_82AFE520 **entry, Entry_82AFE520 **link)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned short uVar4;
-  int iVar3;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  unsigned int *puVar7;
-  unsigned int uVar8;
-  
-  puVar5 = param_2;
-  while (puVar1 = (unsigned int *)*puVar5, puVar1 != (unsigned int *)0x0) {
-    uVar8 = *puVar1;
-    if (((uVar8 & 0xe000000) == 0) &&
-       (((param_5 != '\0' || ((uVar8 >> 0x1e & 1) == 0)) || ((uVar8 & 0x1ffe000) != 0)))) {
-      puVar6 = (unsigned int *)puVar1[4];
-      for (puVar7 = (unsigned int *)*puVar6; puVar7 != puVar1; puVar7 = (unsigned int *)puVar7[1]) {
-        puVar6 = puVar7 + 1;
-      }
-      *puVar6 = puVar1[1];
-      puVar1[1] = *param_3;
-      *param_3 = (unsigned int)puVar1;
-      puVar1[4] = (unsigned int)param_3;
+    *entry = *link;
+    if (*entry != 0) {
+        return 1;
     }
-    if ((unsigned int *)*puVar5 == puVar1) {
-      puVar5 = puVar1 + 1;
-    }
-  }
-  puVar5 = param_2 + 1;
-  while (puVar1 = (unsigned int *)*puVar5, puVar1 != (unsigned int *)0x0) {
-    if (puVar1[4] != 0) {
-      uVar8 = *puVar1;
-      if ((uVar8 & 0xe000000) != 0) {
-        *puVar1 = ((((param_4 >> (uVar8 >> 10 & 6) & 3) << 2 | param_4 >> (uVar8 >> 8 & 6) & 3) << 2
-                   | param_4 >> (uVar8 >> 6 & 6) & 3) << 2 | param_4 >> (uVar8 >> 4 & 6) & 3) << 5 |
-                  uVar8 & 0xffffe01f;
-        fn_82AFA378(param_1);
-      }
-      puVar7 = (unsigned int *)(puVar1[3] + 4);
-      for (puVar6 = (unsigned int *)*puVar7; puVar6 != puVar1; puVar6 = (unsigned int *)puVar6[2]) {
-        puVar7 = puVar6 + 2;
-      }
-      *puVar7 = puVar1[2];
-      puVar1[2] = param_3[1];
-      param_3[1] = (unsigned int)puVar1;
-      puVar1[3] = (unsigned int)param_3;
-    }
-    if ((unsigned int *)*puVar5 == puVar1) {
-      puVar5 = puVar1 + 2;
-    }
-  }
-  if (param_6 != '\0') {
-    if ((param_3[2] & 0x3f80) == 0x3700) {
-      fn_82B0FC78(param_1,param_3);
-    }
-    else {
-      fn_82AD1B28(param_3);
-    }
-    param_3[2] = param_3[2] | 0x1000000;
-  }
-  if (((param_3[2] >> 0x17 & 1) != 0) || ((param_2[2] >> 0x17 & 1) == 0)) goto LAB_82afe7b4;
-  param_3[2] = param_3[2] | 0x800000;
-  if ((param_2[4] & 0x70000) != 0) {
-    *(short *)((int)param_3 + 0x12) = (short)param_2[4];
-    param_3[4] = param_2[4] & 0x70000 | param_3[4] & 0xfff8ffff;
-    uVar8 = (unsigned int)*(unsigned short *)((int)param_2 + 0x12);
-    if (uVar8 < (param_2[4] >> 0x10 & 7) + (param_2[4] & 0xffff)) {
-      iVar3 = uVar8 << 2;
-      do {
-        if (*(unsigned int **)(iVar3 + *(int *)(param_1 + 0x2c4)) == param_2) {
-          *(unsigned int **)(iVar3 + *(int *)(param_1 + 0x2c4)) = param_3;
-        }
-        uVar8 = uVar8 + 1;
-        iVar3 = iVar3 + 4;
-      } while (uVar8 < (param_2[4] >> 0x10 & 7) + (param_2[4] & 0xffff));
-    }
-    goto LAB_82afe7b4;
-  }
-  uVar4 = fn_82ADD120(param_2);
-  *(unsigned short *)((int)param_3 + 0x12) = uVar4;
-  puVar5 = *(unsigned int **)(param_1 + 0x294);
-  if ((puVar5[1] & 1) == 0) {
-    uVar8 = *puVar5 & 0xfffffffe;
-    iVar3 = uVar8 - 4;
-    if ((iVar3 == 0) || (*(unsigned int *)(uVar8 + 8) < *(int *)(uVar8 + 4) + 1U)) goto LAB_82afe790;
-  }
-  else {
-LAB_82afe790:
-    iVar3 = fn_82AD6090(puVar5,1);
-  }
-  iVar2 = *(int *)(iVar3 + 8);
-  *(int *)(iVar3 + 8) = iVar2 + 1;
-  *(unsigned int **)((iVar2 + 4) * 4 + iVar3) = param_3;
-LAB_82afe7b4:
-  fn_82AFA378(param_1,param_3);
-  fn_82B8AC10(param_1,param_2,*(unsigned int *)(param_1 + 0x28c),1);
-  return;
+    return 0;
 }
 
+void fn_82AFE520(Context_82AFE520 *context, Container_82AFE520 *source, Container_82AFE520 *destination,
+                 unsigned int mapping, unsigned char includePinned, unsigned char refresh)
+{
+    Entry_82AFE520 **link = &source->primary;
+    Entry_82AFE520 *entry;
+
+    while (HasEntry(&entry, link)) {
+        unsigned int flags = entry->flags.word;
+        if ((flags & 0xe000000) == 0 &&
+            (includePinned != 0 || (unsigned char)entry->flags.bits.pinned == 0 ||
+             (flags & 0x1ffe000) != 0)) {
+            Entry_82AFE520 **previous = &entry->primaryOwner->primary;
+            Entry_82AFE520 *current;
+            for (current = *previous; current != entry; current = *previous) {
+                previous = &current->nextPrimary;
+            }
+            *previous = entry->nextPrimary;
+            entry->nextPrimary = destination->primary;
+            destination->primary = entry;
+            entry->primaryOwner = destination;
+        }
+        if (*link == entry) {
+            link = &entry->nextPrimary;
+        }
+    }
+
+    link = &source->secondary;
+    while (HasEntry(&entry, link)) {
+        Container_82AFE520 *owner = entry->primaryOwner;
+        if (owner != 0) {
+            unsigned int flags = entry->flags.word;
+            Entry_82AFE520 **previous;
+            Entry_82AFE520 *current;
+            if ((flags & 0xe000000) != 0) {
+                entry->flags.word =
+                    ((((mapping >> (flags >> 10 & 6) & 3) << 2 | mapping >> (flags >> 8 & 6) & 3) << 2 |
+                      mapping >> (flags >> 6 & 6) & 3)
+                         << 2 |
+                     mapping >> (flags >> 4 & 6) & 3)
+                        << 5 |
+                    (flags & 0xffffe01f);
+                fn_82AFA378(context, owner);
+            }
+            previous = &entry->secondaryOwner->secondary;
+            for (current = *previous; current != entry; current = *previous) {
+                previous = &current->nextSecondary;
+            }
+            *previous = entry->nextSecondary;
+            entry->nextSecondary = destination->secondary;
+            destination->secondary = entry;
+            entry->secondaryOwner = destination;
+        }
+        if (*link == entry) {
+            link = &entry->nextSecondary;
+        }
+    }
+
+    if (refresh != 0) {
+        if ((destination->flags.word & 0x3f80) == 0x3700) {
+            fn_82B0FC78(context, destination);
+        } else {
+            fn_82AD1B28(destination);
+        }
+        destination->flags.bits.dirty = 1;
+    }
+    if ((unsigned char)destination->flags.bits.indexed == 0 &&
+        (unsigned char)source->flags.bits.indexed != 0) {
+        destination->flags.bits.indexed = 1;
+        if ((source->range.halves.flagsAndCount & 7) != 0) {
+            unsigned int index;
+            destination->range.halves.start = (unsigned short)source->range.word;
+            destination->range.word =
+                (source->range.word & 0x70000) | (destination->range.word & 0xfff8ffff);
+            for (index = source->range.halves.start;
+                 index < (source->range.word >> 16 & 7) + (source->range.word & 0xffff); ++index) {
+                if (context->table[index] == source) {
+                    context->table[index] = destination;
+                }
+            }
+        } else {
+            Pool_82AFE520 *pool;
+            Chunk_82AFE520 *chunk;
+            destination->range.halves.start = fn_82ADD120(source);
+            pool = context->pool;
+            if ((pool->flags & 1) == 0) {
+                chunk = (Chunk_82AFE520 *)((pool->taggedChunk & ~1u) - 4);
+                if (chunk != 0 && chunk->count + 1 <= chunk->capacity) {
+                    goto append;
+                }
+            }
+            chunk = fn_82AD6090(pool, 1);
+        append:
+            {
+                Container_82AFE520 **slot = &chunk->items[chunk->count++];
+                *slot = destination;
+            }
+        }
+    }
+    fn_82AFA378(context, destination);
+    fn_82B8AC10(context, source, context->format, 1);
+}
