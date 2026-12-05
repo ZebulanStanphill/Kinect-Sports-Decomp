@@ -1,27 +1,32 @@
-extern int fn_82F65E18();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005344;
-extern unsigned int lbl_8201DD74;
-extern unsigned int lbl_821AAD20;
+/* hkQuaternion::getAngle: twice the arc cosine of |w|, with Havok's clamped acos
+   (0 or pi outside [-1, 1]); fn_82F65E18 is the double acos. */
+extern double fabs(double x);
+extern double fn_82F65E18(double x);
 
+typedef struct Quat_82CE5620 {
+    float x, y, z, w;
+} Quat_82CE5620;
 
-double fn_82CE5620(int param_1)
-
+static __forceinline float SafeAcos(float r)
 {
-  double dVar1;
-  double dVar2;
-  
-  dVar1 = ABS((double)*(float *)(param_1 + 0xc));
-  if (ABS(dVar1) < (double)lbl_82002AE0) {
-    dVar1 = (double)fn_82F65E18(dVar1);
-    dVar2 = (double)(float)dVar1;
-  }
-  else {
-    dVar2 = (double)lbl_821AAD20;
-    if (dVar1 <= dVar2) {
-      dVar2 = (double)lbl_8201DD74;
+    float res;
+    if (fabs(r) >= 1.0f) {
+        res = 0.0f;
+        if (r <= 0.0f)
+            res = 3.14159265358979f;
+    } else {
+        return (float)fn_82F65E18(r);
     }
-  }
-  return (double)(float)(dVar2 * (double)lbl_82005344);
+    return res;
 }
 
+static __forceinline float Fabs(float r)
+{
+    return (float)fabs(r);
+}
+
+float fn_82CE5620(const Quat_82CE5620 *q)
+{
+    float w = Fabs(q->w);
+    return SafeAcos(w) * 2.0f;
+}

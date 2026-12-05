@@ -1,35 +1,49 @@
-extern int fn_82230218();
-extern int fn_828B6158();
-extern int fn_828BDDA0();
-extern unsigned int lbl_82025D50;
-extern unsigned int lbl_82025D58;
+extern void fn_82230218(void *s, int text, int pos, int count);
+extern void fn_828B6158(void *sub, unsigned int id, int value);
+extern void fn_828BDDA0(void *o);
+extern char lbl_82025D50[];
+extern char lbl_82025D58[];
 
+typedef struct Str_828DC618 {
+    char buf[16];
+    int size;
+    int cap;
+} Str_828DC618;
 
-unsigned int *
-fn_828DC618(unsigned int *param_1,unsigned __int64 param_2,unsigned int param_3,unsigned int param_4,
-             unsigned int param_5,unsigned int param_6,unsigned int param_7,unsigned int param_8)
+typedef struct Obj_828DC618 {
+    void *vt;
+    char pad4[0x50 - 4];
+    void *vt50;
+    char pad54[0x80 - 0x54];
+    int f80, f84, f88, f8c, f90, f94;
+    __int64 f98;
+    int fa0;
+    Str_828DC618 str;
+    char padbc[4];
+    char sub[4]; /* 0xc0 */
+} Obj_828DC618;
 
+Obj_828DC618 *fn_828DC618(Obj_828DC618 *o, __int64 a, int b, int c, int d, int e, int f, unsigned int g,
+                          int h, int text, int value)
 {
-  unsigned int in_stack_00000054;
-  unsigned int in_stack_0000005c;
-  unsigned int in_stack_00000064;
-  
-  fn_828BDDA0();
-  param_1[0x20] = param_5;
-  param_1[0x21] = param_6;
-  param_1[0x22] = param_7;
-  param_1[0x23] = param_8;
-  param_1[0x14] = &lbl_82025D50;
-  *param_1 = &lbl_82025D58;
-  param_1[0x24] = in_stack_00000054;
-  param_1[0x25] = param_3;
-  *(unsigned __int64 *)(param_1 + 0x26) = param_2;
-  param_1[0x28] = param_4;
-  param_1[0x2e] = 0xf;
-  param_1[0x2d] = 0;
-  *(unsigned char *)(param_1 + 0x29) = 0;
-  fn_82230218(param_1 + 0x29,in_stack_0000005c,0,0xffffffffffffffff);
-  fn_828B6158(param_1 + 0x30,param_8 & 0xffff,in_stack_00000064);
-  return param_1;
-}
+    Str_828DC618 *s;
 
+    fn_828BDDA0(o);
+    o->f80 = d;
+    o->f84 = e;
+    o->f88 = f;
+    o->f8c = g;
+    o->vt = lbl_82025D58;
+    o->vt50 = lbl_82025D50;
+    o->f90 = h;
+    o->f94 = b;
+    o->f98 = a;
+    o->fa0 = c;
+    s = &o->str;
+    s->cap = 0xf;
+    s->size = 0;
+    s->buf[0] = 0;
+    fn_82230218(s, text, 0, -1);
+    fn_828B6158(o->sub, g & 0xFFFF, value);
+    return o;
+}

@@ -1,45 +1,61 @@
-extern int fn_82520D38();
-extern int fn_8265C9E0();
-extern unsigned int lbl_821C0AEC;
+/* v77 is the game's reserved zero vector, read with __VMXGetReg (/QVMXReserve). */
 
+#include "xdk/vectorintrinsics.h"
 
-unsigned int * fn_824C93D8(int param_1)
+typedef struct {
+    int a[3];
+    int pad0c;
+    int b[3];
+    int pad1c;
+    __vector4 v20;
+    __vector4 v30;
+    int x40;
+    int x44;
+} Sub_824C93D8;
 
+typedef struct {
+    void *vt;
+    char pad04[0x2c];
+    Sub_824C93D8 sub; /* 0x30 */
+    int x80;
+} Obj_824C93D8;
+
+typedef struct {
+    char pad[0x48];
+    int x48;
+} Src_824C93D8;
+
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_82520D38(void *p, Src_824C93D8 *src);
+extern char lbl_821C0AEC[];
+
+static __forceinline void Zero3_824C93D8(int *v)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  
-  puVar2 = (unsigned int *)fn_8265C9E0(0x90);
-  if (puVar2 == (unsigned int *)0x0) {
-    puVar2 = (unsigned int *)0x0;
-  }
-  else {
-    fn_82520D38(puVar2,param_1);
-    *puVar2 = &lbl_821C0AEC;
-    puVar2[0xc] = 0;
-    puVar2[0xd] = 0;
-    puVar2[0xe] = 0;
-    puVar2[0x10] = 0;
-    puVar2[0x11] = 0;
-    puVar2[0x12] = 0;
-    puVar1 = (unsigned int *)((unsigned int)(puVar2 + 0x14) & 0xfffffff0);
-    *puVar1 = in_register_000104d0;
-    puVar1[1] = in_register_000104d4;
-    puVar1[2] = in_register_000104d8;
-    puVar1[3] = in_vr77;
-    puVar2[0x1c] = 0;
-    puVar1 = (unsigned int *)((unsigned int)(puVar2 + 0x18) & 0xfffffff0);
-    *puVar1 = in_register_000104d0;
-    puVar1[1] = in_register_000104d4;
-    puVar1[2] = in_register_000104d8;
-    puVar1[3] = in_vr77;
-    puVar2[0x1d] = 0;
-    puVar2[0x20] = *(unsigned int *)(param_1 + 0x48);
-  }
-  return puVar2;
+    v[0] = 0;
+    v[1] = 0;
+    v[2] = 0;
 }
 
+Obj_824C93D8 *fn_824C93D8(Src_824C93D8 *src)
+{
+    Obj_824C93D8 *p = fn_8265C9E0(0x90);
+    if (p != 0) {
+        fn_82520D38(p, src);
+        p->vt = lbl_821C0AEC;
+        {
+            Sub_824C93D8 *s = &p->sub;
+            Zero3_824C93D8(s->a);
+            Zero3_824C93D8(s->b);
+            {
+                __vector4 zero = __VMXGetReg(77);
+                s->v20 = zero;
+            }
+            s->x40 = 0;
+            s->v30 = __VMXGetReg(77);
+            s->x44 = 0;
+        }
+        p->x80 = src->x48;
+        return p;
+    }
+    return 0;
+}

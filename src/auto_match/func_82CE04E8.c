@@ -1,34 +1,37 @@
-extern int fn_82CE0298();
-extern int iRam8323a8e0;
-extern int iRam8323a8e4;
+typedef struct Lock_82CE04E8 {
+    int reserved00;     /* 0x00 */
+    char section[0x1c]; /* 0x04 */
+    int reserved20[2];  /* 0x20 */
+} Lock_82CE04E8;
 
+extern Lock_82CE04E8 lbl_83177900;
+extern int lbl_8323A8E0;
+extern int lbl_8323A8E4;
+extern unsigned int XamGetSystemVersion(void);
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern unsigned int fn_82CE0298(unsigned int a, unsigned int b, unsigned int c);
 
-unsigned __int64 fn_82CE04E8(void)
-
+unsigned int fn_82CE04E8(void)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  
-  uVar1 = XamGetSystemVersion();
-  if ((uVar1 & 0xffff00) < 0x8a100) {
-    RtlEnterCriticalSection(0xffffffff83177904);
-    if (iRam8323a8e0 == 0) {
-      uVar2 = 0x65b;
-    }
-    else {
-      uVar2 = 0;
-      if (iRam8323a8e4 != 1) {
-        uVar2 = 4;
-      }
-      uVar2 = fn_82CE0298(2,uVar2,0);
-      iRam8323a8e4 = 0;
-      iRam8323a8e0 = 0;
-    }
-    RtlLeaveCriticalSection(0xffffffff83177904);
-  }
-  else {
-    uVar2 = fn_82CE0298(2,4,0);
-  }
-  return uVar2;
-}
+    unsigned int result;
 
+    if ((XamGetSystemVersion() & 0xffff00) < 0x8a100) {
+        RtlEnterCriticalSection(lbl_83177900.section);
+        if (lbl_8323A8E0 == 0) {
+            result = 0x65b;
+        } else {
+            if (lbl_8323A8E4 == 1) {
+                result = fn_82CE0298(2, 0, 0);
+            } else {
+                result = fn_82CE0298(2, 4, 0);
+            }
+            lbl_8323A8E4 = 0;
+            lbl_8323A8E0 = 0;
+        }
+        RtlLeaveCriticalSection(lbl_83177900.section);
+    } else {
+        result = fn_82CE0298(2, 4, 0);
+    }
+    return result;
+}

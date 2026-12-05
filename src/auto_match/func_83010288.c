@@ -1,81 +1,102 @@
-#define true 1
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_d0;
-extern unsigned int *auStack_d8;
-extern int fn_82FF5198();
-extern int fn_83013400();
-extern int fn_83032FE8();
+typedef struct Node_83010288 Node_83010288;
+typedef struct Obj_83010288 Obj_83010288;
+
+typedef struct Vtbl_83010288 {
+    void *slots[10];
+    void (*f28)(Obj_83010288 *self, int *buf);
+} Vtbl_83010288;
+
+struct Obj_83010288 {
+    Vtbl_83010288 *vt;
+    int pad04[4];
+    unsigned int flags; /* 0x14 */
+};
+
+typedef struct Data_83010288 {
+    int pad00[2];
+    Obj_83010288 *obj; /* 0x08 */
+    int pad0c[7];
+    unsigned int id; /* 0x28 */
+} Data_83010288;
+
+struct Node_83010288 {
+    Node_83010288 *next;
+    int pad04;
+    Data_83010288 *data;
+};
+
+typedef struct List_83010288 {
+    Node_83010288 *head;
+} List_83010288;
+
+typedef struct Iter_83010288 {
+    Node_83010288 *cur;
+    Node_83010288 *prev;
+} Iter_83010288;
+
+typedef struct Self_83010288 {
+    char pad00[0x50];
+    List_83010288 a; /* 0x50 */
+    char pad54[0x1c];
+    List_83010288 b; /* 0x70 */
+} Self_83010288;
+
 extern unsigned int lbl_83264304;
-extern unsigned int uStack_e0;
+extern void fn_82FF5198(unsigned int a, unsigned int id);
+extern void fn_83032FE8(Obj_83010288 *obj);
+extern Iter_83010288 *fn_83013400(Iter_83010288 *out, Self_83010288 *self, Data_83010288 *d,
+                                  List_83010288 *list, Iter_83010288 it);
 
-
-void fn_83010288(int param_1,int param_2)
-
+void fn_83010288(Self_83010288 *self, unsigned int id)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  __int64 *plVar4;
-  unsigned __int64 uStack_e0;
-  unsigned char auStack_d8 [8];
-  unsigned int auStack_d0 [20];
-  unsigned int auStack_80 [32];
-  
-  uStack_e0 = ZEXT48(*(unsigned int **)(param_1 + 0x50)) << 0x20;
-  puVar3 = *(unsigned int **)(param_1 + 0x50);
-  while (puVar3 != (unsigned int *)0x0) {
-    uVar1 = puVar3[2];
-    if (*(int *)(uVar1 + 0x28) == param_2) {
-      auStack_d0[0] = 0;
-      uVar2 = *(unsigned int *)(*(int *)(uVar1 + 8) + 0x14) >> 8;
-      if (uVar2 == 0x4011) {
-LAB_830102f0:
-        (**(int (***)())(**(int **)(uVar1 + 8) + 0x28))(*(int **)(uVar1 + 8),auStack_d0);
-      }
-      else if (uVar2 == 0x5011) {
-        fn_83032FE8();
-        goto LAB_830102f0;
-      }
-      fn_82FF5198(lbl_83264304,*(unsigned int *)(uVar1 + 0x28));
-      plVar4 = (__int64 *)fn_83013400(auStack_d8,param_1,uVar1,param_1 + 0x50,uStack_e0);
-      uStack_e0 = ((((unsigned __int64)(uStack_e0)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((unsigned int *)((unsigned __int64)*plVar4 >> 0x20))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-      puVar3 = (((unsigned __int64)(uStack_e0) >> 0) & 0xFFFFFFFF);
-      uStack_e0 = *plVar4;
-    }
-    else {
-      uStack_e0 = CONCAT44((unsigned int *)*puVar3,puVar3);
-      puVar3 = (unsigned int *)*puVar3;
-    }
-  }
-  uStack_e0 = ZEXT48(*(unsigned int **)(param_1 + 0x70)) << 0x20;
-  puVar3 = *(unsigned int **)(param_1 + 0x70);
-  do {
-    while( true ) {
-      if (puVar3 == (unsigned int *)0x0) {
-        return;
-      }
-      uVar1 = puVar3[2];
-      if (*(int *)(uVar1 + 0x28) == param_2) break;
-      uStack_e0 = CONCAT44((unsigned int *)*puVar3,puVar3);
-      puVar3 = (unsigned int *)*puVar3;
-    }
-    auStack_80[0] = 0;
-    uVar2 = *(unsigned int *)(*(int *)(uVar1 + 8) + 0x14) >> 8;
-    if (uVar2 == 0x4011) {
-LAB_8301039c:
-      (**(int (***)())(**(int **)(uVar1 + 8) + 0x28))(*(int **)(uVar1 + 8),auStack_80);
-    }
-    else if (uVar2 == 0x5011) {
-      fn_83032FE8();
-      goto LAB_8301039c;
-    }
-    fn_82FF5198(lbl_83264304,*(unsigned int *)(uVar1 + 0x28));
-    plVar4 = (__int64 *)fn_83013400(auStack_d8,param_1,uVar1,param_1 + 0x70,uStack_e0);
-    uStack_e0 = ((((unsigned __int64)(uStack_e0)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((unsigned int *)((unsigned __int64)*plVar4 >> 0x20))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-    puVar3 = (((unsigned __int64)(uStack_e0) >> 0) & 0xFFFFFFFF);
-    uStack_e0 = *plVar4;
-  } while( true );
-}
+    Iter_83010288 it;
+    Iter_83010288 tmp;
+    Data_83010288 *d;
+    int t;
+    int buf[18];
+    int buf2[18];
 
+    it.prev = 0;
+    it.cur = self->a.head;
+    while (it.cur != 0) {
+        d = it.cur->data;
+        if (d->id == id) {
+            buf[0] = 0;
+            t = d->obj->flags >> 8;
+            switch (t) {
+            case 0x5011:
+                fn_83032FE8(d->obj);
+            case 0x4011:
+                d->obj->vt->f28(d->obj, buf);
+                break;
+            }
+            fn_82FF5198(lbl_83264304, d->id);
+            it = *fn_83013400(&tmp, self, d, &self->a, it);
+        } else {
+            it.prev = it.cur;
+            it.cur = it.cur->next;
+        }
+    }
+
+    it.prev = 0;
+    it.cur = self->b.head;
+    while (it.cur != 0) {
+        d = it.cur->data;
+        if (d->id == id) {
+            buf2[0] = 0;
+            t = d->obj->flags >> 8;
+            switch (t) {
+            case 0x5011:
+                fn_83032FE8(d->obj);
+            case 0x4011:
+                d->obj->vt->f28(d->obj, buf2);
+                break;
+            }
+            fn_82FF5198(lbl_83264304, d->id);
+            it = *fn_83013400(&tmp, self, d, &self->b, it);
+        } else {
+            it.prev = it.cur;
+            it.cur = it.cur->next;
+        }
+    }
+}

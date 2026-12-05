@@ -1,52 +1,68 @@
-extern unsigned int *auStack_18;
-extern unsigned int *auStack_20;
-extern int fn_82AA66A8();
-extern int fn_82B4ABF8();
-extern int fn_82B85298();
-extern int fn_82B8AB60();
+typedef struct Ref_82B4B9A8 {
+    void *target;
+    unsigned int bits;
+} Ref_82B4B9A8;
 
+typedef struct Var_82B4B9A8 {
+    char pad00[0xc];
+    void *value;
+} Var_82B4B9A8;
 
-unsigned __int64 fn_82B4B9A8(int param_1,unsigned int *param_2)
+typedef struct Reg_82B4B9A8 {
+    int pad00;
+    unsigned int flags;
+    char pad08[0x28 - 8];
+} Reg_82B4B9A8;
 
+typedef struct Ctx_82B4B9A8 {
+    int pad00;
+    unsigned int owner;
+    int pad08;
+    Reg_82B4B9A8 *regs;
+    char pad10[0x2c - 0x10];
+    unsigned int flags;
+    char pad30[0x234 - 0x30];
+    unsigned int current;
+} Ctx_82B4B9A8;
+
+__declspec(noreturn) extern void fn_82AA66A8(void *ctx, int code, ...);
+extern Ref_82B4B9A8 *fn_82B8AB60(Ref_82B4B9A8 *out, Ctx_82B4B9A8 *ctx, unsigned int reg, unsigned int index);
+extern Ref_82B4B9A8 *fn_82B85298(Ref_82B4B9A8 *out, Ctx_82B4B9A8 *ctx, unsigned int env, unsigned int reg,
+                                 unsigned int index);
+extern void *fn_82B4ABF8(Ctx_82B4B9A8 *ctx, Ref_82B4B9A8 *ref, Ref_82B4B9A8 value, int flags);
+
+void *fn_82B4B9A8(Ctx_82B4B9A8 *ctx, Ref_82B4B9A8 *ref)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned int *puVar4;
-  unsigned char auStack_20 [8];
-  unsigned char auStack_18 [8];
-  
-  uVar1 = param_2[1];
-  uVar2 = uVar1 & 3;
-  if ((uVar1 & 3) == 0) {
-    if ((*(unsigned int *)(param_1 + 0x234) ==
-         (-(unsigned int)((*(unsigned int *)(param_1 + 4) & 1) == 0) & *(unsigned int *)(param_1 + 4))) ||
-       (((*(unsigned int *)((uVar1 >> 0x11) * 0x28 + *(int *)(param_1 + 0xc) + 4) & 4) == 0 &&
-        ((*(unsigned int *)(param_1 + 0x2c) & 2) == 0)))) {
-      puVar4 = (unsigned int *)fn_82B8AB60(auStack_18,param_1,param_2[1] >> 0x11,
-                                         param_2[1] >> 2 & 0x3fff);
-    }
-    else {
-      puVar4 = (unsigned int *)fn_82B85298(auStack_20,param_1,*(unsigned int *)(param_1 + 0x234),
-                                         param_2[1] >> 0x11,param_2[1] >> 2 & 0x3fff);
-    }
-    return (unsigned __int64)*puVar4;
-  }
-  if (uVar2 == 1) {
-    return (unsigned __int64)*param_2;
-  }
-  if (uVar2 < 3) {
-    return (unsigned __int64)*(unsigned int *)(*param_2 + 0xc);
-  }
-  if (uVar2 == 3) {
-    if ((uVar1 >> 0x10 & 1) != 0) {
-      uVar3 = fn_82B4ABF8(param_1,(unsigned __int64 *)*param_2,*(unsigned __int64 *)*param_2,0);
-      return uVar3;
-    }
-    uVar3 = ((int (*)())fn_82B4B9A8)();
-    return uVar3;
-  }
-                    /* WARNING: Subroutine does not return */
-  fn_82AA66A8(param_1,0x12c0);
-}
+    unsigned int bits = ref->bits;
 
+    switch (bits & 3) {
+    case 0: {
+        Ref_82B4B9A8 shadowed;
+        Ref_82B4B9A8 resolved;
+
+        if (ctx->current != ((ctx->owner & 1) ? 0 : ctx->owner) &&
+            ((ctx->regs[bits >> 17].flags & 4) || (ctx->flags & 2))) {
+            return fn_82B85298(&shadowed, ctx, ctx->current, ref->bits >> 17, (ref->bits >> 2) & 0x3fff)
+                ->target;
+        }
+        return fn_82B8AB60(&resolved, ctx, ref->bits >> 17, (ref->bits >> 2) & 0x3fff)->target;
+    }
+    case 1:
+        return ref->target;
+    case 2:
+        return ((Var_82B4B9A8 *)ref->target)->value;
+    case 3: {
+        Ref_82B4B9A8 *inner = (Ref_82B4B9A8 *)ref->target;
+
+        if ((unsigned char)((bits >> 16) & 1)) {
+            return fn_82B4ABF8(ctx, inner, *inner, 0);
+        }
+        {
+            void *result = fn_82B4B9A8(ctx, inner);
+            return result;
+        }
+    }
+    default:
+        fn_82AA66A8(ctx, 0x12c0);
+    }
+}

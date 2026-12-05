@@ -1,36 +1,64 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_82AF87E0();
+typedef struct Entry_82AFA478 {
+    void *obj;
+    unsigned int arg;
+} Entry_82AFA478;
 
+typedef struct Block_82AFA478 {
+    int f0;
+    int f4;
+    unsigned int count;
+    unsigned int cap;
+    Entry_82AFA478 items[1];
+} Block_82AFA478;
 
-void fn_82AFA478(int param_1,int param_2,unsigned int param_3)
+typedef struct Arena_82AFA478 {
+    unsigned int head;
+    unsigned int flags;
+} Arena_82AFA478;
 
+typedef struct Owner_82AFA478 {
+    char pad0[0x28];
+    unsigned int f28;
+    char pad1[0x264];
+    Arena_82AFA478 *arena;
+} Owner_82AFA478;
+
+typedef struct Obj_82AFA478 {
+    char pad[0x14];
+    unsigned int f14;
+} Obj_82AFA478;
+
+extern Block_82AFA478 *fn_82AF87E0(Arena_82AFA478 *arena, int n);
+
+void fn_82AFA478(Owner_82AFA478 *owner, Obj_82AFA478 *obj, unsigned int arg)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  
-  if (10 < param_3) {
-    return;
-  }
-  if ((*(unsigned int *)(param_1 + 0x28) & 0x2000000) == 0) {
-    return;
-  }
-  if ((*(unsigned int *)(param_2 + 0x14) & 1) != 0) {
-    return;
-  }
-  *(unsigned int *)(param_2 + 0x14) = *(unsigned int *)(param_2 + 0x14) | 1;
-  puVar1 = *(unsigned int **)(param_1 + 0x290);
-  if ((puVar1[1] & 1) == 0) {
-    uVar3 = *puVar1 & 0xfffffffe;
-    iVar4 = uVar3 - 4;
-    if ((iVar4 != 0) && (*(int *)(uVar3 + 4) + 1U <= *(unsigned int *)(uVar3 + 8))) goto LAB_82afa4f4;
-  }
-  iVar4 = fn_82AF87E0(puVar1,1);
-LAB_82afa4f4:
-  iVar2 = *(int *)(iVar4 + 8);
-  *(int *)(iVar4 + 8) = iVar2 + 1;
-  *(unsigned __int64 *)((iVar2 + 2) * 8 + iVar4) = CONCAT44(param_2,param_3);
-  return;
-}
+    Entry_82AFA478 entry;
+    Arena_82AFA478 *arena;
+    Block_82AFA478 *blk;
 
+    if (arg > 10) {
+        return;
+    }
+    if ((owner->f28 & 0x2000000) == 0) {
+        return;
+    }
+    if ((obj->f14 & 1) != 0) {
+        return;
+    }
+    entry.obj = obj;
+    entry.arg = arg;
+    obj->f14 |= 1;
+    arena = owner->arena;
+    if ((arena->flags & 1) == 0) {
+        blk = (Block_82AFA478 *)((arena->head & ~1u) - 4);
+        if (blk != 0 && blk->count + 1 <= blk->cap) {
+            goto have;
+        }
+    }
+    blk = fn_82AF87E0(arena, 1);
+have:
+    {
+        Entry_82AFA478 *slot = &blk->items[blk->count++];
+        *slot = entry;
+    }
+}

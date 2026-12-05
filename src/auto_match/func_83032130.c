@@ -1,31 +1,58 @@
-unsigned __int64 fn_83032130(int param_1,int *param_2)
+typedef struct Msg_83032130 Msg_83032130;
 
+typedef struct {
+    char pad0[0x14];
+    int (*IsValid)(Msg_83032130 *self);
+} MsgVtbl_83032130;
+
+struct Msg_83032130 {
+    MsgVtbl_83032130 *vt;
+    int f4;
+    int f8;
+    unsigned int key;
+    int pending;
+};
+
+typedef struct Entry_83032130 {
+    unsigned int key;
+    int value;
+} Entry_83032130;
+
+typedef struct Obj_83032130 {
+    void *vt;
+    int f4;
+    int f8;
+    unsigned int key;
+    char pad10[0x7c - 0x10];
+    Entry_83032130 *begin;
+    Entry_83032130 *end;
+} Obj_83032130;
+
+static __forceinline int *Find(Obj_83032130 *self, unsigned int key)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  int *piVar3;
-  
-  iVar2 = (**(int (***)())(*param_2 + 0x14))(param_2);
-  if (iVar2 == 0) {
-    uVar1 = 4;
-  }
-  else if (param_2[4] == 0) {
-    for (piVar3 = *(int **)(param_1 + 0x7c);
-        (piVar3 != *(int **)(param_1 + 0x80) && (*piVar3 != param_2[3])); piVar3 = piVar3 + 2) {
+    Entry_83032130 *it;
+    for (it = self->begin; it != self->end && it->key != key; it++) {
     }
-    if ((-(unsigned int)(*(int **)(param_1 + 0x80) != piVar3) & (unsigned int)(piVar3 + 1)) == 0) {
-      uVar1 = 0x17;
-      if (*(int *)(param_1 + 0xc) != param_2[3]) {
-        uVar1 = 1;
-      }
+    {
+        unsigned char found = it != self->end;
+        return found ? &it->value : 0;
     }
-    else {
-      uVar1 = 5;
-    }
-  }
-  else {
-    uVar1 = 0x15;
-  }
-  return uVar1;
 }
 
+int fn_83032130(Obj_83032130 *self, Msg_83032130 *msg)
+{
+    int result = 1;
+    if (msg->vt->IsValid(msg) == 0) {
+        result = 4;
+    } else if (msg->pending != 0) {
+        result = 0x15;
+    } else {
+        unsigned int key = msg->key;
+        if (Find(self, key) != 0) {
+            result = 5;
+        } else if (self->key == key) {
+            result = 0x17;
+        }
+    }
+    return result;
+}

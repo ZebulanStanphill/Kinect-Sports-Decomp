@@ -1,18 +1,16 @@
-extern int fn_8280A550();
+/* 4D normalise: out = v / |v| (fn_8280A550 is 1 / sqrt). */
+typedef struct Vec4_8306B890 {
+    float x, y, z, w;
+} Vec4_8306B890;
 
+extern float fn_8280A550(float x);
 
-void fn_8306B890(float *param_1,float *param_2)
-
+void fn_8306B890(const Vec4_8306B890 *v, Vec4_8306B890 *out)
 {
-  double dVar1;
-  
-  dVar1 = (double)fn_8280A550((double)(param_1[3] * param_1[3] +
-                                            param_1[2] * param_1[2] +
-                                            *param_1 * *param_1 + param_1[1] * param_1[1]));
-  *param_2 = (float)((double)*param_1 * dVar1);
-  param_2[1] = (float)((double)param_1[1] * dVar1);
-  param_2[2] = (float)((double)param_1[2] * dVar1);
-  param_2[3] = (float)(dVar1 * (double)param_1[3]);
-  return;
+    float w = v->w;
+    float inv = fn_8280A550(v->x * v->x + v->y * v->y + v->z * v->z + w * w);
+    out->x = v->x * inv;
+    out->y = v->y * inv;
+    out->z = v->z * inv;
+    out->w = inv * v->w;
 }
-

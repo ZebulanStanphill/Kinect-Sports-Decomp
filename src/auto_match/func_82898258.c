@@ -1,14 +1,20 @@
-void fn_82898258(int param_1)
+typedef struct Node_82898258 {
+    char pad[0x30];
+    struct Node_82898258 *prev;
+    struct Node_82898258 *next;
+} Node_82898258;
 
+Node_82898258 *fn_82898258(Node_82898258 *node)
 {
-  if (*(int *)(param_1 + 0x30) != 0) {
-    *(unsigned int *)(*(int *)(param_1 + 0x30) + 0x34) = *(unsigned int *)(param_1 + 0x34);
-  }
-  if (*(int *)(param_1 + 0x34) != 0) {
-    *(unsigned int *)(*(int *)(param_1 + 0x34) + 0x30) = *(unsigned int *)(param_1 + 0x30);
-  }
-  *(unsigned int *)(param_1 + 0x30) = 0;
-  *(unsigned int *)(param_1 + 0x34) = 0;
-  return;
-}
+    Node_82898258 *prev = node->prev;
 
+    if (prev != 0) {
+        prev->next = node->next;
+    }
+    if (node->next != 0) {
+        node->next->prev = node->prev;
+    }
+    node->prev = 0;
+    node->next = 0;
+    return prev;
+}

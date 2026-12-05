@@ -1,30 +1,46 @@
-extern unsigned int *auStack_20;
-extern int fn_8233EB88();
-extern int fn_82348C30();
-extern unsigned int ltcg_pool_0_0f;
+typedef struct State_82344378 {
+    int id;
+    int count;
+    float value8;
+    int unkC;
+    float value10;
+    int unk14;
+    int field18;
+    int unk1C;
+    int field20;
+    int field24;
+    int field28;
+    char pad2C[0x48 - 0x2C];
+    int field48;
+    int listData;
+    int listSize;
+} State_82344378;
 
+typedef struct Owner_82344378 {
+    char pad0[0x14];
+    State_82344378 *state;
+} Owner_82344378;
 
-void fn_82344378(int param_1)
+extern void fn_82348C30(void);
+extern void fn_8233EB88(void *out, int *list, int data, int size);
 
+void fn_82344378(Owner_82344378 *self)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned char auStack_20 [16];
-  
-  fn_82348C30();
-  uVar2 = ltcg_pool_0_0f;
-  **(unsigned int **)(param_1 + 0x14) = 0xffffffff;
-  *(unsigned int *)(*(int *)(param_1 + 0x14) + 4) = 0;
-  *(unsigned int *)(*(int *)(param_1 + 0x14) + 8) = uVar2;
-  *(unsigned int *)(*(int *)(param_1 + 0x14) + 0x10) = uVar2;
-  *(unsigned int *)(*(int *)(param_1 + 0x14) + 0x18) = 0;
-  *(unsigned int *)(*(int *)(param_1 + 0x14) + 0x20) = 0;
-  *(unsigned int *)(*(int *)(param_1 + 0x14) + 0x48) = 0;
-  *(unsigned int *)(*(int *)(param_1 + 0x14) + 0x24) = 0;
-  *(unsigned int *)(*(int *)(param_1 + 0x14) + 0x28) = 0;
-  iVar1 = *(int *)(param_1 + 0x14);
-  fn_8233EB88(auStack_20,iVar1 + 0x4c,*(unsigned int *)(iVar1 + 0x4c),*(unsigned int *)(iVar1 + 0x50))
-  ;
-  return;
-}
+    char result[16];
+    float zero;
+    State_82344378 *state;
 
+    fn_82348C30();
+    zero = 0.0f;
+    self->state->id = -1;
+    self->state->count = 0;
+    self->state->value8 = zero;
+    self->state->value10 = zero;
+    self->state->field18 = 0;
+    self->state->field20 = 0;
+    self->state->field48 = 0;
+    self->state->field24 = 0;
+    self->state->field28 = 0;
+    state = self->state;
+    fn_8233EB88(result, &state->listData, state->listData, state->listSize);
+}

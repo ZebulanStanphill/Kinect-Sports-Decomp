@@ -1,84 +1,89 @@
-extern int fn_822CC748();
-extern int fn_82517978();
-extern int fn_8266F628();
-extern int fn_8266F640();
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
+typedef struct Range_822CBE50 {
+    int start;
+    int end;
+} Range_822CBE50;
 
+typedef struct Obj_822CBE50 {
+    char pad00[0x24];
+    void *anim;  /* 0x24 */
+    void *track; /* 0x28 */
+    char pad2c[4];
+    char marker[0x30]; /* 0x30 */
+    int f60;
+    int f64;
+    int f68;
+    int f6c;
+} Obj_822CBE50;
 
-void fn_822CBE50(int param_1,unsigned char *param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned __int64 param_5
-                  )
+extern void fn_82517978(Range_822CBE50 *out, void *anim, void *track, int flags);
+extern void fn_822CC748(Range_822CBE50 *range, void *marker);
+extern void fn_8266F640(void *anim, int a);
+extern void fn_8266F628(void *anim, int a);
 
+void fn_822CBE50(Obj_822CBE50 *o, const unsigned char *p)
 {
-  int iVar1;
-  unsigned char *pbVar2;
-  unsigned __int64 uVar3;
-  unsigned char bVar4;
-  unsigned __int64 uVar5;
-  unsigned char bVar6;
-  unsigned char bVar7;
-  struct { unsigned int first; unsigned int second; } stack_pair_30;
+    const unsigned char *q = p;
+    unsigned char c;
+    unsigned char b;
+    Range_822CBE50 range;
 
-  
-  uVar5 = (unsigned __int64)*param_2;
-  uVar3 = 0x6d;
-  if (uVar5 == 0x6d) {
-    uVar5 = 0x6d;
-    pbVar2 = param_2;
-    do {
-      pbVar2 = pbVar2 + 1;
-      if (uVar5 == 0) goto LAB_822cbeb4;
-      param_5 = (unsigned __int64)pbVar2[(int)"markerIsDirty" - (int)param_2];
-      uVar5 = (unsigned __int64)*pbVar2;
-      uVar3 = param_5;
-    } while (uVar5 == param_5);
-  }
-  if (uVar5 == uVar3) {
-LAB_822cbeb4:
-    stack_pair_30.first = 0;
-    stack_pair_30.second = 0;
-    fn_82517978(&stack_pair_30.first,*(unsigned int *)(param_1 + 0x24),*(unsigned int *)(param_1 + 0x28),0,
-                      param_5);
-    fn_822CC748(&stack_pair_30.first,param_1 + 0x30);
-  }
-  bVar7 = *param_2;
-  bVar4 = 0x68;
-  bVar6 = bVar7;
-  if (bVar7 == 0x68) {
-    bVar6 = 0x68;
-    pbVar2 = param_2;
-    do {
-      pbVar2 = pbVar2 + 1;
-      if (bVar6 == 0) {
+    c = *p;
+    b = 0x6d;
+    if (c == 0x6d) {
+        int d = (int)"markerIsDirty" - (int)p;
+        do {
+            q++;
+            if (c == 0)
+                goto match1;
+            b = q[d];
+            c = *q;
+        } while (c == b);
+    }
+    if (c - b == 0) {
+    match1:
+        range.start = 0;
+        range.end = 0;
+        fn_82517978(&range, o->anim, o->track, 0);
+        fn_822CC748(&range, o->marker);
+    }
+    q = p;
+    c = *p;
+    b = 0x68;
+    if (c == 0x68) {
+        int d = (int)"hasReachedHoldPosition" - (int)p;
+        do {
+            q++;
+            if (c == 0)
+                goto match2;
+            b = q[d];
+            c = *q;
+        } while (c == b);
+    }
+    if (c - b == 0) {
+    match2:
         return;
-      }
-      bVar4 = pbVar2[(int)"hasReachedHoldPosition" - (int)param_2];
-      bVar6 = *pbVar2;
-    } while (bVar6 == bVar4);
-  }
-  if (bVar6 != bVar4) {
-    bVar6 = 0x68;
-    if (bVar7 == 0x68) {
-      iVar1 = (int)"hasReachedEnd" - (int)param_2;
-      bVar7 = 0x68;
-      do {
-        param_2 = param_2 + 1;
-        if (bVar7 == 0) goto LAB_822cbf78;
-        bVar6 = param_2[iVar1];
-        bVar7 = *param_2;
-      } while (bVar7 == bVar6);
     }
-    if (bVar7 == bVar6) {
-LAB_822cbf78:
-      fn_8266F640(*(unsigned int *)(param_1 + 0x24),1);
-      fn_8266F628(*(unsigned int *)(param_1 + 0x24),1);
-      if (*(int *)(param_1 + 100) == 0) {
-        *(unsigned int *)(param_1 + 0x60) = 0;
-        *(unsigned int *)(param_1 + 0x68) = 0;
-        *(unsigned int *)(param_1 + 0x6c) = 1;
-      }
+    q = p;
+    c = *p;
+    b = 0x68;
+    if (c == 0x68) {
+        int d = (int)"hasReachedEnd" - (int)p;
+        do {
+            q++;
+            if (c == 0)
+                goto match3;
+            b = q[d];
+            c = *q;
+        } while (c == b);
     }
-  }
-  return;
+    if (c - b == 0) {
+    match3:
+        fn_8266F640(o->anim, 1);
+        fn_8266F628(o->anim, 1);
+        if (o->f64 == 0) {
+            o->f60 = 0;
+            o->f68 = 0;
+            o->f6c = 1;
+        }
+    }
 }
-

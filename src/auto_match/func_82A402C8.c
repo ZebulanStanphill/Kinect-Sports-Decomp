@@ -1,39 +1,35 @@
-extern int fn_82A40170();
-extern unsigned int lbl_82089698;
+// QueryInterface for one IID (inlined memcmp, /O1 /Oi): checks the out pointer first, then falls back
+// to the inner object's QueryInterface.
 
+typedef struct Vt_82A402C8 {
+    void *f0;
+    unsigned long (*AddRef)(void *self);
+} Vt_82A402C8;
 
-unsigned __int64 fn_82A402C8(int *param_1,unsigned char *param_2,unsigned int *param_3)
+typedef struct Obj_82A402C8 {
+    Vt_82A402C8 *vt;
+    int pad;
+    char inner[4]; /* 0x8 */
+} Obj_82A402C8;
 
+extern int memcmp(const void *, const void *, unsigned int);
+extern long fn_82A40170(void *inner, const void *iid, void **out);
+extern char lbl_82089698[];
+
+long fn_82A402C8(Obj_82A402C8 *self, const void *iid, void **out)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned char *pbVar3;
-  unsigned char *pbVar4;
-  unsigned __int64 uVar5;
-  
-  uVar5 = 0;
-  if (param_3 == (unsigned int *)0x0) {
-    uVar5 = 0xffffffff88960001;
-  }
-  else {
-    *param_3 = 0;
-    pbVar4 = &lbl_82089698;
-    pbVar3 = param_2 + 0x10;
-    do {
-      bVar1 = *param_2;
-      bVar2 = *pbVar4;
-      if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-      param_2 = param_2 + 1;
-      pbVar4 = pbVar4 + 1;
-    } while (param_2 != pbVar3);
-    if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-      *param_3 = param_1;
-      (**(int (***)())(*param_1 + 4))();
-    }
-    else {
-      uVar5 = fn_82A40170(param_1 + 2);
-    }
-  }
-  return uVar5;
-}
+    long hr = 0;
 
+    if (out == 0) {
+        hr = 0x88960001;
+    } else {
+        *out = 0;
+        if (memcmp(iid, lbl_82089698, 16) == 0) {
+            *out = self;
+            self->vt->AddRef(self);
+        } else {
+            hr = fn_82A40170(self->inner, iid, out);
+        }
+    }
+    return hr;
+}

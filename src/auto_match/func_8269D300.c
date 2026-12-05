@@ -1,21 +1,26 @@
-typedef unsigned char bool;
-extern int fn_8267C498();
-extern int fn_8269CEE0();
+typedef struct Ref_8269D300 {
+    int f00;
+    int refs;
+} Ref_8269D300;
 
+extern void fn_8269CEE0(Ref_8269D300 **out, void *src);
+extern void fn_8267C498(Ref_8269D300 *p);
 
-bool fn_8269D300(__int64 param_1,int param_2)
-
+int fn_8269D300(char *self, Ref_8269D300 *q)
 {
-  int aiStack_20 [2];
-  
-  fn_8269CEE0(aiStack_20,param_1 + 0xad8);
-  if (aiStack_20[0] != 0) {
-    *(int *)(aiStack_20[0] + 4) = *(int *)(aiStack_20[0] + 4) + 1;
-    fn_8267C498(aiStack_20[0]);
-  }
-  if (aiStack_20[0] != 0) {
-    fn_8267C498(aiStack_20[0]);
-  }
-  return param_2 == aiStack_20[0];
-}
+    Ref_8269D300 *tmp;
+    Ref_8269D300 *p;
+    int r;
 
+    fn_8269CEE0(&tmp, self + 0xad8);
+    p = tmp;
+    if (p != 0) {
+        p->refs++;
+        fn_8267C498(p);
+    }
+    r = p == q;
+    if (p != 0) {
+        fn_8267C498(p);
+    }
+    return r;
+}

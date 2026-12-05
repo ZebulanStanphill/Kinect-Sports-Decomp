@@ -1,22 +1,39 @@
-extern int fn_82ABE250();
-extern int fn_82B507E0();
+typedef struct Link_82AE7110 {
+    unsigned int next;
+    unsigned int prev;
+} Link_82AE7110;
 
+typedef struct Node_82AE7110 {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+    int f10;
+    int f14;
+    Link_82AE7110 link;
+    unsigned char f20;
+} Node_82AE7110;
 
-int fn_82AE7110(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int param_3,unsigned int param_4)
+extern Node_82AE7110 *fn_82ABE250(int heap, int size, int kind);
+extern void fn_82B507E0(Node_82AE7110 *node, int owner);
 
+static __forceinline void Link_Init(Link_82AE7110 *link)
 {
-  int iVar1;
-  
-  iVar1 = fn_82ABE250(param_1,0x24,0x15);
-  *(unsigned int *)(iVar1 + 0x1c) = iVar1 + 0x18U | 1;
-  *(unsigned int *)(iVar1 + 0x18) = iVar1 + 0x1cU | 1;
-  *(unsigned int *)(iVar1 + 0xc) = param_4;
-  *(unsigned int *)(iVar1 + 8) = param_3;
-  *(unsigned int *)(iVar1 + 0x14) = 0;
-  *(unsigned int *)(iVar1 + 0x10) = 0;
-  *(unsigned int *)(iVar1 + 4) = 0;
-  *(unsigned char *)(iVar1 + 0x20) = 0;
-  fn_82B507E0(iVar1,param_2);
-  return iVar1;
+    link->prev = (unsigned int)link | 1;
+    link->next = (unsigned int)&link->prev | 1;
 }
 
+Node_82AE7110 *fn_82AE7110(int heap, int owner, int a, int b)
+{
+    Node_82AE7110 *node = fn_82ABE250(heap, 0x24, 0x15);
+
+    Link_Init(&node->link);
+    node->fc = b;
+    node->f8 = a;
+    node->f14 = 0;
+    node->f10 = 0;
+    node->f4 = 0;
+    node->f20 = 0;
+    fn_82B507E0(node, owner);
+    return node;
+}

@@ -1,39 +1,29 @@
-extern unsigned int lbl_8200133C;
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005344;
-extern unsigned int lbl_821AAD20;
-
-
-void fn_8280B788(double param_1,double param_2,double param_3,double param_4,double param_5,
-                  double param_6,float *param_7)
-
+/* An off-centre perspective projection matrix (row vectors, right-handed: w = -z). */
+void fn_8280B788(float *out, float top, float bottom, float left, float right, float nearPlane,
+                 float farPlane)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  double dVar4;
-  
-  fVar3 = lbl_821AAD20;
-  fVar2 = lbl_82002AE0;
-  dVar4 = (double)lbl_82005344;
-  param_7[4] = lbl_821AAD20;
-  param_7[0xc] = fVar3;
-  fVar1 = fVar2 / (float)(param_4 - param_3);
-  param_7[1] = fVar3;
-  fVar2 = fVar2 / (float)(param_1 - param_2);
-  param_7[0xd] = fVar3;
-  param_7[2] = fVar3;
-  param_7[6] = fVar3;
-  param_7[3] = fVar3;
-  param_7[7] = fVar3;
-  param_7[0xf] = fVar3;
-  param_7[0xb] = lbl_8200133C;
-  param_7[10] = (float)(param_6 / (double)(float)(param_5 - param_6));
-  *param_7 = (float)(param_5 * dVar4) * fVar1;
-  param_7[0xe] = (float)((double)(float)(param_5 * param_6) / (double)(float)(param_5 - param_6));
-  param_7[8] = (float)(param_3 + param_4) * fVar1;
-  param_7[5] = (float)(param_5 * dVar4) * fVar2;
-  param_7[9] = (float)(param_1 + param_2) * fVar2;
-  return;
-}
+    float inverseWidth = 1.0f / (right - left);
+    float inverseHeight = 1.0f / (top - bottom);
+    float horizontalSum = left + right;
+    float depthRange = nearPlane - farPlane;
+    float depthProduct = nearPlane * farPlane;
+    float verticalSum = top + bottom;
+    float twiceNear = nearPlane * 2.0f;
 
+    out[4] = 0.0f;
+    out[12] = 0.0f;
+    out[1] = 0.0f;
+    out[13] = 0.0f;
+    out[2] = 0.0f;
+    out[6] = 0.0f;
+    out[3] = 0.0f;
+    out[7] = 0.0f;
+    out[11] = -1.0f;
+    out[10] = farPlane / depthRange;
+    out[0] = twiceNear * inverseWidth;
+    out[8] = horizontalSum * inverseWidth;
+    out[15] = 0.0f;
+    out[5] = twiceNear * inverseHeight;
+    out[9] = verticalSum * inverseHeight;
+    out[14] = depthProduct / depthRange;
+}

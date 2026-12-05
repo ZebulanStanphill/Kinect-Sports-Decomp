@@ -1,52 +1,56 @@
-extern unsigned int lbl_8200133C;
+typedef struct Event_82D7C038 {
+    unsigned char type; /* 0x00 */
+    unsigned char id;   /* 0x01 */
+    char pad02[0x16];
+    float time; /* 0x18 */
+    char pad1c[0x4];
+    char value[0x10]; /* 0x20 */
+    char data[0x10];  /* 0x30 */
+} Event_82D7C038;
 
+typedef struct Dispatcher_82D7C038 Dispatcher_82D7C038;
 
-void fn_82D7C038(double param_1,double param_2,unsigned char *param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,int *param_6)
+typedef struct Handler_82D7C038 {
+    int f00;
+    void (*callback)(Event_82D7C038 *event, void *data, float from, float to,
+                     Dispatcher_82D7C038 *dispatcher); /* 0x04 */
+    char pad08[0x48];
+} Handler_82D7C038;
 
+struct Dispatcher_82D7C038 {
+    Handler_82D7C038 *handlers; /* 0x00 */
+};
+
+static __forceinline void Fire(Dispatcher_82D7C038 *dispatcher, Event_82D7C038 *event, void *data, float from,
+                               float to)
 {
-  int (**UNRECOVERED_JUMPTABLE_00)();
-  
-  switch(*param_3) {
-  case 2:
-  case 6:
-  case 10:
-  case 0xe:
-    UNRECOVERED_JUMPTABLE_00 = *(int (***)())((unsigned int)(unsigned char)param_3[1] * 0x50 + *param_6 + 0x16d4);
-    if (UNRECOVERED_JUMPTABLE_00 != (int (**)())0x0) {
-                    /* WARNING: Could not recover jumptable at 0x82d7c0c4. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-      (*UNRECOVERED_JUMPTABLE_00)(param_3,param_3 + 0x20);
-      return;
+    void (*callback)(Event_82D7C038 *, void *, float, float, Dispatcher_82D7C038 *) =
+        dispatcher->handlers[event->id + 0x49].callback;
+    if (callback != 0) {
+        callback(event, data, from, to, dispatcher);
     }
-    return;
-  case 3:
-  case 5:
-  case 7:
-  case 8:
-  case 9:
-  case 0xb:
-  case 0xd:
-    return;
-  case 4:
-  case 0xc:
-    break;
-  default:
-    return;
-  }
-  if ((double)*(float *)(param_3 + 0x18) == param_1) {
-    *(float *)(param_3 + 0x18) = (float)param_2;
-  }
-  else {
-    *(unsigned int *)(param_3 + 0x18) = lbl_8200133C;
-  }
-  UNRECOVERED_JUMPTABLE_00 = *(int (***)())((unsigned int)(unsigned char)param_3[1] * 0x50 + *param_6 + 0x16d4);
-  if (UNRECOVERED_JUMPTABLE_00 != (int (**)())0x0) {
-                    /* WARNING: Could not recover jumptable at 0x82d7c114. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-    (*UNRECOVERED_JUMPTABLE_00)(param_3,param_3 + 0x30);
-    return;
-  }
-  return;
 }
 
+void fn_82D7C038(Event_82D7C038 *event, float from, float to, Dispatcher_82D7C038 *dispatcher)
+{
+    void *data;
+
+    switch (event->type) {
+    case 2:
+    case 6:
+    case 10:
+    case 14:
+        Fire(dispatcher, event, event->value, from, to);
+        break;
+    case 4:
+    case 12:
+        data = event->data;
+        if (event->time == from) {
+            event->time = to;
+        } else {
+            event->time = -1.0f;
+        }
+        Fire(dispatcher, event, data, from, to);
+        break;
+    }
+}

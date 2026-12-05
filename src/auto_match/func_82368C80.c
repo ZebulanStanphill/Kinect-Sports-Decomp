@@ -1,24 +1,19 @@
-extern int fn_82368C30();
+typedef struct Self_82368C80 {
+    char pad[0x41c];
+    int state; /* 0x41c */
+} Self_82368C80;
 
+extern int fn_82368C30(Self_82368C80 *self);
 
-unsigned __int64 fn_82368C80(int param_1,unsigned int *param_2)
-
+int fn_82368C80(Self_82368C80 *self, int *out)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  
-  iVar1 = *(int *)(param_1 + 0x41c);
-  if (((iVar1 == 1) || (iVar1 == 0xb)) || (iVar1 == 0xc)) {
-    if (param_2 != (unsigned int *)0x0) {
-      uVar3 = fn_82368C30();
-      *param_2 = uVar3;
-    }
-    uVar2 = 1;
-  }
-  else {
-    uVar2 = 0;
-  }
-  return uVar2;
-}
+    int state = self->state;
 
+    if (state == 1 || state == 11 || state == 12) {
+        if (out != 0) {
+            *out = fn_82368C30(self);
+        }
+        return 1;
+    }
+    return 0;
+}

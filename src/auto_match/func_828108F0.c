@@ -1,14 +1,12 @@
-void fn_828108F0(float *param_1,float *param_2)
+typedef struct Vec3_828108F0 {
+    float x, y, z;
+} Vec3_828108F0;
 
+Vec3_828108F0 fn_828108F0(const Vec3_828108F0 *v)
 {
-  float fVar1;
-  float fVar2;
-  
-  fVar1 = param_2[1];
-  fVar2 = param_2[2];
-  *param_1 = -*param_2;
-  param_1[1] = -fVar1;
-  param_1[2] = -fVar2;
-  return;
+    Vec3_828108F0 r;
+    r.x = -v->x;
+    r.y = -v->y;
+    r.z = -v->z;
+    return r;
 }
-

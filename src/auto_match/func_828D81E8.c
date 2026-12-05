@@ -1,32 +1,40 @@
-extern int fn_8265CA20();
-extern int fn_828B3E88();
-extern int fn_828D8138();
+typedef struct Element_828D81E8 {
+    unsigned int key;
+    void *data;
+    int pad[5];
+} Element_828D81E8;
 
+typedef struct Vector_828D81E8 {
+    Element_828D81E8 *first;
+    Element_828D81E8 *last;
+    Element_828D81E8 *end;
+} Vector_828D81E8;
 
-int * fn_828D81E8(int *param_1,int param_2,int param_3,unsigned __int64 param_4)
+extern Element_828D81E8 *fn_828D8138(Element_828D81E8 *src, Element_828D81E8 *end);
+extern void fn_828B3E88(void *p);
+extern void fn_8265CA20(void *p);
 
+/* vector::erase(first, last): fn_828D8138 moves the tail down, then the stale tail elements are
+   destroyed. The store of the new end in both arms reproduces the original register allocation. */
+Element_828D81E8 **fn_828D81E8(Element_828D81E8 **ret, Vector_828D81E8 *v, Element_828D81E8 *first,
+                               Element_828D81E8 *last)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  
-  *param_1 = param_3;
-  if (param_3 != (int)param_4) {
-    puVar2 = (unsigned int *)fn_828D8138(param_4,*(unsigned int *)(param_2 + 4));
-    puVar1 = *(unsigned int **)(param_2 + 4);
-    if (puVar2 != puVar1) {
-      puVar4 = puVar2 + 1;
-      do {
-        fn_828B3E88(puVar4);
-        fn_8265CA20(*puVar4);
-        *puVar4 = 0;
-        puVar3 = puVar4 + 6;
-        puVar4 = puVar4 + 7;
-      } while (puVar3 != puVar1);
+    *ret = first;
+    if (first != last) {
+        Element_828D81E8 *newlast = fn_828D8138(last, v->last);
+        Element_828D81E8 *end = v->last;
+        Element_828D81E8 *it = newlast;
+        if (it != end) {
+            do {
+                fn_828B3E88(&it->data);
+                fn_8265CA20(it->data);
+                it->data = 0;
+                it++;
+            } while (it != end);
+            v->last = newlast;
+        } else {
+            v->last = newlast;
+        }
     }
-    *(unsigned int **)(param_2 + 4) = puVar2;
-  }
-  return param_1;
+    return ret;
 }
-

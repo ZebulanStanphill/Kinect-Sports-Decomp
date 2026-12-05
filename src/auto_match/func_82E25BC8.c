@@ -1,24 +1,20 @@
-extern int fn_8265C940();
-extern int fn_82E4B6D0();
-extern int fn_82E4B7B0();
+typedef struct Codec_82E25BC8 Codec_82E25BC8;
 
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern Codec_82E25BC8 *fn_82E4B6D0(void *mem);
+extern void fn_82E4B7B0(Codec_82E25BC8 *codec, unsigned int tag);
 
-unsigned __int64 fn_82E25BC8(int param_1)
-
+Codec_82E25BC8 *fn_82E25BC8(unsigned int tag)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  
-  uVar2 = 0;
-  if (param_1 == 0x57564331) {
-    iVar1 = fn_8265C940(0x468,0x248c8000);
-    if ((iVar1 == 0) || (uVar2 = fn_82E4B6D0(), (uVar2 & 0xffffffff) == 0)) {
-      uVar2 = 0;
-    }
-    else {
-      fn_82E4B7B0(uVar2,0x57564331);
-    }
-  }
-  return uVar2;
-}
+    Codec_82E25BC8 *codec = 0;
 
+    if (tag == 0x57564331) {
+        void *mem = fn_8265C940(0x468, 0x248c8000);
+        codec = mem ? fn_82E4B6D0(mem) : 0;
+        if (codec == 0) {
+            return 0;
+        }
+        fn_82E4B7B0(codec, tag);
+    }
+    return codec;
+}

@@ -1,76 +1,76 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_2c;
-extern int fn_8267BE38();
-extern int fn_82681838();
-extern int fn_826944C8();
-extern int fn_82695468();
-extern int fn_826954C0();
-extern int fn_82695608();
-extern int fn_826957D0();
-extern int fn_8269A190();
-extern int fn_82755978();
-extern unsigned int iStack_30;
-extern unsigned __int64 storeWordConditionalIndexed();
+typedef struct StrData_82737D40 {
+    int pad[2];
+    int refs;
+} StrData_82737D40;
 
+typedef struct Str_82737D40 {
+    StrData_82737D40 *data;
+} Str_82737D40;
 
-void fn_82737D40(int param_1)
+typedef struct Ref_82737D40 {
+    int pad;
+    long refs;
+} Ref_82737D40;
 
+typedef struct Tagged_82737D40 {
+    unsigned int bits;
+} Tagged_82737D40;
+
+typedef struct Movie_82737D40 {
+    char pad[0x78];
+    char *root;
+} Movie_82737D40;
+
+typedef struct Obj_82737D40 {
+    int f0;
+    void *target;
+    unsigned int f8;
+    char padc[0xc];
+    Movie_82737D40 *movie;
+    int argc;
+} Obj_82737D40;
+
+extern long _InterlockedExchangeAdd(long volatile *, long);
+extern unsigned char fn_82695468(Obj_82737D40 *o, int type);
+extern void fn_826954C0(Obj_82737D40 *o, const char *name, int a, int b);
+extern void *fn_826957D0(Obj_82737D40 *o, int index);
+extern void *fn_82695608(void *v, Movie_82737D40 *m);
+extern void fn_82755978(Tagged_82737D40 *out, void *src, void *value);
+extern void fn_8269A190(Str_82737D40 *out, char *base, Tagged_82737D40 *s);
+extern void fn_82681838(void *target, Str_82737D40 *s);
+extern void fn_826944C8(StrData_82737D40 *d);
+extern void fn_8267BE38(void *p);
+
+void fn_82737D40(Obj_82737D40 *o)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  char cVar4;
-  unsigned __int64 uVar3;
-  __int64 lVar5;
-  unsigned int *puVar6;
-  unsigned __int64 uVar7;
-  char in_RESERVE;
-  unsigned char bVar8;
-  int iStack_30;
-  unsigned int auStack_2c [11];
-  
-  cVar4 = fn_82695468(param_1,0x29);
-  if (cVar4 == '\0') {
-    fn_826954C0(param_1,0xffffffff8200edd0,0,0);
-  }
-  else {
-    uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 8) - 0x10;
-    if ((unsigned __int64)*(unsigned int *)(param_1 + 8) == 0) {
-      uVar7 = 0;
-    }
-    if ((uVar7 & 0xffffffff) != 0) {
-      if (*(int *)(param_1 + 0x1c) < 1) {
-        uVar3 = 0;
-      }
-      else {
-        uVar1 = *(unsigned int *)(param_1 + 0x18);
-        uVar3 = fn_826957D0(param_1,0);
-        uVar3 = fn_82695608(uVar3,uVar1);
-      }
-      fn_82755978(auStack_2c,uVar7 + 0x30,uVar3);
-      fn_8269A190(&iStack_30,(unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x18) + 0x78) + 0x254,
-                        auStack_2c);
-      fn_82681838(*(unsigned int *)(param_1 + 4),&iStack_30);
-      lVar5 = (unsigned __int64)*(unsigned int *)(iStack_30 + 8) - 1;
-      bVar8 = (lVar5 == 0) << 1;
-      *(int *)(iStack_30 + 8) = (int)lVar5;
-      if (lVar5 == 0) {
-        fn_826944C8();
-      }
-      lVar5 = ((unsigned __int64)auStack_2c[0] & 0xfffffffc) + 4;
-      do {
-        puVar6 = (unsigned int *)lVar5;
-        uVar7 = (unsigned __int64)*puVar6;
-        if (in_RESERVE != '\0') {
-          uVar2 = storeWordConditionalIndexed(uVar7 - 1,0,lVar5);
-          *puVar6 = uVar2;
-          bVar8 = 2;
-        }
-      } while (!(bool)(bVar8 >> 1 & 1));
-      if (uVar7 == 1) {
-        fn_8267BE38();
-      }
-    }
-  }
-  return;
-}
+    unsigned int q;
+    void *v;
+    Tagged_82737D40 t;
+    Str_82737D40 s;
 
+    if (fn_82695468(o, 0x29) == 0) {
+        fn_826954C0(o, "TextSnapshot", 0, 0);
+    } else {
+        q = o->f8 != 0 ? o->f8 - 0x10 : 0;
+        if (q != 0) {
+            if (o->argc > 0) {
+                Movie_82737D40 *m = o->movie;
+                v = fn_82695608(fn_826957D0(o, 0), m);
+            } else {
+                v = 0;
+            }
+            fn_82755978(&t, (void *)(q + 0x30), v);
+            fn_8269A190(&s, o->movie->root + 0x254, &t);
+            fn_82681838(o->target, &s);
+            if (--s.data->refs == 0) {
+                fn_826944C8(s.data);
+            }
+            {
+                Ref_82737D40 *r = (Ref_82737D40 *)(t.bits & ~3u);
+                if (_InterlockedExchangeAdd(&r->refs, -1) - 1 == 0) {
+                    fn_8267BE38(r);
+                }
+            }
+        }
+    }
+}

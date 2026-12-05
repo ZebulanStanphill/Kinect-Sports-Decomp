@@ -1,45 +1,42 @@
-extern int fn_82BC0088();
-extern int fn_82F68CC0();
+typedef struct Bucket_82BC04C0 {
+    int pad0;
+    unsigned int size;
+    unsigned int *data;
+} Bucket_82BC04C0;
 
+typedef struct HashSet_82BC04C0 {
+    unsigned int bucketCount;
+    int pad4;
+    Bucket_82BC04C0 **buckets;
+    int (*equal)(unsigned int, unsigned int);
+    unsigned int (*hash)(unsigned int);
+} HashSet_82BC04C0;
 
-void fn_82BC04C0(int *param_1,unsigned __int64 param_2)
+extern unsigned int *fn_82BC0088(Bucket_82BC04C0 *bucket, unsigned int index);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
 
+void fn_82BC04C0(HashSet_82BC04C0 *set, unsigned int key)
 {
-  int iVar1;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  int iVar5;
-  __int64 lVar2;
-  unsigned __int64 uVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  
-  uVar3 = (*(int (**)())param_1[4])(param_2);
-  iVar1 = *(int *)((*param_1 - 1U & uVar3) * 4 + param_1[2]);
-  if ((iVar1 != 0) && (uVar8 = 0, *(int *)(iVar1 + 4) != 0)) {
-    iVar7 = 0;
-    do {
-      if ((uVar8 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar1 + 4)) {
-        puVar4 = (unsigned int *)(*(int *)(iVar1 + 8) + iVar7);
-      }
-      else {
-        puVar4 = (unsigned int *)fn_82BC0088(iVar1,uVar8);
-      }
-      iVar5 = (*(int (**)())param_1[3])(*puVar4,param_2);
-      uVar6 = (unsigned __int64)*(unsigned int *)(iVar1 + 4);
-      if (iVar5 == 0) {
-        if (uVar6 <= (uVar8 & 0xffffffff)) {
-          return;
-        }
-        *(int *)(iVar1 + 4) = (int)(uVar6 - 1);
-        lVar2 = (uVar8 & 0x3fffffff) * 4 + (unsigned __int64)*(unsigned int *)(iVar1 + 8);
-        fn_82F68CC0(lVar2,lVar2 + 4,((uVar6 - 1) - uVar8 & 0x3fffffff) << 2);
-        return;
-      }
-      uVar8 = uVar8 + 1;
-      iVar7 = iVar7 + 4;
-    } while ((uVar8 & 0xffffffff) < uVar6);
-  }
-  return;
-}
+    unsigned int h = set->hash(key);
+    Bucket_82BC04C0 *bucket = set->buckets[(set->bucketCount - 1) & h];
+    unsigned int i;
 
+    if (bucket != 0) {
+        for (i = 0; i < bucket->size; i++) {
+            unsigned int *entry;
+            if (i < bucket->size) {
+                entry = bucket->data + i;
+            } else {
+                entry = fn_82BC0088(bucket, i);
+            }
+            if (set->equal(*entry, key) == 0) {
+                if (i < bucket->size) {
+                    unsigned int n = bucket->size - 1;
+                    bucket->size = n;
+                    memcpy(bucket->data + i, bucket->data + i + 1, (n - i) * 4);
+                }
+                return;
+            }
+        }
+    }
+}

@@ -1,45 +1,53 @@
-extern unsigned int *auStack_30;
-extern int fn_822CB140();
-extern int fn_8288B760();
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Item_82334058 Item_82334058;
 
-void fn_82334058(int *param_1)
+typedef struct ItemVt_82334058 {
+    void *f0[5];
+    int (*isReady)(Item_82334058 *self); /* 0x14 */
+} ItemVt_82334058;
 
+struct Item_82334058 {
+    ItemVt_82334058 *vt;
+};
+
+typedef struct Target_82334058 {
+    char pad0[0x24];
+    Item_82334058 *item; /* 0x24 */
+    char pad28[0x58];
+    __vector4 position; /* 0x80 */
+} Target_82334058;
+
+typedef struct Obj_82334058 Obj_82334058;
+
+typedef struct ObjVt_82334058 {
+    void *f0;
+    void *f4;
+    char *(*getState)(Obj_82334058 *self); /* 0x8 */
+} ObjVt_82334058;
+
+struct Obj_82334058 {
+    ObjVt_82334058 *vt;
+    char pad[0xb8];
+    Target_82334058 *target; /* 0xbc */
+};
+
+extern unsigned char fn_8288B760(Obj_82334058 *self);
+extern void fn_822CB140(void *dst, __vector4 *value);
+
+void fn_82334058(Obj_82334058 *self)
 {
-  int iVar1;
-  int (**pcVar2)();
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  int in_r0;
-  char cVar7;
-  int iVar6;
-  __int64 lVar5;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned char auStack_30 [24];
-  
-  iVar1 = param_1[0x2f];
-  if (iVar1 != 0) {
-    cVar7 = fn_8288B760();
-    if (cVar7 != '\0') {
-      if ((*(int **)(iVar1 + 0x24) != (int *)0x0) &&
-         (iVar6 = (**(int (***)())(**(int **)(iVar1 + 0x24) + 0x14))(), iVar6 != 0)) {
-        pcVar2 = *(int (***)())(*param_1 + 8);
-        puVar3 = (unsigned int *)(iVar1 + 0x80U & 0xfffffff0);
-        uVar8 = puVar3[1];
-        uVar9 = puVar3[2];
-        uVar10 = puVar3[3];
-        puVar4 = (unsigned int *)((unsigned int)(auStack_30 + in_r0) & 0xfffffff0);
-        *puVar4 = *puVar3;
-        puVar4[1] = uVar8;
-        puVar4[2] = uVar9;
-        puVar4[3] = uVar10;
-        lVar5 = (*pcVar2)(param_1);
-        fn_822CB140(lVar5 + 0x144,auStack_30);
-      }
+    Target_82334058 *target = self->target;
+    if (target != 0) {
+        if (fn_8288B760(self)) {
+            Item_82334058 *item = target->item;
+            /* the original tests the pointer with a signed compare */
+            if ((int)item != 0 && item->vt->isReady(item)) {
+                __vector4 v;
+                char *(*get)(Obj_82334058 *) = self->vt->getState;
+                v = target->position;
+                fn_822CB140(get(self) + 0x144, &v);
+            }
+        }
     }
-  }
-  return;
 }
-

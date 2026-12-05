@@ -1,54 +1,57 @@
-extern int fn_82381BC0();
-extern int fn_82594FD0();
-extern unsigned int *lbl_83297008;
+/* map<unsigned int, ...>::erase(key) on a global map: equal_range, the distance walk (its count is
+   unused) and erase(first, last); fn_82381BC0 is the iterator increment. */
+typedef struct Node_82594B58 {
+    struct Node_82594B58 *left;
+    struct Node_82594B58 *parent;
+    struct Node_82594B58 *right;
+    unsigned int key;
+    int value;
+    char color;
+    char isnil;
+} Node_82594B58;
 
+typedef struct Tree_82594B58 {
+    int comp;
+    Node_82594B58 *head;
+    unsigned int size;
+} Tree_82594B58;
 
-void fn_82594B58(unsigned int param_1)
+extern Tree_82594B58 lbl_83297004;
+extern void fn_82381BC0(Node_82594B58 **it);
+extern void fn_82594FD0(Node_82594B58 **ret, Node_82594B58 *first, Node_82594B58 *last);
 
+void fn_82594B58(unsigned int key)
 {
-  char cVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  unsigned int *apuStack_20 [2];
-  
-  puVar4 = (unsigned int *)lbl_83297008[1];
-  cVar1 = *(char *)((int)puVar4 + 0x15);
-  puVar6 = lbl_83297008;
-  puVar5 = lbl_83297008;
-  puVar3 = puVar4;
-  while (cVar1 == '\0') {
-    if ((unsigned int)puVar3[3] < param_1) {
-      puVar2 = (unsigned int *)puVar3[2];
-    }
-    else {
-      if ((*(char *)((int)puVar5 + 0x15) != '\0') && (param_1 < (unsigned int)puVar3[3])) {
-        puVar5 = puVar3;
-      }
-      puVar2 = (unsigned int *)*puVar3;
-      puVar6 = puVar3;
-    }
-    puVar3 = puVar2;
-    cVar1 = *(char *)((int)puVar2 + 0x15);
-  }
-  if (*(char *)((int)puVar5 + 0x15) == '\0') {
-    puVar4 = (unsigned int *)*puVar5;
-  }
-  while (apuStack_20[0] = puVar6, *(char *)((int)puVar4 + 0x15) == '\0') {
-    if (param_1 < (unsigned int)puVar4[3]) {
-      puVar5 = puVar4;
-      puVar4 = (unsigned int *)*puVar4;
-    }
-    else {
-      puVar4 = (unsigned int *)puVar4[2];
-    }
-  }
-  while (apuStack_20[0] != puVar5) {
-    fn_82381BC0(apuStack_20);
-  }
-  fn_82594FD0(apuStack_20,puVar6,puVar5);
-  return;
-}
+    Tree_82594B58 *tree = &lbl_83297004;
+    Node_82594B58 *lo = tree->head;
+    Node_82594B58 *hi = lo;
+    Node_82594B58 *x = tree->head->parent;
+    Node_82594B58 *it;
 
+    while (!x->isnil) {
+        if (x->key < key) {
+            x = x->right;
+        } else {
+            if (hi->isnil && key < x->key)
+                hi = x;
+            lo = x;
+            x = x->left;
+        }
+    }
+    if (hi->isnil != 0)
+        x = tree->head->parent;
+    else
+        x = hi->left;
+    while (!x->isnil) {
+        if (key < x->key) {
+            hi = x;
+            x = x->left;
+        } else {
+            x = x->right;
+        }
+    }
+    it = lo;
+    while (it != hi)
+        fn_82381BC0(&it);
+    fn_82594FD0(&it, lo, hi);
+}

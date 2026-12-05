@@ -1,60 +1,39 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82F68CC0();
-extern unsigned int iStack_58;
+/* std::_Insertion_sort1 over 0x5c-byte entries (VC10 <algorithm>). */
+typedef struct Entry_8243F748 {
+    int id;
+    int pad4[17];
+    int key;
+    int rest[4];
+} Entry_8243F748;
 
-
-void fn_8243F748(int *param_1,int *param_2)
-
+static __forceinline unsigned char Less(const Entry_8243F748 *a, const Entry_8243F748 *b)
 {
-  bool bVar1;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
-  int *piVar5;
-  int *piVar6;
-  int aiStack_a0 [18];
-  int iStack_58;
-  
-  piVar5 = param_1;
-  if (param_1 != param_2) {
-    while (piVar5 = piVar5 + 0x17, piVar5 != param_2) {
-      fn_82F68CC0(aiStack_a0,piVar5,0x5c);
-      iVar3 = iStack_58;
-      iVar2 = aiStack_a0[0];
-      if ((param_1[0x12] < iStack_58) ||
-         ((iStack_58 == param_1[0x12] && (aiStack_a0[0] < *param_1)))) {
-        bVar1 = true;
-      }
-      else {
-        bVar1 = false;
-      }
-      piVar4 = piVar5;
-      piVar6 = piVar5;
-      if (bVar1) {
-        while (piVar4 = param_1, param_1 != piVar6) {
-          fn_82F68CC0(piVar6,piVar6 + -0x17,0x5c);
-          piVar6 = piVar6 + -0x17;
-        }
-      }
-      else {
-        while( true ) {
-          piVar6 = piVar4 + -0x17;
-          if ((piVar4[-5] < iVar3) || ((iVar3 == piVar4[-5] && (iVar2 < *piVar6)))) {
-            bVar1 = true;
-          }
-          else {
-            bVar1 = false;
-          }
-          if (!bVar1) break;
-          fn_82F68CC0(piVar4,piVar6,0x5c);
-          piVar4 = piVar6;
-        }
-      }
-      fn_82F68CC0(piVar4,aiStack_a0,0x5c);
-    }
-  }
-  return;
+    return a->key > b->key || (a->key == b->key && a->id < b->id);
 }
 
+void fn_8243F748(Entry_8243F748 *first, Entry_8243F748 *last)
+{
+    Entry_8243F748 *next;
+
+    if (first == last) {
+        return;
+    }
+    for (next = first; ++next != last;) {
+        Entry_8243F748 *next1 = next;
+        Entry_8243F748 val = *next;
+        if (Less(&val, first)) {
+            Entry_8243F748 *dest = ++next1;
+            Entry_8243F748 *src = next;
+            while (first != src) {
+                *--dest = *--src;
+            }
+            *first = val;
+        } else {
+            Entry_8243F748 *first1;
+            for (first1 = next1; Less(&val, --first1); next1 = first1) {
+                *next1 = *first1;
+            }
+            *next1 = val;
+        }
+    }
+}

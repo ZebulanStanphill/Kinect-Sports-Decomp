@@ -1,65 +1,56 @@
-#define NAN(x) ((x) != (x))
-extern int fn_82563688();
-extern int fn_827F62A8();
-extern int fn_827F6310();
-extern int fn_827F6318();
-extern int fn_827F6428();
-extern int fn_827F6430();
-extern unsigned int lbl_8218E68C;
-extern unsigned int lbl_821954D8;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Record_82563400 {
+    unsigned short size;   /* 0x0 */
+    unsigned short hidden; /* 0x2 */
+    char pad4[0x8];
+    unsigned short type;  /* 0xc */
+    unsigned short flags; /* 0xe */
+} Record_82563400;
 
+typedef struct TypeInfo_82563400 {
+    int id;             /* 0x0 */
+    unsigned int flags; /* 0x4 */
+    int extra;          /* 0x8 */
+} TypeInfo_82563400;
 
-void fn_82563400(unsigned __int64 param_1,unsigned __int64 param_2,unsigned short *param_3,unsigned __int64 param_4,
-                  int (**param_5)(),unsigned __int64 param_6)
+typedef void (*Callback_82563400)(void *context);
+typedef void (*Visit_82563400)(Record_82563400 *record, int mode, float alpha, int user);
 
+extern TypeInfo_82563400 lbl_8218E688[];
+
+extern float fn_827F6318(void *self);
+extern float fn_827F6428(void *self);
+extern float fn_827F6310(void *self);
+extern void fn_827F62A8(void *self, float value, unsigned char flag);
+extern void fn_827F6430(void *self, float value);
+extern void fn_82563688(void *self, int mode, Record_82563400 *record, Callback_82563400 callback, int user);
+
+void fn_82563400(void *self, int mode, Record_82563400 *record, Callback_82563400 callback,
+                 Visit_82563400 visit, int user)
 {
-  unsigned short uVar1;
-  unsigned short *puVar2;
-  unsigned int uVar3;
-  double dVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  double dVar7;
-  double dVar8;
-  
-  if ((param_4 & 0xffffffff) != 0) {
-    uVar5 = fn_827F6318();
-    uVar6 = fn_827F6428(param_1);
-    dVar7 = (double)fn_827F6310(param_1);
-    dVar4 = (double)ltcg_pool_0_0f;
-    dVar8 = (double)lbl_821CA460;
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((dVar7 < dVar4) << 2) | (unsigned int)(NAN(dVar7) || NAN(dVar4)) << 2)) <
-        0.0) {
-      dVar8 = dVar4;
-    }
-    fn_827F62A8(dVar8,param_1);
-    fn_827F6430(uVar5,param_1);
-    puVar2 = param_3 + 6;
-    uVar1 = *puVar2;
-    while (uVar1 != 0) {
-      if (*puVar2 < 0x32) {
-        uVar3 = *(unsigned int *)(&lbl_8218E68C + (unsigned int)*puVar2 * 0xc);
-      }
-      else {
-        uVar3 = 0;
-      }
-      if ((((param_3[7] | uVar3) & 1) != 0) && (param_3[1] == 0)) {
-        fn_82563688(param_1,param_2,param_3,param_4,param_6);
-      }
-      if (param_5 != (int (**)())0x0) {
-        fn_827F6318(param_1);
-        (*param_5)(param_3,param_2);
-      }
-      param_3 = (unsigned short *)((unsigned int)*param_3 + (int)param_3);
-      puVar2 = param_3 + 6;
-      uVar1 = param_3[6];
-    }
-    fn_827F62A8(uVar5,param_1);
-    fn_827F6430(uVar6,param_1);
-  }
-  return;
-}
+    Record_82563400 *current;
+    float alpha;
+    float fade;
+    unsigned int flags;
+    float ret;
 
+    if (callback != 0) {
+        alpha = fn_827F6318(self);
+        fade = fn_827F6428(self);
+        ret = fn_827F6310(self);
+        fn_827F62A8(self, ret >= 0.0f ? 1.0f : 0.0f, 0);
+        fn_827F6430(self, alpha);
+        current = record;
+        while (current->type != 0) {
+            flags = current->type < 0x32 ? lbl_8218E688[current->type].flags : 0;
+            if (((current->flags | flags) & 1) != 0 && current->hidden == 0) {
+                fn_82563688(self, mode, current, callback, user);
+            }
+            if (visit != 0) {
+                visit(current, mode, fn_827F6318(self), user);
+            }
+            current = (Record_82563400 *)((char *)current + current->size);
+        }
+        fn_827F62A8(self, alpha, 0);
+        fn_827F6430(self, fade);
+    }
+}
