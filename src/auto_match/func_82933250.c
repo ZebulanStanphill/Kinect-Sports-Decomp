@@ -1,70 +1,89 @@
-extern int fn_829301D0();
-extern int fn_82934160();
-extern unsigned int lbl_8202F194;
+extern char lbl_8202F194[];
+extern int *fn_82934160();
+extern void *fn_829301D0(int, int, int);
 
+typedef struct Q_82933250 {
+    unsigned __int64 v[4];
+} Q_82933250;
 
-unsigned int * fn_82933250(int param_1)
+struct Sub_82933250;
 
+typedef struct SubVT_82933250 {
+    int pad;
+    struct Sub_82933250 *(*clone)(struct Sub_82933250 *self);
+} SubVT_82933250;
+
+typedef struct Sub_82933250 {
+    SubVT_82933250 *vt;
+} Sub_82933250;
+
+typedef struct Obj_82933250 {
+    void *vt;
+    int f04;
+    int f08;
+    int f0c;
+    Sub_82933250 *f10;
+    int f14;
+    int f18;
+    int f1c;
+    Sub_82933250 *f20;
+    Sub_82933250 *f24;
+    int f28;
+    int f2c;
+    Q_82933250 q;
+} Obj_82933250;
+
+Obj_82933250 *fn_82933250(Obj_82933250 *src)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  
-  puVar1 = (unsigned int *)fn_82934160();
-  puVar1 = (unsigned int *)fn_829301D0(*puVar1,0x50,0x10);
-  if (puVar1 == (unsigned int *)0x0) {
-    puVar1 = (unsigned int *)0x0;
-  }
-  else {
-    puVar1[2] = 0;
-    puVar1[1] = 0xe;
-    *puVar1 = &lbl_8202F194;
-    puVar1[3] = 0;
-    puVar1[4] = 0;
-    puVar1[5] = 0;
-    puVar1[6] = 0;
-    puVar1[7] = 0;
-    puVar1[8] = 0;
-    puVar1[9] = 0;
-    puVar1[10] = 1;
-    puVar1[0xb] = 0;
-    *(unsigned __int64 *)(puVar1 + 0xc) = 0;
-    *(unsigned __int64 *)(puVar1 + 0xe) = 0;
-    *(unsigned __int64 *)(puVar1 + 0x10) = 0;
-    *(unsigned __int64 *)(puVar1 + 0x12) = 0;
-  }
-  if (puVar1 != (unsigned int *)0x0) {
-    puVar1[5] = *(unsigned int *)(param_1 + 0x14);
-    puVar1[6] = *(unsigned int *)(param_1 + 0x18);
-    puVar1[7] = *(unsigned int *)(param_1 + 0x1c);
-    puVar1[10] = *(unsigned int *)(param_1 + 0x28);
-    *(unsigned __int64 *)(puVar1 + 0xc) = *(unsigned __int64 *)(param_1 + 0x30);
-    *(unsigned __int64 *)(puVar1 + 0xe) = *(unsigned __int64 *)(param_1 + 0x38);
-    *(unsigned __int64 *)(puVar1 + 0x10) = *(unsigned __int64 *)(param_1 + 0x40);
-    *(unsigned __int64 *)(puVar1 + 0x12) = *(unsigned __int64 *)(param_1 + 0x48);
-    puVar1[0xb] = *(unsigned int *)(param_1 + 0x2c);
-    if (*(int **)(param_1 + 0x10) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x10) + 4))();
-      puVar1[4] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x20) != (int *)0x0) {
-      iVar2 = (**(int (***)())(**(int **)(param_1 + 0x20) + 4))();
-      puVar1[8] = iVar2;
-      if (iVar2 == 0) {
-        return (unsigned int *)0x0;
-      }
-    }
-    if (*(int **)(param_1 + 0x24) == (int *)0x0) {
-      return puVar1;
-    }
-    iVar2 = (**(int (***)())(**(int **)(param_1 + 0x24) + 4))();
-    puVar1[9] = iVar2;
-    if (iVar2 != 0) {
-      return puVar1;
-    }
-  }
-  return (unsigned int *)0x0;
-}
+    Obj_82933250 *mem;
+    Obj_82933250 *o;
 
+    mem = fn_829301D0(*fn_82934160(), 0x50, 0x10);
+    if (mem != 0) {
+        mem->vt = lbl_8202F194;
+        mem->f04 = 0xe;
+        mem->f08 = 0;
+        mem->f0c = 0;
+        mem->f10 = 0;
+        mem->f14 = 0;
+        mem->f18 = 0;
+        mem->f1c = 0;
+        mem->f20 = 0;
+        mem->f24 = 0;
+        mem->f28 = 1;
+        mem->f2c = 0;
+        mem->q.v[0] = 0;
+        mem->q.v[1] = 0;
+        mem->q.v[2] = 0;
+        mem->q.v[3] = 0;
+        o = mem;
+    } else {
+        o = 0;
+    }
+    if (o == 0)
+        return 0;
+    o->f14 = src->f14;
+    o->f18 = src->f18;
+    o->f1c = src->f1c;
+    o->f28 = src->f28;
+    o->q = src->q;
+    o->f2c = src->f2c;
+    if (src->f10 != 0) {
+        o->f10 = src->f10->vt->clone(src->f10);
+        if (o->f10 == 0)
+            goto fail;
+    }
+    if (src->f20 != 0) {
+        o->f20 = src->f20->vt->clone(src->f20);
+        if (o->f20 == 0)
+            goto fail;
+    }
+    if (src->f24 != 0) {
+        o->f24 = src->f24->vt->clone(src->f24);
+        if (o->f24 == 0)
+            goto fail;
+    }
+    return o;
+fail:
+    return 0;
+}

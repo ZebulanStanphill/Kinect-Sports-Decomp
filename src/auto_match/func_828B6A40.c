@@ -1,16 +1,31 @@
-extern int fn_82F63CA0();
+void *memmove(void *destination, const void *source, unsigned int size);
 
+typedef struct Vector_828B6A40 {
+    int *first;
+    int *last;
+} Vector_828B6A40;
 
-void fn_828B6A40(int param_1,int param_2)
+typedef struct Object_828B6A40 {
+    char padding[0x28];
+    Vector_828B6A40 entries;
+} Object_828B6A40;
 
+static __forceinline void Erase(Vector_828B6A40 *entries, int *where)
 {
-  int *piVar1;
-  
-  for (piVar1 = *(int **)(param_1 + 0x28);
-      (piVar1 != *(int **)(param_1 + 0x2c) && (*piVar1 != param_2)); piVar1 = piVar1 + 1) {
-  }
-  fn_82F63CA0(piVar1,piVar1 + 1,(*(int *)(param_1 + 0x2c) - (int)(piVar1 + 1) >> 2) << 2);
-  *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + -4;
-  return;
+    int *next = where + 1;
+    memmove(where, next, (entries->last - next) * sizeof(*next));
+    entries->last--;
 }
 
+void fn_828B6A40(Object_828B6A40 *self, unsigned int value)
+{
+    int *end = self->entries.last;
+    int *entry;
+
+    for (entry = self->entries.first; entry != end; entry++) {
+        if ((unsigned int)*entry == value) {
+            break;
+        }
+    }
+    Erase(&self->entries, entry);
+}

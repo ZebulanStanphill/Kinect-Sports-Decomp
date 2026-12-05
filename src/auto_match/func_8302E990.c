@@ -1,30 +1,34 @@
-void fn_8302E990(int *param_1,int param_2,unsigned int param_3)
+typedef struct Node_8302E990 {
+    int value;
+    unsigned int key;
+    struct Node_8302E990 *next;
+} Node_8302E990;
 
+typedef struct Iter_8302E990 {
+    Node_8302E990 **buckets;
+    unsigned int index;
+    Node_8302E990 *node;
+    Node_8302E990 *prev;
+} Iter_8302E990;
+
+void fn_8302E990(Iter_8302E990 *it, Node_8302E990 **table, unsigned int key)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  
-  *param_1 = param_2;
-  param_1[3] = 0;
-  uVar3 = (unsigned __int64)param_3 * 0x8421085 >> 0x20;
-  uVar3 = ((param_3 - uVar3 & 0xffffffff) >> 1) + uVar3 >> 4;
-  uVar3 = (unsigned __int64)param_3 - ((uVar3 & 0x7ffffff) * 0x20 - uVar3);
-  param_1[1] = (int)uVar3;
-  iVar2 = *(int *)((int)((uVar3 & 0xffffffff) << 2) + param_2);
-  param_1[2] = iVar2;
-  if (iVar2 == 0) {
-    return;
-  }
-  do {
-    iVar2 = param_1[2];
-    if (*(unsigned int *)(iVar2 + 4) == param_3) {
-      return;
-    }
-    iVar1 = *(int *)(iVar2 + 8);
-    param_1[3] = iVar2;
-    param_1[2] = iVar1;
-  } while (iVar1 != 0);
-  return;
-}
+    unsigned int index;
 
+    it->buckets = table;
+    it->prev = 0;
+    index = key % 31;
+    it->index = index;
+    it->node = table[index];
+    while (it->node != 0) {
+        Node_8302E990 *n = it->node;
+        if (n->key == key) {
+            return;
+        }
+        {
+            Node_8302E990 *next = n->next;
+            it->prev = n;
+            it->node = next;
+        }
+    }
+}

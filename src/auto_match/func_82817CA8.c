@@ -1,34 +1,50 @@
-unsigned __int64
-fn_82817CA8(int *param_1,unsigned __int64 param_2,int param_3,int param_4,unsigned int *param_5,int (**param_6)())
+typedef int (*Compare_82817CA8)(unsigned int, unsigned int);
 
+typedef struct Entry_82817CA8 {
+    unsigned int alternate;
+    unsigned int primary;
+    unsigned int value;
+} Entry_82817CA8;
+
+typedef struct List_82817CA8 {
+    int count;
+    Entry_82817CA8 *data;
+} List_82817CA8;
+
+int fn_82817CA8(List_82817CA8 *self, unsigned int key, int nth, unsigned int mode, Entry_82817CA8 **out,
+                Compare_82817CA8 compare)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  
-  iVar2 = 0;
-  *param_5 = 0;
-  if ((((param_1 != (int *)0x0) && ((param_2 & 0xffffffff) != 0)) && (param_6 != (int (**)())0x0)) &&
-     (piVar3 = (int *)param_1[1], piVar3 < piVar3 + *param_1 * 3)) {
-    do {
-      if (param_4 == 0) {
-        iVar1 = piVar3[1];
-LAB_82817d20:
-        if ((iVar1 != 0) && (iVar1 = (*param_6)(iVar1,param_2), iVar1 == 0)) {
-          if (param_3 == iVar2) {
-            *param_5 = (unsigned int)piVar3;
-            return 1;
-          }
-          iVar2 = iVar2 + 1;
+    Entry_82817CA8 *entry;
+    Entry_82817CA8 *first;
+    *out = 0;
+    if (self && key && compare) {
+        int count = 0;
+        first = self->data;
+        entry = first;
+        if (first < first + self->count) {
+            do {
+                unsigned int value;
+                switch (mode) {
+                case 1:
+                    value = entry->alternate;
+                    break;
+                case 0:
+                    value = entry->primary;
+                    break;
+                default:
+                    goto next;
+                }
+                if (value && compare(value, key) == 0) {
+                    if (nth == count) {
+                        *out = entry;
+                        return 1;
+                    }
+                    count++;
+                }
+            next:
+                entry++;
+            } while (entry < self->data + self->count);
         }
-      }
-      else if (param_4 == 1) {
-        iVar1 = *piVar3;
-        goto LAB_82817d20;
-      }
-      piVar3 = piVar3 + 3;
-    } while (piVar3 < (int *)(*param_1 * 0xc + param_1[1]));
-  }
-  return 0;
+    }
+    return 0;
 }
-
