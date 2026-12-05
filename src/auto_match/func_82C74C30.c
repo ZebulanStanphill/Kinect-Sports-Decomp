@@ -1,66 +1,88 @@
-extern int fn_82F68CC0();
+/* Copies the three planes of the source frame into the destination frame row by row, or (when
+   deferred copies are enabled) queues a copy record on the destination surface instead. */
+extern void *memcpy(void *dst, const void *src, unsigned int size);
 
+typedef struct Surface_82C74C30 Surface_82C74C30;
 
-void fn_82C74C30(int param_1)
+typedef struct CopyRecord_82C74C30 {
+    int kind;                 /* 0x00 */
+    Surface_82C74C30 *source; /* 0x04 */
+    int format;               /* 0x08 */
+    int strideA;              /* 0x0C */
+    int strideB;              /* 0x10 */
+    int offsetA;              /* 0x14 */
+    int offsetB;              /* 0x18 */
+    int pad1C[10];
+} CopyRecord_82C74C30;
 
+struct Surface_82C74C30 {
+    char pad000[0x30];
+    CopyRecord_82C74C30 records[8]; /* 0x030 */
+    int recordCount;                /* 0x250 */
+    char pad254[0x268 - 0x254];
+    int frameId; /* 0x268 */
+};
+
+typedef struct Decoder_82C74C30 {
+    char pad0000[0x8c];
+    int format; /* 0x08C */
+    char pad0090[0xc8 - 0x90];
+    int rows;             /* 0x0C8 */
+    unsigned int strideA; /* 0x0CC */
+    unsigned int strideB; /* 0x0D0 */
+    char pad00D4[0xdc - 0xd4];
+    unsigned int offsetA; /* 0x0DC */
+    unsigned int offsetB; /* 0x0E0 */
+    char pad00E4[0xea0 - 0xe4];
+    Surface_82C74C30 *source; /* 0xEA0 */
+    char pad0EA4[0xeb0 - 0xea4];
+    Surface_82C74C30 *dest; /* 0xEB0 */
+    char pad0EB4[0xec0 - 0xeb4];
+    unsigned char *sourcePlanes[3]; /* 0xEC0 */
+    char pad0ECC[0xef8 - 0xecc];
+    unsigned char *destPlanes[3]; /* 0xEF8 */
+    char pad0F04[0x3e5c - 0xf04];
+    int deferCopies; /* 0x3E5C */
+    char pad3E60[0x4fc0 - 0x3e60];
+    int copyDisabled; /* 0x4FC0 */
+} Decoder_82C74C30;
+
+void fn_82C74C30(Decoder_82C74C30 *dec)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int iVar5;
-  __int64 lVar6;
-  __int64 lVar7;
-  __int64 lVar8;
-  __int64 lVar9;
-  __int64 lVar10;
-  __int64 lVar11;
-  
-  uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0xe0);
-  lVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0xec0) + (unsigned __int64)*(unsigned int *)(param_1 + 0xdc);
-  lVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0xef8) + (unsigned __int64)*(unsigned int *)(param_1 + 0xdc);
-  uVar1 = *(unsigned int *)(param_1 + 0xefc);
-  lVar10 = *(unsigned int *)(param_1 + 0xec4) + uVar3;
-  uVar2 = *(unsigned int *)(param_1 + 0xf00);
-  lVar8 = *(unsigned int *)(param_1 + 0xec8) + uVar3;
-  *(unsigned int *)(*(int *)(param_1 + 0xeb0) + 0x268) =
-       *(unsigned int *)(*(int *)(param_1 + 0xea0) + 0x268);
-  lVar11 = uVar1 + uVar3;
-  lVar9 = uVar2 + uVar3;
-  if ((*(int *)(param_1 + 0x3e5c) == 0) || (*(int *)(param_1 + 0x4fc0) != 0)) {
-    iVar5 = 0;
-    if (0 < *(int *)(param_1 + 200)) {
-      do {
-        fn_82F68CC0(lVar11,lVar10,*(unsigned int *)(param_1 + 0xd0));
-        uVar1 = *(unsigned int *)(param_1 + 0xd0);
-        lVar11 = (unsigned __int64)uVar1 + lVar11;
-        lVar10 = (unsigned __int64)uVar1 + lVar10;
-        fn_82F68CC0(lVar9,lVar8,uVar1);
-        lVar9 = (unsigned __int64)*(unsigned int *)(param_1 + 0xd0) + lVar9;
-        lVar8 = (unsigned __int64)*(unsigned int *)(param_1 + 0xd0) + lVar8;
-        fn_82F68CC0(lVar7,lVar6,*(unsigned int *)(param_1 + 0xcc));
-        uVar1 = *(unsigned int *)(param_1 + 0xcc);
-        lVar7 = (unsigned __int64)uVar1 + lVar7;
-        lVar6 = (unsigned __int64)uVar1 + lVar6;
-        fn_82F68CC0(lVar7,lVar6,uVar1);
-        iVar5 = iVar5 + 1;
-        lVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0xcc) + lVar7;
-        lVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0xcc) + lVar6;
-      } while (iVar5 < *(int *)(param_1 + 200));
-    }
-  }
-  else {
-    iVar5 = *(int *)(param_1 + 0xeb0);
-    iVar4 = *(int *)(iVar5 + 0x250) * 0x44 + iVar5;
-    *(int *)(iVar5 + 0x250) = *(int *)(iVar5 + 0x250) + 1;
-    *(unsigned int *)(iVar4 + 0x30) = 2;
-    *(unsigned int *)(iVar4 + 0x34) = *(unsigned int *)(param_1 + 0xea0);
-    *(unsigned int *)(iVar4 + 0x3c) = *(unsigned int *)(param_1 + 0xcc);
-    *(unsigned int *)(iVar4 + 0x40) = *(unsigned int *)(param_1 + 0xd0);
-    *(unsigned int *)(iVar4 + 0x38) = *(unsigned int *)(param_1 + 0x8c);
-    *(unsigned int *)(iVar4 + 0x44) = *(unsigned int *)(param_1 + 0xdc);
-    *(unsigned int *)(iVar4 + 0x48) = *(unsigned int *)(param_1 + 0xe0);
-  }
-  return;
-}
+    unsigned char *srcA = dec->sourcePlanes[0] + dec->offsetA;
+    unsigned char *srcB1 = dec->sourcePlanes[1] + dec->offsetB;
+    unsigned char *srcB2 = dec->sourcePlanes[2] + dec->offsetB;
+    unsigned char *dstA = dec->destPlanes[0] + dec->offsetA;
+    unsigned char *dstB1 = dec->destPlanes[1] + dec->offsetB;
+    unsigned char *dstB2 = dec->destPlanes[2] + dec->offsetB;
+    int i;
 
+    dec->dest->frameId = dec->source->frameId;
+    if (dec->deferCopies != 0 && dec->copyDisabled == 0) {
+        Surface_82C74C30 *surface = dec->dest;
+        CopyRecord_82C74C30 *record = &surface->records[surface->recordCount];
+        surface->recordCount++;
+        record->kind = 2;
+        record->source = dec->source;
+        record->strideA = dec->strideA;
+        record->strideB = dec->strideB;
+        record->format = dec->format;
+        record->offsetA = dec->offsetA;
+        record->offsetB = dec->offsetB;
+        return;
+    }
+    for (i = 0; i < dec->rows; i++) {
+        memcpy(dstB1, srcB1, dec->strideB);
+        dstB1 += dec->strideB;
+        srcB1 += dec->strideB;
+        memcpy(dstB2, srcB2, dec->strideB);
+        dstB2 += dec->strideB;
+        srcB2 += dec->strideB;
+        memcpy(dstA, srcA, dec->strideA);
+        dstA += dec->strideA;
+        srcA += dec->strideA;
+        memcpy(dstA, srcA, dec->strideA);
+        dstA += dec->strideA;
+        srcA += dec->strideA;
+    }
+}

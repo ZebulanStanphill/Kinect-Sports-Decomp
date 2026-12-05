@@ -1,27 +1,23 @@
-typedef unsigned char bool;
-
-
-bool fn_8280B540(double param_1,float *param_2,float *param_3)
-
+/* Whether two 4x4 matrices are equal within eps: every element pair, column by column, differs
+   by at most eps (compared squared). */
+int fn_8280B540(float *a, float *b, float eps)
 {
-  float fVar1;
-  
-  fVar1 = (float)(param_1 * param_1);
-  return (param_2[0xf] - param_3[0xf]) * (param_2[0xf] - param_3[0xf]) <= fVar1 &&
-         ((param_2[0xb] - param_3[0xb]) * (param_2[0xb] - param_3[0xb]) <= fVar1 &&
-         ((param_2[7] - param_3[7]) * (param_2[7] - param_3[7]) <= fVar1 &&
-         ((param_2[3] - param_3[3]) * (param_2[3] - param_3[3]) <= fVar1 &&
-         ((param_2[0xe] - param_3[0xe]) * (param_2[0xe] - param_3[0xe]) <= fVar1 &&
-         ((param_2[10] - param_3[10]) * (param_2[10] - param_3[10]) <= fVar1 &&
-         ((param_2[6] - param_3[6]) * (param_2[6] - param_3[6]) <= fVar1 &&
-         ((param_2[2] - param_3[2]) * (param_2[2] - param_3[2]) <= fVar1 &&
-         ((param_2[0xd] - param_3[0xd]) * (param_2[0xd] - param_3[0xd]) <= fVar1 &&
-         ((param_2[9] - param_3[9]) * (param_2[9] - param_3[9]) <= fVar1 &&
-         ((param_2[5] - param_3[5]) * (param_2[5] - param_3[5]) <= fVar1 &&
-         ((param_2[1] - param_3[1]) * (param_2[1] - param_3[1]) <= fVar1 &&
-         ((param_2[0xc] - param_3[0xc]) * (param_2[0xc] - param_3[0xc]) <= fVar1 &&
-         ((param_2[8] - param_3[8]) * (param_2[8] - param_3[8]) <= fVar1 &&
-         ((param_2[4] - param_3[4]) * (param_2[4] - param_3[4]) <= fVar1 &&
-         (*param_2 - *param_3) * (*param_2 - *param_3) <= fVar1))))))))))))));
+    float e = eps * eps;
+    int equal = (a[0] - b[0]) * (a[0] - b[0]) <= e;
+    equal &= (a[4] - b[4]) * (a[4] - b[4]) <= e;
+    equal &= (a[8] - b[8]) * (a[8] - b[8]) <= e;
+    equal &= (a[12] - b[12]) * (a[12] - b[12]) <= e;
+    equal &= (a[1] - b[1]) * (a[1] - b[1]) <= e;
+    equal &= (a[5] - b[5]) * (a[5] - b[5]) <= e;
+    equal &= (a[9] - b[9]) * (a[9] - b[9]) <= e;
+    equal &= (a[13] - b[13]) * (a[13] - b[13]) <= e;
+    equal &= (a[2] - b[2]) * (a[2] - b[2]) <= e;
+    equal &= (a[6] - b[6]) * (a[6] - b[6]) <= e;
+    equal &= (a[10] - b[10]) * (a[10] - b[10]) <= e;
+    equal &= (a[14] - b[14]) * (a[14] - b[14]) <= e;
+    equal &= (a[3] - b[3]) * (a[3] - b[3]) <= e;
+    equal &= (a[7] - b[7]) * (a[7] - b[7]) <= e;
+    equal &= (a[11] - b[11]) * (a[11] - b[11]) <= e;
+    equal &= (a[15] - b[15]) * (a[15] - b[15]) <= e;
+    return equal;
 }
-

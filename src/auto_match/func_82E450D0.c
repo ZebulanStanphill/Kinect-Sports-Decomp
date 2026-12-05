@@ -1,27 +1,24 @@
-extern int fn_82E44D20();
-extern int fn_82E44DA0();
-extern int fn_82F64CE0();
-extern int fn_82F700E0();
+typedef struct WideBuffer_82E450D0 {
+    unsigned int flags;   /* 0x00 */
+    int length;           /* 0x04 */
+    int capacity;         /* 0x08 */
+    unsigned short *data; /* 0x0c */
+} WideBuffer_82E450D0;
 
+extern int fn_82E44DA0(WideBuffer_82E450D0 *self, int size);
+extern void fn_82E44D20(WideBuffer_82E450D0 *self, int length);
+extern unsigned short *fn_82F700E0(void *a, unsigned short *dst, void *c);
+extern int fn_82F64CE0(const unsigned short *text);
 
-unsigned __int64 fn_82E450D0(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+/* Reserves 32 more characters, writes into the free space and extends the length by what was written. */
+int fn_82E450D0(WideBuffer_82E450D0 *self, void *a, void *c)
 {
-  int iVar3;
-  unsigned __int64 uVar1;
-  __int64 lVar2;
-  
-  iVar3 = fn_82E44DA0(param_1,(unsigned __int64)param_1[1] + 0x20);
-  if (iVar3 < 0) {
-    uVar1 = -(unsigned __int64)((*param_1 & 0x8000000) != 0) & 0xffffffff8007000e;
-  }
-  else {
-    fn_82F700E0(param_2,(unsigned __int64)param_1[3] + ((unsigned __int64)param_1[1] & 0x7fffffff) * 2,
-                      param_3);
-    lVar2 = fn_82F64CE0();
-    fn_82E44D20(param_1,lVar2 + (unsigned __int64)param_1[1]);
-    uVar1 = 0;
-  }
-  return uVar1;
-}
+    int written;
 
+    if (fn_82E44DA0(self, self->length + 0x20) < 0) {
+        return (self->flags & 0x08000000) ? 0x8007000e : 0;
+    }
+    written = fn_82F64CE0(fn_82F700E0(a, self->data + self->length, c));
+    fn_82E44D20(self, written + self->length);
+    return 0;
+}

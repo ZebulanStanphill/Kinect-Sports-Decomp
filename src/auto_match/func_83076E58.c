@@ -1,27 +1,30 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern int fn_83075D30();
-extern int fn_83075D40();
-extern int fn_83075D80();
-extern int fn_83075D90();
+#include "xdk/vectorintrinsics.h"
 
+/* Swaps the vector and the float of two 32-byte entries through their accessors. */
+typedef struct Entry_83076E58 {
+    __vector4 v;  /* 0x00 */
+    float weight; /* 0x10 */
+    char pad[0xc];
+} Entry_83076E58;
 
-void fn_83076E58(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+extern void fn_83075D30(__vector4 *out, Entry_83076E58 *entries, int i);
+extern float fn_83075D40(Entry_83076E58 *entries, int i);
+extern void fn_83075D80(Entry_83076E58 *entries, int i, __vector4 v);
+extern void fn_83075D90(Entry_83076E58 *entries, int i, float value);
 
+void fn_83076E58(Entry_83076E58 *entries, int a, int b)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned char auStack_50 [16];
-  unsigned char auStack_40 [64];
-  
-  fn_83075D30(auStack_40,param_1,param_2);
-  fn_83075D30(auStack_50,param_1,param_3);
-  uVar1 = fn_83075D40(param_1,param_2);
-  uVar2 = fn_83075D40(param_1,param_3);
-  fn_83075D80(param_1,param_2);
-  fn_83075D80(param_1,param_3);
-  fn_83075D90(uVar2,param_1,param_2);
-  fn_83075D90(uVar1,param_1,param_3);
-  return;
-}
+    __vector4 va;
+    __vector4 vb;
+    float wa;
+    float wb;
 
+    fn_83075D30(&va, entries, a);
+    fn_83075D30(&vb, entries, b);
+    wa = fn_83075D40(entries, a);
+    wb = fn_83075D40(entries, b);
+    fn_83075D80(entries, a, vb);
+    fn_83075D80(entries, b, va);
+    fn_83075D90(entries, a, wb);
+    fn_83075D90(entries, b, wa);
+}

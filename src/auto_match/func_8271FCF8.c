@@ -1,44 +1,67 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern int fn_8267B890();
-extern int fn_826824B0();
-extern int fn_826961B0();
-extern int fn_82696330();
-extern int fn_826A2B48();
+typedef struct Value_8271FCF8 {
+    unsigned char type;
+    char pad[15];
+} Value_8271FCF8;
 
+typedef struct Flag_8271FCF8 {
+    unsigned char set;
+    char pad[15];
+} Flag_8271FCF8;
 
-unsigned __int64 fn_8271FCF8(unsigned int *param_1,int *param_2)
+typedef struct Player_8271FCF8 {
+    char pad0[0x140];
+    char names[4]; /* 0x140 */
+    char pad144[0x288 - 0x144];
+    void *heap; /* 0x288 */
+} Player_8271FCF8;
 
+typedef struct Root_8271FCF8 {
+    Player_8271FCF8 *player;
+} Root_8271FCF8;
+
+typedef struct Target_8271FCF8 Target_8271FCF8;
+
+typedef struct TargetVtbl_8271FCF8 {
+    void *slots[10];
+    void (*Call)(Target_8271FCF8 *self, Root_8271FCF8 *root, void *names, Value_8271FCF8 *value,
+                 Flag_8271FCF8 *flag); /* 0x28 */
+} TargetVtbl_8271FCF8;
+
+struct Target_8271FCF8 {
+    TargetVtbl_8271FCF8 *vt;
+};
+
+extern void *fn_8267B890(void *heap, unsigned int size, int flags);
+extern void fn_826824B0(void *obj);
+extern Value_8271FCF8 *fn_826961B0(Value_8271FCF8 *value, void *obj);
+extern void fn_82696330(Value_8271FCF8 *value);
+extern void *fn_826A2B48(void *mem, Root_8271FCF8 *root);
+
+int fn_8271FCF8(Root_8271FCF8 *root, Target_8271FCF8 *target)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned char auStack_50 [16];
-  unsigned char auStack_40 [16];
-  
-  if (param_2 == (int *)0x0) {
-    uVar3 = 0;
-  }
-  else {
-    uVar4 = fn_8267B890(*(unsigned int *)(*param_1 + 0x288),0x48,0);
-    if ((uVar4 & 0xffffffff) == 0) {
-      uVar4 = 0;
-    }
-    else {
-      uVar4 = fn_826A2B48(uVar4,param_1);
-    }
-    uVar1 = *param_1;
-    iVar2 = *param_2;
-    auStack_50[0] = 1;
-    uVar3 = fn_826961B0(auStack_40,uVar4);
-    (**(int (***)())(iVar2 + 0x28))(param_2,param_1,(unsigned __int64)uVar1 + 0x140,uVar3,auStack_50);
-    fn_82696330(auStack_40);
-    if ((uVar4 & 0xffffffff) != 0) {
-      fn_826824B0(uVar4);
-    }
-    uVar3 = 1;
-  }
-  return uVar3;
-}
+    void *mem;
+    void *obj;
+    Flag_8271FCF8 flag;
+    Value_8271FCF8 value;
 
+    if (target == 0) {
+        return 0;
+    }
+    mem = fn_8267B890(root->player->heap, 0x48, 0);
+    if (mem != 0) {
+        obj = fn_826A2B48(mem, root);
+    } else {
+        obj = 0;
+    }
+    {
+        TargetVtbl_8271FCF8 *vt = target->vt;
+        void *names = root->player->names;
+        flag.set = 1;
+        vt->Call(target, root, names, fn_826961B0(&value, obj), &flag);
+    }
+    fn_82696330(&value);
+    if (obj != 0) {
+        fn_826824B0(obj);
+    }
+    return 1;
+}

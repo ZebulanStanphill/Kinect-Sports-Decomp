@@ -1,83 +1,121 @@
-extern int fn_82E6FC88();
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
+typedef struct Sample_82E71308 Sample_82E71308;
+typedef struct Reader_82E71308 Reader_82E71308;
+typedef struct Self_82E71308 Self_82E71308;
 
+typedef struct SampleVtbl_82E71308 {
+    void *QueryInterface;
+    unsigned int (*AddRef)(Sample_82E71308 *self);
+    unsigned int (*Release)(Sample_82E71308 *self);
+    void *slots[8];
+    int (*Read)(Sample_82E71308 *self, unsigned int offset, unsigned short stream, int arg,
+                unsigned __int64 *out);
+} SampleVtbl_82E71308;
 
-__int64 fn_82E71308(int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,__int64 *param_4,
-                      unsigned int *param_5,unsigned int *param_6)
+struct Sample_82E71308 {
+    SampleVtbl_82E71308 *vt;
+};
 
+typedef struct ReaderVtbl_82E71308 {
+    void *slots[17];
+    int (*GetBase)(Reader_82E71308 *self, unsigned int *out);
+    int (*Find)(Reader_82E71308 *self, unsigned __int64 pos, Sample_82E71308 **sample, int *extra);
+    int (*GetStart)(Reader_82E71308 *self, Sample_82E71308 *sample, unsigned __int64 *out);
+    int (*GetOffset)(Reader_82E71308 *self, Sample_82E71308 *sample, unsigned __int64 *out);
+} ReaderVtbl_82E71308;
+
+struct Reader_82E71308 {
+    ReaderVtbl_82E71308 *vt;
+};
+
+typedef struct SelfVtbl_82E71308 {
+    void *slot0;
+    void *slot1;
+    int (*GetUnit)(Self_82E71308 *self, unsigned int *unit);
+} SelfVtbl_82E71308;
+
+struct Self_82E71308 {
+    SelfVtbl_82E71308 *vt;
+    int a;
+    unsigned short stream;
+    char pad0a[0x30 - 0xa];
+    unsigned __int64 origin;
+    char pad38[0x58 - 0x38];
+    Reader_82E71308 *reader;
+};
+
+extern int fn_82E6FC88(Self_82E71308 *self, unsigned __int64 pos);
+
+int fn_82E71308(Self_82E71308 *self, unsigned __int64 position, int flags, unsigned __int64 *outPosition,
+                Sample_82E71308 **outSample, int *outExtra)
 {
-  __int64 lVar1;
-  int *piStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-  unsigned __int64 uStack_60;
-  __int64 lStack_58;
-  __int64 alStack_50;
-  
-  if (param_4 == (__int64 *)0x0) {
-    lVar1 = -0x7fffbffd;
-  }
-  else {
-    *param_4 = 0;
-    if (param_1[0x16] == 0) {
-      lVar1 = -0x3ff2c945;
-    }
-    else {
-      piStack_70 = (int *)0x0;
-      uStack_64 = 0;
-      uStack_6c = 0;
-      lVar1 = (**(int (***)())(*param_1 + 8))(param_1,&uStack_6c);
-      if ((-1 < lVar1) &&
-         (lVar1 = (**(int (***)())(*(int *)param_1[0x16] + 0x48))
-                            ((int *)param_1[0x16],uStack_6c * param_2,&piStack_70,&uStack_64),
-         -1 < lVar1)) {
-        alStack_50 = 0;
-        lVar1 = (**(int (***)())(*(int *)param_1[0x16] + 0x4c))
-                          ((int *)param_1[0x16],piStack_70,&alStack_50);
-        if (-1 < lVar1) {
-          uStack_68 = 0;
-          lVar1 = (**(int (***)())(*(int *)param_1[0x16] + 0x44))((int *)param_1[0x16],&uStack_68);
-          if (-1 < lVar1) {
-            uStack_60 = 0;
-            lVar1 = (**(int (***)())(*(int *)param_1[0x16] + 0x50))
-                              ((int *)param_1[0x16],piStack_70,&uStack_60);
-            if (-1 < lVar1) {
-              if (param_2 - uStack_60 < 0x100000000) {
-                lStack_58 = 0;
-                lVar1 = (**(int (***)())(*piStack_70 + 0x2c))
-                                  (piStack_70,(param_2 & 0xffffffff) - (uStack_60 & 0xffffffff),
-                                   *(unsigned short *)(param_1 + 2),param_3,&lStack_58);
-                if (-1 < lVar1) {
-                  *param_4 = *(__int64 *)(param_1 + 0xc) + (unsigned __int64)uStack_68 + lStack_58 +
-                             alStack_50;
-                  lVar1 = fn_82E6FC88(param_1);
-                  if (-1 < lVar1) {
-                    if (param_5 != (unsigned int *)0x0) {
-                      *param_5 = piStack_70;
-                      (**(int (***)())(*piStack_70 + 4))();
-                    }
-                    if (param_6 != (unsigned int *)0x0) {
-                      *param_6 = uStack_64;
-                    }
-                  }
-                }
-              }
-              else {
-                lVar1 = -0x3ff2c566;
-              }
-            }
-          }
-        }
-      }
-      if (piStack_70 != (int *)0x0) {
-        (**(int (***)())(*piStack_70 + 8))();
-      }
-    }
-  }
-  return lVar1;
-}
+    int hr;
+    Sample_82E71308 *sample;
+    int extra;
+    unsigned int unit;
+    unsigned __int64 start;
+    unsigned int base;
+    unsigned __int64 offset;
+    unsigned __int64 pos;
+    unsigned short stream;
 
+    if (outPosition == 0) {
+        return 0x80004003;
+    }
+    *outPosition = 0;
+    if (self->reader == 0) {
+        return 0xc00d36bb;
+    }
+    sample = 0;
+    extra = 0;
+    unit = 0;
+    hr = self->vt->GetUnit(self, &unit);
+    if (hr < 0) {
+        goto done;
+    }
+    hr = self->reader->vt->Find(self->reader, unit * position, &sample, &extra);
+    if (hr < 0) {
+        goto done;
+    }
+    start = 0;
+    hr = self->reader->vt->GetStart(self->reader, sample, &start);
+    if (hr < 0) {
+        goto done;
+    }
+    base = 0;
+    hr = self->reader->vt->GetBase(self->reader, &base);
+    if (hr < 0) {
+        goto done;
+    }
+    offset = 0;
+    hr = self->reader->vt->GetOffset(self->reader, sample, &offset);
+    if (hr < 0) {
+        goto done;
+    }
+    if (position - offset > 0xffffffff) {
+        hr = 0xc00d3a9a;
+        goto done;
+    }
+    stream = self->stream;
+    pos = 0;
+    hr = sample->vt->Read(sample, (unsigned int)position - (unsigned int)offset, stream, flags, &pos);
+    if (hr < 0) {
+        goto done;
+    }
+    *outPosition = self->origin + base + pos + start;
+    hr = fn_82E6FC88(self, *outPosition);
+    if (hr < 0) {
+        goto done;
+    }
+    if (outSample != 0) {
+        *outSample = sample;
+        sample->vt->AddRef(sample);
+    }
+    if (outExtra != 0) {
+        *outExtra = extra;
+    }
+done:
+    if (sample != 0) {
+        sample->vt->Release(sample);
+    }
+    return hr;
+}

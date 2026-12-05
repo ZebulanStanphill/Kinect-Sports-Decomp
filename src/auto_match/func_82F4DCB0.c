@@ -1,24 +1,17 @@
-extern unsigned int lbl_8326183C;
+/* Returns (by value) one of the two 16-byte entries at 0x2D90 of the global table; an index past
+   the pair selects the first one. */
+typedef struct Entry_82F4DCB0 {
+    unsigned int v[4];
+} Entry_82F4DCB0;
 
+typedef struct Table_82F4DCB0 {
+    Entry_82F4DCB0 entries[0x2d9]; /* 0x0000 */
+    Entry_82F4DCB0 pair[2];        /* 0x2D90 */
+} Table_82F4DCB0;
 
-void fn_82F4DCB0(unsigned int *param_1,unsigned int param_2)
+extern Table_82F4DCB0 *lbl_8326183C;
 
+Entry_82F4DCB0 fn_82F4DCB0(unsigned int index)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar5;
-  
-  iVar5 = ((-(unsigned int)(param_2 < 2) & param_2) + 0x2d9) * 0x10;
-  iVar4 = iVar5 + lbl_8326183C;
-  uVar1 = *(unsigned int *)(iVar4 + 4);
-  uVar2 = *(unsigned int *)(iVar4 + 8);
-  uVar3 = *(unsigned int *)(iVar4 + 0xc);
-  *param_1 = *(unsigned int *)(iVar5 + lbl_8326183C);
-  param_1[1] = uVar1;
-  param_1[2] = uVar2;
-  param_1[3] = uVar3;
-  return;
+    return lbl_8326183C->pair[index < 2 ? index : 0];
 }
-

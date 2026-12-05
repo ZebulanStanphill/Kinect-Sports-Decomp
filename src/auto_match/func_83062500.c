@@ -1,25 +1,21 @@
-extern int fn_83061150();
-extern int fn_830612B8();
-extern int fn_830619F8();
-extern int fn_830621E8();
+extern void fn_830621E8(void *self, int context);
+extern unsigned char fn_83061150(void *self, int first, int context);
+extern unsigned char fn_830612B8(void *self, unsigned int count, float scale, int context);
+extern void fn_830619F8(void *self);
 
-
-unsigned char fn_83062500(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6)
-
+unsigned char fn_83062500(void *self, int first, unsigned int count, float scale, int context)
 {
-  char cVar1;
-  unsigned char bVar2;
-  unsigned char bVar3;
-  
-  fn_830621E8(param_2,param_6);
-  cVar1 = fn_83061150(param_2,param_3,param_6);
-  bVar2 = -(cVar1 != '\0') & 1;
-  if ((bVar2 != 0) || (bVar3 = 0, (param_4 & 0xffffffff) != 0)) {
-    cVar1 = fn_830612B8(param_1,param_2,param_4);
-    bVar3 = -(cVar1 != '\0') & bVar2;
-  }
-  fn_830619F8(param_2);
-  return bVar3;
-}
+    unsigned char ok = 1;
 
+    fn_830621E8(self, context);
+    if (!fn_83061150(self, first, context)) {
+        ok = 0;
+    }
+    if (ok || count != 0) {
+        if (!fn_830612B8(self, count, scale, context)) {
+            ok = 0;
+        }
+    }
+    fn_830619F8(self);
+    return ok;
+}
