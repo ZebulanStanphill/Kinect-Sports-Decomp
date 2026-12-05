@@ -1,31 +1,35 @@
-typedef unsigned char bool;
-#define false 0
-extern int fn_83008D30();
+typedef struct Scope_83000748 {
+    char pad0[0xc];
+    int id;                        /* 0x0c */
+    struct Scope_83000748 *parent; /* 0x10 */
+    int table;                     /* 0x14 */
+    char pad18[0x3d - 0x18];
+    unsigned char flags; /* 0x3d */
+} Scope_83000748;
 
+extern unsigned char fn_83008D30(int table, int key);
 
-void fn_83000748(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+static __forceinline Scope_83000748 *Parent_83000748(Scope_83000748 *s)
 {
-  bool bVar1;
-  char cVar2;
-  
-  bVar1 = false;
-  if ((param_4 & 0xff) == 0) {
-    bVar1 = *(int *)(param_1 + 0xc) == (int)param_2;
-  }
-  if (!bVar1) {
-    cVar2 = '\0';
-    if (((param_3 & 0xff) == 0) && (*(int *)(param_1 + 0x14) != 0)) {
-      cVar2 = fn_83008D30(*(int *)(param_1 + 0x14),param_2);
-      param_3 = 1;
-    }
-    if ((cVar2 == '\0') && (*(int *)(param_1 + 0x10) != 0)) {
-      if ((*(unsigned char *)(param_1 + 0x3d) & 0x20) != 0) {
-        param_4 = 1;
-      }
-      fn_83000748(*(int *)(param_1 + 0x10),param_2,param_3,param_4);
-    }
-  }
-  return;
+    return s->parent;
 }
 
+unsigned char fn_83000748(Scope_83000748 *s, int key, unsigned char searched, unsigned char skipSelf)
+{
+    unsigned char found = 0;
+
+    if (!skipSelf)
+        found = key == s->id;
+    if (!found) {
+        if (!searched && s->table != 0) {
+            found = fn_83008D30(s->table, key);
+            searched = 1;
+        }
+        if (!found && Parent_83000748(s) != 0) {
+            if (s->flags & 0x20)
+                skipSelf = 1;
+            found = fn_83000748(Parent_83000748(s), key, searched, skipSelf);
+        }
+    }
+    return found;
+}

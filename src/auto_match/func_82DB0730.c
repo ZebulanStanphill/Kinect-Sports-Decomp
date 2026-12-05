@@ -1,62 +1,114 @@
-extern int fn_82CE5410();
-extern int fn_83089E78();
-extern unsigned int iStack_3c;
-extern unsigned int iStack_40;
-extern unsigned int uStack_38;
+/* Collects pending events into a local hkArray (fn_83089E78), calls the handler registered
+   for each event type, then frees the array storage through the thread memory allocator. */
+typedef struct Collidable_82DB0730 {
+    char pad0[0x10];
+    signed char ownerOffset; /* 0x10 */
+} Collidable_82DB0730;
 
+typedef struct Owner_82DB0730 {
+    char pad0[0xcc];
+    int fcc; /* 0xcc */
+    char padd0[0x18];
+    unsigned char type; /* 0xe8 */
+} Owner_82DB0730;
 
-void fn_82DB0730(__int64 param_1,int *param_2)
+typedef struct Event_82DB0730 {
+    char kind;          /* 0x00 */
+    unsigned char type; /* 0x01 */
+    char pad2[6];
+    int arg8; /* 0x08 */
+    char padc[4];
+    Collidable_82DB0730 *a; /* 0x10 */
+    Collidable_82DB0730 *b; /* 0x14 */
+    char pad18[8];
+    char info20[0x10]; /* 0x20 */
+    char info30[0x10]; /* 0x30 */
+} Event_82DB0730;
 
+typedef struct Entry_82DB0730 {
+    Event_82DB0730 *event;
+    int extra;
+} Entry_82DB0730;
+
+typedef struct Array_82DB0730 {
+    Entry_82DB0730 *data;
+    int count;
+    int capacity;
+} Array_82DB0730;
+
+typedef void (*Handler_82DB0730)(Event_82DB0730 *e, void *info, Collidable_82DB0730 *a,
+                                 Collidable_82DB0730 *b, void *world, int arg, int value);
+
+typedef struct HandlerSlot_82DB0730 {
+    Handler_82DB0730 handler;
+    char pad4[0x4c];
+} HandlerSlot_82DB0730;
+
+typedef struct Table_82DB0730 {
+    char pad0[0x16c8];
+    HandlerSlot_82DB0730 slots[1];
+} Table_82DB0730;
+
+typedef struct World_82DB0730 {
+    Table_82DB0730 *table;
+} World_82DB0730;
+
+typedef struct Iface_82DB0730 Iface_82DB0730;
+
+typedef struct IfaceVtbl_82DB0730 {
+    void *f0;
+    void *f4;
+    void *f8;
+    void *fc;
+    void (*Free)(Iface_82DB0730 *, void *, int, int);
+} IfaceVtbl_82DB0730;
+
+struct Iface_82DB0730 {
+    IfaceVtbl_82DB0730 *vtbl;
+};
+
+typedef struct Ctx_82DB0730 {
+    char pad[0x10];
+    Iface_82DB0730 *alloc;
+} Ctx_82DB0730;
+
+extern Ctx_82DB0730 *fn_82CE5410(void);
+extern void fn_83089E78(void *queue, Array_82DB0730 *out);
+
+static __forceinline Owner_82DB0730 *GetOwner_82DB0730(Collidable_82DB0730 *c)
 {
-  int (**pcVar1)();
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  char *pcVar5;
-  int iVar6;
-  char *pcVar7;
-  int iVar8;
-  int iVar9;
-  struct { int first; int second; } stack_pair_40;
-
-  unsigned int uStack_38;
-  
-  stack_pair_40.first = 0;
-  stack_pair_40.second = 0;
-  uStack_38 = 0x80000000;
-  fn_83089E78(param_1 + 0x10,&stack_pair_40.first);
-  iVar6 = 0;
-  if (0 < stack_pair_40.second) {
-    iVar9 = 0;
-    do {
-      pcVar5 = *(char **)(iVar9 + stack_pair_40.first);
-      pcVar1 = *(int (***)())((unsigned int)(unsigned char)pcVar5[1] * 0x50 + *param_2 + 0x16c8);
-      if (pcVar1 != (int (**)())0x0) {
-        iVar2 = *(int *)(pcVar5 + 0x10);
-        iVar3 = *(int *)(pcVar5 + 0x14);
-        iVar8 = *(char *)(iVar2 + 0x10) + iVar2;
-        if (*(char *)(iVar8 + 0xe8) == '\x05') {
-          uVar4 = *(unsigned int *)(*(char *)(iVar3 + 0x10) + iVar3 + 0xcc);
-        }
-        else {
-          uVar4 = *(unsigned int *)(iVar8 + 0xcc);
-        }
-        pcVar7 = pcVar5 + 0x30;
-        if (*pcVar5 != '\x04') {
-          pcVar7 = pcVar5 + 0x20;
-        }
-        (*pcVar1)(pcVar5,pcVar7,iVar2,iVar3,param_2,*(unsigned int *)(pcVar5 + 8),uVar4);
-      }
-      iVar6 = iVar6 + 1;
-      iVar9 = iVar9 + 8;
-    } while (iVar6 < stack_pair_40.second);
-  }
-  iVar6 = fn_82CE5410();
-  stack_pair_40.second = 0;
-  if ((uStack_38 & 0x80000000) == 0) {
-    (**(int (***)())(**(int **)(iVar6 + 0x10) + 0x10))
-              (*(int **)(iVar6 + 0x10),stack_pair_40.first,uStack_38 & 0x3fffffff,8);
-  }
-  return;
+    return (Owner_82DB0730 *)((char *)c + c->ownerOffset);
 }
 
+void fn_82DB0730(char *self, World_82DB0730 *world)
+{
+    Array_82DB0730 arr;
+    Iface_82DB0730 *it;
+    int i;
+
+    arr.data = 0;
+    arr.count = 0;
+    arr.capacity = 0x80000000;
+    fn_83089E78(self + 0x10, &arr);
+    for (i = 0; i < arr.count; i++) {
+        Event_82DB0730 *e = arr.data[i].event;
+        Handler_82DB0730 h = world->table->slots[e->type].handler;
+        if (h != 0) {
+            Collidable_82DB0730 *a = e->a;
+            Collidable_82DB0730 *b = e->b;
+            Owner_82DB0730 *owner = GetOwner_82DB0730(a);
+            int value;
+            if (owner->type == 5) {
+                value = GetOwner_82DB0730(b)->fcc;
+            } else {
+                value = owner->fcc;
+            }
+            h(e, e->kind == 4 ? e->info30 : e->info20, a, b, world, e->arg8, value);
+        }
+    }
+    it = fn_82CE5410()->alloc;
+    arr.count = 0;
+    if ((arr.capacity & (1 << 31)) == 0) {
+        it->vtbl->Free(it, arr.data, arr.capacity & 0x3fffffff, 8);
+    }
+}

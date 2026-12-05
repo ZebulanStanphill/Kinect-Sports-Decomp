@@ -1,84 +1,120 @@
-extern int fn_8251FA58();
-extern int fn_82522ED8();
-extern int fn_82545950();
-extern int fn_82545A90();
+typedef struct Leaf_825F9498 {
+    char pad0[0x28];
+    struct Leaf_825F9498 *next;
+} Leaf_825F9498;
 
+typedef struct Inner_825F9498 {
+    char pad0[0x18];
+    struct Inner_825F9498 *next;
+} Inner_825F9498;
 
-void fn_825F9498(unsigned int *param_1)
+typedef struct Node_825F9498 {
+    char pad0[0x1c];
+    Inner_825F9498 *list;
+    struct Node_825F9498 *next;
+} Node_825F9498;
 
+typedef struct Slot_825F9498 {
+    int unk0;
+    int count;
+    Leaf_825F9498 *head;
+} Slot_825F9498;
+
+typedef struct Obj_825F9498 {
+    int count;
+    int unk4;
+    Node_825F9498 *nodes;
+    Slot_825F9498 slots[3];
+    void *buf30;
+    void *buf34;
+    void *buf38;
+    void *buf3c;
+    void *buf40;
+    void *res44;
+    void *res48;
+    void *res4c;
+    void *res50;
+    void *res54;
+    void *res58;
+} Obj_825F9498;
+
+extern void fn_8251FA58(void *buf);
+extern void fn_82522ED8(void *mem);
+extern void fn_82545950(void **res);
+extern void fn_82545A90(void **res);
+
+void fn_825F9498(Obj_825F9498 *obj)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  __int64 lVar4;
-  unsigned int *puVar5;
-  
-  if (param_1[0x16] != 0) {
-    fn_82545A90(param_1 + 0x16);
-  }
-  if (param_1[0x15] != 0) {
-    fn_82545950(param_1 + 0x15);
-  }
-  if (param_1[0x14] != 0) {
-    fn_82545A90(param_1 + 0x14);
-  }
-  if (param_1[0x13] != 0) {
-    fn_82545950(param_1 + 0x13);
-  }
-  if (param_1[0x12] != 0) {
-    fn_82545A90(param_1 + 0x12);
-  }
-  if (param_1[0x11] != 0) {
-    fn_82545950(param_1 + 0x11);
-  }
-  if (param_1[0xc] != 0) {
-    fn_8251FA58();
-    param_1[0xc] = 0;
-  }
-  if (param_1[0xd] != 0) {
-    fn_8251FA58();
-    param_1[0xd] = 0;
-  }
-  if (param_1[0xe] != 0) {
-    fn_8251FA58();
-    param_1[0xe] = 0;
-  }
-  if (param_1[0xf] != 0) {
-    fn_8251FA58();
-    param_1[0xf] = 0;
-  }
-  if (param_1[0x10] != 0) {
-    fn_8251FA58();
-    param_1[0x10] = 0;
-  }
-  iVar3 = param_1[2];
-  while (iVar3 != 0) {
-    iVar1 = *(int *)(iVar3 + 0x1c);
-    iVar2 = *(int *)(iVar3 + 0x20);
-    while (iVar1 != 0) {
-      iVar1 = *(int *)(iVar1 + 0x18);
-      fn_82522ED8();
-    }
-    *(unsigned int *)(iVar3 + 0x1c) = 0;
-    fn_82522ED8(iVar3);
-    iVar3 = iVar2;
-  }
-  *param_1 = 0;
-  puVar5 = param_1 + 2;
-  param_1[2] = 0;
-  lVar4 = 3;
-  do {
-    iVar3 = puVar5[3];
-    while (iVar3 != 0) {
-      iVar3 = *(int *)(iVar3 + 0x28);
-      fn_82522ED8();
-    }
-    puVar5[2] = 0;
-    lVar4 = lVar4 + -1;
-    puVar5 = puVar5 + 3;
-    *puVar5 = 0;
-  } while (lVar4 != 0);
-  fn_82522ED8(param_1);
-  return;
-}
+    Node_825F9498 *node;
+    Node_825F9498 *nextNode;
+    Inner_825F9498 *inner;
+    Inner_825F9498 *nextInner;
+    Leaf_825F9498 *leaf;
+    Leaf_825F9498 *nextLeaf;
+    int i;
 
+    if (obj->res58 != 0) {
+        fn_82545A90(&obj->res58);
+    }
+    if (obj->res54 != 0) {
+        fn_82545950(&obj->res54);
+    }
+    if (obj->res50 != 0) {
+        fn_82545A90(&obj->res50);
+    }
+    if (obj->res4c != 0) {
+        fn_82545950(&obj->res4c);
+    }
+    if (obj->res48 != 0) {
+        fn_82545A90(&obj->res48);
+    }
+    if (obj->res44 != 0) {
+        fn_82545950(&obj->res44);
+    }
+    if (obj->buf30 != 0) {
+        fn_8251FA58(obj->buf30);
+        obj->buf30 = 0;
+    }
+    if (obj->buf34 != 0) {
+        fn_8251FA58(obj->buf34);
+        obj->buf34 = 0;
+    }
+    if (obj->buf38 != 0) {
+        fn_8251FA58(obj->buf38);
+        obj->buf38 = 0;
+    }
+    if (obj->buf3c != 0) {
+        fn_8251FA58(obj->buf3c);
+        obj->buf3c = 0;
+    }
+    if (obj->buf40 != 0) {
+        fn_8251FA58(obj->buf40);
+        obj->buf40 = 0;
+    }
+    node = obj->nodes;
+    while (node != 0) {
+        inner = node->list;
+        nextNode = node->next;
+        while (inner != 0) {
+            nextInner = inner->next;
+            fn_82522ED8(inner);
+            inner = nextInner;
+        }
+        node->list = 0;
+        fn_82522ED8(node);
+        node = nextNode;
+    }
+    obj->count = 0;
+    obj->nodes = 0;
+    for (i = 0; i < 3; i++) {
+        leaf = obj->slots[i].head;
+        while (leaf != 0) {
+            nextLeaf = leaf->next;
+            fn_82522ED8(leaf);
+            leaf = nextLeaf;
+        }
+        obj->slots[i].count = 0;
+        obj->slots[i].head = 0;
+    }
+    fn_82522ED8(obj);
+}

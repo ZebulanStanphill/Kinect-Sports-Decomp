@@ -1,57 +1,53 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_70;
-extern int fn_8267B890();
-extern int fn_826824B0();
-extern int fn_82695750();
-extern int fn_82696330();
-extern int fn_826A1CC8();
-extern int fn_826B14D8();
-extern int fn_826C3560();
-extern unsigned int iStack_64;
-extern unsigned int iStack_68;
+typedef struct Holder_826B1688 {
+    void *first;
+    void *second;
+    unsigned char flags;
+} Holder_826B1688;
 
+typedef struct Entry_826B1688 {
+    unsigned int key;
+    int value;
+} Entry_826B1688;
 
-void fn_826B1688(unsigned __int64 param_1,int *param_2,int *param_3,unsigned char param_4)
+extern void *fn_8267B890(int allocator, int size, int align);
+extern void fn_826824B0(void *p);
+extern void fn_82695750(void *dst, Holder_826B1688 *src);
+extern void fn_82696330(void *p);
+extern void fn_826A1CC8(int owner, int *context, unsigned int key, void *holder, unsigned char *option);
+extern int fn_826B14D8(int obj, int kind);
+extern void *fn_826C3560(void *mem, int *context, int type, int value);
 
+void fn_826B1688(int owner, int *context, Entry_826B1688 *entries, unsigned char option)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned char auStack_70;
-  struct { int first; int second; } stack_pair_68;
+    int allocator;
+    int type;
+    unsigned char opt;
+    Holder_826B1688 holder;
+    unsigned char copy[16];
+    void *mem;
+    void *obj;
 
-  unsigned char bStack_60;
-  unsigned char auStack_50 [32];
-  
-  uVar1 = *(unsigned int *)(*param_2 + 0x288);
-  uVar3 = fn_826B14D8(*param_2,7);
-  iVar2 = *param_3;
-  while (iVar2 != 0) {
-    auStack_70 = param_4;
-    uVar4 = fn_8267B890(uVar1,0x34,0);
-    if ((uVar4 & 0xffffffff) == 0) {
-      stack_pair_68.first = 0;
+    allocator = *(int *)(*context + 0x288);
+    type = fn_826B14D8(*context, 7);
+    while (entries->key != 0) {
+        opt = option;
+        mem = fn_8267B890(allocator, 0x34, 0);
+        if (mem != 0)
+            obj = fn_826C3560(mem, context, type, entries->value);
+        else
+            obj = 0;
+        holder.first = obj;
+        holder.flags = 0;
+        holder.second = 0;
+        fn_82695750(copy, &holder);
+        fn_826A1CC8(owner, context, entries->key, copy, &opt);
+        fn_82696330(copy);
+        if ((holder.flags & 2) == 0 && holder.first != 0)
+            fn_826824B0(holder.first);
+        holder.first = 0;
+        if ((holder.flags & 1) == 0 && holder.second != 0)
+            fn_826824B0(holder.second);
+        holder.second = 0;
+        entries++;
     }
-    else {
-      stack_pair_68.first = fn_826C3560(uVar4,param_2,uVar3,param_3[1]);
-    }
-    bStack_60 = 0;
-    stack_pair_68.second = 0;
-    fn_82695750(auStack_50,&stack_pair_68.first);
-    fn_826A1CC8(param_1,param_2,*param_3,auStack_50,&auStack_70);
-    fn_82696330(auStack_50);
-    if (((bStack_60 & 2) == 0) && (stack_pair_68.first != 0)) {
-      fn_826824B0();
-    }
-    stack_pair_68.first = 0;
-    if (((bStack_60 & 1) == 0) && (stack_pair_68.second != 0)) {
-      fn_826824B0();
-    }
-    param_3 = param_3 + 2;
-    iVar2 = *param_3;
-    stack_pair_68.second = 0;
-  }
-  return;
 }
-

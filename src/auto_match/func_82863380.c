@@ -1,29 +1,27 @@
-extern int fn_828611B8();
-extern int fn_82F68CC0();
-extern unsigned int uRam832116a8;
-extern unsigned int uRam832116b0;
+extern void *memcpy(void *, const void *, unsigned int);
 
+typedef struct Item_82863380 {
+    int header;
+    char data[0xa8];
+    char matrix[0x28];
+} Item_82863380;
 
-void fn_82863380(unsigned __int64 param_1,unsigned __int64 param_2)
+typedef struct List_82863380 {
+    unsigned short count;
+    char pad[6];
+    Item_82863380 *items;
+} List_82863380;
 
+extern List_82863380 lbl_832116A8;
+extern void fn_828611B8(void *dst, void *ctx, int width, int height, void *data);
+
+void fn_82863380(void *ctx, void *src)
 {
-  unsigned __int64 uVar1;
-  __int64 lVar2;
-  __int64 lVar3;
-  int iVar4;
-  
-  iVar4 = 0;
-  if (uRam832116a8 != 0) {
-    lVar3 = 0;
-    do {
-      uVar1 = (unsigned __int64)uRam832116b0;
-      lVar2 = lVar3 + uVar1 + 4;
-      fn_82F68CC0(lVar2,param_2,0xa8);
-      fn_828611B8(lVar3 + uVar1 + 0xac,param_1,0xf0,0xf0,lVar2);
-      iVar4 = iVar4 + 1;
-      lVar3 = lVar3 + 0xd4;
-    } while (iVar4 < (int)(unsigned int)uRam832116a8);
-  }
-  return;
-}
+    int i;
 
+    for (i = 0; i < lbl_832116A8.count; i++) {
+        Item_82863380 *item = &lbl_832116A8.items[i];
+        memcpy(item->data, src, sizeof(item->data));
+        fn_828611B8(item->matrix, ctx, 0xf0, 0xf0, item->data);
+    }
+}

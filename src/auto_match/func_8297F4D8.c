@@ -1,35 +1,41 @@
-unsigned int fn_8297F4D8(unsigned __int64 param_1,int param_2,int param_3)
+int strcmp(const char *a, const char *b);
 
+typedef struct Node_8297F4D8 {
+    int pad0;
+    int pad4;
+    struct Node_8297F4D8 *left;
+    struct Node_8297F4D8 *right;
+    const char *key;
+    int value;
+} Node_8297F4D8;
+
+typedef struct Key_8297F4D8 {
+    int pad0;
+    int pad4;
+    const char *name;
+} Key_8297F4D8;
+
+typedef struct Tree_8297F4D8 {
+    int pad[7];
+    Node_8297F4D8 *root;
+} Tree_8297F4D8;
+
+/* Binary-tree lookup by name; returns the node's value, or 0 when the name is not present. */
+int fn_8297F4D8(void *unused, Key_8297F4D8 *key, Tree_8297F4D8 *tree)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned char *pbVar4;
-  unsigned char *pbVar5;
-  
-  iVar3 = *(int *)(param_3 + 0x1c);
-  if (iVar3 != 0) {
-    do {
-      pbVar4 = *(unsigned char **)(iVar3 + 0x10);
-      pbVar5 = *(unsigned char **)(param_2 + 8);
-      do {
-        uVar2 = (unsigned int)*pbVar4;
-        uVar1 = (unsigned int)*pbVar5;
-        if (*pbVar5 == 0) break;
-        pbVar5 = pbVar5 + 1;
-        pbVar4 = pbVar4 + 1;
-      } while (uVar1 == uVar2);
-      if (uVar1 == uVar2) {
-        return *(unsigned int *)(iVar3 + 0x14);
-      }
-      if ((int)(uVar1 - uVar2) < 0) {
-        iVar3 = *(int *)(iVar3 + 8);
-      }
-      else {
-        iVar3 = *(int *)(iVar3 + 0xc);
-      }
-    } while (iVar3 != 0);
-  }
-  return 0;
-}
+    Node_8297F4D8 *node = tree->root;
+    int cmp;
 
+    while (node != 0) {
+        cmp = strcmp(key->name, node->key);
+        if (cmp == 0) {
+            return node->value;
+        }
+        if (cmp < 0) {
+            node = node->left;
+        } else {
+            node = node->right;
+        }
+    }
+    return 0;
+}

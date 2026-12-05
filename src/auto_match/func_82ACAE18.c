@@ -1,56 +1,57 @@
-#define true 1
-extern int fn_82ACACA8();
+typedef struct BitArray_82ACAD38 {
+    unsigned int header; /* 0x0: buffer pointer, or low bit set for inline words */
+} BitArray_82ACAD38;
 
+extern unsigned int fn_82ACACA8(BitArray_82ACAD38 *array, unsigned int first, unsigned int last);
 
-__int64 fn_82ACAE18(unsigned int *param_1,unsigned int param_2,unsigned int *param_3)
-
+static __forceinline unsigned int *GetWords(BitArray_82ACAD38 *array)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  __int64 lVar4;
-  unsigned __int64 uVar5;
-  unsigned int *puVar6;
-  unsigned __int64 uVar7;
-  unsigned int *puVar8;
-  __int64 lVar9;
-  
-  piVar1 = (int *)*param_1;
-  uVar5 = (unsigned __int64)(unsigned int)(-1 << (param_2 + 1 & 0x1f));
-  puVar8 = (unsigned int *)(piVar1 + 1);
-  if ((~(unsigned int)piVar1 & 1) == 0) {
-    puVar8 = param_1;
-  }
-  puVar8 = (unsigned int *)((param_2 + 1 >> 3 & 0x1ffffffc) + (int)puVar8);
-  if ((~(unsigned int)piVar1 & 1) == 0) {
-    puVar6 = param_1 + 1;
-  }
-  else {
-    puVar6 = (unsigned int *)(piVar1 + *piVar1 + 1);
-  }
-  uVar7 = (unsigned __int64)(param_2 >> 5);
-  while( true ) {
-    if (puVar6 <= puVar8) {
-      return -1;
+    if ((~array->header & 1) != 0) {
+        return (unsigned int *)(array->header + 4);
     }
-    if ((uVar5 & ~(unsigned __int64)*puVar8) != 0) break;
-    puVar8 = puVar8 + 1;
-    uVar5 = 0xffffffffffffffff;
-    uVar7 = uVar7 + 1;
-  }
-  uVar2 = (unsigned int)(uVar5 & ~(unsigned __int64)*puVar8);
-  uVar5 = 0x1f - LZCOUNT(uVar2 & ~(uVar2 - 1));
-  if ((uVar5 & 0xffffffff) == 0) {
-    uVar7 = uVar7 - 1;
-    uVar5 = 0x20;
-  }
-  lVar9 = (uVar7 & 0x7ffffff) * 0x20;
-  lVar4 = (uVar5 - 1 & 0xfffffffc) + lVar9;
-  if ((puVar8 + 1 == puVar6) && (0x20 < (lVar4 + 4U & 0xffffffff))) {
-    return -1;
-  }
-  uVar3 = fn_82ACACA8(param_1,lVar4,lVar4 + 3);
-  *param_3 = uVar3;
-  return lVar9 + (uVar5 - 1);
+    return (unsigned int *)array;
 }
 
+static __forceinline unsigned int *GetEnd(BitArray_82ACAD38 *array)
+{
+    if ((~array->header & 1) != 0) {
+        return (unsigned int *)(array->header + 4) + *(unsigned int *)array->header;
+    }
+    return (unsigned int *)array + 1;
+}
+
+/* Finds the first clear bit after index and reads the 4-bit group that holds it. */
+unsigned int fn_82ACAE18(BitArray_82ACAD38 *array, unsigned int index, unsigned int *value)
+{
+    unsigned int mask = 0xffffffff << ((index + 1) & 0x1f);
+    unsigned int *word = GetWords(array) + ((index + 1) >> 5);
+    unsigned int *end = GetEnd(array);
+    unsigned int wordIndex = index >> 5;
+    unsigned int clear;
+    unsigned int bit;
+    unsigned int base;
+    unsigned int first;
+
+    while (word < end) {
+        clear = mask & ~*word;
+        if (clear != 0) {
+            bit = 31 - _CountLeadingZeros(clear & ~(clear - 1));
+            if (bit == 0) {
+                wordIndex--;
+                bit = 32;
+            }
+            bit = bit - 1;
+            base = wordIndex << 5;
+            first = (bit & ~3) + base;
+            if (word + 1 == end && first + 4 > 32) {
+                return 0xffffffff;
+            }
+            *value = fn_82ACACA8(array, first, first + 3);
+            return base + bit;
+        }
+        word++;
+        mask = 0xffffffff;
+        wordIndex++;
+    }
+    return 0xffffffff;
+}

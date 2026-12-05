@@ -1,31 +1,34 @@
-void fn_828CB6C8(unsigned int *param_1)
+typedef struct Node_828CB6C8 {
+    struct Node_828CB6C8 *p;
+    struct Node_828CB6C8 *a;
+    struct Node_828CB6C8 *b;
+} Node_828CB6C8;
 
+typedef struct Tree_828CB6C8 {
+    Node_828CB6C8 *root;
+    Node_828CB6C8 *first;
+    Node_828CB6C8 *last;
+} Tree_828CB6C8;
+
+void fn_828CB6C8(Tree_828CB6C8 *h)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  
-  puVar2 = (unsigned int *)*param_1;
-  if (puVar2 != (unsigned int *)0x0) {
-    do {
-      puVar1 = (unsigned int *)puVar2[1];
-      if (puVar1 == (unsigned int *)0x0) {
-        puVar1 = (unsigned int *)puVar2[2];
-        *puVar2 = 0;
-        puVar2[1] = 0;
-        puVar2[2] = 0;
-        puVar2 = puVar1;
-      }
-      else {
-        puVar2[1] = puVar1[2];
-        puVar1[2] = puVar2;
-        puVar2 = puVar1;
-      }
-    } while (puVar2 != (unsigned int *)0x0);
-    param_1[1] = param_1;
-    param_1[2] = param_1;
-    *param_1 = 0;
-    return;
-  }
-  return;
+    Node_828CB6C8 *p = h->root;
+    if (p != 0) {
+        while (p != 0) {
+            Node_828CB6C8 *a = p->a;
+            if (a != 0) {
+                p->a = a->b;
+                a->b = p;
+            } else {
+                a = p->b;
+                p->p = 0;
+                p->a = 0;
+                p->b = 0;
+            }
+            p = a;
+        }
+        h->first = (Node_828CB6C8 *)h;
+        h->last = (Node_828CB6C8 *)h;
+        h->root = 0;
+    }
 }
-

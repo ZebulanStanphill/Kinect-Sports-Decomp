@@ -1,61 +1,66 @@
-extern int fn_82E57620();
-extern int fn_82E576A8();
-extern int fn_82E57738();
-extern int fn_82E59EC8();
-extern int fn_82F35188();
-extern unsigned int uStack_50;
+typedef struct Pair_82F35850 {
+    unsigned short first;
+    unsigned short second;
+} Pair_82F35850;
 
+typedef struct Obj_82F35850 {
+    void *vt;
+    int pad4[2];
+    void *source;          /* 0x0c */
+    char f10[0x10];        /* 0x10 */
+    unsigned __int64 size; /* 0x20 */
+    char stream[0x18];     /* 0x28 */
+    unsigned int avail;    /* 0x40 */
+    char pad44[0x84];
+    char map[0x6c];       /* 0xc8 */
+    unsigned int f134;    /* 0x134 */
+    unsigned short count; /* 0x138 */
+    unsigned short pad13a;
+    unsigned int f13c; /* 0x13c */
+} Obj_82F35850;
 
-unsigned __int64 fn_82F35850(int param_1,int *param_2)
+extern void fn_82E57620(void *value, void *stream);
+extern void fn_82E576A8(void *value, void *stream);
+extern void fn_82E57738(void *value, void *stream);
+extern void fn_82E59EC8(void *value, void *stream);
+extern int fn_82F35188(void *map, Pair_82F35850 pair, int flags);
 
+int fn_82F35850(Obj_82F35850 *o, unsigned int *out)
 {
-  unsigned short uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int uStack_50;
-  
-  if (*(int *)(param_1 + 0xc) == 0) {
-    return 0xffffffffc00d36b6;
-  }
-  if (param_2 == (int *)0x0) {
-    return 0xffffffff80070057;
-  }
-  iVar5 = 0x22;
-  *param_2 = 0x22;
-  uVar2 = *(unsigned int *)(param_1 + 0x40);
-  if (0x21 < uVar2) {
-    iVar5 = param_1 + 0x28;
-    fn_82E57620(param_1 + 0x10,iVar5);
-    fn_82E576A8(param_1 + 0x20,iVar5);
-    fn_82E59EC8(param_1 + 0x134,iVar5);
-    fn_82E57738((unsigned short *)(param_1 + 0x138),iVar5);
-    fn_82E59EC8(param_1 + 0x13c,iVar5);
-    uVar1 = *(unsigned short *)(param_1 + 0x138);
-    if ((unsigned int)uVar1 << 2 <= *(unsigned int *)(param_1 + 0x40)) {
-      uVar6 = 0;
-      if (uVar1 != 0) {
-        do {
-          fn_82E57738(&uStack_50,iVar5);
-          fn_82E57738((int)&uStack_50 + 2,iVar5);
-          iVar4 = fn_82F35188(param_1 + 200,uStack_50,0);
-          if (iVar4 == 0) {
-            return 0xffffffff8007000e;
-          }
-          uVar6 = uVar6 + 1;
-        } while (uVar6 < *(unsigned short *)(param_1 + 0x138));
-      }
-      uVar3 = 0;
-      iVar5 = uVar2 - *(int *)(param_1 + 0x40);
-      goto LAB_82f3596c;
-    }
-    iVar5 = (unsigned int)uVar1 * 4 + 0x22;
-  }
-  uVar3 = 0xffffffffc00d36b1;
-LAB_82f3596c:
-  *param_2 = iVar5;
-  return uVar3;
-}
+    unsigned int avail;
+    unsigned int i;
+    void *stream;
+    Pair_82F35850 pair;
 
+    if (o->source == 0) {
+        return 0xC00D36B6;
+    }
+    if (out == 0) {
+        return 0x80070057;
+    }
+    *out = 0x22;
+    avail = o->avail;
+    if (avail < 0x22) {
+        *out = 0x22;
+        return 0xC00D36B1;
+    }
+    stream = o->stream;
+    fn_82E57620(o->f10, stream);
+    fn_82E576A8(&o->size, stream);
+    fn_82E59EC8(&o->f134, stream);
+    fn_82E57738(&o->count, stream);
+    fn_82E59EC8(&o->f13c, stream);
+    if (o->avail < (unsigned int)(o->count * 4)) {
+        *out = o->count * 4 + 0x22;
+        return 0xC00D36B1;
+    }
+    for (i = 0; i < o->count; i++) {
+        fn_82E57738(&pair.first, stream);
+        fn_82E57738(&pair.second, stream);
+        if (fn_82F35188(o->map, pair, 0) == 0) {
+            return 0x8007000E;
+        }
+    }
+    *out = avail - o->avail;
+    return 0;
+}

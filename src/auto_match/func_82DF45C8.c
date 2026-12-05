@@ -1,28 +1,42 @@
-extern int fn_82CE4118();
+typedef struct Item_82DF45C8 {
+    struct ItemVt_82DF45C8 *vt;
+    int pad4[2];
+    unsigned char flags;
+} Item_82DF45C8;
 
+typedef struct ItemVt_82DF45C8 {
+    void *slot[3];
+    void (*fire)(Item_82DF45C8 *self);
+} ItemVt_82DF45C8;
 
-void fn_82DF45C8(int param_1)
+typedef struct Owner_82DF45C8 {
+    char pad0[0x2c];
+    Item_82DF45C8 **items;
+    int count;
+} Owner_82DF45C8;
 
+extern void fn_82CE4118(Item_82DF45C8 *item);
+
+static __forceinline void Fire(Item_82DF45C8 *item)
 {
-  int *piVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  
-  uVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x30);
-  if (0 < (int)*(unsigned int *)(param_1 + 0x30)) {
-    iVar3 = 0;
-    do {
-      piVar1 = *(int **)(iVar3 + *(int *)(param_1 + 0x2c));
-      if ((*(unsigned char *)(piVar1 + 3) & 1) == 0) {
-        (**(int (***)())(*piVar1 + 0xc))(piVar1);
-        *(unsigned char *)(piVar1 + 3) = *(unsigned char *)(piVar1 + 3) | 1;
-      }
-      fn_82CE4118(piVar1);
-      uVar2 = uVar2 - 1;
-      iVar3 = iVar3 + 4;
-    } while (uVar2 != 0);
-  }
-  *(unsigned int *)(param_1 + 0x30) = 0;
-  return;
+    unsigned char *flags = &item->flags;
+    item->vt->fire(item);
+    *flags |= 1;
 }
 
+void fn_82DF45C8(Owner_82DF45C8 *owner)
+{
+    Owner_82DF45C8 *self = owner;
+    int *count = &self->count;
+    int i;
+    int n = *count;
+
+    for (i = 0; i < n; i++) {
+        Item_82DF45C8 *item = self->items[i];
+        if ((item->flags & 1) == 0) {
+            Fire(item);
+        }
+        fn_82CE4118(item);
+    }
+    *count = 0;
+}

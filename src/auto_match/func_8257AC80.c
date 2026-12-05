@@ -1,32 +1,49 @@
-extern int fn_82F65C10();
+typedef struct {
+    int quot;
+    int rem;
+} DivRes_82F65C10;
 
+extern DivRes_82F65C10 fn_82F65C10(int num, int den);
 
-unsigned __int64 fn_8257AC80(int param_1,char *param_2)
+typedef struct Str_8257AC80 {
+    char *ptr;
+    char pad[0xc];
+    unsigned size;
+    unsigned cap;
+} Str_8257AC80;
 
+typedef struct Tab_8257AC80 {
+    char pad[0x20];
+    unsigned mask;
+    unsigned maxidx;
+} Tab_8257AC80;
+
+/* 32-bit FNV-1 hash over [p, end). */
+static unsigned HashRange_8257AC80(const char *p, const char *end)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  char *pcVar3;
-  char *pcVar4;
-  
-  pcVar4 = param_2;
-  if (0xf < *(unsigned int *)(param_2 + 0x14)) {
-    pcVar4 = *(char **)param_2;
-  }
-  pcVar3 = pcVar4 + *(int *)(param_2 + 0x10);
-  uVar2 = 0x811c9dc5;
-  for (; pcVar4 != pcVar3; pcVar4 = pcVar4 + 1) {
-    uVar2 = uVar2 * 0x1000193 ^ (int)*pcVar4;
-  }
-  uVar1 = fn_82F65C10(uVar2 & 0x7fffffff,0x1f31d);
-  uVar1 = (uVar1 & 0xffffffff) * 0x41a7 + (uVar1 >> 0x20) * -0xb14;
-  if ((__int64)uVar1 < 0) {
-    uVar1 = uVar1 - 0x80000001;
-  }
-  uVar1 = *(unsigned int *)(param_1 + 0x20) & uVar1;
-  if (*(unsigned int *)(param_1 + 0x24) <= uVar1) {
-    uVar1 = (uVar1 - (*(unsigned int *)(param_1 + 0x20) >> 1)) - 1;
-  }
-  return uVar1;
+    unsigned h = 0x811c9dc5;
+    while (p != end) {
+        h = h * 0x1000193 ^ *p;
+        p++;
+    }
+    return h;
 }
 
+unsigned int fn_8257AC80(Tab_8257AC80 *tab, Str_8257AC80 *s)
+{
+    DivRes_82F65C10 d;
+    int v;
+    unsigned h;
+    const char *p;
+
+    p = s->cap >= 0x10 ? s->ptr : (const char *)s;
+    h = HashRange_8257AC80(p, p + s->size);
+    d = fn_82F65C10(h & 0x7fffffff, 0x1f31d);
+    v = d.rem * 0x41a7 - d.quot * 0xb14;
+    if (v < 0)
+        v = v + 0x7fffffff;
+    h = tab->mask & v;
+    if (tab->maxidx <= h)
+        h = (h - (tab->mask >> 1)) - 1;
+    return h;
+}

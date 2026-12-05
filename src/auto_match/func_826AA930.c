@@ -1,26 +1,46 @@
-extern int fn_8267C4C8();
-extern unsigned int lbl_8200730C;
+typedef struct Inner_826AA930 {
+    int f0;
+    int f4;
+    int refs;
+} Inner_826AA930;
 
+typedef struct Core_826AA930 {
+    int f0;
+    int f4;
+    Inner_826AA930 *inner;
+} Core_826AA930;
 
-unsigned int * fn_826AA930(unsigned int *param_1,int *param_2,unsigned __int64 param_3)
+typedef struct Obj_826AA930 {
+    void *vt;
+    int f4;
+    void *ref;
+    int slots[3];
+    Inner_826AA930 *inner;
+    int index;
+} Obj_826AA930;
 
+extern void fn_8267C4C8(void *ref);
+extern char lbl_8200730C[];
+
+Obj_826AA930 *fn_826AA930(Obj_826AA930 *o, Core_826AA930 **core, void *ref)
 {
-  int iVar1;
-  
-  param_1[1] = 1;
-  *param_1 = &lbl_8200730C;
-  if ((int)param_3 != 0) {
-    fn_8267C4C8(param_3);
-  }
-  param_1[2] = (int)param_3;
-  iVar1 = *param_2;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  iVar1 = *(int *)(iVar1 + 8);
-  param_1[6] = iVar1;
-  *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 1;
-  param_1[7] = 0xffffffff;
-  return param_1;
-}
+    Core_826AA930 *c;
+    Inner_826AA930 *inner;
+    int i;
 
+    o->f4 = 1;
+    o->vt = lbl_8200730C;
+    if (ref != 0) {
+        fn_8267C4C8(ref);
+    }
+    o->ref = ref;
+    c = *core;
+    for (i = 0; i < 3; i++) {
+        o->slots[i] = 0;
+    }
+    inner = c->inner;
+    o->inner = inner;
+    inner->refs++;
+    o->index = -1;
+    return o;
+}

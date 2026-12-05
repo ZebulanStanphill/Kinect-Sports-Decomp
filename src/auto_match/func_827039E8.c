@@ -1,46 +1,55 @@
-extern int fn_82703910();
+typedef struct Node_827039E8 {
+    struct Node_827039E8 *next;
+} Node_827039E8;
 
+typedef struct Bucket_827039E8 {
+    Node_827039E8 *head;
+    Node_827039E8 *cur;
+    Node_827039E8 *tail;
+} Bucket_827039E8;
 
-unsigned int * fn_827039E8(int *param_1)
+typedef struct Tab_827039E8 {
+    Bucket_827039E8 b[6];
+    int version;
+} Tab_827039E8;
 
+typedef struct Iter_827039E8 {
+    int version;
+    Tab_827039E8 *tab;
+    Node_827039E8 *cur;
+    int bucket;
+} Iter_827039E8;
+
+extern void fn_82703910(Tab_827039E8 *tab, Node_827039E8 *node);
+
+Node_827039E8 *fn_827039E8(Iter_827039E8 *it)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  unsigned int *puVar4;
-  
-  iVar2 = param_1[1];
-  if (*(int *)(iVar2 + 0x48) != *param_1) {
-    param_1[3] = 0;
-    *param_1 = *(int *)(iVar2 + 0x48);
-  }
-  iVar1 = param_1[3];
-  puVar4 = *(unsigned int **)(iVar1 * 0xc + iVar2);
-  if (puVar4 == (unsigned int *)0x0) {
-    do {
-      iVar1 = iVar1 + 1;
-      param_1[3] = iVar1;
-      if (5 < iVar1) break;
-      puVar4 = *(unsigned int **)(iVar1 * 0xc + iVar2);
-    } while (puVar4 == (unsigned int *)0x0);
-    if (puVar4 == (unsigned int *)0x0) goto LAB_82703a98;
-  }
-  iVar2 = param_1[3] * 0xc + iVar2;
-  if (puVar4 == *(unsigned int **)(iVar2 + 4)) {
-    *(unsigned int *)(iVar2 + 4) = *puVar4;
-  }
-  *(unsigned int *)(param_1[3] * 0xc + param_1[1]) = *puVar4;
-  *puVar4 = 0;
-LAB_82703a98:
-  piVar3 = (int *)(param_1[3] * 0xc + param_1[1]);
-  if (*piVar3 == 0) {
-    piVar3[1] = 0;
-    *(unsigned int *)(param_1[3] * 0xc + param_1[1] + 8) = 0;
-  }
-  if (param_1[2] != 0) {
-    fn_82703910(param_1[1]);
-  }
-  param_1[2] = (int)puVar4;
-  return puVar4;
-}
+    Tab_827039E8 *tab = it->tab;
+    Node_827039E8 *node;
 
+    if (tab->version != it->version) {
+        it->bucket = 0;
+        it->version = tab->version;
+    }
+    node = tab->b[it->bucket].head;
+    while (node == 0 && ++it->bucket < 6) {
+        node = tab->b[it->bucket].head;
+    }
+    if (node != 0) {
+        Bucket_827039E8 *bk = &tab->b[it->bucket];
+        if (node == bk->cur) {
+            bk->cur = node->next;
+        }
+        it->tab->b[it->bucket].head = node->next;
+        node->next = 0;
+    }
+    if (it->tab->b[it->bucket].head == 0) {
+        it->tab->b[it->bucket].cur = 0;
+        it->tab->b[it->bucket].tail = 0;
+    }
+    if (it->cur != 0) {
+        fn_82703910(it->tab, it->cur);
+    }
+    it->cur = node;
+    return node;
+}

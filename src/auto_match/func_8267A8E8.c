@@ -1,42 +1,45 @@
-extern int fn_8267A820();
-extern int fn_8267B890();
-extern unsigned int lbl_831E7E64;
-extern unsigned int stack0x0000001c;
-extern unsigned int uStack0000001c;
+typedef struct PtrArray_8267A8E8 {
+    void **data;
+    int count;
+    int capacity;
+} PtrArray_8267A8E8;
 
+/* Holds one pointer directly, or an array of them once a second one is added. */
+typedef struct Obj_8267A8E8 {
+    char pad[0x14];
+    unsigned char isArray;
+    void *items;
+} Obj_8267A8E8;
 
-void fn_8267A8E8(int param_1,unsigned int param_2)
+extern void *fn_8267B890(void *heap, unsigned int size, unsigned int flags);
+extern void fn_8267A820(PtrArray_8267A8E8 *array, void **item);
+extern void *lbl_831E7E64;
 
+void fn_8267A8E8(Obj_8267A8E8 *o, void *item)
 {
-  unsigned int *puVar1;
-  unsigned int uStack0000001c;
-  int aiStack_20 [4];
-  
-  if (*(int *)(param_1 + 0x18) == 0) {
-    *(unsigned int *)(param_1 + 0x18) = param_2;
-  }
-  else {
-    uStack0000001c = param_2;
-    if (*(char *)(param_1 + 0x14) == '\0') {
-      aiStack_20[0] = *(int *)(param_1 + 0x18);
-      puVar1 = (unsigned int *)fn_8267B890(lbl_831E7E64,0xc,0);
-      if (puVar1 == (unsigned int *)0x0) {
-        puVar1 = (unsigned int *)0x0;
-      }
-      else {
-        *puVar1 = 0;
-        puVar1[1] = 0;
-        puVar1[2] = 0;
-      }
-      *(unsigned int **)(param_1 + 0x18) = puVar1;
-      if (puVar1 == (unsigned int *)0x0) {
-        return;
-      }
-      fn_8267A820(puVar1,aiStack_20);
-      *(unsigned char *)(param_1 + 0x14) = 1;
-    }
-    fn_8267A820(*(unsigned int *)(param_1 + 0x18),&stack0x0000001c);
-  }
-  return;
-}
+    PtrArray_8267A8E8 *array;
+    void *first;
 
+    if (o->items != 0) {
+        if (!o->isArray) {
+            first = o->items;
+            array = (PtrArray_8267A8E8 *)fn_8267B890(lbl_831E7E64, sizeof(PtrArray_8267A8E8), 0);
+            if (array != 0) {
+                array->data = 0;
+                array->count = 0;
+                array->capacity = 0;
+            } else {
+                array = 0;
+            }
+            o->items = array;
+            if (array == 0) {
+                return;
+            }
+            fn_8267A820(array, &first);
+            o->isArray = 1;
+        }
+        fn_8267A820((PtrArray_8267A8E8 *)o->items, &item);
+    } else {
+        o->items = item;
+    }
+}

@@ -1,39 +1,73 @@
-extern int fn_82A1E658();
-extern int fn_82A29A38();
-extern int fn_82E4FE40();
-extern int fn_82EE9FF0();
+typedef struct Item_82EE9710 Item_82EE9710;
 
+typedef struct ItemVt_82EE9710 {
+    void *slot0;
+    void *slot4;
+    void (*release)(Item_82EE9710 *);
+} ItemVt_82EE9710;
 
-void fn_82EE9710(int param_1)
+struct Item_82EE9710 {
+    ItemVt_82EE9710 *vt;
+};
 
+typedef struct Node_82EE9710 {
+    struct Node_82EE9710 *next;
+    struct Node_82EE9710 *prev;
+    int f8;
+    Item_82EE9710 *item;
+} Node_82EE9710;
+
+typedef struct List_82EE9710 {
+    unsigned count;
+    Node_82EE9710 *head;
+} List_82EE9710;
+
+typedef struct Obj_82EE9710 {
+    char pad0[0x4c];
+    int f4c;
+    char pad50[0x70 - 0x50];
+    void *handle;
+    char pad74[0x1098 - 0x74];
+    List_82EE9710 list;
+} Obj_82EE9710;
+
+extern void fn_82A1E658(void *handle);
+extern void fn_82A29A38(void);
+extern void fn_82E4FE40(Node_82EE9710 *node);
+extern void fn_82EE9FF0(Obj_82EE9710 *o);
+
+static __forceinline Node_82EE9710 *PopFront_82EE9710(List_82EE9710 *list)
 {
-  int *piVar1;
-  int iVar2;
-  int *piVar3;
-  
-  if (*(int *)(param_1 + 0x4c) == 0) {
-    if (*(int *)(param_1 + 0x70) != 0) {
-      fn_82A1E658();
-      *(unsigned int *)(param_1 + 0x70) = 0;
-    }
-    while (*(int *)(param_1 + 0x1098) != 0) {
-      piVar1 = *(int **)(param_1 + 0x109c);
-      *(int *)(param_1 + 0x1098) = *(int *)(param_1 + 0x1098) + -1;
-      iVar2 = *piVar1;
-      piVar3 = (int *)piVar1[1];
-      *piVar3 = iVar2;
-      *(int **)(iVar2 + 4) = piVar3;
-      if ((int *)piVar1[3] != (int *)0x0) {
-        (**(int (***)())(*(int *)piVar1[3] + 8))();
-        piVar1[3] = 0;
-      }
-      fn_82E4FE40(piVar1);
-    }
-    fn_82EE9FF0(param_1);
-  }
-  else {
-    fn_82A29A38();
-  }
-  return;
+    Node_82EE9710 *node = list->head;
+    Node_82EE9710 *next;
+    Node_82EE9710 *prev;
+    list->count--;
+    next = node->next;
+    prev = node->prev;
+    prev->next = next;
+    next->prev = prev;
+    return node;
 }
 
+void fn_82EE9710(Obj_82EE9710 *o)
+{
+    Node_82EE9710 *node;
+
+    if (o->f4c != 0) {
+        fn_82A29A38();
+    } else {
+        if (o->handle != 0) {
+            fn_82A1E658(o->handle);
+            o->handle = 0;
+        }
+        while (o->list.count != 0) {
+            node = PopFront_82EE9710(&o->list);
+            if (node->item != 0) {
+                node->item->vt->release(node->item);
+                node->item = 0;
+            }
+            fn_82E4FE40(node);
+        }
+        fn_82EE9FF0(o);
+    }
+}
