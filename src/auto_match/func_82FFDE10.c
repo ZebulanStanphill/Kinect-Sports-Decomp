@@ -1,27 +1,32 @@
-void fn_82FFDE10(unsigned int *param_1,int *param_2)
+typedef struct Node_82FFDE10 Node_82FFDE10;
 
+typedef struct Iter_82FFDE10 {
+    Node_82FFDE10 **buckets;
+    unsigned int bucket;
+    Node_82FFDE10 *node;
+    unsigned int offset;
+} Iter_82FFDE10;
+
+void fn_82FFDE10(Iter_82FFDE10 *it, Node_82FFDE10 **buckets)
 {
-  int iVar1;
-  unsigned int uVar2;
-  
-  iVar1 = *param_2;
-  uVar2 = 0;
-  *param_1 = param_2;
-  param_1[1] = 0;
-  param_1[3] = 0;
-  param_1[2] = iVar1;
-  if (iVar1 != 0) {
-    return;
-  }
-  do {
-    uVar2 = uVar2 + 1;
-    param_1[1] = uVar2;
-    if (0x1e < uVar2) {
-      return;
-    }
-    iVar1 = param_2[uVar2];
-    param_1[2] = iVar1;
-  } while (iVar1 == 0);
-  return;
+    Node_82FFDE10 *n;
+    unsigned int i, j;
+    n = buckets[0];
+    it->buckets = buckets;
+    it->bucket = 0;
+    it->offset = 0;
+    it->node = n;
+    if (n != 0)
+        return;
+    i = 0;
+    do {
+        Node_82FFDE10 **slot;
+        j = i + 1;
+        it->bucket = j;
+        if (j >= 0x1f)
+            return;
+        slot = &it->node;
+        *slot = buckets[j];
+        i = j;
+    } while (it->node == 0);
 }
-

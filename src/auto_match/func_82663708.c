@@ -1,17 +1,9 @@
-extern int fn_8265D828();
-extern int fn_82663750();
-extern unsigned int uStack00000014;
+extern void fn_8265D828(void *member);
+extern void fn_82663750(void *member);
 
-
-void fn_82663708(unsigned int param_1)
-
+void fn_82663708(char *object)
 {
-  unsigned int uStack00000014;
-  
-  uStack00000014 = param_1;
-  fn_8265D828((unsigned __int64)param_1 + 0x3c);
-  fn_82663750((unsigned __int64)uStack00000014 + 0x20);
-  fn_8265D828((unsigned __int64)uStack00000014 + 4);
-  return;
+    fn_8265D828(object + 0x3c);
+    fn_82663750(object + 0x20);
+    fn_8265D828(object + 4);
 }
-

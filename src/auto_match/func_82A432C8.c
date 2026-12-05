@@ -1,15 +1,20 @@
-void fn_82A432C8(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+typedef struct Target_82A432C8 Target_82A432C8;
 
+typedef struct {
+    void (*fn)(Target_82A432C8 *self, int arg);
+} Vtable_82A432C8;
+
+struct Target_82A432C8 {
+    Vtable_82A432C8 *vt;
+};
+
+typedef struct {
+    char pad[0x38];
+    Target_82A432C8 *obj;
+} Context_82A432C8;
+
+void fn_82A432C8(Context_82A432C8 *ctx, int unused, int arg)
 {
-  unsigned int *puVar1;
-  
-  puVar1 = *(unsigned int **)(param_1 + 0x38);
-  if (puVar1 == (unsigned int *)0x0) {
-    return;
-  }
-                    /* WARNING: Could not recover jumptable at 0x82a432e8. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(int (***)())*puVar1)(puVar1,param_3);
-  return;
+    if (ctx->obj != 0)
+        ctx->obj->vt->fn(ctx->obj, arg);
 }
-

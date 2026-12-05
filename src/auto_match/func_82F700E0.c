@@ -1,10 +1,7 @@
-extern int fn_82F70050();
+extern void fn_82F70050(unsigned int value, unsigned short *buffer, unsigned int radix, int negative);
 
-
-unsigned __int64 fn_82F700E0(unsigned __int64 param_1,unsigned __int64 param_2)
-
+unsigned short *fn_82F700E0(unsigned int value, unsigned short *buffer, unsigned int radix)
 {
-  fn_82F70050();
-  return param_2;
+    fn_82F70050(value, buffer, radix, 0);
+    return buffer;
 }
-

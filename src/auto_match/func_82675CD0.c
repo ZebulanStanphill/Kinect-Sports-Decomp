@@ -1,33 +1,49 @@
-typedef unsigned char bool;
-#define false 0
-extern int fn_8267A0E0();
+typedef struct Device_82675CD0 Device_82675CD0;
 
+typedef struct DeviceVtable_82675CD0 {
+    void (*unused[17])(void);
+    void (*reset)(Device_82675CD0 *);
+} DeviceVtable_82675CD0;
 
-bool fn_82675CD0(int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,int param_4,__int64 param_5)
+typedef struct Context_82675CD0 {
+    char pad00[0xd8];
+    void *handle;
+} Context_82675CD0;
 
+typedef struct Pair_8267A0E0 {
+    void *obj;
+    void *handle;
+} Pair_8267A0E0;
+
+struct Device_82675CD0 {
+    DeviceVtable_82675CD0 *vtable;
+    char pad04[0x18];
+    Context_82675CD0 *context;
+    int first;
+    int second;
+    Pair_8267A0E0 result;
+    int field30;
+    int format;
+};
+
+extern int fn_8267A0E0(int first, int second, int count, int flags, int format, Pair_8267A0E0 *out);
+
+unsigned char fn_82675CD0(Device_82675CD0 *device, int first, int second, int mode, int count)
 {
-  int iVar1;
-  bool bVar2;
-  
-  if ((param_1[7] == 0) || (*(int *)(param_1[7] + 0xd8) == 0)) {
-LAB_82675d78:
-    bVar2 = false;
-  }
-  else {
-    (**(int (***)())(*param_1 + 0x44))();
-    if ((param_4 == 1) || (param_4 == 2)) {
-      iVar1 = 0x18280186;
+    if (device->context == 0 || device->context->handle == 0) {
+        return 0;
     }
-    else {
-      if (param_4 != 9) goto LAB_82675d78;
-      iVar1 = 0x4900102;
+    device->vtable->reset(device);
+    if (mode == 1) {
+        device->format = 0x18280186;
+    } else if (mode == 2) {
+        device->format = 0x18280186;
+    } else if (mode == 9) {
+        device->format = 0x04900102;
+    } else {
+        return 0;
     }
-    param_1[0xd] = iVar1;
-    param_1[8] = (int)param_2;
-    param_1[9] = (int)param_3;
-    iVar1 = fn_8267A0E0(param_2,param_3,param_5 + 1,0,iVar1,param_1 + 10);
-    bVar2 = iVar1 == 0;
-  }
-  return bVar2;
+    device->first = first;
+    device->second = second;
+    return fn_8267A0E0(first, second, count + 1, 0, device->format, &device->result) == 0;
 }
-

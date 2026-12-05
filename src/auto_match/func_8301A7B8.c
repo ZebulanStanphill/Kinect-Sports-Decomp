@@ -1,23 +1,38 @@
-int fn_8301A7B8(int param_1,unsigned int param_2)
+typedef struct Node_8301A7B8 {
+    struct Node_8301A7B8 *next;
+    unsigned int key;
+    struct Value_8301A7B8 *value;
+} Node_8301A7B8;
 
+typedef struct Table_8301A7B8 {
+    int header[10];
+    Node_8301A7B8 *buckets[193];
+} Table_8301A7B8;
+
+static __forceinline struct Value_8301A7B8 **find_8301A7B8(Table_8301A7B8 *table, unsigned int key)
 {
-  int iVar1;
-  int *piVar2;
-  
-  piVar2 = *(int **)((param_2 % 0xc1 + 10) * 4 + param_1);
-  if (piVar2 != (int *)0x0) {
-    while (piVar2[1] != param_2) {
-      piVar2 = (int *)*piVar2;
-      if (piVar2 == (int *)0x0) {
-        return 0;
-      }
+    Node_8301A7B8 *node = table->buckets[key % 193];
+    while (node != 0) {
+        if (node->key == key)
+            return &node->value;
+        node = node->next;
     }
-    if (piVar2 + 2 != (int *)0x0) {
-      iVar1 = piVar2[2];
-      *(int *)(iVar1 + 0x5c) = *(int *)(iVar1 + 0x5c) + 1;
-      return iVar1;
-    }
-  }
-  return 0;
+    return 0;
 }
 
+struct Value_8301A7B8 {
+    char pad[0x5c];
+    unsigned int references;
+};
+
+struct Value_8301A7B8 *fn_8301A7B8(Table_8301A7B8 *table, unsigned int key)
+{
+    struct Value_8301A7B8 **slot = find_8301A7B8(table, key);
+    struct Value_8301A7B8 *slotVal;
+    if (slot == 0) {
+        return 0;
+    }
+    slotVal = *slot;
+    ++(slotVal)->references;
+    return slotVal;
+}

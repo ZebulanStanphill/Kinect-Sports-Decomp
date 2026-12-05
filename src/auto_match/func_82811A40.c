@@ -1,14 +1,7 @@
-typedef unsigned char bool;
-extern int fn_82811738();
-extern unsigned int lbl_8201DCB8;
+extern int fn_82811738(float *first, float *second, float tolerance);
 
-
-bool fn_82811A40(void)
-
+unsigned char fn_82811A40(float *first, float *second)
 {
-  int iVar1;
-  
-  iVar1 = fn_82811738((double)lbl_8201DCB8);
-  return iVar1 == 0;
+    int result = fn_82811738(first, second, 1.0e-5f);
+    return 0 == result;
 }
-
