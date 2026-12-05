@@ -1,38 +1,49 @@
-extern int fn_824A74A0();
-extern int fn_824A7540();
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Sample_824A7310 {
+    float time; /* 0x00 */
+    char pad04[0x9c];
+} Sample_824A7310;
 
+typedef struct History_824A7310 {
+    int unknown00;          /* 0x00 */
+    Sample_824A7310 *buff;  /* 0x04 */
+    Sample_824A7310 *end;   /* 0x08 */
+    Sample_824A7310 *first; /* 0x0c */
+    Sample_824A7310 *last;  /* 0x10 */
+    unsigned int size;      /* 0x14 */
+    int unknown18;          /* 0x18 */
+    float scale;            /* 0x1c */
+    int unknown20;          /* 0x20 */
+    float total;            /* 0x24 */
+    float total2;           /* 0x28 */
+} History_824A7310;
 
-unsigned __int64 fn_824A7310(int param_1)
+typedef struct Owner_824A7310 {
+    char pad00[0x3c];
+    History_824A7310 *history; /* 0x3c */
+} Owner_824A7310;
 
+extern int fn_824A74A0(Owner_824A7310 *self);
+extern int fn_824A7540(Owner_824A7310 *self);
+
+static __forceinline Sample_824A7310 *add_824A7310(const History_824A7310 *h, Sample_824A7310 *p, int n)
 {
-  float fVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  float *pfVar4;
-  int iVar5;
-  
-  iVar5 = *(int *)(param_1 + 0x3c);
-  if (*(int *)(iVar5 + 0x14) == 0) {
-    pfVar4 = (float *)0x0;
-  }
-  else {
-    iVar3 = *(int *)(iVar5 + 0x14) + -1;
-    if ((*(int *)(iVar5 + 8) - *(int *)(iVar5 + 0xc)) / 0xa0 <= iVar3) {
-      iVar3 = iVar3 - (*(int *)(iVar5 + 8) - *(int *)(iVar5 + 4)) / 0xa0;
-    }
-    pfVar4 = (float *)(iVar3 * 0xa0 + *(int *)(iVar5 + 0xc));
-  }
-  if (((pfVar4 == (float *)0x0) || (iVar3 = fn_824A74A0(param_1), iVar3 == 0)) ||
-     (iVar3 = fn_824A7540(param_1), iVar3 != 0)) {
-    uVar2 = 0;
-    fVar1 = ltcg_pool_0_0f;
-  }
-  else {
-    uVar2 = 1;
-    fVar1 = *pfVar4 + *(float *)(iVar5 + 0x24);
-  }
-  *(float *)(iVar5 + 0x24) = fVar1;
-  return uVar2;
+    return p + (n < h->end - p ? n : n - (h->end - h->buff));
 }
 
+int fn_824A7310(Owner_824A7310 *self)
+{
+    History_824A7310 *history = self->history;
+    Sample_824A7310 *sample;
+
+    if (history->size != 0) {
+        sample = add_824A7310(history, history->first, history->size - 1);
+    } else {
+        sample = 0;
+    }
+    if (sample != 0 && fn_824A74A0(self) != 0 && fn_824A7540(self) == 0) {
+        history->total = sample->time + history->total;
+        return 1;
+    }
+    history->total = 0.0f;
+    return 0;
+}

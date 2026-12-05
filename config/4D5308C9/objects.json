@@ -56142,16 +56142,32 @@
       },
       "auto_match/func_824A7028.c": "MISSING",
       "auto_match/func_824A7310.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [
+          "auto_match/func_824A74A0.c",
+          "auto_match/func_824A7540.c"
+        ],
+        "pool_aliases": {
+          "__pool@_0": "ltcg_pool_0_0f"
+        },
+        "ltcg_pool": true
       },
       "auto_match/func_824A73D8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [
+          "auto_match/func_824A74A0.c",
+          "auto_match/func_824A7540.c"
+        ],
+        "pool_aliases": {
+          "__pool@_0": "ltcg_pool_0_0f"
+        },
+        "ltcg_pool": true
       },
       "auto_match/func_824A74A0.c": {
         "status": "Matching",
