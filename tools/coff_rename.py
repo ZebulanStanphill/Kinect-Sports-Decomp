@@ -87,6 +87,9 @@ def rename(data: bytes, mapping: Dict[str, str], strict: bool = True) -> bytes:
     for o, name in names:
         by_name.setdefault(name, []).append(o)
     present = set(by_name)
+    # an alias the compiler already applied (OLD absent, NEW present, e.g. an LTCG
+    # object that names the pooled zero ltcg_pool_0_0f itself) needs no rename
+    mapping = {old: new for old, new in mapping.items() if old in present or new not in present}
     missing = sorted(set(mapping) - present)
     if not strict:
         mapping = {old: new for old, new in mapping.items() if old in present}
