@@ -1,20 +1,36 @@
-extern int fn_826FDED0();
-extern unsigned int lbl_8200DE24;
+extern int fn_826FDED0(void *);
+extern char lbl_8200DE24[];
 
+typedef struct Obj_82704C38 {
+    void *vt;
+    int f4;
+    int f8;
+    int fc;
+    int f10;
+    int f14;
+    int f18;
+    int f1c;
+    char sub[0x2c];
+    unsigned char flag;
+} Obj_82704C38;
 
-unsigned int * fn_82704C38(unsigned int *param_1,unsigned int param_2,unsigned char param_3)
-
+Obj_82704C38 *fn_82704C38(Obj_82704C38 *o, int value, unsigned char flag)
 {
-  *param_1 = &lbl_8200DE24;
-  param_1[1] = 1;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[7] = param_2;
-  param_1[4] = 100;
-  param_1[5] = 100;
-  param_1[6] = 1;
-  fn_826FDED0(param_1 + 8);
-  *(unsigned char *)(param_1 + 0x13) = param_3;
-  return param_1;
+    o->vt = lbl_8200DE24;
+    o->f4 = 1;
+    {
+        int *p_f8 = &o->f8;
+        *p_f8 = 0;
+    }
+    {
+        int *p_fc = &o->fc;
+        *p_fc = 0;
+    }
+    o->f1c = value;
+    o->f10 = 100;
+    o->f14 = 100;
+    o->f18 = 1;
+    fn_826FDED0(o->sub);
+    o->flag = flag;
+    return o;
 }
-

@@ -1,22 +1,34 @@
-void fn_826C8620(int param_1,unsigned __int64 param_2)
+struct Item_826C8620;
 
+typedef struct ItemVtbl_826C8620 {
+    void *slots[41];
+    void (*Set)(struct Item_826C8620 *item, int value);
+} ItemVtbl_826C8620;
+
+typedef struct Item_826C8620 {
+    ItemVtbl_826C8620 *vtbl;
+} Item_826C8620;
+
+typedef struct Obj_826C8620 {
+    char pad0[0x8c];
+    unsigned int : 14;
+    unsigned int mode : 2;
+    unsigned int : 16;
+    char pad90[0x18];
+    Item_826C8620 **items;
+    unsigned int count;
+} Obj_826C8620;
+
+void fn_826C8620(Obj_826C8620 *self, int value)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  
-  uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0xac);
-  *(unsigned int *)(param_1 + 0x8c) =
-       (unsigned int)((param_2 & 0xff) << 0x10) & 0x30000 | *(unsigned int *)(param_1 + 0x8c) & 0xfffcffff;
-  if (uVar3 != 0) {
-    iVar2 = 0;
-    do {
-      piVar1 = *(int **)(iVar2 + *(int *)(param_1 + 0xa8));
-      (**(int (***)())(*piVar1 + 0xa4))(piVar1,param_2);
-      uVar3 = uVar3 - 1;
-      iVar2 = iVar2 + 4;
-    } while (uVar3 != 0);
-  }
-  return;
-}
+    Obj_826C8620 *obj = self;
+    unsigned int i;
+    unsigned int n;
 
+    obj->mode = (unsigned char)value;
+    n = obj->count;
+    for (i = 0; i < n; i++) {
+        Item_826C8620 *item = obj->items[i];
+        item->vtbl->Set(item, value);
+    }
+}

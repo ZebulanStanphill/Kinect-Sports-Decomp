@@ -1,86 +1,72 @@
-extern unsigned int *auStack_40;
-extern int fn_82E3C590();
-extern int fn_82E57620();
-extern int fn_82E576A8();
-extern int fn_82E57738();
-extern int fn_82E59EC8();
-extern int fn_82EE4E00();
+struct O_82EE4FA8;
 
+typedef struct O_82EE4FA8 {
+    struct Vt_82EE4FA8 *vt;
+} O_82EE4FA8;
 
-unsigned __int64 fn_82EE4FA8(int *param_1,unsigned int *param_2)
+struct Vt_82EE4FA8 {
+    void *s[11];
+    unsigned __int64 (*f2c)(O_82EE4FA8 *);
+};
 
+extern int fn_82E3C590(void *, unsigned, int);
+extern int fn_82E57620(void *, void *);
+extern int fn_82E576A8(void *, void *);
+extern int fn_82E57738(void *, void *);
+extern int fn_82E59EC8(void *, void *);
+extern void fn_82EE4E00(void *);
+
+int fn_82EE4FA8(char *p, unsigned *out)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int iVar4;
-  unsigned __int64 uVar3;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  int *piVar8;
-  unsigned short auStack_40 [32];
-  
-  if (param_1[3] == 0) {
-    uVar2 = 0xffffffffc00d36b6;
-  }
-  else if (param_2 == (unsigned int *)0x0) {
-    uVar2 = 0xffffffff80070057;
-  }
-  else {
-    uVar7 = 0;
-    *param_2 = 0;
-    uVar1 = param_1[0x10];
-    if (uVar1 < 0x32) {
-      uVar5 = 0x32;
+    int hr;
+    unsigned short cnt;
+    unsigned short i;
+    unsigned need;
+    void *s;
+    if (*(unsigned *)(p + 0xc) == 0)
+        return 0xc00d36b6;
+    if (out == 0)
+        return 0x80070057;
+    *out = 0;
+    need = *(unsigned *)(p + 0x40);
+    if (need < 0x32) {
+        *out = 0x32;
+        return 0xc00d36b1;
     }
-    else {
-      fn_82EE4E00(param_1);
-      piVar8 = param_1 + 10;
-      fn_82E57620(param_1 + 4,piVar8);
-      fn_82E576A8(param_1 + 8,piVar8);
-      uVar2 = fn_82E57620(param_1 + 0x25,piVar8);
-      if ((int)uVar2 < 0) {
-        return uVar2;
-      }
-      uVar2 = fn_82E59EC8(param_1 + 0x23,piVar8);
-      if ((int)uVar2 < 0) {
-        return uVar2;
-      }
-      uVar2 = fn_82E59EC8(param_1 + 0x24,piVar8);
-      if ((int)uVar2 < 0) {
-        return uVar2;
-      }
-      uVar2 = fn_82E57738(auStack_40,piVar8);
-      if ((int)uVar2 < 0) {
-        return uVar2;
-      }
-      uVar6 = (unsigned int)auStack_40[0];
-      uVar5 = (uVar6 + 0x19) * 2;
-      if (uVar5 <= uVar1) {
-        if (uVar6 != 0) {
-          do {
-            uVar2 = fn_82E57738(auStack_40,piVar8);
-            if ((int)uVar2 < 0) {
-              return uVar2;
-            }
-            iVar4 = fn_82E3C590(param_1 + 0x12,auStack_40[0],0);
-            if (iVar4 == 0) {
-              return 0xffffffff8007000e;
-            }
-            uVar7 = uVar7 + 1 & 0xffff;
-          } while (uVar7 < uVar6);
-        }
-        *param_2 = uVar1 - param_1[0x10];
-        uVar3 = (**(int (***)())(*param_1 + 0x2c))(param_1);
-        if (uVar3 != *param_2) {
-          return 0xffffffffc00d3a9a;
-        }
-        return 0;
-      }
+    fn_82EE4E00(p);
+    s = p + 0x28;
+    fn_82E57620(p + 0x10, s);
+    fn_82E576A8(p + 0x20, s);
+    hr = fn_82E57620(p + 0x94, s);
+    if (hr < 0)
+        return hr;
+    hr = fn_82E59EC8(p + 0x8c, s);
+    if (hr < 0)
+        return hr;
+    hr = fn_82E59EC8(p + 0x90, s);
+    if (hr < 0)
+        return hr;
+    {
+        unsigned short n;
+        hr = fn_82E57738(&n, s);
+        if (hr < 0)
+            return hr;
+        cnt = n;
     }
-    *param_2 = uVar5;
-    uVar2 = 0xffffffffc00d36b1;
-  }
-  return uVar2;
+    if (need < (unsigned)(cnt + 0x19) * 2) {
+        *out = (cnt + 0x19u) * 2;
+        return 0xc00d36b1;
+    }
+    for (i = 0; i < cnt; ++i) {
+        unsigned short id;
+        hr = fn_82E57738(&id, s);
+        if (hr < 0)
+            return hr;
+        if (fn_82E3C590(p + 0x48, id, 0) == 0)
+            return 0x8007000e;
+    }
+    *out = need - *(unsigned *)(p + 0x40);
+    if (((O_82EE4FA8 *)p)->vt->f2c((O_82EE4FA8 *)p) != *out)
+        return 0xc00d3a9a;
+    return 0;
 }
-

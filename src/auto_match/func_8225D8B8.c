@@ -1,22 +1,31 @@
-#define true 1
-extern int fn_82F63CA0();
+void *memmove(void *destination, const void *source, unsigned int size);
 
+typedef struct Vector_8225D8B8 {
+    unsigned int *first;
+    unsigned int *last;
+} Vector_8225D8B8;
 
-void fn_8225D8B8(int param_1,int param_2)
+typedef struct Object_8225D8B8 {
+    char padding[0x10];
+    Vector_8225D8B8 entries;
+} Object_8225D8B8;
 
+static __forceinline void Erase(Vector_8225D8B8 *entries, unsigned int *where)
 {
-  int *piVar1;
-  
-  piVar1 = *(int **)(param_1 + 0x10);
-  while( true ) {
-    if (piVar1 == *(int **)(param_1 + 0x14)) {
-      return;
-    }
-    if (*piVar1 == param_2) break;
-    piVar1 = piVar1 + 1;
-  }
-  fn_82F63CA0(piVar1,piVar1 + 1,(*(int *)(param_1 + 0x14) - (int)(piVar1 + 1) >> 2) << 2);
-  *(int *)(param_1 + 0x14) = *(int *)(param_1 + 0x14) + -4;
-  return;
+    unsigned int *next = where + 1;
+    memmove(where, next, (entries->last - next) * sizeof(*next));
+    entries->last--;
 }
 
+void fn_8225D8B8(Object_8225D8B8 *self, unsigned int value)
+{
+    unsigned int *end = self->entries.last;
+    unsigned int *entry;
+
+    for (entry = self->entries.first; entry != end; entry++) {
+        if (*entry == value) {
+            Erase(&self->entries, entry);
+            return;
+        }
+    }
+}

@@ -1,42 +1,74 @@
-extern int fn_82670230();
-extern int fn_8267C498();
+typedef struct Obj_826898C0 Obj_826898C0;
 
+typedef struct ObjVt_826898C0 {
+    void *slots[11];
+    void (*attach)(Obj_826898C0 *self, void *owner);
+} ObjVt_826898C0;
 
-int fn_826898C0(int param_1,int *param_2)
+struct Obj_826898C0 {
+    ObjVt_826898C0 *vt;
+};
 
+typedef struct Src_826898C0 Src_826898C0;
+
+typedef struct SrcVt_826898C0 {
+    void *slots[2];
+    Obj_826898C0 *(*create)(Src_826898C0 *self);
+} SrcVt_826898C0;
+
+struct Src_826898C0 {
+    SrcVt_826898C0 *vt;
+};
+
+typedef struct Sub_826898C0 Sub_826898C0;
+
+typedef struct SubVt_826898C0 {
+    void *slots[2];
+    unsigned char (*accept)(Sub_826898C0 *self, Src_826898C0 *src);
+} SubVt_826898C0;
+
+struct Sub_826898C0 {
+    SubVt_826898C0 *vt;
+};
+
+typedef struct Holder_826898C0 {
+    int unk0[2];
+    Sub_826898C0 sub;
+    Obj_826898C0 *obj;
+    int unk10;
+    void *pending;
+    int unk18[2];
+    unsigned char releasePending;
+} Holder_826898C0;
+
+extern void fn_82670230(Obj_826898C0 *p);
+extern void fn_8267C498(void *p);
+
+static __forceinline void setObj_826898C0(Obj_826898C0 **slot, Obj_826898C0 *p)
 {
-  int *piVar1;
-  int iVar2;
-  char cVar3;
-  
-  iVar2 = *(int *)(param_1 + 0xc);
-  if ((iVar2 == 0) && (*(int *)(param_1 + 0x14) != 0)) {
-    iVar2 = (**(int (***)())(*param_2 + 8))(param_2);
-    if (*(int *)(param_1 + 0xc) != 0) {
-      fn_82670230(*(int *)(param_1 + 0xc));
+    if (*slot != 0) {
+        fn_82670230(*slot);
     }
-    *(int *)(param_1 + 0xc) = iVar2;
-    if (iVar2 != 0) {
-      cVar3 = (**(int (***)())(*(int *)(param_1 + 8) + 8))(param_1 + 8,param_2);
-      piVar1 = *(int **)(param_1 + 0xc);
-      if (cVar3 == '\0') {
-        if (piVar1 != (int *)0x0) {
-          fn_82670230();
-        }
-        *(unsigned int *)(param_1 + 0xc) = 0;
-      }
-      else {
-        (**(int (***)())(*piVar1 + 0x2c))(piVar1,param_1 + 8);
-      }
-    }
-    if ((*(int *)(param_1 + 0xc) != 0) && (*(char *)(param_1 + 0x20) != '\0')) {
-      if (*(int *)(param_1 + 0x14) != 0) {
-        fn_8267C498();
-      }
-      *(unsigned int *)(param_1 + 0x14) = 0;
-    }
-    iVar2 = *(int *)(param_1 + 0xc);
-  }
-  return iVar2;
+    *slot = p;
 }
 
+Obj_826898C0 *fn_826898C0(Holder_826898C0 *h, Src_826898C0 *src)
+{
+    if ((int)h->obj != 0)
+        return h->obj;
+    if ((int)h->pending == 0)
+        return h->obj;
+    setObj_826898C0(&h->obj, src->vt->create(src));
+    if ((int)h->obj != 0) {
+        if (h->sub.vt->accept(&h->sub, src))
+            h->obj->vt->attach(h->obj, &h->sub);
+        else
+            setObj_826898C0(&h->obj, 0);
+    }
+    if ((int)h->obj != 0 && h->releasePending != 0) {
+        if (h->pending != 0)
+            fn_8267C498(h->pending);
+        h->pending = 0;
+    }
+    return h->obj;
+}

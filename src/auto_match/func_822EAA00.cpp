@@ -1,0 +1,53 @@
+typedef unsigned int size_t_822EAA00;
+
+inline void *operator new(size_t_822EAA00, void *where)
+{
+    return where;
+}
+
+extern "C" char lbl_821AD588[];
+
+struct Str_822EAA00;
+
+extern "C" void fn_82230110(Str_822EAA00 *self, const char *text);
+extern "C" void fn_82230300(Str_822EAA00 *self, int a, int b);
+extern "C" void fn_822FB4C0(void *self, const Str_822EAA00 &a, int b, const Str_822EAA00 &c, int d, int e,
+                            int f);
+
+struct Str_822EAA00 {
+    int data[8];
+
+    __forceinline Str_822EAA00(const char *text)
+    {
+        fn_82230110(this, text);
+    }
+
+    __forceinline ~Str_822EAA00()
+    {
+        fn_82230300(this, 1, 0);
+    }
+};
+
+struct Inner_822EAA00 {
+    __forceinline Inner_822EAA00(const Str_822EAA00 &a, int b, const Str_822EAA00 &c, int d, int e, int f)
+    {
+        fn_822FB4C0(this, a, b, c, d, e, f);
+    }
+};
+
+struct Outer_822EAA00 {
+    const void *vt;
+    int uses;
+    int weaks;
+    unsigned char inner[1];
+};
+
+extern "C" Outer_822EAA00 *fn_822EAA00(Outer_822EAA00 *self, const char *a, int b, const char *c, int d,
+                                       int e, int f)
+{
+    self->uses = 1;
+    self->vt = lbl_821AD588;
+    self->weaks = 1;
+    new ((void *)self->inner) Inner_822EAA00(a, b, c, d, e, f);
+    return self;
+}

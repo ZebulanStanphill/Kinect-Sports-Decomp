@@ -1,72 +1,55 @@
-extern int fn_822315A0();
-extern int fn_8223AAC0();
-extern int fn_82365BD8();
-extern unsigned int lbl_821B7444;
+typedef struct SharedPtr_823FE080 {
+    void *ptr;
+    void *control;
+} SharedPtr_823FE080;
 
+typedef struct Object_823FE080 {
+    void *vt;
+    int f4;
+    char pad[0x10];
+    SharedPtr_823FE080 s18;
+    SharedPtr_823FE080 s20;
+    SharedPtr_823FE080 s28;
+    SharedPtr_823FE080 s30;
+} Object_823FE080;
 
-unsigned int *
-fn_823FE080(unsigned int *param_1,int param_2,unsigned int *param_3,unsigned int *param_4,
-             unsigned int *param_5)
+extern void fn_822315A0(void *);
+extern unsigned char fn_8223AAC0(void *);
+extern void fn_82365BD8(SharedPtr_823FE080 *, SharedPtr_823FE080 *);
+extern char lbl_821B7444[];
 
+static void LockWeak(SharedPtr_823FE080 *dst, SharedPtr_823FE080 *src)
 {
-  int iVar1;
-  unsigned int uVar2;
-  char cVar3;
-  
-  param_1[1] = 0;
-  *param_1 = &lbl_821B7444;
-  fn_82365BD8(param_1 + 6);
-  param_1[8] = 0;
-  param_1[9] = 0;
-  iVar1 = param_3[1];
-  uVar2 = *param_3;
-  if (iVar1 != 0) {
-    cVar3 = fn_8223AAC0(iVar1);
-    if (cVar3 != '\0') {
-      if (param_1[9] != 0) {
-        fn_822315A0();
-      }
-      param_1[9] = iVar1;
-      param_1[8] = uVar2;
+    void *control;
+    void *ptr;
+    dst->ptr = 0;
+    dst->control = 0;
+    control = src->control;
+    ptr = src->ptr;
+    if (control != 0 && fn_8223AAC0(control) != 0) {
+        if (dst->control != 0)
+            fn_822315A0(dst->control);
+        dst->control = control;
+        dst->ptr = ptr;
     }
-  }
-  param_1[10] = 0;
-  param_1[0xb] = 0;
-  iVar1 = param_4[1];
-  uVar2 = *param_4;
-  if (iVar1 != 0) {
-    cVar3 = fn_8223AAC0(iVar1);
-    if (cVar3 != '\0') {
-      if (param_1[0xb] != 0) {
-        fn_822315A0();
-      }
-      param_1[0xb] = iVar1;
-      param_1[10] = uVar2;
-    }
-  }
-  param_1[0xc] = 0;
-  param_1[0xd] = 0;
-  iVar1 = param_5[1];
-  uVar2 = *param_5;
-  if ((iVar1 != 0) && (cVar3 = fn_8223AAC0(iVar1), cVar3 != '\0')) {
-    if (param_1[0xd] != 0) {
-      fn_822315A0();
-    }
-    param_1[0xd] = iVar1;
-    param_1[0xc] = uVar2;
-  }
-  if (*(int *)(param_2 + 4) != 0) {
-    fn_822315A0();
-  }
-  if (param_3[1] != 0) {
-    fn_822315A0();
-  }
-  if (param_4[1] != 0) {
-    fn_822315A0();
-  }
-  if (param_5[1] != 0) {
-    fn_822315A0();
-  }
-  return param_1;
 }
 
+Object_823FE080 *fn_823FE080(Object_823FE080 *o, SharedPtr_823FE080 *a2, SharedPtr_823FE080 *a3,
+                             SharedPtr_823FE080 *a4, SharedPtr_823FE080 *a5)
+{
+    o->f4 = 0;
+    o->vt = lbl_821B7444;
+    fn_82365BD8(&o->s18, a2);
+    LockWeak(&o->s20, a3);
+    LockWeak(&o->s28, a4);
+    LockWeak(&o->s30, a5);
+    if (a2->control != 0)
+        fn_822315A0(a2->control);
+    if (a3->control != 0)
+        fn_822315A0(a3->control);
+    if (a4->control != 0)
+        fn_822315A0(a4->control);
+    if (a5->control != 0)
+        fn_822315A0(a5->control);
+    return o;
+}

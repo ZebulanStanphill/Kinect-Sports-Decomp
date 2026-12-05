@@ -1,33 +1,33 @@
-extern int fn_82C9E1B8();
+typedef struct Block_82C952C0 {
+    unsigned int flags; /* 0x00 */
+    int unk4;           /* 0x04 */
+    short mv[3];        /* 0x08 */
+    short ref[5];       /* 0x0E */
+} Block_82C952C0;       /* size 0x18 */
 
+typedef struct Ctx_82C952C0 {
+    char pad0[0x88];
+    int width;  /* 0x88 */
+    int height; /* 0x8C */
+    char pad90[0x110 - 0x90];
+    Block_82C952C0 *blocks; /* 0x110 */
+} Ctx_82C952C0;
 
-void fn_82C952C0(int param_1)
+extern int fn_82C9E1B8(Ctx_82C952C0 *ctx, int x, int y, unsigned int mode, short *mv, short *mvAbove,
+                       short *mvLeft, short *ref, short *refAbove, short *refLeft, int topRow, int leftCol);
 
+void fn_82C952C0(Ctx_82C952C0 *ctx)
 {
-  int iVar1;
-  __int64 lVar2;
-  __int64 lVar3;
-  unsigned int *puVar4;
-  
-  puVar4 = *(unsigned int **)(param_1 + 0x110);
-  lVar2 = 0;
-  if (0 < *(int *)(param_1 + 0x8c)) {
-    iVar1 = *(int *)(param_1 + 0x88);
-    do {
-      lVar3 = 0;
-      if (0 < iVar1) {
-        do {
-          fn_82C9E1B8(param_1,lVar3,lVar2,*puVar4 >> 8 & 7,puVar4 + 2,
-                          puVar4 + (*(int *)(param_1 + 0x88) * 3 & 0x1fffffffU) * -2 + 2,puVar4 + -4
-                          ,(int)puVar4 + 0xe);
-          iVar1 = *(int *)(param_1 + 0x88);
-          lVar3 = lVar3 + 1;
-          puVar4 = puVar4 + 6;
-        } while ((int)lVar3 < iVar1);
-      }
-      lVar2 = lVar2 + 1;
-    } while ((int)lVar2 < *(int *)(param_1 + 0x8c));
-  }
-  return;
-}
+    Block_82C952C0 *b;
+    int x;
+    int y;
 
+    b = ctx->blocks;
+    for (y = 0; y < ctx->height; y++) {
+        for (x = 0; x < ctx->width; x++) {
+            fn_82C9E1B8(ctx, x, y, (b->flags >> 8) & 7, b->mv, b[-ctx->width].mv, b[-1].mv, b->ref,
+                        b[-ctx->width].ref, b[-1].ref, y == 0, x == 0);
+            b++;
+        }
+    }
+}

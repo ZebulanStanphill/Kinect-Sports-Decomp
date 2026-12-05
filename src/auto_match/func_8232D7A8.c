@@ -1,35 +1,55 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8232C528();
-extern int fn_82520780();
+struct Ctl_8232D7A8;
 
+typedef struct CtlVtbl_8232D7A8 {
+    void *slots[5];
+    void (*Changed)(struct Ctl_8232D7A8 *ctl, int oldState, int newState);
+} CtlVtbl_8232D7A8;
 
-void fn_8232D7A8(int param_1,unsigned int param_2)
+typedef struct Ctl_8232D7A8 {
+    CtlVtbl_8232D7A8 *vtbl;
+    int pad4;
+    int state;
+} Ctl_8232D7A8;
 
+typedef struct Cfg_8232D7A8 {
+    char pad0[0x4e0];
+    float range;
+    float pad4e4;
+    float scale;
+} Cfg_8232D7A8;
+
+typedef struct Obj_8232D7A8 {
+    char pad0[8];
+    Cfg_8232D7A8 *cfg;
+    Ctl_8232D7A8 *ctl;
+    char pad10[8];
+    float target;
+    float base;
+    char pad20[0x24];
+    float accum;
+} Obj_8232D7A8;
+
+extern char lbl_83265A28[];
+extern int fn_82520780(const char *name, double value);
+extern void fn_8232C528(Ctl_8232D7A8 *ctl, int value);
+
+void fn_8232D7A8(Obj_8232D7A8 *o, unsigned int st)
 {
-  int *piVar1;
-  bool bVar2;
-  int iVar3;
-  
-  if ((param_2 < 3) || ((5 < param_2 && (param_2 == 6)))) {
-    bVar2 = true;
-  }
-  else {
-    bVar2 = false;
-  }
-  *(float *)(param_1 + 0x44) =
-       ((*(float *)(param_1 + 0x18) - *(float *)(param_1 + 0x1c)) /
-       *(float *)(*(int *)(param_1 + 8) + 0x4e0)) * *(float *)(*(int *)(param_1 + 8) + 0x4e8) +
-       *(float *)(param_1 + 0x1c) + *(float *)(param_1 + 0x44);
-  if ((*(int *)(*(int *)(param_1 + 0xc) + 8) == 2) &&
-     (iVar3 = fn_82520780(0xffffffff83265a28), iVar3 != 0)) {
-    piVar1 = *(int **)(param_1 + 0xc);
-    iVar3 = piVar1[2];
-    piVar1[2] = (unsigned int)!bVar2;
-    (**(int (***)())(*piVar1 + 0x14))(piVar1,iVar3);
-    fn_8232C528(*(unsigned int *)(param_1 + 0xc),1);
-  }
-  return;
-}
+    int b;
+    Ctl_8232D7A8 *ctl;
+    int old;
 
+    if (st < 3 || (st >= 6 && st == 6)) {
+        b = 1;
+    } else {
+        b = 0;
+    }
+    o->accum = o->accum + ((o->target - o->base) / o->cfg->range * o->cfg->scale + o->base);
+    if (o->ctl->state == 2 && fn_82520780(lbl_83265A28, o->accum) != 0) {
+        ctl = o->ctl;
+        old = ctl->state;
+        ctl->state = !b;
+        ctl->vtbl->Changed(ctl, old, ctl->state);
+        fn_8232C528(o->ctl, 1);
+    }
+}

@@ -1,50 +1,50 @@
-extern int fn_82A6CF00();
+typedef struct BitStream_82A6D200 {
+    char pad0[0x1c];
+    unsigned char *next;    /* 0x1c */
+    unsigned int bytesLeft; /* 0x20 */
+    unsigned int dot;       /* 0x24 */
+    unsigned int bitsLeft;  /* 0x28 */
+    unsigned int dotT;      /* 0x2c */
+    unsigned int bitsDotT;  /* 0x30 */
+    char pad34[0x54 - 0x34];
+    unsigned int (*readByte)(unsigned char b); /* 0x54 */
+} BitStream_82A6D200;
 
+extern int fn_82A6CF00(BitStream_82A6D200 *bs, int mode, unsigned int numBits);
 
-unsigned __int64 fn_82A6D200(int param_1,unsigned __int64 param_2)
-
+int fn_82A6D200(void *stream, unsigned int numBits)
 {
-  unsigned char uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  
-  uVar5 = *(unsigned int *)(param_1 + 0x28);
-  uVar6 = 0;
-  if ((unsigned __int64)uVar5 < (param_2 & 0xffffffff)) {
-    uVar2 = *(unsigned int *)(param_1 + 0x30);
-    if ((unsigned __int64)uVar2 != 0) {
-      uVar3 = 0x20 - (unsigned __int64)uVar5;
-      uVar4 = (unsigned int)uVar3;
-      if ((unsigned __int64)uVar2 <= (uVar3 & 0xffffffff)) {
-        uVar4 = uVar2;
-      }
-      uVar2 = uVar2 - uVar4;
-      *(unsigned int *)(param_1 + 0x30) = uVar2;
-      *(unsigned int *)(param_1 + 0x24) =
-           *(unsigned int *)(param_1 + 0x2c) >> (uVar2 & 0x3f) | *(int *)(param_1 + 0x24) << (uVar4 & 0x3f);
-      *(unsigned int *)(param_1 + 0x2c) = (1 << (uVar2 & 0x3f)) - 1U & *(unsigned int *)(param_1 + 0x2c);
-      *(unsigned int *)(param_1 + 0x28) = uVar5 + uVar4;
+    BitStream_82A6D200 *bs = (BitStream_82A6D200 *)stream;
+    int hr = 0;
+    unsigned int bits, extra, rest;
+    bits = bs->bitsLeft;
+    if (bits < numBits) {
+        rest = bs->bitsDotT;
+        if (rest != 0) {
+            extra = 0x20 - bits;
+            if (extra >= rest)
+                extra = rest;
+            rest = rest - extra;
+            bs->bitsDotT = rest;
+            bs->dot = (bs->dot << extra) | (bs->dotT >> rest);
+            bs->dotT = bs->dotT & ((1 << rest) - 1);
+            bs->bitsLeft = bs->bitsLeft + extra;
+        }
+        while (bs->bitsLeft <= 0x18 && bs->bytesLeft > 0) {
+            bs->dot = bs->dot << 8;
+            extra = bs->readByte(*bs->next++);
+            bs->dot = (extra & 0xff) | bs->dot;
+            /* Writing through the original parameter keeps the store order the compiler emitted. */
+            ((BitStream_82A6D200 *)stream)->bytesLeft = bs->bytesLeft - 1;
+            bs->bitsLeft = bs->bitsLeft + 8;
+        }
+        if (bs->bitsLeft < numBits) {
+            hr = fn_82A6CF00(bs, 2, numBits);
+            if (hr < 0)
+                goto exit;
+        }
     }
-    uVar5 = *(unsigned int *)(param_1 + 0x28);
-    while ((uVar5 < 0x19 && (*(int *)(param_1 + 0x20) != 0))) {
-      *(int *)(param_1 + 0x24) = *(int *)(param_1 + 0x24) << 8;
-      uVar1 = **(unsigned char **)(param_1 + 0x1c);
-      *(unsigned char **)(param_1 + 0x1c) = *(unsigned char **)(param_1 + 0x1c) + 1;
-      uVar2 = (**(int (***)())(param_1 + 0x54))(uVar1);
-      uVar5 = *(int *)(param_1 + 0x28) + 8;
-      *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) + -1;
-      *(unsigned int *)(param_1 + 0x28) = uVar5;
-      *(unsigned int *)(param_1 + 0x24) = uVar2 & 0xff | *(unsigned int *)(param_1 + 0x24);
-    }
-    if (((unsigned __int64)*(unsigned int *)(param_1 + 0x28) < (param_2 & 0xffffffff)) &&
-       (uVar6 = fn_82A6CF00(param_1,2,param_2), (int)uVar6 < 0)) {
-      return uVar6;
-    }
-  }
-  *(int *)(param_1 + 0x28) = *(int *)(param_1 + 0x28) - (int)param_2;
-  return uVar6;
+    bs->bitsLeft = bs->bitsLeft - numBits;
+exit:
+    return hr;
 }
-

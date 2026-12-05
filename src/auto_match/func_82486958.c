@@ -1,37 +1,22 @@
-char fn_82486958(int param_1)
+#include <string.h>
 
+char fn_82486958(char *self)
 {
-  char *pcVar1;
-  char cVar2;
-  char *haystack;
-  
-  haystack = (char *)(param_1 + 0x234);
-  pcVar1 = strstr(haystack,"boxing");
-  if (pcVar1 == (char *)0x0) {
-    pcVar1 = strstr(haystack,"football");
-    if (pcVar1 == (char *)0x0) {
-      pcVar1 = strstr(haystack,"volleyball");
-      if (pcVar1 == (char *)0x0) {
-        pcVar1 = strstr(haystack,"tabletennis");
-        if (pcVar1 == (char *)0x0) {
-          pcVar1 = strstr(haystack,"bowling");
-          cVar2 = (pcVar1 == (char *)0x0) + '\x01';
-        }
-        else {
-          cVar2 = '\x03';
-        }
-      }
-      else {
-        cVar2 = '\0';
-      }
-    }
-    else {
-      cVar2 = '\x04';
-    }
-  }
-  else {
-    cVar2 = '\x05';
-  }
-  return cVar2;
-}
+    char *haystack = self + 0x234;
+    int isBowling;
 
+    if (strstr(haystack, "boxing") != 0) {
+        return 5;
+    }
+    if (strstr(haystack, "football") != 0) {
+        return 4;
+    }
+    if (strstr(haystack, "volleyball") != 0) {
+        return 0;
+    }
+    if (strstr(haystack, "tabletennis") != 0) {
+        return 3;
+    }
+    isBowling = 0 != strstr(haystack, "bowling");
+    return isBowling ? 1 : 2;
+}

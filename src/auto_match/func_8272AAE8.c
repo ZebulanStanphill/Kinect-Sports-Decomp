@@ -1,24 +1,30 @@
-extern int fn_8267B890();
-extern unsigned int lbl_831E7E64;
+typedef struct Triple_8272AAE8 {
+    int a;
+    int b;
+    int c;
+} Triple_8272AAE8;
 
+typedef struct Owner_8272AAE8 {
+    char pad[0x18];
+    Triple_8272AAE8 *triple;
+} Owner_8272AAE8;
 
-unsigned int fn_8272AAE8(int param_1)
+extern void *fn_8267B890(int heap, int size, int flags);
+extern int lbl_831E7E64;
 
+static Triple_8272AAE8 *Triple_ctor_8272AAE8(Triple_8272AAE8 *t)
 {
-  unsigned int *puVar1;
-  
-  if (*(int *)(param_1 + 0x18) == 0) {
-    puVar1 = (unsigned int *)fn_8267B890(lbl_831E7E64,0xc,0);
-    if (puVar1 == (unsigned int *)0x0) {
-      puVar1 = (unsigned int *)0x0;
-    }
-    else {
-      *puVar1 = 0;
-      puVar1[1] = 0;
-      puVar1[2] = 0;
-    }
-    *(unsigned int **)(param_1 + 0x18) = puVar1;
-  }
-  return *(unsigned int *)(param_1 + 0x18);
+    t->a = 0;
+    t->b = 0;
+    t->c = 0;
+    return t;
 }
 
+Triple_8272AAE8 *fn_8272AAE8(Owner_8272AAE8 *self)
+{
+    if (self->triple == 0) {
+        void *mem = fn_8267B890(lbl_831E7E64, 0xc, 0);
+        self->triple = mem ? Triple_ctor_8272AAE8((Triple_8272AAE8 *)mem) : 0;
+    }
+    return self->triple;
+}

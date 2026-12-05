@@ -1,22 +1,22 @@
-extern int fn_82690288();
+typedef struct Block_826902E0 {
+    int pad0;
+    struct Block_826902E0 *next;
+} Block_826902E0;
 
+extern int fn_82690288(Block_826902E0 *block, unsigned int size, unsigned int shift, unsigned int align);
 
-int fn_826902E0(unsigned __int64 param_1,int param_2)
-
+Block_826902E0 *fn_826902E0(void *self, Block_826902E0 *head, unsigned int size, unsigned int shift,
+                            unsigned int align)
 {
-  char cVar1;
-  int iVar2;
-  
-  iVar2 = param_2;
-  if (param_2 != 0) {
-    do {
-      cVar1 = fn_82690288(iVar2);
-      if (cVar1 != '\0') {
-        return iVar2;
-      }
-      iVar2 = *(int *)(iVar2 + 4);
-    } while (iVar2 != param_2);
-  }
-  return 0;
-}
+    Block_826902E0 *block = head;
 
+    if (head != 0) {
+        do {
+            if ((unsigned char)fn_82690288(block, size, shift, align)) {
+                return block;
+            }
+            block = block->next;
+        } while (block != head);
+    }
+    return 0;
+}

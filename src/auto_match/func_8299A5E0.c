@@ -1,68 +1,74 @@
-extern int fn_82964628();
-extern int fn_82975B00();
-extern unsigned int lbl_82005710;
+typedef struct El_8299A5E0 {
+    int pad0;
+    unsigned int f4;
+    char pad8[8];
+    unsigned int f10;
+    char pad14[0x38 - 0x14];
+    int f38;
+    unsigned int f3c;
+    char pad40[0x6e - 0x40];
+    unsigned char f6e;
+    unsigned char f6f;
+} El_8299A5E0;
 
+typedef struct Grp_8299A5E0 {
+    unsigned int w;
+    unsigned int count;
+    int *idx;
+} Grp_8299A5E0;
 
-unsigned __int64
-fn_8299A5E0(int param_1,int *param_2,unsigned int param_3,unsigned int param_4,unsigned int param_5,unsigned int param_6,
-             int *param_7)
+typedef struct Ctx_8299A5E0 {
+    char pad0[0x14];
+    El_8299A5E0 **tab;
+    char pad18[0x80 - 0x18];
+    unsigned int f80;
+    int pad84;
+    int f88;
+} Ctx_8299A5E0;
 
+extern double lbl_82005710;
+extern int fn_82964628(Ctx_8299A5E0 *, int, int, int, double);
+extern void fn_82975B00(Ctx_8299A5E0 *, int, int, const char *);
+
+int fn_8299A5E0(Ctx_8299A5E0 *c, Grp_8299A5E0 **groups, unsigned int ng, unsigned int a, unsigned int b,
+                unsigned int nm, int *map)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  int iVar8;
-  unsigned int uVar9;
-  unsigned __int64 uVar10;
-  
-  uVar6 = 0;
-  uVar10 = lbl_82005710;
-  if (param_3 != 0) {
-    do {
-      iVar1 = *param_2;
-      if ((iVar1 != 0) && (uVar7 = 0, *(int *)(iVar1 + 4) != 0)) {
-        iVar8 = 0;
-        do {
-          iVar2 = *(int *)(*(int *)(*(int *)(iVar1 + 8) + iVar8) * 4 + *(int *)(param_1 + 0x14));
-          if ((((*(int *)(iVar2 + 4) == *(int *)(param_1 + 0x80)) && (*(int *)(iVar2 + 0x3c) != 0))
-              && (*(unsigned char *)(iVar2 + 0x6f) == param_4)) && (param_5 == *(unsigned char *)(iVar2 + 0x6e))) {
-            uVar9 = 0;
-            if (param_6 != 0) {
-              piVar5 = param_7;
-              do {
-                if (*(int *)(iVar2 + 0x10) ==
-                    *(int *)(*(int *)(*piVar5 * 4 + *(int *)(param_1 + 0x14)) + 0x10)) {
-                  iVar4 = fn_82964628(uVar10,param_1,*(unsigned int *)(param_1 + 0x88),0);
-                  if (iVar4 == -1) {
-                    return 0xffffffff8007000e;
-                  }
-                  iVar3 = *(int *)(iVar4 * 4 + *(int *)(param_1 + 0x14));
-                  *(unsigned int *)(iVar3 + 0x3c) = *(unsigned int *)(iVar2 + 0x3c);
-                  *(int *)(iVar3 + 0x38) = param_7[uVar9];
-                  *(int *)(*(int *)(iVar1 + 8) + iVar8) = iVar4;
-                  break;
-                }
-                uVar9 = uVar9 + 1;
-                piVar5 = piVar5 + 1;
-              } while (uVar9 < param_6);
-            }
-            if (uVar9 == param_6) {
-              fn_82975B00(param_1,0,0x12c2,0xffffffff82050f18);
-              return 0xffffffff80004005;
-            }
-          }
-          uVar7 = uVar7 + 1;
-          iVar8 = iVar8 + 4;
-        } while (uVar7 < *(unsigned int *)(iVar1 + 4));
-      }
-      uVar6 = uVar6 + 1;
-      param_2 = param_2 + 1;
-    } while (uVar6 < param_3);
-  }
-  return 0;
-}
+    unsigned int i, j, k;
+    Grp_8299A5E0 *g;
+    El_8299A5E0 *e, *ne;
+    int nidx;
 
+    double d;
+    i = 0;
+    if (ng != 0) {
+        d = lbl_82005710;
+        do {
+            g = groups[i];
+            if (g != 0) {
+                for (j = 0; j < g->count; j++) {
+                    e = c->tab[g->idx[j]];
+                    if (e->f4 == c->f80 && e->f3c != 0 && e->f6f == a && b == e->f6e) {
+                        for (k = 0; k < nm; k++) {
+                            if (e->f10 == c->tab[map[k]]->f10) {
+                                nidx = fn_82964628(c, c->f88, 0, e->f10, d);
+                                if (nidx == -1)
+                                    return 0x8007000e;
+                                ne = c->tab[nidx];
+                                ne->f3c = e->f3c;
+                                ne->f38 = map[k];
+                                g->idx[j] = nidx;
+                                break;
+                            }
+                        }
+                        if (k == nm) {
+                            fn_82975B00(c, 0, 0x12c2, "internal error: InputRemap component matchup failed");
+                            return 0x80004005;
+                        }
+                    }
+                }
+            }
+            i++;
+        } while (i < ng);
+    }
+    return 0;
+}
