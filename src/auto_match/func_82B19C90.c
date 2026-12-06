@@ -1,35 +1,60 @@
-extern int fn_82ACAFD8();
-extern int fn_82B16ED0();
+typedef struct Register_82B19C90 {
+    char pad0[0x4c];
+    unsigned int unk19 : 13;
+    unsigned int index : 19; /* 0x4c */
+} Register_82B19C90;
 
+typedef struct Use_82B19C90 {
+    char pad0[8];
+    struct Use_82B19C90 *next; /* 0x08 */
+    char pad0C[4];
+    struct Instr_82B19C90 *user; /* 0x10 */
+} Use_82B19C90;
 
-unsigned __int64
-fn_82B19C90(unsigned __int64 param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5,
-             unsigned __int64 param_6,unsigned __int64 param_7,int param_8)
+typedef struct Instr_82B19C90 {
+    char pad0[4];
+    Use_82B19C90 *uses; /* 0x04 */
+    char pad08[0x14];
+    int reg; /* 0x1c: Register_82B19C90 */
+} Instr_82B19C90;
 
+extern int fn_82B16ED0(Instr_82B19C90 *instr, unsigned int component);
+extern unsigned char fn_82ACAFD8(Instr_82B19C90 *instr);
+
+static int NotNull(Use_82B19C90 *use)
 {
-  int iVar1;
-  int iVar2;
-  char cVar3;
-  
-  if ((((param_7 & 0x18) == 0) ||
-      ((*(int *)(param_5 + 0x1c) == *(int *)(param_2 + 0x1c) &&
-       (((param_7 & 0x10) == 0 || (*(int *)(param_8 + 0x1c) == *(int *)(param_2 + 0x1c))))))) &&
-     (((*(unsigned int *)(*(int *)(param_2 + 0x1c) + 0x4c) ^ *(unsigned int *)(*(int *)(param_8 + 0x1c) + 0x4c)) &
-      0x7ffff) == 0)) {
-    iVar1 = fn_82B16ED0(param_2,param_3);
-    iVar2 = fn_82B16ED0(param_5,param_6);
-    if (iVar1 == iVar2) {
-      cVar3 = fn_82ACAFD8(param_5);
-      if (cVar3 != '\0') {
-        for (iVar1 = *(int *)(param_5 + 4); iVar1 != 0; iVar1 = *(int *)(iVar1 + 8)) {
-          if ((*(int *)(iVar1 + 0x10) != 0) && (*(int *)(iVar1 + 0x10) != param_8)) {
-            return 0;
-          }
-        }
-      }
-      return 1;
+    if (use) {
+        return 1;
     }
-  }
-  return 0;
+    return 0;
 }
 
+int fn_82B19C90(void *ctx, Instr_82B19C90 *first, unsigned int firstComponent, int unused,
+                Instr_82B19C90 *second, unsigned int secondComponent, unsigned int flags,
+                Instr_82B19C90 *third)
+{
+    Use_82B19C90 *use;
+
+    if (flags & 0x18) {
+        if (second->reg != first->reg) {
+            return 0;
+        }
+        if ((flags & 0x10) && third->reg != first->reg) {
+            return 0;
+        }
+    }
+    if (((Register_82B19C90 *)first->reg)->index != ((Register_82B19C90 *)third->reg)->index) {
+        return 0;
+    }
+    if (fn_82B16ED0(first, firstComponent) != fn_82B16ED0(second, secondComponent)) {
+        return 0;
+    }
+    if (fn_82ACAFD8(second)) {
+        for (use = second->uses; NotNull(use); use = use->next) {
+            if (use->user != 0 && use->user != third) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}

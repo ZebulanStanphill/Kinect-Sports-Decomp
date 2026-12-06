@@ -1,102 +1,123 @@
-extern int fn_82F63C78();
-extern int fn_82F82D58();
-extern int fn_82F83058();
-extern unsigned int lbl_831BC078;
-extern unsigned int lbl_831BC07C;
-extern unsigned int lbl_831BC080;
-extern unsigned int lbl_831BC084;
-extern unsigned int lbl_831BC088;
-extern unsigned int lbl_831BC08C;
-extern unsigned int lbl_8326366C;
-extern unsigned int lbl_8326366E;
-extern unsigned int lbl_83263670;
-extern unsigned int lbl_83263672;
-extern unsigned int lbl_83263674;
-extern unsigned int lbl_832636C0;
-extern unsigned int lbl_832636C2;
-extern unsigned int lbl_832636C4;
-extern unsigned int lbl_832636C6;
-extern unsigned int lbl_832636C8;
-extern unsigned int lbl_832636D4;
+typedef struct TransitionDate_82F832D0 {
+    int yr;
+    int yd;
+    int ms;
+} TransitionDate_82F832D0;
 
+typedef struct SystemTime_82F832D0 {
+    unsigned short year;         /* 0x0 */
+    unsigned short month;        /* 0x2 */
+    unsigned short dayOfWeek;    /* 0x4 */
+    unsigned short day;          /* 0x6 */
+    unsigned short hour;         /* 0x8 */
+    unsigned short minute;       /* 0xa */
+    unsigned short second;       /* 0xc */
+    unsigned short milliseconds; /* 0xe */
+} SystemTime_82F832D0;
 
-unsigned __int64 fn_82F832D0(unsigned int *param_1)
+typedef struct TimeZone_82F832D0 {
+    long bias;                        /* 0x00 */
+    unsigned short standardName[32];  /* 0x04 */
+    SystemTime_82F832D0 standardDate; /* 0x44 */
+    long standardBias;                /* 0x54 */
+    unsigned short daylightName[32];  /* 0x58 */
+    SystemTime_82F832D0 daylightDate; /* 0x98 */
+    long daylightBias;                /* 0xa8 */
+    int apiUsed;                      /* 0xac */
+} TimeZone_82F832D0;
 
+typedef struct Time_82F832D0 {
+    int sec;   /* 0x00 */
+    int min;   /* 0x04 */
+    int hour;  /* 0x08 */
+    int mday;  /* 0x0c */
+    int mon;   /* 0x10 */
+    int year;  /* 0x14 */
+    int wday;  /* 0x18 */
+    int yday;  /* 0x1c */
+    int isdst; /* 0x20 */
+} Time_82F832D0;
+
+extern TransitionDate_82F832D0 lbl_831BC078[2];
+extern TimeZone_82F832D0 lbl_83263628;
+int fn_82F82D58(int *daylight);
+void fn_82F83058(int trantype, int datetype, int year, int month, int week, int dayofweek, int date, int hour,
+                 int min, int sec, int msec);
+__declspec(noreturn) void fn_82F63C78(const unsigned short *expression, const unsigned short *function,
+                                      const unsigned short *file, unsigned int line, unsigned int reserved);
+
+int fn_82F832D0(Time_82F832D0 *tb)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  int aiStack_40 [16];
-  
-  aiStack_40[0] = 0;
-  iVar2 = fn_82F82D58(aiStack_40);
-  if (iVar2 != 0) {
-                    /* WARNING: Subroutine does not return */
-    fn_82F63C78(0,0,0,0,0);
-  }
-  if (aiStack_40[0] != 0) {
-    uVar1 = param_1[5];
-    if ((uVar1 != lbl_831BC078) || (uVar1 != lbl_831BC084)) {
-      if (lbl_832636D4 == 0) {
-        uVar3 = 3;
-        uVar4 = 2;
-        uVar7 = 0xb;
-        uVar6 = 1;
-        if ((int)uVar1 < 0x6b) {
-          uVar3 = 4;
-          uVar4 = 1;
-          uVar7 = 10;
-          uVar6 = 5;
-        }
-        fn_82F83058(1,1,uVar1,uVar3,uVar4,0,0,2);
-        fn_82F83058(0,1,param_1[5],uVar7,uVar6,0,0,2);
-      }
-      else {
-        if (lbl_832636C0 == 0) {
-          fn_82F83058(1,1,uVar1,lbl_832636C2,lbl_832636C6,lbl_832636C4,0,lbl_832636C8);
-        }
-        else {
-          fn_82F83058(1,0,uVar1,lbl_832636C2,0,0,lbl_832636C6,lbl_832636C8);
-        }
-        if (lbl_8326366C == 0) {
-          fn_82F83058(0,1,param_1[5],lbl_8326366E,lbl_83263672,lbl_83263670,0,lbl_83263674);
-        }
-        else {
-          fn_82F83058(0,0,param_1[5],lbl_8326366E,0,0,lbl_83263672,lbl_83263674);
-        }
-      }
-    }
-    uVar1 = param_1[7];
-    if ((int)lbl_831BC07C < lbl_831BC088) {
-      if (((int)lbl_831BC07C <= (int)uVar1) && ((int)uVar1 <= lbl_831BC088)) {
-        if (((int)lbl_831BC07C < (int)uVar1) && ((int)uVar1 < lbl_831BC088)) {
-          return 1;
-        }
-LAB_82f83538:
-        uVar5 = (((unsigned __int64)param_1[2] * 0x3c + (unsigned __int64)param_1[1]) * 0x3c + (unsigned __int64)*param_1
-                ) * 1000;
-        if (uVar1 != lbl_831BC07C) {
-          return ((~(lbl_831BC08C ^ uVar5) & 0xffffffff) >> 0x1f) +
-                 (unsigned __int64)(lbl_831BC08C <= uVar5) & 1;
-        }
-        return (unsigned __int64)(lbl_831BC080 >> 0x1f) + (__int64)((int)uVar5 >> 0x1f) +
-               (unsigned __int64)(lbl_831BC080 <= uVar5);
-      }
-    }
-    else {
-      if ((int)uVar1 < lbl_831BC088) {
-        return 1;
-      }
-      if ((int)lbl_831BC07C < (int)uVar1) {
-        return 1;
-      }
-      if (((int)uVar1 <= lbl_831BC088) || ((int)lbl_831BC07C <= (int)uVar1)) goto LAB_82f83538;
-    }
-  }
-  return 0;
-}
+    int daylight = 0;
+    int startMonth;
+    int startWeek;
+    int endMonth;
+    int endWeek;
+    int ms;
 
+    if (fn_82F82D58(&daylight) == 0) {
+        if (daylight == 0) {
+            return 0;
+        }
+        if (tb->year != lbl_831BC078[0].yr || tb->year != lbl_831BC078[1].yr) {
+            if (lbl_83263628.apiUsed != 0) {
+                if (lbl_83263628.daylightDate.year == 0) {
+                    fn_82F83058(1, 1, tb->year, lbl_83263628.daylightDate.month,
+                                lbl_83263628.daylightDate.day, lbl_83263628.daylightDate.dayOfWeek, 0,
+                                lbl_83263628.daylightDate.hour, lbl_83263628.daylightDate.minute,
+                                lbl_83263628.daylightDate.second, lbl_83263628.daylightDate.milliseconds);
+                } else {
+                    fn_82F83058(1, 0, tb->year, lbl_83263628.daylightDate.month, 0, 0,
+                                lbl_83263628.daylightDate.day, lbl_83263628.daylightDate.hour,
+                                lbl_83263628.daylightDate.minute, lbl_83263628.daylightDate.second,
+                                lbl_83263628.daylightDate.milliseconds);
+                }
+                if (lbl_83263628.standardDate.year == 0) {
+                    fn_82F83058(0, 1, tb->year, lbl_83263628.standardDate.month,
+                                lbl_83263628.standardDate.day, lbl_83263628.standardDate.dayOfWeek, 0,
+                                lbl_83263628.standardDate.hour, lbl_83263628.standardDate.minute,
+                                lbl_83263628.standardDate.second, lbl_83263628.standardDate.milliseconds);
+                } else {
+                    fn_82F83058(0, 0, tb->year, lbl_83263628.standardDate.month, 0, 0,
+                                lbl_83263628.standardDate.day, lbl_83263628.standardDate.hour,
+                                lbl_83263628.standardDate.minute, lbl_83263628.standardDate.second,
+                                lbl_83263628.standardDate.milliseconds);
+                }
+            } else {
+                startMonth = 3;
+                startWeek = 2;
+                endMonth = 11;
+                endWeek = 1;
+                if (tb->year < 107) {
+                    startMonth = 4;
+                    startWeek = 1;
+                    endMonth = 10;
+                    endWeek = 5;
+                }
+                fn_82F83058(1, 1, tb->year, startMonth, startWeek, 0, 0, 2, 0, 0, 0);
+                fn_82F83058(0, 1, tb->year, endMonth, endWeek, 0, 0, 2, 0, 0, 0);
+            }
+        }
+        if (lbl_831BC078[0].yd < lbl_831BC078[1].yd) {
+            if (tb->yday < lbl_831BC078[0].yd || tb->yday > lbl_831BC078[1].yd) {
+                return 0;
+            }
+            if (tb->yday > lbl_831BC078[0].yd && tb->yday < lbl_831BC078[1].yd) {
+                return 1;
+            }
+        } else {
+            if (tb->yday < lbl_831BC078[1].yd || tb->yday > lbl_831BC078[0].yd) {
+                return 1;
+            }
+            if (tb->yday > lbl_831BC078[1].yd && tb->yday < lbl_831BC078[0].yd) {
+                return 0;
+            }
+        }
+        ms = ((tb->hour * 60 + tb->min) * 60 + tb->sec) * 1000;
+        if (tb->yday == lbl_831BC078[0].yd) {
+            return ms >= lbl_831BC078[0].ms;
+        }
+        return ms < lbl_831BC078[1].ms;
+    }
+    fn_82F63C78(0, 0, 0, 0, 0);
+}

@@ -1,46 +1,69 @@
-extern unsigned int *auStack_40;
-extern int fn_826944C8();
-extern int fn_82694700();
-extern int fn_82695370();
-extern int fn_82696330();
-extern int fn_826B44A0();
+typedef struct Rc_826F5EA8 {
+    int pad[2];
+    int count;
+} Rc_826F5EA8;
 
+typedef struct Ctx_826F5EA8 {
+    char pad[0x78];
+    int m78;
+} Ctx_826F5EA8;
 
-unsigned __int64 fn_826F5EA8(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
+typedef struct Iface_826F5EA8 {
+    struct IfaceVt_826F5EA8 *vt;
+} Iface_826F5EA8;
 
+struct IfaceVt_826F5EA8 {
+    void *f[23];
+    Ctx_826F5EA8 *(*f5c)(Iface_826F5EA8 *);
+};
+
+typedef struct Target_826F5EA8 {
+    struct TargetVt_826F5EA8 *vt;
+} Target_826F5EA8;
+
+struct TargetVt_826F5EA8 {
+    void *f[60];
+    void (*ff0)(Target_826F5EA8 *, int, int);
+};
+
+typedef struct Self_826F5EA8 {
+    char pad[0x68];
+    Iface_826F5EA8 *m68;
+} Self_826F5EA8;
+
+extern void fn_826944C8(Rc_826F5EA8 *);
+extern Rc_826F5EA8 *fn_82694700(int, int);
+extern Target_826F5EA8 *fn_82695370(char *, Ctx_826F5EA8 *);
+extern void fn_82696330(char *);
+extern unsigned char fn_826B44A0(Ctx_826F5EA8 *, Rc_826F5EA8 **, char *, int, int, int, int);
+
+int fn_826F5EA8(Self_826F5EA8 *self, int key, int a, int b)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  char cVar4;
-  int *piVar3;
-  __int64 lVar5;
-  int aiStack_50 [4];
-  unsigned char auStack_40 [64];
-  
-  if (*(int *)(param_1 + 0x68) == 0) {
-    uVar1 = 0;
-  }
-  else {
-    iVar2 = (**(int (***)())(**(int **)(param_1 + 0x68) + 0x5c))();
-    auStack_40[0] = 0;
-    aiStack_50[0] = fn_82694700((unsigned __int64)*(unsigned int *)(iVar2 + 0x78) + 0x254,param_2);
-    *(int *)(aiStack_50[0] + 8) = *(int *)(aiStack_50[0] + 8) + 1;
-    cVar4 = fn_826B44A0(iVar2,aiStack_50,auStack_40,0,0,0,0);
-    lVar5 = (unsigned __int64)*(unsigned int *)(aiStack_50[0] + 8) - 1;
-    *(int *)(aiStack_50[0] + 8) = (int)lVar5;
-    if (lVar5 == 0) {
-      fn_826944C8(aiStack_50[0]);
-    }
-    if ((cVar4 == '\0') ||
-       (piVar3 = (int *)fn_82695370(auStack_40,iVar2), piVar3 == (int *)0x0)) {
-      uVar1 = 0;
-    }
-    else {
-      (**(int (***)())(*piVar3 + 0xf0))(piVar3,param_3,param_4);
-      uVar1 = 1;
-    }
-    fn_82696330(auStack_40);
-  }
-  return uVar1;
-}
+    Ctx_826F5EA8 *c;
+    Rc_826F5EA8 *rc;
+    Target_826F5EA8 *t;
+    unsigned char ok;
+    char buf[16];
 
+    if (self->m68 == 0) {
+        return 0;
+    }
+    c = self->m68->vt->f5c(self->m68);
+    buf[0] = 0;
+    rc = fn_82694700(c->m78 + 0x254, key);
+    rc->count = rc->count + 1;
+    ok = fn_826B44A0(c, &rc, buf, 0, 0, 0, 0);
+    {
+        Rc_826F5EA8 *r = rc;
+        if (--r->count == 0) {
+            fn_826944C8(r);
+        }
+    }
+    if (ok != 0 && (t = fn_82695370(buf, c)) != 0) {
+        t->vt->ff0(t, a, b);
+        fn_82696330(buf);
+        return 1;
+    }
+    fn_82696330(buf);
+    return 0;
+}

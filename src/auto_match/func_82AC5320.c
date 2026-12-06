@@ -1,63 +1,99 @@
-extern int fn_82AC5088();
-extern int fn_82AC5200();
+#define E_FAIL_82AC5320 0x80004005
 
+typedef struct Entry_82AC5200 Entry_82AC5200;
 
-unsigned __int64
-fn_82AC5320(unsigned __int64 param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned __int64 param_5
-             )
+typedef struct Payload_82AC5320 {
+    unsigned int unk00;
+    unsigned int nameOffset; /* 0x04 */
+    unsigned int unk08;
+    unsigned int entryCount;  /* 0x0c */
+    unsigned int entryOffset; /* 0x10 */
+    unsigned int unk14;
+    unsigned int nameOffset2; /* 0x18 */
+} Payload_82AC5320;
 
+typedef struct Block_82AC5320 {
+    unsigned int size;
+    Payload_82AC5320 payload;
+} Block_82AC5320;
+
+typedef struct Range_82AC5320 {
+    char pad0[0x44];
+    unsigned int start;  /* 0x44 */
+    unsigned int length; /* 0x48 */
+} Range_82AC5320;
+
+extern long fn_82AC5088(const char *str, unsigned int start, unsigned int end, unsigned int max);
+extern long fn_82AC5200(const Entry_82AC5200 *entry, const char *base, unsigned int size);
+
+static __forceinline long CheckRange(unsigned int offset, unsigned __int64 length, unsigned int size)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int *puVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  __int64 lVar8;
-  
-  if ((param_1 & 0xffffffff) == 0) {
-LAB_82ac541c:
-    uVar2 = 0;
-  }
-  else {
-    if ((unsigned __int64)*(unsigned int *)(param_2 + 0x44) <= (param_1 & 0xffffffff)) {
-      uVar4 = (unsigned __int64)*(unsigned int *)(param_2 + 0x48) + (unsigned __int64)*(unsigned int *)(param_2 + 0x44);
-      if ((param_1 & 0xffffffff) + 4 <= uVar4) {
-        puVar3 = (unsigned int *)param_1;
-        uVar6 = (unsigned __int64)*puVar3;
-        if ((uVar6 + (param_1 & 0xffffffff) + 4 <= uVar4) && (0x1b < uVar6)) {
-          uVar4 = (unsigned __int64)puVar3[5];
-          lVar8 = param_1 + 4;
-          uVar1 = puVar3[4];
-          if ((uVar4 <= uVar6) && ((unsigned __int64)uVar1 * 0x14 + (unsigned __int64)puVar3[5] <= uVar6)) {
-            uVar2 = fn_82AC5088(lVar8,puVar3[2],uVar6,0xf0,param_5,uVar4,uVar6);
-            if ((int)uVar2 < 0) {
-              return uVar2;
-            }
-            uVar2 = fn_82AC5088(lVar8,puVar3[7]);
-            if ((int)uVar2 < 0) {
-              return uVar2;
-            }
-            lVar7 = uVar4 + lVar8;
-            uVar5 = 0;
-            if (uVar1 != 0) {
-              do {
-                uVar2 = fn_82AC5200(lVar7,lVar8,uVar6);
-                if ((int)uVar2 < 0) {
-                  return uVar2;
-                }
-                uVar5 = uVar5 + 1;
-                lVar7 = lVar7 + 0x14;
-              } while (uVar5 < uVar1);
-            }
-            goto LAB_82ac541c;
-          }
-        }
-      }
+    if (offset > size || offset + length > size) {
+        return E_FAIL_82AC5320;
     }
-    uVar2 = 0xffffffff80004005;
-  }
-  return uVar2;
+    return 0;
 }
 
+static __forceinline long CheckPointer(const void *p, unsigned __int64 length, const Range_82AC5320 *range)
+{
+    if ((unsigned int)p < range->start) {
+        return E_FAIL_82AC5320;
+    }
+    if ((unsigned int)p + length > (unsigned __int64)range->start + range->length) {
+        return E_FAIL_82AC5320;
+    }
+    return 0;
+}
+
+long fn_82AC5320(const Block_82AC5320 *block, const Range_82AC5320 *range)
+{
+    long hr;
+    unsigned int size;
+    unsigned int count;
+    unsigned int entryOffset;
+    unsigned int i;
+    const char *base;
+    const char *entry;
+
+    if (block == 0) {
+        return 0;
+    }
+    if ((unsigned int)block < range->start) {
+        return E_FAIL_82AC5320;
+    }
+    if ((unsigned int)block + 4ui64 > (unsigned __int64)range->start + range->length) {
+        return E_FAIL_82AC5320;
+    }
+    size = block->size;
+    hr = CheckPointer(block, (unsigned __int64)size + 4, range);
+    if (hr < 0) {
+        return hr;
+    }
+    if (size < sizeof(Payload_82AC5320)) {
+        return E_FAIL_82AC5320;
+    }
+    base = (const char *)&block->payload;
+    entryOffset = block->payload.entryOffset;
+    count = block->payload.entryCount;
+    hr = CheckRange(entryOffset, (unsigned __int64)count * 20, size);
+    if (hr < 0) {
+        return hr;
+    }
+    hr = fn_82AC5088(base, ((const Payload_82AC5320 *)base)->nameOffset, size, 0xf0);
+    if (hr < 0) {
+        return hr;
+    }
+    hr = fn_82AC5088(base, ((const Payload_82AC5320 *)base)->nameOffset2, size, 0xf0);
+    if (hr < 0) {
+        return hr;
+    }
+    entry = base + entryOffset;
+    for (i = 0; i < count; i++) {
+        hr = fn_82AC5200((const Entry_82AC5200 *)entry, base, size);
+        if (hr < 0) {
+            return hr;
+        }
+        entry += 20;
+    }
+    return 0;
+}

@@ -1,116 +1,119 @@
-extern unsigned int lbl_8215F67C;
-extern unsigned int lbl_8215F68C;
-extern unsigned int lbl_8215F6B0;
-extern unsigned int lbl_8215F6C0;
+typedef struct Decoder_82E86F80 {
+    unsigned char pad0000[0x2d0];
+    int mbWidth;  /* 0x2d0 */
+    int mbHeight; /* 0x2d4 */
+    unsigned char pad02d8[0x718];
+    short *motionX; /* 0x9f0 */
+    short *motionY; /* 0x9f4 */
+    unsigned char pad09f8[0x24];
+    int mvRange; /* 0xa1c */
+    unsigned char pad0a20[0x4];
+    int mvBitsX;      /* 0xa24 */
+    int mvBitsY;      /* 0xa28 */
+    int mvHalfRangeX; /* 0xa2c */
+    int mvHalfRangeY; /* 0xa30 */
+    int mvMaskX;      /* 0xa34 */
+    int mvMaskY;      /* 0xa38 */
+    unsigned char pad0a3c[0x4];
+    int mvRangeLimit; /* 0xa40 */
+    unsigned char pad0a44[0x1044];
+    unsigned char *blockTypes; /* 0x1a88 */
+    unsigned char pad1a8c[0x60];
+    int mvQuarterX; /* 0x1aec */
+    int mvQuarterY; /* 0x1af0 */
+    int mvEighthX;  /* 0x1af4 */
+    int mvEighthY;  /* 0x1af8 */
+} Decoder_82E86F80;
 
+extern const int lbl_8215F67C[];
+extern const int lbl_8215F68C[];
+extern const int lbl_8215F6B0[];
+extern const int lbl_8215F6C0[];
 
-void fn_82E86F80(int param_1)
-
+void fn_82E86F80(Decoder_82E86F80 *self)
 {
-  short sVar1;
-  short sVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int *piVar8;
-  __int64 lVar9;
-  int iVar10;
-  unsigned __int64 uVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int aiStack_70 [28];
-  
-  if (*(unsigned int *)(param_1 + 0xa1c) != 0) {
-    aiStack_70[2] = *(int *)(param_1 + 0x2d0) * 2;
-    aiStack_70[1] = 1;
-    aiStack_70[0] = 0;
-    iVar14 = 0;
-    iVar13 = 0;
-    iVar5 = 0;
-    aiStack_70[3] = aiStack_70[2] + 1;
-    iVar12 = 0;
-    iVar4 = 0;
-    if (0 < (int)*(unsigned int *)(param_1 + 0x2d4)) {
-      uVar11 = (unsigned __int64)*(unsigned int *)(param_1 + 0x2d4);
-      iVar15 = 0;
-      do {
-        iVar7 = 0;
-        if (0 < aiStack_70[2]) {
-          do {
-            lVar9 = 4;
-            if (*(char *)(*(int *)(param_1 + 0x1a88) + iVar4) != '\x01') {
-              lVar9 = 1;
-            }
-            piVar8 = aiStack_70;
-            do {
-              iVar6 = (*piVar8 + iVar15 + iVar7) * 2;
-              sVar1 = *(short *)(iVar6 + *(int *)(param_1 + 0x9f0));
-              iVar10 = (int)sVar1;
-              iVar3 = iVar14;
-              if (sVar1 != 0x4000) {
-                sVar2 = *(short *)(*(int *)(param_1 + 0x9f4) + iVar6);
-                iVar6 = iVar10;
-                if ((iVar5 <= sVar1) && (iVar6 = iVar5, iVar12 < iVar10)) {
-                  iVar12 = iVar10;
-                }
-                iVar5 = iVar6;
-                iVar3 = (int)sVar2;
-                if ((iVar14 <= sVar2) && (iVar3 = iVar14, iVar13 < sVar2)) {
-                  iVar13 = (int)sVar2;
-                }
-              }
-              iVar14 = iVar3;
-              piVar8 = piVar8 + 1;
-              lVar9 = lVar9 + -1;
-            } while (lVar9 != 0);
-            iVar7 = iVar7 + 2;
-            iVar4 = iVar4 + 1;
-          } while (iVar7 < aiStack_70[2]);
-        }
-        uVar11 = uVar11 - 1;
-        iVar15 = *(int *)(param_1 + 0x2d0) * 4 + iVar15;
-      } while (uVar11 != 0);
-    }
-    uVar11 = (unsigned __int64)*(unsigned int *)(param_1 + 0xa1c) - 1;
-    if (-1 < (__int64)uVar11) {
-      lVar9 = (uVar11 & 0x3fffffff) << 2;
-      do {
-        *(int *)(param_1 + 0xa1c) = (int)uVar11;
-        if ((((iVar5 < -*(int *)(&lbl_8215F6B0 + (int)lVar9)) ||
-             (*(int *)(&lbl_8215F6B0 + (int)lVar9) <= iVar12)) ||
-            (iVar14 < -*(int *)(&lbl_8215F6C0 + (int)lVar9))) ||
-           (*(int *)(&lbl_8215F6C0 + (int)lVar9) <= iVar13)) {
-          *(int *)(param_1 + 0xa1c) = (int)uVar11 + 1;
-          break;
-        }
-        uVar11 = uVar11 - 1;
-        lVar9 = lVar9 + -4;
-      } while (-1 < (__int64)uVar11);
-    }
-    iVar12 = *(int *)(param_1 + 0xa1c);
-    if (*(int *)(param_1 + 0xa40) < *(int *)(param_1 + 0xa1c)) {
-      iVar12 = *(int *)(param_1 + 0xa40);
-    }
-    *(int *)(param_1 + 0xa1c) = iVar12;
-    iVar5 = *(int *)(&lbl_8215F68C + iVar12 * 4);
-    *(int *)(param_1 + 0xa24) = iVar5;
-    iVar12 = *(int *)(&lbl_8215F67C + iVar12 * 4);
-    *(int *)(param_1 + 0xa28) = iVar12;
-    iVar12 = 1 << (iVar12 - 1U & 0x3f);
-    iVar5 = 1 << (iVar5 - 1U & 0x3f);
-    *(int *)(param_1 + 0xa30) = iVar12;
-    *(int *)(param_1 + 0xa2c) = iVar5;
-    *(int *)(param_1 + 0x1aec) = iVar5 >> 2;
-    *(int *)(param_1 + 0x1af0) = iVar12 >> 2;
-    *(int *)(param_1 + 0x1af4) = iVar5 >> 3;
-    *(int *)(param_1 + 0xa34) = iVar5 * 2 + -1;
-    *(int *)(param_1 + 0xa38) = iVar12 * 2 + -1;
-    *(int *)(param_1 + 0x1af8) = iVar12 >> 3;
-  }
-  return;
-}
+    int offsets[4];
+    int width;
+    int row;
+    int col;
+    int block;
+    int count;
+    int k;
+    int minX;
+    int maxX;
+    int minY;
+    int maxY;
+    int range;
+    int limit;
 
+    range = self->mvRange;
+    if (range == 0) {
+        return;
+    }
+    width = self->mbWidth * 2;
+    offsets[0] = 0;
+    offsets[1] = 1;
+    offsets[2] = width;
+    minY = 0;
+    maxY = 0;
+    minX = 0;
+    offsets[3] = width + 1;
+    maxX = 0;
+    block = 0;
+    for (row = 0; row < self->mbHeight; row++) {
+        for (col = 0; col < width; col += 2) {
+            int base = row * self->mbWidth * 4 + col;
+
+            count = self->blockTypes[block] == 1 ? 4 : 1;
+            for (k = 0; k < count; k++) {
+                short *motionX = self->motionX;
+                int index = offsets[k] + base;
+                int x = motionX[index];
+
+                if (x != 0x4000) {
+                    int y = self->motionY[index];
+
+                    if (x < minX) {
+                        minX = x;
+                    } else if (x > maxX) {
+                        maxX = x;
+                    }
+                    if (y < minY) {
+                        minY = y;
+                    } else if (y > maxY) {
+                        maxY = y;
+                    }
+                }
+            }
+            block++;
+        }
+    }
+    for (range = range - 1; range >= 0; range--) {
+        self->mvRange = range;
+        limit = lbl_8215F6B0[range];
+        if (minX < -limit || maxX >= limit) {
+            self->mvRange = range + 1;
+            break;
+        }
+        limit = lbl_8215F6C0[range];
+        if (minY < -limit || maxY >= limit) {
+            self->mvRange = range + 1;
+            break;
+        }
+    }
+    range = self->mvRange;
+    if (range > self->mvRangeLimit) {
+        range = self->mvRangeLimit;
+    }
+    self->mvRange = range;
+    self->mvBitsX = lbl_8215F68C[range];
+    self->mvBitsY = lbl_8215F67C[range];
+    self->mvHalfRangeX = 1 << (self->mvBitsX - 1);
+    self->mvHalfRangeY = 1 << (self->mvBitsY - 1);
+    self->mvMaskX = self->mvHalfRangeX * 2 - 1;
+    self->mvMaskY = self->mvHalfRangeY * 2 - 1;
+    self->mvQuarterX = self->mvHalfRangeX >> 2;
+    self->mvQuarterY = self->mvHalfRangeY >> 2;
+    self->mvEighthX = self->mvHalfRangeX >> 3;
+    self->mvEighthY = self->mvHalfRangeY >> 3;
+}

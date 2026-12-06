@@ -1,37 +1,54 @@
-extern int fn_82AA66A8();
+typedef struct Context_82B167E0 {
+    char pad0[0x28];
+    unsigned int unk15 : 17;
+    unsigned int allFloat : 1; /* bit 14 */
+    unsigned int unk0 : 14;
+} Context_82B167E0;
 
+typedef struct Owner_82B167E0 {
+    char pad0[0x94];
+    Context_82B167E0 *context; /* 0x94 */
+} Owner_82B167E0;
 
-double fn_82B167E0(unsigned int param_1,unsigned int param_2)
+typedef struct Page_82B167E0 {
+    Owner_82B167E0 *owner;
+} Page_82B167E0;
 
+typedef union Value_82B167E0 {
+    float f;
+    int i;
+    unsigned int u;
+} Value_82B167E0;
+
+typedef struct Constant_82B167E0 {
+    char pad0[0x14];
+    unsigned int unk10 : 22;
+    unsigned int types : 8; /* two bits per component */
+    unsigned int unk0 : 2;
+    char pad18[0x14];
+    Value_82B167E0 values[4]; /* 0x2c */
+} Constant_82B167E0;
+
+extern __declspec(noreturn) void fn_82AA66A8(void *ctx, int code, ...);
+
+double fn_82B167E0(Constant_82B167E0 *constant, unsigned int component)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  double dVar4;
-  
-  iVar1 = *(int *)(*(int *)(param_1 & 0xfffff000) + 0x94);
-  if (((~(unsigned __int64)*(unsigned int *)(iVar1 + 0x28) & 0xffffffff) >> 0xe & 1) == 0) {
-    uVar2 = 0;
-  }
-  else {
-    uVar2 = (*(unsigned int *)(param_1 + 0x14) >> 2 & 0xff) >> ((param_2 & 0x1f) << 1) & 3;
-  }
-  if (uVar2 == 0) {
-    dVar4 = (double)*(float *)((param_2 + 0xb) * 4 + param_1);
-  }
-  else {
-    if (uVar2 == 1) {
-      uVar3 = (unsigned __int64)*(int *)((param_2 + 0xb) * 4 + param_1);
-    }
-    else {
-      if (2 < uVar2) {
-                    /* WARNING: Subroutine does not return */
-        fn_82AA66A8(iVar1,0x12c0);
-      }
-      uVar3 = (unsigned __int64)*(unsigned int *)((param_2 + 0xb) * 4 + param_1);
-    }
-    dVar4 = (double)(__int64)uVar3;
-  }
-  return dVar4;
-}
+    Context_82B167E0 *context = ((Page_82B167E0 *)((unsigned int)constant & ~0xfff))->owner->context;
+    unsigned int type;
 
+    if ((~context->allFloat & 1) == 0) {
+        type = 0;
+    } else {
+        type = (constant->types >> (component * 2)) & 3;
+    }
+    switch (type) {
+    case 0:
+        return constant->values[component].f;
+    case 1:
+        return constant->values[component].i;
+    default:
+        fn_82AA66A8(context, 0x12c0);
+    case 2:
+        return constant->values[component].u;
+    }
+}

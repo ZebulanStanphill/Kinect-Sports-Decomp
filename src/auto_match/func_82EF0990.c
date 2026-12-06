@@ -1,54 +1,60 @@
-extern int fn_82E4FE40();
-extern int fn_82EE3128();
-extern int fn_82EEF998();
-extern int fn_82EEFC00();
-extern int fn_82EEFD30();
-extern unsigned int iStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_50;
+typedef struct E16_82EF0990 {
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+    void *d;
+} E16_82EF0990;
 
+typedef struct E8_82EF0990 {
+    unsigned int a;
+    void *b;
+} E8_82EF0990;
 
-unsigned __int64 fn_82EF0990(int param_1)
+extern void fn_82E4FE40(void *p);
+extern void fn_82EE3128(void *list, int arg);
+extern void fn_82EEF998(void *list, int arg);
+extern void fn_82EEFC00(void *list, unsigned int index, E16_82EF0990 **out);
+extern void fn_82EEFD30(void *list, unsigned int index, E8_82EF0990 **out);
 
+static __forceinline void ResetList16(char *list)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 *apuStack_60 [4];
-  unsigned __int64 uStack_50;
-  unsigned int uStack_48;
-  int iStack_44;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x1ac);
-  uVar2 = *(unsigned int *)(param_1 + 0x26c);
-  uVar3 = 0;
-  if (uVar1 != 0) {
-    do {
-      fn_82EEFC00(param_1 + 0x48,uVar3,apuStack_60);
-      uStack_50 = *apuStack_60[0];
-      uStack_48 = *(unsigned int *)(apuStack_60[0] + 1);
-      iStack_44 = *(int *)((int)apuStack_60[0] + 0xc);
-      if (iStack_44 != 0) {
-        fn_82E4FE40();
-      }
-      uVar3 = uVar3 + 1;
-    } while ((uVar3 & 0xffffffff) < (unsigned __int64)uVar1);
-  }
-  fn_82EEF998(param_1 + 0x48,0);
-  uVar3 = 0;
-  *(unsigned int *)(param_1 + 0x1ac) = 0;
-  if (uVar2 != 0) {
-    do {
-      fn_82EEFD30(param_1 + 0x1b0,uVar3,apuStack_60);
-      uStack_50 = *apuStack_60[0];
-      if ((((unsigned __int64)(uStack_50) >> 32) & 0xFFFFFFFF) != 0) {
-        fn_82E4FE40();
-      }
-      uVar3 = uVar3 + 1;
-    } while ((uVar3 & 0xffffffff) < (unsigned __int64)uVar2);
-  }
-  fn_82EE3128(param_1 + 0x1b0,0);
-  *(unsigned int *)(param_1 + 0x26c) = 0;
-  return 0;
+    fn_82EEF998(list, 0);
+    *(unsigned int *)(list + 0x164) = 0;
 }
 
+static __forceinline void ResetList8(char *list)
+{
+    fn_82EE3128(list, 0);
+    *(unsigned int *)(list + 0xbc) = 0;
+}
+
+int fn_82EF0990(char *p)
+{
+    unsigned int n1;
+    unsigned int n2;
+    unsigned int i;
+
+    n1 = *(unsigned int *)(p + 0x1ac);
+    n2 = *(unsigned int *)(p + 0x26c);
+    for (i = 0; i < n1; i++) {
+        E16_82EF0990 *pe;
+        E16_82EF0990 e;
+        fn_82EEFC00(p + 0x48, i, &pe);
+        e = *pe;
+        if (e.d != 0) {
+            fn_82E4FE40(e.d);
+        }
+    }
+    ResetList16(p + 0x48);
+    for (i = 0; i < n2; i++) {
+        E8_82EF0990 *pe;
+        E8_82EF0990 e;
+        fn_82EEFD30(p + 0x1b0, i, &pe);
+        e = *pe;
+        if (e.b != 0) {
+            fn_82E4FE40(e.b);
+        }
+    }
+    ResetList8(p + 0x1b0);
+    return 0;
+}

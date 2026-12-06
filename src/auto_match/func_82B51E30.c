@@ -1,53 +1,70 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_82AA66A8();
-extern int fn_82B50418();
-extern unsigned int uStack_60;
+typedef struct Operand_82B51E30 {
+    union {
+        const void *address;
 
+        struct {
+            unsigned int unk1 : 31;
+            unsigned int immediate : 1;
+        };
+    };
 
-void fn_82B51E30(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,int param_4,unsigned int param_5,
-                  int param_6,char param_7)
+    unsigned int slot : 15;
+    unsigned int unk16 : 1;
+    unsigned int offset : 14;
+    unsigned int type : 2;
+} Operand_82B51E30;
 
+typedef struct Slot_82B51E30 {
+    char pad0[4];
+    unsigned int flags; /* 0x04 */
+    char pad08[0x20];
+} Slot_82B51E30;
+
+typedef struct Context_82B51E30 {
+    char pad0[0xc];
+    Slot_82B51E30 *slots; /* 0x0c */
+} Context_82B51E30;
+
+typedef struct Value_82B51E30 {
+    const void *data;
+    unsigned int unk4;
+} Value_82B51E30;
+
+extern __declspec(noreturn) void fn_82AA66A8(void *ctx, int code, ...);
+extern void fn_82B50418(void *list, Operand_82B51E30 operand);
+
+void fn_82B51E30(Context_82B51E30 *ctx, void *list, unsigned int slot, const Value_82B51E30 *values,
+                 unsigned int first, unsigned int count, unsigned char byReference)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned __int64 *puVar4;
-  unsigned __int64 uStack_60;
-  
-  iVar1 = (int)param_3 * 0x28;
-  uVar3 = *(unsigned int *)(*(int *)(param_1 + 0xc) + iVar1 + 4);
-  if ((uVar3 & 1) == 0) {
-                    /* WARNING: Subroutine does not return */
-    fn_82AA66A8(param_1,0x12c0);
-  }
-  if ((param_7 != '\0') && ((uVar3 & 4) == 0)) {
-                    /* WARNING: Subroutine does not return */
-    fn_82AA66A8(param_1,0x12c0);
-  }
-  uVar3 = param_5 + param_6;
-  if (param_5 < uVar3) {
-    puVar4 = (unsigned __int64 *)(param_5 * 8 + param_4);
-    do {
-      if ((param_4 == 0) || (*(int *)puVar4 == 0)) {
-        uStack_60 = CONCAT44((((unsigned __int64)(uStack_60) >> 0) & 0xFFFFFFFF),
-                             (param_5 & 0x3fff) << 2 |
-                             (unsigned int)((param_3 & 0xffffffff) << 0x11) | (((unsigned __int64)(uStack_60) >> 32) & 0xFFFFFFFF) & 0x10000) |
-                    0x100000000;
-      }
-      else if (param_7 == '\0') {
-        uStack_60 = *puVar4;
-      }
-      else {
-        iVar2 = *(int *)(param_1 + 0xc) + iVar1;
-        uStack_60 = CONCAT44(puVar4,(int)(((unsigned __int64)param_5 & 0x3fff | (param_3 & 0x1ffff) << 0xf)
-                                         << 2)) | 3;
-        *(unsigned int *)(iVar2 + 4) = *(unsigned int *)(iVar2 + 4) | 2;
-      }
-      fn_82B50418(param_2,uStack_60);
-      param_5 = param_5 + 1;
-      puVar4 = puVar4 + 1;
-    } while (param_5 < uVar3);
-  }
-  return;
-}
+    Context_82B51E30 *self = ctx;
+    unsigned int flags = self->slots[slot].flags;
+    unsigned int end;
+    unsigned int i;
+    Operand_82B51E30 operand;
 
+    if (!(flags & 1)) {
+        fn_82AA66A8(self, 0x12c0);
+    }
+    if (byReference && !(flags & 4)) {
+        fn_82AA66A8(self, 0x12c0);
+    }
+    end = first + count;
+    for (i = first; i < end; i++) {
+        if (values == 0 || values[i].data == 0) {
+            operand.type = 0;
+            operand.immediate = 1;
+            operand.slot = slot;
+            operand.offset = i;
+        } else if (byReference) {
+            operand.address = &values[i];
+            operand.slot = slot;
+            operand.unk16 = 0;
+            operand.offset = i;
+            operand.type = 3;
+            self->slots[slot].flags |= 2;
+        } else {
+            operand = *(const Operand_82B51E30 *)&values[i];
+        }
+        fn_82B50418(list, operand);
+    }
+}

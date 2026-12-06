@@ -1,59 +1,98 @@
-extern int fn_822ABA88();
-extern int fn_822E51A8();
-extern int fn_82397028();
-extern int fn_823AEC68();
+typedef struct Arr_82396A58 {
+    int pad0;
+    int pad4;
+    unsigned int count;
+} Arr_82396A58;
 
+typedef struct Item_82396A58 {
+    Arr_82396A58 **arrs;
+    int pad4;
+    int pad8;
+    int padC;
+    int idx;
+} Item_82396A58;
 
-void fn_82396A58(unsigned __int64 param_1,int param_2)
+typedef struct Vec_82396A58 {
+    Item_82396A58 **begin;
+    Item_82396A58 **end;
+} Vec_82396A58;
 
+typedef struct Obj_82396A58 {
+    char pad0[8];
+    Vec_82396A58 *items;
+    char padC[0x1a4 - 0xc];
+    int *b1;
+    int *e1;
+    char pad1ac[0x1b4 - 0x1ac];
+    int *b3;
+    int *e3;
+    char pad1bc[0x1c4 - 0x1bc];
+    int *b2;
+    int *e2;
+    char pad1cc[0x1e4 - 0x1cc];
+    int x1e4;
+    char pad1e8[0x298 - 0x1e8];
+    int x298;
+} Obj_82396A58;
+
+extern int fn_822ABA88(Arr_82396A58 *a, unsigned int i, float f);
+extern void fn_822E51A8(int r);
+extern void fn_82397028(Obj_82396A58 *p);
+extern void fn_823AEC68(int v, float f);
+
+static __forceinline int notEnd(int *a, int *b)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  unsigned int *puVar7;
-  
-  if (*(int *)(param_2 + 0x298) == 0) {
-    fn_82397028();
-  }
-  piVar3 = *(int **)(param_2 + 8);
-  iVar4 = 0;
-  if ((piVar3[1] - *piVar3 & 0xfffffffcU) != 0) {
-    iVar5 = 0;
-    do {
-      uVar6 = 0;
-      piVar3 = *(int **)(*piVar3 + iVar5);
-      iVar2 = *(int *)(piVar3[4] * 4 + *piVar3);
-      if (*(int *)(iVar2 + 8) != 0) {
-        do {
-          fn_822ABA88(param_1,iVar2,uVar6);
-          fn_822E51A8();
-          uVar6 = uVar6 + 1;
-          iVar2 = *(int *)(piVar3[4] * 4 + *piVar3);
-        } while ((uVar6 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar2 + 8));
-      }
-      piVar3 = *(int **)(param_2 + 8);
-      iVar4 = iVar4 + 1;
-      iVar5 = iVar5 + 4;
-    } while (iVar4 < piVar3[1] - *piVar3 >> 2);
-  }
-  puVar1 = *(unsigned int **)(param_2 + 0x1a8);
-  for (puVar7 = *(unsigned int **)(param_2 + 0x1a4); puVar7 != puVar1; puVar7 = puVar7 + 1) {
-    fn_823AEC68(param_1,*puVar7);
-  }
-  puVar1 = *(unsigned int **)(param_2 + 0x1c8);
-  for (puVar7 = *(unsigned int **)(param_2 + 0x1c4); puVar7 != puVar1; puVar7 = puVar7 + 1) {
-    fn_823AEC68(param_1,*puVar7);
-  }
-  puVar1 = *(unsigned int **)(param_2 + 0x1b8);
-  for (puVar7 = *(unsigned int **)(param_2 + 0x1b4); puVar7 != puVar1; puVar7 = puVar7 + 1) {
-    fn_823AEC68(param_1,*puVar7);
-  }
-  if (*(int *)(param_2 + 0x1e4) != 0) {
-    fn_823AEC68(param_1);
-  }
-  return;
+    if (a != b)
+        return 1;
+    return 0;
 }
 
+void fn_82396A58(Obj_82396A58 *p, float f)
+{
+    int i;
+    int *it;
+    int *end;
+    Vec_82396A58 *items;
+
+    if (p->x298 == 0) {
+        fn_82397028(p);
+    }
+    i = 0;
+    items = p->items;
+    if (0 < items->end - items->begin) {
+        do {
+            Item_82396A58 *item = items->begin[i];
+            unsigned int j = 0;
+
+            if (item->arrs[item->idx]->count > 0) {
+                do {
+                    fn_822E51A8(fn_822ABA88(item->arrs[item->idx], j, f));
+                    j++;
+                } while (j < item->arrs[item->idx]->count);
+            }
+            items = p->items;
+            i++;
+        } while (i < items->end - items->begin);
+    }
+    it = p->b1;
+    end = p->e1;
+    while (notEnd(it, end)) {
+        fn_823AEC68(*it, f);
+        it++;
+    }
+    it = p->b2;
+    end = p->e2;
+    while (notEnd(it, end)) {
+        fn_823AEC68(*it, f);
+        it++;
+    }
+    it = p->b3;
+    end = p->e3;
+    while (notEnd(it, end)) {
+        fn_823AEC68(*it, f);
+        it++;
+    }
+    if (p->x1e4 != 0) {
+        fn_823AEC68(p->x1e4, f);
+    }
+}

@@ -1,23 +1,20 @@
-unsigned __int64 fn_82AA5548(unsigned __int64 param_1,unsigned int param_2,unsigned __int64 param_3,int param_4,int param_5,
-                       unsigned int param_6)
-
+/* Byte offset of texel (x, y, z) in a tiled 3D surface of the given width and height
+   (both rounded up to 32), divided back into texels of texelPitch bytes. */
+unsigned int fn_82AA5548(unsigned int x, unsigned int y, unsigned int z, unsigned int width,
+                         unsigned int height, unsigned int texelPitch)
 {
-  unsigned int uVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  
-  uVar4 = (param_3 & 0xffffffff) >> 2;
-  lVar2 = -LZCOUNT(param_6);
-  uVar1 = (param_2 & 6) * 4 + ((unsigned int)param_1 & 7) << ((unsigned int)(lVar2 + 0x1fU) & 0x3f);
-  uVar3 = (param_2 >> 3) + uVar4 & 1;
-  uVar4 = (((__int64)(int)((param_5 + 0x1fU >> 4 & 0xffffffe) * (int)uVar4 + (param_2 >> 4)) *
-            (__int64)(int)(param_4 + 0x1fU >> 5) + ((param_1 & 0xffffffff) >> 5) & 0xffffffff) <<
-          (lVar2 + 0x27U & 0x7f)) +
-          (((unsigned __int64)param_2 & 1) * 8 + ((unsigned __int64)uVar1 & 0xfffffff0)) * 2 +
-          ((param_3 & 3) << (lVar2 + 0x25U & 0x7f)) + ((unsigned __int64)uVar1 & 0xf);
-  return (((uVar4 & 0xfffffffffffffe00) + uVar3 * 0x100) * 2 + (uVar4 & 0x1c0)) * 4 +
-         ((param_1 & 0xfffffff8) * 8 + uVar3 * -0x80 & 0xc0) + (uVar4 & 0x3f) >>
-         (lVar2 + 0x1fU & 0x7f) & 0xffffffff;
-}
+    unsigned int alignedWidth = (width + 31) & ~31;
+    unsigned int alignedHeight = (height + 31) & ~31;
+    unsigned int logBpp = 31 - _CountLeadingZeros(texelPitch);
+    unsigned int macro = ((z >> 2) * (alignedHeight >> 4) + (y >> 4)) * (alignedWidth >> 5) + (x >> 5);
+    unsigned int micro = (((y & 6) << 2) + (x & 7)) << logBpp;
+    unsigned __int64 offset1 = ((unsigned __int64)macro << (logBpp + 8)) +
+                               (((unsigned __int64)(micro & ~15) + ((y & 1) << 3)) << 1) +
+                               ((unsigned __int64)(z & 3) << (logBpp + 6)) + (micro & 15);
+    unsigned __int64 bank = ((y >> 3) + (z >> 2)) & 1;
+    unsigned __int64 offset2 = ((((offset1 & ~511) + (bank << 8)) << 1) + (offset1 & 448)) << 2;
 
+    offset2 += ((((unsigned __int64)x << 3) & ~63) + bank * -128) & 192;
+    offset2 += offset1 & 63;
+    return (unsigned int)(offset2 >> logBpp);
+}

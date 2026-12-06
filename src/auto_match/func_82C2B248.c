@@ -1,60 +1,80 @@
-#define true 1
-extern int fn_82C2A820();
-extern int fn_82C2AC98();
-extern int fn_82C2B040();
-extern unsigned int iStack_30;
+typedef struct Block_82C2B248 {
+    char pad0[4];
+    unsigned int length;    /* 0x04 */
+    unsigned __int64 start; /* 0x08 */
+} Block_82C2B248;
 
+typedef struct Link_82C2B248 {
+    Block_82C2B248 *block;
+    struct Link_82C2B248 *next;
+} Link_82C2B248;
 
-unsigned __int64 fn_82C2B248(int param_1,unsigned int param_2)
+typedef struct State_82C2B248 {
+    char pad0[0x20];
+    unsigned __int64 size;     /* 0x20 */
+    unsigned __int64 position; /* 0x28 */
+    char pad30[0x14];
+    unsigned int remaining;  /* 0x44 */
+    unsigned __int64 cursor; /* 0x48 */
+} State_82C2B248;
 
+typedef struct Stream_82C2B248 {
+    char pad0[0x2c];
+    State_82C2B248 *state; /* 0x2c */
+} Stream_82C2B248;
+
+extern long fn_82C2AC98(Stream_82C2B248 *stream, unsigned __int64 offset, Link_82C2B248 **link, int *found);
+extern long fn_82C2A820(Stream_82C2B248 *stream);
+extern long fn_82C2B040(Stream_82C2B248 *stream, unsigned int count);
+
+long fn_82C2B248(Stream_82C2B248 *stream, unsigned int count)
 {
-  int iVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  int iStack_30;
-  int *apiStack_2c [11];
-  
-  iVar1 = *(int *)(param_1 + 0x2c);
-  apiStack_2c[0] = (int *)0x0;
-  iStack_30 = 0;
-  *(unsigned int *)(iVar1 + 0x44) = param_2;
-  *(unsigned __int64 *)(iVar1 + 0x48) = *(unsigned __int64 *)(iVar1 + 0x28);
-  while( true ) {
-    lVar4 = *(__int64 *)(iVar1 + 0x48);
-    uVar3 = fn_82C2AC98(param_1,lVar4,apiStack_2c,&iStack_30);
-    piVar2 = apiStack_2c[0];
-    if ((int)uVar3 < 0) {
-      return uVar3;
-    }
-    if (iStack_30 == 0) break;
-    if ((lVar4 == *(__int64 *)(*apiStack_2c[0] + 8)) &&
-       (uVar3 = fn_82C2A820(param_1), (int)uVar3 < 0)) {
-      return uVar3;
-    }
-    uVar9 = *(unsigned __int64 *)(iVar1 + 0x48);
-    uVar5 = (unsigned __int64)*(unsigned int *)(iVar1 + 0x44);
-    uVar7 = (unsigned __int64)*(unsigned int *)(*piVar2 + 4);
-    uVar6 = *(unsigned __int64 *)(*piVar2 + 8);
-    uVar8 = uVar5;
-    if ((uVar7 - uVar9) + uVar6 < uVar5) {
-      uVar8 = ((uVar6 & 0xffffffff) - (uVar9 & 0xffffffff)) + uVar7;
-    }
-    uVar9 = (uVar8 & 0xffffffff) + uVar9;
-    *(int *)(iVar1 + 0x44) = (int)(uVar5 - uVar8);
-    *(unsigned __int64 *)(iVar1 + 0x48) = uVar9;
-    if ((uVar5 - uVar8 == 0) || (*(unsigned __int64 *)(iVar1 + 0x20) < uVar9)) break;
-  }
-  if (*(int *)(iVar1 + 0x44) != 0) {
-    uVar3 = fn_82C2B040(param_1);
-    uVar3 = -(unsigned __int64)(uVar3 != 0xffffffff80500000) & uVar3;
-  }
-  *(unsigned __int64 *)(iVar1 + 0x28) = (unsigned __int64)param_2 + *(__int64 *)(iVar1 + 0x28);
-  return uVar3;
-}
+    State_82C2B248 *state = stream->state;
+    Link_82C2B248 *link = 0;
+    int found = 0;
+    long hr;
 
+    state->remaining = count;
+    state->cursor = state->position;
+    do {
+        unsigned __int64 cursor;
+        unsigned int remaining;
+        unsigned int length;
+        Block_82C2B248 *block;
+
+        hr = fn_82C2AC98(stream, state->cursor, &link, &found);
+        if (hr < 0) {
+            return hr;
+        }
+        if (!found) {
+            break;
+        }
+        if (state->cursor == link->block->start) {
+            hr = fn_82C2A820(stream);
+            if (hr < 0) {
+                return hr;
+            }
+        }
+        block = link->block;
+        cursor = state->cursor;
+        remaining = state->remaining;
+        if (block->length - (cursor - block->start) >= remaining) {
+            length = remaining;
+        } else {
+            length = block->length - (cursor - block->start);
+        }
+        state->remaining = remaining - length;
+        state->cursor = cursor + length;
+        if (state->remaining == 0) {
+            break;
+        }
+    } while (state->cursor <= state->size);
+    if (state->remaining != 0) {
+        hr = fn_82C2B040(stream, state->remaining);
+        if ((long)0x80500000 == hr) {
+            hr = 0;
+        }
+    }
+    state->position += count;
+    return hr;
+}

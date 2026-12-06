@@ -1,109 +1,122 @@
-typedef unsigned char bool;
+/* Converts a chunk header between big- and little-endian order, then its type-specific body: the
+ * header kind (byte 0) picks the header layout, the type of the owning entry picks the body layout.
+ * Reports the body's element size and whether the body needs the deferred conversion (82DF8E40). */
+typedef struct Context_82DF8C10 {
+    unsigned char *entries; /* 0x50-byte entries; the type handle is at +0x16dc */
+} Context_82DF8C10;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+extern int fn_82DF6BF0(unsigned int handle);
+extern void fn_82DF8968(unsigned char *header);
+extern void fn_82DF89C8(unsigned char *header);
+extern void fn_82DF8A78(unsigned char *body);
+extern void fn_82DF8B08(unsigned char *body);
+extern void fn_82DF8BA0(unsigned char *body);
+extern void fn_82DF8E40(Context_82DF8C10 *ctx, void *arg);
 
-void fn_82DF8C10(int *param_1,unsigned char *param_2,unsigned __int64 param_3,char param_4,unsigned int *param_5,
-                unsigned char *param_6)
-
+static __forceinline void SwapByte(unsigned char *a, unsigned char *b)
 {
-  bool bVar1;
-  unsigned char uVar2;
-  __int64 lVar3;
-  unsigned char *puVar4;
-  unsigned char *puVar5;
-  
-  *param_6 = 0;
-  switch(*param_2) {
-  case 0:
-  case 1:
-    *param_5 = 0x10;
-    return;
-  case 2:
-  case 3:
-  case 10:
-  case 0xb:
-    if (param_4 == '\0') {
-      uVar2 = param_2[4];
-      puVar5 = param_2 + 0x10;
-      param_2[4] = param_2[7];
-      param_2[7] = uVar2;
-      uVar2 = param_2[5];
-      param_2[5] = param_2[6];
-      param_2[6] = uVar2;
-      uVar2 = param_2[8];
-      param_2[8] = param_2[0xb];
-      param_2[0xb] = uVar2;
-      uVar2 = param_2[9];
-      param_2[9] = param_2[10];
-      param_2[10] = uVar2;
-    }
-    else {
-      puVar5 = param_2 + 0x20;
-    }
-    break;
-  case 4:
-  case 5:
-  case 6:
-  case 0xc:
-  case 0xd:
-  case 0xe:
-    if (param_4 == '\0') {
-      puVar5 = param_2 + 0x20;
-      fn_82DF89C8(param_2);
-    }
-    else {
-      puVar5 = param_2 + 0x30;
-      fn_82DF8968();
-    }
-    break;
-  default:
-    goto __restgprlr_26;
-  }
-  lVar3 = fn_82DF6BF0(*(unsigned int *)((unsigned int)(unsigned char)param_2[1] * 0x50 + *param_1 + 0x16dc));
-  *param_5 = (unsigned int)(unsigned char)param_2[3];
-  if ((lVar3 - 1U & 0xffffffff) < 9) {
-    bVar1 = (int)(lVar3 - 1U) != 0;
-    if (lVar3 == 2 && bVar1) {
-      fn_82DF8B08(puVar5);
-      return;
-    }
-    if ((lVar3 != 3 || !bVar1) && (lVar3 != 4 || !bVar1)) {
-      if (lVar3 == 5 && bVar1) {
-        if ((puVar5[0xb] & 0x20) != 0) {
-          puVar4 = puVar5 + -1;
-          lVar3 = 4;
-          do {
-            uVar2 = puVar4[1];
-            puVar4[1] = puVar4[2];
-            puVar4 = puVar4 + 2;
-            *puVar4 = uVar2;
-            lVar3 = lVar3 + -1;
-          } while (lVar3 != 0);
-          fn_82DF8BA0(puVar5 + 0xc);
-          return;
+    unsigned char t;
+
+    t = *a;
+    *a = *b;
+    *b = t;
+}
+
+static __forceinline void Swap16(unsigned char *bytes)
+{
+    SwapByte(&bytes[0], &bytes[1]);
+}
+
+static __forceinline void Swap32(unsigned char *bytes)
+{
+    unsigned char *last = bytes + 3;
+
+    SwapByte(&bytes[0], &last[0]);
+    SwapByte(&bytes[1], &last[-1]);
+}
+
+void fn_82DF8C10(Context_82DF8C10 *ctx, unsigned char *header, void *arg, char native, unsigned int *elemSize,
+                 char *deferred)
+{
+    unsigned char *body;
+    int i;
+    int type;
+    unsigned char *word;
+    unsigned char *tail; /* the 16-bit records that follow the four swapped halves */
+
+    *deferred = 0;
+    switch (header[0]) {
+    case 4:
+    case 5:
+    case 6:
+    case 12:
+    case 13:
+    case 14:
+        if (native) {
+            body = header + 0x30;
+            fn_82DF8968(header);
+        } else {
+            body = header + 0x20;
+            fn_82DF89C8(header);
         }
-      }
-      else if ((((lVar3 != 6 || !bVar1) && (lVar3 != 7 || !bVar1)) && (lVar3 != 8 || !bVar1)) &&
-              (!bVar1)) {
-        fn_82DF8A78(puVar5);
+        break;
+    case 2:
+    case 3:
+    case 10:
+    case 11:
+        if (native) {
+            body = header + 0x20;
+        } else {
+            Swap32(header + 4);
+            Swap32(header + 8);
+            body = header + 0x10;
+        }
+        break;
+    case 0:
+    case 1:
+        *elemSize = 0x10;
         return;
-      }
-      fn_82DF8E40(param_1,param_3);
-      *param_6 = 1;
-      return;
+    default:
+        return;
     }
-    puVar4 = puVar5 + -1;
-    lVar3 = 4;
-    do {
-      uVar2 = puVar4[1];
-      puVar4[1] = puVar4[2];
-      puVar4 = puVar4 + 2;
-      *puVar4 = uVar2;
-      lVar3 = lVar3 + -1;
-    } while (lVar3 != 0);
-    fn_82DF8BA0(puVar5 + 0xc);
-    return;
-  }
-__restgprlr_26:
-  return;
+    type = fn_82DF6BF0(*(unsigned int *)(ctx->entries + header[1] * 0x50 + 0x16dc));
+    *elemSize = header[3];
+    switch (type) {
+    case 1:
+        fn_82DF8A78(body);
+        return;
+    case 2:
+        fn_82DF8B08(body);
+        return;
+    case 3:
+    case 4:
+        tail = body + 0xc;
+        i = 4;
+        word = body;
+        do {
+            Swap16(word);
+            word += 2;
+        } while (--i);
+        fn_82DF8BA0(tail);
+        return;
+    case 5:
+        if (body[0xb] & 0x20) {
+            tail = body + 0xc;
+            i = 4;
+            word = body;
+            do {
+                Swap16(word);
+                word += 2;
+            } while (--i);
+            fn_82DF8BA0(tail);
+            return;
+        }
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        fn_82DF8E40(ctx, arg);
+        *deferred = 1;
+        return;
+    }
 }
