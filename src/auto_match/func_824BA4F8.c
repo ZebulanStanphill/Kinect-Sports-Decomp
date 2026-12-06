@@ -1,254 +1,149 @@
-typedef unsigned char bool;
-#define CONCAT13(h,l) ((unsigned int)((((unsigned char)(h)) << 24) | ((unsigned int)(l))))
-#define CONCAT22(h,l) ((unsigned int)((((unsigned short)(h)) << 16) | ((unsigned short)(l))))
-extern int fn_823AB478();
-extern int fn_8245AE18();
-extern int fn_8245AF50();
-extern int fn_8245AFC0();
-extern int fn_8245B050();
-extern int fn_8245B100();
-extern int fn_8245B168();
-extern int fn_8245B1F0();
-extern unsigned int iStack0000001c;
-extern unsigned int iStack00000034;
-extern unsigned int uStack00000014;
-extern unsigned int uStack00000024;
-extern unsigned int uStack_100;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_bc;
-extern unsigned int uStack_c0;
-extern unsigned int uStack_c4;
-extern unsigned int uStack_c8;
-extern unsigned int uStack_cc;
-extern unsigned int uStack_d0;
-extern unsigned int uStack_d4;
-extern unsigned int uStack_d8;
-extern unsigned int uStack_dc;
-extern unsigned int uStack_e0;
-extern unsigned int uStack_e4;
-extern unsigned int uStack_e8;
-extern unsigned int uStack_ec;
-extern unsigned int uStack_f0;
-extern unsigned int uStack_f4;
-extern unsigned int uStack_f8;
-extern unsigned int uStack_fc;
+typedef struct Stream_824BB0C0 {
+    char pad0[0x14];
+    int started;
+} Stream_824BB0C0;
 
+typedef struct Record_824BB0C0 {
+    char pad0[0x100];
+    const unsigned int *data;
+} Record_824BB0C0;
 
-bool fn_824BA4F8(unsigned __int64 param_1,int param_2,unsigned int param_3,int param_4,__int64 param_5)
+extern Stream_824BB0C0 *fn_8245AE18(void);
+extern int fn_8245B1F0(Stream_824BB0C0 *stream);
+extern void fn_8245AF50(Stream_824BB0C0 *stream, int command);
+extern void fn_8245B050(Stream_824BB0C0 *stream, unsigned char value, int bits);
+extern void fn_8245B100(Stream_824BB0C0 *stream);
+extern void fn_8245B168(Stream_824BB0C0 *stream, const void *data, int bytes);
+extern int fn_8245AFC0(Stream_824BB0C0 *stream, void (*callback)(void *), void *context);
+extern unsigned int fn_823AB478(Record_824BB0C0 *record);
+extern void fn_824B8538(void *context);
 
+static __forceinline void writeByte(Stream_824BB0C0 *stream, unsigned char value)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  unsigned int uVar14;
-  unsigned int uVar15;
-  unsigned int uVar16;
-  unsigned int uVar17;
-  unsigned int uVar18;
-  unsigned int uVar19;
-  unsigned int uVar20;
-  unsigned int uVar21;
-  unsigned __int64 uVar22;
-  unsigned __int64 uVar23;
-  unsigned __int64 uVar24;
-  unsigned __int64 uVar25;
-  unsigned int uVar26;
-  int iVar27;
-  unsigned char uVar30;
-  unsigned int uVar28;
-  int iVar29;
-  unsigned int uStack00000014;
-  int iStack0000001c;
-  unsigned int uStack00000024;
-  int iStack00000034;
-  unsigned int uStack_100;
-  unsigned int uStack_fc;
-  struct { unsigned int first; unsigned int second; } stack_pair_f8;
-
-  unsigned int uStack_f0;
-  unsigned int uStack_ec;
-  unsigned int uStack_e8;
-  unsigned int uStack_e4;
-  unsigned int uStack_e0;
-  unsigned int uStack_dc;
-  unsigned int uStack_d8;
-  unsigned int uStack_d4;
-  unsigned int uStack_d0;
-  unsigned int uStack_cc;
-  unsigned int uStack_c8;
-  unsigned int uStack_c4;
-  unsigned int uStack_c0;
-  unsigned int uStack_bc;
-  unsigned __int64 uStack_b8;
-  unsigned __int64 uStack_b0;
-  unsigned __int64 uStack_a8;
-  unsigned __int64 uStack_a0;
-  
-  uStack00000014 = (unsigned int)param_1;
-  iStack00000034 = (int)param_5;
-  iStack0000001c = param_2;
-  uStack00000024 = param_3;
-  uVar26 = fn_8245AE18();
-  iVar29 = -0x7fffbffb;
-  uStack_100 = uVar26;
-  iVar27 = fn_8245B1F0();
-  uVar28 = uStack_100;
-  if (iVar27 != 0) {
-    if (param_4 == 0) {
-      iVar27 = *(int *)(param_2 + 0x100);
-      stack_pair_f8.first = *(unsigned int *)((int)((param_5 + 0x25dU & 0xffffffff) << 2) + iVar27);
-      uStack_dc = *(unsigned int *)((int)((param_5 + 0x25eU & 0xffffffff) << 2) + iVar27);
-      uStack_e0 = *(unsigned int *)((int)((param_5 + 0x25fU & 0xffffffff) << 2) + iVar27);
-      uStack_e4 = *(unsigned int *)((int)((param_5 + 0x260U & 0xffffffff) << 2) + iVar27);
-      uStack_b8 = (unsigned __int64)*(unsigned int *)((int)((param_5 + 0x24cU & 0xffffffff) << 2) + iVar27);
-      uStack_a0 = (unsigned __int64)*(unsigned int *)((int)((param_5 + 0x24fU & 0xffffffff) << 2) + iVar27);
-      uStack_b0 = (unsigned __int64)*(unsigned int *)((int)((param_5 + 0x24dU & 0xffffffff) << 2) + iVar27);
-      uVar9 = *(unsigned int *)((int)((param_5 + 0x252U & 0xffffffff) << 2) + iVar27);
-      uVar10 = *(unsigned int *)((int)((param_5 + 0x250U & 0xffffffff) << 2) + iVar27);
-      uVar11 = *(unsigned int *)((int)((param_5 + 0x253U & 0xffffffff) << 2) + iVar27);
-      uVar12 = *(unsigned int *)((int)((param_5 + 0x254U & 0xffffffff) << 2) + iVar27);
-      uVar13 = *(unsigned int *)((int)((param_5 + 0x255U & 0xffffffff) << 2) + iVar27);
-      uVar14 = *(unsigned int *)((int)((param_5 + 0x256U & 0xffffffff) << 2) + iVar27);
-      uVar15 = *(unsigned int *)((int)((param_5 + 599U & 0xffffffff) << 2) + iVar27);
-      uVar16 = *(unsigned int *)((int)((param_5 + 0x25aU & 0xffffffff) << 2) + iVar27);
-      uVar17 = *(unsigned int *)((int)((param_5 + 0x251U & 0xffffffff) << 2) + iVar27);
-      uVar18 = *(unsigned int *)((int)((param_5 + 600U & 0xffffffff) << 2) + iVar27);
-      uVar19 = *(unsigned int *)((int)((param_5 + 0x259U & 0xffffffff) << 2) + iVar27);
-      uVar20 = *(unsigned int *)((int)((param_5 + 0x25bU & 0xffffffff) << 2) + iVar27);
-      uVar21 = *(unsigned int *)((int)((param_5 + 0x25cU & 0xffffffff) << 2) + iVar27);
-      uStack_c4 = *(unsigned int *)((int)((param_5 + 0x261U & 0xffffffff) << 2) + iVar27);
-      uStack_a8 = (unsigned __int64)*(unsigned int *)((int)((param_5 + 0x24eU & 0xffffffff) << 2) + iVar27);
-      uStack_d8 = *(unsigned int *)((int)((param_5 + 0x263U & 0xffffffff) << 2) + iVar27);
-      uStack_d4 = *(unsigned int *)((int)((param_5 + 0x262U & 0xffffffff) << 2) + iVar27);
-      uStack_100 = (iStack00000034 + 0x26d) * 4;
-      uStack_c8 = *(unsigned int *)((int)((param_5 + 0x264U & 0xffffffff) << 2) + iVar27);
-      uStack_c0 = *(unsigned int *)((int)((param_5 + 0x265U & 0xffffffff) << 2) + iVar27);
-      uStack_d0 = *(unsigned int *)((iStack00000034 + 0x266) * 4 + iVar27);
-      uStack_cc = *(unsigned int *)((iStack00000034 + 0x267) * 4 + iVar27);
-      uStack_e8 = *(unsigned int *)((iStack00000034 + 0x268) * 4 + iVar27);
-      uStack_bc = *(unsigned int *)((iStack00000034 + 0x269) * 4 + iVar27);
-      uStack_ec = *(unsigned int *)((iStack00000034 + 0x26b) * 4 + iVar27);
-      uStack_f0 = *(unsigned int *)((iStack00000034 + 0x26c) * 4 + iVar27);
-      stack_pair_f8.second = *(unsigned int *)(uStack_100 + iVar27);
-      uStack_fc = *(unsigned int *)((iStack00000034 + 0x26a) * 4 + iVar27);
-      fn_8245AF50(uVar28,0xb);
-      uVar25 = uStack_a0;
-      uVar24 = uStack_a8;
-      uVar23 = uStack_b0;
-      uVar22 = uStack_b8;
-      if (*(int *)(uVar28 + 0x14) == 0) {
-        *(unsigned int *)(uVar28 + 0x14) = 1;
-      }
-      uVar30 = fn_823AB478(iStack0000001c);
-      fn_8245B050(uVar28,uVar30,4);
-      fn_8245B050(uVar28,uStack00000024 & 0xff,4);
-      fn_8245B100(uVar28);
-      fn_8245B168(uVar28,&uStack_fc,4);
-      fn_8245B168(uVar28,&stack_pair_f8.first,4);
-      uStack_100 = CONCAT22((short)uVar23,(((unsigned __int64)(uStack_100) >> 16) & 0xFFFF));
-      fn_8245B168(uVar28,&uStack_100,2);
-      uStack_100 = CONCAT22((short)uVar22,(((unsigned __int64)(uStack_100) >> 16) & 0xFFFF));
-      fn_8245B168(uVar28,&uStack_100,2);
-      uStack_100 = CONCAT22((short)stack_pair_f8.second,(((unsigned __int64)(uStack_100) >> 16) & 0xFFFF));
-      fn_8245B168(uVar28,&uStack_100,2);
-      uStack_100 = CONCAT22((short)uStack_f0,(((unsigned __int64)(uStack_100) >> 16) & 0xFFFF));
-      fn_8245B168(uVar28,&uStack_100,2);
-      uStack_100 = CONCAT22((short)uVar24,(((unsigned __int64)(uStack_100) >> 16) & 0xFFFF));
-      fn_8245B168(uVar28,&uStack_100,2);
-      uStack_100 = CONCAT22((short)uStack_ec,(((unsigned __int64)(uStack_100) >> 16) & 0xFFFF));
-      fn_8245B168(uVar28,&uStack_100,2);
-      fn_8245B168(uVar28,&uStack_e8,4);
-      fn_8245B168(uVar28,&uStack_e4,4);
-      fn_8245B168(uVar28,&uStack_e0,4);
-      fn_8245B168(uVar28,&uStack_dc,4);
-      fn_8245B168(uVar28,&uStack_d8,4);
-      fn_8245B168(uVar28,&uStack_d4,4);
-      uStack_d4 = uVar20;
-      fn_8245B168(uVar28,&uStack_d4,4);
-      uStack_d4 = uVar18;
-      fn_8245B168(uVar28,&uStack_d4,4);
-      fn_8245B168(uVar28,&uStack_d0,4);
-      fn_8245B168(uVar28,&uStack_cc,4);
-      uStack_cc = uVar15;
-      fn_8245B168(uVar28,&uStack_cc,4);
-      fn_8245B168(uVar28,&uStack_c8,4);
-      uStack_c8 = uVar14;
-      fn_8245B168(uVar28,&uStack_c8,4);
-      fn_8245B168(uVar28,&uStack_c4,4);
-      fn_8245B168(uVar28,&uStack_c0,4);
-      uStack_c0 = uVar21;
-      fn_8245B168(uVar28,&uStack_c0,4);
-      fn_8245B168(uVar28,&uStack_bc,4);
-      uStack_bc = uVar16;
-      fn_8245B168(uVar28,&uStack_bc,4);
-      uStack_bc = uVar13;
-      fn_8245B168(uVar28,&uStack_bc,4);
-      uStack_bc = uVar11;
-      fn_8245B168(uVar28,&uStack_bc,4);
-      uStack_bc = uVar12;
-      fn_8245B168(uVar28,&uStack_bc,4);
-      uStack_bc = uVar9;
-      fn_8245B168(uVar28,&uStack_bc,4);
-      uStack_bc = uVar19;
-      fn_8245B168(uVar28,&uStack_bc,4);
-      uStack_100 = CONCAT22((short)uVar10,(((unsigned __int64)(uStack_100) >> 16) & 0xFFFF));
-      fn_8245B168(uVar28,&uStack_100,2);
-      uStack_100 = CONCAT22((short)uVar25,(((unsigned __int64)(uStack_100) >> 16) & 0xFFFF));
-      fn_8245B168(uVar28,&uStack_100,2);
-      uStack_100 = CONCAT22((short)uVar17,(((unsigned __int64)(uStack_100) >> 16) & 0xFFFF));
-      fn_8245B168(uVar28,&uStack_100,2);
-      param_1 = (unsigned __int64)uStack00000014;
-    }
-    else {
-      iVar27 = *(int *)(param_2 + 0x100);
-      uVar28 = *(unsigned int *)(iVar27 + 0x90c);
-      uVar1 = *(unsigned int *)(iVar27 + 0x910);
-      uVar2 = *(unsigned int *)(iVar27 + 0x914);
-      uVar3 = *(unsigned int *)(iVar27 + 0x918);
-      uVar4 = *(unsigned int *)(iVar27 + 0x91c);
-      uVar5 = *(unsigned int *)(iVar27 + 0x920);
-      uVar6 = *(unsigned int *)(iVar27 + 0x924);
-      uVar7 = *(unsigned int *)(iVar27 + 0x928);
-      uVar8 = *(unsigned int *)(iVar27 + 0x92c);
-      fn_8245AF50(uVar26,10);
-      uVar30 = fn_823AB478(param_2);
-      uStack_100 = CONCAT13(uVar30,(((unsigned __int64)(uStack_100) >> 8) & 0xFFFFFF));
-      fn_8245B168(uVar26,&uStack_100,1);
-      uStack_100 = uVar3;
-      fn_8245B168(uVar26,&uStack_100,4);
-      uStack_100 = uVar28;
-      fn_8245B168(uVar26,&uStack_100,4);
-      uStack_100 = uVar1;
-      fn_8245B168(uVar26,&uStack_100,4);
-      uStack_100 = uVar2;
-      fn_8245B168(uVar26,&uStack_100,4);
-      uStack_100 = uVar8;
-      fn_8245B168(uVar26,&uStack_100,4);
-      uStack_100 = uVar4;
-      fn_8245B168(uVar26,&uStack_100,4);
-      uStack_100 = uVar6;
-      fn_8245B168(uVar26,&uStack_100,4);
-      uStack_100 = uVar5;
-      fn_8245B168(uVar26,&uStack_100,4);
-      uStack_100 = uVar7;
-      fn_8245B168(uVar26,&uStack_100,4);
-      uVar28 = uVar26;
-    }
-    iVar29 = fn_8245AFC0(uVar28,0xffffffff824b8538,param_1);
-  }
-  return iVar29 == 0;
+    fn_8245B168(stream, &value, sizeof(value));
 }
 
+static __forceinline void writeWord(Stream_824BB0C0 *stream, unsigned int value)
+{
+    fn_8245B168(stream, &value, sizeof(value));
+}
+
+static __forceinline void writeHalf(Stream_824BB0C0 *stream, unsigned short value)
+{
+    fn_8245B168(stream, &value, sizeof(value));
+}
+
+unsigned char fn_824BA4F8(void *context, Record_824BB0C0 *record, unsigned int type, int summary,
+                          unsigned int index)
+{
+    Stream_824BB0C0 *stream = fn_8245AE18();
+    int result = 0x80004005;
+    if (fn_8245B1F0(stream) != 0) {
+        if (summary != 0) {
+            const unsigned int *data = record->data;
+            unsigned int total243 = data[0x243];
+            unsigned int total244 = data[0x244];
+            unsigned int total245 = data[0x245];
+            unsigned int total246 = data[0x246];
+            unsigned int total247 = data[0x247];
+            unsigned int total248 = data[0x248];
+            unsigned int total249 = data[0x249];
+            unsigned int total24a = data[0x24a];
+            unsigned int total24b = data[0x24b];
+
+            fn_8245AF50(stream, 0xa);
+            writeByte(stream, (unsigned char)fn_823AB478(record));
+            writeWord(stream, total246);
+            writeWord(stream, total243);
+            writeWord(stream, total244);
+            writeWord(stream, total245);
+            writeWord(stream, total24b);
+            writeWord(stream, total247);
+            writeWord(stream, total249);
+            writeWord(stream, total248);
+            writeWord(stream, total24a);
+            result = fn_8245AFC0(stream, fn_824B8538, context);
+        } else {
+            const unsigned int *data = record->data;
+            unsigned int word24c = data[index + 0x24c];
+            unsigned int word24d = data[index + 0x24d];
+            unsigned int word24e = data[index + 0x24e];
+            unsigned int word24f = data[index + 0x24f];
+            unsigned int word250 = data[index + 0x250];
+            unsigned int word251 = data[index + 0x251];
+            unsigned int word252 = data[index + 0x252];
+            unsigned int word253 = data[index + 0x253];
+            unsigned int word254 = data[index + 0x254];
+            unsigned int word255 = data[index + 0x255];
+            unsigned int word256 = data[index + 0x256];
+            unsigned int word257 = data[index + 0x257];
+            unsigned int word258 = data[index + 0x258];
+            unsigned int word259 = data[index + 0x259];
+            unsigned int word25a = data[index + 0x25a];
+            unsigned int word25b = data[index + 0x25b];
+            unsigned int word25c = data[index + 0x25c];
+            unsigned int word25d = data[index + 0x25d];
+            unsigned int word25e = data[index + 0x25e];
+            unsigned int word25f = data[index + 0x25f];
+            unsigned int word260 = data[index + 0x260];
+            unsigned int word261 = data[index + 0x261];
+            unsigned int word262 = data[index + 0x262];
+            unsigned int word263 = data[index + 0x263];
+            unsigned int word264 = data[index + 0x264];
+            unsigned int word265 = data[index + 0x265];
+            unsigned int word266 = data[index + 0x266];
+            unsigned int word267 = data[index + 0x267];
+            unsigned int word268 = data[index + 0x268];
+            unsigned int word269 = data[index + 0x269];
+            unsigned int word26b = data[index + 0x26b];
+            unsigned int word26c = data[index + 0x26c];
+            unsigned int word26d = data[index + 0x26d];
+            unsigned int word26a = data[index + 0x26a];
+            unsigned int code;
+
+            fn_8245AF50(stream, 0xb);
+            if (stream->started == 0)
+                stream->started = 1;
+            code = fn_823AB478(record) & 0xff;
+            fn_8245B050(stream, code, 4);
+            fn_8245B050(stream, (unsigned char)type, 4);
+            fn_8245B100(stream);
+            writeWord(stream, word26a);
+            writeWord(stream, word25d);
+            writeHalf(stream, (unsigned short)word24d);
+            writeHalf(stream, (unsigned short)word24c);
+            writeHalf(stream, (unsigned short)word26d);
+            writeHalf(stream, (unsigned short)word26c);
+            writeHalf(stream, (unsigned short)word24e);
+            writeHalf(stream, (unsigned short)word26b);
+            writeWord(stream, word268);
+            writeWord(stream, word260);
+            writeWord(stream, word25f);
+            writeWord(stream, word25e);
+            writeWord(stream, word263);
+            writeWord(stream, word262);
+            writeWord(stream, word25b);
+            writeWord(stream, word258);
+            writeWord(stream, word266);
+            writeWord(stream, word267);
+            writeWord(stream, word257);
+            writeWord(stream, word264);
+            writeWord(stream, word256);
+            writeWord(stream, word261);
+            writeWord(stream, word265);
+            writeWord(stream, word25c);
+            writeWord(stream, word269);
+            writeWord(stream, word25a);
+            writeWord(stream, word255);
+            writeWord(stream, word253);
+            writeWord(stream, word254);
+            writeWord(stream, word252);
+            writeWord(stream, word259);
+            writeHalf(stream, (unsigned short)word250);
+            writeHalf(stream, (unsigned short)word24f);
+            writeHalf(stream, (unsigned short)word251);
+            result = fn_8245AFC0(stream, fn_824B8538, context);
+        }
+    }
+    return result == 0;
+}

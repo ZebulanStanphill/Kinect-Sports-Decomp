@@ -1,186 +1,270 @@
-extern int fn_82B6EA60();
+/* IL tokens; the first bit-field is the most significant one on this target. */
+typedef struct OpCode_82B70420 {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int control : 13;
+    unsigned int code : 16;
+} OpCode_82B70420;
 
+typedef struct Register_82B70420 {
+    unsigned int header : 8;
+    unsigned int relativeAddress : 1;
+    unsigned int modifierPresent : 1;
+    unsigned int registerType : 6;
+    unsigned int registerNum : 16;
+} Register_82B70420;
 
-unsigned int * fn_82B72678(unsigned __int64 param_1,unsigned int *param_2,unsigned int *param_3)
+typedef struct SourceModifier_82B70420 {
+    unsigned int reserved : 11;
+    unsigned int flag20 : 1;
+    unsigned int other : 4;
+    unsigned int negateW : 1;
+    unsigned int swizzleW : 3;
+    unsigned int negateZ : 1;
+    unsigned int swizzleZ : 3;
+    unsigned int negateY : 1;
+    unsigned int swizzleY : 3;
+    unsigned int negateX : 1;
+    unsigned int swizzleX : 3;
+} SourceModifier_82B70420;
 
+typedef struct DestinationModifier_82B70420 {
+    unsigned int reserved : 19;
+    unsigned int shiftScale : 4;
+    unsigned int clamp : 1;
+    unsigned int maskW : 2;
+    unsigned int maskZ : 2;
+    unsigned int maskY : 2;
+    unsigned int maskX : 2;
+} DestinationModifier_82B70420;
+
+typedef struct Instruction_82B70420 {
+    OpCode_82B70420 opcode;                           /* 0x00 */
+    Register_82B70420 destination;                    /* 0x04 */
+    DestinationModifier_82B70420 destinationModifier; /* 0x08 */
+    unsigned int destinationRelative;                 /* 0x0C */
+    Register_82B70420 source[2];                      /* 0x10 */
+    unsigned int pad18;
+    SourceModifier_82B70420 sourceModifier[2]; /* 0x1C */
+    unsigned int pad24;
+    unsigned int sourceRelative[2]; /* 0x28 */
+} Instruction_82B70420;
+
+extern unsigned int fn_82B6EA60(void *context);
+
+unsigned int *fn_82B72678(void *context, Instruction_82B70420 *instruction, unsigned int *out)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned short uVar6;
-  unsigned int *puVar7;
-  unsigned int *puVar8;
-  
-  uVar6 = fn_82B6EA60();
-  *(unsigned short *)((int)param_3 + 2) = 0x51;
-  *param_3 = *param_3 & 0xe000ffff | *param_2 & 0x1fff0000;
-  *(unsigned short *)((int)param_3 + 6) = uVar6;
-  param_3[1] = param_3[1] & 0xff00ffff | 0x440000;
-  param_3[2] = 1;
-  puVar7 = param_3 + 3;
-  *(short *)((int)param_3 + 0xe) = (short)param_2[5];
-  uVar1 = *puVar7;
-  uVar2 = param_2[5];
-  *puVar7 = uVar1 & 0xffc0ffff | uVar2 & 0x3f0000;
-  *puVar7 = uVar1 & 0xff40ffff | uVar2 & 0x3f0000 | param_2[5] & 0x800000 | 0x400000;
-  puVar7 = param_3 + 4;
-  uVar1 = *puVar7;
-  *puVar7 = uVar1 & 0xffff8888;
-  uVar2 = param_2[8] & 8;
-  *puVar7 = uVar1 & 0xffff8880 | uVar2;
-  uVar3 = (param_2[8] & 8) << 4;
-  *puVar7 = uVar3 | uVar1 & 0xffff8800 | uVar2;
-  uVar4 = (param_2[8] & 8) << 8;
-  *puVar7 = uVar4 | uVar3 | uVar1 & 0xffff8000 | uVar2;
-  uVar5 = (param_2[8] & 8) << 0xc;
-  *puVar7 = uVar5 | uVar4 | uVar3 | uVar1 & 0xffff0000 | uVar2;
-  *puVar7 = uVar5 | uVar4 | uVar3 | uVar1 & 0xffef0000 | uVar2 | param_2[8] & 0x100000;
-  puVar7 = param_3 + 5;
-  if ((param_2[5] & 0x800000) != 0) {
-    *puVar7 = param_2[0xb];
-    puVar7 = param_3 + 6;
-  }
-  *(unsigned short *)((int)puVar7 + 2) = 0x51;
-  *puVar7 = *puVar7 & 0xe000ffff | *param_2 & 0x1fff0000;
-  *(unsigned short *)((int)puVar7 + 6) = uVar6;
-  puVar7[1] = puVar7[1] & 0xff00ffff | 0x440000;
-  puVar7[2] = 4;
-  puVar8 = puVar7 + 3;
-  *(short *)((int)puVar7 + 0xe) = (short)param_2[5];
-  uVar1 = *puVar8;
-  uVar2 = param_2[5];
-  *puVar8 = uVar1 & 0xffc0ffff | uVar2 & 0x3f0000;
-  *puVar8 = uVar1 & 0xff40ffff | uVar2 & 0x3f0000 | param_2[5] & 0x800000 | 0x400000;
-  puVar8 = puVar7 + 4;
-  uVar1 = *puVar8;
-  *puVar8 = uVar1 & 0xffff9999 | 0x1111;
-  uVar5 = param_2[8] >> 4 & 8;
-  *puVar8 = uVar5 | uVar1 & 0xffff9991 | 0x1111;
-  uVar2 = param_2[8] & 0x80;
-  *puVar8 = uVar5 | uVar1 & 0xffff9911 | 0x1111 | uVar2;
-  uVar3 = (param_2[8] & 0x80) << 4;
-  *puVar8 = uVar3 | uVar5 | uVar1 & 0xffff9111 | 0x1111 | uVar2;
-  uVar4 = (param_2[8] & 0x80) << 8;
-  *puVar8 = uVar4 | uVar3 | uVar5 | uVar1 & 0xffff1111 | 0x1111 | uVar2;
-  *puVar8 = uVar4 | uVar3 | uVar5 | uVar1 & 0xffef1111 | 0x1111 | uVar2 | param_2[8] & 0x100000;
-  puVar8 = puVar7 + 5;
-  if ((param_2[5] & 0x800000) != 0) {
-    *puVar8 = param_2[0xb];
-    puVar8 = puVar7 + 6;
-  }
-  *(unsigned short *)((int)puVar8 + 2) = 0x51;
-  *puVar8 = *puVar8 & 0xe000ffff | *param_2 & 0x1fff0000;
-  *(unsigned short *)((int)puVar8 + 6) = uVar6;
-  puVar8[1] = puVar8[1] & 0xff00ffff | 0x440000;
-  puVar8[2] = 0x10;
-  puVar7 = puVar8 + 3;
-  *(short *)((int)puVar8 + 0xe) = (short)param_2[5];
-  uVar1 = param_2[5];
-  uVar2 = *puVar7;
-  *puVar7 = uVar2 & 0xffc0ffff | uVar1 & 0x3f0000;
-  *puVar7 = uVar2 & 0xff40ffff | uVar1 & 0x3f0000 | param_2[5] & 0x800000 | 0x400000;
-  puVar7 = puVar8 + 4;
-  uVar1 = *puVar7;
-  *puVar7 = uVar1 & 0xffffaaaa | 0x2222;
-  uVar4 = param_2[8] >> 8 & 8;
-  *puVar7 = uVar4 | uVar1 & 0xffffaaa2 | 0x2222;
-  uVar5 = param_2[8] >> 4 & 0x80;
-  *puVar7 = uVar5 | uVar4 | uVar1 & 0xffffaa22 | 0x2222;
-  uVar2 = param_2[8] & 0x800;
-  *puVar7 = uVar5 | uVar4 | uVar1 & 0xffffa222 | 0x2222 | uVar2;
-  uVar3 = (param_2[8] & 0x800) << 4;
-  *puVar7 = uVar3 | uVar5 | uVar4 | uVar1 & 0xffff2222 | 0x2222 | uVar2;
-  *puVar7 = uVar3 | uVar5 | uVar4 | uVar1 & 0xffef2222 | 0x2222 | uVar2 | param_2[8] & 0x100000;
-  puVar7 = puVar8 + 5;
-  if ((param_2[5] & 0x800000) != 0) {
-    *puVar7 = param_2[0xb];
-    puVar7 = puVar8 + 6;
-  }
-  *(unsigned short *)((int)puVar7 + 2) = 0x51;
-  *puVar7 = *puVar7 & 0xe000ffff | *param_2 & 0x1fff0000;
-  *(unsigned short *)((int)puVar7 + 6) = uVar6;
-  puVar7[1] = puVar7[1] & 0xff00ffff | 0x440000;
-  puVar7[2] = 0x40;
-  puVar8 = puVar7 + 3;
-  *(short *)((int)puVar7 + 0xe) = (short)param_2[5];
-  uVar1 = param_2[5];
-  uVar2 = *puVar8;
-  *puVar8 = uVar2 & 0xffc0ffff | uVar1 & 0x3f0000;
-  *puVar8 = uVar2 & 0xff40ffff | uVar1 & 0x3f0000 | param_2[5] & 0x800000 | 0x400000;
-  puVar8 = puVar7 + 4;
-  uVar2 = *puVar8;
-  *puVar8 = uVar2 & 0xffffbbbb | 0x3333;
-  uVar3 = param_2[8] >> 0xc & 8;
-  *puVar8 = uVar3 | uVar2 & 0xffffbbb3 | 0x3333;
-  uVar4 = param_2[8] >> 8 & 0x80;
-  *puVar8 = uVar4 | uVar3 | uVar2 & 0xffffbb33 | 0x3333;
-  uVar5 = param_2[8] >> 4 & 0x800;
-  *puVar8 = uVar5 | uVar4 | uVar3 | uVar2 & 0xffffb333 | 0x3333;
-  uVar1 = param_2[8];
-  *puVar8 = uVar5 | uVar4 | uVar3 | uVar2 & 0xffff3333 | 0x3333 | uVar1 & 0x8000;
-  *puVar8 = uVar5 | uVar4 | uVar3 | uVar2 & 0xffef3333 | 0x3333 | uVar1 & 0x8000 |
-            param_2[8] & 0x100000;
-  puVar8 = puVar7 + 5;
-  if ((param_2[5] & 0x800000) != 0) {
-    *puVar8 = param_2[0xb];
-    puVar8 = puVar7 + 6;
-  }
-  *(unsigned short *)((int)puVar8 + 2) = 0x49;
-  *puVar8 = *puVar8 & 0xe000ffff;
-  *(unsigned short *)((int)puVar8 + 6) = uVar6;
-  puVar8[1] = puVar8[1] & 0xff00ffff | 0x40000;
-  puVar8[2] = param_2[4];
-  puVar7 = puVar8 + 3;
-  if ((param_2[4] & 0x400000) != 0) {
-    *puVar7 = param_2[7];
-    puVar7 = puVar8 + 4;
-  }
-  if ((param_2[4] & 0x800000) != 0) {
-    *puVar7 = param_2[10];
-    puVar7 = puVar7 + 1;
-  }
-  *(unsigned short *)((int)puVar7 + 2) = uVar6;
-  *puVar7 = *puVar7 & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)puVar7 + 6) = 99;
-  puVar7[1] = puVar7[1] & 0xe000ffff;
-  *(unsigned short *)((int)puVar7 + 10) = uVar6;
-  puVar7[2] = puVar7[2] & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)puVar7 + 0xe) = uVar6;
-  puVar7[3] = puVar7[3] & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)puVar7 + 0x12) = 0x49;
-  puVar7[4] = puVar7[4] & 0xe000ffff;
-  *(unsigned short *)((int)puVar7 + 0x16) = uVar6;
-  puVar7[5] = puVar7[5] & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)puVar7 + 0x1a) = uVar6;
-  puVar7[6] = puVar7[6] & 0xff00ffff | 0x40000;
-  puVar7[7] = param_2[5];
-  puVar8 = puVar7 + 8;
-  if ((param_2[5] & 0x400000) != 0) {
-    *puVar8 = param_2[8];
-    puVar8 = puVar7 + 9;
-  }
-  if ((param_2[5] & 0x800000) != 0) {
-    *puVar8 = param_2[0xb];
-    puVar8 = puVar8 + 1;
-  }
-  *(unsigned short *)((int)puVar8 + 2) = 0x49;
-  *puVar8 = *puVar8 & 0xe000ffff;
-  *(unsigned short *)((int)puVar8 + 6) = uVar6;
-  puVar8[1] = puVar8[1] & 0xff00ffff | 0x40000;
-  puVar8[2] = param_2[4];
-  puVar7 = puVar8 + 3;
-  if ((param_2[4] & 0x400000) != 0) {
-    *puVar7 = param_2[7];
-    puVar7 = puVar8 + 4;
-  }
-  if ((param_2[4] & 0x800000) != 0) {
-    *puVar7 = param_2[10];
-    puVar7 = puVar7 + 1;
-  }
-  *(unsigned short *)((int)puVar7 + 2) = uVar6;
-  *puVar7 = *puVar7 & 0xff00ffff | 0x40000;
-  return puVar7 + 1;
-}
+    unsigned short temp;
 
+    temp = fn_82B6EA60(context);
+
+    ((OpCode_82B70420 *)out)->code = 0x51;
+    ((OpCode_82B70420 *)out)->control = instruction->opcode.control;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 1;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    out++;
+    *out = 0;
+    ((DestinationModifier_82B70420 *)out)->maskX = 1;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = instruction->source[1].registerNum;
+    ((Register_82B70420 *)out)->registerType = instruction->source[1].registerType;
+    ((Register_82B70420 *)out)->relativeAddress = instruction->source[1].relativeAddress;
+    ((Register_82B70420 *)out)->modifierPresent = 1;
+    out++;
+    ((SourceModifier_82B70420 *)out)->swizzleX = 0;
+    ((SourceModifier_82B70420 *)out)->swizzleY = 0;
+    ((SourceModifier_82B70420 *)out)->swizzleZ = 0;
+    ((SourceModifier_82B70420 *)out)->swizzleW = 0;
+    ((SourceModifier_82B70420 *)out)->negateX = instruction->sourceModifier[1].negateX;
+    ((SourceModifier_82B70420 *)out)->negateY = instruction->sourceModifier[1].negateX;
+    ((SourceModifier_82B70420 *)out)->negateZ = instruction->sourceModifier[1].negateX;
+    ((SourceModifier_82B70420 *)out)->negateW = instruction->sourceModifier[1].negateX;
+    ((SourceModifier_82B70420 *)out)->flag20 = instruction->sourceModifier[1].flag20;
+    out++;
+    if (instruction->source[1].relativeAddress) {
+        *out = instruction->sourceRelative[1];
+        out++;
+    }
+
+    ((OpCode_82B70420 *)out)->code = 0x51;
+    ((OpCode_82B70420 *)out)->control = instruction->opcode.control;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 1;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    out++;
+    *out = 0;
+    ((DestinationModifier_82B70420 *)out)->maskY = 1;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = instruction->source[1].registerNum;
+    ((Register_82B70420 *)out)->registerType = instruction->source[1].registerType;
+    ((Register_82B70420 *)out)->relativeAddress = instruction->source[1].relativeAddress;
+    ((Register_82B70420 *)out)->modifierPresent = 1;
+    out++;
+    ((SourceModifier_82B70420 *)out)->swizzleX = 1;
+    ((SourceModifier_82B70420 *)out)->swizzleY = 1;
+    ((SourceModifier_82B70420 *)out)->swizzleZ = 1;
+    ((SourceModifier_82B70420 *)out)->swizzleW = 1;
+    ((SourceModifier_82B70420 *)out)->negateX = instruction->sourceModifier[1].negateY;
+    ((SourceModifier_82B70420 *)out)->negateY = instruction->sourceModifier[1].negateY;
+    ((SourceModifier_82B70420 *)out)->negateZ = instruction->sourceModifier[1].negateY;
+    ((SourceModifier_82B70420 *)out)->negateW = instruction->sourceModifier[1].negateY;
+    ((SourceModifier_82B70420 *)out)->flag20 = instruction->sourceModifier[1].flag20;
+    out++;
+    if (instruction->source[1].relativeAddress) {
+        *out = instruction->sourceRelative[1];
+        out++;
+    }
+
+    ((OpCode_82B70420 *)out)->code = 0x51;
+    ((OpCode_82B70420 *)out)->control = instruction->opcode.control;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 1;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    out++;
+    *out = 0;
+    ((DestinationModifier_82B70420 *)out)->maskZ = 1;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = instruction->source[1].registerNum;
+    ((Register_82B70420 *)out)->registerType = instruction->source[1].registerType;
+    ((Register_82B70420 *)out)->relativeAddress = instruction->source[1].relativeAddress;
+    ((Register_82B70420 *)out)->modifierPresent = 1;
+    out++;
+    ((SourceModifier_82B70420 *)out)->swizzleX = 2;
+    ((SourceModifier_82B70420 *)out)->swizzleY = 2;
+    ((SourceModifier_82B70420 *)out)->swizzleZ = 2;
+    ((SourceModifier_82B70420 *)out)->swizzleW = 2;
+    ((SourceModifier_82B70420 *)out)->negateX = instruction->sourceModifier[1].negateZ;
+    ((SourceModifier_82B70420 *)out)->negateY = instruction->sourceModifier[1].negateZ;
+    ((SourceModifier_82B70420 *)out)->negateZ = instruction->sourceModifier[1].negateZ;
+    ((SourceModifier_82B70420 *)out)->negateW = instruction->sourceModifier[1].negateZ;
+    ((SourceModifier_82B70420 *)out)->flag20 = instruction->sourceModifier[1].flag20;
+    out++;
+    if (instruction->source[1].relativeAddress) {
+        *out = instruction->sourceRelative[1];
+        out++;
+    }
+
+    ((OpCode_82B70420 *)out)->code = 0x51;
+    ((OpCode_82B70420 *)out)->control = instruction->opcode.control;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 1;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    out++;
+    *out = 0;
+    ((DestinationModifier_82B70420 *)out)->maskW = 1;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = instruction->source[1].registerNum;
+    ((Register_82B70420 *)out)->registerType = instruction->source[1].registerType;
+    ((Register_82B70420 *)out)->relativeAddress = instruction->source[1].relativeAddress;
+    ((Register_82B70420 *)out)->modifierPresent = 1;
+    out++;
+    ((SourceModifier_82B70420 *)out)->swizzleX = 3;
+    ((SourceModifier_82B70420 *)out)->swizzleY = 3;
+    ((SourceModifier_82B70420 *)out)->swizzleZ = 3;
+    ((SourceModifier_82B70420 *)out)->swizzleW = 3;
+    ((SourceModifier_82B70420 *)out)->negateX = instruction->sourceModifier[1].negateW;
+    ((SourceModifier_82B70420 *)out)->negateY = instruction->sourceModifier[1].negateW;
+    ((SourceModifier_82B70420 *)out)->negateZ = instruction->sourceModifier[1].negateW;
+    ((SourceModifier_82B70420 *)out)->negateW = instruction->sourceModifier[1].negateW;
+    ((SourceModifier_82B70420 *)out)->flag20 = instruction->sourceModifier[1].flag20;
+    out++;
+    if (instruction->source[1].relativeAddress) {
+        *out = instruction->sourceRelative[1];
+        out++;
+    }
+
+    ((OpCode_82B70420 *)out)->code = 0x49;
+    ((OpCode_82B70420 *)out)->control = 0;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 0;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    out++;
+    *(Register_82B70420 *)out = instruction->source[0];
+    out++;
+    if (instruction->source[0].modifierPresent) {
+        *(SourceModifier_82B70420 *)out = instruction->sourceModifier[0];
+        out++;
+    }
+    if (instruction->source[0].relativeAddress) {
+        *out = instruction->sourceRelative[0];
+        out++;
+    }
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 0;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    out++;
+
+    ((OpCode_82B70420 *)out)->code = 0x63;
+    ((OpCode_82B70420 *)out)->control = 0;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 0;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 0;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    out++;
+
+    ((OpCode_82B70420 *)out)->code = 0x49;
+    ((OpCode_82B70420 *)out)->control = 0;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 0;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 0;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    out++;
+    *(Register_82B70420 *)out = instruction->source[1];
+    out++;
+    if (instruction->source[1].modifierPresent) {
+        *(SourceModifier_82B70420 *)out = instruction->sourceModifier[1];
+        out++;
+    }
+    if (instruction->source[1].relativeAddress) {
+        *out = instruction->sourceRelative[1];
+        out++;
+    }
+
+    ((OpCode_82B70420 *)out)->code = 0x49;
+    ((OpCode_82B70420 *)out)->control = 0;
+    out++;
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 0;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    out++;
+    *(Register_82B70420 *)out = instruction->source[0];
+    out++;
+    if (instruction->source[0].modifierPresent) {
+        *(SourceModifier_82B70420 *)out = instruction->sourceModifier[0];
+        out++;
+    }
+    if (instruction->source[0].relativeAddress) {
+        *out = instruction->sourceRelative[0];
+        out++;
+    }
+    ((Register_82B70420 *)out)->registerNum = temp;
+    ((Register_82B70420 *)out)->registerType = 4;
+    ((Register_82B70420 *)out)->modifierPresent = 0;
+    ((Register_82B70420 *)out)->relativeAddress = 0;
+    return out + 1;
+}

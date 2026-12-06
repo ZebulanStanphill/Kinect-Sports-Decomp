@@ -1,157 +1,133 @@
-extern int fn_82F6A510();
-extern int fn_82F6A55C();
+typedef struct MixParams_82A5FC48 {
+    const float *source;       /* 0x0 */
+    float *destination;        /* 0x4 */
+    const float *volumes;      /* 0x8 */
+    const float *volumeDeltas; /* 0xC */
+    int reserved10;            /* 0x10 */
+    unsigned int sampleCount;  /* 0x14 */
+    int reserved18;            /* 0x18 */
+    int reserved1C;            /* 0x1C */
+    int accumulate;            /* 0x20 */
+} MixParams_82A5FC48;
 
+void __dcbt(int offset, const void *base);
 
-void fn_82A5FC48(void)
-
+/* Stereo to 5.1: volumes[output * 2 + input]. */
+void fn_82A5FC48(MixParams_82A5FC48 *params)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float fVar13;
-  float fVar14;
-  float fVar15;
-  float fVar16;
-  float fVar17;
-  float fVar18;
-  float fVar19;
-  float fVar20;
-  float fVar21;
-  float fVar22;
-  float fVar23;
-  float fVar24;
-  float fVar25;
-  float fVar26;
-  float *pfVar27;
-  unsigned int uVar28;
-  unsigned int uVar29;
-  float fVar30;
-  unsigned int *puVar31;
-  __int64 lVar32;
-  unsigned __int64 uVar33;
-  unsigned __int64 uVar34;
-  float *pfVar35;
-  
-  puVar31 = (unsigned int *)fn_82F6A510();
-  pfVar35 = (float *)puVar31[2];
-  pfVar27 = (float *)puVar31[3];
-  uVar34 = (unsigned __int64)puVar31[1];
-  uVar28 = puVar31[5];
-  uVar29 = puVar31[8];
-  fVar1 = *pfVar35;
-  fVar2 = pfVar35[1];
-  fVar3 = pfVar35[2];
-  fVar4 = pfVar35[3];
-  fVar5 = pfVar35[4];
-  fVar6 = pfVar35[5];
-  fVar7 = pfVar35[6];
-  fVar8 = pfVar35[7];
-  fVar9 = pfVar35[8];
-  fVar10 = pfVar35[9];
-  fVar11 = pfVar35[10];
-  fVar12 = pfVar35[0xb];
-  if (pfVar27 == (float *)0x0) {
-    if (uVar28 != 0) {
-      lVar32 = (unsigned __int64)(uVar28 - 1 >> 1) + 1;
-      uVar33 = (unsigned __int64)*puVar31;
-      do {
-        fVar13 = *(float *)uVar33;
-        fVar25 = ((float *)uVar33)[1];
-        dataCacheBlockTouch(uVar33 + 0x38);
-        dataCacheBlockTouch(uVar34 + 0xd8);
-        fVar14 = fVar25 * fVar2 + fVar13 * fVar1;
-        pfVar35 = (float *)uVar34;
-        if (uVar29 == 0) {
-          *pfVar35 = fVar14;
-          pfVar35[1] = fVar25 * fVar4 + fVar13 * fVar3;
-          pfVar35[2] = fVar25 * fVar6 + fVar13 * fVar5;
-          pfVar35[3] = fVar25 * fVar8 + fVar13 * fVar7;
-          pfVar35[4] = fVar25 * fVar10 + fVar13 * fVar9;
-          pfVar35[5] = fVar25 * fVar12 + fVar13 * fVar11;
-        }
-        else {
-          *pfVar35 = fVar14 + *pfVar35;
-          pfVar35[1] = fVar25 * fVar4 + fVar13 * fVar3 + pfVar35[1];
-          pfVar35[2] = fVar25 * fVar6 + fVar13 * fVar5 + pfVar35[2];
-          pfVar35[3] = fVar25 * fVar8 + fVar13 * fVar7 + pfVar35[3];
-          pfVar35[4] = fVar25 * fVar10 + fVar13 * fVar9 + pfVar35[4];
-          pfVar35[5] = fVar25 * fVar12 + fVar13 * fVar11 + pfVar35[5];
-        }
-        uVar34 = uVar34 + 0x18;
-        lVar32 = lVar32 + -1;
-        uVar33 = uVar33 + 8;
-      } while (lVar32 != 0);
-      fn_82F6A55C();
-      return;
-    }
-  }
-  else {
-    fVar13 = *pfVar27;
-    fVar25 = pfVar27[1];
-    fVar14 = pfVar27[2];
-    fVar15 = pfVar27[3];
-    fVar16 = pfVar27[4];
-    fVar17 = pfVar27[5];
-    fVar18 = pfVar27[6];
-    fVar19 = pfVar27[7];
-    fVar20 = pfVar27[8];
-    fVar21 = pfVar27[9];
-    fVar22 = pfVar27[10];
-    fVar23 = pfVar27[0xb];
-    if (uVar28 != 0) {
-      lVar32 = (unsigned __int64)(uVar28 - 1 >> 1) + 1;
-      uVar33 = (unsigned __int64)*puVar31;
-      do {
-        fVar24 = *(float *)uVar33;
-        fVar26 = ((float *)uVar33)[1];
-        dataCacheBlockTouch(uVar33 + 0x38);
-        dataCacheBlockTouch(uVar34 + 0xd8);
-        fVar30 = fVar26 * fVar2 + fVar24 * fVar1;
-        pfVar35 = (float *)uVar34;
-        if (uVar29 == 0) {
-          *pfVar35 = fVar30;
-          pfVar35[1] = fVar26 * fVar4 + fVar24 * fVar3;
-          pfVar35[2] = fVar26 * fVar6 + fVar24 * fVar5;
-          pfVar35[3] = fVar26 * fVar8 + fVar24 * fVar7;
-          pfVar35[4] = fVar26 * fVar10 + fVar24 * fVar9;
-          pfVar35[5] = fVar26 * fVar12 + fVar24 * fVar11;
-        }
-        else {
-          *pfVar35 = fVar30 + *pfVar35;
-          pfVar35[1] = fVar26 * fVar4 + fVar24 * fVar3 + pfVar35[1];
-          pfVar35[2] = fVar26 * fVar6 + fVar24 * fVar5 + pfVar35[2];
-          pfVar35[3] = fVar26 * fVar8 + fVar24 * fVar7 + pfVar35[3];
-          pfVar35[4] = fVar26 * fVar10 + fVar24 * fVar9 + pfVar35[4];
-          pfVar35[5] = fVar26 * fVar12 + fVar24 * fVar11 + pfVar35[5];
-        }
-        uVar34 = uVar34 + 0x18;
-        fVar1 = fVar13 + fVar1;
-        fVar2 = fVar25 + fVar2;
-        fVar3 = fVar14 + fVar3;
-        fVar4 = fVar15 + fVar4;
-        fVar5 = fVar16 + fVar5;
-        fVar6 = fVar17 + fVar6;
-        fVar7 = fVar18 + fVar7;
-        fVar8 = fVar19 + fVar8;
-        fVar9 = fVar20 + fVar9;
-        fVar10 = fVar21 + fVar10;
-        fVar11 = fVar22 + fVar11;
-        fVar12 = fVar23 + fVar12;
-        lVar32 = lVar32 + -1;
-        uVar33 = uVar33 + 8;
-      } while (lVar32 != 0);
-    }
-  }
-  fn_82F6A55C();
-  return;
-}
+    const float *source = params->source;
+    float *destination = params->destination;
+    const float *volumes = params->volumes;
+    const float *deltas = params->volumeDeltas;
+    unsigned int samples = params->sampleCount;
+    int accumulate = params->accumulate;
+    float v0 = volumes[0];
+    float v1 = volumes[1];
+    float v2 = volumes[2];
+    float v3 = volumes[3];
+    float v4 = volumes[4];
+    float v5 = volumes[5];
+    float v6 = volumes[6];
+    float v7 = volumes[7];
+    float v8 = volumes[8];
+    float v9 = volumes[9];
+    float v10 = volumes[10];
+    float v11 = volumes[11];
+    float d0;
+    float d1;
+    float d2;
+    float d3;
+    float d4;
+    float d5;
+    float d6;
+    float d7;
+    float d8;
+    float d9;
+    float d10;
+    float d11;
+    float left;
+    float right;
+    unsigned int i;
 
+    if (deltas == 0) {
+        for (i = 0; i < samples; i += 2) {
+            left = *source++;
+            right = *source++;
+            __dcbt(0, source + 12);
+            __dcbt(0, destination + 54);
+            if (accumulate != 0) {
+                *destination = left * v0 + right * v1 + *destination;
+                destination++;
+                *destination = left * v2 + right * v3 + *destination;
+                destination++;
+                *destination = left * v4 + right * v5 + *destination;
+                destination++;
+                *destination = left * v6 + right * v7 + *destination;
+                destination++;
+                *destination = left * v8 + right * v9 + *destination;
+                destination++;
+                *destination = left * v10 + right * v11 + *destination;
+                destination++;
+            } else {
+                *destination++ = left * v0 + right * v1;
+                *destination++ = left * v2 + right * v3;
+                *destination++ = left * v4 + right * v5;
+                *destination++ = left * v6 + right * v7;
+                *destination++ = left * v8 + right * v9;
+                *destination++ = left * v10 + right * v11;
+            }
+        }
+    } else {
+        d0 = deltas[0];
+        d1 = deltas[1];
+        d2 = deltas[2];
+        d3 = deltas[3];
+        d4 = deltas[4];
+        d5 = deltas[5];
+        d6 = deltas[6];
+        d7 = deltas[7];
+        d8 = deltas[8];
+        d9 = deltas[9];
+        d10 = deltas[10];
+        d11 = deltas[11];
+        for (i = 0; i < samples; i += 2) {
+            left = *source++;
+            right = *source++;
+            __dcbt(0, source + 12);
+            __dcbt(0, destination + 54);
+            if (accumulate != 0) {
+                *destination = left * v0 + right * v1 + *destination;
+                destination++;
+                *destination = left * v2 + right * v3 + *destination;
+                destination++;
+                *destination = left * v4 + right * v5 + *destination;
+                destination++;
+                *destination = left * v6 + right * v7 + *destination;
+                destination++;
+                *destination = left * v8 + right * v9 + *destination;
+                destination++;
+                *destination = left * v10 + right * v11 + *destination;
+                destination++;
+            } else {
+                *destination++ = left * v0 + right * v1;
+                *destination++ = left * v2 + right * v3;
+                *destination++ = left * v4 + right * v5;
+                *destination++ = left * v6 + right * v7;
+                *destination++ = left * v8 + right * v9;
+                *destination++ = left * v10 + right * v11;
+            }
+            v0 += d0;
+            v1 += d1;
+            v2 += d2;
+            v3 += d3;
+            v4 += d4;
+            v5 += d5;
+            v6 += d6;
+            v7 += d7;
+            v8 += d8;
+            v9 += d9;
+            v10 += d10;
+            v11 += d11;
+        }
+    }
+}

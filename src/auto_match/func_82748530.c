@@ -1,184 +1,103 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_826972E0();
-extern int fn_826C1BA0();
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_3c;
+#include <string.h>
 
+typedef struct ColorTransform_82748530 {
+    char pad0[0x20];
+    float redMultiplier;   /* 0x20 */
+    float redOffset;       /* 0x24 */
+    float greenMultiplier; /* 0x28 */
+    float greenOffset;     /* 0x2c */
+    float blueMultiplier;  /* 0x30 */
+    float blueOffset;      /* 0x34 */
+    float alphaMultiplier; /* 0x38 */
+    float alphaOffset;     /* 0x3c */
+} ColorTransform_82748530;
 
-unsigned __int64 fn_82748530(int param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned __int64 param_4)
+typedef struct Name_82748530 {
+    const char *text;
+} Name_82748530;
 
+typedef union Number_82748530 {
+    double d;
+    unsigned __int64 u;
+} Number_82748530;
+
+extern const char lbl_82012BC4[]; /* "redMultiplier" */
+extern const char lbl_82012BB4[]; /* "greenMultiplier" */
+extern const char lbl_82012BA4[]; /* "blueMultiplier" */
+extern const char lbl_82012B94[]; /* "alphaMultiplier" */
+extern const char lbl_82012B88[]; /* "redOffset" */
+extern const char lbl_82012B7C[]; /* "greenOffset" */
+extern const char lbl_82012B70[]; /* "blueOffset" */
+extern const char lbl_82012B64[]; /* "alphaOffset" */
+extern const char lbl_82012B60[]; /* "rgb" */
+
+extern double fn_826972E0(const void *value, void *env);
+extern int fn_826C1BA0(ColorTransform_82748530 *self, void *env, Name_82748530 **name, const void *value,
+                       int flags);
+
+int fn_82748530(ColorTransform_82748530 *self, void *env, Name_82748530 **name, const void *value, int flags)
 {
-  char cVar1;
-  char cVar2;
-  bool bVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  char *pcVar6;
-  char *pcVar7;
-  char *pcVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  double dVar12;
-  unsigned __int64 uVar13;
-  unsigned int uStack_3c;
-  
-  uVar4 = lbl_821AAD20;
-  pcVar6 = "redMultiplier";
-  pcVar8 = *(char **)*param_3;
-  pcVar7 = pcVar8;
-  do {
-    cVar1 = *pcVar7;
-    cVar2 = *pcVar6;
-    if (cVar1 == '\0') break;
-    pcVar7 = pcVar7 + 1;
-    pcVar6 = pcVar6 + 1;
-  } while (cVar1 == cVar2);
-  if (cVar1 == cVar2) {
-    dVar12 = (double)fn_826972E0(param_4,param_2);
-    *(float *)(param_1 + 0x20) = (float)dVar12;
-  }
-  else {
-    pcVar6 = "greenMultiplier";
-    pcVar7 = pcVar8;
-    do {
-      cVar1 = *pcVar7;
-      cVar2 = *pcVar6;
-      if (cVar1 == '\0') break;
-      pcVar7 = pcVar7 + 1;
-      pcVar6 = pcVar6 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 == cVar2) {
-      dVar12 = (double)fn_826972E0(param_4,param_2);
-      *(float *)(param_1 + 0x28) = (float)dVar12;
-    }
-    else {
-      pcVar6 = "blueMultiplier";
-      pcVar7 = pcVar8;
-      do {
-        cVar1 = *pcVar7;
-        cVar2 = *pcVar6;
-        if (cVar1 == '\0') break;
-        pcVar7 = pcVar7 + 1;
-        pcVar6 = pcVar6 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        dVar12 = (double)fn_826972E0(param_4,param_2);
-        *(float *)(param_1 + 0x30) = (float)dVar12;
-      }
-      else {
-        pcVar6 = "alphaMultiplier";
-        pcVar7 = pcVar8;
-        do {
-          cVar1 = *pcVar7;
-          cVar2 = *pcVar6;
-          if (cVar1 == '\0') break;
-          pcVar7 = pcVar7 + 1;
-          pcVar6 = pcVar6 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          dVar12 = (double)fn_826972E0(param_4,param_2);
-          *(float *)(param_1 + 0x38) = (float)dVar12;
-        }
-        else {
-          pcVar6 = "redOffset";
-          pcVar7 = pcVar8;
-          do {
-            cVar1 = *pcVar7;
-            cVar2 = *pcVar6;
-            if (cVar1 == '\0') break;
-            pcVar7 = pcVar7 + 1;
-            pcVar6 = pcVar6 + 1;
-          } while (cVar1 == cVar2);
-          if (cVar1 == cVar2) {
-            dVar12 = (double)fn_826972E0(param_4,param_2);
-            *(float *)(param_1 + 0x24) = (float)dVar12;
-          }
-          else {
-            pcVar6 = "greenOffset";
-            pcVar7 = pcVar8;
-            do {
-              cVar1 = *pcVar7;
-              cVar2 = *pcVar6;
-              if (cVar1 == '\0') break;
-              pcVar7 = pcVar7 + 1;
-              pcVar6 = pcVar6 + 1;
-            } while (cVar1 == cVar2);
-            if (cVar1 == cVar2) {
-              dVar12 = (double)fn_826972E0(param_4,param_2);
-              *(float *)(param_1 + 0x2c) = (float)dVar12;
-            }
-            else {
-              pcVar6 = "blueOffset";
-              pcVar7 = pcVar8;
-              do {
-                cVar1 = *pcVar7;
-                cVar2 = *pcVar6;
-                if (cVar1 == '\0') break;
-                pcVar7 = pcVar7 + 1;
-                pcVar6 = pcVar6 + 1;
-              } while (cVar1 == cVar2);
-              if (cVar1 == cVar2) {
-                dVar12 = (double)fn_826972E0(param_4,param_2);
-                *(float *)(param_1 + 0x34) = (float)dVar12;
-              }
-              else {
-                pcVar6 = "alphaOffset";
-                pcVar7 = pcVar8;
-                do {
-                  cVar1 = *pcVar7;
-                  cVar2 = *pcVar6;
-                  if (cVar1 == '\0') break;
-                  pcVar7 = pcVar7 + 1;
-                  pcVar6 = pcVar6 + 1;
-                } while (cVar1 == cVar2);
-                if (cVar1 != cVar2) {
-                  pcVar7 = "rgb";
-                  do {
-                    cVar1 = *pcVar8;
-                    cVar2 = *pcVar7;
-                    if (cVar1 == '\0') break;
-                    pcVar8 = pcVar8 + 1;
-                    pcVar7 = pcVar7 + 1;
-                  } while (cVar1 == cVar2);
-                  if (cVar1 == cVar2) {
-                    uVar11 = 0;
-                    uVar10 = 0;
-                    uVar9 = 0;
-                    *(unsigned int *)(param_1 + 0x20) = lbl_821AAD20;
-                    *(unsigned int *)(param_1 + 0x28) = uVar4;
-                    *(unsigned int *)(param_1 + 0x30) = uVar4;
-                    uVar13 = fn_826972E0(param_4);
-                    if (((uVar13 & 0x7ff0000000000000) != 0x7ff0000000000000) ||
-                       (bVar3 = true, (uVar13 & 0xfffffffffffff) == 0)) {
-                      bVar3 = false;
-                    }
-                    if (!bVar3) {
-                      dVar12 = (double)fn_826972E0(param_4,param_2);
-                      uStack_3c = (unsigned int)(__int64)dVar12;
-                      uVar11 = uStack_3c >> 0x10 & 0xff;
-                      uVar10 = uStack_3c >> 8 & 0xff;
-                      uVar9 = (__int64)dVar12 & 0xff;
-                    }
-                    *(float *)(param_1 + 0x34) = (float)uVar9;
-                    *(float *)(param_1 + 0x24) = (float)uVar11;
-                    *(float *)(param_1 + 0x2c) = (float)uVar10;
-                    return 1;
-                  }
-                  uVar5 = fn_826C1BA0(param_1,param_2,param_3,param_4);
-                  return uVar5;
-                }
-                dVar12 = (double)fn_826972E0(param_4,param_2);
-                *(float *)(param_1 + 0x3c) = (float)dVar12;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  return 1;
-}
+    const char *s = (*name)->text;
 
+    if (strcmp(s, lbl_82012BC4) == 0) {
+        self->redMultiplier = (float)fn_826972E0(value, env);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012BB4) == 0) {
+        self->greenMultiplier = (float)fn_826972E0(value, env);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012BA4) == 0) {
+        self->blueMultiplier = (float)fn_826972E0(value, env);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B94) == 0) {
+        self->alphaMultiplier = (float)fn_826972E0(value, env);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B88) == 0) {
+        self->redOffset = (float)fn_826972E0(value, env);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B7C) == 0) {
+        self->greenOffset = (float)fn_826972E0(value, env);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B70) == 0) {
+        self->blueOffset = (float)fn_826972E0(value, env);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B64) == 0) {
+        self->alphaOffset = (float)fn_826972E0(value, env);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B60) == 0) {
+        unsigned int red = 0;
+        unsigned int green = 0;
+        unsigned int blue = 0;
+        unsigned char isNaN;
+        Number_82748530 number;
+
+        self->redMultiplier = 0.0f;
+        self->greenMultiplier = 0.0f;
+        self->blueMultiplier = 0.0f;
+        number.d = fn_826972E0(value, env);
+        if ((number.u & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL &&
+            (number.u & 0xfffffffffffffULL) != 0)
+            isNaN = 1;
+        else
+            isNaN = 0;
+        if (!isNaN) {
+            unsigned int rgb = (unsigned int)fn_826972E0(value, env);
+
+            red = (rgb >> 16) & 0xff;
+            green = (rgb >> 8) & 0xff;
+            blue = rgb & 0xff;
+        }
+        self->redOffset = (float)red;
+        self->greenOffset = (float)green;
+        self->blueOffset = (float)blue;
+        return 1;
+    }
+    return fn_826C1BA0(self, env, name, value, flags);
+}

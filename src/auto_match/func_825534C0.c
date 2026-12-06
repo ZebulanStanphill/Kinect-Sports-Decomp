@@ -1,165 +1,149 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern float fRam8326c264;
-extern float fRam8326c268;
-extern float fRam8326c26c;
-extern float fRam8326c274;
-extern float fRam8326c278;
-extern float fRam8326c27c;
-extern int fn_82553FA0();
-extern int fn_82590AE0();
-extern unsigned int lbl_8326C070;
-extern unsigned int lbl_8326C1B0;
-extern unsigned int lbl_8326C1B4;
-extern unsigned int lbl_8326C1B8;
-extern unsigned int lbl_8326C1C0;
-extern unsigned int lbl_8326C1D0;
-extern unsigned int lbl_8326C1D4;
-extern unsigned int lbl_8326C1D8;
-extern unsigned int lbl_8326C1E0;
-extern unsigned int lbl_8326C1F0;
-extern unsigned int lbl_8326C210;
-extern unsigned int lbl_8326C220;
-extern unsigned int lbl_8326C224;
-extern unsigned int lbl_8326C228;
-extern unsigned int lbl_8326C22C;
-extern unsigned int lbl_8326C230;
-extern unsigned int lbl_8326C234;
-extern unsigned int lbl_8326C238;
-extern unsigned int lbl_8326C23C;
-extern unsigned int lbl_8326C240;
-extern unsigned int lbl_8326C244;
-extern unsigned int lbl_8326C248;
-extern unsigned int lbl_8326C250;
-extern unsigned int lbl_8326C260;
-extern unsigned int lbl_8326C270;
-extern unsigned int lbl_8326C280;
-extern unsigned int stack0x00000000;
-extern unsigned int uRam8326c1c4;
-extern unsigned int uRam8326c1c8;
-extern unsigned int uRam8326c1cc;
-extern unsigned int uRam8326c1e4;
-extern unsigned int uRam8326c1e8;
-extern unsigned int uRam8326c1ec;
-extern unsigned int uRam8326c1f4;
-extern unsigned int uRam8326c1f8;
-extern unsigned int uRam8326c1fc;
-extern unsigned int uRam8326c214;
-extern unsigned int uRam8326c218;
-extern unsigned int uRam8326c21c;
-extern unsigned int uRam8326c254;
-extern unsigned int uRam8326c258;
-extern unsigned int uRam8326c25c;
-extern unsigned int uRam8326c284;
-extern unsigned int uRam8326c288;
-extern unsigned int uRam8326c28c;
-extern V16 loadVectorLeftIndexed128();
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Vec3_825534C0 {
+    float x;
+    float y;
+    float z;
+} Vec3_825534C0;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Vec4f_825534C0 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Vec4f_825534C0;
 
-void fn_825534C0(int param_1)
+typedef struct CameraState_825534C0 {
+    __vector4 position; /* 0x000 */
+    __vector4 right;    /* 0x010 */
+    __vector4 up;       /* 0x020 */
+    __vector4 forward;  /* 0x030 */
+    __vector4 target;   /* 0x040 */
+    char pad50[4];
+    float scale;            /* 0x054 */
+    float right_scale;      /* 0x058 */
+    float forward_scale;    /* 0x05c */
+    __vector4 alt_position; /* 0x060 */
+    Vec3_825534C0 angles;   /* 0x070 */
+    char pad7c[4];
+    __vector4 look;       /* 0x080 */
+    Vec3_825534C0 offset; /* 0x090 */
+    char pad9c[0x160 - 0x9c];
+    int mode;                /* 0x160 */
+    float near_z;            /* 0x164 */
+    float far_z;             /* 0x168 */
+    float fov;               /* 0x16c */
+    Vec4f_825534C0 viewport; /* 0x170 */
+    __vector4 v180;          /* 0x180 */
+    __vector4 v190;          /* 0x190 */
+    __vector4 v1a0;          /* 0x1a0 */
+    float f1b0;              /* 0x1b0 */
+    float f1b4;              /* 0x1b4 */
+    float f1b8;              /* 0x1b8 */
+    char pad1bc[0x1f0 - 0x1bc];
+} CameraState_825534C0;
 
+typedef struct CameraSet_825534C0 {
+    char pad0[0x10];
+    CameraState_825534C0 states[2]; /* 0x010 */
+    int current;                    /* 0x3f0 */
+    char pad3f4[0x408 - 0x3f4];
+    int use_alt;   /* 0x408 */
+    int alt_ready; /* 0x40c */
+    int dirty;     /* 0x410 */
+} CameraSet_825534C0;
+
+typedef struct View_825534C0 {
+    __vector4 position; /* 0x000 */
+    char pad10[0x140 - 0x10];
+    Vec3_825534C0 angles; /* 0x140 */
+    char pad14c[4];
+    __vector4 look;       /* 0x150 */
+    Vec3_825534C0 offset; /* 0x160 */
+    char pad16c[4];
+    __vector4 v170; /* 0x170 */
+    __vector4 v180; /* 0x180 */
+    char pad190[0x10];
+    __vector4 v1a0;          /* 0x1a0 */
+    int mode;                /* 0x1b0 */
+    float f1b4;              /* 0x1b4 */
+    float fov;               /* 0x1b8 */
+    float f1bc;              /* 0x1bc */
+    float f1c0;              /* 0x1c0 */
+    float near_z;            /* 0x1c4 */
+    float far_z;             /* 0x1c8 */
+    Vec4f_825534C0 viewport; /* 0x1cc */
+    char pad1dc[4];
+    __vector4 up;      /* 0x1e0 */
+    __vector4 right;   /* 0x1f0 */
+    __vector4 forward; /* 0x200 */
+    __vector4 target;  /* 0x210 */
+} View_825534C0;
+
+extern View_825534C0 lbl_8326C070;
+
+extern void fn_82553FA0(CameraSet_825534C0 *self);
+extern void fn_82590AE0(float scale);
+
+static __forceinline __vector4 VectorScale(__vector4 v, float s)
 {
-  unsigned int *puVar1;
-  float *pfVar2;
-  unsigned __int64 in_r0;
-  __int64 lVar3;
-  __int64 lVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  float in_register_000100d0;
-  float in_register_000100d4;
-  float in_register_000100d8;
-  float in_vr13;
-  
-  iVar5 = *(int *)(param_1 + 0x3f0) * 0x1f0 + param_1;
-  fn_82553FA0();
-  if ((*(int *)(param_1 + 0x408) == 0) || (*(int *)(param_1 + 0x40c) == 0)) {
-    puVar1 = (unsigned int *)((int)in_r0 + iVar5 + 0x10 & 0xfffffff0);
-    uVar6 = *puVar1;
-    uVar7 = puVar1[1];
-    uVar8 = puVar1[2];
-    uVar9 = puVar1[3];
-  }
-  else {
-    puVar1 = (unsigned int *)(iVar5 + 0x70U & 0xfffffff0);
-    uVar6 = *puVar1;
-    uVar7 = puVar1[1];
-    uVar8 = puVar1[2];
-    uVar9 = puVar1[3];
-  }
-  lVar4 = ZEXT48(&stack0x00000000) - 0x30;
-  puVar1 = (unsigned int *)((unsigned int)(&lbl_8326C070 + (int)in_r0) & 0xfffffff0);
-  *puVar1 = uVar6;
-  puVar1[1] = uVar7;
-  puVar1[2] = uVar8;
-  puVar1[3] = uVar9;
-  puVar1 = (unsigned int *)(iVar5 + 0x90U & 0xfffffff0);
-  lbl_8326C1C0 = *puVar1;
-  uRam8326c1c4 = puVar1[1];
-  uRam8326c1c8 = puVar1[2];
-  uRam8326c1cc = puVar1[3];
-  lbl_8326C1D0 = *(unsigned int *)(iVar5 + 0xa0);
-  lVar3 = ZEXT48(&stack0x00000000) - 0x30;
-  lbl_8326C1D4 = *(unsigned int *)(iVar5 + 0xa4);
-  lbl_8326C1D8 = *(unsigned int *)(iVar5 + 0xa8);
-  lbl_8326C1B8 = *(unsigned int *)(iVar5 + 0x88);
-  lbl_8326C1B4 = *(unsigned int *)(iVar5 + 0x84);
-  lbl_8326C1B0 = *(unsigned int *)(iVar5 + 0x80);
-  pfVar2 = (float *)(iVar5 + 0x20U & 0xfffffff0);
-  loadVectorLeftIndexed128(in_r0,lVar4);
-  lbl_8326C260 = *pfVar2 * in_register_000100d0;
-  fRam8326c264 = pfVar2[1] * in_register_000100d4;
-  fRam8326c268 = pfVar2[2] * in_register_000100d8;
-  fRam8326c26c = pfVar2[3] * in_vr13;
-  puVar1 = (unsigned int *)(iVar5 + 0x30U & 0xfffffff0);
-  lbl_8326C250 = *puVar1;
-  uRam8326c254 = puVar1[1];
-  uRam8326c258 = puVar1[2];
-  uRam8326c25c = puVar1[3];
-  pfVar2 = (float *)(iVar5 + 0x40U & 0xfffffff0);
-  loadVectorLeftIndexed128(in_r0,lVar3);
-  lbl_8326C270 = *pfVar2 * in_register_000100d0;
-  fRam8326c274 = pfVar2[1] * in_register_000100d4;
-  fRam8326c278 = pfVar2[2] * in_register_000100d8;
-  fRam8326c27c = pfVar2[3] * in_vr13;
-  puVar1 = (unsigned int *)(iVar5 + 0x50U & 0xfffffff0);
-  lbl_8326C280 = *puVar1;
-  uRam8326c284 = puVar1[1];
-  uRam8326c288 = puVar1[2];
-  uRam8326c28c = puVar1[3];
-  fn_82590AE0((double)*(float *)(iVar5 + 100),0x40,0x200,lVar3,0x30,0x1f0,lVar4);
-  puVar1 = (unsigned int *)(iVar5 + 400U & 0xfffffff0);
-  lbl_8326C1E0 = *puVar1;
-  uRam8326c1e4 = puVar1[1];
-  uRam8326c1e8 = puVar1[2];
-  uRam8326c1ec = puVar1[3];
-  lbl_8326C224 = *(unsigned int *)(iVar5 + 0x1c8);
-  lbl_8326C22C = *(unsigned int *)(iVar5 + 0x1c0);
-  lbl_8326C230 = *(unsigned int *)(iVar5 + 0x1c4);
-  lbl_8326C220 = *(unsigned int *)(iVar5 + 0x170);
-  lbl_8326C228 = *(unsigned int *)(iVar5 + 0x17c);
-  lbl_8326C234 = *(unsigned int *)(iVar5 + 0x174);
-  lbl_8326C238 = *(unsigned int *)(iVar5 + 0x178);
-  lbl_8326C240 = *(unsigned int *)(iVar5 + 0x184);
-  puVar1 = (unsigned int *)(iVar5 + 0x1b0U & 0xfffffff0);
-  lbl_8326C210 = *puVar1;
-  uRam8326c214 = puVar1[1];
-  uRam8326c218 = puVar1[2];
-  uRam8326c21c = puVar1[3];
-  puVar1 = (unsigned int *)(iVar5 + 0x1a0U & 0xfffffff0);
-  lbl_8326C1F0 = *puVar1;
-  uRam8326c1f4 = puVar1[1];
-  uRam8326c1f8 = puVar1[2];
-  uRam8326c1fc = puVar1[3];
-  lbl_8326C248 = *(unsigned int *)(iVar5 + 0x18c);
-  lbl_8326C244 = *(unsigned int *)(iVar5 + 0x188);
-  lbl_8326C23C = *(unsigned int *)(iVar5 + 0x180);
-  *(unsigned int *)(param_1 + 0x410) = 1;
-  return;
+    return __vmulfp(v, __vspltw(__lvlx(&s, 0), 0));
 }
 
+static __forceinline void SetVec3(Vec3_825534C0 *v, float x, float y, float z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+static __forceinline void SetVec4(Vec4f_825534C0 *v, float x, float y, float z, float w)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+    v->w = w;
+}
+
+static __forceinline void SetViewport(View_825534C0 *view, float x, float y, float z, float w, __vector4 a,
+                                      __vector4 b)
+{
+    SetVec4(&view->viewport, x, y, z, w);
+    view->v180 = a;
+    view->v1a0 = b;
+}
+
+void fn_825534C0(CameraSet_825534C0 *self)
+{
+    CameraState_825534C0 *state = &self->states[self->current];
+    View_825534C0 *view;
+
+    fn_82553FA0(self);
+    if (self->use_alt != 0 && self->alt_ready != 0) {
+        lbl_8326C070.position = state->alt_position;
+    } else {
+        lbl_8326C070.position = state->position;
+    }
+    view = &lbl_8326C070;
+    view->look = state->look;
+    view->offset.x = state->offset.x;
+    view->offset.y = state->offset.y;
+    view->offset.z = state->offset.z;
+    SetVec3(&view->angles, state->angles.x, state->angles.y, state->angles.z);
+    view->right = VectorScale(state->right, state->right_scale * state->scale);
+    view->up = state->up;
+    view->forward = VectorScale(state->forward, state->forward_scale * state->scale);
+    view->target = state->target;
+    fn_82590AE0(state->scale);
+    view->v170 = state->v180;
+    view->f1b4 = state->f1b8;
+    view->f1bc = state->f1b0;
+    view->f1c0 = state->f1b4;
+    view->mode = state->mode;
+    view->fov = state->fov;
+    view->near_z = state->near_z;
+    view->far_z = state->far_z;
+    SetViewport(view, state->viewport.x, state->viewport.y, state->viewport.z, state->viewport.w, state->v190,
+                state->v1a0);
+    self->dirty = 1;
+}

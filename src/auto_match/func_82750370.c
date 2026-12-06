@@ -1,155 +1,98 @@
-extern int fn_82681898();
-extern int fn_826959C8();
-extern int fn_8269A1F0();
-extern int fn_826A7380();
-extern int fn_826D6630();
-extern int fn_82713EE8();
+#include <string.h>
+
+typedef union Color_82750370 {
+    unsigned int argb;
+
+    struct {
+        unsigned char alpha;
+        unsigned char rgb[3];
+    } channels;
+} Color_82750370;
+
+typedef struct GlowFilter_82750370 {
+    char pad0[0x20];
+    unsigned char flags;    /* 0x20 */
+    unsigned char blurX;    /* 0x21 */
+    unsigned char blurY;    /* 0x22 */
+    unsigned char strength; /* 0x23 */
+    char pad24[4];
+    Color_82750370 color; /* 0x28 */
+} GlowFilter_82750370;
+
+typedef struct Value_82750370 {
+    unsigned char type; /* 0x00 */
+    char pad1[3];
+    unsigned char boolValue; /* 0x04 */
+} Value_82750370;
+
+typedef struct Name_82750370 {
+    const char *text;
+} Name_82750370;
+
+extern const char lbl_821C81EC[]; /* "alpha" */
+extern const char lbl_820063E8[]; /* "blurX" */
+extern const char lbl_820063E0[]; /* "blurY" */
+extern const char lbl_821CDAE4[]; /* "color" */
+extern const char lbl_82013900[]; /* "inner" */
+extern const char lbl_820138B8[]; /* "knockout" */
+extern const char lbl_820138B0[]; /* "quality" */
+extern const char lbl_82013864[]; /* "strength" */
 extern float lbl_82005328;
-extern unsigned int lbl_8200D8DC;
-extern unsigned int lbl_821AAD20;
 
+extern void fn_82681898(Value_82750370 *value, double number);
+extern void fn_8269A1F0(Value_82750370 *value, int number);
+extern void fn_826959C8(Value_82750370 *value);
+extern char *fn_826A7380(void *env);
+extern void fn_826D6630(void *log, const char *fmt, ...);
+extern int fn_82713EE8(GlowFilter_82750370 *self, void *env, Name_82750370 **name, Value_82750370 *value);
 
-unsigned __int64 fn_82750370(int param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned char *param_4)
-
+int fn_82750370(GlowFilter_82750370 *self, void *env, Name_82750370 **name, Value_82750370 *value)
 {
-  char cVar1;
-  char cVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  char *pcVar5;
-  char *pcVar6;
-  char *pcVar7;
-  unsigned char bVar8;
-  double dVar9;
-  
-  pcVar5 = "alpha";
-  pcVar7 = *(char **)*param_3;
-  pcVar6 = pcVar7;
-  do {
-    cVar1 = *pcVar6;
-    cVar2 = *pcVar5;
-    if (cVar1 == '\0') break;
-    pcVar6 = pcVar6 + 1;
-    pcVar5 = pcVar5 + 1;
-  } while (cVar1 == cVar2);
-  if (cVar1 == cVar2) {
-    if (*(unsigned char *)(param_1 + 0x28) == 0) {
-      dVar9 = (double)lbl_821AAD20;
-    }
-    else {
-      dVar9 = (double)((float)*(unsigned char *)(param_1 + 0x28) * lbl_82005328);
-    }
-  }
-  else {
-    pcVar5 = "blurX";
-    pcVar6 = pcVar7;
-    do {
-      cVar1 = *pcVar6;
-      cVar2 = *pcVar5;
-      if (cVar1 == '\0') break;
-      pcVar6 = pcVar6 + 1;
-      pcVar5 = pcVar5 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 == cVar2) {
-      bVar8 = *(unsigned char *)(param_1 + 0x21);
-    }
-    else {
-      pcVar5 = "blurY";
-      pcVar6 = pcVar7;
-      do {
-        cVar1 = *pcVar6;
-        cVar2 = *pcVar5;
-        if (cVar1 == '\0') break;
-        pcVar6 = pcVar6 + 1;
-        pcVar5 = pcVar5 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        bVar8 = *(unsigned char *)(param_1 + 0x22);
-      }
-      else {
-        pcVar5 = "color";
-        pcVar6 = pcVar7;
-        do {
-          cVar1 = *pcVar6;
-          cVar2 = *pcVar5;
-          if (cVar1 == '\0') break;
-          pcVar6 = pcVar6 + 1;
-          pcVar5 = pcVar5 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          fn_8269A1F0(param_4,*(unsigned int *)(param_1 + 0x28) & 0xffffff);
-          return 1;
-        }
-        pcVar5 = "inner";
-        pcVar6 = pcVar7;
-        do {
-          cVar1 = *pcVar6;
-          cVar2 = *pcVar5;
-          if (cVar1 == '\0') break;
-          pcVar6 = pcVar6 + 1;
-          pcVar5 = pcVar5 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          uVar3 = fn_826A7380(param_2);
-          if ((uVar3 & 0xffffffff) == 0) {
-            return 1;
-          }
-          uVar4 = 0xffffffff82013ac8;
-LAB_82750554:
-          fn_826D6630(uVar3 + 0xc,uVar4);
-          return 1;
-        }
-        pcVar5 = "knockout";
-        pcVar6 = pcVar7;
-        do {
-          cVar1 = *pcVar6;
-          cVar2 = *pcVar5;
-          if (cVar1 == '\0') break;
-          pcVar6 = pcVar6 + 1;
-          pcVar5 = pcVar5 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          bVar8 = *(unsigned char *)(param_1 + 0x20);
-          fn_826959C8(param_4);
-          param_4[4] = bVar8 >> 5 & 1;
-          *param_4 = 2;
-          return 1;
-        }
-        pcVar5 = "quality";
-        pcVar6 = pcVar7;
-        do {
-          cVar1 = *pcVar6;
-          cVar2 = *pcVar5;
-          if (cVar1 == '\0') break;
-          pcVar6 = pcVar6 + 1;
-          pcVar5 = pcVar5 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          uVar3 = fn_826A7380(param_2);
-          if ((uVar3 & 0xffffffff) == 0) {
-            return 1;
-          }
-          uVar4 = 0xffffffff82013a90;
-          goto LAB_82750554;
-        }
-        pcVar6 = "strength";
-        do {
-          cVar1 = *pcVar7;
-          cVar2 = *pcVar6;
-          if (cVar1 == '\0') break;
-          pcVar7 = pcVar7 + 1;
-          pcVar6 = pcVar6 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 != cVar2) {
-          uVar4 = fn_82713EE8(param_1,param_2,param_3,param_4);
-          return uVar4;
-        }
-        bVar8 = *(unsigned char *)(param_1 + 0x23);
-      }
-    }
-    dVar9 = (double)((float)bVar8 * lbl_8200D8DC);
-  }
-  fn_82681898(dVar9,param_4);
-  return 1;
-}
+    const char *s = (*name)->text;
+    char *log;
 
+    if (strcmp(s, lbl_821C81EC) == 0) {
+        fn_82681898(
+            value, self->color.channels.alpha == 0 ? 0.0f : (float)self->color.channels.alpha * lbl_82005328);
+        return 1;
+    }
+    if (strcmp(s, lbl_820063E8) == 0) {
+        fn_82681898(value, (float)self->blurX * 0.0625f);
+        return 1;
+    }
+    if (strcmp(s, lbl_820063E0) == 0) {
+        fn_82681898(value, (float)self->blurY * 0.0625f);
+        return 1;
+    }
+    if (strcmp(s, lbl_821CDAE4) == 0) {
+        fn_8269A1F0(value, self->color.argb & 0xffffff);
+        return 1;
+    }
+    if (strcmp(s, lbl_82013900) == 0) {
+        log = fn_826A7380(env);
+        if (log != 0) {
+            fn_826D6630(log + 0xc, "Warning: GlowFilter.inner property is not supported!\n");
+        }
+        return 1;
+    }
+    if (strcmp(s, lbl_820138B8) == 0) {
+        unsigned char knockout = (self->flags & 0x20) != 0;
+
+        fn_826959C8(value);
+        value->type = 2;
+        value->boolValue = knockout;
+        return 1;
+    }
+    if (strcmp(s, lbl_820138B0) == 0) {
+        log = fn_826A7380(env);
+        if (log != 0) {
+            fn_826D6630(log + 0xc, "Warning: GlowFilter.quality property is not supported!\n");
+        }
+        return 1;
+    }
+    if (strcmp(s, lbl_82013864) == 0) {
+        fn_82681898(value, (float)self->strength * 0.0625f);
+        return 1;
+    }
+    return fn_82713EE8(self, env, name, value);
+}
