@@ -1,50 +1,96 @@
-extern int fn_82FF5D28();
-extern int fn_8302A8F0();
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_83264368;
+typedef struct Curve_8302A5B8 Curve_8302A5B8;
 
+typedef struct IdList_8302AC18 {
+    unsigned int *begin;
+    unsigned int *end;
+    unsigned int *capacity;
+} IdList_8302AC18;
 
-unsigned __int64 fn_8302AC18(int param_1,int *param_2,unsigned int param_3)
+typedef struct RangeDesc_8302AC18 {
+    unsigned int id;
+    int target;
+    float from;
+    float to;
+    int frames;
+    int direction;
+    unsigned char curved;
+} RangeDesc_8302AC18;
 
+typedef struct Range_8302AC18 {
+    char pad0[4];
+    int direction;
+    float from;
+    float to;
+    float value;
+    int target;
+    float rate;
+    float steps;
+    float elapsed;
+    char pad24[4];
+    IdList_8302AC18 ids;
+    char pad34[4];
+    unsigned char curved : 1;
+    unsigned char idCount;
+} Range_8302AC18;
+
+extern Curve_8302A5B8 *lbl_83264368;
+extern float fn_8302A8F0(Curve_8302A5B8 *self, float x);
+extern int fn_82FF5D28(int *list);
+
+static __inline unsigned char IsRising_8302AC18(float from, float to)
 {
-  int iVar1;
-  int *piVar2;
-  int iVar3;
-  double dVar4;
-  double dVar5;
-  
-  *(int *)(param_1 + 0x14) = param_2[1];
-  *(unsigned char *)(param_1 + 0x38) = *(char *)(param_2 + 6) << 7 | *(unsigned char *)(param_1 + 0x38) & 0x7f;
-  dVar5 = (double)(float)param_2[2];
-  dVar4 = (double)(float)param_2[3];
-  if (*(char *)(param_2 + 6) != '\0') {
-    dVar5 = (double)fn_8302A8F0(dVar5,lbl_83264368);
-    dVar4 = (double)fn_8302A8F0(dVar4,lbl_83264368);
-  }
-  *(float *)(param_1 + 8) = (float)dVar5;
-  *(float *)(param_1 + 0x10) = (float)dVar5;
-  *(float *)(param_1 + 0xc) = (float)dVar4;
-  if (((dVar5 < dVar4) || (iVar1 = param_2[5], iVar1 == 3)) || (iVar3 = 8 - iVar1, iVar1 == 5)) {
-    iVar3 = param_2[5];
-  }
-  *(int *)(param_1 + 4) = iVar3;
-  *(float *)(param_1 + 0x18) = (float)param_3;
-  iVar1 = param_2[4];
-  *(unsigned int *)(param_1 + 0x20) = lbl_821AAD20;
-  *(float *)(param_1 + 0x1c) = (float)((unsigned __int64)(iVar1 + 0x14) / 0x15);
-  iVar1 = *param_2;
-  for (piVar2 = *(int **)(param_1 + 0x28);
-      (piVar2 != *(int **)(param_1 + 0x2c) && (*piVar2 != iVar1)); piVar2 = piVar2 + 1) {
-  }
-  if (((int)"stuninto_head" - (int)("stuninto_head" + (*(int **)(param_1 + 0x2c) != piVar2)) &
-      (unsigned int)piVar2) == 0) {
-    piVar2 = (int *)fn_82FF5D28(param_1 + 0x28);
-    if (piVar2 == (int *)0x0) {
-      return 2;
-    }
-    *piVar2 = iVar1;
-    *(char *)(param_1 + 0x39) = *(char *)(param_1 + 0x39) + '\x01';
-  }
-  return 1;
+    return from < to;
 }
 
+static __inline unsigned int *FindId_8302AC18(IdList_8302AC18 *list, unsigned int id)
+{
+    unsigned int *it;
+
+    for (it = list->begin; it != list->end; it++) {
+        if (*it == id) {
+            break;
+        }
+    }
+    return it != list->end ? it : 0;
+}
+
+int fn_8302AC18(Range_8302AC18 *range, RangeDesc_8302AC18 *desc, unsigned int rate)
+{
+    float from;
+    float to;
+    int direction;
+    unsigned int id;
+
+    range->target = desc->target;
+    range->curved = desc->curved;
+    from = desc->from;
+    to = desc->to;
+    if (desc->curved) {
+        from = fn_8302A8F0(lbl_83264368, from);
+        to = fn_8302A8F0(lbl_83264368, to);
+    }
+    range->from = from;
+    range->value = from;
+    range->to = to;
+    if (IsRising_8302AC18(from, to) || desc->direction == 3 || desc->direction == 5) {
+        direction = desc->direction;
+    } else {
+        direction = 8 - desc->direction;
+    }
+    range->direction = direction;
+    range->rate = (float)rate;
+    range->steps = (float)((desc->frames + 20) / 21u);
+    range->elapsed = 0.0f;
+    id = desc->id;
+    if (FindId_8302AC18(&range->ids, id) == 0) {
+        unsigned int *slot = (unsigned int *)fn_82FF5D28((int *)&range->ids);
+
+        if (slot != 0) {
+            *slot = id;
+            range->idCount++;
+        } else {
+            return 2;
+        }
+    }
+    return 1;
+}

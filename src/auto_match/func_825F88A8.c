@@ -1,75 +1,79 @@
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_8327F894;
+typedef struct Entry_825F88A8 {
+    char pad0[0xc];
+    float target;
+    float from;
+    float current;
+    float elapsed;
+    float step;
+    float duration;
+    char pad24[0x26 - 0x24];
+    unsigned char activeA;
+    unsigned char activeB;
+    unsigned char users;
+    char pad29[0x2c - 0x29];
+} Entry_825F88A8;
 
+typedef struct List_825F88A8 {
+    int indices[6];
+    int count;
+} List_825F88A8;
 
-void fn_825F88A8(int param_1,int param_2,int param_3,int param_4)
+typedef struct Self_825F88A8 {
+    int pad0;
+    Entry_825F88A8 entries[12];
+    List_825F88A8 listA;
+    List_825F88A8 listB;
+} Self_825F88A8;
 
+extern float lbl_8327F880[];
+extern const float lbl_821CA45C[];
+
+static void Restart(Self_825F88A8 *self, int index, float one)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  int iVar6;
-  
-  uVar2 = ltcg_pool_0_0f;
-  uVar1 = lbl_821CA460;
-  if (param_2 == 0) {
-    iVar3 = param_4 * 0x2c + param_1;
-    *(unsigned char *)(iVar3 + 0x2a) = 0;
-  }
-  else {
-    iVar3 = 0;
-    if (0 < *(int *)(param_1 + 0x22c)) {
-      piVar5 = (int *)(param_1 + 0x210);
-      do {
-        if (*(char *)((piVar5[1] + 1) * 0x2c + param_1) == '\0') {
-          iVar4 = piVar5[1] * 0x2c + param_1;
-          *(unsigned int *)(iVar4 + 0x14) = *(unsigned int *)(iVar4 + 0x10);
-          iVar4 = piVar5[1] * 0x2c + param_1;
-          *(unsigned int *)(iVar4 + 0x18) = *(unsigned int *)(iVar4 + 0x10);
-          *(unsigned int *)(iVar4 + 0x24) = uVar1;
-          *(unsigned int *)(iVar4 + 0x1c) = uVar2;
-          *(unsigned int *)(iVar4 + 0x20) = lbl_8327F894;
-        }
-        piVar5 = piVar5 + 1;
-        iVar3 = iVar3 + 1;
-        iVar4 = (*piVar5 + 1) * 0x2c;
-        *(char *)(iVar4 + param_1) = *(char *)(iVar4 + param_1) + '\x01';
-      } while (iVar3 < *(int *)(param_1 + 0x22c));
-    }
-    iVar3 = param_4 * 0x2c + param_1;
-    *(unsigned char *)(iVar3 + 0x2a) = 1;
-  }
-  if (param_3 == 0) {
-    *(unsigned char *)(iVar3 + 0x2b) = 0;
-  }
-  else {
-    iVar4 = 0;
-    if (0 < *(int *)(param_1 + 0x248)) {
-      piVar5 = (int *)(param_1 + 0x22c);
-      do {
-        if (*(char *)((piVar5[1] + 1) * 0x2c + param_1) == '\0') {
-          iVar6 = piVar5[1] * 0x2c + param_1;
-          if (*(float *)(iVar6 + 0x24) <= *(float *)(iVar6 + 0x20)) {
-            iVar6 = piVar5[1] * 0x2c + param_1;
-            *(unsigned int *)(iVar6 + 0x14) = *(unsigned int *)(iVar6 + 0x10);
-          }
-          iVar6 = piVar5[1] * 0x2c + param_1;
-          *(unsigned int *)(iVar6 + 0x24) = uVar1;
-          *(unsigned int *)(iVar6 + 0x1c) = uVar2;
-          *(unsigned int *)(iVar6 + 0x18) = *(unsigned int *)(iVar6 + 0x10);
-          *(unsigned int *)(iVar6 + 0x20) = lbl_8327F894;
-        }
-        piVar5 = piVar5 + 1;
-        iVar4 = iVar4 + 1;
-        iVar6 = (*piVar5 + 1) * 0x2c;
-        *(char *)(iVar6 + param_1) = *(char *)(iVar6 + param_1) + '\x01';
-      } while (iVar4 < *(int *)(param_1 + 0x248));
-    }
-    *(unsigned char *)(iVar3 + 0x2b) = 1;
-  }
-  return;
+    self->entries[index].current = self->entries[index].target;
+    self->entries[index].duration = one;
+    self->entries[index].elapsed = 0.0f;
+    self->entries[index].step = lbl_8327F880[5];
 }
 
+static void Resume(Self_825F88A8 *self, int index, float one)
+{
+    self->entries[index].elapsed = 0.0f;
+    self->entries[index].current = self->entries[index].target;
+    self->entries[index].duration = one;
+    self->entries[index].step = lbl_8327F880[5];
+}
+
+void fn_825F88A8(Self_825F88A8 *self, int enableA, int enableB, int index)
+{
+    int i;
+    float one = lbl_821CA45C[1];
+
+    if (enableA != 0) {
+        for (i = 0; i < self->listA.count; i++) {
+            if (self->entries[self->listA.indices[i]].users == 0) {
+                self->entries[self->listA.indices[i]].from = self->entries[self->listA.indices[i]].target;
+                Restart(self, self->listA.indices[i], one);
+            }
+            self->entries[self->listA.indices[i]].users++;
+        }
+        self->entries[index].activeA = 1;
+    } else {
+        self->entries[index].activeA = 0;
+    }
+    if (enableB != 0) {
+        for (i = 0; i < self->listB.count; i++) {
+            if (self->entries[self->listB.indices[i]].users == 0) {
+                if (!(self->entries[self->listB.indices[i]].duration >
+                      self->entries[self->listB.indices[i]].step)) {
+                    self->entries[self->listB.indices[i]].from = self->entries[self->listB.indices[i]].target;
+                }
+                Resume(self, self->listB.indices[i], one);
+            }
+            self->entries[self->listB.indices[i]].users++;
+        }
+        self->entries[index].activeB = 1;
+    } else {
+        self->entries[index].activeB = 0;
+    }
+}

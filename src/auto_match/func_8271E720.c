@@ -1,126 +1,97 @@
-extern int fn_82695370();
-extern int fn_82695608();
-extern int fn_826A7398();
-extern int fn_826C1BA0();
-extern int fn_826FCCF8();
+#include <string.h>
 
+typedef struct StringNode_8271E720 {
+    const char *data; /* 0x00 */
+} StringNode_8271E720;
 
-unsigned __int64
-fn_8271E720(unsigned __int64 param_1,int param_2,unsigned int *param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5)
+typedef struct String_8271E720 {
+    StringNode_8271E720 *node; /* 0x00 */
+} String_8271E720;
 
+typedef struct Root_8271E720 {
+    char pad0[0x2a4];
+    unsigned char version; /* 0x2a4 */
+} Root_8271E720;
+
+typedef struct Env_8271E720 {
+    char pad0[0x78];
+    Root_8271E720 *root; /* 0x78 */
+} Env_8271E720;
+
+typedef struct FocusFlags_8271E720 {
+    unsigned int disableFocusKeys : 2;
+    unsigned int disableFocusRolloverEvent : 2;
+    unsigned int alwaysEnableKeyboardPress : 2;
+    unsigned int alwaysEnableArrowKeys : 2;
+    unsigned int disableFocusAutoRelease : 2;
+    unsigned int other : 22;
+} FocusFlags_8271E720;
+
+typedef struct Movie_8271E720 {
+    char pad0[0xb00];
+    FocusFlags_8271E720 focus; /* 0xb00 */
+} Movie_8271E720;
+
+typedef struct Object_8271E720 Object_8271E720;
+
+typedef struct ObjectVtbl_8271E720 {
+    void *slots[39];
+    int (*getType)(Object_8271E720 *self); /* 0x9c */
+} ObjectVtbl_8271E720;
+
+struct Object_8271E720 {
+    const ObjectVtbl_8271E720 *vtable;
+};
+
+typedef struct Value_8271E720 Value_8271E720;
+
+extern const char lbl_82010234[]; /* "disableFocusAutoRelease" */
+extern const char lbl_8201021C[]; /* "alwaysEnableArrowKeys" */
+extern const char lbl_82010200[]; /* "alwaysEnableKeyboardPress" */
+extern const char lbl_820101E4[]; /* "disableFocusRolloverEvent" */
+extern const char lbl_820101D0[]; /* "disableFocusKeys" */
+extern const char lbl_820101C4[]; /* "modalClip" */
+
+extern Movie_8271E720 *fn_826A7398(Env_8271E720 *env);
+extern unsigned char fn_82695608(const Value_8271E720 *value, Env_8271E720 *env);
+extern Object_8271E720 *fn_82695370(const Value_8271E720 *value, Env_8271E720 *env);
+extern void fn_826FCCF8(Movie_8271E720 *movie, Object_8271E720 *clip);
+extern int fn_826C1BA0(void *self, Env_8271E720 *env, const String_8271E720 *name,
+                       const Value_8271E720 *value, int flags);
+
+int fn_8271E720(void *self, Env_8271E720 *env, const String_8271E720 *name, const Value_8271E720 *value,
+                int flags)
 {
-  char cVar1;
-  char cVar2;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar3;
-  int iVar6;
-  int *piVar7;
-  char *pcVar8;
-  char *pcVar9;
-  char *pcVar10;
-  
-  if (*(char *)(*(int *)(param_2 + 0x78) + 0x2a4) == '\x01') {
-    iVar4 = fn_826A7398(param_2);
-    pcVar8 = "disableFocusAutoRelease";
-    pcVar10 = *(char **)*param_3;
-    pcVar9 = pcVar10;
-    do {
-      cVar1 = *pcVar9;
-      cVar2 = *pcVar8;
-      if (cVar1 == '\0') break;
-      pcVar9 = pcVar9 + 1;
-      pcVar8 = pcVar8 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 == cVar2) {
-      uVar5 = fn_82695608(param_4,param_2);
-      uVar5 = (uVar5 & 3) << 0x16 | *(unsigned int *)(iVar4 + 0xb00) & 0xff3fffff;
-    }
-    else {
-      pcVar8 = "alwaysEnableArrowKeys";
-      pcVar9 = pcVar10;
-      do {
-        cVar1 = *pcVar9;
-        cVar2 = *pcVar8;
-        if (cVar1 == '\0') break;
-        pcVar9 = pcVar9 + 1;
-        pcVar8 = pcVar8 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        uVar5 = fn_82695608(param_4,param_2);
-        uVar5 = (uVar5 & 3) << 0x18 | *(unsigned int *)(iVar4 + 0xb00) & 0xfcffffff;
-      }
-      else {
-        pcVar8 = "alwaysEnableKeyboardPress";
-        pcVar9 = pcVar10;
-        do {
-          cVar1 = *pcVar9;
-          cVar2 = *pcVar8;
-          if (cVar1 == '\0') break;
-          pcVar9 = pcVar9 + 1;
-          pcVar8 = pcVar8 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          uVar5 = fn_82695608(param_4,param_2);
-          uVar5 = (uVar5 & 3) << 0x1a | *(unsigned int *)(iVar4 + 0xb00) & 0xf3ffffff;
-        }
-        else {
-          pcVar8 = "disableFocusRolloverEvent";
-          pcVar9 = pcVar10;
-          do {
-            cVar1 = *pcVar9;
-            cVar2 = *pcVar8;
-            if (cVar1 == '\0') break;
-            pcVar9 = pcVar9 + 1;
-            pcVar8 = pcVar8 + 1;
-          } while (cVar1 == cVar2);
-          if (cVar1 != cVar2) {
-            pcVar8 = "disableFocusKeys";
-            pcVar9 = pcVar10;
-            do {
-              cVar1 = *pcVar9;
-              cVar2 = *pcVar8;
-              if (cVar1 == '\0') break;
-              pcVar9 = pcVar9 + 1;
-              pcVar8 = pcVar8 + 1;
-            } while (cVar1 == cVar2);
-            if (cVar1 == cVar2) {
-              iVar6 = fn_82695608(param_4,param_2);
-              *(unsigned int *)(iVar4 + 0xb00) = iVar6 << 0x1e | *(unsigned int *)(iVar4 + 0xb00) & 0x3fffffff;
-              return 1;
-            }
-            pcVar9 = "modalClip";
-            do {
-              cVar1 = *pcVar10;
-              cVar2 = *pcVar9;
-              if (cVar1 == '\0') break;
-              pcVar10 = pcVar10 + 1;
-              pcVar9 = pcVar9 + 1;
-            } while (cVar1 == cVar2);
-            if (cVar1 == cVar2) {
-              piVar7 = (int *)fn_82695370(param_4,param_2);
-              if ((piVar7 == (int *)0x0) ||
-                 (iVar6 = (**(int (***)())(*piVar7 + 0x9c))(piVar7), iVar6 != 2)) {
-                piVar7 = (int *)0x0;
-              }
-              fn_826FCCF8(iVar4,piVar7);
-              return 1;
-            }
-            goto LAB_8271e9a8;
-          }
-          uVar5 = fn_82695608(param_4,param_2);
-          uVar5 = (uVar5 & 3) << 0x1c | *(unsigned int *)(iVar4 + 0xb00) & 0xcfffffff;
-        }
-      }
-    }
-    uVar3 = 1;
-    *(unsigned int *)(iVar4 + 0xb00) = uVar5;
-  }
-  else {
-LAB_8271e9a8:
-    uVar3 = fn_826C1BA0(param_1,param_2,param_3,param_4,param_5);
-  }
-  return uVar3;
-}
+    if (env->root->version == 1) {
+        Movie_8271E720 *movie = fn_826A7398(env);
+        const char *text = name->node->data;
 
+        if (strcmp(text, lbl_82010234) == 0) {
+            movie->focus.disableFocusAutoRelease = fn_82695608(value, env);
+            return 1;
+        }
+        if (strcmp(text, lbl_8201021C) == 0) {
+            movie->focus.alwaysEnableArrowKeys = fn_82695608(value, env);
+            return 1;
+        }
+        if (strcmp(text, lbl_82010200) == 0) {
+            movie->focus.alwaysEnableKeyboardPress = fn_82695608(value, env);
+            return 1;
+        }
+        if (strcmp(text, lbl_820101E4) == 0) {
+            movie->focus.disableFocusRolloverEvent = fn_82695608(value, env);
+            return 1;
+        }
+        if (strcmp(text, lbl_820101D0) == 0) {
+            movie->focus.disableFocusKeys = fn_82695608(value, env);
+            return 1;
+        }
+        if (strcmp(text, lbl_820101C4) == 0) {
+            Object_8271E720 *clip = fn_82695370(value, env);
+
+            fn_826FCCF8(movie, clip != 0 && clip->vtable->getType(clip) == 2 ? clip : 0);
+            return 1;
+        }
+    }
+    return fn_826C1BA0(self, env, name, value, flags);
+}

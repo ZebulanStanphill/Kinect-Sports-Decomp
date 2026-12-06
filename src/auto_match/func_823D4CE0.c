@@ -1,80 +1,141 @@
-typedef unsigned char bool;
-extern int fn_8229FDA0();
-extern int fn_8229FF28();
-extern int fn_8236B950();
-extern unsigned int lbl_8218EC10;
-extern unsigned int lbl_821916FC;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Range_823D4CE0 {
+    float min;
+    float max;
+    int level;
+} Range_823D4CE0;
 
+typedef struct Config_823D4CE0 {
+    char pad0[0x14c];
+    float delay;
+    char pad150[0x168 - 0x150];
+    int track;
+    char pad16c[0x178 - 0x16c];
 
-void fn_823D4CE0(int *param_1,int param_2,int param_3)
+    struct {
+        float level;
+        char pad4[0x18 - 4];
+    } levels[4];
 
+    Range_823D4CE0 ranges[3];
+} Config_823D4CE0;
+
+typedef struct Scene_823D4CE0 {
+    char pad0[0xd4];
+
+    struct Music_823D4CE0 {
+        char pad0[0xc];
+        void *player;
+    } *music;
+} Scene_823D4CE0;
+
+typedef struct Game_823D4CE0 {
+    char pad0[0xbc];
+    int fading;
+    int fadeTarget;
+    float fadeFrom;
+    float fadeTo;
+    char padCC[0x4b0 - 0xcc];
+    Scene_823D4CE0 **scene;
+    char pad4b4[0x1330 - 0x4b4];
+    float speedB;
+    float speedA;
+} Game_823D4CE0;
+
+typedef struct Self_823D4CE0 {
+    Game_823D4CE0 *game;
+    char pad4[0xc - 4];
+    Config_823D4CE0 *config;
+    char pad10[0x28 - 0x10];
+    int silent;
+    float defaultVolume;
+    float volume;
+    int active;
+    char pad38[0x3c - 0x38];
+    float levels[4];
+    char pad4c[0x60 - 0x4c];
+    float delay;
+    float volumeCopy;
+    char pad68[0x6c - 0x68];
+    float rate;
+    char pad70[0x94 - 0x70];
+    int song;
+    float time;
+    char pad9c;
+    unsigned char playing;
+    char pad9e[0xa0 - 0x9e];
+    float position;
+    char pada4[0xa8 - 0xa4];
+    int track;
+    int count;
+    int a;
+    int b;
+    char padb8[0xe0 - 0xb8];
+    unsigned char looped;
+    char pade1[0xe8 - 0xe1];
+    float epsilon;
+} Self_823D4CE0;
+
+extern void fn_8229FF28(void *player, int song);
+extern void fn_8229FDA0(void *player, int track);
+extern void fn_8236B950(Game_823D4CE0 *game, int song, float delay, int flags);
+
+static void StartFade(Game_823D4CE0 *game, float value)
 {
-  int iVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int uVar7;
-  bool bVar8;
-  int iVar9;
-  
-  iVar5 = param_1[3];
-  param_1[0x19] = param_1[0xb];
-  param_1[0x2d] = param_3;
-  param_1[0x2c] = param_2;
-  iVar6 = *param_1;
-  iVar1 = *(int *)(iVar5 + 0x14c);
-  *(unsigned char *)((int)param_1 + 0x9d) = 0;
-  param_1[0x18] = iVar1;
-  param_1[0x25] = 0;
-  iVar1 = ltcg_pool_0_0f;
-  param_1[0x28] = ltcg_pool_0_0f;
-  param_1[0x26] = iVar1;
-  param_1[0xd] = 1;
-  iVar9 = lbl_8218EC10;
-  iVar1 = *(int *)(iVar5 + 0x168);
-  param_1[0x2b] = 0;
-  param_1[0x3a] = iVar9;
-  *(unsigned char *)(param_1 + 0x38) = 0;
-  iVar9 = lbl_821916FC;
-  param_1[0x2a] = iVar1;
-  param_1[0xf] = *(int *)(iVar5 + 0x178);
-  param_1[0x10] = *(int *)(iVar5 + 400);
-  param_1[0x11] = *(int *)(iVar5 + 0x1a8);
-  param_1[0x12] = *(int *)(iVar5 + 0x1c0);
-  fVar2 = *(float *)(iVar5 + 0x1d8);
-  fVar3 = *(float *)(iVar5 + 0x1dc);
-  fVar4 = (float)param_1[*(int *)(iVar5 + 0x1e0) + 0xf];
-  *(float *)(iVar6 + 0x1334) =
-       (float)param_1[*(int *)(iVar5 + 0x1ec) + 0xf] *
-       (*(float *)(iVar5 + 0x1e8) - *(float *)(iVar5 + 0x1e4)) + *(float *)(iVar5 + 0x1e4);
-  *(float *)(iVar6 + 0x1330) = fVar4 * (fVar3 - fVar2) + fVar2;
-  iVar1 = param_1[3];
-  fVar2 = *(float *)(iVar1 + 0x1f0);
-  fVar3 = *(float *)(iVar1 + 500);
-  fVar4 = (float)param_1[*(int *)(iVar1 + 0x1f8) + 0xf];
-  param_1[0x1b] = iVar9;
-  param_1[0xc] = (int)(fVar4 * (fVar3 - fVar2) + fVar2);
-  bVar8 = *(int *)(iVar1 + 0x168) == 0;
-  param_1[10] = (unsigned int)bVar8;
-  if (bVar8) {
-    iVar5 = *param_1;
-    iVar1 = param_1[0x18];
-    *(int *)(iVar5 + 0xc4) = iVar1;
-    *(unsigned int *)(iVar5 + 0xc0) = 0xffffffff;
-    *(int *)(iVar5 + 200) = iVar1;
-    *(unsigned int *)(iVar5 + 0xbc) = 1;
-    fn_8236B950((double)*(float *)(param_1[3] + 0x14c),*param_1,param_1[0x25],
-                      0xffffffff82190000,0);
-  }
-  else {
-    uVar7 = *(unsigned int *)(iVar1 + 0x168);
-    iVar1 = *(int *)(**(int **)(*param_1 + 0x4b0) + 0xd4);
-    fn_8229FF28(*(unsigned int *)(iVar1 + 0xc),param_1[0x25]);
-    fn_8229FDA0(*(unsigned int *)(iVar1 + 0xc),uVar7);
-  }
-  return;
+    game->fadeTarget = -1;
+    game->fadeFrom = value;
+    game->fadeTo = value;
+    game->fading = 1;
 }
 
+static float Lerp(Self_823D4CE0 *self, Range_823D4CE0 *range)
+{
+    return self->levels[range->level] * (range->max - range->min) + range->min;
+}
+
+void fn_823D4CE0(Self_823D4CE0 *self, int a, int b)
+{
+    Config_823D4CE0 *config = self->config;
+    Game_823D4CE0 *game;
+    struct Music_823D4CE0 *music;
+    float speedA;
+    float speedB;
+    float volume;
+    int track;
+
+    self->volumeCopy = self->defaultVolume;
+    self->b = b;
+    self->a = a;
+    game = self->game;
+    self->delay = config->delay;
+    self->playing = 0;
+    self->song = 0;
+    self->position = 0.0f;
+    self->time = 0.0f;
+    self->active = 1;
+    self->track = config->track;
+    self->count = 0;
+    self->epsilon = 0.00001f;
+    self->looped = 0;
+    self->levels[0] = config->levels[0].level;
+    self->levels[1] = config->levels[1].level;
+    self->levels[2] = config->levels[2].level;
+    self->levels[3] = config->levels[3].level;
+    speedB = Lerp(self, &config->ranges[0]);
+    speedA = Lerp(self, &config->ranges[1]);
+    game->speedB = speedB;
+    game->speedA = speedA;
+    config = self->config;
+    volume = Lerp(self, &config->ranges[2]);
+    self->rate = 2.0f;
+    self->volume = volume;
+    self->silent = config->track == 0;
+    if (self->silent == 0) {
+        track = config->track;
+        music = (*self->game->scene)->music;
+        fn_8229FF28(music->player, self->song);
+        fn_8229FDA0(music->player, track);
+    } else {
+        StartFade(self->game, self->delay);
+        fn_8236B950(self->game, self->song, self->config->delay, 0);
+    }
+}

@@ -1,69 +1,114 @@
-extern unsigned int __imp__VdGlobalDevice;
-extern unsigned int __imp__VdGlobalXamDevice;
-extern int fn_82643E10();
+typedef struct Allocator_82644040 {
+    char pad0[0x98];
+    unsigned int *buffer;
+    unsigned int size;
+    char padA0[0xa4 - 0xa0];
+    void *context;
+    char padA8[0xac - 0xa8];
+    void *(*allocate)(void *context, int kind, unsigned int *size, unsigned int alignment);
+} Allocator_82644040;
 
+typedef struct Device_82644040 {
+    char pad0[0x30];
+    unsigned int *start;
+    unsigned int *limit;
+    unsigned int *reserve;
+    char pad3c[0x2abd - 0x3c];
+    unsigned char flags;
+    char pad2abe[0x3460 - 0x2abe];
+    unsigned int busy;
+    char pad3464[0x35a0 - 0x3464];
+    Allocator_82644040 *allocator;
+    char pad35a4[0x3b0c - 0x35a4];
+    unsigned int *f3b0c;
+    unsigned int *f3b10;
+    char pad3b14[0x3b18 - 0x3b14];
+    unsigned int *top;
+    char pad3b1c[0x3b20 - 0x3b1c];
+    unsigned int *f3b20;
+    char pad3b24[0x3b28 - 0x3b24];
+    unsigned int used;
+    unsigned int budget;
+} Device_82644040;
 
-unsigned __int64 fn_82644040(int param_1,unsigned __int64 param_2,__int64 param_3)
+typedef struct GlobalDevice_82644040 {
+    char pad0[0x3b50];
+    char lock[0x1c];
+} GlobalDevice_82644040;
 
+extern int KeGetCurrentProcessType(void);
+extern GlobalDevice_82644040 **__imp_VdGlobalDevice;
+extern GlobalDevice_82644040 **__imp_VdGlobalXamDevice;
+extern void RtlEnterCriticalSection(void *section);
+extern void RtlLeaveCriticalSection(void *section);
+extern unsigned int *fn_82643E10(Device_82644040 *device, int kind, unsigned int *size,
+                                 unsigned int alignment);
+
+static GlobalDevice_82644040 *GetGlobalDevice(void)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  int aiStack_30;
-  
-  if ((*(unsigned char *)(param_1 + 0x2abd) & 0x20) == 0) {
-    iVar1 = *(int *)(param_1 + 0x35a0);
-    aiStack_30 = (int)((param_2 & 0x3fffffff) << 2);
-    if (iVar1 == 0) {
-      uVar3 = fn_82643E10(param_1,1,&aiStack_30,param_3);
+    if (KeGetCurrentProcessType() == 2) {
+        return *__imp_VdGlobalXamDevice;
     }
-    else if (*(int *)(iVar1 + 0x98) == 0) {
-      iVar4 = KeGetCurrentProcessType();
-      puVar2 = __imp__VdGlobalDevice;
-      if (iVar4 == 2) {
-        puVar2 = __imp__VdGlobalXamDevice;
-      }
-      uVar6 = *puVar2;
-      RtlEnterCriticalSection((unsigned __int64)uVar6 + 0x3b50);
-      uVar3 = (**(int (***)())(iVar1 + 0xac))(*(unsigned int *)(iVar1 + 0xa4),1,&aiStack_30,param_3);
-      RtlLeaveCriticalSection((unsigned __int64)uVar6 + 0x3b50);
-    }
-    else {
-      uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x3b18);
-      if (uVar5 == 0) {
-        uVar5 = ((unsigned __int64)*(unsigned int *)(iVar1 + 0x9c) & 0xfffffffc) +
-                (unsigned __int64)*(unsigned int *)(iVar1 + 0x98);
-      }
-      uVar3 = uVar5 + (param_2 & 0x3fffffff) * -4 & ~(param_3 - 1U);
-      if ((uVar3 & 0xffffffff) < (unsigned __int64)(*(int *)(param_1 + 0x30) + 0xa4)) {
-        uVar3 = 0;
-      }
-      else {
-        *(int *)(param_1 + 0x3b18) = (int)uVar3;
-        iVar1 = (int)uVar5 - (int)uVar3 >> 2;
-        *(int *)(param_1 + 0x34) = *(int *)(param_1 + 0x34) + iVar1 * -4;
-        *(int *)(param_1 + 0x38) = *(int *)(param_1 + 0x38) + iVar1 * -4;
-      }
-    }
-    uVar6 = *(int *)(param_1 + 0x3b28) + aiStack_30;
-    *(unsigned int *)(param_1 + 0x3b28) = uVar6;
-    if ((*(unsigned int *)(param_1 + 0x3b2c) < uVar6) && (*(int *)(param_1 + 0x3460) == 0)) {
-      *(int *)(param_1 + 0x34) = *(int *)(param_1 + 0x30) + 0xa0;
-      *(int *)(param_1 + 0x38) = *(int *)(param_1 + 0x30);
-      if (*(int *)(param_1 + 0x3b20) != *(int *)(param_1 + 0x3b0c)) {
-        *(unsigned int *)(param_1 + 0x3b18) = *(unsigned int *)(param_1 + 0x3b10);
-      }
-    }
-    if ((uVar3 & 0xffffffff) == 0) {
-      *(unsigned char *)(param_1 + 0x2abd) = *(unsigned char *)(param_1 + 0x2abd) | 0x20;
-    }
-  }
-  else {
-    uVar3 = 0;
-  }
-  return uVar3;
+    return *__imp_VdGlobalDevice;
 }
 
+static unsigned int *LockedAllocate(Allocator_82644040 *allocator, unsigned int *size, unsigned int alignment)
+{
+    void *lock = GetGlobalDevice()->lock;
+    unsigned int *result;
+
+    RtlEnterCriticalSection(lock);
+    result = allocator->allocate(allocator->context, 1, size, alignment);
+    RtlLeaveCriticalSection(lock);
+    return result;
+}
+
+unsigned int *fn_82644040(Device_82644040 *device, unsigned int count, unsigned int alignment)
+{
+    Allocator_82644040 *allocator;
+    unsigned int size;
+    unsigned int *result;
+    unsigned int *top;
+    unsigned int *block;
+    int moved;
+    unsigned int dwords;
+
+    if (device->flags & 0x20) {
+        return 0;
+    }
+    allocator = device->allocator;
+    size = count * 4;
+    if (allocator == 0) {
+        result = fn_82643E10(device, 1, &size, alignment);
+    } else if (device->allocator->buffer != 0) {
+        dwords = size / 4;
+        top = device->top;
+        if (top == 0) {
+            top = (unsigned int *)((allocator->size & ~3) + (char *)allocator->buffer);
+        }
+        block = (unsigned int *)((unsigned int)(top - dwords) & ~(alignment - 1));
+        if (block < device->start + 0x29) {
+            result = 0;
+        } else {
+            device->top = block;
+            result = block;
+            moved = top - block;
+            device->limit -= moved;
+            device->reserve -= moved;
+        }
+    } else {
+        result = LockedAllocate(allocator, &size, alignment);
+    }
+    device->used += size;
+    if (device->used > device->budget && device->busy == 0) {
+        device->limit = device->start + 0x28;
+        device->reserve = device->start;
+        if (device->f3b20 != device->f3b0c) {
+            device->top = device->f3b10;
+        }
+    }
+    if (result == 0) {
+        device->flags |= 0x20;
+    }
+    return result;
+}

@@ -1,86 +1,108 @@
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_b0;
-extern int fn_8265C9E0();
-extern int fn_8305D680();
-extern int fn_8305DB40();
-extern int fn_8305E0F8();
-extern int fn_8305EC98();
-extern int fn_830604F0();
-extern int fn_83061070();
-extern int fn_83061508();
-extern int fn_83061F30();
-extern int fn_83065890();
-extern int fn_83065E50();
-extern int fn_830677A0();
-extern int fn_830678C8();
-extern int fn_830679A8();
-extern unsigned int iStack_a0;
-extern unsigned int lbl_8207F25C;
-extern unsigned int lbl_8217E890;
-extern unsigned int lbl_821AAD20;
+typedef struct LeafInfo_83063408 {
+    unsigned char solid;
+    float volume;
+} LeafInfo_83063408;
 
+typedef struct PolygonNode_83063408 {
+    char pad0[4];
+    struct PolygonNode_83063408 *next;
+    char pad8[8];
+    char polygon[1];
+} PolygonNode_83063408;
 
-void fn_83063408(int param_1,unsigned __int64 param_2)
+typedef struct Leaf_83063408 {
+    char pad0[0x58];
+    PolygonNode_83063408 *polygons;
+    char pad5C[0x70 - 0x5C];
+    LeafInfo_83063408 *info;
+} Leaf_83063408;
 
+typedef struct LeafIterator_83063408 LeafIterator_83063408;
+
+typedef struct LeafIteratorVtbl_83063408 {
+    void *reserved;
+    Leaf_83063408 *(*next)(LeafIterator_83063408 *it, Leaf_83063408 *leaf);
+} LeafIteratorVtbl_83063408;
+
+struct LeafIterator_83063408 {
+    const LeafIteratorVtbl_83063408 *vtbl;
+    int reserved;
+    Leaf_83063408 *leaf;
+};
+
+typedef struct PolygonSet_83063408 {
+    int data[12];
+} PolygonSet_83063408;
+
+typedef struct BspBuilder_83063408 {
+    char pad0[0x2C];
+    void *tree;
+    float minVolume;
+    char pad34[0xDC - 0x34];
+    int leafCount;
+} BspBuilder_83063408;
+
+extern const LeafIteratorVtbl_83063408 lbl_8217E890;
+extern void fn_830677A0(void *log, int total, const char *message);
+extern void fn_830679A8(void *log);
+extern void fn_830678C8(void *log);
+extern void fn_83065890(LeafIterator_83063408 *it, void *tree);
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_83061508(PolygonSet_83063408 *set);
+extern void fn_83061F30(PolygonSet_83063408 *set);
+extern int fn_8305D680(void *polygon);
+extern void *fn_83065E50(void);
+extern void fn_8305E0F8(void *polygon, void *owner);
+extern void fn_8305EC98(void *polygon, void *source);
+extern int fn_830604F0(void *owner);
+extern float fn_83061070(PolygonSet_83063408 *set, int *count);
+extern float fn_8305DB40(int count);
+
+void fn_83063408(BspBuilder_83063408 *builder, void *log)
 {
-  int iVar1;
-  unsigned char *puVar3;
-  int iVar4;
-  unsigned __int64 uVar2;
-  int iVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  unsigned int auStack_b0 [2];
-  unsigned char **appuStack_a8 [2];
-  int iStack_a0;
-  unsigned char auStack_90 [144];
-  
-  if ((param_2 & 0xffffffff) != 0) {
-    fn_830677A0(param_2,*(unsigned int *)(param_1 + 0xdc),0xffffffff8217e85c);
-  }
-  iStack_a0 = 0;
-  appuStack_a8[0] = &lbl_8217E890;
-  fn_83065890(appuStack_a8,*(unsigned int *)(param_1 + 0x2c));
-  if (iStack_a0 != 0) {
-    dVar9 = (double)lbl_8207F25C;
-    dVar8 = (double)lbl_821AAD20;
-    do {
-      iVar1 = iStack_a0;
-      puVar3 = (unsigned char *)fn_8265C9E0(8);
-      *(unsigned char **)(iVar1 + 0x70) = puVar3;
-      *puVar3 = 1;
-      *(float *)(*(int *)(iVar1 + 0x70) + 4) = (float)dVar8;
-      fn_83061508(auStack_90);
-      for (iVar5 = *(int *)(iVar1 + 0x58); iVar5 != 0; iVar5 = *(int *)(iVar5 + 4)) {
-        iVar4 = fn_8305D680(iVar5 + 0x10);
-        if (2 < iVar4) {
-          uVar2 = fn_83065E50();
-          fn_8305E0F8(uVar2,auStack_90);
-          fn_8305EC98(uVar2,iVar5 + 0x10);
-        }
-      }
-      iVar5 = fn_830604F0(auStack_90);
-      if (3 < iVar5) {
-        auStack_b0[0] = 0;
-        dVar6 = (double)fn_83061070(auStack_90,auStack_b0);
-        if ((double)(float)((double)*(float *)(param_1 + 0x30) * dVar9) < dVar6) {
-          **(unsigned char **)(iVar1 + 0x70) = 0;
-        }
-        dVar7 = (double)fn_8305DB40(auStack_b0[0]);
-        *(float *)(*(int *)(iVar1 + 0x70) + 4) = (float)(dVar7 * dVar6);
-      }
-      if ((param_2 & 0xffffffff) != 0) {
-        fn_830679A8(param_2);
-      }
-      iStack_a0 = (*(int (**)())appuStack_a8[0][1])(appuStack_a8,iStack_a0);
-      fn_83061F30(auStack_90);
-    } while (iStack_a0 != 0);
-  }
-  if ((param_2 & 0xffffffff) != 0) {
-    fn_830678C8(param_2);
-  }
-  return;
-}
+    LeafIterator_83063408 it;
 
+    if (log != 0) {
+        fn_830677A0(log, builder->leafCount, "Generating leaf data");
+    }
+    it.vtbl = &lbl_8217E890;
+    it.leaf = 0;
+    fn_83065890(&it, builder->tree);
+    while (it.leaf != 0) {
+        Leaf_83063408 *leaf = it.leaf;
+        PolygonSet_83063408 set;
+        LeafInfo_83063408 *info;
+        PolygonNode_83063408 *node;
+
+        info = (LeafInfo_83063408 *)fn_8265C9E0(sizeof(LeafInfo_83063408));
+        leaf->info = info;
+        info->solid = 1;
+        leaf->info->volume = 0.0f;
+        fn_83061508(&set);
+        for (node = leaf->polygons; node != 0; node = node->next) {
+            if (fn_8305D680(node->polygon) >= 3) {
+                void *polygon = fn_83065E50();
+
+                fn_8305E0F8(polygon, &set);
+                fn_8305EC98(polygon, node->polygon);
+            }
+        }
+        if (fn_830604F0(&set) >= 4) {
+            int count = 0;
+            float volume = fn_83061070(&set, &count);
+
+            if (volume > builder->minVolume * 50.0f) {
+                leaf->info->solid = 0;
+            }
+            leaf->info->volume = fn_8305DB40(count) * volume;
+        }
+        if (log != 0) {
+            fn_830679A8(log);
+        }
+        it.leaf = it.vtbl->next(&it, it.leaf);
+        fn_83061F30(&set);
+    }
+    if (log != 0) {
+        fn_830678C8(log);
+    }
+}

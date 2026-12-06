@@ -1,28 +1,33 @@
-extern int fn_82CE4040();
-extern int fn_82CE4118();
+typedef struct Item_82D587C0 Item_82D587C0;
 
+typedef struct Table_82D587C0 {
+    int pad0[3];
+    Item_82D587C0 *cells[8][8]; /* 0x0c */
+} Table_82D587C0;
 
-void fn_82D587C0(int param_1,unsigned __int64 param_2,int param_3)
+extern void fn_82CE4040(Item_82D587C0 *item);
+extern void fn_82CE4118(Item_82D587C0 *item);
 
+static __forceinline void Assign(Item_82D587C0 **slot, Item_82D587C0 *item)
 {
-  unsigned int *puVar1;
-  __int64 lVar2;
-  unsigned int *puVar3;
-  
-  puVar1 = (unsigned int *)(param_3 * 0x20 + param_1 + 8);
-  puVar3 = (unsigned int *)((param_3 + -5) * 4 + param_1);
-  lVar2 = 8;
-  do {
-    fn_82CE4040(param_2);
-    fn_82CE4118(puVar3[8]);
-    puVar3 = puVar3 + 8;
-    *puVar3 = (int)param_2;
-    fn_82CE4040(param_2);
-    fn_82CE4118(puVar1[1]);
-    lVar2 = lVar2 + -1;
-    puVar1 = puVar1 + 1;
-    *puVar1 = (int)param_2;
-  } while (lVar2 != 0);
-  return;
+    fn_82CE4040(item);
+    fn_82CE4118(*slot);
+    *slot = item;
 }
 
+void fn_82D587C0(Table_82D587C0 *table, Item_82D587C0 *item, int n)
+{
+    int i;
+    Item_82D587C0 **row;
+    Item_82D587C0 **col;
+
+    row = &table->cells[n][0];
+    col = &table->cells[0][n];
+
+    for (i = 0; i < 8; i++) {
+        Assign(col, item);
+        col += 8;
+        Assign(row, item);
+        row++;
+    }
+}

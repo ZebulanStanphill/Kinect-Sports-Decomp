@@ -1,96 +1,102 @@
-extern unsigned int *auStack_60;
-extern int fn_82810328();
-extern int fn_82810558();
-extern int fn_8305D5F0();
-extern int fn_8305D7C8();
-extern int fn_8305E0F8();
-extern int fn_8305EC98();
-extern int fn_83061548();
-extern int fn_83063228();
-extern int fn_830639B0();
-extern int fn_83065E60();
-extern int fn_830677A0();
-extern int fn_830678C8();
-extern int fn_830679A8();
-extern unsigned int iStack_88;
-extern unsigned int iStack_8c;
-extern unsigned int lbl_82002C2C;
-extern unsigned int lbl_820288B0;
-extern unsigned int lbl_8217E898;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
+typedef struct Vec3_83063B50 {
+    float x;
+    float y;
+    float z;
+} Vec3_83063B50;
 
+typedef struct BspNode_83063B50 {
+    char pad0[0x30];
+    struct BspNode_83063B50 *front;
+    struct BspNode_83063B50 *back;
+} BspNode_83063B50;
 
-void fn_83063B50(int param_1,unsigned int *param_2,unsigned int *param_3,unsigned __int64 param_4)
+typedef struct PolygonNode_83063B50 {
+    char pad0[0x10];
+    char polygon[1];
+} PolygonNode_83063B50;
 
+typedef struct NodeIterator_83063B50 NodeIterator_83063B50;
+
+typedef struct NodeIteratorVt_83063B50 {
+    void *dtor;
+    BspNode_83063B50 *(*next)(NodeIterator_83063B50 *self, BspNode_83063B50 *node);
+} NodeIteratorVt_83063B50;
+
+struct NodeIterator_83063B50 {
+    const NodeIteratorVt_83063B50 *vt;
+    BspNode_83063B50 *root;
+    BspNode_83063B50 *current;
+};
+
+typedef struct Splitter_83063B50 {
+    char pad0[0x2C];
+    BspNode_83063B50 *tree;
+    char pad30[0x64 - 0x30];
+    char vertices[0xD8 - 0x64];
+    int nodeCount;
+    int solidCount;
+} Splitter_83063B50;
+
+extern const NodeIteratorVt_83063B50 lbl_8217E898;
+
+extern void fn_82810328(float *a, float *b, float *out);
+extern void fn_82810558(const float *a, const float *b, float t, float *out);
+extern void fn_83061548(void *vertices, int capacity);
+extern void fn_830677A0(void *log, int total, const char *message);
+extern void fn_830679A8(void *log);
+extern void fn_830678C8(void *log);
+extern PolygonNode_83063B50 *fn_83065E60(void);
+extern void fn_8305E0F8(void *polygon, void *vertices);
+extern void fn_8305EC98(void *polygon, void *source);
+extern void fn_8305D5F0(void *polygon);
+extern void *fn_8305D7C8(void *polygon);
+extern void fn_830639B0(Splitter_83063B50 *self, BspNode_83063B50 *root, void *vertices, Vec3_83063B50 *lo,
+                        Vec3_83063B50 *hi);
+extern void fn_83063228(Splitter_83063B50 *self, BspNode_83063B50 *node, PolygonNode_83063B50 *polygon);
+
+void fn_83063B50(Splitter_83063B50 *self, const Vec3_83063B50 *boundsMin, const Vec3_83063B50 *boundsMax,
+                 void *log)
 {
-  int iVar1;
-  __int64 lVar2;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  __int64 lVar6;
-  __int64 lVar7;
-  unsigned char **ppuStack_90;
-  int iStack_8c;
-  int iStack_88;
-  struct { unsigned int first; unsigned int second; } stack_pair_80;
+    Vec3_83063B50 lo = *boundsMin;
+    Vec3_83063B50 hi = *boundsMax;
+    Vec3_83063B50 extent;
+    NodeIterator_83063B50 it;
 
-  unsigned int uStack_78;
-  struct { unsigned int first; unsigned int second; } stack_pair_70;
+    fn_82810328(&hi.x, &lo.x, &extent.x);
+    fn_82810558(&extent.x, &lo.x, -0.2f, &lo.x);
+    fn_82810558(&extent.x, &hi.x, 0.2f, &hi.x);
+    fn_83061548(self->vertices, 0);
+    if (log != 0) {
+        fn_830677A0(log, self->nodeCount - self->solidCount, "Generating leaf polygons");
+    }
+    it.vt = &lbl_8217E898;
+    it.current = self->tree;
+    it.root = it.current;
+    while (it.current != 0) {
+        BspNode_83063B50 *node = it.current;
+        PolygonNode_83063B50 *polygon = fn_83065E60();
 
-  unsigned int uStack_68;
-  unsigned char auStack_60 [32];
+        fn_8305E0F8(polygon->polygon, self->vertices);
+        fn_830639B0(self, node, polygon->polygon, &lo, &hi);
+        if (node->back == 0) {
+            fn_83063228(self, node->front, polygon);
+        } else if (node->front == 0) {
+            fn_83063228(self, node->back, polygon);
+        } else {
+            PolygonNode_83063B50 *copy = fn_83065E60();
 
-  stack_pair_70.first = *param_2;
-  stack_pair_70.second = param_2[1];
-  stack_pair_80.first = *param_3;
-  stack_pair_80.second = param_3[1];
-  uStack_68 = param_2[2];
-  uStack_78 = param_3[2];
-  fn_82810328(&stack_pair_80.first,&stack_pair_70.first,auStack_60);
-  fn_82810558((double)lbl_820288B0,auStack_60,&stack_pair_70.first);
-  fn_82810558((double)lbl_82002C2C,auStack_60,&stack_pair_80.first);
-  fn_83061548(param_1 + 100,0);
-  if ((param_4 & 0xffffffff) != 0) {
-    fn_830677A0(param_4,(unsigned __int64)*(unsigned int *)(param_1 + 0xd8) -
-                              (unsigned __int64)*(unsigned int *)(param_1 + 0xdc),0xffffffff8217e840);
-  }
-  iStack_8c = *(int *)(param_1 + 0x2c);
-  ppuStack_90 = &lbl_8217E898;
-  iStack_88 = iStack_8c;
-  while (iVar1 = iStack_88, iStack_88 != 0) {
-    lVar2 = fn_83065E60();
-    lVar7 = lVar2 + 0x10;
-    fn_8305E0F8(lVar7,param_1 + 100);
-    fn_830639B0(param_1,iVar1,lVar7,&stack_pair_70.first,&stack_pair_80.first);
-    iVar5 = *(int *)(iVar1 + 0x34);
-    if (iVar5 == 0) {
-      iVar5 = *(int *)(iVar1 + 0x30);
+            fn_8305D5F0(copy->polygon);
+            fn_8305E0F8(copy->polygon, fn_8305D7C8(polygon->polygon));
+            fn_8305EC98(copy->polygon, polygon->polygon);
+            fn_83063228(self, node->front, polygon);
+            fn_83063228(self, node->back, copy);
+        }
+        it.current = it.vt->next(&it, it.current);
+        if (log != 0) {
+            fn_830679A8(log);
+        }
     }
-    else if (*(int *)(iVar1 + 0x30) != 0) {
-      lVar3 = fn_83065E60();
-      lVar6 = lVar3 + 0x10;
-      fn_8305D5F0(lVar6);
-      uVar4 = fn_8305D7C8(lVar7);
-      fn_8305E0F8(lVar6,uVar4);
-      fn_8305EC98(lVar6,lVar7);
-      fn_83063228(param_1,*(unsigned int *)(iVar1 + 0x30),lVar2);
-      iVar5 = *(int *)(iVar1 + 0x34);
-      lVar2 = lVar3;
+    if (log != 0) {
+        fn_830678C8(log);
     }
-    fn_83063228(param_1,iVar5,lVar2);
-    iStack_88 = (*(int (**)())ppuStack_90[1])(&ppuStack_90,iStack_88);
-    if ((param_4 & 0xffffffff) != 0) {
-      fn_830679A8(param_4);
-    }
-  }
-  if ((param_4 & 0xffffffff) != 0) {
-    fn_830678C8(param_4);
-  }
-  return;
 }

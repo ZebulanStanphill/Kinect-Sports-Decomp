@@ -1,92 +1,113 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_f30;
-extern int fn_8225C590();
-extern int fn_8225DB68();
-extern int fn_8225F160();
-extern int fn_82292AE8();
-extern int fn_82A1BFB0();
-extern int fn_82CE3C88();
-extern unsigned int iStack_f5c;
-extern unsigned int iStack_f60;
-extern unsigned int lbl_82005748;
-extern unsigned int lbl_821985F4;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_832760A8;
-extern unsigned int lbl_832760A9;
-extern unsigned int uStack_f58;
+typedef struct Callback_8224DEC8 {
+    void **vtable;
+    int *target;
+    char pad8[0x10 - 8];
+    struct Callback_8224DEC8 *impl;
+} Callback_8224DEC8;
 
+typedef struct Friend_8224DEC8 {
+    unsigned __int64 xuid;
+    char pad8[0x24 - 8];
+    unsigned int state;
+    char pad28[0x78 - 0x28];
+} Friend_8224DEC8;
 
-bool fn_8224DEC8(int *param_1,int *param_2)
+typedef struct FriendList_8224DEC8 {
+    unsigned int count;
+    Friend_8224DEC8 friends[32];
+} FriendList_8224DEC8;
 
+typedef struct Player_8224DEC8 Player_8224DEC8;
+
+typedef struct PlayerVtbl_8224DEC8 {
+    void *pad0[0x44 / 4];
+    int (*GetUser)(Player_8224DEC8 *self);
+    unsigned __int64 (*GetXuid)(Player_8224DEC8 *self);
+} PlayerVtbl_8224DEC8;
+
+struct Player_8224DEC8 {
+    PlayerVtbl_8224DEC8 *vtable;
+};
+
+typedef struct Settings_8224DEC8 {
+    char pad0[0x38];
+    int count;
+    int limit;
+    int value;
+} Settings_8224DEC8;
+
+typedef struct Status_8224DEC8 {
+    char pad0[0x5c];
+    float level;
+} Status_8224DEC8;
+
+extern void *lbl_821985F4[];
+extern unsigned char lbl_832760A8;
+extern unsigned char lbl_832760A9;
+extern Settings_8224DEC8 *fn_8225F160(void);
+extern void *fn_8225C590(void);
+extern void fn_8225DB68(void *manager, Callback_8224DEC8 *callback);
+extern Status_8224DEC8 *fn_82292AE8(void);
+extern void fn_82A1BFB0(int user, unsigned __int64 *xuids, int count, int *result, void *overlapped);
+extern void fn_82CE3C88(FriendList_8224DEC8 *list);
+
+static int Blocked(void)
 {
-  int iVar3;
-  unsigned __int64 uVar1;
-  int iVar4;
-  __int64 lVar2;
-  bool bVar5;
-  __int64 lVar6;
-  unsigned int uVar7;
-  __int64 *plVar8;
-  struct { int first; int second; } stack_pair_f60;
+    Status_8224DEC8 *status = fn_82292AE8();
 
-  unsigned __int64 uStack_f58;
-  unsigned char **ppuStack_f50;
-  int *piStack_f4c;
-  unsigned char ***pppuStack_f40;
-  unsigned int auStack_f30 [2];
-  __int64 alStack_f28 [481];
-  
-  iVar3 = fn_8225F160();
-  stack_pair_f60.first = *(int *)(iVar3 + 0x38);
-  piStack_f4c = &stack_pair_f60.first;
-  pppuStack_f40 = &ppuStack_f50;
-  ppuStack_f50 = &lbl_821985F4;
-  uVar1 = fn_8225C590();
-  fn_8225DB68(uVar1,&ppuStack_f50);
-  iVar3 = stack_pair_f60.first;
-  iVar4 = fn_8225F160();
-  if (*(int *)(iVar4 + 0x3c) <= iVar3) {
-    iVar3 = *(int *)(iVar4 + 0x3c);
-  }
-  if (iVar3 == 0) {
-LAB_8224df30:
-    iVar3 = fn_82292AE8();
-    if (*(float *)(iVar3 + 0x5c) == ltcg_pool_0_0f) {
-      *(float *)(iVar3 + 0x5c) = lbl_82005748;
+    if (status->level == 0.0f) {
+        status->level = 100.0f;
     }
-    bVar5 = false;
-  }
-  else {
-    if (iVar3 == 1) {
-      uStack_f58 = (**(int (***)())(*param_2 + 0x48))(param_2);
-      stack_pair_f60.second = 0;
-      uVar1 = (**(int (***)())(*param_1 + 0x44))(param_1);
-      fn_82A1BFB0(uVar1,&uStack_f58,1,&stack_pair_f60.second,0);
-      if (stack_pair_f60.second == 0) goto LAB_8224df30;
-    }
-    fn_82CE3C88(auStack_f30);
-    uVar7 = 0;
-    if (auStack_f30[0] != 0) {
-      plVar8 = alStack_f28;
-      do {
-        lVar6 = *plVar8;
-        lVar2 = (**(int (***)())(*param_1 + 0x48))(param_1);
-        if ((lVar6 == lVar2) && ((*(unsigned int *)((int)plVar8 + 0x24) & 2) != 0)) goto LAB_8224df30;
-        uVar7 = uVar7 + 1;
-        plVar8 = plVar8 + 0xf;
-      } while (uVar7 < auStack_f30[0]);
-    }
-    iVar3 = fn_82292AE8();
-    if (*(float *)(iVar3 + 0x5c) == lbl_82005748) {
-      *(float *)(iVar3 + 0x5c) = ltcg_pool_0_0f;
-    }
-    if ((lbl_832760A8 != '\0') || (bVar5 = false, lbl_832760A9 != '\0')) {
-      bVar5 = true;
-    }
-    bVar5 = !bVar5;
-  }
-  return bVar5;
+    return 0;
 }
 
+int fn_8224DEC8(Player_8224DEC8 *self, Player_8224DEC8 *other)
+{
+    int count;
+    int limit;
+    int value;
+    int allowed;
+    unsigned __int64 xuid;
+    unsigned int i;
+    Callback_8224DEC8 callback;
+    FriendList_8224DEC8 list;
+    Settings_8224DEC8 *settings;
+    Status_8224DEC8 *status;
+    unsigned char busy;
+
+    value = fn_8225F160()->count;
+    callback.vtable = lbl_821985F4;
+    callback.target = &count;
+    callback.impl = &callback;
+    count = value;
+    fn_8225DB68(fn_8225C590(), &callback);
+    limit = count;
+    settings = fn_8225F160();
+    if (!(limit < settings->limit)) {
+        limit = settings->limit;
+    }
+    if (limit == 0) {
+        return Blocked();
+    }
+    if (limit == 1) {
+        xuid = other->vtable->GetXuid(other);
+        allowed = 0;
+        fn_82A1BFB0(self->vtable->GetUser(self), &xuid, 1, &allowed, 0);
+        if (allowed == 0) {
+            return Blocked();
+        }
+    }
+    fn_82CE3C88(&list);
+    for (i = 0; i < list.count; i++) {
+        Friend_8224DEC8 *entry = &list.friends[i];
+        if (entry->xuid == self->vtable->GetXuid(self) && (entry->state & 2)) {
+            return Blocked();
+        }
+    }
+    status = fn_82292AE8();
+    if (status->level == 100.0f) {
+        status->level = 0.0f;
+    }
+    busy = lbl_832760A8 != 0 || lbl_832760A9 != 0;
+    return !busy;
+}
