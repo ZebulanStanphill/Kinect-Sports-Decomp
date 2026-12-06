@@ -1,112 +1,106 @@
-extern unsigned int lbl_8201467C;
+typedef struct MixParams_82A61BB0 {
+    const short *source;       /* 0x0 */
+    float *destination;        /* 0x4 */
+    const float *volumes;      /* 0x8 */
+    const float *volumeDeltas; /* 0xC */
+    int reserved10;            /* 0x10 */
+    unsigned int frameCount;   /* 0x14 */
+    int reserved18;            /* 0x18 */
+    int reserved1C;            /* 0x1C */
+    int accumulate;            /* 0x20 */
+} MixParams_82A61BB0;
 
+void __dcbt(int offset, const void *base);
 
-void fn_82A61BB0(unsigned int *param_1)
+extern const float lbl_8201467C; /* sample scale */
 
+void fn_82A61BB0(MixParams_82A61BB0 *params)
 {
-  float *pfVar1;
-  unsigned int uVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float fVar13;
-  float fVar14;
-  float fVar15;
-  unsigned __int64 uVar16;
-  unsigned __int64 uVar17;
-  unsigned __int64 uVar18;
-  float *pfVar19;
-  
-  pfVar19 = (float *)param_1[2];
-  pfVar1 = (float *)param_1[3];
-  uVar17 = (unsigned __int64)*param_1;
-  uVar18 = (unsigned __int64)param_1[1];
-  uVar16 = (unsigned __int64)param_1[5];
-  uVar2 = param_1[8];
-  fVar3 = *pfVar19 * lbl_8201467C;
-  fVar4 = pfVar19[1] * lbl_8201467C;
-  fVar5 = pfVar19[2] * lbl_8201467C;
-  fVar6 = pfVar19[3] * lbl_8201467C;
-  fVar7 = pfVar19[4] * lbl_8201467C;
-  fVar8 = pfVar19[5] * lbl_8201467C;
-  if (pfVar1 != (float *)0x0) {
-    fVar9 = *pfVar1 * lbl_8201467C;
-    fVar10 = pfVar1[1] * lbl_8201467C;
-    fVar11 = pfVar1[2] * lbl_8201467C;
-    fVar12 = pfVar1[3] * lbl_8201467C;
-    fVar13 = pfVar1[4] * lbl_8201467C;
-    fVar14 = pfVar1[5] * lbl_8201467C;
-    if (uVar16 != 0) {
-      do {
-        fVar15 = (float)(__int64)*(short *)uVar17;
-        dataCacheBlockTouch(uVar17 + 0x1a);
-        dataCacheBlockTouch(uVar18 + 0xd8);
-        pfVar19 = (float *)uVar18;
-        if (uVar2 == 0) {
-          *pfVar19 = fVar15 * fVar3;
-          pfVar19[1] = fVar15 * fVar4;
-          pfVar19[2] = fVar15 * fVar5;
-          pfVar19[3] = fVar15 * fVar6;
-          pfVar19[4] = fVar15 * fVar7;
-          pfVar19[5] = fVar15 * fVar8;
-        }
-        else {
-          *pfVar19 = fVar15 * fVar3 + *pfVar19;
-          pfVar19[1] = fVar15 * fVar4 + pfVar19[1];
-          pfVar19[2] = fVar15 * fVar5 + pfVar19[2];
-          pfVar19[3] = fVar15 * fVar6 + pfVar19[3];
-          pfVar19[4] = fVar15 * fVar7 + pfVar19[4];
-          pfVar19[5] = fVar15 * fVar8 + pfVar19[5];
-        }
-        uVar18 = uVar18 + 0x18;
-        fVar3 = fVar9 + fVar3;
-        fVar4 = fVar10 + fVar4;
-        fVar5 = fVar11 + fVar5;
-        fVar6 = fVar12 + fVar6;
-        fVar7 = fVar13 + fVar7;
-        fVar8 = fVar14 + fVar8;
-        uVar16 = uVar16 - 1;
-        uVar17 = uVar17 + 2;
-      } while (uVar16 != 0);
-      return;
-    }
-    return;
-  }
-  if (uVar16 != 0) {
-    do {
-      fVar9 = (float)(__int64)*(short *)uVar17;
-      dataCacheBlockTouch(uVar17 + 0x1a);
-      dataCacheBlockTouch(uVar18 + 0xd8);
-      pfVar19 = (float *)uVar18;
-      if (uVar2 == 0) {
-        *pfVar19 = fVar9 * fVar3;
-        pfVar19[1] = fVar9 * fVar4;
-        pfVar19[2] = fVar9 * fVar5;
-        pfVar19[3] = fVar9 * fVar6;
-        pfVar19[4] = fVar9 * fVar7;
-        pfVar19[5] = fVar9 * fVar8;
-      }
-      else {
-        *pfVar19 = fVar9 * fVar3 + *pfVar19;
-        pfVar19[1] = fVar9 * fVar4 + pfVar19[1];
-        pfVar19[2] = fVar9 * fVar5 + pfVar19[2];
-        pfVar19[3] = fVar9 * fVar6 + pfVar19[3];
-        pfVar19[4] = fVar9 * fVar7 + pfVar19[4];
-        pfVar19[5] = fVar9 * fVar8 + pfVar19[5];
-      }
-      uVar18 = uVar18 + 0x18;
-      uVar16 = uVar16 - 1;
-      uVar17 = uVar17 + 2;
-    } while (uVar16 != 0);
-    return;
-  }
-  return;
-}
+    const short *source = params->source;
+    float *destination = params->destination;
+    const float *volumes = params->volumes;
+    const float *deltas = params->volumeDeltas;
+    unsigned int frames = params->frameCount;
+    int accumulate = params->accumulate;
+    float v0 = volumes[0] * lbl_8201467C;
+    float v1 = volumes[1] * lbl_8201467C;
+    float v2 = volumes[2] * lbl_8201467C;
+    float v3 = volumes[3] * lbl_8201467C;
+    float v4 = volumes[4] * lbl_8201467C;
+    float v5 = volumes[5] * lbl_8201467C;
+    float d0;
+    float d1;
+    float d2;
+    float d3;
+    float d4;
+    float d5;
+    float sample;
 
+    if (deltas == 0) {
+        for (; frames != 0; frames--) {
+            sample = *source++;
+            __dcbt(0, source + 12);
+            __dcbt(0, destination + 54);
+            if (accumulate != 0) {
+                *destination = sample * v0 + *destination;
+                destination++;
+                *destination = sample * v1 + *destination;
+                destination++;
+                *destination = sample * v2 + *destination;
+                destination++;
+                *destination = sample * v3 + *destination;
+                destination++;
+                *destination = sample * v4 + *destination;
+                destination++;
+                *destination = sample * v5 + *destination;
+                destination++;
+            } else {
+                *destination++ = sample * v0;
+                *destination++ = sample * v1;
+                *destination++ = sample * v2;
+                *destination++ = sample * v3;
+                *destination++ = sample * v4;
+                *destination++ = sample * v5;
+            }
+        }
+    } else {
+        d0 = deltas[0] * lbl_8201467C;
+        d1 = deltas[1] * lbl_8201467C;
+        d2 = deltas[2] * lbl_8201467C;
+        d3 = deltas[3] * lbl_8201467C;
+        d4 = deltas[4] * lbl_8201467C;
+        d5 = deltas[5] * lbl_8201467C;
+        for (; frames != 0; frames--) {
+            sample = *source++;
+            __dcbt(0, source + 12);
+            __dcbt(0, destination + 54);
+            if (accumulate != 0) {
+                *destination = sample * v0 + *destination;
+                destination++;
+                *destination = sample * v1 + *destination;
+                destination++;
+                *destination = sample * v2 + *destination;
+                destination++;
+                *destination = sample * v3 + *destination;
+                destination++;
+                *destination = sample * v4 + *destination;
+                destination++;
+                *destination = sample * v5 + *destination;
+                destination++;
+            } else {
+                *destination++ = sample * v0;
+                *destination++ = sample * v1;
+                *destination++ = sample * v2;
+                *destination++ = sample * v3;
+                *destination++ = sample * v4;
+                *destination++ = sample * v5;
+            }
+            v0 += d0;
+            v1 += d1;
+            v2 += d2;
+            v3 += d3;
+            v4 += d4;
+            v5 += d5;
+        }
+    }
+}

@@ -1,108 +1,134 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern char cRam83215698;
-extern int fn_829C7B18();
-extern int fn_829C9BA0();
-extern int fn_829CD860();
-extern int iRam83215694;
-extern unsigned int lbl_83215058;
-extern unsigned int lbl_832156AC;
-extern unsigned int lbl_8321570C;
-extern unsigned int lbl_83215724;
-extern unsigned int lbl_83215748;
-extern unsigned int lbl_8321582C;
-extern unsigned int lbl_83215A2C;
-extern unsigned int lbl_83215A30;
-extern unsigned int uRam83215a34;
-extern unsigned int uRam83215a38;
+typedef struct State_829C81E8 {
+    unsigned int flags;    /* 0x00 */
+    unsigned int maxDelay; /* 0x04 */
+    char pad08[0x10];
+    int mode;  /* 0x18 */
+    int level; /* 0x1c */
+    char pad20[0x1c];
+    int count; /* 0x3c */
+    char pad40[4];
+    int rate; /* 0x44 */
+    char pad48[0x14];
+} State_829C81E8;
 
+typedef struct Port_829C81E8 {
+    int busy;                  /* 0x000 */
+    unsigned char state[0x5c]; /* 0x004 */
+    State_829C81E8 saved;      /* 0x060 */
+    State_829C81E8 history[2]; /* 0x0bc */
+    int slots[2];              /* 0x174 */
+    int index;                 /* 0x17c */
+    int idle;                  /* 0x180 */
+} Port_829C81E8;
 
-void fn_829C81E8(int param_1,int param_2)
+typedef struct Request_829C81E8 {
+    int type; /* 0x00 */
+    char pad4[0x14];
+    int value;                 /* 0x18 */
+    unsigned char state[0x5c]; /* 0x1c */
+} Request_829C81E8;
 
+typedef struct Driver_829C81E8 {
+    char pad0[0x58];
+    int enabled; /* 0x058 */
+    char pad5c[0x10];
+    unsigned int lock; /* 0x06c */
+    char pad70[0x620];
+    int current;         /* 0x690 */
+    int started;         /* 0x694 */
+    unsigned char first; /* 0x698 */
+    char pad699[0x13];
+    Port_829C81E8 ports[2];   /* 0x6ac */
+    Request_829C81E8 request; /* 0x9b4 */
+    int requestPort;          /* 0xa2c */
+    int pending;              /* 0xa30 */
+    int lastValue;            /* 0xa34 */
+    int latestValue;          /* 0xa38 */
+} Driver_829C81E8;
+
+extern Driver_829C81E8 lbl_83215000;
+
+extern unsigned char KfAcquireSpinLock(unsigned int *lock);
+extern void KfReleaseSpinLock(unsigned int *lock, unsigned char irql);
+extern int fn_829C9BA0(Request_829C81E8 *request);
+extern void fn_829CD860(int delay);
+extern void fn_829C7B18(void);
+
+void fn_829C81E8(Request_829C81E8 *request, int status)
 {
-  bool bVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  int iVar6;
-  
-  iVar6 = lbl_83215A2C;
-  uVar2 = KfAcquireSpinLock(0xffffffff8321506c);
-  if (param_2 < 0) {
-    if (((lbl_83215058 != 0) && (param_2 != -0x3fffff5d)) && (param_2 != -0x3fffff63)) {
-      iVar6 = iVar6 * 0x184;
-      if ((*(int *)(&lbl_8321582C + iVar6) != 0) && (*(int *)(&lbl_832156AC + iVar6) == 0)) {
-        KfReleaseSpinLock(0xffffffff8321506c,uVar2);
+    int port = lbl_83215000.requestPort;
+    unsigned char irql;
+    unsigned int delay;
+    unsigned int level;
+    unsigned int limit;
+    int noDelay;
+    int period;
+
+    irql = KfAcquireSpinLock(&lbl_83215000.lock);
+    if (status >= 0) {
+        if (lbl_83215000.started == 0) {
+            lbl_83215000.started = 1;
+            lbl_83215000.first = (unsigned char)(request->value - 1);
+        }
+        lbl_83215000.ports[port].slots[lbl_83215000.ports[port].index] = request->value;
+        lbl_83215000.lastValue = request->value;
+        lbl_83215000.latestValue = request->value;
+        lbl_83215000.ports[port].index = (lbl_83215000.ports[port].index - 1) & 1;
+        KfReleaseSpinLock(&lbl_83215000.lock, irql);
+        noDelay = 0;
+        level = 0;
+        if (lbl_83215000.ports[port].saved.mode == 1) {
+            switch (lbl_83215000.ports[port].saved.level) {
+            case 0:
+                level = 1;
+                break;
+            case 2:
+                level = 2;
+                break;
+            case 3:
+                level = 3;
+                break;
+            default:
+                level = 1000;
+                break;
+            }
+        } else if (lbl_83215000.ports[port].saved.flags & 1) {
+            period = (int)(0x7d000000000 / lbl_83215000.ports[port].saved.rate);
+            if (lbl_83215000.ports[port].saved.count < period) {
+                level = 1;
+            } else if (lbl_83215000.ports[port].saved.count < period * 2) {
+                level = 2;
+            } else if (lbl_83215000.ports[port].saved.count < period * 3) {
+                level = 3;
+            } else {
+                level = 1000;
+            }
+        } else {
+            noDelay = 1;
+        }
+        limit = lbl_83215000.ports[port].saved.maxDelay;
+        delay = level <= limit ? limit : 0;
+        if (!noDelay) {
+            fn_829CD860(delay * 1666666);
+        }
         fn_829C7B18();
         return;
-      }
-      KfReleaseSpinLock(0xffffffff8321506c,uVar2);
-      iVar3 = fn_829C9BA0(0xffffffff832159b4);
-      if (-1 < iVar3) {
+    }
+    if (lbl_83215000.enabled != 0 && status != (int)0xc00000a3 && status != (int)0xc000009d) {
+        if (lbl_83215000.ports[port].idle != 0 && lbl_83215000.ports[port].busy == 0) {
+            KfReleaseSpinLock(&lbl_83215000.lock, irql);
+            fn_829C7B18();
+            return;
+        }
+        KfReleaseSpinLock(&lbl_83215000.lock, irql);
+        if (fn_829C9BA0(&lbl_83215000.request) >= 0) {
+            return;
+        }
+        lbl_83215000.ports[port].idle = 1;
+        lbl_83215000.pending = 0;
         return;
-      }
-      *(unsigned int *)(&lbl_8321582C + iVar6) = 1;
-      lbl_83215A30 = 0;
-      return;
     }
-    KfReleaseSpinLock(0xffffffff8321506c,uVar2);
-    *(unsigned int *)(&lbl_8321582C + iVar6 * 0x184) = 1;
-    lbl_83215A30 = 0;
-    return;
-  }
-  if (iRam83215694 == 0) {
-    iRam83215694 = 1;
-    cRam83215698 = (char)*(unsigned int *)(param_1 + 0x18) + -1;
-  }
-  iVar3 = iVar6 * 0x184;
-  *(unsigned int *)((iVar6 * 0x61 + *(int *)(iVar3 + -0x7cdea7d8)) * 4 + -0x7cdea7e0) =
-       *(unsigned int *)(param_1 + 0x18);
-  uRam83215a34 = *(unsigned int *)(param_1 + 0x18);
-  uRam83215a38 = *(unsigned int *)(param_1 + 0x18);
-  *(unsigned int *)(iVar3 + -0x7cdea7d8) = *(int *)(iVar3 + -0x7cdea7d8) - 1U & 1;
-  KfReleaseSpinLock(0xffffffff8321506c,uVar2);
-  bVar1 = false;
-  uVar5 = 0;
-  if (*(int *)(&lbl_83215724 + iVar3) == 1) {
-    iVar6 = *(int *)(iVar3 + -0x7cdea8d8);
-    if (iVar6 == 0) {
-LAB_829c830c:
-      uVar5 = 1;
-      goto LAB_829c8344;
-    }
-    if (iVar6 == 2) {
-LAB_829c8320:
-      uVar5 = 2;
-      goto LAB_829c8344;
-    }
-    if (iVar6 == 3) {
-LAB_829c8338:
-      uVar5 = 3;
-      goto LAB_829c8344;
-    }
-  }
-  else {
-    if ((*(unsigned int *)(&lbl_8321570C + iVar3) & 1) == 0) {
-      bVar1 = true;
-      goto LAB_829c8344;
-    }
-    iVar6 = *(int *)(&lbl_83215748 + iVar3);
-    uVar4 = 0x7d000000000 / (__int64)*(int *)(iVar3 + -0x7cdea8b0);
-    trapDoubleWordImmediate(6,(__int64)*(int *)(iVar3 + -0x7cdea8b0),0);
-    if (iVar6 < (int)uVar4) goto LAB_829c830c;
-    if (iVar6 < (int)((uVar4 & 0xffffffff) << 1)) goto LAB_829c8320;
-    if (iVar6 < (int)uVar4 + (int)((uVar4 & 0xffffffff) << 1)) goto LAB_829c8338;
-  }
-  uVar5 = 1000;
-LAB_829c8344:
-  if (!bVar1) {
-    fn_829CD860((__int64)
-                      (int)(-(unsigned int)(uVar5 <= *(unsigned int *)(iVar3 + -0x7cdea8f0)) &
-                           *(unsigned int *)(iVar3 + -0x7cdea8f0)) * 0x196e6a);
-  }
-  fn_829C7B18();
-  return;
+    KfReleaseSpinLock(&lbl_83215000.lock, irql);
+    lbl_83215000.ports[port].idle = 1;
+    lbl_83215000.pending = 0;
 }
-

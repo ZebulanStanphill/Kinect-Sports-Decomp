@@ -1,89 +1,70 @@
-extern unsigned int *fStack_28;
-extern unsigned int *fStack_2c;
-extern unsigned int *fStack_30;
-extern unsigned int *fStack_38;
-extern unsigned int *fStack_3c;
-extern unsigned int *fStack_40;
-extern unsigned int *fStack_48;
-extern unsigned int *fStack_4c;
-extern unsigned int *fStack_50;
-extern int fn_82BEEBC0();
-extern int fn_82BEEC00();
-extern int fn_82BEEC58();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_8322B22C;
+/* Rebuilds the current view's look-at matrix from its eye position, forward direction and up
+   vector: normalised forward and up, right = up x forward, true up = forward x right, written as
+   columns with the eye translation in the last row. */
+typedef struct Vector3_82BE9560 {
+    float x;
+    float y;
+    float z;
+} Vector3_82BE9560;
 
+typedef struct View_82BE9560 {
+    char pad0[0x18];
+    float view[4][4]; /* 0x18 */
+    char pad58[0x98 - 0x58];
+    Vector3_82BE9560 eye;     /* 0x98 */
+    Vector3_82BE9560 forward; /* 0xa4 */
+    Vector3_82BE9560 up;      /* 0xb0 */
+} View_82BE9560;
+
+/* The global is an 8-byte object: the view pointer and one more word. Read through the
+   object, the pointer is reloaded after every float store, as in the original. */
+typedef struct Holder_82BE9560 {
+    View_82BE9560 *view; /* 0x0 */
+    int unk4;            /* 0x4 */
+} Holder_82BE9560;
+
+extern Holder_82BE9560 lbl_8322B22C;
+
+extern void fn_82BEEC00(Vector3_82BE9560 *v);
+extern Vector3_82BE9560 *fn_82BEEBC0(Vector3_82BE9560 *out, const Vector3_82BE9560 *a,
+                                     const Vector3_82BE9560 *b);
+extern float *fn_82BEEC58(float (*matrix)[4], unsigned int row);
 
 void fn_82BE9560(void)
-
 {
-  float *pfVar1;
-  int iVar2;
-  double dVar3;
-  struct { float first; float second; } stack_pair_50;
+    if (lbl_8322B22C.view != 0) {
+        Vector3_82BE9560 forward;
+        Vector3_82BE9560 right;
+        Vector3_82BE9560 up;
 
-  float fStack_48;
-  float fStack_40;
-  float fStack_3c;
-  float fStack_38;
-  float fStack_30;
-  float fStack_2c;
-  float fStack_28;
-  
-  if (lbl_8322B22C != 0) {
-    stack_pair_50.first = *(float *)(lbl_8322B22C + 0xa4);
-    stack_pair_50.second = *(float *)(lbl_8322B22C + 0xa8);
-    fStack_48 = *(float *)(lbl_8322B22C + 0xac);
-    fn_82BEEC00(&stack_pair_50.first);
-    fn_82BEEC00(lbl_8322B22C + 0xb0);
-    fn_82BEEBC0(&fStack_40,lbl_8322B22C + 0xb0,&stack_pair_50.first);
-    fn_82BEEC00(&fStack_40);
-    fn_82BEEBC0(&fStack_30,&stack_pair_50.first,&fStack_40);
-    fn_82BEEC00(&fStack_30);
-    pfVar1 = (float *)fn_82BEEC58(lbl_8322B22C + 0x18,0);
-    *pfVar1 = fStack_40;
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,0);
-    *(float *)(iVar2 + 4) = fStack_30;
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,0);
-    *(float *)(iVar2 + 8) = stack_pair_50.first;
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,0);
-    dVar3 = (double)lbl_821AAD20;
-    *(float *)(iVar2 + 0xc) = lbl_821AAD20;
-    pfVar1 = (float *)fn_82BEEC58(lbl_8322B22C + 0x18,1);
-    *pfVar1 = fStack_3c;
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,1);
-    *(float *)(iVar2 + 4) = fStack_2c;
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,1);
-    *(float *)(iVar2 + 8) = stack_pair_50.second;
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,1);
-    *(float *)(iVar2 + 0xc) = (float)dVar3;
-    pfVar1 = (float *)fn_82BEEC58(lbl_8322B22C + 0x18,2);
-    *pfVar1 = fStack_38;
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,2);
-    *(float *)(iVar2 + 4) = fStack_28;
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,2);
-    *(float *)(iVar2 + 8) = fStack_48;
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,2);
-    *(float *)(iVar2 + 0xc) = (float)dVar3;
-    dVar3 = -(double)(*(float *)(lbl_8322B22C + 0x98) * fStack_40 +
-                     *(float *)(lbl_8322B22C + 0xa0) * fStack_38 +
-                     *(float *)(lbl_8322B22C + 0x9c) * fStack_3c);
-    pfVar1 = (float *)fn_82BEEC58(lbl_8322B22C + 0x18,3);
-    *pfVar1 = (float)dVar3;
-    dVar3 = -(double)(*(float *)(lbl_8322B22C + 0x98) * fStack_30 +
-                     *(float *)(lbl_8322B22C + 0xa0) * fStack_28 +
-                     *(float *)(lbl_8322B22C + 0x9c) * fStack_2c);
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,3);
-    *(float *)(iVar2 + 4) = (float)dVar3;
-    dVar3 = -(double)(*(float *)(lbl_8322B22C + 0x98) * stack_pair_50.first +
-                     *(float *)(lbl_8322B22C + 0xa0) * fStack_48 +
-                     *(float *)(lbl_8322B22C + 0x9c) * stack_pair_50.second);
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,3);
-    *(float *)(iVar2 + 8) = (float)dVar3;
-    iVar2 = fn_82BEEC58(lbl_8322B22C + 0x18,3);
-    *(unsigned int *)(iVar2 + 0xc) = lbl_82002AE0;
-  }
-  return;
+        forward = lbl_8322B22C.view->forward;
+        fn_82BEEC00(&forward);
+        fn_82BEEC00(&lbl_8322B22C.view->up);
+        fn_82BEEBC0(&right, &lbl_8322B22C.view->up, &forward);
+        fn_82BEEC00(&right);
+        fn_82BEEBC0(&up, &forward, &right);
+        fn_82BEEC00(&up);
+        fn_82BEEC58(lbl_8322B22C.view->view, 0)[0] = right.x;
+        fn_82BEEC58(lbl_8322B22C.view->view, 0)[1] = up.x;
+        fn_82BEEC58(lbl_8322B22C.view->view, 0)[2] = forward.x;
+        fn_82BEEC58(lbl_8322B22C.view->view, 0)[3] = 0.0f;
+        fn_82BEEC58(lbl_8322B22C.view->view, 1)[0] = right.y;
+        fn_82BEEC58(lbl_8322B22C.view->view, 1)[1] = up.y;
+        fn_82BEEC58(lbl_8322B22C.view->view, 1)[2] = forward.y;
+        fn_82BEEC58(lbl_8322B22C.view->view, 1)[3] = 0.0f;
+        fn_82BEEC58(lbl_8322B22C.view->view, 2)[0] = right.z;
+        fn_82BEEC58(lbl_8322B22C.view->view, 2)[1] = up.z;
+        fn_82BEEC58(lbl_8322B22C.view->view, 2)[2] = forward.z;
+        fn_82BEEC58(lbl_8322B22C.view->view, 2)[3] = 0.0f;
+        fn_82BEEC58(lbl_8322B22C.view->view, 3)[0] =
+            -(lbl_8322B22C.view->eye.x * right.x + lbl_8322B22C.view->eye.z * right.z +
+              lbl_8322B22C.view->eye.y * right.y);
+        fn_82BEEC58(lbl_8322B22C.view->view, 3)[1] =
+            -(lbl_8322B22C.view->eye.x * up.x + lbl_8322B22C.view->eye.z * up.z +
+              lbl_8322B22C.view->eye.y * up.y);
+        fn_82BEEC58(lbl_8322B22C.view->view, 3)[2] =
+            -(lbl_8322B22C.view->eye.x * forward.x + lbl_8322B22C.view->eye.z * forward.z +
+              lbl_8322B22C.view->eye.y * forward.y);
+        fn_82BEEC58(lbl_8322B22C.view->view, 3)[3] = 1.0f;
+    }
 }
-

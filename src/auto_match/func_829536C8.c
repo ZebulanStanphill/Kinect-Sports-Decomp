@@ -1,135 +1,130 @@
-unsigned __int64 fn_829536C8(int param_1,unsigned int param_2,unsigned int *param_3,int *param_4,int param_5)
+typedef struct Entry_829536C8 {
+    char pad0[4];
+    unsigned int type;
+    char pad8[0x34];
+    unsigned int flags3C;
+    char pad40[8];
+    unsigned int first;
+    char pad4c[4];
+    unsigned int position;
+    unsigned int last;
+    unsigned int end;
+} Entry_829536C8;
 
+typedef struct Target_829536C8 {
+    unsigned int header;
+    unsigned int size;
+    char pad8[4];
+    unsigned int count;
+    unsigned int *items;
+} Target_829536C8;
+
+typedef struct Decl_829536C8 {
+    unsigned int header;
+    unsigned int size;
+    unsigned int *items;
+} Decl_829536C8;
+
+typedef struct Compiler_829536C8 {
+    char pad0[0x14];
+    Entry_829536C8 **entries;
+    Target_829536C8 **targets;
+    char pad1c[0x6c];
+    unsigned int typeB;
+} Compiler_829536C8;
+
+int fn_829536C8(Compiler_829536C8 *self, unsigned int header, Decl_829536C8 *decl, Target_829536C8 **out,
+                unsigned int maxCount)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  __int64 lVar5;
-  int iVar7;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  __int64 lVar11;
-  int *piVar12;
-  unsigned __int64 uVar13;
-  
-  uVar1 = *param_3;
-  uVar6 = (unsigned __int64)uVar1 & 0xfffff;
-  if ((uVar1 & 0xfffff) != 0) {
-    trapWord(6,uVar6,0);
-    uVar8 = param_3[1] / uVar6;
-    if ((int)uVar8 != 0) {
-      lVar11 = 0;
-      lVar10 = 0;
-      uVar9 = uVar8;
-      piVar12 = param_4;
-      do {
-        iVar7 = *(int *)(*(int *)(param_3[2] + (int)lVar10) * 4 + *(int *)(param_1 + 0x14));
-        uVar2 = *(unsigned int *)(iVar7 + 0x48);
-        uVar3 = *(unsigned int *)(iVar7 + 0x54);
-        if (uVar2 == 0xffffffff) {
-LAB_829538ec:
-          *piVar12 = 0;
-        }
-        else {
-          lVar5 = 0;
-          puVar4 = *(unsigned int **)(uVar2 * 4 + *(int *)(param_1 + 0x18));
-          *piVar12 = (int)puVar4;
-          uVar13 = uVar6;
-          if ((uVar1 & 0xfffff) != 0) {
-            do {
-              iVar7 = *(int *)(*(int *)((int)((lVar11 + lVar5 & 0xffffffffU) << 2) + param_3[2]) * 4
-                              + *(int *)(param_1 + 0x14));
-              if (*(int *)(param_1 + 0x88) != *(int *)(iVar7 + 4)) {
-                *piVar12 = 0;
-              }
-              if (*(int *)(iVar7 + 0x3c) != 0) {
-                *piVar12 = 0;
-              }
-              if ((uVar2 < *(unsigned int *)(iVar7 + 0x50)) && (*(unsigned int *)(iVar7 + 0x50) < uVar3)) {
-                *piVar12 = 0;
-              }
-              if (*(int *)(iVar7 + 0x54) != *(int *)(iVar7 + 0x58)) {
-                *piVar12 = 0;
-              }
-              lVar5 = lVar5 + 1;
-              uVar13 = uVar13 - 1;
-            } while (uVar13 != 0);
-          }
-          if (*piVar12 != 0) {
-            if (param_2 == *puVar4) {
-              lVar5 = 0;
-              uVar13 = uVar6;
-              if ((uVar1 & 0xfffff) != 0) {
-                do {
-                  if (*(unsigned int *)(*(int *)(*(int *)((int)((lVar11 + lVar5 & 0xffffffffU) << 2) +
-                                                 param_3[2]) * 4 + *(int *)(param_1 + 0x14)) + 0x48)
-                      != uVar2) {
-                    *piVar12 = 0;
-                  }
-                  lVar5 = lVar5 + 1;
-                  uVar13 = uVar13 - 1;
-                } while (uVar13 != 0);
-              }
-              if (*piVar12 == 0) goto LAB_829538f0;
-              uVar2 = puVar4[3];
-              if ((uVar2 == (*puVar4 & 0xfffff)) && (puVar4[1] <= (*puVar4 & 0xfffff) * param_5)) {
-                uVar3 = param_3[1];
-                uVar13 = 0;
-                if (uVar3 != 0) {
-                  iVar7 = 0;
-                  do {
-                    if (*(int *)(iVar7 + param_3[2]) == *(int *)puVar4[4]) break;
-                    uVar13 = uVar13 + 1;
-                    iVar7 = iVar7 + 4;
-                  } while ((uVar13 & 0xffffffff) < (unsigned __int64)uVar3);
-                }
-                if ((uVar13 & 0xffffffff) != (unsigned __int64)uVar3) {
-                  if (1 < uVar2) {
-                    if ((uVar2 != uVar6) || ((unsigned __int64)uVar3 < (uVar13 + uVar6 & 0xffffffff))) {
-                      *piVar12 = 0;
-                    }
-                    if ((uVar1 & 0xfffff) != 0) {
-                      iVar7 = 0;
-                      lVar5 = (uVar13 & 0x3fffffff) << 2;
-                      uVar13 = uVar6;
-                      do {
-                        if (*(int *)(iVar7 + puVar4[4]) != *(int *)(param_3[2] + (int)lVar5)) {
-                          *piVar12 = 0;
-                        }
-                        iVar7 = iVar7 + 4;
-                        lVar5 = lVar5 + 4;
-                        uVar13 = uVar13 - 1;
-                      } while (uVar13 != 0);
-                    }
-                  }
-                  goto LAB_829538f0;
-                }
-              }
-            }
-            goto LAB_829538ec;
-          }
-        }
-LAB_829538f0:
-        uVar9 = uVar9 - 1;
-        lVar11 = lVar11 + uVar6;
-        lVar10 = ((unsigned __int64)uVar1 & 0xfffff) * 4 + lVar10;
-        piVar12 = piVar12 + 1;
-      } while (uVar9 != 0);
-    }
-    uVar6 = 0;
-    if (uVar8 != 0) {
-      do {
-        if (*param_4 != 0) {
-          return 0;
-        }
-        uVar6 = uVar6 + 1;
-        param_4 = param_4 + 1;
-      } while ((uVar6 & 0xffffffff) < uVar8);
-    }
-  }
-  return 1;
-}
+    unsigned int stride;
+    unsigned int count;
+    unsigned int i;
+    unsigned int j;
+    unsigned int k;
+    unsigned int first;
+    unsigned int last;
+    unsigned int targetStride;
+    unsigned int targetCount;
+    Entry_829536C8 *entry;
+    Target_829536C8 *target;
+    unsigned int *targetItems;
 
+    stride = decl->header & 0xfffff;
+    if (stride != 0) {
+        count = decl->size / stride;
+        for (i = 0; i < count; i++) {
+            entry = self->entries[decl->items[i * stride]];
+            first = entry->first;
+            last = entry->last;
+            if (first == 0xffffffff) {
+                out[i] = 0;
+                continue;
+            }
+            target = self->targets[first];
+            out[i] = target;
+            for (j = 0; j < stride; j++) {
+                entry = self->entries[decl->items[i * stride + j]];
+                if (self->typeB != entry->type) {
+                    out[i] = 0;
+                }
+                if (entry->flags3C != 0) {
+                    out[i] = 0;
+                }
+                if (entry->position > first && entry->position < last) {
+                    out[i] = 0;
+                }
+                if (entry->last != entry->end) {
+                    out[i] = 0;
+                }
+            }
+            if (out[i] == 0) {
+                continue;
+            }
+            if (header != target->header) {
+                out[i] = 0;
+                continue;
+            }
+            for (j = 0; j < stride; j++) {
+                if (self->entries[decl->items[i * stride + j]]->first != first) {
+                    out[i] = 0;
+                }
+            }
+            if (out[i] == 0) {
+                continue;
+            }
+            targetCount = target->count;
+            targetStride = target->header & 0xfffff;
+            if (targetCount != targetStride || target->size > targetStride * maxCount) {
+                out[i] = 0;
+                continue;
+            }
+            for (k = 0; k < decl->size; k++) {
+                targetItems = target->items;
+                if (decl->items[k] == targetItems[0]) {
+                    break;
+                }
+            }
+            if (k == decl->size) {
+                out[i] = 0;
+                continue;
+            }
+            if (targetCount <= 1) {
+                continue;
+            }
+            if (targetCount != stride || k + stride > decl->size) {
+                out[i] = 0;
+            }
+            for (j = 0; j < stride; j++) {
+                if (target->items[j] != decl->items[k + j]) {
+                    out[i] = 0;
+                }
+            }
+        }
+        for (i = 0; i < count; i++) {
+            if (out[i] != 0) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}

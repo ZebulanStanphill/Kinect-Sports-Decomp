@@ -1,79 +1,146 @@
-extern int fn_82B6EB98();
-extern int fn_82B7F990();
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+/* IL tokens; the first bit-field is the most significant one on this target. */
+typedef struct OpCode_82B74EF0 {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int control : 13;
+    unsigned int code : 16;
+} OpCode_82B74EF0;
 
+typedef struct Register_82B74EF0 {
+    unsigned int header : 8;
+    unsigned int relativeAddress : 1;
+    unsigned int modifierPresent : 1;
+    unsigned int registerType : 6;
+    unsigned int registerNum : 16;
+} Register_82B74EF0;
 
-unsigned int * fn_82B74EF0(int param_1,unsigned short *param_2,unsigned int *param_3,int *param_4)
+typedef struct Swizzle_82B74EF0 {
+    unsigned int reserved : 16;
+    unsigned int negateW : 1;
+    unsigned int swizzleW : 3;
+    unsigned int negateZ : 1;
+    unsigned int swizzleZ : 3;
+    unsigned int negateY : 1;
+    unsigned int swizzleY : 3;
+    unsigned int negateX : 1;
+    unsigned int swizzleX : 3;
+} Swizzle_82B74EF0;
 
+typedef struct Instruction_82B74EF0 {
+    OpCode_82B74EF0 opcode;           /* 0x00 */
+    Register_82B74EF0 destination;    /* 0x04 */
+    unsigned int destinationModifier; /* 0x08 */
+    unsigned int destinationRelative; /* 0x0C */
+    Register_82B74EF0 source[3];      /* 0x10 */
+    unsigned int sourceModifier[3];   /* 0x1C */
+    unsigned int sourceRelative[3];   /* 0x28 */
+} Instruction_82B74EF0;
+
+typedef struct State_82B74EF0 {
+    unsigned int f0; /* 0x0000 */
+    unsigned char pad4[0x8];
+    unsigned int fc; /* 0x000C */
+    unsigned char pad10[0x3350];
+    unsigned char table[0x2748]; /* 0x3360 */
+    unsigned int nextConstant;   /* 0x5AA8 */
+} State_82B74EF0;
+
+typedef struct Converter_82B74EF0 {
+    unsigned char pad0[0x10];
+    int f10; /* 0x10 */
+    unsigned char pad14[0x8];
+    State_82B74EF0 *state; /* 0x1C */
+} Converter_82B74EF0;
+
+typedef struct Usage_82B74EF0 {
+    int kind;
+    int index;
+    int unused[4];
+} Usage_82B74EF0;
+
+extern void fn_82B7F990(int a, unsigned int b, unsigned int c, unsigned int d);
+extern int fn_82B6EB98(Converter_82B74EF0 *converter, void *table, unsigned int b, unsigned int c,
+                       Usage_82B74EF0 *usage);
+
+#define EMIT_OPCODE(op)                                                                                      \
+    ((OpCode_82B74EF0 *)out)->code = (op);                                                                   \
+    ((OpCode_82B74EF0 *)out)->control = 0;                                                                   \
+    out++
+
+#define EMIT_SOURCE(i)                                                                                       \
+    *(Register_82B74EF0 *)out = instruction->source[i];                                                      \
+    out++;                                                                                                   \
+    if (instruction->source[i].modifierPresent) {                                                            \
+        *out = instruction->sourceModifier[i];                                                               \
+        out++;                                                                                               \
+    }                                                                                                        \
+    if (instruction->source[i].relativeAddress) {                                                            \
+        *out = instruction->sourceRelative[i];                                                               \
+        out++;                                                                                               \
+    }
+
+unsigned int *fn_82B74EF0(Converter_82B74EF0 *converter, Instruction_82B74EF0 *instruction, unsigned int *out,
+                          int *count)
 {
-  unsigned short uVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int *puVar5;
-  __int64 lVar6;
-  unsigned int *puVar7;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  
-  puVar2 = *(unsigned int **)(param_1 + 0x1c);
-  uVar1 = *param_2;
-  lVar6 = 0x1e - (unsigned __int64)(unsigned int)puVar2[0x16aa];
-  puVar2[0x16aa] = puVar2[0x16aa] + 1;
-  fn_82B7F990(*(unsigned int *)(param_1 + 0x10),*puVar2,lVar6,uVar1 & 0x3f);
-  *(unsigned short *)((int)param_3 + 2) = 0x40;
-  *param_3 = *param_3 & 0xe000ffff;
-  *(unsigned short *)((int)param_3 + 6) = 0;
-  puVar7 = param_3 + 2;
-  param_3[1] = param_3[1] & 0xff00ffff | 0x1a0000;
-  *(short *)((int)param_3 + 10) = (short)*(unsigned int *)(param_2 + 2);
-  uVar3 = *puVar7;
-  uVar4 = *(unsigned int *)(param_2 + 2);
-  *puVar7 = uVar3 & 0xffc0ffff | uVar4 & 0x3f0000;
-  *puVar7 = uVar3 & 0xff40ffff | uVar4 & 0x3f0000 | *(unsigned int *)(param_2 + 2) & 0x800000 | 0x400000;
-  param_3[3] = param_3[3] & 0xffff8888;
-  puVar7 = param_3 + 4;
-  if ((*(unsigned int *)(param_2 + 2) & 0x800000) != 0) {
-    *puVar7 = *(unsigned int *)(param_2 + 6);
-    puVar7 = param_3 + 5;
-  }
-  *(unsigned short *)((int)puVar7 + 2) = 0;
-  *puVar7 = *puVar7 & 0xff00ffff | 0x410000;
-  *(unsigned char *)puVar7 = 1;
-  puVar7[1] = puVar7[1] & 0xffff8898 | 0x10;
-  puVar5 = puVar7 + 2;
-  *(short *)((int)puVar7 + 10) = (short)lVar6;
-  *puVar5 = *puVar5 & 0xff00ffff | 0x10000;
-  *(unsigned char *)puVar5 = 1;
-  *(unsigned short *)((int)puVar7 + 0xe) = 0x41;
-  puVar7[3] = puVar7[3] & 0xe000ffff;
-  *(unsigned short *)((int)puVar7 + 0x12) = 0;
-  puVar7[4] = puVar7[4] & 0xff00ffff | 0x1b0000;
-  puVar7[5] = *(unsigned int *)(param_2 + 8);
-  puVar5 = puVar7 + 6;
-  if ((*(unsigned int *)(param_2 + 8) & 0x400000) != 0) {
-    *puVar5 = *(unsigned int *)(param_2 + 0xe);
-    puVar5 = puVar7 + 7;
-  }
-  if ((*(unsigned int *)(param_2 + 8) & 0x800000) != 0) {
-    *puVar5 = *(unsigned int *)(param_2 + 0x14);
-    puVar5 = puVar5 + 1;
-  }
-  puVar7 = puVar5 + 1;
-  *puVar5 = *(unsigned int *)(param_2 + 8);
-  if ((*(unsigned int *)(param_2 + 8) & 0x400000) != 0) {
-    *puVar7 = *(unsigned int *)(param_2 + 0xe);
-    puVar7 = puVar5 + 2;
-  }
-  if ((*(unsigned int *)(param_2 + 8) & 0x800000) != 0) {
-    *puVar7 = *(unsigned int *)(param_2 + 0x14);
-    puVar7 = puVar7 + 1;
-  }
-  uStack_4c = 0;
-  uStack_50 = 2;
-  fn_82B6EB98(param_1,puVar2 + 0xcd8,puVar2[3],0x8000,&uStack_50);
-  *param_4 = *param_4 + 2;
-  return puVar7;
-}
+    State_82B74EF0 *state = converter->state;
+    unsigned int index = instruction->opcode.control & 0x3f;
+    unsigned int *next = &state->nextConstant;
+    unsigned int constant = 0x1e - (*next)++;
 
+    fn_82B7F990(converter->f10, state->f0, constant, index);
+
+    EMIT_OPCODE(0x40);
+    ((Register_82B74EF0 *)out)->registerNum = 0;
+    ((Register_82B74EF0 *)out)->registerType = 0x1a;
+    ((Register_82B74EF0 *)out)->modifierPresent = 0;
+    ((Register_82B74EF0 *)out)->relativeAddress = 0;
+    out++;
+    ((Register_82B74EF0 *)out)->registerNum = instruction->destination.registerNum;
+    ((Register_82B74EF0 *)out)->registerType = instruction->destination.registerType;
+    ((Register_82B74EF0 *)out)->relativeAddress = instruction->destination.relativeAddress;
+    ((Register_82B74EF0 *)out)->modifierPresent = 1;
+    out++;
+    ((Swizzle_82B74EF0 *)out)->swizzleX = 0;
+    ((Swizzle_82B74EF0 *)out)->swizzleY = 0;
+    ((Swizzle_82B74EF0 *)out)->swizzleZ = 0;
+    ((Swizzle_82B74EF0 *)out)->swizzleW = 0;
+    out++;
+    if (instruction->destination.relativeAddress) {
+        *out = instruction->destinationRelative;
+        out++;
+    }
+    ((Register_82B74EF0 *)out)->registerNum = 0;
+    ((Register_82B74EF0 *)out)->registerType = 1;
+    ((Register_82B74EF0 *)out)->modifierPresent = 1;
+    ((Register_82B74EF0 *)out)->relativeAddress = 0;
+    ((Register_82B74EF0 *)out)->header = 1;
+    out++;
+    ((Swizzle_82B74EF0 *)out)->swizzleX = 0;
+    ((Swizzle_82B74EF0 *)out)->swizzleY = 1;
+    ((Swizzle_82B74EF0 *)out)->swizzleZ = 0;
+    ((Swizzle_82B74EF0 *)out)->swizzleW = 0;
+    out++;
+    ((Register_82B74EF0 *)out)->registerNum = constant;
+    ((Register_82B74EF0 *)out)->registerType = 1;
+    ((Register_82B74EF0 *)out)->modifierPresent = 0;
+    ((Register_82B74EF0 *)out)->relativeAddress = 0;
+    ((Register_82B74EF0 *)out)->header = 1;
+    out++;
+    EMIT_OPCODE(0x41);
+    ((Register_82B74EF0 *)out)->registerNum = 0;
+    ((Register_82B74EF0 *)out)->registerType = 0x1b;
+    ((Register_82B74EF0 *)out)->modifierPresent = 0;
+    ((Register_82B74EF0 *)out)->relativeAddress = 0;
+    out++;
+    EMIT_SOURCE(0);
+    EMIT_SOURCE(0);
+
+    {
+        Usage_82B74EF0 usage;
+        usage.index = 0;
+        usage.kind = 2;
+        fn_82B6EB98(converter, state->table, state->fc, 0x8000, &usage);
+        *count += 2;
+        return out;
+    }
+}

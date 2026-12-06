@@ -1,119 +1,108 @@
-#define true 1
-extern int fn_8291C0A8();
-extern int fn_82F66AC0();
-extern int fn_82F66AE0();
+#include <ctype.h>
+#include <string.h>
 
+typedef struct Constant_8291C428 {
+    char pad0[0x24];
+    struct Constant_8291C428 *next; /* 0x24 */
+} Constant_8291C428;
 
-unsigned __int64 fn_8291C428(int param_1,char *param_2,int *param_3)
+typedef struct SortedName_8291C428 {
+    unsigned int nameOffset; /* 0x00 */
+    char pad4[0x10];
+} SortedName_8291C428;
 
+typedef struct NameTable_8291C428 {
+    char pad0[0xc];
+    unsigned int count;        /* 0x0c */
+    unsigned int sortedOffset; /* 0x10 */
+} NameTable_8291C428;
+
+typedef struct Effect_8291C428 {
+    char pad0[8];
+    char *strings; /* 0x08 */
+    char padc[4];
+    NameTable_8291C428 *names;     /* 0x10 */
+    Constant_8291C428 **constants; /* 0x14 */
+} Effect_8291C428;
+
+extern Constant_8291C428 *fn_8291C0A8(Constant_8291C428 *constant, const char *name, int isFirst);
+
+int fn_8291C428(Effect_8291C428 *self, const char *name, Constant_8291C428 **out)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  char cVar9;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  char *pcVar8;
-  char *pcVar10;
-  __int64 lVar11;
-  unsigned int uVar12;
-  unsigned __int64 uVar13;
-  
-  cVar9 = *param_2;
-  while (iVar2 = fn_82F66AC0(cVar9), iVar2 != 0) {
-    param_2 = param_2 + 1;
-    cVar9 = *param_2;
-  }
-  iVar2 = fn_82F66AE0(*param_2);
-  if (((iVar2 != 0) || (*param_2 == '_')) || (*param_2 == '$')) {
-    uVar12 = 1;
-    while( true ) {
-      pcVar10 = param_2 + uVar12;
-      iVar2 = fn_82F66AE0(param_2[uVar12]);
-      if ((iVar2 == 0) && (*pcVar10 != '_')) break;
-      uVar12 = uVar12 + 1;
-    }
-    uVar13 = 0;
-    uVar1 = (unsigned __int64)*(unsigned int *)(param_1 + 8);
-    uVar3 = 0;
-    uVar5 = (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x10) + 0xc);
-    lVar11 = *(unsigned int *)(*(int *)(param_1 + 0x10) + 0x10) + uVar1;
-    if (uVar5 != 0) {
-      do {
-        uVar4 = 0;
-        uVar13 = (uVar5 + uVar3 & 0xffffffff) >> 1;
-        iVar2 = *(int *)((int)uVar13 * 0x14 + (int)lVar11) + *(unsigned int *)(param_1 + 8);
-        uVar7 = uVar13;
-        if (uVar12 != 0) {
-          pcVar8 = param_2;
-          do {
-            if (pcVar8[iVar2 - (int)param_2] < *pcVar8) {
-              uVar3 = uVar13 + 1;
-              uVar7 = uVar5;
-              goto LAB_8291c554;
-            }
-            if (*pcVar8 < pcVar8[iVar2 - (int)param_2]) goto LAB_8291c554;
-            uVar4 = uVar4 + 1;
-            pcVar8 = pcVar8 + 1;
-          } while (uVar4 < uVar12);
-        }
-        if ((uVar4 != uVar12) || (*(char *)(uVar4 + iVar2) == '\0')) break;
-LAB_8291c554:
-        uVar5 = uVar7;
-      } while (uVar3 < uVar7);
-    }
-    if (uVar3 != uVar5) {
-      lVar6 = uVar13 * 0x14 + lVar11;
-      uVar5 = *(unsigned int *)lVar6 + uVar1;
-      for (; uVar13 != 0; uVar13 = uVar13 - 1) {
-        lVar6 = lVar6 + -0x14;
-        uVar7 = *(unsigned int *)lVar6 + uVar1;
-        uVar3 = uVar5;
-        if ((uVar5 & 0xffffffff) != (uVar7 & 0xffffffff)) {
-          do {
-            cVar9 = *(char *)uVar3;
-            pcVar8 = (char *)uVar7;
-            if (cVar9 == '\0') break;
-            uVar7 = uVar7 + 1;
-            uVar3 = uVar3 + 1;
-          } while (cVar9 == *pcVar8);
-          if (cVar9 != *pcVar8) break;
-        }
-      }
-      lVar6 = (uVar13 & 0x3fffffff) << 2;
-      iVar2 = fn_8291C0A8(*(unsigned int *)((int)lVar6 + *(int *)(param_1 + 0x14)),pcVar10,0);
-      if (iVar2 != 0) {
-        lVar11 = uVar13 * 0x14 + lVar11;
-        do {
-          *param_3 = iVar2;
-          uVar13 = uVar13 + 1;
-          param_3 = (int *)(iVar2 + 0x24);
-          lVar11 = lVar11 + 0x14;
-          lVar6 = lVar6 + 4;
-          if ((unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x10) + 0xc) <= (uVar13 & 0xffffffff)) {
-            return 0;
-          }
-          uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 8) + (unsigned __int64)*(unsigned int *)lVar11;
-          uVar1 = uVar5;
-          if ((uVar5 & 0xffffffff) != (uVar3 & 0xffffffff)) {
-            do {
-              cVar9 = *(char *)uVar1;
-              pcVar8 = (char *)uVar3;
-              if (cVar9 == '\0') break;
-              uVar3 = uVar3 + 1;
-              uVar1 = uVar1 + 1;
-            } while (cVar9 == *pcVar8);
-            if (cVar9 != *pcVar8) {
-              return 0;
-            }
-          }
-          iVar2 = fn_8291C0A8(*(unsigned int *)((int)lVar6 + *(int *)(param_1 + 0x14)),pcVar10,0);
-        } while (iVar2 != 0);
-      }
-    }
-  }
-  return 0xffffffff8876086c;
-}
+    Effect_8291C428 *effect = self;
+    const char *p = name;
+    unsigned int length;
+    const char *rest;
+    const char *strings;
+    const char *key;
+    const char *other;
+    SortedName_8291C428 *sorted;
+    unsigned int low;
+    unsigned int high;
+    unsigned int mid;
+    unsigned int i;
+    Constant_8291C428 *constant;
 
+    while (isspace(*p)) {
+        p++;
+    }
+    if (!isalnum(*p) && *p != '_' && *p != '$') {
+        return 0x8876086c;
+    }
+    length = 1;
+    while (rest = p + length, isalnum(p[length]) || *rest == '_') {
+        length++;
+    }
+    strings = effect->strings;
+    mid = 0;
+    low = 0;
+    sorted = (SortedName_8291C428 *)(strings + effect->names->sortedOffset);
+    high = effect->names->count;
+    while (low < high) {
+        mid = (low + high) / 2;
+        key = strings + sorted[mid].nameOffset;
+        for (i = 0; i < length; i++) {
+            if (key[i] < p[i]) {
+                low = mid + 1;
+                goto next;
+            }
+            if (key[i] > p[i]) {
+                goto less;
+            }
+        }
+        if (i != length || key[i] == 0) {
+            break;
+        }
+    less:
+        high = mid;
+    next:;
+    }
+    if (low == high) {
+        return 0x8876086c;
+    }
+    key = strings + sorted[mid].nameOffset;
+    while (mid != 0) {
+        other = strings + sorted[mid - 1].nameOffset;
+        if (key != other && strcmp(key, other) != 0) {
+            break;
+        }
+        mid--;
+    }
+    for (;;) {
+        constant = fn_8291C0A8(effect->constants[mid], rest, 0);
+        if (constant == 0) {
+            return 0x8876086c;
+        }
+        *out = constant;
+        out = &constant->next;
+        mid++;
+        if (mid >= effect->names->count) {
+            break;
+        }
+        other = effect->strings + sorted[mid].nameOffset;
+        if (key != other && strcmp(key, other) != 0) {
+            break;
+        }
+    }
+    return 0;
+}

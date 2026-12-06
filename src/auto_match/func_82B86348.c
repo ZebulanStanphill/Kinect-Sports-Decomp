@@ -1,106 +1,119 @@
-extern int fn_82ABDD90();
-extern int fn_82AC6560();
-extern int fn_82B83B68();
-extern int fn_82F6E018();
-extern unsigned int lbl_821AAD20;
-extern unsigned int stack0x0000002c;
-extern unsigned int uStack0000002c;
+typedef struct Block_82B86348 {
+    char pad0[0x10];
+    unsigned int uses; /* 0x10, tagged list head */
+} Block_82B86348;
 
+typedef struct Link_82B86348 {
+    unsigned int next;
+    unsigned int prev;
+} Link_82B86348;
 
-unsigned int fn_82B86348(int param_1,unsigned __int64 param_2,int param_3,unsigned int param_4)
+typedef struct Node_82B86348 {
+    unsigned int first; /* 0x00 */
+    char pad4[8];
+    unsigned int : 16;
+    unsigned int classes : 16; /* 0x0e: four bits per component */
+    char pad10[4];
+    unsigned int : 22;
+    unsigned int writeMask : 8; /* 0x14 */
+    unsigned int : 2;
+    char pad18[0xc];
+    Link_82B86348 link; /* 0x24 */
+    float values[1];    /* 0x2c */
+} Node_82B86348;
 
+typedef struct Context_82B86348 {
+    int pad0;
+    unsigned int block; /* 0x4, tagged */
+} Context_82B86348;
+
+extern unsigned int fn_82ABDD90(Context_82B86348 *self, unsigned int opcode, unsigned int first,
+                                unsigned int second);
+extern unsigned int fn_82AC6560(Context_82B86348 *self, unsigned int node, int kind);
+extern void fn_82B83B68(unsigned int node, Context_82B86348 *self, Block_82B86348 *block, unsigned int opcode,
+                        unsigned int first, unsigned int second);
+extern int fn_82F6E018(float value);
+
+static __forceinline Block_82B86348 *GetBlock(unsigned int link)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned __int64 uVar11;
-  double dVar12;
-  unsigned int uStack0000002c;
-  unsigned int uVar10;
-  
-  uStack0000002c = param_4;
-  uVar2 = fn_82ABDD90(param_1,0x7d,0,param_2);
-  uVar3 = fn_82AC6560(param_1,uVar2,0x23);
-  fn_82B83B68(uVar3,param_1,-(unsigned int)((*(unsigned int *)(param_1 + 4) & 1) == 0) & *(unsigned int *)(param_1 + 4),
-                0x7d,0,param_2);
-  if ((param_2 & 0xffffffff) != 0) {
-    puVar7 = (unsigned int *)(param_3 + -4);
-    puVar5 = (unsigned int *)(uVar3 + 0x28);
-    uVar11 = param_2;
-    do {
-      puVar7 = puVar7 + 1;
-      puVar5 = puVar5 + 1;
-      *puVar5 = *puVar7;
-      uVar11 = uVar11 - 1;
-    } while (uVar11 != 0);
-  }
-  if ((param_4 & 0xff) != 0) {
-    *(unsigned int *)(uVar3 + 0x14) = (param_4 & 0xff) << 2 | *(unsigned int *)(uVar3 + 0x14) & 0xfffffc03;
-  }
-  uVar8 = uVar3 & 0xfffffffe;
-  uVar6 = -(unsigned int)((*(unsigned int *)(param_1 + 4) & 1) == 0) & *(unsigned int *)(param_1 + 4);
-  *(unsigned int *)(uVar8 + 0x24) = *(unsigned int *)(uVar6 + 0x10);
-  *(unsigned int *)(*(unsigned int *)(uVar6 + 0x10) & 0xfffffffe) = uVar8;
-  *(unsigned int *)(uVar8 + 0x28) = uVar6 - 0x14 | 1;
-  *(unsigned int *)(uVar6 + 0x10) = uVar8 + 0x28;
-  if ((param_2 & 0xffffffff) != 0) {
-    uVar6 = 0;
-    uVar8 = 0;
-    dVar12 = (double)lbl_821AAD20;
-    do {
-      uVar9 = 0;
-      uVar1 = ((2 << (uVar8 + 1 & 0x1f)) - 1U &
-               *(unsigned int *)((int)&stack0x0000002c + (uVar8 >> 3 & 0x1ffffffc)) & -1 << (uVar8 & 0x1f))
-              >> (uVar8 & 0x1f);
-      if (uVar1 == 0) {
-        if (dVar12 <= (double)*(float *)(uVar6 + param_3)) {
-          uVar9 = 2;
-        }
-        if ((double)*(float *)(uVar6 + param_3) <= dVar12) {
-          uVar9 = uVar9 | 1;
-        }
-        if ((float)(__int64)(int)*(float *)(uVar6 + param_3) == *(float *)(uVar6 + param_3)) {
-          uVar9 = uVar9 | 4;
-        }
-        iVar4 = fn_82F6E018();
-        if ((iVar4 < 1) || (2 < iVar4)) {
-          uVar9 = uVar9 | 8;
-        }
-      }
-      else {
-        iVar4 = *(int *)(uVar6 + param_3);
-        uVar10 = 0xc;
-        if (uVar1 == 1) {
-          if (-1 < iVar4) {
-            uVar10 = 0xe;
-            uVar9 = 0xe;
-            if (0 < iVar4) goto LAB_82b8652c;
-          }
-          uVar9 = uVar10 | 1;
-        }
-        else {
-          uVar9 = 0xe;
-          if (iVar4 == 0) {
-            uVar9 = 0xf;
-          }
-        }
-      }
-LAB_82b8652c:
-      uVar9 = uVar9 << (uVar6 & 0x3f);
-      if ((*(unsigned int *)(uVar3 + 0xc) & uVar9 & 0xffff) != uVar9) {
-        *(unsigned short *)(uVar3 + 0xe) = (unsigned short)*(unsigned int *)(uVar3 + 0xc) | (unsigned short)uVar9;
-      }
-      param_2 = param_2 - 1;
-      uVar8 = uVar8 + 2;
-      uVar6 = uVar6 + 4;
-    } while (param_2 != 0);
-  }
-  return uVar3;
+    if (link & 1) {
+        return 0;
+    }
+    return (Block_82B86348 *)link;
 }
 
+static __forceinline unsigned int GetBits(const unsigned int *bits, unsigned int lo, unsigned int hi)
+{
+    return (bits[lo >> 5] & ((2u << (hi & 31)) - 1) & (~0u << (lo & 31))) >> (lo & 31);
+}
+
+unsigned int fn_82B86348(Context_82B86348 *self, unsigned int count, const float *values, unsigned int types)
+{
+    unsigned int result;
+    Node_82B86348 *node;
+    Link_82B86348 *link;
+    unsigned int *head;
+    unsigned int writeMask;
+    unsigned int i;
+    unsigned int classes;
+
+    result = fn_82ABDD90(self, 0x7d, 0, count);
+    result = fn_82AC6560(self, result, 0x23);
+    node = (Node_82B86348 *)result;
+    fn_82B83B68(result, self, GetBlock(self->block), 0x7d, 0, count);
+    for (i = 0; i < count; i++) {
+        node->values[i] = values[i];
+    }
+    writeMask = types & 0xff;
+    if (writeMask != 0) {
+        node->writeMask = writeMask;
+    }
+    link = &((Node_82B86348 *)(result & ~1u))->link;
+    head = &GetBlock(self->block)->uses;
+    link->next = *head;
+    ((Node_82B86348 *)(*head & ~1u))->first = (unsigned int)link - 0x24;
+    link->prev = ((unsigned int)head - 0x24) | 1;
+    *head = (unsigned int)&link->prev;
+    for (i = 0; i < count; i++) {
+        unsigned int type;
+        classes = 0;
+        type = GetBits(&types, i * 2, i * 2 + 1);
+        if (type != 0) {
+            classes = 0xc;
+            if (type == 1) {
+                if (((const int *)values)[i] >= 0) {
+                    classes = 0xe;
+                }
+                if (((const int *)values)[i] <= 0) {
+                    classes |= 1;
+                }
+            } else {
+                classes = 0xe;
+                if (((const unsigned int *)values)[i] == 0) {
+                    classes |= 1;
+                }
+            }
+        } else {
+            float value = values[i];
+            int fpClass;
+            if (value >= 0.0f) {
+                classes = 2;
+            }
+            if (value <= 0.0f) {
+                classes |= 1;
+            }
+            if ((float)(int)values[i] == values[i]) {
+                classes |= 4;
+            }
+            fpClass = fn_82F6E018(value);
+            if (fpClass <= 0 || fpClass > 2) {
+                classes |= 8;
+            }
+        }
+        classes <<= i * 4;
+        if ((node->classes & classes) != classes) {
+            node->classes |= classes;
+        }
+    }
+    return result;
+}

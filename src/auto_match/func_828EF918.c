@@ -1,89 +1,122 @@
-extern unsigned int *auStack_30;
-extern int fn_828EF460();
-extern int fn_82CE1C28();
-extern int fn_82F68CC0();
-extern unsigned int lbl_83214558;
+#include <string.h>
 
+typedef struct Key_828EF918 {
+    unsigned char bytes[8];
+} Key_828EF918;
 
-void fn_828EF918(int *param_1,unsigned __int64 param_2,unsigned __int64 *param_3)
+typedef struct Info_828EF918 {
+    unsigned char valid;      /* 0x00 */
+    char name[0x24];          /* 0x01 */
+    unsigned char data[0x10]; /* 0x25 */
+} Info_828EF918;
 
+typedef struct Node_828EF918 {
+    struct Node_828EF918 *left;
+    struct Node_828EF918 *parent;
+    struct Node_828EF918 *right;
+    Key_828EF918 key;   /* 0x0c */
+    Info_828EF918 info; /* 0x14 */
+} Node_828EF918;
+
+typedef struct Map_828EF918 {
+    int unk0;
+    Node_828EF918 *head;
+    int size;
+} Map_828EF918;
+
+typedef struct Iter_828EF918 {
+    Node_828EF918 *node;
+} Iter_828EF918;
+
+typedef struct Entry_828EF918 {
+    Key_828EF918 key;         /* 0x00 */
+    char name[0x24];          /* 0x08 */
+    unsigned char data[0x10]; /* 0x2c */
+    unsigned int extra[8];    /* 0x3c */
+} Entry_828EF918;
+
+typedef struct Result_828EF918 {
+    unsigned int count;      /* 0x00 */
+    Entry_828EF918 *entries; /* 0x04 */
+    Entry_828EF918 entry;    /* 0x08 */
+} Result_828EF918;
+
+typedef struct Task_828EF918 Task_828EF918;
+
+typedef struct TaskVtbl_828EF918 {
+    void *slots[21];
+    void (*SetResultSize)(Task_828EF918 *self, unsigned int size); /* 0x54 */
+    void (*Fail)(Task_828EF918 *self);                             /* 0x58 */
+    void (*Complete)(Task_828EF918 *self);                         /* 0x5c */
+} TaskVtbl_828EF918;
+
+struct Task_828EF918 {
+    TaskVtbl_828EF918 *vt; /* 0x000 */
+    char pad4[4];
+    int state;                  /* 0x008 */
+    unsigned char done;         /* 0x00c */
+    Result_828EF918 *result;    /* 0x010 */
+    unsigned int overlapped[7]; /* 0x014 */
+    char pad30[0x408];
+    unsigned char pendingValid; /* 0x438 */
+    Key_828EF918 pendingKey;    /* 0x439 */
+};
+
+extern Map_828EF918 lbl_83214554;
+
+extern Iter_828EF918 *fn_828EF460(Iter_828EF918 *result, Map_828EF918 *map, const Key_828EF918 *key);
+extern unsigned int fn_82CE1C28(Key_828EF918 key, unsigned int user, unsigned int *size,
+                                Result_828EF918 *result, void *overlapped);
+
+void fn_828EF918(Task_828EF918 *self, unsigned int user, const Key_828EF918 *key)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned char *puVar3;
-  unsigned char *puVar4;
-  __int64 lVar5;
-  unsigned int auStack_30 [12];
-  
-  if (param_1[2] == 0) {
-    piVar1 = (int *)fn_828EF460(auStack_30,0xffffffff83214554);
-    iVar2 = *piVar1;
-    if (iVar2 == lbl_83214558) {
-      auStack_30[0] = 0;
-      fn_82CE1C28(*param_3,param_2,auStack_30,0,0);
-      (**(int (***)())(*param_1 + 0x54))(param_1,auStack_30[0]);
-      if (param_1[4] != 0) {
-        piVar1 = param_1 + 4;
-        lVar5 = 7;
-        do {
-          piVar1 = piVar1 + 1;
-          *piVar1 = 0;
-          lVar5 = lVar5 + -1;
-        } while (lVar5 != 0);
-        iVar2 = fn_82CE1C28(*param_3,param_2,auStack_30,param_1[4]);
-        if (iVar2 == 0x3e5) {
-          piVar1 = param_1 + 0x10e;
-          *(unsigned char *)(param_1 + 0x10e) = 1;
-          puVar3 = (unsigned char *)((int)param_3 + -1);
-          lVar5 = 8;
-          do {
-            puVar3 = puVar3 + 1;
-            piVar1 = (int *)((int)piVar1 + 1);
-            *(unsigned char *)piVar1 = *puVar3;
-            lVar5 = lVar5 + -1;
-          } while (lVar5 != 0);
-          param_1[2] = 1;
-          *(unsigned char *)(param_1 + 3) = 0;
-        }
-        else {
-          (**(int (***)())(*param_1 + 0x58))(param_1);
-        }
-      }
-    }
-    else {
-      if (*(char *)(iVar2 + 0x14) == '\0') {
-        (**(int (***)())(*param_1 + 0x54))(param_1,8);
-        *(unsigned int *)param_1[4] = 0;
-        *(unsigned int *)(param_1[4] + 4) = 0;
-      }
-      else {
-        (**(int (***)())(*param_1 + 0x54))(param_1,100);
-        puVar3 = (unsigned char *)((int)param_3 + -1);
-        *(unsigned int *)param_1[4] = 1;
-        lVar5 = 8;
-        *(int *)(param_1[4] + 4) = param_1[4] + 8;
-        puVar4 = (unsigned char *)(*(int *)(param_1[4] + 4) + -1);
-        do {
-          puVar3 = puVar3 + 1;
-          puVar4 = puVar4 + 1;
-          *puVar4 = *puVar3;
-          lVar5 = lVar5 + -1;
-        } while (lVar5 != 0);
-        fn_82F68CC0((unsigned __int64)*(unsigned int *)(param_1[4] + 4) + 8,iVar2 + 0x15,0x24);
-        fn_82F68CC0((unsigned __int64)*(unsigned int *)(param_1[4] + 4) + 0x2c,iVar2 + 0x39,0x10);
-        *(unsigned int *)(*(int *)(param_1[4] + 4) + 0x3c) = 0;
-        *(unsigned int *)(*(int *)(param_1[4] + 4) + 0x40) = 0;
-        *(unsigned int *)(*(int *)(param_1[4] + 4) + 0x44) = 0;
-        *(unsigned int *)(*(int *)(param_1[4] + 4) + 0x48) = 0;
-        *(unsigned int *)(*(int *)(param_1[4] + 4) + 0x4c) = 0;
-        *(unsigned int *)(*(int *)(param_1[4] + 4) + 0x50) = 0;
-        *(unsigned int *)(*(int *)(param_1[4] + 4) + 0x54) = 0;
-        *(unsigned int *)(*(int *)(param_1[4] + 4) + 0x58) = 0;
-      }
-      param_1[2] = 2;
-      (**(int (***)())(*param_1 + 0x5c))(param_1);
-    }
-  }
-  return;
-}
+    Node_828EF918 *node;
+    Info_828EF918 *info;
+    int i;
 
+    if (self->state != 0) {
+        return;
+    }
+    {
+        Iter_828EF918 it;
+
+        node = fn_828EF460(&it, &lbl_83214554, key)->node;
+    }
+    if (node != lbl_83214554.head) {
+        info = &node->info;
+        if (info->valid) {
+            self->vt->SetResultSize(self, 100);
+            self->result->count = 1;
+            self->result->entries = &self->result->entry;
+            self->result->entries->key = *key;
+            memcpy(self->result->entries->name, info->name, 0x24);
+            memcpy(self->result->entries->data, info->data, 0x10);
+            for (i = 0; i < 8; i++) {
+                self->result->entries->extra[i] = 0;
+            }
+        } else {
+            self->vt->SetResultSize(self, 8);
+            self->result->count = 0;
+            self->result->entries = 0;
+        }
+        self->state = 2;
+        self->vt->Complete(self);
+    } else {
+        unsigned int size = 0;
+
+        fn_82CE1C28(*key, user, &size, 0, 0);
+        self->vt->SetResultSize(self, size);
+        if (self->result == 0) {
+            return;
+        }
+        memset(self->overlapped, 0, sizeof(self->overlapped));
+        if (fn_82CE1C28(*key, user, &size, self->result, self->overlapped) == 997) {
+            self->pendingValid = 1;
+            self->pendingKey = *key;
+            self->state = 1;
+            self->done = 0;
+            return;
+        }
+        self->vt->Fail(self);
+    }
+}

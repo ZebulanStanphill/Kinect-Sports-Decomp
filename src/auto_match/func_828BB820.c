@@ -1,95 +1,90 @@
-extern int fn_8223C478();
-extern int fn_828E9DB8();
-extern int fn_828E9F18();
-extern int fn_828EA268();
-extern int fn_828EA2D8();
+typedef struct Writer_828BB820 Writer_828BB820;
+
+typedef struct Variant_828BB820 {
+    char pad0[0x10];
+
+    union {
+        unsigned int u32;
+        unsigned __int64 u64;
+        double f64;
+        float f32;
+
+        struct {
+            unsigned int length;
+            const void *chars;
+        } str;
+    } value; /* 0x10 */
+
+    unsigned int type; /* 0x18 */
+} Variant_828BB820;
+
 extern unsigned int lbl_8321404C;
 
+extern void fn_8223C478(Writer_828BB820 *writer, unsigned int bits, int flags);
+extern void fn_828E9DB8(Writer_828BB820 *writer, unsigned int value, unsigned int bits);
+extern void fn_828E9F18(Writer_828BB820 *writer, unsigned __int64 value, unsigned int bits);
+extern void fn_828EA2D8(Writer_828BB820 *writer, const void *data, unsigned int size);
+extern unsigned int fn_828EA268(unsigned int value);
 
-void fn_828BB820(int param_1,unsigned __int64 param_2)
-
+static __forceinline void WriteBits(Writer_828BB820 *writer, unsigned int value, unsigned int bits)
 {
-  float fVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  double dVar8;
-  
-  uVar3 = lbl_8321404C;
-  uVar2 = *(unsigned int *)(param_1 + 0x18);
-  fn_8223C478(param_2,lbl_8321404C,0);
-  fn_828E9DB8(param_2,uVar2,uVar3);
-  iVar6 = *(int *)(param_1 + 0x18);
-  if (iVar6 - 1U < 7) {
-    if (iVar6 == 2) {
-      uVar7 = *(unsigned __int64 *)(param_1 + 0x10);
-      fn_8223C478(param_2,0x40,0);
-      fn_828E9F18(param_2,uVar7,0x40);
-    }
-    else if (iVar6 == 3) {
-      dVar8 = *(double *)(param_1 + 0x10);
-      fn_8223C478(param_2,0x40,0);
-      fn_828E9F18(param_2,(__int64)dVar8,0x40);
-    }
-    else {
-      if (iVar6 == 4) {
-        uVar4 = fn_828EA268(*(unsigned int *)(param_1 + 0x10));
-        if ((uVar4 & 0xffffffff) != 0) {
-          uVar4 = uVar4 - 1;
-        }
-        fn_8223C478(param_2,5,0);
-        fn_828E9DB8(param_2,uVar4,5);
-        uVar2 = *(unsigned int *)(param_1 + 0x10);
-        fn_8223C478(param_2,uVar4 + 1,0);
-        fn_828E9DB8(param_2,uVar2,uVar4 + 1);
-        iVar6 = *(int *)(param_1 + 0x10);
-        if (iVar6 == 0) {
-          return;
-        }
-        iVar5 = iVar6 << 4;
-        iVar6 = iVar6 << 1;
-      }
-      else {
-        if (iVar6 == 5) {
-          fVar1 = *(float *)(param_1 + 0x10);
-          fn_8223C478(param_2,0x20,0);
-          fn_828E9DB8(param_2,(__int64)fVar1 & 0xffffffff,0x20);
-          return;
-        }
-        if (iVar6 != 6) {
-          if (iVar6 == 1) {
-            uVar2 = *(unsigned int *)(param_1 + 0x10);
-            fn_8223C478(param_2,0x20,0);
-            fn_828E9DB8(param_2,uVar2,0x20);
-            return;
-          }
-          fn_8223C478(param_2,0x40,0);
-          fn_828EA2D8(param_2,param_1 + 0x10,8);
-          return;
-        }
-        uVar4 = fn_828EA268(*(unsigned int *)(param_1 + 0x10));
-        if ((uVar4 & 0xffffffff) != 0) {
-          uVar4 = uVar4 - 1;
-        }
-        fn_8223C478(param_2,5,0);
-        fn_828E9DB8(param_2,uVar4,5);
-        uVar2 = *(unsigned int *)(param_1 + 0x10);
-        fn_8223C478(param_2,uVar4 + 1,0);
-        fn_828E9DB8(param_2,uVar2,uVar4 + 1);
-        iVar6 = *(int *)(param_1 + 0x10);
-        if (iVar6 == 0) {
-          return;
-        }
-        iVar5 = iVar6 << 3;
-      }
-      uVar2 = *(unsigned int *)(param_1 + 0x14);
-      fn_8223C478(param_2,iVar5,0);
-      fn_828EA2D8(param_2,uVar2,iVar6);
-    }
-  }
-  return;
+    fn_8223C478(writer, bits, 0);
+    fn_828E9DB8(writer, value, bits);
 }
 
+static __forceinline void WriteBits64(Writer_828BB820 *writer, unsigned __int64 value, unsigned int bits)
+{
+    fn_8223C478(writer, bits, 0);
+    fn_828E9F18(writer, value, bits);
+}
+
+static __forceinline void WriteBytes(Writer_828BB820 *writer, const void *data, unsigned int size)
+{
+    fn_8223C478(writer, size * 8, 0);
+    fn_828EA2D8(writer, data, size);
+}
+
+static __forceinline void WriteLength(Writer_828BB820 *writer, const Variant_828BB820 *variant)
+{
+    unsigned int bits = fn_828EA268(variant->value.str.length);
+
+    if (bits != 0) {
+        bits--;
+    }
+    WriteBits(writer, bits, 5);
+    WriteBits(writer, variant->value.str.length, bits + 1);
+}
+
+void fn_828BB820(Variant_828BB820 *variant, Writer_828BB820 *writer)
+{
+    WriteBits(writer, variant->type, lbl_8321404C);
+    switch (variant->type) {
+    case 1:
+        WriteBits(writer, variant->value.u32, 32);
+        break;
+    case 2:
+        WriteBits64(writer, variant->value.u64, 64);
+        break;
+    case 3:
+        WriteBits64(writer, (__int64)variant->value.f64, 64);
+        break;
+    case 5:
+        WriteBits(writer, (unsigned int)variant->value.f32, 32);
+        break;
+    case 7:
+        WriteBytes(writer, &variant->value, 8);
+        break;
+    case 4:
+        WriteLength(writer, variant);
+        if (variant->value.str.length != 0) {
+            WriteBytes(writer, variant->value.str.chars, variant->value.str.length * 2);
+        }
+        break;
+    case 6:
+        WriteLength(writer, variant);
+        if (variant->value.str.length != 0) {
+            WriteBytes(writer, variant->value.str.chars, variant->value.str.length);
+        }
+        break;
+    }
+}
