@@ -1,41 +1,59 @@
-extern int memmove();
+typedef struct BitBuffer_82E67238 {
+    unsigned char *base;     /* 0x00 */
+    int *starts;             /* 0x04 */
+    int *ends;               /* 0x08 */
+    unsigned char *limit;    /* 0x0c */
+    int *startsLimit;        /* 0x10 */
+    int *endsLimit;          /* 0x14 */
+    unsigned char *readBase; /* 0x18 */
+    int *readStarts;         /* 0x1c */
+    int *readEnds;           /* 0x20 */
+    unsigned char *writePos; /* 0x24 */
+    unsigned int used;       /* 0x28 */
+    int size;                /* 0x2c */
+    unsigned int pad30[3];
+    int count; /* 0x3c */
+    unsigned int pad40;
+    int f44;    /* 0x44 */
+    int bitPos; /* 0x48 */
+    unsigned int pad4c;
+    unsigned int frameSize; /* 0x50 */
+    unsigned int pad54;
+    unsigned __int64 total58; /* 0x58 */
+    unsigned __int64 total60; /* 0x60 */
+    unsigned int frameCount;  /* 0x68 */
+    unsigned int pad6c[2];
+    unsigned char *cursor; /* 0x74 */
+    int *startCursor;      /* 0x78 */
+    int *endCursor;        /* 0x7c */
+    unsigned int pad80[3];
+    int f8c; /* 0x8c */
+    int f90; /* 0x90 */
+    unsigned int pad94;
+    __int64 f98; /* 0x98 */
+    unsigned int padA0[10];
+    int fc8; /* 0xc8 */
+    unsigned int padCC[9];
+    int ff0; /* 0xf0 */
+} BitBuffer_82E67238;
 
+void *memmove(void *dst, const void *src, unsigned int size);
 
-unsigned __int64 fn_82E67238(unsigned __int64 param_1,unsigned int *param_2,int param_3)
-
+int fn_82E67238(void *self, BitBuffer_82E67238 *b, int compact)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  
-  if (((unsigned __int64)param_2[10] + (unsigned __int64)*param_2 & 0xffffffff) < (unsigned __int64)param_2[9]) {
-    uVar2 = 0xffffffff80004005;
-  }
-  else {
-    if (param_3 != 0) {
-      uVar3 = param_2[0x12] + 7;
-      memmove((unsigned __int64)*param_2,(unsigned __int64)param_2[3],
-                   (((__int64)((int)uVar3 >> 3) + (unsigned __int64)((int)uVar3 < 0 && (uVar3 & 7) != 0))
-                   - (unsigned __int64)param_2[3]) + (unsigned __int64)param_2[9]);
-      uVar3 = param_2[4];
-      if (uVar3 <= param_2[0x1e]) {
-        memmove(param_2[1],uVar3,
-                     ((__int64)((int)(param_2[0x1e] - uVar3) >> 2) + 1U & 0x3fffffff) << 2);
-        memmove(param_2[2],param_2[5],
-                     ((__int64)((int)(param_2[0x1f] - param_2[5]) >> 2) + 1U & 0x3fffffff) << 2);
-      }
+    if (b->writePos > b->base + b->used) {
+        return 0x80004005;
     }
-    uVar3 = param_2[0xf];
-    uVar2 = 0;
-    uVar1 = param_2[0xb];
-    trapWord(6,(unsigned __int64)uVar3,0);
-    param_2[0x1d] = (param_2[0x1d] - (int)uVar1 / (int)uVar3) - uVar1;
-    param_2[0x1e] = (param_2[0x1e] + uVar3 * -4) - 4;
-    trapWord(5,(unsigned __int64)uVar3 &
-               ~((((unsigned __int64)uVar1 & 0x7fffffff) << 1 | (unsigned __int64)(uVar1 >> 0x1f)) - 1),0xffff);
-    param_2[0x1f] = (param_2[0x1f] + uVar3 * -4) - 4;
-    param_2[9] = (param_2[9] - (int)uVar1 / (int)uVar3) - uVar1;
-  }
-  return uVar2;
+    if (compact != 0) {
+        memmove(b->base, b->limit, b->writePos - b->limit + (b->bitPos + 7) / 8);
+        if (b->startCursor >= b->startsLimit) {
+            memmove(b->starts, b->startsLimit, (b->startCursor - b->startsLimit + 1) * sizeof(int));
+            memmove(b->ends, b->endsLimit, (b->endCursor - b->endsLimit + 1) * sizeof(int));
+        }
+    }
+    b->cursor = b->cursor - b->size / b->count - b->size;
+    b->startCursor = b->startCursor - b->count - 1;
+    b->endCursor = b->endCursor - b->count - 1;
+    b->writePos = b->writePos - b->size / b->count - b->size;
+    return 0;
 }
-

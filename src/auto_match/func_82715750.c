@@ -1,26 +1,41 @@
-extern int fn_8267C498();
+extern void fn_8267C498(void *p);
 
+typedef struct ItemVtbl_82715750 {
+    void *slot0[29];
+    void (*Activate)(struct Item_82715750 *self);
+    unsigned char (*IsReady)(struct Item_82715750 *self);
+} ItemVtbl_82715750;
 
-void fn_82715750(int param_1,int param_2)
+typedef struct Item_82715750 {
+    ItemVtbl_82715750 *vt;
+    char pad4[0x62];
+    unsigned char flags;
+} Item_82715750;
 
+typedef struct Obj_82715750 {
+    char pad0[0xa4];
+    int *items;
+} Obj_82715750;
+
+static Item_82715750 *AsActive(Item_82715750 *item)
 {
-  int iVar1;
-  int *piVar2;
-  char cVar3;
-  
-  param_2 = param_2 * 4;
-  piVar2 = *(int **)(param_2 + *(int *)(param_1 + 0xa4));
-  if (piVar2 != (int *)0x0) {
-    if (((-(unsigned int)((*(unsigned char *)((int)piVar2 + 0x66) & 0x80) != 0) & (unsigned int)piVar2) != 0) &&
-       (cVar3 = (**(int (***)())(*piVar2 + 0x78))(piVar2), cVar3 != '\0')) {
-      (**(int (***)())(*piVar2 + 0x74))(piVar2);
-    }
-    iVar1 = *(int *)(param_1 + 0xa4);
-    if (*(int *)(param_2 + iVar1) != 0) {
-      fn_8267C498();
-    }
-    *(unsigned int *)(param_2 + iVar1) = 0;
-  }
-  return;
+    return (item->flags & 0x80) ? item : 0;
 }
 
+void fn_82715750(Obj_82715750 *self, int index)
+{
+    int handle = self->items[index];
+    if (handle != 0) {
+        Item_82715750 *item = (Item_82715750 *)handle;
+        if (AsActive(item) != 0 && item->vt->IsReady(item) != 0) {
+            item->vt->Activate(item);
+        }
+        {
+            unsigned int *slot = (unsigned int *)&self->items[index];
+            if (*slot != 0) {
+                fn_8267C498((void *)*slot);
+            }
+            *slot = 0;
+        }
+    }
+}

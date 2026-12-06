@@ -1,41 +1,50 @@
-extern unsigned int *auStack_38;
-extern unsigned int *auStack_48;
-extern unsigned int *auStack_50;
-extern unsigned int lbl_83219B8C;
-extern unsigned int uStack_28;
-extern unsigned int uStack_30;
-extern unsigned int uStack_40;
+typedef struct ANSI_STRING {
+    unsigned short Length;
+    unsigned short MaximumLength;
+    char *Buffer;
+} ANSI_STRING;
 
+typedef struct OBJECT_ATTRIBUTES {
+    void *RootDirectory;
+    ANSI_STRING *ObjectName;
+    unsigned int Attributes;
+} OBJECT_ATTRIBUTES;
 
-void fn_82A1F888(unsigned int *param_1,int param_2)
+typedef struct IO_STATUS_BLOCK {
+    int Status;
+    unsigned int Information;
+} IO_STATUS_BLOCK;
 
+typedef struct FileApi_82A1F888 {
+    void *slot0[3];
+    int (*CreateFile)(void **handle, unsigned int access, OBJECT_ATTRIBUTES *attributes,
+                      IO_STATUS_BLOCK *status, __int64 *allocationSize, unsigned int fileAttributes,
+                      unsigned int shareAccess, unsigned int disposition, unsigned int options);
+} FileApi_82A1F888;
+
+extern void RtlInitAnsiString(ANSI_STRING *s, const char *src);
+extern FileApi_82A1F888 *lbl_83219B8C;
+
+void fn_82A1F888(void **handle, int writable)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned int auStack_50 [2];
-  unsigned char auStack_48 [8];
-  unsigned __int64 uStack_40;
-  unsigned char auStack_38 [8];
-  unsigned int uStack_30;
-  unsigned char *puStack_2c;
-  unsigned int uStack_28;
-  
-  RtlInitAnsiString(auStack_48,0xffffffff820892a4);
-  uStack_30 = 0xfffffffd;
-  puStack_2c = auStack_48;
-  uStack_28 = 0x40;
-  uStack_40 = 0x10000;
-  if (param_2 == 0) {
-    uVar2 = 0x120089;
-  }
-  else {
-    uVar2 = 0x120116;
-  }
-  iVar1 = (**(int (***)())(lbl_83219B8C + 0xc))(auStack_50,uVar2,&uStack_30,auStack_38,&uStack_40,0,0,3)
-  ;
-  if (-1 < iVar1) {
-    *param_1 = auStack_50[0];
-  }
-  return;
-}
+    void *file;
+    ANSI_STRING name;
+    __int64 allocationSize;
+    IO_STATUS_BLOCK status;
+    OBJECT_ATTRIBUTES attributes;
+    unsigned int access;
 
+    RtlInitAnsiString(&name, "cache:\\$cache$\\dir");
+    attributes.RootDirectory = (void *)-3;
+    attributes.Attributes = 0x40;
+    attributes.ObjectName = &name;
+    allocationSize = 0x10000;
+    if (writable != 0) {
+        access = 0x120116;
+    } else {
+        access = 0x120089;
+    }
+    if (lbl_83219B8C->CreateFile(&file, access, &attributes, &status, &allocationSize, 0, 0, 3, 8) >= 0) {
+        *handle = file;
+    }
+}

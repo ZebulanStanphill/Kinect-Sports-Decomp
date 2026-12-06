@@ -1,113 +1,91 @@
-extern int fn_82E279A0();
-extern int fn_82E57820();
-extern unsigned int lbl_820ED058;
-extern unsigned int lbl_820ED068;
-extern unsigned int lbl_820F8EB8;
-extern unsigned int lbl_820F8EC8;
-extern unsigned int lbl_821533F8;
-extern unsigned int lbl_82153400;
+typedef struct _GUID {
+    unsigned int Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+} GUID;
 
+#pragma pack(push, 1)
 
-unsigned __int64 fn_82E5BDC0(int param_1,unsigned int *param_2,unsigned __int64 param_3,unsigned __int64 param_4)
+typedef struct Info_82E5BDC0 {
+    unsigned int f00;   /* 0x00 */
+    unsigned int f04;   /* 0x04 */
+    unsigned int f08;   /* 0x08 */
+    unsigned short f0c; /* 0x0c */
+    unsigned short f0e; /* 0x0e */
+    unsigned int f10;   /* 0x10 */
+    unsigned int f14;   /* 0x14 */
+    unsigned int f18;   /* 0x18 */
+    unsigned int f1c;   /* 0x1c */
+    unsigned int f20;   /* 0x20 */
+    unsigned int f24;   /* 0x24 */
+} Info_82E5BDC0;
 
+typedef struct Header_82E5BDC0 {
+    unsigned int magic;   /* 0x00 */
+    unsigned int version; /* 0x04 */
+    unsigned char flags;  /* 0x08 */
+    unsigned short size;  /* 0x09 */
+    Info_82E5BDC0 info;   /* 0x0b */
+} Header_82E5BDC0;
+
+#pragma pack(pop)
+
+typedef struct Object_82E5BDC0 {
+    unsigned char pad00[0x48];
+    GUID type; /* 0x48 */
+} Object_82E5BDC0;
+
+extern const GUID lbl_820ED058;
+extern const GUID lbl_820F8EB8;
+extern const GUID lbl_821533F8;
+
+int memcmp(const void *a, const void *b, unsigned int n);
+unsigned short _byteswap_ushort(unsigned short value);
+unsigned long _byteswap_ulong(unsigned long value);
+int fn_82E57820(Header_82E5BDC0 *data, void *arg, unsigned int size);
+int fn_82E279A0(GUID type, Header_82E5BDC0 *data, unsigned int size);
+
+int fn_82E5BDC0(Object_82E5BDC0 *self, Header_82E5BDC0 *data, void *arg, unsigned int size)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned __int64 uVar3;
-  unsigned char *pbVar4;
-  unsigned char *pbVar5;
-  unsigned char *pbVar6;
-  unsigned short uVar7;
-  
-  if ((param_2 == (unsigned int *)0x0) || ((param_3 & 0xffffffff) == 0)) {
-    uVar3 = 0xffffffff80004003;
-  }
-  else {
-    uVar3 = fn_82E57820(param_2,param_3,param_4);
-    if (-1 < (int)uVar3) {
-      pbVar4 = (unsigned char *)(param_1 + 0x48);
-      pbVar5 = &lbl_820ED058;
-      pbVar6 = pbVar4;
-      do {
-        bVar1 = *pbVar5;
-        bVar2 = *pbVar6;
-        if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-        pbVar5 = pbVar5 + 1;
-        pbVar6 = pbVar6 + 1;
-      } while (pbVar5 != &lbl_820ED068);
-      if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-        uVar3 = fn_82E279A0(lbl_821533F8,lbl_82153400,param_2,param_4);
-      }
-      else {
-        pbVar6 = &lbl_820F8EB8;
-        do {
-          bVar1 = *pbVar6;
-          bVar2 = *pbVar4;
-          if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-          pbVar6 = pbVar6 + 1;
-          pbVar4 = pbVar4 + 1;
-        } while (pbVar6 != &lbl_820F8EC8);
-        if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-          if (0xb < (param_4 & 0xffffffff)) {
-            uVar7 = *(unsigned short *)((int)param_2 + 9) << 8 | *(unsigned short *)((int)param_2 + 9) >> 8;
-            *param_2 = (unsigned int)(unsigned char)*param_2 << 0x18 | (unsigned int)*(unsigned char *)((int)param_2 + 2) << 0x10 |
-                       (unsigned int)*(unsigned char *)((int)param_2 + 1) << 8 | (unsigned int)*(unsigned char *)param_2;
-            *(unsigned short *)((int)param_2 + 9) = uVar7;
-            param_2[1] = (unsigned int)*(unsigned char *)((int)param_2 + 7) << 0x18 |
-                         (unsigned int)*(unsigned char *)((int)param_2 + 6) << 0x10 |
-                         (unsigned int)*(unsigned char *)((int)param_2 + 5) << 8 | (unsigned int)*(unsigned char *)(param_2 + 1);
-            if (((param_2[2] & 0x2000000) != 0) && (0x27 < uVar7)) {
-              *(unsigned short *)((int)param_2 + 0x17) =
-                   *(unsigned short *)((int)param_2 + 0x17) << 8 | *(unsigned short *)((int)param_2 + 0x17) >> 8;
-              *(unsigned short *)((int)param_2 + 0x19) =
-                   *(unsigned short *)((int)param_2 + 0x19) << 8 | *(unsigned short *)((int)param_2 + 0x19) >> 8;
-              *(unsigned int *)((int)param_2 + 0xb) =
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0xe) << 0x18 |
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0xd) << 0x10 | (unsigned int)*(unsigned char *)(param_2 + 3) << 8 |
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0xb);
-              *(unsigned int *)((int)param_2 + 0xf) =
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x12) << 0x18 |
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x11) << 0x10 | (unsigned int)*(unsigned char *)(param_2 + 4) << 8
-                   | (unsigned int)*(unsigned char *)((int)param_2 + 0xf);
-              *(unsigned int *)((int)param_2 + 0x13) =
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x16) << 0x18 |
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x15) << 0x10 | (unsigned int)*(unsigned char *)(param_2 + 5) << 8
-                   | (unsigned int)*(unsigned char *)((int)param_2 + 0x13);
-              *(unsigned int *)((int)param_2 + 0x1b) =
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x1e) << 0x18 |
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x1d) << 0x10 | (unsigned int)*(unsigned char *)(param_2 + 7) << 8
-                   | (unsigned int)*(unsigned char *)((int)param_2 + 0x1b);
-              *(unsigned int *)((int)param_2 + 0x1f) =
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x22) << 0x18 |
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x21) << 0x10 | (unsigned int)*(unsigned char *)(param_2 + 8) << 8
-                   | (unsigned int)*(unsigned char *)((int)param_2 + 0x1f);
-              *(unsigned int *)((int)param_2 + 0x23) =
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x26) << 0x18 |
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x25) << 0x10 | (unsigned int)*(unsigned char *)(param_2 + 9) << 8
-                   | (unsigned int)*(unsigned char *)((int)param_2 + 0x23);
-              *(unsigned int *)((int)param_2 + 0x27) =
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x2a) << 0x18 |
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x29) << 0x10 | (unsigned int)*(unsigned char *)(param_2 + 10) << 8
-                   | (unsigned int)*(unsigned char *)((int)param_2 + 0x27);
-              *(unsigned int *)((int)param_2 + 0x2b) =
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x2e) << 0x18 |
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x2d) << 0x10 |
-                   (unsigned int)*(unsigned char *)(param_2 + 0xb) << 8 | (unsigned int)*(unsigned char *)((int)param_2 + 0x2b);
-              *(unsigned int *)((int)param_2 + 0x2f) =
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x32) << 0x18 |
-                   (unsigned int)*(unsigned char *)((int)param_2 + 0x31) << 0x10 |
-                   (unsigned int)*(unsigned char *)(param_2 + 0xc) << 8 | (unsigned int)*(unsigned char *)((int)param_2 + 0x2f);
-              return uVar3;
-            }
-          }
-          uVar3 = 0xffffffffc00d3a9a;
-        }
-        else {
-          uVar3 = 0xffffffff80004001;
-        }
-      }
-    }
-  }
-  return uVar3;
-}
+    int hr;
+    Info_82E5BDC0 *info;
+    int invalid;
 
+    invalid = data == 0 || arg == 0;
+    if (invalid) {
+        hr = 0x80004003;
+    } else {
+        hr = fn_82E57820(data, arg, size);
+        if (hr >= 0) {
+            if (memcmp(&lbl_820ED058, &self->type, sizeof(GUID)) == 0) {
+                hr = fn_82E279A0(lbl_821533F8, data, size);
+            } else if (memcmp(&lbl_820F8EB8, &self->type, sizeof(GUID)) == 0) {
+                if (size < 0xc) {
+                    return 0xc00d3a9a;
+                }
+                data->magic = _byteswap_ulong(data->magic);
+                data->size = _byteswap_ushort(data->size);
+                data->version = _byteswap_ulong(data->version);
+                if ((data->flags & 2) == 0 || data->size < 0x28) {
+                    return 0xc00d3a9a;
+                }
+                info = &data->info;
+                info->f0c = _byteswap_ushort(info->f0c);
+                info->f0e = _byteswap_ushort(info->f0e);
+                info->f00 = _byteswap_ulong(info->f00);
+                info->f04 = _byteswap_ulong(info->f04);
+                info->f08 = _byteswap_ulong(info->f08);
+                info->f10 = _byteswap_ulong(info->f10);
+                info->f14 = _byteswap_ulong(info->f14);
+                info->f18 = _byteswap_ulong(info->f18);
+                info->f1c = _byteswap_ulong(info->f1c);
+                info->f20 = _byteswap_ulong(info->f20);
+                info->f24 = _byteswap_ulong(info->f24);
+            } else {
+                hr = 0x80004001;
+            }
+        }
+    }
+    return hr;
+}

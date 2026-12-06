@@ -1,96 +1,144 @@
-extern unsigned int *auStack_78;
-extern unsigned int *auStack_98;
-extern unsigned int *auStack_b0;
-extern unsigned int *auStack_d8;
-extern int fn_822315A0();
-extern int fn_82250A18();
-extern int fn_822ABA88();
-extern int fn_822EFBF0();
-extern int fn_823CF430();
-extern int fn_823E6A28();
-extern int fn_823F17E0();
-extern int fn_8288B760();
-extern int memcpy();
-extern unsigned int iStack_ac;
-extern unsigned int lbl_832975B0;
-extern unsigned int uStack_9c;
-extern unsigned int uStack_a0;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Matrix_823CF270 {
+    __vector4 rows[4];
+} Matrix_823CF270;
 
-unsigned __int64
-fn_823CF270(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,unsigned __int64 *param_5)
+typedef struct Config_823CF270 {
+    int pad0;
+    unsigned char enabled; /* 0x4 */
+} Config_823CF270;
 
+typedef struct Entry_823CF270 {
+    void **items; /* 0x0 */
+    char pad4[0xc];
+    unsigned int current; /* 0x10 */
+} Entry_823CF270;
+
+typedef struct Table_823CF270 {
+    Entry_823CF270 **entries;
+} Table_823CF270;
+
+typedef struct World_823CF270 {
+    char pad0[0xd4];
+    int paused; /* 0xd4 */
+} World_823CF270;
+
+typedef struct Camera_823CF270 {
+    char pad0[0x50];
+    __vector4 position; /* 0x50 */
+} Camera_823CF270;
+
+typedef struct Self_823CF270 {
+    char pad0[0x8];
+    Table_823CF270 *table; /* 0x8 */
+    char padC[0x84 - 0xc];
+    void *target; /* 0x84 */
+    char pad88[0x4b0 - 0x88];
+    World_823CF270 *world; /* 0x4b0 */
+    char pad4b4[0xc];
+    void *resolved; /* 0x4c0 */
+    char pad4c4[0xe10 - 0x4c4];
+    Camera_823CF270 *camera; /* 0xe10 */
+} Self_823CF270;
+
+typedef struct Value_823CF270 {
+    char pad0[0x168];
+    void *dynamic; /* 0x168 */
+    int enabled;   /* 0x16c */
+} Value_823CF270;
+
+typedef struct Sp_823CF270 {
+    void *px;
+    void *rep;
+} Sp_823CF270;
+
+typedef struct Target_823CF270 {
+    char *base;
+} Target_823CF270;
+
+typedef struct Slots_823CF270 {
+    int count;
+    int ids[7];
+} Slots_823CF270;
+
+typedef struct Hits_823CF270 {
+    int first;
+    unsigned int second;
+    Slots_823CF270 slots[2];
+} Hits_823CF270;
+
+extern Config_823CF270 *lbl_832975B0;
+extern Config_823CF270 *fn_82250A18(void);
+extern void fn_822315A0(void *rep);
+extern Sp_823CF270 *fn_822EFBF0(Sp_823CF270 *out, void *target);
+extern Value_823CF270 *fn_822ABA88(void *obj, int key);
+extern unsigned char fn_8288B760(void *obj);
+extern void fn_823E6A28(Self_823CF270 *self, Value_823CF270 *value, Hits_823CF270 *hits);
+extern void fn_823F17E0(char *target, int key, int index, __vector4 v, Matrix_823CF270 m,
+                        Hits_823CF270 *hits);
+extern void fn_823CF430(Self_823CF270 *self, int key, int index, int mode, __vector4 v, Hits_823CF270 *hits);
+
+static __forceinline Config_823CF270 *GetConfig(void)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned int *puVar5;
-  __int64 lVar6;
-  unsigned char auStack_d8 [28];
-  unsigned int *puStack_bc;
-  unsigned char auStack_b0 [4];
-  int iStack_ac;
-  struct { unsigned int first; unsigned int second; } stack_pair_a0;
-
-  unsigned int auStack_98 [8];
-  unsigned int auStack_78 [22];
-  
-  piVar1 = *(int **)(**(int **)(param_1 + 8) + param_3 * 4);
-  iVar2 = fn_822ABA88(*(unsigned int *)(piVar1[4] * 4 + *piVar1));
-  stack_pair_a0.first = 0xffffffff;
-  puVar5 = auStack_98;
-  auStack_98[0] = 0;
-  stack_pair_a0.second = 0xffffffff;
-  lVar6 = 7;
-  do {
-    puVar5 = puVar5 + 1;
-    *puVar5 = 0xffffffff;
-    lVar6 = lVar6 + -1;
-  } while (lVar6 != 0);
-  puVar5 = auStack_78;
-  auStack_78[0] = 0;
-  lVar6 = 7;
-  do {
-    puVar5 = puVar5 + 1;
-    *puVar5 = 0xffffffff;
-    lVar6 = lVar6 + -1;
-  } while (lVar6 != 0);
-  if (*(int *)(param_1 + 0x4c0) == 0) {
-    fn_823E6A28(param_1,iVar2,&stack_pair_a0.first);
-  }
-  if (*(int *)(*(int *)(param_1 + 0x4b0) + 0xd4) != 0) {
-    return 0;
-  }
-  iVar3 = lbl_832975B0;
-  if (lbl_832975B0 == 0) {
-    iVar3 = fn_82250A18();
-  }
-  if (*(char *)(iVar3 + 4) != '\0') {
-    iVar3 = *(int *)(param_1 + 0x84);
-    if (iVar3 == 0) {
-      return 1;
+    if (lbl_832975B0) {
+        return lbl_832975B0;
     }
-    if (*(int *)(iVar2 + 0x168) == 0) {
-      uVar4 = *(unsigned int *)(iVar2 + 0x16c);
-    }
-    else {
-      uVar4 = fn_8288B760();
-      uVar4 = uVar4 & 0xff;
-    }
-    if (uVar4 == 0) {
-      return 1;
-    }
-    puVar5 = (unsigned int *)fn_822EFBF0(auStack_b0,iVar3);
-    puStack_bc = &stack_pair_a0.first;
-    memcpy(auStack_d8,param_5 + 5,0x18);
-    fn_823F17E0((unsigned __int64)*(unsigned int *)*puVar5 + 0x930,param_2,param_3,*param_5,param_5[1],
-                      param_5[2],param_5[3],param_5[4]);
-    if (iStack_ac != 0) {
-      fn_822315A0();
-    }
-  }
-  fn_823CF430(param_1,param_2,param_3,param_4,&stack_pair_a0.first);
-  return 1;
+    return fn_82250A18();
 }
 
+static __forceinline void ResetSlots(Slots_823CF270 *slots)
+{
+    int i;
+    int *q = &slots->count;
+
+    slots->count = 0;
+    for (i = 0; i < 7; i++) {
+        q[i + 1] = -1;
+    }
+}
+
+int fn_823CF270(Self_823CF270 *self, int key, int index, int mode, Matrix_823CF270 *m)
+{
+    Entry_823CF270 *entry = self->table->entries[index];
+    Value_823CF270 *value = fn_822ABA88(entry->items[entry->current], key);
+    Hits_823CF270 hits;
+    __vector4 v;
+
+    hits.first = -1;
+    hits.second = -1;
+    ResetSlots(&hits.slots[0]);
+    ResetSlots(&hits.slots[1]);
+    if (self->resolved == 0) {
+        fn_823E6A28(self, value, &hits);
+    }
+    if (self->world->paused == 0) {
+        v = self->camera->position;
+        if (GetConfig()->enabled) {
+            void *target = self->target;
+
+            if (target != 0) {
+                int enabled;
+                Sp_823CF270 sp;
+
+                if (value->dynamic) {
+                    enabled = fn_8288B760(value->dynamic);
+                } else {
+                    enabled = value->enabled;
+                }
+                if (enabled) {
+                    fn_823F17E0(((Target_823CF270 *)fn_822EFBF0(&sp, target)->px)->base + 0x930, key, index,
+                                v, *m, &hits);
+                    if (sp.rep != 0) {
+                        fn_822315A0(sp.rep);
+                    }
+                    fn_823CF430(self, key, index, mode, v, &hits);
+                }
+            }
+        } else {
+            fn_823CF430(self, key, index, mode, v, &hits);
+        }
+        return 1;
+    }
+    return 0;
+}

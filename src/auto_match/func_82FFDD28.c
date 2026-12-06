@@ -1,52 +1,70 @@
-extern int fn_82FF8530();
-extern int fn_82FFDC78();
-extern int fn_82FFDE60();
-extern int fn_8302B558();
-extern int iRam83264324;
-extern unsigned int lbl_831BC768;
-extern unsigned int lbl_832645A4;
+typedef struct BigTable_82FFDD28 {
+    int head;        /* 0x00 */
+    int slots[0xc1]; /* 0x04 */
+    int count;       /* 0x308 */
+} BigTable_82FFDD28;
 
+typedef struct SmallTable_82FFDD28 {
+    int head;        /* 0x00 */
+    int slots[0x1f]; /* 0x04 */
+    int count;       /* 0x80 */
+} SmallTable_82FFDD28;
 
-void fn_82FFDD28(int param_1)
+typedef struct Obj_82FFDD28 {
+    int pad0;
+    char sub4[0x68];           /* 0x04 */
+    char sub6c[0x24];          /* 0x6c */
+    BigTable_82FFDD28 big;     /* 0x90 */
+    char sub39c[0x80];         /* 0x39c */
+    SmallTable_82FFDD28 small; /* 0x41c */
+} Obj_82FFDD28;
 
+extern int fn_82FF8530(void *self);
+extern void fn_82FFDC78(Obj_82FFDD28 *self);
+extern int fn_82FFDE60(void *self, int a, int b, int c);
+extern void fn_8302B558(void *self);
+extern int lbl_8326430C[];
+extern int lbl_831BC768;
+extern int lbl_832645A4;
+
+static __forceinline void ResetBig(BigTable_82FFDD28 *table)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  __int64 lVar4;
-  
-  lbl_832645A4 = iRam83264324;
-  if (iRam83264324 == -1) {
-    lbl_832645A4 = lbl_831BC768;
-  }
-  fn_8302B558(param_1 + 0x39c);
-  iVar1 = fn_82FF8530(param_1 + 4);
-  iVar2 = lbl_831BC768;
-  if (iVar1 == 1) {
-    *(unsigned int *)(param_1 + 0x398) = 0;
-    *(int *)(param_1 + 0x90) = iVar2;
-    puVar3 = (unsigned int *)(param_1 + 0x90);
-    lVar4 = 0xc1;
-    do {
-      puVar3 = puVar3 + 1;
-      *puVar3 = 0;
-      iVar2 = lbl_831BC768;
-      lVar4 = lVar4 + -1;
-    } while (lVar4 != 0);
-    *(unsigned int *)(param_1 + 0x49c) = 0;
-    puVar3 = (unsigned int *)(param_1 + 0x41c);
-    *(int *)(param_1 + 0x41c) = iVar2;
-    lVar4 = 0x1f;
-    do {
-      puVar3 = puVar3 + 1;
-      *puVar3 = 0;
-      lVar4 = lVar4 + -1;
-    } while (lVar4 != 0);
-    iVar2 = fn_82FFDE60(param_1 + 0x6c,10,0xffffffffffffffff,lbl_831BC768);
-    if (iVar2 == 1) {
-      fn_82FFDC78(param_1);
+    int i;
+    int *q = &table->head;
+    int g = lbl_831BC768;
+
+    table->count = 0;
+    table->head = g;
+    for (i = 0; i < 0xc1; i++) {
+        q[i + 1] = 0;
     }
-  }
-  return;
 }
 
+static __forceinline void ResetSmall(SmallTable_82FFDD28 *table)
+{
+    int i;
+    int *q = &table->head;
+    int g = lbl_831BC768;
+
+    table->head = g;
+    table->count = 0;
+    for (i = 0; i < 0x1f; i++) {
+        q[i + 1] = 0;
+    }
+}
+
+void fn_82FFDD28(Obj_82FFDD28 *self)
+{
+    int value;
+
+    value = lbl_8326430C[6];
+    lbl_832645A4 = value == -1 ? lbl_831BC768 : value;
+    fn_8302B558(self->sub39c);
+    if (fn_82FF8530(self->sub4) == 1) {
+        ResetBig(&self->big);
+        ResetSmall(&self->small);
+        if (fn_82FFDE60(self->sub6c, 10, -1, lbl_831BC768) == 1) {
+            fn_82FFDC78(self);
+        }
+    }
+}

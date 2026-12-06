@@ -1,45 +1,26 @@
-void fn_8280E048(float *param_1,int param_2,int param_3,__int64 param_4)
+typedef struct Vec3_8280E048 {
+    float x, y, z;
+} Vec3_8280E048;
 
+typedef struct Quat_8280E048 {
+    float x, y, z, w;
+} Quat_8280E048;
+
+/* Rotates `count` vectors by the quaternion q (q * v * conjugate(q)). */
+void fn_8280E048(const Quat_8280E048 *q, const Vec3_8280E048 *in, Vec3_8280E048 *out, unsigned int count)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float *pfVar11;
-  float *pfVar12;
-  
-  if ((int)param_4 == 0) {
-    return;
-  }
-  pfVar11 = (float *)(param_3 + -4);
-  pfVar12 = (float *)(param_2 + 4);
-  do {
-    fVar1 = pfVar12[-1];
-    fVar2 = param_1[1];
-    fVar3 = *pfVar12;
-    fVar4 = pfVar12[1];
-    fVar5 = param_1[2];
-    fVar6 = param_1[3];
-    fVar7 = *param_1;
-    fVar10 = fVar3 * fVar7 + (fVar4 * fVar6 - fVar1 * fVar2);
-    fVar8 = fVar4 * fVar2 + (fVar1 * fVar6 - fVar3 * fVar5);
-    fVar9 = fVar3 * fVar2 + fVar1 * fVar7 + fVar4 * fVar5;
-    fVar1 = fVar1 * fVar5 + (fVar3 * fVar6 - fVar4 * fVar7);
-    pfVar11[1] = -(fVar5 * fVar1 - (fVar6 * fVar8 + fVar7 * fVar9 + fVar2 * fVar10));
-    *(float *)((param_3 - param_2) + (int)pfVar12) =
-         -(*param_1 * fVar10 - (fVar9 * param_1[1] + param_1[3] * fVar1 + param_1[2] * fVar8));
-    pfVar12 = pfVar12 + 3;
-    pfVar11 = pfVar11 + 3;
-    *pfVar11 = -(fVar8 * param_1[1] - (*param_1 * fVar1 + param_1[2] * fVar9 + param_1[3] * fVar10))
-    ;
-    param_4 = param_4 + -1;
-  } while (param_4 != 0);
-  return;
+    unsigned int n = count;
+    const Quat_8280E048 *rotation = q;
+    unsigned int i;
+    for (i = 0; i < n; i++) {
+        float vy = in[i].y;
+        float b = in[i].z * rotation->y + (in[i].x * rotation->w - in[i].y * rotation->z);
+        float d = in[i].x * rotation->z + (in[i].y * rotation->w - in[i].z * rotation->x);
+        float c;
+        float a = in[i].y * rotation->x + (in[i].z * rotation->w - in[i].x * rotation->y);
+        c = vy * rotation->y + (in[i].x * rotation->x + in[i].z * rotation->z);
+        out[i].x = rotation->y * a + rotation->x * c + rotation->w * b - rotation->z * d;
+        out[i].y = q->z * b + rotation->w * d + c * q->y - rotation->x * a;
+        out[i].z = rotation->w * a + rotation->z * c + rotation->x * d - b * rotation->y;
+    }
 }
-
