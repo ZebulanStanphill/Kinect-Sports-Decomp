@@ -1,32 +1,37 @@
-extern int fn_8265C940();
-extern int fn_82A2B598();
-extern int fn_82A2B5E0();
+typedef struct Object_82A1BB50 {
+    int unk0;
+    int unk4;
+    unsigned int flags;
+} Object_82A1BB50;
 
+extern void *fn_8265C940(unsigned int size, unsigned int allocFlags);
+extern Object_82A1BB50 *fn_82A2B598(int a, int b, void *mem, unsigned int size);
+extern unsigned int fn_82A2B5E0(int a, int b);
 
-unsigned __int64 fn_82A1BB50(unsigned int param_1,unsigned __int64 param_2,unsigned __int64 param_3,int *param_4)
-
+int fn_82A1BB50(unsigned int type, int a, int b, Object_82A1BB50 **out)
 {
-  __int64 lVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  
-  uVar3 = 0;
-  if (param_1 < 2) {
-    uVar3 = fn_82A2B5E0(param_2,param_3);
-  }
-  lVar1 = fn_8265C940(uVar3,0x24830000);
-  if (lVar1 == 0) {
-    uVar3 = 0xffffffff8007000e;
-  }
-  else {
-    iVar2 = 0;
-    if (param_1 < 2) {
-      iVar2 = fn_82A2B598(param_2,param_3,lVar1,uVar3);
-    }
-    uVar3 = 0;
-    *(unsigned int *)(iVar2 + 8) = *(unsigned int *)(iVar2 + 8) | 0x40000000;
-    *param_4 = iVar2;
-  }
-  return uVar3;
-}
+    unsigned int size = 0;
+    void *mem;
+    Object_82A1BB50 *obj;
 
+    switch (type) {
+    case 0:
+    case 1:
+        size = fn_82A2B5E0(a, b);
+        break;
+    }
+    mem = fn_8265C940(size, 0x24830000);
+    if (mem == 0) {
+        return 0x8007000e;
+    }
+    obj = 0;
+    switch (type) {
+    case 0:
+    case 1:
+        obj = fn_82A2B598(a, b, mem, size);
+        break;
+    }
+    obj->flags |= 0x40000000;
+    *out = obj;
+    return 0;
+}

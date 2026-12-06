@@ -1,101 +1,100 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_5d;
-extern int fn_826BC900();
-extern unsigned int uStack_5e;
-extern unsigned int uStack_5f;
-extern unsigned int uStack_60;
+enum {
+    FORMAT_FIXED = 0,
+    FORMAT_EXPONENT = 1,
+    FORMAT_GENERAL = 2
+};
 
+typedef struct DoubleFormatter_826EF5E8 {
+    void *vtable;
+    int pad4;
+    unsigned char converted;
+    char pad9[3];
+    void *sinkVtable;
+    unsigned int precision : 5;
+    unsigned int width : 5;
+    unsigned int pad10 : 22;
+    unsigned char fill : 7;
+    unsigned char pad14 : 1;
+    unsigned char pad15 : 7;
+    unsigned char showSign : 1;
+    unsigned char upperCase : 1;
+    unsigned char blankSign : 1;
+    unsigned char leftAlign : 1;
+    unsigned char alternate : 1;
+    unsigned char pad16 : 4;
+    char *cursor;
+    int format;
+    double value;
+    int length;
+    char buffer[0x15c];
+} DoubleFormatter_826EF5E8;
 
-void fn_826EF5E8(int param_1)
+extern int fn_826BC900(char *buf, int size, const char *fmt, ...);
 
+void fn_826EF5E8(DoubleFormatter_826EF5E8 *self)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  char *pcVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  char cVar6;
-  unsigned char *puVar7;
-  int iVar8;
-  unsigned char uStack_60;
-  unsigned char uStack_5f;
-  unsigned char uStack_5e;
-  unsigned char auStack_5d [29];
-  unsigned char auStack_40 [16];
-  
-  if (*(char *)(param_1 + 8) == '\0') {
-    uVar2 = *(unsigned int *)(param_1 + 0x1c);
-    cVar6 = ' ';
-    if (uVar2 == 0) {
-      cVar6 = 'f';
-    }
-    else if (uVar2 == 1) {
-      cVar6 = (-((*(unsigned char *)(param_1 + 0x16) & 0x80) != 0) & 0xe0U) + 0x65;
-    }
-    else if (uVar2 < 3) {
-      cVar6 = (-((*(unsigned char *)(param_1 + 0x16) & 0x80) != 0) & 0xe0U) + 0x67;
-    }
-    puVar7 = &uStack_5e;
-    uStack_60 = 0x25;
-    uStack_5f = 0x25;
-    if ((*(unsigned char *)(param_1 + 0x15) & 1) != 0) {
-      puVar7 = auStack_5d;
-      uStack_5e = 0x2b;
-    }
-    bVar1 = *(unsigned char *)(param_1 + 0x16);
-    if ((bVar1 & 0x10) != 0) {
-      *puVar7 = 0x23;
-      puVar7 = puVar7 + 1;
-    }
-    if ((bVar1 & 0x40) != 0) {
-      *puVar7 = 0x20;
-      puVar7 = puVar7 + 1;
-    }
-    if ((bVar1 & 0x20) != 0) {
-      *puVar7 = 0x2d;
-      puVar7 = puVar7 + 1;
-    }
-    if ((*(unsigned char *)(param_1 + 0x14) & 0xfe) == 0x60) {
-      *puVar7 = 0x30;
-      puVar7 = puVar7 + 1;
-    }
-    uVar2 = *(unsigned int *)(param_1 + 0x10);
-    uVar4 = uVar2 >> 0x16 & 0x1f;
-    if (uVar4 == 1) {
-      *puVar7 = 0x2e;
-      puVar7[1] = 0x25;
-      puVar7[2] = 100;
-      puVar7[3] = cVar6;
-      puVar7[4] = 0;
-      fn_826BC900(auStack_40,0x20,&uStack_60,uVar2 >> 0x1b);
-    }
-    else {
-      *puVar7 = 0x25;
-      puVar7[1] = 100;
-      puVar7[2] = 0x2e;
-      puVar7[3] = 0x25;
-      puVar7[4] = 100;
-      puVar7[5] = cVar6;
-      puVar7[6] = 0;
-      fn_826BC900(auStack_40,0x20,&uStack_60,uVar4,uVar2 >> 0x1b);
-    }
-    iVar8 = param_1 + 0x2c;
-    uVar5 = fn_826BC900(iVar8,0x15c,auStack_40,*(unsigned __int64 *)(param_1 + 0x20));
-    *(unsigned int *)(param_1 + 0x28) = uVar5;
-    *(int *)(param_1 + 0x18) = iVar8;
-    cVar6 = *(char *)(param_1 + 0x2c);
-    while (cVar6 != '\0') {
-      pcVar3 = *(char **)(param_1 + 0x18);
-      if (*pcVar3 == ',') {
-        *pcVar3 = '.';
-        break;
-      }
-      *(char **)(param_1 + 0x18) = pcVar3 + 1;
-      cVar6 = pcVar3[1];
-    }
-    *(int *)(param_1 + 0x18) = iVar8;
-    *(unsigned char *)(param_1 + 8) = 1;
-  }
-  return;
-}
+    char spec[32];
+    char format[32];
+    char *p;
+    char type;
 
+    if (self->converted) {
+        return;
+    }
+    type = ' ';
+    switch (self->format) {
+    case FORMAT_FIXED:
+        type = 'f';
+        break;
+    case FORMAT_EXPONENT:
+        type = self->upperCase ? 'E' : 'e';
+        break;
+    case FORMAT_GENERAL:
+        type = self->upperCase ? 'G' : 'g';
+        break;
+    }
+    spec[0] = '%';
+    spec[1] = '%';
+    p = spec + 2;
+    if (self->showSign) {
+        *p++ = '+';
+    }
+    if (self->alternate) {
+        *p++ = '#';
+    }
+    if (self->blankSign) {
+        *p++ = ' ';
+    }
+    if (self->leftAlign) {
+        *p++ = '-';
+    }
+    if (self->fill == '0') {
+        *p++ = '0';
+    }
+    if (self->width != 1) {
+        *p++ = '%';
+        *p++ = 'd';
+        *p++ = '.';
+        *p++ = '%';
+        *p++ = 'd';
+        *p++ = type;
+        *p = 0;
+        fn_826BC900(format, sizeof(format), spec, self->width, self->precision);
+    } else {
+        *p++ = '.';
+        *p++ = '%';
+        *p++ = 'd';
+        *p++ = type;
+        *p = 0;
+        fn_826BC900(format, sizeof(format), spec, self->precision);
+    }
+    self->length = fn_826BC900(self->buffer, sizeof(self->buffer), format, self->value);
+    for (self->cursor = self->buffer; *self->cursor != 0; self->cursor++) {
+        if (*self->cursor == ',') {
+            *self->cursor = '.';
+            break;
+        }
+    }
+    self->cursor = self->buffer;
+    self->converted = 1;
+}

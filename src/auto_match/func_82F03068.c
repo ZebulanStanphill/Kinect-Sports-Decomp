@@ -1,104 +1,85 @@
-void fn_82F03068(int param_1,int param_2)
+typedef void (*Filter_82F03068)(unsigned char *srcY, unsigned char *srcU, unsigned char *srcV,
+                                unsigned char *dstY, unsigned char *dstU, unsigned char *dstV, int width,
+                                int height, int chromaWidth, int chromaHeight, int lumaStride,
+                                int chromaStride, int context);
 
+typedef struct Decoder_82F03068 {
+    char pad0[0x10];
+    int mode; /* 0x10 */
+    char pad14[0x6b8 - 0x14];
+    int width;  /* 0x6b8 */
+    int height; /* 0x6bc */
+    char pad6c0[0x818 - 0x6c0];
+    Filter_82F03068 horizontal; /* 0x818 */
+    Filter_82F03068 vertical;   /* 0x81c */
+    char pad820[0x91c - 0x820];
+    int filterContext; /* 0x91c */
+    char pad920[0x1c40 - 0x920];
+    unsigned char *scratch; /* 0x1c40 */
+    char pad1c44[0x4a94 - 0x1c44];
+    unsigned char *planeY; /* 0x4a94 */
+    unsigned char *planeU; /* 0x4a98 */
+    unsigned char *planeV; /* 0x4a9c */
+} Decoder_82F03068;
+
+/* Resamples the decoded planes by 2 where the mode asks for it and packs the result into the scratch
+ * buffer, Y then U then V. */
+void fn_82F03068(Decoder_82F03068 *dec, unsigned char *buffer)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned char *puVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  unsigned char *puVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  
-  iVar7 = *(int *)(param_1 + 0x6b8);
-  iVar11 = *(int *)(param_1 + 0x6bc);
-  iVar16 = *(int *)(param_1 + 0x4a94);
-  iVar15 = iVar11 * iVar7;
-  iVar14 = *(int *)(param_1 + 0x4a98);
-  iVar12 = *(int *)(param_1 + 0x4a9c);
-  iVar3 = iVar7 >> 1;
-  iVar4 = iVar11 >> 1;
-  iVar8 = iVar15 + param_2;
-  iVar1 = 1 << (*(unsigned int *)(param_1 + 0x10) & 1);
-  iVar2 = 1 << ((int)*(unsigned int *)(param_1 + 0x10) >> 1 & 1U);
-  iVar10 = (iVar15 >> 2) + iVar8;
-  if (iVar1 == 2) {
-    (**(int (***)())(param_1 + 0x818))(param_2,iVar8,iVar10,iVar16,iVar14,iVar12,iVar7,iVar11);
-    if (iVar2 != 2) goto LAB_82f03168;
-    iVar13 = iVar15 + *(int *)(param_1 + 0x1c40);
-    iVar6 = *(int *)(param_1 + 0x1c40);
-    iVar8 = iVar14;
-    iVar10 = iVar12;
-    iVar12 = (iVar15 >> 2) + iVar13;
-    param_2 = iVar16;
-  }
-  else {
-    iVar6 = iVar16;
-    iVar13 = iVar14;
-    if (iVar2 != 2) goto LAB_82f03168;
-  }
-  iVar16 = iVar6;
-  (**(int (***)())(param_1 + 0x81c))(param_2,iVar8,iVar10,iVar16,iVar13,iVar12,iVar7,iVar11);
-  iVar14 = iVar13;
-LAB_82f03168:
-  puVar9 = *(unsigned char **)(param_1 + 0x1c40);
-  iVar8 = 0;
-  if (0 < iVar11) {
-    do {
-      iVar10 = 0;
-      if (0 < iVar7) {
-        do {
-          puVar5 = (unsigned char *)(iVar10 + iVar16);
-          iVar10 = iVar10 + iVar1;
-          *puVar9 = *puVar5;
-          puVar9 = puVar9 + 1;
-        } while (iVar10 < iVar7);
-      }
-      iVar8 = iVar8 + iVar2;
-      iVar16 = iVar7 * iVar2 + iVar16;
-    } while (iVar8 < iVar11);
-  }
-  iVar7 = 0;
-  if (0 < iVar4) {
-    do {
-      iVar11 = 0;
-      if (0 < iVar3) {
-        do {
-          puVar5 = (unsigned char *)(iVar11 + iVar14);
-          iVar11 = iVar11 + iVar1;
-          *puVar9 = *puVar5;
-          puVar9 = puVar9 + 1;
-        } while (iVar11 < iVar3);
-      }
-      iVar7 = iVar7 + iVar2;
-      iVar14 = iVar3 * iVar2 + iVar14;
-    } while (iVar7 < iVar4);
-  }
-  iVar7 = 0;
-  if (0 < iVar4) {
-    puVar9 = puVar9 + -1;
-    do {
-      iVar11 = 0;
-      if (0 < iVar3) {
-        do {
-          puVar5 = (unsigned char *)(iVar11 + iVar12);
-          iVar11 = iVar11 + iVar1;
-          puVar9 = puVar9 + 1;
-          *puVar9 = *puVar5;
-        } while (iVar11 < iVar3);
-      }
-      iVar7 = iVar7 + iVar2;
-      iVar12 = iVar3 * iVar2 + iVar12;
-    } while (iVar7 < iVar4);
-  }
-  return;
-}
+    int yStep = 1 << ((dec->mode >> 1) & 1);
+    unsigned char *resY = dec->planeY;
+    unsigned char *resU = dec->planeU;
+    int xStep = 1 << (dec->mode & 1);
+    unsigned char *resV = dec->planeV;
+    int width = dec->width;
+    int chromaWidth = width >> 1;
+    int height = dec->height;
+    int size = width * height;
+    int chromaHeight = height >> 1;
+    unsigned char *srcY = buffer;
+    unsigned char *srcU = buffer + size;
+    unsigned char *srcV = srcU + (size >> 2);
+    int x;
+    int y;
+    unsigned char *out;
+    unsigned char *row;
 
+    if (xStep == 2) {
+        dec->horizontal(srcY, srcU, srcV, resY, resU, resV, width, height, chromaWidth, chromaHeight, width,
+                        chromaWidth, dec->filterContext);
+        if (yStep == 2) {
+            srcY = resY;
+            srcU = resU;
+            srcV = resV;
+            resY = dec->scratch;
+            resU = resY + size;
+            resV = resU + (size >> 2);
+        }
+    }
+    if (yStep == 2) {
+        dec->vertical(srcY, srcU, srcV, resY, resU, resV, width, height, chromaWidth, chromaHeight, width,
+                      chromaWidth, dec->filterContext);
+    }
+    out = dec->scratch;
+    row = resY;
+    for (y = 0; y < height; y += yStep) {
+        for (x = 0; x < width; x += xStep) {
+            *out++ = row[x];
+        }
+        row += yStep * width;
+    }
+    row = resU;
+    for (y = 0; y < chromaHeight; y += yStep) {
+        for (x = 0; x < chromaWidth; x += xStep) {
+            *out++ = row[x];
+        }
+        row += yStep * chromaWidth;
+    }
+    row = resV;
+    for (y = 0; y < chromaHeight; y += yStep) {
+        for (x = 0; x < chromaWidth; x += xStep) {
+            *out++ = row[x];
+        }
+        row += yStep * chromaWidth;
+    }
+}

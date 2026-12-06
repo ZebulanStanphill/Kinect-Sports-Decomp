@@ -1,133 +1,207 @@
-typedef unsigned char bool;
-#define TBLr 0
-extern unsigned int *auStack_50;
-extern int fn_829C9438();
-extern int fn_829C9E18();
-extern int fn_829CD3E8();
-extern int fn_829F4F68();
-extern int fn_829F5000();
-extern int fn_829F5230();
-extern int fn_82A2AFD8();
-extern int fn_82A2AFE0();
-extern int iRam8321731c;
-extern int iRam83217330;
-extern unsigned int lbl_83217164;
-extern unsigned int lbl_83217270;
-extern unsigned int lbl_83217324;
-extern unsigned int lbl_8321733C;
-extern unsigned int lbl_83217344;
-extern unsigned int lbl_832178DC;
-extern unsigned int uRam832154c8;
-extern unsigned __int64 storeWordConditionalIndexed();
+#include <string.h>
+#define __sync() __emit(0x7C0004AC)
 
+long _InterlockedExchange(long volatile *target, long value);
+extern unsigned __int64 __mftb();
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Surface_829CDC78 {
+    char pad00[0x68];
+    unsigned int size; /* 0x68 */
+    char pad6c[0xc];
+    unsigned int kind; /* 0x78 */
+} Surface_829CDC78;
 
-void fn_829CDC78(int param_1)
+typedef struct Context_829CDC78 {
+    char pad000[0x20];
+    char fence[0xb8]; /* 0x020 */
+    int flagA;        /* 0x0d8 */
+    int flagB;        /* 0x0dc */
+    int flagC;        /* 0x0e0 */
+    char pad0e4[0x2c];
+    Surface_829CDC78 *source; /* 0x110 */
+    Surface_829CDC78 *target; /* 0x114 */
+    int pad118;
+    unsigned int pitch; /* 0x11c */
+} Context_829CDC78;
 
+typedef struct Entry_829CDC78 {
+    char pad00[0x18];
+    unsigned int flags;        /* 0x18 */
+    int enabled;               /* 0x1c */
+    int args[5];               /* 0x20 */
+    Context_829CDC78 *context; /* 0x34 */
+    unsigned int time;         /* 0x38 */
+} Entry_829CDC78;
+
+typedef struct Frame_829CDC78 {
+    unsigned int front;      /* 0x00 */
+    unsigned int fence;      /* 0x04 */
+    unsigned int flags;      /* 0x08 */
+    unsigned int depth;      /* 0x0c */
+    unsigned int targets[3]; /* 0x10 */
+    void *items;             /* 0x1c */
+    unsigned int mask;       /* 0x20 */
+    unsigned int busy;       /* 0x24 */
+} Frame_829CDC78;
+
+typedef struct State_829CDC78 {
+    char pad00[0xb4];
+    void *items[4]; /* 0xb4 */
+} State_829CDC78;
+
+typedef struct Globals_829CDC78 {
+    unsigned int options; /* 0x0000 */
+    char pad0004[0x4c8 - 0x4];
+    unsigned int time; /* 0x04c8 */
+    char pad04cc[0x2164 - 0x4cc];
+    int keep; /* 0x2164 */
+    char pad2168[0x2270 - 0x2168];
+    State_829CDC78 *state; /* 0x2270 */
+    char pad2274[0x231c - 0x2274];
+    long context; /* 0x231c */
+    int pad2320;
+    Entry_829CDC78 *pending[2]; /* 0x2324 */
+    char lock[4];               /* 0x232c */
+    int busy;                   /* 0x2330 */
+    char pad2334[0x8];
+    unsigned int pendingIndex; /* 0x233c */
+    int pad2340;
+    Frame_829CDC78 frames[5]; /* 0x2344 */
+    char pad240c[0x28dc - 0x240c];
+    unsigned int fence; /* 0x28dc */
+} Globals_829CDC78;
+
+typedef struct Message2_829CDC78 {
+    int status;
+    Entry_829CDC78 *entry;
+} Message2_829CDC78;
+
+typedef struct Message3_829CDC78 {
+    int status;
+    Entry_829CDC78 *entry;
+    Frame_829CDC78 *frame;
+} Message3_829CDC78;
+
+extern Globals_829CDC78 lbl_83215000;
+
+extern unsigned char KfAcquireSpinLock(void *lock);
+extern void KfReleaseSpinLock(void *lock, unsigned char irql);
+extern void fn_829F5000(int kind, void *message, unsigned int size);
+extern Surface_829CDC78 *fn_829C9E18(void);
+extern int fn_829CD3E8(Surface_829CDC78 *surface);
+extern void fn_829F5230(unsigned int size, unsigned int pitch, Context_829CDC78 *context, unsigned int target,
+                        int a, int b, int c, int d, int e);
+extern void fn_829C9438(Frame_829CDC78 *frame);
+extern void fn_82A2AFD8(void);
+extern void fn_829F4F68(void *fence);
+extern void fn_82A2AFE0(void);
+
+static __forceinline void NotifyStart_829CDC78(Entry_829CDC78 *entry)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  char in_RESERVE;
-  unsigned char in_cr0;
-  unsigned char auStack_50 [8];
-  unsigned char *puStack_48;
-  
-  iVar5 = 0;
-  iVar6 = 0;
-  uVar7 = 0;
-  if (iRam83217330 == 0) {
-    uVar2 = KfAcquireSpinLock(0xffffffff8321732c);
-    iVar6 = (&lbl_83217324)[lbl_8321733C];
-    if ((iVar6 != 0) && (*(int *)(iVar6 + 0x34) == 0)) {
-      do {
-        iVar5 = iRam8321731c;
-        if (in_RESERVE != '\0') {
-          iRam8321731c = storeWordConditionalIndexed(0,0,0xffffffff8321731c);
-          in_cr0 = 2;
-        }
-      } while (!(bool)(in_cr0 >> 1 & 1));
-      if (iVar5 != 0) {
-        uVar1 = TBLr;
-        uRam832154c8 = (unsigned int)uVar1;
-        uVar7 = (unsigned __int64)*(unsigned int *)(iVar6 + 0x18);
-        *(int *)(iVar6 + 0x34) = iVar5;
-        iRam83217330 = 1;
-      }
-    }
-    KfReleaseSpinLock(0xffffffff8321732c,uVar2);
-  }
-  fn_829F5000(10,auStack_50,8);
-  uVar4 = 0;
-  if (((uVar7 == 0) || (iVar5 == 0)) || (*(int *)(iVar5 + 0x110) == 0)) {
-    uVar7 = 0;
-  }
-  else {
-    iVar3 = fn_829C9E18();
-    *(int *)(iVar5 + 0x114) = iVar3;
-    if ((iVar3 != 0) && (*(int *)(iVar6 + 0x1c) != 0)) {
-      if (*(int *)(iVar3 + 0x78) == 1) {
-        if (lbl_83217164 == 0) {
-          fn_829CD3E8();
-          *(unsigned int *)(iVar5 + 0x114) = 0;
-        }
-        else {
-          uVar7 = uVar7 << 0x20 | uVar7 & 0xfffffffffffffeff;
-        }
-      }
-      else {
-        uVar7 = uVar7 << 0x20 | uVar7 & 0xfffffffffffffffd;
-      }
-    }
-    if (*(int *)(iVar5 + 0x114) == 0) {
-      uVar7 = (uVar7 & 0xfffffff9) << 0x20 | uVar7 & 0xfffffef9;
-    }
-    else {
-      uVar4 = *(unsigned int *)(*(int *)(iVar5 + 0x114) + 0x68) >> 2;
-    }
-    fn_829F5230(*(unsigned int *)(*(int *)(iVar5 + 0x110) + 0x68) >> 3,*(unsigned int *)(iVar5 + 0x11c) >> 2,
-                    iVar5,uVar4,*(unsigned int *)(iVar6 + 0x20),*(unsigned int *)(iVar6 + 0x24),
-                    *(unsigned int *)(iVar6 + 0x28),*(unsigned int *)(iVar6 + 0x2c));
-  }
-  uVar4 = 0;
-  if (iVar5 != 0) {
-    uVar4 = (unsigned int)(*(int *)(iVar5 + 0xd8) != 0);
-    if (*(int *)(iVar5 + 0xdc) != 0) {
-      uVar4 = uVar4 | 2;
-    }
-    if (*(int *)(iVar5 + 0xe0) != 0) {
-      uVar4 = uVar4 | 4;
-    }
-  }
-  param_1 = param_1 * 0x28;
-  *(unsigned int *)(param_1 + -0x7cde8cb8) = -(unsigned int)(uVar7 != 0) & lbl_832178DC;
-  *(int *)(param_1 + -0x7cde8cb4) = (int)uVar7;
-  if ((uVar7 & 0x20) == 0) {
-    iVar3 = 0;
-  }
-  else {
-    iVar3 = lbl_83217270 + 0xb4;
-  }
-  *(int *)(param_1 + -0x7cde8ca0) = iVar3;
-  *(unsigned int *)(param_1 + -0x7cde8c9c) = uVar4;
-  fn_829C9438(&lbl_83217344 + param_1);
-  if ((uVar7 & 0x20) != 0) {
-    fn_82A2AFD8();
-    fn_829F4F68(iVar5 + 0x20);
-    fn_82A2AFE0();
-  }
-  if (iVar6 != 0) {
-    uVar2 = TBLr;
-    *(int *)(iVar6 + 0x38) = (int)uVar2;
-  }
-  puStack_48 = &lbl_83217344 + param_1;
-  fn_829F5000(0xb,auStack_50,0xc);
-  sync(0);
-  return;
+    Message2_829CDC78 message;
+
+    memset(&message, 0, sizeof(message));
+    message.status = 0;
+    message.entry = entry;
+    fn_829F5000(10, &message, sizeof(message));
 }
 
+static __forceinline void NotifyEnd_829CDC78(Entry_829CDC78 *entry, Frame_829CDC78 *frame)
+{
+    Message3_829CDC78 message;
+
+    memset(&message, 0, sizeof(message));
+    message.status = 0;
+    message.entry = entry;
+    message.frame = frame;
+    fn_829F5000(11, &message, sizeof(message));
+}
+
+void fn_829CDC78(unsigned int index)
+{
+    Context_829CDC78 *context;
+    Entry_829CDC78 *entry;
+    Frame_829CDC78 *frame;
+    Surface_829CDC78 *surface;
+    unsigned int flags;
+    unsigned int target;
+    unsigned int size;
+    unsigned int pitch;
+    unsigned int mask;
+    unsigned int items;
+    unsigned char irql;
+
+    context = 0;
+    entry = 0;
+    flags = 0;
+    if (lbl_83215000.busy == 0) {
+        irql = KfAcquireSpinLock(lbl_83215000.lock);
+        entry = lbl_83215000.pending[lbl_83215000.pendingIndex];
+        if (entry != 0 && entry->context == 0) {
+            context = (Context_829CDC78 *)_InterlockedExchange(&lbl_83215000.context, 0);
+            if (context != 0) {
+                lbl_83215000.time = (unsigned int)__mftb();
+                flags = entry->flags;
+                entry->context = context;
+                lbl_83215000.busy = 1;
+            }
+        }
+        KfReleaseSpinLock(lbl_83215000.lock, irql);
+    }
+    NotifyStart_829CDC78(entry);
+    target = 0;
+    if (flags != 0 && context != 0 && context->source != 0) {
+        surface = fn_829C9E18();
+        context->target = surface;
+        if (surface != 0 && entry->enabled != 0) {
+            if (surface->kind == 1) {
+                if (lbl_83215000.keep == 0) {
+                    fn_829CD3E8(surface);
+                    context->target = 0;
+                } else {
+                    flags &= ~0x100;
+                }
+            } else {
+                flags &= ~0x2;
+            }
+        }
+        size = context->source->size >> 3;
+        pitch = context->pitch >> 2;
+        if (context->target != 0) {
+            /* The binary still tests option bit 0x40 here (a dead compare), so both arms are kept. */
+            target = (lbl_83215000.options & 0x40) ? context->target->size >> 2 : context->target->size >> 2;
+        } else {
+            flags &= ~0x6;
+            flags &= ~0x100;
+        }
+        fn_829F5230(size, pitch, context, target, entry->args[0], entry->args[1], entry->args[2],
+                    entry->args[3], entry->args[4]);
+    } else {
+        flags = 0;
+    }
+    mask = 0;
+    if (context != 0) {
+        if (context->flagA != 0)
+            mask = 1;
+        if (context->flagB != 0)
+            mask |= 2;
+        if (context->flagC != 0)
+            mask |= 4;
+    }
+    frame = &lbl_83215000.frames[index];
+    frame->fence = flags != 0 ? lbl_83215000.fence : 0;
+    frame->flags = flags;
+    items = flags & 0x20;
+    frame->items = items != 0 ? lbl_83215000.state->items : 0;
+    frame->mask = mask;
+    fn_829C9438(frame);
+    if (items != 0) {
+        fn_82A2AFD8();
+        fn_829F4F68(context->fence);
+        fn_82A2AFE0();
+    }
+    if (entry != 0)
+        entry->time = (unsigned int)__mftb();
+    NotifyEnd_829CDC78(entry, frame);
+    __sync();
+}

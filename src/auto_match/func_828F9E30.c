@@ -1,130 +1,93 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82F65390();
-extern int fn_82F66A80();
-extern int fn_82F68CC0();
-extern int fn_82F6B020();
-extern int fn_82F6DF30();
-extern int fn_82F6E8D4();
-extern unsigned int lbl_82029758;
-extern unsigned int register0x0000000c;
-extern unsigned int stack0x00000000;
+typedef struct Lexer_828F9E30 {
+    int pad0;
+    unsigned char *end; /* 0x4 */
+} Lexer_828F9E30;
 
+typedef struct Special_828F9E30 {
+    const char *name;
 
-unsigned __int64 fn_828F9E30(int param_1,unsigned __int64 param_2,double *param_3)
+    union {
+        float f;
+        unsigned int bits;
+    } value;
+} Special_828F9E30;
 
+extern const Special_828F9E30 lbl_82029758[];
+extern int isdigit(int c);
+extern int tolower(int c);
+extern int strncmp(const char *a, const char *b, unsigned int n);
+extern unsigned int strlen(const char *s);
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void *_alloca(unsigned int size);
+extern double fn_82F6B020(const char *text);
+
+#pragma intrinsic(strlen)
+
+unsigned int fn_828F9E30(Lexer_828F9E30 *lexer, unsigned char *start, double *out)
 {
-  char cVar1;
-  unsigned int *puVar2;
-  int *piVar3;
-  bool bVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar7;
-  unsigned int *puVar8;
-  __int64 lVar9;
-  char *pcVar11;
-  __int64 lVar10;
-  unsigned __int64 uVar12;
-  char *pcVar13;
-  double dVar14;
-  
-  puVar2 = (unsigned int *)(ZEXT48(&stack0x00000000) - 0xa0);
-  *puVar2 = register0x0000000c;
-  bVar4 = false;
-  if (((param_2 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 4)) &&
-     (iVar5 = fn_82F66A80(*(char *)param_2), uVar12 = param_2, iVar5 != 0)) {
-    do {
-      uVar12 = uVar12 + 1;
-      if ((unsigned __int64)*(unsigned int *)(param_1 + 4) <= (uVar12 & 0xffffffff)) break;
-      iVar5 = fn_82F66A80(*(char *)uVar12);
-    } while (iVar5 != 0);
-    uVar6 = *(unsigned int *)(param_1 + 4);
-    if (((uVar12 & 0xffffffff) < (unsigned __int64)uVar6) && (*(char *)uVar12 == '.')) {
-      while( true ) {
-        uVar12 = uVar12 + 1;
-        if (((unsigned __int64)uVar6 <= (uVar12 & 0xffffffff)) ||
-           (iVar5 = fn_82F66A80(*(unsigned char *)uVar12), iVar5 == 0)) break;
-        uVar6 = *(unsigned int *)(param_1 + 4);
-      }
-    }
-    else {
-      bVar4 = true;
-    }
-LAB_828f9f2c:
-    pcVar13 = (char *)uVar12;
-    pcVar11 = (char *)(uVar12 + 1);
-    if (((uVar12 + 1 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 4)) &&
-       ((iVar5 = fn_82F6DF30(*pcVar13), iVar5 == 0x65 &&
-        (iVar5 = fn_82F66A80(*pcVar11), iVar5 != 0)))) {
-      uVar12 = uVar12 + 2;
-      while (((uVar12 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 4) &&
-             (iVar5 = fn_82F66A80(*(unsigned char *)uVar12), iVar5 != 0))) {
-        uVar12 = uVar12 + 1;
-      }
-    }
-    else if (((uVar12 + 2 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 4)) &&
-            ((iVar5 = fn_82F6DF30(*pcVar13), iVar5 == 0x65 &&
-             (((cVar1 = *pcVar11, cVar1 == '+' || (cVar1 == '-')) &&
-              (iVar5 = fn_82F66A80(*(unsigned char *)(uVar12 + 2)), iVar5 != 0)))))) {
-      uVar12 = uVar12 + 3;
-      while (((uVar12 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 4) &&
-             (iVar5 = fn_82F66A80(*(unsigned char *)uVar12), iVar5 != 0))) {
-        uVar12 = uVar12 + 1;
-      }
-    }
-    else {
-      if (*pcVar13 == '#') {
-        puVar8 = (unsigned int *)&lbl_82029758;
-        do {
-          pcVar11 = (char *)*puVar8;
-          pcVar13 = pcVar11;
-          do {
-            cVar1 = *pcVar13;
-            pcVar13 = pcVar13 + 1;
-          } while (cVar1 != '\0');
-          uVar7 = ZEXT48(pcVar13 + (-1 - (int)pcVar11));
-          if (((uVar7 + param_2 & 0xffffffff) <= (unsigned __int64)*(unsigned int *)(param_1 + 4)) &&
-             (iVar5 = fn_82F65390(param_2,pcVar11,uVar7), iVar5 == 0)) {
-            *param_3 = (double)(float)puVar8[1];
-            return uVar7;
-          }
-          piVar3 = puVar8 + 3;
-          puVar8 = puVar8 + 2;
-        } while (*piVar3 != 0);
-      }
-      if (bVar4) goto LAB_828fa0d4;
-    }
-    if (param_3 != (double *)0x0) {
-      lVar10 = uVar12 - param_2;
-      uVar7 = -(lVar10 + 1) & 0xfffffff0;
-      fn_82F6E8D4();
-      lVar9 = (ZEXT48(&stack0x00000000) - 0xa0) + uVar7;
-      *(unsigned int *)lVar9 = *puVar2;
-      lVar9 = lVar9 + 0x50;
-      fn_82F68CC0(lVar9,param_2,lVar10);
-      *(unsigned char *)((int)lVar9 + (int)lVar10) = 0;
-      dVar14 = (double)fn_82F6B020(lVar9);
-      *param_3 = dVar14;
-    }
-    uVar12 = uVar12 - param_2;
-  }
-  else {
-    if (((param_2 + 1 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 4)) &&
-       ((*(char *)param_2 == '.' && (iVar5 = fn_82F66A80(*(unsigned char *)(param_2 + 1)), iVar5 != 0)
-        ))) {
-      uVar12 = param_2 + 2;
-      while (((uVar12 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 4) &&
-             (iVar5 = fn_82F66A80(*(unsigned char *)uVar12), iVar5 != 0))) {
-        uVar12 = uVar12 + 1;
-      }
-      goto LAB_828f9f2c;
-    }
-LAB_828fa0d4:
-    uVar12 = 0;
-  }
-  return uVar12;
-}
+    unsigned char *p;
+    const Special_828F9E30 *special;
+    unsigned int length;
+    unsigned int count;
+    char *buffer;
+    char sign;
+    int integer;
 
+    integer = 0;
+    if (start < lexer->end && isdigit(*start)) {
+        for (p = start + 1; p < lexer->end; p++) {
+            if (!isdigit(*p))
+                break;
+        }
+        if (p < lexer->end && *p == '.') {
+            for (p++; p < lexer->end; p++) {
+                if (!isdigit(*p))
+                    break;
+            }
+        } else {
+            integer = 1;
+        }
+    } else if (start + 1 < lexer->end && *start == '.' && isdigit(start[1])) {
+        for (p = start + 2; p < lexer->end; p++) {
+            if (!isdigit(*p))
+                break;
+        }
+    } else {
+        return 0;
+    }
+    if (p + 1 < lexer->end && tolower(*p) == 'e' && isdigit(p[1])) {
+        for (p += 2; p < lexer->end; p++) {
+            if (!isdigit(*p))
+                break;
+        }
+    } else if (p + 2 < lexer->end && tolower(*p) == 'e' && ((sign = p[1]) == '+' || sign == '-') &&
+               isdigit(p[2])) {
+        for (p += 3; p < lexer->end; p++) {
+            if (!isdigit(*p))
+                break;
+        }
+    } else {
+        if (*p == '#') {
+            special = lbl_82029758;
+            do {
+                length = strlen(special->name);
+                if (start + length <= lexer->end &&
+                    strncmp((const char *)start, special->name, length) == 0) {
+                    *out = special->value.f;
+                    return length;
+                }
+                special++;
+            } while (special->value.bits != 0);
+        }
+        if (integer)
+            return 0;
+    }
+    if (out != 0) {
+        count = p - start;
+        buffer = (char *)_alloca(count + 1);
+        memcpy(buffer, start, count);
+        buffer[count] = 0;
+        *out = fn_82F6B020(buffer);
+    }
+    return p - start;
+}

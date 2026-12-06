@@ -1,128 +1,133 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern int fn_829548C8();
-extern int fn_8295A330();
-extern int fn_8295D0A8();
-extern unsigned int uStack_54;
+typedef struct Reader_82994068 Reader_82994068;
 
+typedef struct Decl_82994068 {
+    int f0;
+    unsigned int usage;  /* 0x04 */
+    unsigned int index;  /* 0x08 */
+    unsigned int stream; /* 0x0c */
+    unsigned int slot;   /* 0x10 */
+} Decl_82994068;
 
-unsigned int fn_82994068(int *param_1,unsigned int *param_2,int *param_3)
+typedef struct Instr_82994068 {
+    unsigned int flags;  /* 0x00 */
+    unsigned int usage;  /* 0x04 */
+    unsigned int index;  /* 0x08 */
+    unsigned int stream; /* 0x0c */
+    char pad10[0x5c];
+    unsigned int token; /* 0x6c */
+} Instr_82994068;
 
+typedef struct {
+    char pad0[0x70];
+    unsigned int (*getType)(Reader_82994068 *self, unsigned int token);   /* 0x70 */
+    unsigned int (*getNumber)(Reader_82994068 *self, unsigned int token); /* 0x74 */
+    char pad78[0xc0];
+    int (*emit)(Reader_82994068 *self, unsigned int token, unsigned int mask, int c); /* 0x138 */
+    char pad13c[0x8];
+    int (*remap)(Reader_82994068 *self, int *slots, unsigned int count, unsigned int *out, int d); /* 0x144 */
+} ReaderVtbl_82994068;
+
+struct Reader_82994068 {
+    ReaderVtbl_82994068 *vt;
+    int pad4;
+    unsigned int declCount; /* 0x08 */
+    char padc[0x8];
+    Decl_82994068 **decls; /* 0x14 */
+    char pad18[0x10];
+    unsigned int numTemps; /* 0x28 */
+    char pad2c[0xa0];
+    unsigned int options; /* 0xcc */
+    char padd0[0x12c];
+    unsigned int inputComponents[8]; /* 0x1fc */
+    unsigned int tempComponents[1];  /* 0x21c */
+};
+
+extern int fn_8295D0A8(Reader_82994068 *self, unsigned int token);
+extern int fn_8295A330(Reader_82994068 *self, unsigned int token);
+extern int fn_829548C8(Reader_82994068 *self);
+
+int fn_82994068(Reader_82994068 *self, Instr_82994068 *instr, unsigned int *number)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar4;
-  unsigned __int64 uVar3;
-  unsigned int uVar5;
-  __int64 lVar6;
-  unsigned int uVar7;
-  unsigned int *puVar8;
-  int iVar9;
-  unsigned int *puVar10;
-  __int64 lVar11;
-  unsigned __int64 uVar12;
-  unsigned __int64 uVar13;
-  __int64 lVar14;
-  unsigned char auStack_60 [1];
-  unsigned int uStack_54;
-  unsigned int auStack_50 [20];
-  
-  iVar4 = (**(int (***)())(*param_1 + 0x70))(param_1,param_2[0x1b]);
-  uVar3 = (**(int (***)())(*param_1 + 0x74))(param_1,param_2[0x1b]);
-  if (iVar4 == 0xb) {
-    if ((unsigned __int64)(unsigned int)param_1[10] <= (uVar3 & 0xffffffff)) {
-      return 0x80004005;
-    }
-    *param_3 = (int)uVar3;
-    lVar11 = 1;
-    iVar9 = (int)((uVar3 + 0x87 & 0xffffffff) << 2);
-  }
-  else {
-    if (iVar4 != 6) {
-      return 0x80004005;
-    }
-    if (7 < (uVar3 & 0xffffffff)) {
-      return 0x80004005;
-    }
-    *param_3 = (int)uVar3 + 2;
-    lVar11 = 3;
-    iVar9 = (int)((uVar3 + 0x7f & 0xffffffff) << 2);
-  }
-  uVar12 = 0;
-  uVar5 = 0;
-  if (*(unsigned int *)(iVar9 + (int)param_1) != 0) {
-    do {
-      if (uVar5 == 0) {
-        uVar12 = uVar12 | 0x10000;
-      }
-      else if (uVar5 == 1) {
-        uVar12 = uVar12 | 0x20000;
-      }
-      else if (uVar5 < 3) {
-        uVar12 = uVar12 | 0x40000;
-      }
-      else if (uVar5 == 3) {
-        uVar12 = uVar12 | 0x80000;
-      }
-      uVar5 = uVar5 + 1;
-    } while (uVar5 < *(unsigned int *)(iVar9 + (int)param_1));
-  }
-  if ((lVar11 != 1) &&
-     (((param_1[0x33] & 0x20U) != 0 || ((iVar4 == 6 && ((*param_2 & 0x2000000) != 0)))))) {
-    uVar12 = uVar12 | 0x200000;
-  }
-  uVar13 = 0;
-  if ((*param_2 & 0x1000000) != 0) {
-    uVar13 = 0x400000;
-  }
-  uVar5 = fn_8295D0A8(param_1,0x200001f);
-  if ((-1 < (int)uVar5) && (uVar5 = fn_8295A330(param_1,0xffffffff80000000), -1 < (int)uVar5))
-  {
-    if ((param_1[0x33] & 1U) != 0) {
-      uVar5 = param_1[2];
-      lVar6 = 0;
-      uVar7 = 0;
-      auStack_50[1] = 0xffffffff;
-      auStack_50[2] = 0xffffffff;
-      auStack_50[3] = 0xffffffff;
-      if (uVar5 != 0) {
-        iVar4 = param_1[5];
-        iVar9 = 0;
-        uVar1 = param_2[1];
-        do {
-          iVar2 = *(int *)(iVar9 + iVar4);
-          if (((uVar1 == *(unsigned int *)(iVar2 + 4)) && (param_2[2] == *(unsigned int *)(iVar2 + 8))) &&
-             (param_2[3] == *(unsigned int *)(iVar2 + 0xc))) {
-            auStack_50[*(int *)(iVar2 + 0x10)] = uVar7;
-          }
-          uVar7 = uVar7 + 1;
-          iVar9 = iVar9 + 4;
-        } while (uVar7 < uVar5);
-      }
-      puVar10 = &uStack_54;
-      puVar8 = auStack_50;
-      lVar14 = 4;
-      do {
-        if (*puVar8 != 0xffffffff) {
-          puVar10 = puVar10 + 1;
-          *puVar10 = *puVar8;
-          lVar6 = lVar6 + 1;
-        }
-        puVar8 = puVar8 + 1;
-        lVar14 = lVar14 + -1;
-      } while (lVar14 != 0);
-      uVar5 = (**(int (***)())(*param_1 + 0x144))(param_1,auStack_50,lVar6,auStack_60,1);
-      if ((int)uVar5 < 0) {
-        return uVar5;
-      }
-    }
-    uVar5 = (**(int (***)())(*param_1 + 0x138))
-                      (param_1,(lVar11 << 0x14 | 0x800000U) << 8 | uVar3 & 0x7ff | uVar13,uVar12,0);
-    if (-1 < (int)uVar5) {
-      uVar5 = fn_829548C8(param_1);
-      uVar5 = (int)uVar5 >> 0x1f & uVar5;
-    }
-  }
-  return uVar5;
-}
+    unsigned int type;
+    unsigned int n;
+    unsigned int file;
+    unsigned int components;
+    unsigned int mask;
+    unsigned int extra;
+    unsigned int i;
+    unsigned int count;
+    unsigned int result;
+    int slots[4];
+    Decl_82994068 *decl;
+    int hr;
 
+    type = self->vt->getType(self, instr->token);
+    n = self->vt->getNumber(self, instr->token);
+    if (type == 0xb) {
+        if (n >= self->numTemps)
+            return 0x80004005;
+        *number = n;
+        file = 1;
+        components = self->tempComponents[n];
+    } else if (type == 6) {
+        if (n >= 8)
+            return 0x80004005;
+        *number = n + 2;
+        file = 3;
+        components = self->inputComponents[n];
+    } else {
+        return 0x80004005;
+    }
+    mask = 0;
+    for (i = 0; i < components; i++) {
+        switch (i) {
+        case 0:
+            mask |= 0x10000;
+            break;
+        case 1:
+            mask |= 0x20000;
+            break;
+        case 2:
+            mask |= 0x40000;
+            break;
+        case 3:
+            mask |= 0x80000;
+            break;
+        }
+    }
+    if (file != 1 && ((self->options & 0x20) || (type == 6 && (instr->flags & 0x2000000))))
+        mask |= 0x200000;
+    extra = 0;
+    if (instr->flags & 0x1000000)
+        extra = 0x400000;
+    hr = fn_8295D0A8(self, 0x200001f);
+    if (hr < 0)
+        return hr;
+    hr = fn_8295A330(self, 0x80000000);
+    if (hr < 0)
+        return hr;
+    if (self->options & 1) {
+        for (i = 0; i < 4; i++)
+            slots[i] = -1;
+        count = 0;
+        for (i = 0; i < self->declCount; i++) {
+            decl = self->decls[i];
+            if (instr->usage == decl->usage && instr->index == decl->index && instr->stream == decl->stream)
+                slots[decl->slot] = i;
+        }
+        for (i = 0; i < 4; i++) {
+            if (slots[i] != -1)
+                slots[count++] = slots[i];
+        }
+        hr = self->vt->remap(self, slots, count, &result, 1);
+        if (hr < 0)
+            return hr;
+    }
+    hr = self->vt->emit(
+        self, 0x80000000 | ((file << 28) & 0x70000000) | ((file << 8) & 0x1800) | (n & 0x7ff) | extra, mask,
+        0);
+    if (hr < 0)
+        return hr;
+    hr = fn_829548C8(self);
+    return hr < 0 ? hr : 0;
+}

@@ -1,55 +1,76 @@
-extern int fn_82ABE250();
-extern int fn_82AD6090();
-extern int fn_82B24828();
-extern int fn_82B4B410();
-extern int fn_82B82D28();
-extern unsigned int iStack_40;
-extern unsigned int uStack_3c;
+typedef struct Chunk_82B248C0 {
+    int pad0;
+    int pad4;
+    int count;
+    int cap;
+    int data[1];
+} Chunk_82B248C0;
 
+typedef struct Rec_82B248C0 {
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+} Rec_82B248C0;
 
-void fn_82B248C0(unsigned __int64 param_1,int param_2,int param_3,unsigned __int64 param_4,unsigned int *param_5,
-                  unsigned int *param_6,unsigned __int64 param_7)
+typedef struct RecChunk_82B248C0 {
+    int pad0;
+    int pad4;
+    int count;
+    int cap;
+    Rec_82B248C0 data[1];
+} RecChunk_82B248C0;
 
+extern void fn_82B82D28(unsigned int, void *, unsigned int *, unsigned int *, unsigned int *, int, void *,
+                        int);
+extern unsigned int *fn_82ABE250(void *ctx, int size, int tag);
+extern Chunk_82B248C0 *fn_82AD6090(void *list, int n);
+extern RecChunk_82B248C0 *fn_82B4B410(void *list, int n);
+extern void fn_82B24828(void *, void *, unsigned int, unsigned int, void *, void *);
+
+void fn_82B248C0(void *ctx, unsigned int *tbl, int idx, void *key, unsigned int *ptrs, unsigned int *recs,
+                 void *extra)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  int iStack_40;
-  unsigned int uStack_3c;
-  int aiStack_38;
-  
-  fn_82B82D28(*(unsigned int *)((param_3 + 0xb) * 4 + param_2),param_4,&iStack_40,&uStack_3c,
-                    &aiStack_38,0,param_2,0);
-  if ((aiStack_38 != 0) || ((*(unsigned int *)(iStack_40 + 8) & 0x3f80) != 0x100)) {
-    if ((param_6[1] & 1) == 0) {
-      uVar2 = *param_6 & 0xfffffffe;
-      iVar4 = uVar2 - 4;
-      if ((iVar4 != 0) && (*(int *)(uVar2 + 4) + 1U <= *(unsigned int *)(uVar2 + 8))) goto LAB_82b24a14;
-    }
-    iVar4 = fn_82B4B410(param_6,1);
-LAB_82b24a14:
-    iVar1 = *(int *)(iVar4 + 8) * 0xc + iVar4;
-    *(int *)(iVar4 + 8) = *(int *)(iVar4 + 8) + 1;
-    *(int *)(iVar1 + 0x10) = iStack_40;
-    *(unsigned int *)(iVar1 + 0x14) = uStack_3c;
-    *(int *)(iVar1 + 0x18) = aiStack_38;
-    return;
-  }
-  puVar3 = (unsigned int *)fn_82ABE250(param_1,8,0x33);
-  puVar3[1] = (unsigned int)puVar3 | 1;
-  *puVar3 = (unsigned int)(puVar3 + 1) | 1;
-  if ((param_5[1] & 1) == 0) {
-    uVar2 = *param_5 & 0xfffffffe;
-    iVar4 = uVar2 - 4;
-    if ((iVar4 != 0) && (*(int *)(uVar2 + 4) + 1U <= *(unsigned int *)(uVar2 + 8))) goto LAB_82b24994;
-  }
-  iVar4 = fn_82AD6090(param_5,1);
-LAB_82b24994:
-  iVar1 = *(int *)(iVar4 + 8);
-  *(int *)(iVar4 + 8) = iVar1 + 1;
-  *(unsigned int **)((iVar1 + 4) * 4 + iVar4) = puVar3;
-  fn_82B24828(param_1,puVar3,iStack_40,uStack_3c,param_2,param_7);
-  return;
-}
+    unsigned int first;
+    unsigned int second;
+    unsigned int third;
 
+    fn_82B82D28(tbl[idx + 0xb], key, &first, &second, &third, 0, tbl, 0);
+    if (third != 0 || (*(unsigned int *)(first + 8) & 0x3f80) != 0x100) {
+        RecChunk_82B248C0 *c;
+        Rec_82B248C0 *slot;
+        Rec_82B248C0 t;
+
+        t.a = first;
+        t.b = second;
+        t.c = third;
+        if ((recs[1] & 1) == 0) {
+            c = (RecChunk_82B248C0 *)((recs[0] & 0xfffffffe) - 4);
+            if (c != 0 && (unsigned int)(c->count + 1) <= (unsigned int)c->cap) {
+                goto have_rec;
+            }
+        }
+        c = fn_82B4B410(recs, 1);
+    have_rec:
+        slot = &c->data[c->count++];
+        *slot = t;
+    } else {
+        unsigned int *node = fn_82ABE250(ctx, 8, 0x33);
+        Chunk_82B248C0 *c;
+
+        node[1] = (unsigned int)node | 1;
+        node[0] = (unsigned int)(node + 1) | 1;
+        if ((ptrs[1] & 1) == 0) {
+            c = (Chunk_82B248C0 *)((ptrs[0] & 0xfffffffe) - 4);
+            if (c != 0 && (unsigned int)(c->count + 1) <= (unsigned int)c->cap) {
+                goto have_ptr;
+            }
+        }
+        c = fn_82AD6090(ptrs, 1);
+    have_ptr:
+        {
+            int *slot = &c->data[c->count++];
+            *slot = (int)node;
+        }
+        fn_82B24828(ctx, node, first, second, tbl, extra);
+    }
+}

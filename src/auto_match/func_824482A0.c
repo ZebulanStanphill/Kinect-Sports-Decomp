@@ -1,60 +1,104 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern unsigned int fStack_5c;
-extern int fn_8242DE00();
-extern int fn_8244C8E0();
-extern int fn_82528FA8();
-extern int fn_8252CAF8();
-extern int fn_82536690();
-extern unsigned int lbl_82193E50;
-extern unsigned int lbl_821CA460;
-extern unsigned int uStack_68;
+typedef struct Vec3_824482A0 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Vec3_824482A0;
 
+typedef struct Actor_824482A0 {
+    char pad0[0x118];
+    int moved; /* 0x118 */
+} Actor_824482A0;
 
-void fn_824482A0(int *param_1)
+typedef struct Link_824482A0 {
+    char pad0[0x190];
+    Actor_824482A0 **actor; /* 0x190 */
+} Link_824482A0;
 
+typedef struct Body_824482A0 {
+    char pad0[0x190];
+    struct Link_824482A0 *parent; /* 0x190 */
+} Body_824482A0;
+
+typedef struct Track_824482A0 {
+    char pad0[0x10];
+    char shape[0x4];    /* 0x10 */
+    float start;        /* 0x14 */
+    float step;         /* 0x18 */
+    unsigned int count; /* 0x1c */
+} Track_824482A0;
+
+typedef struct World_824482A0 {
+    char pad0[0x9c];
+    void *scene; /* 0x9c */
+} World_824482A0;
+
+typedef struct Game_824482A0 {
+    char pad0[0x174];
+    World_824482A0 *world; /* 0x174 */
+} Game_824482A0;
+
+typedef struct Owner_824482A0 {
+    Game_824482A0 *game; /* 0x000 */
+    char pad4[0x114 - 0x4];
+    int id; /* 0x114 */
+} Owner_824482A0;
+
+struct Path_824482A0;
+
+typedef struct PathVtbl_824482A0 {
+    char pad0[0x1c];
+    void (*position)(Vec3_824482A0 *out, struct Path_824482A0 *self, float t, unsigned char index);
+    void (*target)(Vec3_824482A0 *out, struct Path_824482A0 *self, float t, unsigned char index);
+} PathVtbl_824482A0;
+
+typedef struct Path_824482A0 {
+    PathVtbl_824482A0 *vtbl; /* 0x00 */
+    char pad4[0x40 - 0x4];
+    Owner_824482A0 *owner; /* 0x40 */
+    char pad44[0x48 - 0x44];
+    Track_824482A0 *track; /* 0x48 */
+} Path_824482A0;
+
+extern const float lbl_82193E50;
+extern const float lbl_821CA45C[2];
+extern Body_824482A0 *fn_82528FA8(void *scene, void *shape, Vec3_824482A0 *position, Vec3_824482A0 *target,
+                                  float scale, int flags);
+extern void fn_8252CAF8(Body_824482A0 *body, int a, int b);
+extern void fn_82536690(Track_824482A0 *track, Body_824482A0 **body);
+extern void fn_8244C8E0(Path_824482A0 *self);
+extern void fn_8242DE00(Game_824482A0 *game, int id);
+
+void fn_824482A0(Path_824482A0 *self)
 {
-  unsigned __int64 in_r7;
-  unsigned int uVar1;
-  unsigned int uVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  int aiStack_70 [2];
-  unsigned __int64 uStack_68;
-  unsigned char auStack_60 [4];
-  float fStack_5c;
-  unsigned char auStack_50 [80];
-  
-  uVar1 = 0;
-  dVar5 = (double)lbl_82193E50;
-  dVar4 = (double)lbl_821CA460;
-  do {
-    uVar2 = 0;
-    if (*(int *)(param_1[0x12] + 0x1c) != 0) {
-      do {
-        uStack_68 = (unsigned __int64)uVar2;
-        dVar3 = (double)(*(float *)(param_1[0x12] + 0x18) * (float)uStack_68 +
-                        *(float *)(param_1[0x12] + 0x14));
-        (**(int (***)())(*param_1 + 0x1c))(dVar3,auStack_50,param_1);
-        (**(int (***)())(*param_1 + 0x20))(dVar3,auStack_60,param_1);
-        fStack_5c = (float)((double)fStack_5c + dVar5);
-        aiStack_70[0] =
-             fn_82528FA8(dVar4,*(unsigned int *)(*(int *)(*(int *)param_1[0x10] + 0x174) + 0x9c)
-                               ,(unsigned __int64)(unsigned int)param_1[0x12] + 0x10,auStack_50,auStack_60,in_r7,0)
-        ;
-        if (*(int *)(aiStack_70[0] + 400) != 0) {
-          *(unsigned int *)(**(int **)(*(int *)(aiStack_70[0] + 400) + 400) + 0x118) = 1;
-        }
-        fn_8252CAF8(aiStack_70[0],0,0);
-        fn_82536690(param_1[0x12],aiStack_70);
-        uVar2 = uVar2 + 1;
-      } while (uVar2 < *(unsigned int *)(param_1[0x12] + 0x1c));
-    }
-    uVar1 = uVar1 + 1;
-  } while (uVar1 < 8);
-  fn_8244C8E0(param_1);
-  fn_8242DE00(*(unsigned int *)param_1[0x10],((unsigned int *)param_1[0x10])[0x45]);
-  return;
-}
+    unsigned int pass;
+    unsigned int i;
+    float t;
+    Vec3_824482A0 position;
+    Vec3_824482A0 target;
+    Body_824482A0 *body;
+    Body_824482A0 *created;
+    Link_824482A0 *parent;
+    float lift = lbl_82193E50;
+    float scale = lbl_821CA45C[1];
 
+    for (pass = 0; pass < 8; pass++) {
+        for (i = 0; i < self->track->count; i++) {
+            t = self->track->step * (float)i + self->track->start;
+            self->vtbl->position(&position, self, t, (unsigned char)pass);
+            self->vtbl->target(&target, self, t, (unsigned char)pass);
+            target.y += lift;
+            created = fn_82528FA8(self->owner->game->world->scene, self->track->shape, &position, &target,
+                                  scale, 0);
+            parent = created->parent;
+            body = created;
+            if (parent != 0) {
+                (*parent->actor)->moved = 1;
+            }
+            fn_8252CAF8(created, 0, 0);
+            fn_82536690(self->track, &body);
+        }
+    }
+    fn_8244C8E0(self);
+    fn_8242DE00(self->owner->game, self->owner->id);
+}

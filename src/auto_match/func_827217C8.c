@@ -1,95 +1,89 @@
-extern unsigned int *auStack_40;
-extern int fn_82681898();
-extern int fn_82695598();
-extern int fn_82695FA0();
-extern int fn_82696330();
-extern int fn_826964E0();
-extern int fn_82713EE8();
-extern unsigned int lbl_82002C40;
-extern unsigned int lbl_82005710;
-extern unsigned int lbl_82005758;
-extern unsigned int lbl_820105A0;
+#include <string.h>
 
+typedef struct Value_827217C8 {
+    unsigned char type;
+    char pad1[7];
+    int data;
+    int pad12;
+} Value_827217C8;
 
-unsigned __int64 fn_827217C8(__int64 param_1,int param_2,unsigned int *param_3,unsigned __int64 param_4)
+typedef struct StringNode_827217C8 {
+    const char *chars;
+} StringNode_827217C8;
 
+typedef struct StringContext_827217C8 {
+    char pad0[0x208];
+    StringNode_827217C8 *builtins[7];
+    char pad224[0x80];
+    unsigned char caseSensitive;
+} StringContext_827217C8;
+
+typedef struct Environment_827217C8 {
+    char pad0[0x78];
+    StringContext_827217C8 *context;
+} Environment_827217C8;
+
+typedef struct Object_827217C8 {
+    char pad0[0x38];
+    char target[4];
+} Object_827217C8;
+
+typedef void (*Function_827217C8)(void *call);
+
+extern void fn_82720A88(void *call);
+extern void fn_82721190(void *call);
+extern void fn_82721670(void *call);
+extern void fn_82681898(Value_827217C8 *value, double number);
+extern Value_827217C8 *fn_82695598(Value_827217C8 *value, StringContext_827217C8 **context,
+                                   Function_827217C8 function);
+extern void fn_82695FA0(Value_827217C8 *dst, const Value_827217C8 *src);
+extern void fn_82696330(Value_827217C8 *value);
+extern void fn_826964E0(Value_827217C8 *value, void *object);
+extern unsigned char fn_82713EE8(Object_827217C8 *self, Environment_827217C8 *environment,
+                                 StringNode_827217C8 **name, Value_827217C8 *value);
+
+unsigned char fn_827217C8(Object_827217C8 *self, Environment_827217C8 *environment,
+                          StringNode_827217C8 **name, Value_827217C8 *value)
 {
-  char cVar1;
-  char cVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar5;
-  char *pcVar6;
-  char *pcVar7;
-  char *pcVar8;
-  unsigned char auStack_40 [16];
-  
-  iVar3 = *(int *)(param_2 + 0x78);
-  if (*(char *)(iVar3 + 0x2a4) == '\x01') {
-    puVar4 = (unsigned int *)*param_3;
-    if (puVar4 == *(unsigned int **)(iVar3 + 0x208)) {
-      fn_826964E0(param_4,param_1 + 0x38);
-    }
-    else {
-      uVar5 = lbl_82005758;
-      if ((((puVar4 == *(unsigned int **)(iVar3 + 0x20c)) ||
-           (uVar5 = lbl_82002C40, puVar4 == *(unsigned int **)(iVar3 + 0x210))) ||
-          (uVar5 = lbl_820105A0, puVar4 == *(unsigned int **)(iVar3 + 0x214))) ||
-         (((uVar5 = lbl_82005710, puVar4 == *(unsigned int **)(iVar3 + 0x218) ||
-           (uVar5 = lbl_82005758, puVar4 == *(unsigned int **)(iVar3 + 0x21c))) ||
-          (uVar5 = lbl_82002C40, puVar4 == *(unsigned int **)(iVar3 + 0x220))))) {
-        fn_82681898(uVar5,param_4);
-        goto LAB_82721898;
-      }
-      pcVar8 = (char *)*puVar4;
-      pcVar6 = "getTopMostEntity";
-      pcVar7 = pcVar8;
-      do {
-        cVar1 = *pcVar7;
-        cVar2 = *pcVar6;
-        if (cVar1 == '\0') break;
-        pcVar7 = pcVar7 + 1;
-        pcVar6 = pcVar6 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        uVar5 = 0xffffffff82721190;
-      }
-      else {
-        pcVar6 = "getPosition";
-        pcVar7 = pcVar8;
-        do {
-          cVar1 = *pcVar7;
-          cVar2 = *pcVar6;
-          if (cVar1 == '\0') break;
-          pcVar7 = pcVar7 + 1;
-          pcVar6 = pcVar6 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          uVar5 = 0xffffffff82721670;
-        }
-        else {
-          pcVar7 = "getButtonsState";
-          do {
-            cVar1 = *pcVar8;
-            cVar2 = *pcVar7;
-            if (cVar1 == '\0') break;
-            pcVar8 = pcVar8 + 1;
-            pcVar7 = pcVar7 + 1;
-          } while (cVar1 == cVar2);
-          if (cVar1 != cVar2) goto LAB_82721898;
-          uVar5 = 0xffffffff82720a88;
-        }
-      }
-      uVar5 = fn_82695598(auStack_40,param_2 + 0x78,uVar5);
-      fn_82695FA0(param_4,uVar5);
-      fn_82696330(auStack_40);
-    }
-    uVar5 = 1;
-  }
-  else {
-LAB_82721898:
-    uVar5 = fn_82713EE8(param_1,param_2,param_3,param_4);
-  }
-  return uVar5;
-}
+    StringContext_827217C8 *context = environment->context;
 
+    if (context->caseSensitive == 1) {
+        StringNode_827217C8 *node = *name;
+        Value_827217C8 method;
+
+        if (node == context->builtins[0]) {
+            fn_826964E0(value, self->target);
+            return 1;
+        }
+        if (node == context->builtins[1]) {
+            fn_82681898(value, 1.0);
+        } else if (node == context->builtins[2]) {
+            fn_82681898(value, 2.0);
+        } else if (node == context->builtins[3]) {
+            fn_82681898(value, 3.0);
+        } else if (node == context->builtins[4]) {
+            fn_82681898(value, 0.0);
+        } else if (node == context->builtins[5]) {
+            fn_82681898(value, 1.0);
+        } else if (node == context->builtins[6]) {
+            fn_82681898(value, 2.0);
+        } else {
+            if (strcmp(node->chars, "getTopMostEntity") == 0) {
+                fn_82695FA0(value, fn_82695598(&method, &environment->context, fn_82721190));
+                fn_82696330(&method);
+                return 1;
+            }
+            if (strcmp(node->chars, "getPosition") == 0) {
+                fn_82695FA0(value, fn_82695598(&method, &environment->context, fn_82721670));
+                fn_82696330(&method);
+                return 1;
+            }
+            if (strcmp(node->chars, "getButtonsState") == 0) {
+                fn_82695FA0(value, fn_82695598(&method, &environment->context, fn_82720A88));
+                fn_82696330(&method);
+                return 1;
+            }
+        }
+    }
+    return fn_82713EE8(self, environment, name, value);
+}
