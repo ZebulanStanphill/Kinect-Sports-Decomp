@@ -1,78 +1,80 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_826355E8();
-extern int fn_82635E18();
-extern int fn_82635E70();
-extern int fn_82635ED0();
-extern int fn_82635EE8();
-extern unsigned int lbl_820D314C;
-extern unsigned int uStack_10;
-extern unsigned int uStack_14;
-extern unsigned int uStack_18;
-extern unsigned int uStack_20;
+typedef struct Instr_82AA1210 {
+    unsigned int words[3];
+} Instr_82AA1210;
 
+typedef struct CfInstr_82AA1210 {
+    unsigned int words[2];
+} CfInstr_82AA1210;
 
-void fn_82AA1210(unsigned int *param_1,char param_2,char param_3,unsigned __int64 param_4,unsigned int param_5,
-                  int *param_6)
+typedef struct Patcher_82AA1210 {
+    unsigned int base;          /* 0x00 */
+    unsigned int constant;      /* 0x04 */
+    unsigned int *remaps;       /* 0x08 */
+    unsigned char swizzleIndex; /* 0x0c */
+    char pad0d[7];
+    void *assembler;        /* 0x14 */
+    unsigned char *formats; /* 0x18 */
+} Patcher_82AA1210;
 
+extern const unsigned char lbl_820D314C[8];
+
+extern int fn_82635E18(void *assembler, Instr_82AA1210 *instr);
+extern int fn_82635E70(void *assembler, Instr_82AA1210 *instr, int flag);
+extern int fn_82635ED0(void *assembler, Instr_82AA1210 *instr, unsigned int format, int flag);
+extern int fn_82635EE8(void *assembler, Instr_82AA1210 *instr);
+extern int fn_82635F00(void *assembler, CfInstr_82AA1210 *instr);
+
+void fn_82AA1210(Instr_82AA1210 *instr, unsigned char isFetch, unsigned char isTexture, int unused,
+                 unsigned int constant, Patcher_82AA1210 *patcher)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned __int64 uStack_20;
-  unsigned int uStack_18;
-  unsigned int uStack_14;
-  unsigned int uStack_10;
-  
-  iVar1 = param_6[5];
-  if (param_2 == '\0') {
-    uStack_20 = *(unsigned __int64 *)param_1;
-    if ((1 << ((((unsigned __int64)(uStack_20) >> 32) & 0xFFFFFFFF) >> 0xc & 0xf) & 0x607eU) != 0) {
-      uStack_20 = ((((unsigned __int64)(uStack_20)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((unsigned int)((unsigned __int64)uStack_20 >> 0x20))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-      uStack_20 = CONCAT44((((unsigned __int64)(uStack_20) >> 0) & 0xFFFFFFFF) & 0xfffff000 | (((unsigned __int64)(uStack_20) >> 0) & 0xFFFFFFFF) - *param_6 & 0xfff,
-                           (((unsigned __int64)(uStack_20) >> 32) & 0xFFFFFFFF));
-    }
-    fn_826355E8(iVar1,&uStack_20);
-  }
-  else {
-    param_6[1] = param_5;
-    uVar3 = *param_1;
-    if (param_3 == '\0') {
-      if (((uVar3 & 0x8000) != 0) && ((uVar3 & 0x3f) == 0x3f)) {
-        *param_1 = ((unsigned int)(((unsigned __int64)(unsigned char)(&lbl_820D314C)[*(unsigned char *)(param_6 + 3) & 7] & 0xf) <<
-                          0x14) | 0xff0fffff) &
-                   ((unsigned int)(((unsigned __int64)(unsigned char)(&lbl_820D314C)[*(unsigned char *)(param_6 + 3) & 7] & 0xf) <<
-                          0x10) | 0xfff0ffff) & uVar3;
-      }
-      fn_82635EE8(iVar1,param_1);
-    }
-    else if ((uVar3 & 0x1f) == 0) {
-      puVar2 = (unsigned int *)param_6[2];
-      uVar3 = *puVar2;
-      if (uVar3 != 0) {
-        do {
-          if ((uVar3 & 0xfff) == param_5) break;
-          puVar2 = puVar2 + 1;
-          uVar3 = *puVar2;
-        } while (uVar3 != 0);
-        if (uVar3 != 0) {
-          uStack_18 = *param_1;
-          uStack_10 = param_1[2];
-          uStack_14 = param_1[1] & 0xfffff000 | 0x688;
-          fn_82635ED0(iVar1,&uStack_18,
-                       ((unsigned __int64)(*puVar2 >> 8) & 0xf00 | (unsigned __int64)*puVar2 & 0xf000) >> 8,0);
-          return;
-        }
-      }
-      fn_82635E70(iVar1,param_1,0);
-    }
-    else {
-      if ((uVar3 & 0x1f) == 1) {
-        param_1[2] = (*(unsigned char *)((uVar3 >> 0x14 & 0x1f) + param_6[6]) & 3) << 0xe |
-                     param_1[2] & 0xffff3fff;
-      }
-      fn_82635E18(iVar1,param_1);
-    }
-  }
-  return;
-}
+    void *assembler = patcher->assembler;
+    CfInstr_82AA1210 cfCopy;
+    Instr_82AA1210 copy;
 
+    if (isFetch) {
+        unsigned int word0;
+
+        patcher->constant = constant;
+        if (isTexture) {
+            word0 = instr->words[0];
+            if ((word0 & 0x1f) != 0) {
+                if ((word0 & 0x1f) == 1) {
+                    instr->words[2] =
+                        (instr->words[2] & 0xffff3fff) | ((patcher->formats[word0 >> 20 & 0x1f] & 3) << 14);
+                }
+                fn_82635E18(assembler, instr);
+            } else {
+                unsigned int *remap = patcher->remaps;
+
+                while (*remap != 0) {
+                    if ((*remap & 0xfff) == constant) {
+                        break;
+                    }
+                    remap++;
+                }
+                if (*remap != 0) {
+                    copy = *instr;
+                    copy.words[1] = (copy.words[1] & 0xfffff000) | 0x688;
+                    fn_82635ED0(assembler, &copy, ((*remap >> 8 & 0xf00) | (*remap & 0xf000)) >> 8, 0);
+                    return;
+                }
+                fn_82635E70(assembler, instr, 0);
+            }
+        } else {
+            word0 = instr->words[0];
+            if ((word0 & 0x8000) != 0 && (word0 & 0x3f) == 0x3f) {
+                unsigned int swizzle = lbl_820D314C[patcher->swizzleIndex & 7];
+
+                instr->words[0] = ((swizzle << 20 & 0xf00000) | 0xff0fffff) &
+                                  ((swizzle << 16 & 0xf0000) | 0xfff0ffff) & word0;
+            }
+            fn_82635EE8(assembler, instr);
+        }
+    } else {
+        cfCopy = *(CfInstr_82AA1210 *)instr;
+        if (((1u << (cfCopy.words[1] >> 12 & 0xf)) & 0x607e) != 0) {
+            cfCopy.words[0] = (cfCopy.words[0] & 0xfffff000) | ((cfCopy.words[0] - patcher->base) & 0xfff);
+        }
+        fn_82635F00(assembler, &cfCopy);
+    }
+}

@@ -1,57 +1,74 @@
-extern int fn_82523220();
-extern int fn_8265C9E0();
-extern unsigned int lbl_821C1A3C;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Row_824F0B80 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Row_824F0B80;
 
+typedef struct Source_824F0B80 {
+    char pad00[0xa0];
+    Row_824F0B80 origin; /* 0xa0 */
+    Row_824F0B80 up;     /* 0xb0 */
+    Row_824F0B80 right;  /* 0xc0 */
+    Row_824F0B80 front;  /* 0xd0 */
+} Source_824F0B80;
 
-unsigned int * fn_824F0B80(unsigned int *param_1,int param_2,unsigned __int64 param_3)
+typedef struct Camera_824F0B80 {
+    char *vt;
+    Source_824F0B80 *source; /* 0x04 */
+    void *view;              /* 0x08 */
+    char pad0c[0x4];
+    Row_824F0B80 rows[4]; /* 0x10 */
+    int state;            /* 0x50 */
+    int target;           /* 0x54 */
+    float blend;          /* 0x58 */
+    char pad5c[0x5c];
+    int mode;    /* 0xb8 */
+    float delay; /* 0xbc */
+} Camera_824F0B80;
 
+extern char lbl_821C1A3C[];
+
+extern void *fn_8265C9E0(unsigned int size);
+extern void *fn_82523220(void *view, void *desc, int flags);
+
+Camera_824F0B80 *fn_824F0B80(Camera_824F0B80 *self, Source_824F0B80 *source, void *desc)
 {
-  float fVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  double dVar4;
-  
-  param_1[1] = param_2;
-  param_1[0x14] = 0;
-  fVar1 = ltcg_pool_0_0f;
-  dVar4 = (double)ltcg_pool_0_0f;
-  param_1[0x16] = ltcg_pool_0_0f;
-  param_1[0x2f] = fVar1;
-  *param_1 = &lbl_821C1A3C;
-  param_1[0x15] = 0;
-  param_1[0x2e] = 0;
-  if ((param_3 & 0xffffffff) == 0) {
-    param_1[2] = 0;
-  }
-  else {
-    uVar2 = fn_8265C9E0(0x319c0);
-    if ((uVar2 & 0xffffffff) == 0) {
-      uVar3 = 0;
-    }
-    else {
-      uVar3 = fn_82523220(uVar2,param_3,1);
-    }
-    param_1[2] = uVar3;
-    param_1[4] = *(unsigned int *)(param_2 + 0xc0);
-    param_1[5] = *(unsigned int *)(param_2 + 0xc4);
-    param_1[6] = *(unsigned int *)(param_2 + 200);
-    param_1[7] = (float)dVar4;
-    param_1[8] = *(unsigned int *)(param_2 + 0xd0);
-    param_1[9] = *(unsigned int *)(param_2 + 0xd4);
-    param_1[10] = *(unsigned int *)(param_2 + 0xd8);
-    param_1[0xb] = (float)dVar4;
-    param_1[0xc] = *(unsigned int *)(param_2 + 0xb0);
-    param_1[0xd] = *(unsigned int *)(param_2 + 0xb4);
-    param_1[0xe] = *(unsigned int *)(param_2 + 0xb8);
-    param_1[0xf] = (float)dVar4;
-    param_1[0x10] = *(unsigned int *)(param_2 + 0xa0);
-    param_1[0x11] = *(unsigned int *)(param_2 + 0xa4);
-    uVar3 = lbl_821CA460;
-    param_1[0x12] = *(unsigned int *)(param_2 + 0xa8);
-    param_1[0x13] = uVar3;
-  }
-  return param_1;
-}
+    void *mem;
 
+    self->source = source;
+    self->state = 0;
+    self->blend = 0.0f;
+    self->delay = 0.0f;
+    self->vt = lbl_821C1A3C;
+    self->target = 0;
+    self->mode = 0;
+    if (desc != 0) {
+        mem = fn_8265C9E0(0x319c0);
+        if (mem != 0) {
+            mem = fn_82523220(mem, desc, 1);
+        } else {
+            mem = 0;
+        }
+        self->view = mem;
+        self->rows[0].x = source->right.x;
+        self->rows[0].y = source->right.y;
+        self->rows[0].z = source->right.z;
+        self->rows[0].w = 0.0f;
+        self->rows[1].x = source->front.x;
+        self->rows[1].y = source->front.y;
+        self->rows[1].z = source->front.z;
+        self->rows[1].w = 0.0f;
+        self->rows[2].x = source->up.x;
+        self->rows[2].y = source->up.y;
+        self->rows[2].z = source->up.z;
+        self->rows[2].w = 0.0f;
+        self->rows[3].x = source->origin.x;
+        self->rows[3].y = source->origin.y;
+        self->rows[3].z = source->origin.z;
+        self->rows[3].w = 1.0f;
+    } else {
+        self->view = 0;
+    }
+    return self;
+}

@@ -1,82 +1,91 @@
-extern int fn_82A5DAC0();
-extern int fn_82A5F060();
-extern int fn_82F68CC0();
-extern unsigned int lbl_8208E054;
-extern unsigned int lbl_8208E058;
-extern unsigned int lbl_8208E05C;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+typedef struct GUID {
+    unsigned int Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+} GUID;
 
+/* The audio format structures are byte-packed, as in the XDK headers. */
+#pragma pack(push, 1)
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct WAVEFORMATEX {
+    unsigned short wFormatTag;     /* 0x00 */
+    unsigned short nChannels;      /* 0x02 */
+    unsigned int nSamplesPerSec;   /* 0x04 */
+    unsigned int nAvgBytesPerSec;  /* 0x08 */
+    unsigned short nBlockAlign;    /* 0x0c */
+    unsigned short wBitsPerSample; /* 0x0e */
+    unsigned short cbSize;         /* 0x10 */
+} WAVEFORMATEX;
 
-unsigned __int64 fn_82A5F3E8(unsigned __int64 param_1,short *param_2,int param_3)
+typedef struct WAVEFORMATEXTENSIBLE {
+    WAVEFORMATEX Format;                /* 0x00 */
+    unsigned short wValidBitsPerSample; /* 0x12 */
+    unsigned int dwChannelMask;         /* 0x14 */
+    GUID SubFormat;                     /* 0x18 */
+} WAVEFORMATEXTENSIBLE;
 
+#pragma pack(pop)
+
+extern GUID lbl_8208E050;
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern int fn_82A5F060(const WAVEFORMATEX *format);
+extern unsigned int fn_82A5DAC0(const WAVEFORMATEX *format);
+
+long fn_82A5F3E8(void *self, WAVEFORMATEXTENSIBLE *format, int fix)
 {
-  int iVar1;
-  short sVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  
-  iVar1 = fn_82A5F060(param_2);
-  if (iVar1 == 0) {
-    return 0xffffffff80070057;
-  }
-  sVar2 = fn_82A5DAC0(param_2);
-  uVar3 = 0xffffffff88970001;
-  uVar4 = 0;
-  if ((sVar2 != 3) && (uVar4 = uVar3, param_3 != 0)) {
-    uVar4 = 0xffffffff88970001;
-    if (*param_2 == -2) {
-      uStack_3c = lbl_8208E054;
-      uStack_38 = lbl_8208E058;
-      uStack_34 = lbl_8208E05C;
-      uStack_40 = 3;
-      fn_82F68CC0(param_2 + 0xc,&uStack_40,0x10);
-    }
-    else {
-      *param_2 = 3;
-    }
-  }
-  if (param_2[1] == 0) {
-    uVar4 = uVar3;
-    if (param_3 == 0) goto LAB_82a5f4dc;
-    sVar2 = 1;
-  }
-  else {
-    if (((unsigned short)param_2[1] < 0x41) || (uVar4 = 0xffffffff88970001, param_3 == 0))
-    goto LAB_82a5f4dc;
-    sVar2 = 0x40;
-  }
-  uVar4 = 0xffffffff88970001;
-  param_2[1] = sVar2;
-LAB_82a5f4dc:
-  if (*(unsigned int *)(param_2 + 2) < 1000) {
-    uVar4 = uVar3;
-    if (param_3 != 0) {
-      param_2[2] = 0;
-      param_2[3] = 1000;
-      uVar4 = 0xffffffff88970001;
-    }
-  }
-  else if ((200000 < *(unsigned int *)(param_2 + 2)) && (uVar4 = 0xffffffff88970001, param_3 != 0)) {
-    param_2[2] = 3;
-    param_2[3] = 0xd40;
-  }
-  if ((param_2[7] != 0x20) && (uVar4 = uVar3, param_3 != 0)) {
-    param_2[7] = 0x20;
-    uVar4 = 0xffffffff88970001;
-  }
-  if (((*param_2 == -2) && (param_2[9] != 0x20)) && (uVar4 = uVar3, param_3 != 0)) {
-    param_2[9] = 0x20;
-    uVar4 = 0xffffffff88970001;
-  }
-  return uVar4;
-}
+    long hr = 0;
 
+    if (!fn_82A5F060(&format->Format)) {
+        hr = (long)0x80070057L;
+    } else {
+        if ((unsigned short)fn_82A5DAC0(&format->Format) != 3) {
+            hr = (long)0x88970001L;
+            if (fix) {
+                if (format->Format.wFormatTag == 0xfffe) {
+                    GUID subFormat = lbl_8208E050;
+
+                    subFormat.Data1 = 3;
+                    memcpy(&format->SubFormat, &subFormat, sizeof(GUID));
+                } else {
+                    format->Format.wFormatTag = 3;
+                }
+            }
+        }
+        if (format->Format.nChannels < 1) {
+            hr = (long)0x88970001L;
+            if (fix) {
+                format->Format.nChannels = 1;
+            }
+        } else if (format->Format.nChannels > 64) {
+            hr = (long)0x88970001L;
+            if (fix) {
+                format->Format.nChannels = 64;
+            }
+        }
+        if (format->Format.nSamplesPerSec < 1000) {
+            hr = (long)0x88970001L;
+            if (fix) {
+                format->Format.nSamplesPerSec = 1000;
+            }
+        } else if (format->Format.nSamplesPerSec > 200000) {
+            hr = (long)0x88970001L;
+            if (fix) {
+                format->Format.nSamplesPerSec = 200000;
+            }
+        }
+        if (format->Format.wBitsPerSample != 32) {
+            hr = (long)0x88970001L;
+            if (fix) {
+                format->Format.wBitsPerSample = 32;
+            }
+        }
+        if (format->Format.wFormatTag == 0xfffe && format->wValidBitsPerSample != 32) {
+            hr = (long)0x88970001L;
+            if (fix) {
+                format->wValidBitsPerSample = 32;
+            }
+        }
+    }
+    return hr;
+}

@@ -1,108 +1,99 @@
-extern int fn_827554A8();
-extern int fn_8279FB38();
-extern int fn_827A1FB0();
-extern int fn_827A9CF0();
-extern unsigned int uStack_32;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_39;
-extern unsigned int uStack_3a;
-extern unsigned int uStack_3b;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_3e;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_46;
-extern unsigned int uStack_47;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4a;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef struct CharFormat_827A2128 {
+    int color;
+    unsigned short size;
+    unsigned char font;
+    unsigned char flags;
+    unsigned char kerning;
+    unsigned char spacing;
+    unsigned char alpha;
+    unsigned char present;
+} CharFormat_827A2128;
 
+typedef struct Format_827A2128 {
+    CharFormat_827A2128 text;
+    CharFormat_827A2128 base;
+    int url;
+    unsigned short leading;
+    unsigned short indent;
+} Format_827A2128;
 
-void fn_827A2128(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
+typedef struct Field_827A2128 Field_827A2128;
 
+struct Field_827A2128 {
+    char pad0[0x14];
+    Field_827A2128 *parent;
+    char pad18[0x24 - 0x18];
+    char layout[0x118 - 0x24];
+    char defaults[0x13D - 0x118];
+    unsigned char italic : 1;
+    unsigned char bold : 1;
+    unsigned char flags13D : 6;
+    unsigned char flags13E;
+    unsigned char flags13F;
+};
+
+extern void fn_8279FB38(Field_827A2128 *field);
+extern void fn_827554A8(Format_827A2128 *format, const void *defaults);
+extern void fn_827A1FB0(Field_827A2128 *parent, Field_827A2128 *field, int arg1, int arg2, int arg3);
+extern void fn_827A9CF0(void *layout, int arg1, int arg2, int arg3, int arg4, Format_827A2128 *format,
+                        Field_827A2128 *parent);
+
+/* Builds the default text format from the field's style flags and lays the text out with it. */
+void fn_827A2128(Field_827A2128 *field, int arg1, int arg2, int arg3, int arg4)
 {
-  unsigned int uVar1;
-  unsigned int uStack_50;
-  unsigned short uStack_4c;
-  unsigned char uStack_4a;
-  unsigned char bStack_49;
-  unsigned char uStack_48;
-  unsigned char uStack_47;
-  unsigned char uStack_46;
-  unsigned char bStack_45;
-  unsigned int uStack_44;
-  unsigned short uStack_40;
-  unsigned char uStack_3e;
-  unsigned char bStack_3d;
-  unsigned char uStack_3c;
-  unsigned char uStack_3b;
-  unsigned char uStack_3a;
-  unsigned char uStack_39;
-  unsigned int uStack_38;
-  unsigned short uStack_34;
-  unsigned short uStack_32;
-  
-  if ((*(unsigned char *)(param_1 + 0x13f) & 3) != 0) {
-    fn_8279FB38();
-  }
-  uStack_50 = 0;
-  uStack_4c = 0;
-  uStack_4a = 0;
-  bStack_49 = 0;
-  uStack_48 = 0;
-  uStack_47 = 0;
-  uStack_46 = 0x10;
-  bStack_45 = 0;
-  uStack_44 = 0;
-  uStack_40 = 0;
-  uStack_3e = 0;
-  bStack_3d = 0;
-  uStack_3c = 0;
-  uStack_3b = 0;
-  uStack_3a = 0x10;
-  uStack_39 = 0;
-  uStack_38 = 0;
-  uStack_34 = 0;
-  uStack_32 = 0;
-  fn_827554A8(&uStack_50,param_1 + 0x118);
-  if ((*(unsigned char *)(param_1 + 0x13d) & 0x40) != 0) {
-    bStack_3d = bStack_3d | 1;
-    bStack_49 = bStack_49 | 1;
-  }
-  if ((*(unsigned char *)(param_1 + 0x13d) & 0x80) != 0) {
-    bStack_3d = bStack_3d | 2;
-    bStack_49 = bStack_49 | 2;
-  }
-  if ((*(unsigned char *)(param_1 + 0x13f) & 0x20) == 0) {
-    bStack_45 = bStack_45 & 0xfe;
-  }
-  else {
-    bStack_45 = bStack_45 | 1;
-    bStack_49 = bStack_49 & 0xf8 | 1;
-  }
-  if ((*(unsigned char *)(param_1 + 0x13e) & 1) == 0) {
-    bStack_49 = bStack_49 & 0xf7;
-  }
-  else {
-    bStack_49 = bStack_49 | 8;
-  }
-  if ((*(unsigned char *)(param_1 + 0x13e) & 2) == 0) {
-    bStack_49 = bStack_49 & 0xef;
-  }
-  else {
-    bStack_49 = bStack_49 | 0x10;
-  }
-  if (*(int *)(param_1 + 0x14) == 0) {
-    uVar1 = 0;
-  }
-  else {
-    fn_827A1FB0(*(int *)(param_1 + 0x14),param_1,param_2,param_3,param_4);
-    uVar1 = *(unsigned int *)(param_1 + 0x14);
-  }
-  fn_827A9CF0(param_1 + 0x24,param_2,param_3,param_4,param_5,&uStack_50,uVar1);
-  return;
-}
+    Format_827A2128 format;
 
+    if (field->flags13F & 3) {
+        fn_8279FB38(field);
+    }
+    format.text.color = 0;
+    format.text.size = 0;
+    format.text.font = 0;
+    format.text.flags = 0;
+    format.text.kerning = 0;
+    format.text.spacing = 0;
+    format.text.alpha = 0x10;
+    format.text.present = 0;
+    format.base.color = 0;
+    format.base.size = 0;
+    format.base.font = 0;
+    format.base.flags = 0;
+    format.base.kerning = 0;
+    format.base.spacing = 0;
+    format.base.alpha = 0x10;
+    format.base.present = 0;
+    format.url = 0;
+    format.leading = 0;
+    format.indent = 0;
+    fn_827554A8(&format, field->defaults);
+    if (field->bold) {
+        format.base.flags |= 1;
+        format.text.flags |= 1;
+    }
+    if (field->italic) {
+        format.base.flags |= 2;
+        format.text.flags |= 2;
+    }
+    if (field->flags13F & 0x20) {
+        format.text.present |= 1;
+        format.text.flags = (format.text.flags & ~7) | 1;
+    } else {
+        format.text.present &= ~1;
+    }
+    if (field->flags13E & 1) {
+        format.text.flags |= 8;
+    } else {
+        format.text.flags &= ~8;
+    }
+    if (field->flags13E & 2) {
+        format.text.flags |= 0x10;
+    } else {
+        format.text.flags &= ~0x10;
+    }
+    if (field->parent != 0) {
+        fn_827A1FB0(field->parent, field, arg1, arg2, arg3);
+        fn_827A9CF0(field->layout, arg1, arg2, arg3, arg4, &format, field->parent);
+    } else {
+        fn_827A9CF0(field->layout, arg1, arg2, arg3, arg4, &format, 0);
+    }
+}

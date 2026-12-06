@@ -1,24 +1,33 @@
-extern unsigned int *auStack_80;
-extern int fn_82AA66A8();
-extern int fn_82B80788();
+typedef struct Flags_82B808B0 {
+    char pad0[0x1c];
+    int dirty; /* 0x1c */
+} Flags_82B808B0;
 
+typedef struct Ctx_82B808B0 {
+    char pad0[0x38];
+    Flags_82B808B0 *flags; /* 0x38 */
+} Ctx_82B808B0;
 
-unsigned __int64
-fn_82B808B0(int param_1,int param_2,unsigned int param_3,char param_4,unsigned __int64 param_5,unsigned __int64 param_6
-             )
+typedef struct Dest_82B808B0 {
+    unsigned int word0;
+    unsigned int bits; /* 0x04 */
+} Dest_82B808B0;
 
+extern void fn_82B80788(Ctx_82B808B0 *ctx, char *buf, int size, unsigned int name, unsigned int mode);
+__declspec(noreturn) extern void fn_82AA66A8(void *ctx, int code, ...);
+
+int fn_82B808B0(Ctx_82B808B0 *ctx, Dest_82B808B0 *dest, unsigned int mask, unsigned char check,
+                unsigned int name, unsigned int mode)
 {
-  unsigned char auStack_80 [96];
-  
-  if ((param_3 == 0) && (*(int *)(param_1 + 0x38) != 0)) {
-    *(unsigned int *)(*(int *)(param_1 + 0x38) + 0x1c) = 1;
-  }
-  if ((param_4 != '\0') && ((param_5 & 0xffffffff) != 0)) {
-    fn_82B80788(param_1,auStack_80,100,param_5,param_6);
-                    /* WARNING: Subroutine does not return */
-    fn_82AA66A8(param_1,0xe2c,auStack_80);
-  }
-  *(unsigned int *)(param_2 + 4) = (param_3 & 3) << 0xe | *(unsigned int *)(param_2 + 4) & 0xffff3fff;
-  return 1;
-}
+    char buf[100];
 
+    if (mask == 0 && ctx->flags != 0) {
+        ctx->flags->dirty = 1;
+    }
+    if (check && name != 0) {
+        fn_82B80788(ctx, buf, 100, name, mode);
+        fn_82AA66A8(ctx, 0xe2c, buf);
+    }
+    dest->bits = (dest->bits & ~0xc000) | ((mask & 3) << 14);
+    return 1;
+}

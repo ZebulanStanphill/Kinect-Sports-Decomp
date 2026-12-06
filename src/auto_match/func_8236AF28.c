@@ -1,43 +1,66 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_822ABA88();
-extern int fn_822C3FA8();
-extern unsigned int lbl_831D1ACC;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Object_8236AF28 {
+    char pad0[0x80];
+    __vector4 position; /* 0x80 */
+} Object_8236AF28;
 
-unsigned __int64
-fn_8236AF28(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,unsigned __int64 param_5)
+typedef struct Group_8236AF28 Group_8236AF28;
 
+typedef struct List_8236AF28 {
+    Group_8236AF28 **groups; /* 0x00 */
+    char pad4[0xc];
+    int current; /* 0x10 */
+} List_8236AF28;
+
+typedef struct ListVector_8236AF28 {
+    List_8236AF28 **begin; /* 0x00 */
+    List_8236AF28 **end;   /* 0x04 */
+} ListVector_8236AF28;
+
+typedef struct Self_8236AF28 {
+    char pad0[0x8];
+    ListVector_8236AF28 *lists; /* 0x08 */
+} Self_8236AF28;
+
+typedef struct Tuning_8236AF28 {
+    char pad0[0x224];
+    float blockRadius; /* 0x224 */
+} Tuning_8236AF28;
+
+typedef int (*Filter_8236AF28)(Object_8236AF28 *obj);
+
+extern Tuning_8236AF28 lbl_831D18A8;
+
+extern Object_8236AF28 *fn_822ABA88(Group_8236AF28 *group, unsigned int index);
+extern int fn_822C3FA8(Object_8236AF28 *self, List_8236AF28 *list, float radius, Filter_8236AF28 filter,
+                       __vector4 target);
+extern int fn_8236C228(Object_8236AF28 *obj);
+
+/* Returns 1 when no list blocks the line from the first object to the second. */
+int fn_8236AF28(Self_8236AF28 *self, unsigned int fromId, int fromList, unsigned int toId, int toList)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  int iVar8;
-  
-  uVar6 = ZEXT48(*(unsigned int **)(param_1 + 8));
-  uVar1 = **(unsigned int **)(param_1 + 8);
-  uVar5 = (unsigned __int64)uVar1;
-  piVar2 = *(int **)(param_3 * 4 + uVar1);
-  uVar3 = fn_822ABA88(*(unsigned int *)(piVar2[4] * 4 + *piVar2));
-  piVar2 = *(int **)((int)((param_5 & 0xffffffff) << 2) + (int)uVar5);
-  fn_822ABA88(*(unsigned int *)(piVar2[4] * 4 + *piVar2),param_4);
-  iVar7 = 0;
-  if (((unsigned __int64)*(unsigned int *)((int)uVar6 + 4) - (uVar5 & 0xffffffff) & 0xfffffffc) != 0) {
-    iVar8 = 0;
-    do {
-      iVar4 = fn_822C3FA8((double)lbl_831D1ACC,uVar3,*(unsigned int *)(*(int *)uVar6 + iVar8));
-      if (iVar4 != 0) {
-        return 0;
-      }
-      piVar2 = *(int **)(param_1 + 8);
-      uVar6 = ZEXT48(piVar2);
-      iVar7 = iVar7 + 1;
-      iVar8 = iVar8 + 4;
-    } while (iVar7 < piVar2[1] - *piVar2 >> 2);
-  }
-  return 1;
-}
+    int i;
+    ListVector_8236AF28 *lists;
+    List_8236AF28 *list;
+    Object_8236AF28 *from;
+    Object_8236AF28 *to;
 
+    list = self->lists->begin[fromList];
+    from = fn_822ABA88(list->groups[list->current], fromId);
+    list = self->lists->begin[toList];
+    to = fn_822ABA88(list->groups[list->current], toId);
+    i = 0;
+    lists = self->lists;
+    if (0 < lists->end - lists->begin) {
+        do {
+            if (fn_822C3FA8(from, lists->begin[i], lbl_831D18A8.blockRadius, fn_8236C228, to->position) !=
+                0) {
+                return 0;
+            }
+            lists = self->lists;
+            i++;
+        } while (i < lists->end - lists->begin);
+    }
+    return 1;
+}

@@ -1,141 +1,90 @@
-void fn_82F2D130(int param_1,__int64 param_2,__int64 param_3)
+typedef struct BitmapHeader_82F2D130 {
+    unsigned int size;       /* 0x00 */
+    int width;               /* 0x04 */
+    int height;              /* 0x08 */
+    unsigned short planes;   /* 0x0c */
+    unsigned short bitCount; /* 0x0e */
+} BitmapHeader_82F2D130;
 
+typedef struct Scaler_82F2D130 {
+    unsigned char pad00[0x60];
+    int dstWidth;  /* 0x60 */
+    int dstHeight; /* 0x64 */
+    int centered;  /* 0x68 */
+    unsigned char pad6c[0x74 - 0x6c];
+    BitmapHeader_82F2D130 *format; /* 0x74 */
+    unsigned char pad78[0x7c - 0x78];
+    unsigned char *dst; /* 0x7c */
+    unsigned char pad80[0x84 - 0x80];
+    unsigned char *src; /* 0x84 */
+} Scaler_82F2D130;
+
+void fn_82F2D130(Scaler_82F2D130 *self, int rowStart, int rowEnd)
 {
-  int iVar1;
-  int iVar2;
-  unsigned short uVar3;
-  unsigned int uVar4;
-  unsigned short *puVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  __int64 lVar8;
-  __int64 lVar9;
-  unsigned __int64 uVar10;
-  unsigned short *puVar11;
-  unsigned short *puVar12;
-  unsigned int uVar13;
-  unsigned short *puVar14;
-  unsigned short *puVar15;
-  unsigned __int64 uVar16;
-  __int64 lVar17;
-  int iVar18;
-  unsigned int uVar19;
-  __int64 lVar20;
-  __int64 lVar21;
-  
-  uVar4 = *(unsigned int *)(*(int *)(param_1 + 0x74) + 8);
-  if ((((uVar4 != 0) && (uVar13 = *(unsigned int *)(param_1 + 100), uVar13 != 0)) &&
-      (*(int *)(*(int *)(param_1 + 0x74) + 4) != 0)) && (*(unsigned int *)(param_1 + 0x60) != 0)) {
-    uVar19 = (uVar4 - 1) * uVar13;
-    trapWord(6,(unsigned __int64)uVar4,0);
-    iVar1 = (int)(((unsigned __int64)uVar4 & 0xffffff) << 8) / (int)uVar13;
-    uVar16 = (unsigned __int64)iVar1;
-    trapWord(6,(unsigned __int64)uVar13,0);
-    trapWord(5,(unsigned __int64)uVar13 &
-               ~((((unsigned __int64)uVar4 & 0x7fffff) << 9 | ((unsigned __int64)uVar4 & 0xffffff) >> 0x17) - 1),
-             0xffff);
-    trapWord(5,(unsigned __int64)uVar4 &
-               ~((((unsigned __int64)uVar19 & 0x7fffffff) << 1 | (unsigned __int64)(uVar19 >> 0x1f)) - 1),0xffff);
-    uVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0x60) & 0x7fffffff;
-    lVar17 = uVar6 << 1;
-    lVar21 = (__int64)((int)uVar19 / (int)uVar4);
-    if ((int)param_3 < (int)uVar19 / (int)uVar4) {
-      lVar21 = param_3;
-    }
-    if (0 < iVar1) {
-      if (*(int *)(param_1 + 0x68) == 0) {
-        lVar9 = 0;
-      }
-      else {
-        uVar13 = iVar1 - 0x100;
-        lVar9 = (__int64)((int)uVar13 >> 1) + (unsigned __int64)((int)uVar13 < 0 && (uVar13 & 1) != 0);
-      }
-      iVar7 = (int)param_2;
-      iVar18 = (int)lVar17;
-      lVar9 = (__int64)iVar1 * (__int64)iVar7 + lVar9;
-      puVar11 = (unsigned short *)(iVar18 * iVar7 * 2 + *(int *)(param_1 + 0x7c));
-      lVar8 = param_2;
-      if (lVar9 < 0) {
-        uVar10 = uVar16 - lVar9;
-        trapWord(6,uVar16,0);
-        iVar2 = (int)uVar10 / iVar1;
-        lVar8 = iVar2 + param_2;
-        trapWord(5,uVar16 & ~(((uVar10 & 0x7fffffff) << 1 | (uVar10 & 0xffffffff) >> 0x1f) - 1),
-                 0xffff);
-        if (iVar7 < (int)lVar8) {
-          param_2 = lVar8 - param_2;
-          do {
-            if (0 < iVar18) {
-              puVar14 = (unsigned short *)(*(int *)(param_1 + 0x84) + -2);
-              lVar20 = lVar17;
-              do {
-                puVar14 = puVar14 + 1;
-                *puVar11 = *puVar14;
-                puVar11 = puVar11 + 1;
-                lVar20 = lVar20 + -1;
-              } while (lVar20 != 0);
-            }
-            param_2 = param_2 + -1;
-          } while (param_2 != 0);
-        }
-        lVar9 = (__int64)iVar2 * (__int64)iVar1 + lVar9;
-      }
-      if ((int)lVar8 < (int)lVar21) {
-        lVar8 = lVar21 - lVar8;
-        do {
-          uVar13 = (unsigned int)lVar9 & 0xff;
-          puVar12 = (unsigned short *)(((int)(unsigned int)lVar9 >> 8) * iVar18 * 2 + *(int *)(param_1 + 0x84));
-          if (0 < iVar18) {
-            lVar20 = lVar17;
-            do {
-              puVar15 = (unsigned short *)((int)(uVar6 << 2) + (int)puVar12);
-              uVar3 = *puVar12;
-              puVar12 = puVar12 + 1;
-              *puVar11 = (short)(*puVar15 * uVar13 + (unsigned int)uVar3 * (0x100 - uVar13) >> 8);
-              puVar11 = puVar11 + 1;
-              lVar20 = lVar20 + -1;
-            } while (lVar20 != 0);
-          }
-          lVar8 = lVar8 + -1;
-          lVar9 = lVar9 + uVar16;
-        } while (lVar8 != 0);
-      }
-      if ((int)lVar21 < (int)param_3) {
-        param_3 = param_3 - lVar21;
-        puVar12 = puVar11 + -1;
-        do {
-          uVar13 = (unsigned int)lVar9 & 0xff;
-          iVar1 = (int)(unsigned int)lVar9 >> 8;
-          puVar15 = (unsigned short *)(iVar1 * iVar18 * 2 + *(int *)(param_1 + 0x84));
-          if (iVar1 < (int)(uVar4 - 1)) {
-            if (0 < iVar18) {
-              lVar21 = lVar17;
-              do {
-                puVar5 = (unsigned short *)((int)(uVar6 << 2) + (int)puVar15);
-                uVar3 = *puVar15;
-                puVar15 = puVar15 + 1;
-                puVar12[1] = (unsigned short)(*puVar5 * uVar13 + (unsigned int)uVar3 * (0x100 - uVar13) >> 8);
-                puVar12 = puVar12 + 1;
-                lVar21 = lVar21 + -1;
-              } while (lVar21 != 0);
-            }
-          }
-          else if (0 < iVar18) {
-            puVar15 = puVar15 + -1;
-            lVar21 = lVar17;
-            do {
-              puVar15 = puVar15 + 1;
-              puVar12 = puVar12 + 1;
-              *puVar12 = *puVar15;
-              lVar21 = lVar21 + -1;
-            } while (lVar21 != 0);
-          }
-          param_3 = param_3 + -1;
-          lVar9 = lVar9 + uVar16;
-        } while (param_3 != 0);
-      }
-    }
-  }
-  return;
-}
+    int srcHeight = self->format->height;
+    int blended;
+    int rowShorts;
+    int step;
+    int pos;
+    int skipped;
+    int row;
+    int i;
+    int index;
+    int frac;
+    int inverse;
+    unsigned short *src;
+    unsigned short *dst;
 
+    if (srcHeight == 0 || self->dstHeight == 0 || self->format->width == 0 || self->dstWidth == 0) {
+        return;
+    }
+    step = (srcHeight << 8) / self->dstHeight;
+    blended = (srcHeight - 1) * self->dstHeight / srcHeight;
+    rowShorts = self->dstWidth + self->dstWidth;
+    if (blended > rowEnd) {
+        blended = rowEnd;
+    }
+    if (step <= 0) {
+        return;
+    }
+    pos = step * rowStart + (self->centered != 0 ? (step - 0x100) / 2 : 0);
+    dst = (unsigned short *)self->dst + rowShorts * rowStart;
+    if (pos < 0) {
+        skipped = (step - pos) / step;
+        for (row = rowStart; row < rowStart + skipped; row++) {
+            src = (unsigned short *)self->src;
+            for (i = 0; i < rowShorts; i++) {
+                *dst++ = *src++;
+            }
+        }
+        pos += skipped * step;
+        rowStart += skipped;
+    }
+    for (row = rowStart; row < blended; row++) {
+        frac = pos & 0xff;
+        inverse = 0x100 - frac;
+        src = (unsigned short *)self->src + (pos >> 8) * rowShorts;
+        for (i = 0; i < rowShorts; i++) {
+            *dst++ = (unsigned short)((src[rowShorts] * frac + src[0] * inverse) >> 8);
+            src++;
+        }
+        pos += step;
+    }
+    for (row = blended; row < rowEnd; row++) {
+        frac = pos & 0xff;
+        inverse = 0x100 - frac;
+        index = pos >> 8;
+        src = (unsigned short *)self->src + index * rowShorts;
+        if (index < srcHeight - 1) {
+            for (i = 0; i < rowShorts; i++) {
+                *dst++ = (unsigned short)((src[rowShorts] * frac + src[0] * inverse) >> 8);
+                src++;
+            }
+        } else {
+            for (i = 0; i < rowShorts; i++) {
+                *dst++ = *src++;
+            }
+        }
+        pos += step;
+    }
+}

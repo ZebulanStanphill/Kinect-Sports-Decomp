@@ -1,53 +1,60 @@
-unsigned __int64 fn_82B9F880(unsigned int *param_1,unsigned int param_2,unsigned __int64 param_3)
+/* Bob Jenkins' lookup2 word hash (public domain). */
+#define MIX_82B9F880(a, b, c)                                                                                \
+    {                                                                                                        \
+        a -= b;                                                                                              \
+        a -= c;                                                                                              \
+        a ^= c >> 13;                                                                                        \
+        b -= c;                                                                                              \
+        b -= a;                                                                                              \
+        b ^= a << 8;                                                                                         \
+        c -= a;                                                                                              \
+        c -= b;                                                                                              \
+        c ^= b >> 13;                                                                                        \
+        a -= b;                                                                                              \
+        a -= c;                                                                                              \
+        a ^= c >> 12;                                                                                        \
+        b -= c;                                                                                              \
+        b -= a;                                                                                              \
+        b ^= a << 16;                                                                                        \
+        c -= a;                                                                                              \
+        c -= b;                                                                                              \
+        c ^= b >> 5;                                                                                         \
+        a -= b;                                                                                              \
+        a -= c;                                                                                              \
+        a ^= c >> 3;                                                                                         \
+        b -= c;                                                                                              \
+        b -= a;                                                                                              \
+        b ^= a << 10;                                                                                        \
+        c -= a;                                                                                              \
+        c -= b;                                                                                              \
+        c ^= b >> 15;                                                                                        \
+    }
 
+unsigned int fn_82B9F880(const unsigned int *key, unsigned int length, unsigned int initval)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  
-  uVar6 = 0xffffffff9e3779b9;
-  uVar5 = uVar6;
-  uVar4 = param_2;
-  if (2 < param_2) {
-    uVar3 = (unsigned __int64)param_2 / 3;
-    do {
-      uVar4 = uVar4 - 3;
-      puVar2 = param_1 + 1;
-      param_3 = param_1[2] + param_3;
-      uVar1 = *param_1;
-      param_1 = param_1 + 3;
-      uVar7 = ((uVar1 - param_3) - (*puVar2 + uVar6)) + uVar5 ^ (param_3 & 0xffffffff) >> 0xd;
-      uVar6 = ((*puVar2 + uVar6) - param_3) - uVar7 ^ (uVar7 & 0xffffff) << 8;
-      uVar5 = (param_3 - uVar6) - uVar7 ^ (uVar6 & 0xffffffff) >> 0xd;
-      uVar8 = (uVar7 - uVar5) - uVar6 ^ (uVar5 & 0xffffffff) >> 0xc;
-      uVar6 = (uVar6 - uVar5) - uVar8 ^ (uVar8 & 0xffff) << 0x10;
-      uVar7 = (uVar5 - uVar6) - uVar8 ^ (uVar6 & 0xffffffff) >> 5;
-      uVar5 = (uVar8 - uVar7) - uVar6 ^ (uVar7 & 0xffffffff) >> 3;
-      uVar6 = (uVar6 - uVar7) - uVar5 ^ (uVar5 & 0x3fffff) << 10;
-      param_3 = (uVar7 - uVar6) - uVar5 ^ (uVar6 & 0xffffffff) >> 0xf;
-      uVar3 = uVar3 - 1;
-    } while (uVar3 != 0);
-  }
-  param_3 = ((unsigned __int64)param_2 & 0x3fffffff) * 4 + param_3;
-  if (uVar4 != 1) {
-    if (uVar4 != 2) goto LAB_82b9f984;
-    uVar6 = param_1[1] + uVar6;
-  }
-  uVar5 = *param_1 + uVar5;
-LAB_82b9f984:
-  uVar3 = (uVar5 - param_3) - uVar6 ^ (param_3 & 0xffffffff) >> 0xd;
-  uVar6 = (uVar6 - param_3) - uVar3 ^ (uVar3 & 0xffffff) << 8;
-  uVar5 = (param_3 - uVar6) - uVar3 ^ (uVar6 & 0xffffffff) >> 0xd;
-  uVar3 = (uVar3 - uVar5) - uVar6 ^ (uVar5 & 0xffffffff) >> 0xc;
-  uVar6 = (uVar6 - uVar5) - uVar3 ^ (uVar3 & 0xffff) << 0x10;
-  uVar5 = (uVar5 - uVar6) - uVar3 ^ (uVar6 & 0xffffffff) >> 5;
-  uVar3 = (uVar3 - uVar5) - uVar6 ^ (uVar5 & 0xffffffff) >> 3;
-  uVar6 = (uVar6 - uVar5) - uVar3 ^ (uVar3 & 0x3fffff) << 10;
-  return (uVar5 - uVar6) - uVar3 ^ (uVar6 & 0xffffffff) >> 0xf;
-}
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+    unsigned int remaining;
 
+    a = b = 0x9e3779b9;
+    c = initval;
+    remaining = length;
+    while (remaining >= 3) {
+        a += key[0];
+        b += key[1];
+        c += key[2];
+        MIX_82B9F880(a, b, c);
+        key += 3;
+        remaining -= 3;
+    }
+    c += length * 4;
+    switch (remaining) {
+    case 2:
+        b += key[1];
+    case 1:
+        a += key[0];
+    }
+    MIX_82B9F880(a, b, c);
+    return c;
+}

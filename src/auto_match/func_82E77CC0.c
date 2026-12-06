@@ -1,146 +1,163 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82E4FE08();
-extern int fn_82E4FE40();
-extern int fn_82E76510();
-extern int fn_82E76570();
-extern unsigned int lbl_8214C2D0;
-extern unsigned int lbl_8214C2E0;
-extern unsigned int lbl_8214C2F0;
+typedef struct _GUID {
+    unsigned int Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+} GUID;
 
+typedef struct Records_82E77CC0 {
+    unsigned int pad00;
+    unsigned short count; /* 0x04 */
+} Records_82E77CC0;
 
-__int64 fn_82E77CC0(int param_1,short param_2,int *param_3)
+typedef struct Stream_82E77CC0 {
+    unsigned short number;        /* 0x00 */
+    Records_82E77CC0 *records;    /* 0x04 */
+    struct Stream_82E77CC0 *next; /* 0x08 */
+} Stream_82E77CC0;
 
+typedef struct Owner_82E77CC0 {
+    unsigned int pad00;
+    unsigned int pad04;
+    Stream_82E77CC0 *streams; /* 0x08 */
+} Owner_82E77CC0;
+
+typedef struct RecordInfo_82E77CC0 {
+    GUID type;
+    unsigned char data[0x10];
+} RecordInfo_82E77CC0;
+
+typedef struct Format_82E77CC0 {
+    unsigned char pad00[0x10];
+    unsigned int width;  /* 0x10 */
+    unsigned int height; /* 0x14 */
+    unsigned char pad18[0x1c - 0x18];
+    int mode; /* 0x1c */
+} Format_82E77CC0;
+
+typedef struct Source_82E77CC0 Source_82E77CC0;
+
+typedef struct SourceVtbl_82E77CC0 {
+    void *slots[38];
+    Format_82E77CC0 *(*GetFormat)(Source_82E77CC0 *self); /* 0x98 */
+} SourceVtbl_82E77CC0;
+
+struct Source_82E77CC0 {
+    SourceVtbl_82E77CC0 *vtbl;
+};
+
+extern const GUID lbl_8214C2D0;
+extern const GUID lbl_8214C2E0;
+
+int memcmp(const void *a, const void *b, unsigned int n);
+unsigned char *fn_82E4FE08(unsigned int size);
+void fn_82E4FE40(void *data);
+int fn_82E76510(Records_82E77CC0 *records, unsigned short index, RecordInfo_82E77CC0 *info);
+int fn_82E76570(Records_82E77CC0 *records, unsigned short index, unsigned char *data, unsigned int size);
+
+int fn_82E77CC0(Owner_82E77CC0 *self, unsigned short number, Source_82E77CC0 *source)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned short uVar3;
-  short *psVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  bool bVar8;
-  bool bVar9;
-  int iVar10;
-  unsigned char *puVar11;
-  unsigned char *puVar12;
-  unsigned char *pbVar13;
-  unsigned char *pbVar14;
-  unsigned short uVar15;
-  unsigned short uVar16;
-  __int64 lVar17;
-  unsigned short uVar18;
-  unsigned char uVar19;
-  unsigned char abStack_90 [144];
-  
-  puVar12 = (unsigned char *)0x0;
-  puVar11 = (unsigned char *)0x0;
-  uVar15 = 0;
-  uVar16 = 0;
-  for (psVar4 = *(short **)(param_1 + 8); psVar4 != (short *)0x0; psVar4 = *(short **)(psVar4 + 4))
-  {
-    if (*psVar4 == param_2) {
-      iVar5 = *(int *)(psVar4 + 2);
-      if ((iVar5 != 0) && (uVar3 = *(unsigned short *)(iVar5 + 4), uVar3 != 0)) {
-        bVar8 = false;
-        bVar9 = false;
-        uVar18 = 0;
-        if (uVar3 != 0) {
-          goto LAB_82e77d64;
-        }
-      }
-      break;
-    }
-  }
-  goto LAB_82e77d08;
-  while (uVar18 = uVar18 + 1, uVar18 < uVar3) {
-LAB_82e77d64:
-    lVar17 = fn_82E76510(iVar5,uVar18,abStack_90);
-    if (lVar17 < 0) goto LAB_82e77d0c;
-    pbVar13 = abStack_90;
-    pbVar14 = &lbl_8214C2D0;
-    do {
-      bVar1 = *pbVar14;
-      bVar2 = *pbVar13;
-      if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-      pbVar14 = pbVar14 + 1;
-      pbVar13 = pbVar13 + 1;
-    } while (pbVar14 != &lbl_8214C2E0);
-    if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-      bVar8 = true;
-      uVar15 = uVar18;
-LAB_82e77e00:
-      if (bVar9) break;
-    }
-    else {
-      pbVar13 = abStack_90;
-      pbVar14 = &lbl_8214C2E0;
-      do {
-        bVar1 = *pbVar14;
-        bVar2 = *pbVar13;
-        if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-        pbVar14 = pbVar14 + 1;
-        pbVar13 = pbVar13 + 1;
-      } while (pbVar14 != &lbl_8214C2F0);
-      if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-        bVar9 = true;
-        uVar16 = uVar18;
-      }
-      if (bVar8) goto LAB_82e77e00;
-    }
-  }
-  if ((bVar8) || (bVar9)) {
-    iVar10 = (**(int (***)())(*param_3 + 0x98))(param_3);
-    if (iVar10 == 0) {
-      lVar17 = -0x3ff2c945;
-      goto LAB_82e77d0c;
-    }
-    if (bVar9) {
-      uVar6 = *(unsigned int *)(iVar10 + 0x10);
-      uVar7 = *(unsigned int *)(iVar10 + 0x14);
-      puVar11 = (unsigned char *)fn_82E4FE08(2);
-      if (puVar11 != (unsigned char *)0x0) {
-        *puVar11 = (char)uVar7;
-        puVar11[1] = (char)uVar6;
-        lVar17 = fn_82E76570(iVar5,uVar16,puVar11,2);
-        if (lVar17 < 0) goto LAB_82e77d0c;
-        goto LAB_82e77ea4;
-      }
-    }
-    else {
-LAB_82e77ea4:
-      if (!bVar8) goto LAB_82e77d0c;
-      iVar10 = *(int *)(iVar10 + 0x1c);
-      if (iVar10 == 2) {
-LAB_82e77eec:
-        uVar19 = 0;
-      }
-      else if (iVar10 == 3) {
-        uVar19 = 0xc0;
-      }
-      else if (iVar10 == 4) {
-        uVar19 = 0xa0;
-      }
-      else {
-        if ((iVar10 < 5) || (7 < iVar10)) goto LAB_82e77eec;
-        uVar19 = 0x80;
-      }
-      puVar12 = (unsigned char *)fn_82E4FE08(1);
-      if (puVar12 != (unsigned char *)0x0) {
-        *puVar12 = uVar19;
-        lVar17 = fn_82E76570(iVar5,uVar15,puVar12,1);
-        goto LAB_82e77d0c;
-      }
-    }
-    lVar17 = -0x7ff8fff2;
-    goto LAB_82e77d0c;
-  }
-LAB_82e77d08:
-  lVar17 = 1;
-LAB_82e77d0c:
-  fn_82E4FE40(puVar12);
-  fn_82E4FE40(puVar11);
-  return lVar17;
-}
+    unsigned char *modeData = 0;
+    unsigned char *sizeData = 0;
+    unsigned short modeIndex = 0;
+    unsigned short sizeIndex = 0;
+    Stream_82E77CC0 *stream;
+    Records_82E77CC0 *records;
+    Format_82E77CC0 *format;
+    RecordInfo_82E77CC0 info;
+    unsigned short count;
+    unsigned short i;
+    int hasMode;
+    int hasSize;
+    unsigned char mode;
+    unsigned int width;
+    unsigned int height;
+    int hr;
 
+    for (stream = self->streams; stream != 0; stream = stream->next) {
+        if (stream->number == number) {
+            goto found;
+        }
+    }
+    hr = 1;
+    goto done;
+found:
+    if ((records = stream->records) == 0 || (count = records->count) == 0) {
+        hr = 1;
+        goto done;
+    }
+    hasMode = 0;
+    hasSize = 0;
+    for (i = 0; i < count; i++) {
+        hr = fn_82E76510(records, i, &info);
+        if (hr < 0) {
+            goto done;
+        }
+        if (memcmp(&lbl_8214C2D0, &info.type, sizeof(GUID)) == 0) {
+            modeIndex = i;
+            hasMode = 1;
+        } else if (memcmp(&lbl_8214C2E0, &info.type, sizeof(GUID)) == 0) {
+            sizeIndex = i;
+            hasSize = 1;
+        }
+        if (hasMode && hasSize) {
+            break;
+        }
+    }
+    if (!hasMode && !hasSize) {
+        hr = 1;
+        goto done;
+    }
+    format = source->vtbl->GetFormat(source);
+    if (format == 0) {
+        hr = 0xC00D36BB;
+        goto done;
+    }
+    if (hasSize) {
+        width = format->width;
+        height = format->height;
+        sizeData = fn_82E4FE08(2);
+        if (sizeData == 0) {
+            hr = 0x8007000E;
+            goto done;
+        }
+        sizeData[0] = (unsigned char)height;
+        sizeData[1] = (unsigned char)width;
+        hr = fn_82E76570(records, sizeIndex, sizeData, 2);
+        if (hr < 0) {
+            goto done;
+        }
+    }
+    if (hasMode) {
+        switch (format->mode) {
+        case 2:
+            mode = 0;
+            break;
+        case 3:
+            mode = 0xc0;
+            break;
+        case 4:
+            mode = 0xa0;
+            break;
+        case 5:
+        case 6:
+        case 7:
+            mode = 0x80;
+            break;
+        default:
+            mode = 0;
+            break;
+        }
+        modeData = fn_82E4FE08(1);
+        if (modeData == 0) {
+            hr = 0x8007000E;
+            goto done;
+        }
+        modeData[0] = mode;
+        hr = fn_82E76570(records, modeIndex, modeData, 1);
+    }
+done:
+    fn_82E4FE40(modeData);
+    fn_82E4FE40(sizeData);
+    return hr;
+}
