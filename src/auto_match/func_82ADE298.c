@@ -1,93 +1,65 @@
-extern int fn_82ABE9F0();
-extern int fn_82AC6808();
+typedef struct RegisterInfo_82ADE298 {
+    unsigned int reserved0;
+    unsigned int reserved4;
+    unsigned __int64 mask[4]; /* 0x8 */
+} RegisterInfo_82ADE298;
 
+typedef struct Compiler_82ADE298 {
+    char pad0[0x2A0];
+    unsigned int wordCount;           /* 0x2A0 */
+    RegisterInfo_82ADE298 *registers; /* 0x2A4 */
+    unsigned int *sets;               /* 0x2A8 */
+    unsigned __int64 *matrix;         /* 0x2AC */
+} Compiler_82ADE298;
 
-void fn_82ADE298(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+extern unsigned int fn_82ABE9F0(Compiler_82ADE298 *self, unsigned int size, int flags);
+extern void fn_82AC6808(Compiler_82ADE298 *self, unsigned int memory, unsigned int size, int flags);
 
+static __forceinline void UnionBits(unsigned __int64 *dst, const unsigned __int64 *src, unsigned int count)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 *puVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned __int64 *puVar7;
-  __int64 lVar8;
-  __int64 lVar9;
-  unsigned int uVar10;
-  unsigned __int64 *puVar11;
-  __int64 lVar12;
-  
-  lVar8 = param_3 * 0x28 + (unsigned __int64)*(unsigned int *)(param_1 + 0x2a4);
-  lVar12 = 4;
-  lVar9 = param_2 * 0x28 + (unsigned __int64)*(unsigned int *)(param_1 + 0x2a4);
-  do {
-    lVar9 = lVar9 + 8;
-    iVar1 = (int)lVar8;
-    lVar8 = lVar8 + 8;
-    *(unsigned __int64 *)lVar8 = *(unsigned __int64 *)lVar9 | *(unsigned __int64 *)(iVar1 + 8);
-    lVar12 = lVar12 + -1;
-  } while (lVar12 != 0);
-  iVar1 = *(int *)(param_1 + 0x2ac);
-  if (iVar1 != 0) {
-    iVar2 = *(int *)(param_1 + 0x2a0);
-    uVar10 = iVar2 * (int)param_3 * 8 + iVar1;
-    uVar6 = iVar2 * 8 + uVar10;
-    if (uVar10 < uVar6) {
-      puVar11 = (unsigned __int64 *)(uVar10 - 8);
-      puVar7 = (unsigned __int64 *)(iVar2 * (int)param_2 * 8 + iVar1 + -8);
-      lVar9 = (unsigned __int64)((uVar6 - uVar10) - 1 >> 3) + 1;
-      do {
-        puVar3 = puVar11 + 1;
-        puVar7 = puVar7 + 1;
-        puVar11 = puVar11 + 1;
-        *puVar11 = *puVar3 | *puVar7;
-        lVar9 = lVar9 + -1;
-      } while (lVar9 != 0);
+    unsigned __int64 *end = dst + count;
+
+    for (; dst < end; dst++) {
+        *dst |= *src++;
     }
-  }
-  iVar1 = (int)((param_3 & 0x3fffffff) << 2);
-  if (*(int *)(*(int *)(param_1 + 0x2a8) + iVar1) == 0) {
-    iVar2 = (int)((param_2 & 0x3fffffff) << 2);
-    if (*(unsigned int *)(iVar2 + *(int *)(param_1 + 0x2a8)) < 0x10000) {
-      uVar5 = fn_82ABE9F0(param_1,*(int *)(param_1 + 0x2a0) << 3,0);
-      *(unsigned int *)(*(int *)(param_1 + 0x2a8) + iVar1) = uVar5;
-    }
-    else {
-      *(unsigned int *)(*(int *)(param_1 + 0x2a8) + iVar1) =
-           *(unsigned int *)(*(int *)(param_1 + 0x2a8) + iVar2);
-      *(unsigned int *)(*(int *)(param_1 + 0x2a8) + iVar2) = 0;
-    }
-    uVar6 = (unsigned int)((param_3 & 0xffffffff) >> 3) & 0x1ffffff8;
-    iVar2 = *(int *)(*(int *)(param_1 + 0x2a8) + iVar1);
-    *(unsigned __int64 *)(uVar6 + iVar2) = 1L << (param_3 & 0x3f) | *(unsigned __int64 *)(uVar6 + iVar2);
-  }
-  iVar2 = *(int *)(param_1 + 0x2a8);
-  iVar4 = (int)((param_2 & 0x3fffffff) << 2);
-  if (*(unsigned int *)(iVar4 + iVar2) < 0x10000) {
-    uVar6 = (unsigned int)((param_2 & 0xffffffff) >> 3) & 0x1ffffff8;
-    *(unsigned __int64 *)(uVar6 + *(int *)(iVar2 + iVar1)) =
-         1L << (param_2 & 0x3f) | *(unsigned __int64 *)(uVar6 + *(int *)(iVar2 + iVar1));
-  }
-  else {
-    uVar6 = *(unsigned int *)(iVar2 + iVar1);
-    uVar10 = *(int *)(param_1 + 0x2a0) * 8 + uVar6;
-    if (uVar6 < uVar10) {
-      puVar11 = (unsigned __int64 *)(uVar6 - 8);
-      puVar7 = (unsigned __int64 *)(*(int *)(iVar2 + iVar4) + -8);
-      lVar9 = (unsigned __int64)((uVar10 - uVar6) - 1 >> 3) + 1;
-      do {
-        puVar3 = puVar11 + 1;
-        puVar7 = puVar7 + 1;
-        puVar11 = puVar11 + 1;
-        *puVar11 = *puVar3 | *puVar7;
-        lVar9 = lVar9 + -1;
-      } while (lVar9 != 0);
-    }
-    fn_82AC6808(param_1,*(unsigned int *)(*(int *)(param_1 + 0x2a8) + iVar4),
-                 *(int *)(param_1 + 0x2a0) << 3,0);
-  }
-  *(int *)(*(int *)(param_1 + 0x2a8) + iVar4) = (int)param_3;
-  return;
 }
 
+static __forceinline void SetBit(unsigned __int64 *bits, unsigned int index)
+{
+    bits[index >> 6] |= (unsigned __int64)1 << (index & 63);
+}
+
+void fn_82ADE298(Compiler_82ADE298 *self, unsigned int from, unsigned int to)
+{
+    int i;
+    unsigned int block;
+    unsigned __int64 *dst;
+    const RegisterInfo_82ADE298 *srcInfo;
+
+    dst = self->registers[to].mask;
+    srcInfo = &self->registers[from];
+    for (i = 0; i < 4; i++) {
+        dst[i] = srcInfo->mask[i] | dst[i];
+    }
+    if (self->matrix != 0) {
+        UnionBits(self->matrix + self->wordCount * to, self->matrix + self->wordCount * from,
+                  self->wordCount);
+    }
+    if (self->sets[to] == 0) {
+        if (self->sets[from] > 0xFFFF) {
+            self->sets[to] = self->sets[from];
+            self->sets[from] = 0;
+        } else {
+            block = fn_82ABE9F0(self, self->wordCount * 8, 0);
+            self->sets[to] = block;
+        }
+        SetBit((unsigned __int64 *)self->sets[to], to);
+    }
+    if (self->sets[from] > 0xFFFF) {
+        UnionBits((unsigned __int64 *)self->sets[to], (unsigned __int64 *)self->sets[from], self->wordCount);
+        fn_82AC6808(self, self->sets[from], self->wordCount * 8, 0);
+    } else {
+        SetBit((unsigned __int64 *)self->sets[to], from);
+    }
+    self->sets[from] = to;
+}

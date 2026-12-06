@@ -1,76 +1,90 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern int fn_82520218();
-extern int fn_82F65FE0();
-extern unsigned int lbl_82191418;
-extern unsigned int lbl_821916FC;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_8326C200;
-extern unsigned int lbl_8326FA04;
-extern unsigned int lbl_83274708;
-extern unsigned int lbl_8327470C;
-extern unsigned int lbl_83274710;
-extern unsigned int lbl_83274714;
-extern unsigned int lbl_83274718;
-extern unsigned int lbl_8327471C;
-extern unsigned int lbl_83274720;
-extern unsigned int lbl_83274724;
-extern unsigned int lbl_83274728;
-extern unsigned int lbl_8327472C;
-extern int (*lbl_8327F648)();
-extern unsigned int lbl_8327F668;
-extern unsigned int lbl_8327F66C;
-extern unsigned int lbl_8327F670;
-extern unsigned int lbl_8327F674;
-extern unsigned int lbl_8327F678;
-extern unsigned int lbl_8327F67C;
-extern V16 loadVectorLeftIndexed128();
-extern V16 vectorRotateLeftImmediateMaskInsert128();
-extern void *memcpy(void *, const void *, unsigned int);
+#include "xdk/vectorintrinsics.h"
 
+typedef struct SortEntry_825996B0 {
+    unsigned int id;    // 0x00
+    unsigned int order; // 0x04
+} SortEntry_825996B0;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Input_825996B0 {
+    char pad0[0x4];
+    int (*query)(void); // 0x04
+    char pad8[0x1c];
+    int mask;            // 0x24
+    int pressed;         // 0x28
+    int held;            // 0x2c
+    int state;           // 0x30
+    int repeat;          // 0x34
+    unsigned char dirty; // 0x38
+} Input_825996B0;
 
-void fn_825996B0(void)
+typedef struct Colors_825996B0 {
+    char pad0[0x190];
+    __vector4 tint; // 0x190
+} Colors_825996B0;
 
+typedef struct Camera_825996B0 {
+    int mode;    // 0x00
+    int targetA; // 0x04
+    int targetB; // 0x08
+    int targetC; // 0x0c
+    int targetD; // 0x10
+    float yaw;   // 0x14
+    float pitch; // 0x18
+    float fov;   // 0x1c
+    float roll;  // 0x20
+    float zoom;  // 0x24
+} Camera_825996B0;
+
+extern SortEntry_825996B0 lbl_831C14C8[0x33];
+extern Input_825996B0 lbl_8327F644;
+extern Colors_825996B0 lbl_8326C070;
+extern float lbl_8326FA04;
+extern Camera_825996B0 lbl_83274708;
+
+// qsort
+extern void fn_82F65FE0(void *base, unsigned int count, unsigned int width,
+                        int (*compare)(const void *, const void *));
+extern int fn_8255C2D8(const void *left, const void *right);
+extern int fn_82520218(void);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-  unsigned __int64 in_r0;
-  int iVar1;
-  unsigned char in_vr0 [16];
-  unsigned char in_vr11 [16];
-  unsigned char auVar2 [16];
-  unsigned char in_vr12 [16];
-  unsigned char in_vr13 [16];
-  
-  fn_82F65FE0(0xffffffff831c14c8,0x33,8,0xffffffff8255c2d8);
-  loadVectorLeftIndexed128(0xffffffff821ca45c,4);
-  loadVectorLeftIndexed128(in_r0,0xffffffff821cc160);
-  lbl_8327F668 = 0xff;
-  vectorRotateLeftImmediateMaskInsert128(in_vr13,in_vr12,4,3);
-  lbl_8327F670 = 0;{ V16 _vt0 = vectorRotateLeftImmediateMaskInsert128(in_vr11,in_vr0,4,3); memcpy(auVar2, &_vt0, 16); }
-  lbl_8327F66C = 0;
-  lbl_8327F674 = 0;
-  lbl_8327F678 = 0;lbl_8326C200 = (vectorRotateLeftImmediateMaskInsert128(in_vr0,auVar2,3,2).lo);
-  if (lbl_8327F648 != (int (**)())0x0) {
-    lbl_8327F674 = (*lbl_8327F648)();
-  }
-  lbl_8327F67C = 0;
-  iVar1 = fn_82520218();
-  if (iVar1 != 0) {
-    lbl_8326FA04 = lbl_821916FC;
-  }
-  iVar1 = fn_82520218();
-  if (iVar1 != 0) {
-    lbl_8327472C = ltcg_pool_0_0f;
-    lbl_83274724 = lbl_82191418;
-    lbl_8327470C = 0;
-    lbl_83274720 = ltcg_pool_0_0f;
-    lbl_83274710 = 0;
-    lbl_8327471C = ltcg_pool_0_0f;
-    lbl_83274714 = 0;
-    lbl_83274728 = ltcg_pool_0_0f;
-    lbl_83274718 = 0;
-    lbl_83274708 = 0;
-  }
-  return;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
 }
 
+void fn_825996B0(void)
+{
+    fn_82F65FE0(lbl_831C14C8, 0x33, sizeof(lbl_831C14C8[0]), fn_8255C2D8);
+    lbl_8326C070.tint = VectorSet(1.0f, 0.0f, 0.0f, 1.0f);
+    lbl_8327F644.mask = 0xff;
+    lbl_8327F644.held = 0;
+    lbl_8327F644.pressed = 0;
+    lbl_8327F644.state = 0;
+    lbl_8327F644.repeat = 0;
+    if (lbl_8327F644.query != 0) {
+        lbl_8327F644.state = lbl_8327F644.query();
+    }
+    lbl_8327F644.dirty = 0;
+    if (fn_82520218() != 0) {
+        lbl_8326FA04 = 2.0f;
+    }
+    if (fn_82520218() != 0) {
+        lbl_83274708.zoom = 0.0f;
+        lbl_83274708.fov = 45.0f;
+        lbl_83274708.targetA = 0;
+        lbl_83274708.pitch = 0.0f;
+        lbl_83274708.targetB = 0;
+        lbl_83274708.yaw = 0.0f;
+        lbl_83274708.targetC = 0;
+        lbl_83274708.roll = 0.0f;
+        lbl_83274708.targetD = 0;
+        lbl_83274708.mode = 0;
+    }
+}

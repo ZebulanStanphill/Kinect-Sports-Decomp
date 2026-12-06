@@ -1,74 +1,66 @@
-extern unsigned int *auStack_150;
-extern unsigned int *auStack_180;
-extern int fn_825207D0();
-extern int fn_82543C70();
-extern int fn_8256BD38();
-extern int fn_826312F0();
-extern int XMemCpy();
-extern int fn_82F68CC0();
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int stack0x00000024;
-extern unsigned int uStack00000024;
-extern unsigned int uStack_184;
+/* Uploads the skinning matrices (at most four) registered for a mesh and the per-slot flags that
+   say which slots are in use and which have a non-negative weight. */
+typedef struct Matrix_825E74C0 {
+    float m[3][4];
+} Matrix_825E74C0;
 
+typedef struct SlotFlags_825E74C0 {
+    int used;
+    int positive;
+} SlotFlags_825E74C0;
 
-void fn_825E74C0(int param_1,__int64 param_2,unsigned int param_3)
+typedef struct Node_825E74C0 {
+    struct Node_825E74C0 *next;         /* 0x00 */
+    struct Node_825E74C0 *prev;         /* 0x04 */
+    unsigned int key;                   /* 0x08 */
+    const Matrix_825E74C0 *matrices[6]; /* 0x0c */
+    unsigned int count;                 /* 0x24 */
+} Node_825E74C0;
 
+typedef struct Table_825E74C0 {
+    char pad0[0x4];
+    Node_825E74C0 *head; /* 0x04 */
+} Table_825E74C0;
+
+typedef struct Device_825E74C0 {
+    void *context; /* 0x0000 */
+    char pad4[0xa228];
+    SlotFlags_825E74C0 slots[6]; /* 0xa22c */
+} Device_825E74C0;
+
+extern Node_825E74C0 **fn_8256BD38(Node_825E74C0 **out, Table_825E74C0 *table, unsigned int *key);
+extern void fn_82543C70(Device_825E74C0 *device, unsigned int start, const float *data, unsigned int count);
+extern int fn_825207D0(const void *a, const void *b, unsigned int n);
+extern void fn_826312F0(void *context, unsigned int start, const void *data, int count);
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void XMemCpy(void *dst, const void *src, unsigned int n);
+
+void fn_825E74C0(Table_825E74C0 *table, Device_825E74C0 *device, unsigned int key)
 {
-  float fVar1;
-  float fVar2;
-  int iVar3;
-  float *pfVar4;
-  unsigned __int64 uVar5;
-  unsigned int *puVar6;
-  unsigned __int64 uVar7;
-  unsigned int *puVar8;
-  unsigned char *puVar9;
-  __int64 lVar10;
-  unsigned int uStack00000024;
-  int aiStack_190 [3];
-  unsigned int uStack_184;
-  unsigned char auStack_180 [48];
-  unsigned char auStack_150 [44];
-  float afStack_124 [73];
-  
-  uVar7 = 0;
-  uStack00000024 = param_3;
-  fn_8256BD38(aiStack_190,param_1,&stack0x00000024);
-  if (aiStack_190[0] != *(int *)(param_1 + 4)) {
-    if (*(int *)(aiStack_190[0] + 0x24) != 0) {
-      puVar9 = auStack_150;
-      puVar8 = (unsigned int *)(aiStack_190[0] + 8);
-      do {
-        if (3 < (uVar7 & 0xffffffff)) break;
-        puVar8 = puVar8 + 1;
-        fn_82F68CC0(puVar9,*puVar8,0x30);
-        uVar7 = uVar7 + 1;
-        puVar9 = puVar9 + 0x30;
-      } while ((uVar7 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(aiStack_190[0] + 0x24));
-    }
-    fn_82543C70(param_2,0x53,auStack_150,uVar7 * 3);
-  }
-  fVar2 = ltcg_pool_0_0f;
-  puVar6 = &uStack_184;
-  uVar5 = 0;
-  pfVar4 = afStack_124;
-  lVar10 = 6;
-  do {
-    fVar1 = *pfVar4;
-    puVar6[1] = -(unsigned int)(uVar5 < uVar7) & 1;
-    puVar6 = puVar6 + 2;
-    *puVar6 = (unsigned int)(fVar2 <= fVar1);
-    uVar5 = uVar5 + 1;
-    pfVar4 = pfVar4 + 0xc;
-    lVar10 = lVar10 + -1;
-  } while (lVar10 != 0);
-  lVar10 = param_2 + 0xa22c;
-  iVar3 = fn_825207D0(lVar10,auStack_180,0x30);
-  if (iVar3 != 0) {
-    XMemCpy(lVar10,auStack_180);
-    fn_826312F0(*(unsigned int *)param_2,0x73,auStack_180,0xc);
-  }
-  return;
-}
+    Node_825E74C0 *found;
+    Node_825E74C0 *node;
+    SlotFlags_825E74C0 slots[6];
+    Matrix_825E74C0 matrices[6];
+    unsigned int count = 0;
+    unsigned int i;
 
+    fn_8256BD38(&found, table, &key);
+    node = found;
+    if (node != table->head) {
+        for (; count < node->count; count++) {
+            if (count >= 4) {
+                break;
+            }
+            memcpy(&matrices[count], node->matrices[count], sizeof(Matrix_825E74C0));
+        }
+        fn_82543C70(device, 0x53, matrices[0].m[0], count * 3);
+    }
+    for (i = 0; i < 6; i++) {
+        slots[i].used = i < count;
+        slots[i].positive = matrices[i].m[2][3] >= 0.0f ? 1 : 0;
+    }
+    if (fn_825207D0(device->slots, slots, sizeof(slots)) != 0) {
+        XMemCpy(device->slots, slots, sizeof(slots));
+        fn_826312F0(device->context, 0x73, slots, 12);
+    }
+}

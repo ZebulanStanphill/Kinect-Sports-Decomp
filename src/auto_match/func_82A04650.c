@@ -1,102 +1,75 @@
-extern float lbl_82005748;
-extern unsigned int lbl_8207F418;
-extern unsigned int lbl_821AAD20;
+typedef struct Bin_82A04650 {
+    int reserved[3];
+    float value; /* 0xC */
+} Bin_82A04650;
 
+typedef struct Entry_82A04650 {
+    char pad0[0xE4];
+    unsigned int primaryBin;   /* 0xE4 */
+    unsigned int secondaryBin; /* 0xE8 */
+    unsigned int binCount;     /* 0xEC */
+    Bin_82A04650 bins[16];     /* 0xF0 */
+} Entry_82A04650;
 
-void fn_82A04650(int param_1,float *param_2)
+typedef struct Owner_82A04650 {
+    char pad0[0x490];
+    Entry_82A04650 entries[31]; /* 0x490 */
+    char pad4180[0x4148 - 0x490 - 31 * 0x1F0];
+    int enabledA; /* 0x4148 */
+    int enabledB; /* 0x414C */
+} Owner_82A04650;
 
+extern int lbl_8207F418[31];
+
+void fn_82A04650(Owner_82A04650 *owner, float *stats)
 {
-  float fVar1;
-  float fVar2;
-  unsigned int uVar3;
-  float fVar4;
-  float *pfVar5;
-  float *pfVar6;
-  float *pfVar7;
-  float fVar8;
-  float fVar9;
-  int *piVar10;
-  int iVar11;
-  unsigned int uVar12;
-  int iVar13;
-  float *pfVar14;
-  __int64 lVar15;
-  
-  pfVar14 = param_2 + -1;
-  lVar15 = 10;
-  do {
-    pfVar14 = pfVar14 + 1;
-    *pfVar14 = 0.0;
-    fVar9 = lbl_821AAD20;
-    lVar15 = lVar15 + -1;
-  } while (lVar15 != 0);
-  if ((*(int *)(param_1 + 0x4148) == 0) && (*(int *)(param_1 + 0x414c) == 0)) {
-    return;
-  }
-  param_1 = param_1 + 0x59c;
-  piVar10 = (int *)&lbl_8207F418;
-  lVar15 = 0x1f;
-  do {
-    uVar3 = *(unsigned int *)(param_1 + -0x20);
-    iVar11 = param_1 + -0x10c;
-    uVar12 = 0;
-    fVar1 = fVar9;
-    if (3 < (int)uVar3) {
-      pfVar14 = (float *)(param_1 + -0x50);
-      do {
-        pfVar5 = pfVar14 + 0x1c;
-        uVar12 = uVar12 + 4;
-        pfVar6 = pfVar14 + 0x18;
-        pfVar7 = pfVar14 + 0x14;
-        pfVar14 = pfVar14 + 0x10;
-        fVar1 = *pfVar14 + fVar1 + *pfVar7 + *pfVar6 + *pfVar5;
-      } while (uVar12 < uVar3 - 3);
-    }
-    if (uVar12 < uVar3) {
-      iVar13 = uVar3 - uVar12;
-      pfVar14 = (float *)(uVar12 * 0x10 + iVar11 + 0xec);
-      do {
-        pfVar14 = pfVar14 + 4;
-        fVar1 = *pfVar14 + fVar1;
-        iVar13 = iVar13 + -1;
-      } while (iVar13 != 0);
-    }
-    fVar4 = *param_2 + fVar1;
-    *param_2 = fVar4;
-    if (*piVar10 != 0) {
-      param_2[5] = param_2[5] + fVar1;
-    }
-    if (*(unsigned int *)(param_1 + -0x28) < 8) {
-      fVar1 = *(float *)(*(unsigned int *)(param_1 + -0x28) * 0x10 + iVar11 + 0xfc);
-      param_2[1] = fVar1 + param_2[1];
-      if (*piVar10 != 0) {
-        param_2[6] = fVar1 + param_2[6];
-      }
-      fVar2 = fVar9;
-      if (*(unsigned int *)(param_1 + -0x24) < 8) {
-        fVar2 = *(float *)(*(unsigned int *)(param_1 + -0x24) * 0x10 + iVar11 + 0xfc);
-      }
-      param_2[3] = param_2[3] + fVar2 + fVar1;
-      if (*piVar10 != 0) {
-        param_2[8] = param_2[8] + fVar2 + fVar1;
-      }
-    }
-    fVar1 = lbl_82005748;
-    lVar15 = lVar15 + -1;
-    param_1 = param_1 + 0x1f0;
-    piVar10 = piVar10 + 1;
-  } while (lVar15 != 0);
-  fVar2 = param_2[5];
-  if (fVar9 < fVar2) {
-    fVar8 = (param_2[8] / fVar2) * lbl_82005748;
-    param_2[7] = lbl_82005748 - (param_2[6] / fVar2) * lbl_82005748;
-    param_2[9] = fVar1 - fVar8;
-  }
-  if (fVar4 <= fVar9) {
-    return;
-  }
-  param_2[2] = fVar1 - (param_2[1] / fVar4) * fVar1;
-  param_2[4] = fVar1 - (param_2[3] / fVar4) * fVar1;
-  return;
-}
+    int i;
+    Entry_82A04650 *entry;
+    int *flag;
+    unsigned int bin;
+    float sum;
+    float primary;
+    float secondary;
 
+    for (i = 0; i < 10; i++) {
+        stats[i] = 0.0f;
+    }
+    if (owner->enabledA == 0 && owner->enabledB == 0) {
+        return;
+    }
+    flag = lbl_8207F418;
+    for (i = 0; i < 31; i++, flag++) {
+        entry = &owner->entries[i];
+        sum = 0.0f;
+        for (bin = 0; bin < entry->binCount; bin++) {
+            sum += entry->bins[bin].value;
+        }
+        stats[0] += sum;
+        if (*flag != 0) {
+            stats[5] += sum;
+        }
+        if (entry->primaryBin < 8) {
+            primary = entry->bins[entry->primaryBin].value;
+            stats[1] += primary;
+            if (*flag != 0) {
+                stats[6] += primary;
+            }
+            secondary = 0.0f;
+            if (entry->secondaryBin < 8) {
+                secondary = entry->bins[entry->secondaryBin].value;
+            }
+            stats[3] += secondary + primary;
+            if (*flag != 0) {
+                stats[8] += secondary + primary;
+            }
+        }
+    }
+    if (stats[5] > 0.0f) {
+        stats[7] = 100.0f - stats[6] / stats[5] * 100.0f;
+        stats[9] = 100.0f - stats[8] / stats[5] * 100.0f;
+    }
+    if (stats[0] > 0.0f) {
+        stats[2] = 100.0f - stats[1] / stats[0] * 100.0f;
+        stats[4] = 100.0f - stats[3] / stats[0] * 100.0f;
+    }
+}

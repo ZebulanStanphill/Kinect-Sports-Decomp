@@ -1,81 +1,117 @@
-extern int fn_82C55350();
-extern int fn_82F68CC0();
-extern int fn_82F6E7A8();
-extern unsigned int iStack_98;
-extern unsigned int iStack_ac;
-extern unsigned int uStack_9c;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_a4;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_b0;
+#include <string.h>
 
+#define WMV_SOURCE_FILE                                                                                      \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\del\\codecs\\wmv\\codecdsp-cayenne"                           \
+    "\\video\\wmv\\decoder_c9e\\c\\wmvdec.c"
 
-unsigned __int64 fn_82C494E8(int param_1,unsigned int param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5)
+#define WMV_ERROR(line, message)                                                                             \
+    {                                                                                                        \
+        fn_82F6E7A8("[%s:%d] ", WMV_SOURCE_FILE, (line));                                                    \
+        fn_82F6E7A8(message);                                                                                \
+        fn_82F6E7A8("\n");                                                                                   \
+    }
 
+typedef struct UserDataInfo_82C494E8 {
+    int context;                      /* 0x0 */
+    struct Decoder_82C494E8 *decoder; /* 0x4 */
+    int streamId;                     /* 0x8 */
+    int type;                         /* 0xc */
+    unsigned int size;                /* 0x10 */
+    const void *data;                 /* 0x14 */
+    int mode;                         /* 0x18 */
+    char pad1c[0x50];
+} UserDataInfo_82C494E8;
+
+typedef struct UserDataEntry_82C494E8 {
+    unsigned int size;     /* 0x0 */
+    int state;             /* 0x4 */
+    int type;              /* 0x8 */
+    unsigned char data[1]; /* 0xc */
+} UserDataEntry_82C494E8;
+
+typedef struct UserDataQueue_82C494E8 {
+    unsigned int count;                 /* 0x0 */
+    int f4;                             /* 0x4 */
+    UserDataEntry_82C494E8 *entries[1]; /* 0x8 */
+} UserDataQueue_82C494E8;
+
+typedef struct Context_82C494E8 {
+    char pad0[0xa8];
+    int allocator; /* 0xa8 */
+    char padac[0x14];
+    int (*callback)(UserDataInfo_82C494E8 *info); /* 0xc0 */
+    char padc4[0x204];
+    int queueUserData; /* 0x2c8 */
+    char pad2cc[0x5428];
+    unsigned int maxUserDataSize; /* 0x56f4 */
+    unsigned int queueCapacity;   /* 0x56f8 */
+} Context_82C494E8;
+
+typedef struct Decoder_82C494E8 {
+    char pad0[0x5610];
+    int callbackContext;       /* 0x5610 */
+    unsigned int userDataMask; /* 0x5614 */
+    char pad5618[0xa58];
+    Context_82C494E8 *context; /* 0x6070 */
+    char pad6074[0x10];
+    UserDataQueue_82C494E8 *userDataQueue; /* 0x6084 */
+    char pad6088[0x50c0];
+    int streamId; /* 0xb148 */
+} Decoder_82C494E8;
+
+extern void fn_82F6E7A8(const char *format, ...);
+extern UserDataEntry_82C494E8 *fn_82C55350(int allocator);
+
+int fn_82C494E8(Decoder_82C494E8 *decoder, int type, const void *data, unsigned int size, int mode)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int *puVar4;
-  unsigned __int64 uVar3;
-  unsigned int uStack_b0;
-  int iStack_ac;
-  unsigned int uStack_a8;
-  unsigned int uStack_a4;
-  unsigned int uStack_a0;
-  unsigned int uStack_9c;
-  int iStack_98;
-  
-  iVar1 = *(int *)(param_1 + 0x6070);
-  if (*(int *)(iVar1 + 0x2c8) == 0) {
-    if ((*(unsigned int *)(param_1 + 0x5614) & 1 << (param_2 & 0x3f)) != 0) {
-      uStack_b0 = *(unsigned int *)(param_1 + 0x5610);
-      uStack_9c = (unsigned int)param_3;
-      uStack_a8 = *(unsigned int *)(param_1 + 0xb148);
-      iStack_ac = param_1;
-      uStack_a4 = param_2;
-      uStack_a0 = (int)param_4;
-      iStack_98 = param_5;
-      uVar3 = (**(int (***)())(iVar1 + 0xc0))(&uStack_b0);
-      return uVar3;
-    }
-  }
-  else if ((3 < (int)param_2) && ((int)param_2 < 9)) {
-    uVar2 = **(unsigned int **)(param_1 + 0x6084);
-    if ((*(unsigned int **)(param_1 + 0x6084) == (unsigned int *)0x0) || (*(unsigned int *)(iVar1 + 0x56f8) <= uVar2)) {
-      fn_82F6E7A8(0xffffffff820fbbbc,0xffffffff820fbbc8,0x1aa9);
-      uVar3 = 0xffffffff820fbb38;
-    }
-    else {
-      puVar4 = (unsigned int *)fn_82C55350(*(unsigned int *)(iVar1 + 0xa8));
-      *(unsigned int **)((uVar2 + 2) * 4 + *(int *)(param_1 + 0x6084)) = puVar4;
-      if (puVar4 == (unsigned int *)0x0) {
-        fn_82F6E7A8(0xffffffff820fbbbc,0xffffffff820fbbc8,0x1aa4);
-        uVar3 = 0xffffffff820fbb68;
-      }
-      else {
-        **(int **)(param_1 + 0x6084) = uVar2 + 1;
-        *puVar4 = 0;
-        puVar4[1] = 3;
-        if ((param_3 & 0xffffffff) == 0) {
-          return 0;
-        }
-        if ((param_4 & 0xffffffff) == 0) {
-          return 0;
-        }
-        if ((param_5 == 3) && ((param_4 & 0xffffffff) <= (unsigned __int64)*(unsigned int *)(iVar1 + 0x56f4))) {
-          *puVar4 = (int)param_4;
-          puVar4[1] = 3;
-          puVar4[2] = 0x123 - param_2;
-          fn_82F68CC0(puVar4 + 3,param_3,param_4);
-          return 0;
-        }
-        fn_82F6E7A8(0xffffffff820fbbbc,0xffffffff820fbbc8,0x1a9e);
-        uVar3 = 0xffffffff820fbb70;
-      }
-    }
-    fn_82F6E7A8(uVar3);
-    fn_82F6E7A8(0xffffffff821cc86c);
-  }
-  return 0;
-}
+    Context_82C494E8 *context;
+    UserDataEntry_82C494E8 *entry;
+    UserDataInfo_82C494E8 info;
+    unsigned int count;
 
+    context = decoder->context;
+    if (context->queueUserData != 0) {
+        if (type < 4 || type > 8) {
+            return 0;
+        }
+        /* The original reads the count before it tests the queue pointer. */
+        count = decoder->userDataQueue->count;
+        if (decoder->userDataQueue != 0 && count < context->queueCapacity) {
+            entry = fn_82C55350(context->allocator);
+            decoder->userDataQueue->entries[count] = entry;
+            if (entry != 0) {
+                decoder->userDataQueue->count = count + 1;
+                entry->size = 0;
+                entry->state = 3;
+                if (data != 0 && size != 0) {
+                    if (mode == 3 && size <= context->maxUserDataSize) {
+                        entry->size = size;
+                        entry->state = 3;
+                        entry->type = 0x123 - type;
+                        memcpy(entry->data, data, size);
+                    } else {
+                        WMV_ERROR(
+                            6814,
+                            "Code does not handle partial user data chunk or user data size is too BIG");
+                    }
+                }
+            } else {
+                WMV_ERROR(6820, "OOM");
+            }
+        } else {
+            WMV_ERROR(6825, "Missing User Data Queue or Queue size too small");
+        }
+        return 0;
+    }
+    if ((decoder->userDataMask & (1 << type)) == 0) {
+        return 0;
+    }
+    info.context = decoder->callbackContext;
+    info.decoder = decoder;
+    info.streamId = decoder->streamId;
+    info.type = type;
+    info.size = size;
+    info.data = data;
+    info.mode = mode;
+    return context->callback(&info);
+}

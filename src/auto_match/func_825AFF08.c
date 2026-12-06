@@ -1,75 +1,66 @@
-extern int fn_8254A870();
-extern unsigned int lbl_82193A34;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+extern void fn_8254A870(float red, float green, float blue, float *hue, float *saturation, float *value);
 
-
-void fn_825AFF08(double param_1,float *param_2)
-
+static __forceinline void HsvToRgb(float hue, float saturation, float value, float *red, float *green,
+                                   float *blue)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float *pfVar6;
-  float *pfVar7;
-  unsigned int uVar8;
-  
-  pfVar7 = param_2 + 2;
-  pfVar6 = param_2 + 1;
-  fn_8254A870((double)*param_2,(double)*pfVar6,(double)*pfVar7);
-  fVar2 = *pfVar6;
-  fVar1 = (float)(param_1 * (double)*pfVar7);
-  fVar3 = *param_2;
-  *pfVar7 = fVar1;
-  if (fVar2 == ltcg_pool_0_0f) {
-    *pfVar7 = fVar1;
-    *pfVar6 = fVar1;
-    *param_2 = fVar1;
-    return;
-  }
-  fVar3 = fVar3 * lbl_82193A34;
-  uVar8 = (unsigned int)fVar3;
-  if (fVar3 < (float)(__int64)(int)uVar8) {
-    uVar8 = uVar8 - 1;
-  }
-  fVar4 = (lbl_821CA460 - fVar2) * fVar1;
-  fVar5 = -((fVar3 - (float)(__int64)(int)uVar8) * fVar2 - lbl_821CA460) * fVar1;
-  fVar2 = -((lbl_821CA460 - (fVar3 - (float)(__int64)(int)uVar8)) * fVar2 - lbl_821CA460) * fVar1;
-  if (uVar8 == 0) {
-    *param_2 = fVar1;
-    *pfVar6 = fVar2;
-  }
-  else {
-    if (uVar8 != 1) {
-      if (uVar8 < 3) {
-        *param_2 = fVar4;
-        *pfVar6 = fVar1;
-        *pfVar7 = fVar2;
+    int sector;
+    float fraction;
+    float p;
+    float q;
+    float t;
+
+    if (saturation == 0.0f) {
+        *blue = value;
+        *green = value;
+        *red = value;
         return;
-      }
-      if (uVar8 == 3) {
-        *param_2 = fVar4;
-        *pfVar6 = fVar5;
-      }
-      else {
-        if (4 < uVar8) {
-          *param_2 = fVar1;
-          *pfVar6 = fVar4;
-          *pfVar7 = fVar5;
-          return;
-        }
-        *param_2 = fVar2;
-        *pfVar6 = fVar4;
-      }
-      *pfVar7 = fVar1;
-      return;
     }
-    *param_2 = fVar5;
-    *pfVar6 = fVar1;
-  }
-  *pfVar7 = fVar4;
-  return;
+    hue = hue * 0.016666668f;
+    sector = (int)hue;
+    if ((float)sector > hue) {
+        sector--;
+    }
+    fraction = hue - (float)sector;
+    p = (1.0f - saturation) * value;
+    q = (1.0f - fraction * saturation) * value;
+    t = (1.0f - (1.0f - fraction) * saturation) * value;
+    switch (sector) {
+    case 0:
+        *red = value;
+        *green = t;
+        *blue = p;
+        break;
+    case 1:
+        *red = q;
+        *green = value;
+        *blue = p;
+        break;
+    case 2:
+        *red = p;
+        *green = value;
+        *blue = t;
+        break;
+    case 3:
+        *red = p;
+        *green = q;
+        *blue = value;
+        break;
+    case 4:
+        *red = t;
+        *green = p;
+        *blue = value;
+        break;
+    default:
+        *red = value;
+        *green = p;
+        *blue = q;
+        break;
+    }
 }
 
+void fn_825AFF08(float *color, float brightness)
+{
+    fn_8254A870(color[0], color[1], color[2], &color[0], &color[1], &color[2]);
+    color[2] = brightness * color[2];
+    HsvToRgb(color[0], color[1], color[2], &color[0], &color[1], &color[2]);
+}

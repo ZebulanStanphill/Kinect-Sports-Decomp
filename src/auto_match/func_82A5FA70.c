@@ -1,109 +1,104 @@
-void fn_82A5FA70(unsigned int *param_1)
+typedef struct MixParams_82A5FA70 {
+    const float *source;       /* 0x0 */
+    float *destination;        /* 0x4 */
+    const float *volumes;      /* 0x8 */
+    const float *volumeDeltas; /* 0xC */
+    int reserved10;            /* 0x10 */
+    unsigned int frameCount;   /* 0x14 */
+    int reserved18;            /* 0x18 */
+    int reserved1C;            /* 0x1C */
+    int accumulate;            /* 0x20 */
+} MixParams_82A5FA70;
 
+void __dcbt(int offset, const void *base);
+
+void fn_82A5FA70(MixParams_82A5FA70 *params)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float fVar13;
-  float *pfVar14;
-  unsigned int uVar15;
-  unsigned __int64 uVar16;
-  unsigned __int64 uVar17;
-  unsigned __int64 uVar18;
-  float *pfVar19;
-  
-  pfVar19 = (float *)param_1[2];
-  pfVar14 = (float *)param_1[3];
-  uVar17 = (unsigned __int64)*param_1;
-  uVar18 = (unsigned __int64)param_1[1];
-  uVar16 = (unsigned __int64)param_1[5];
-  uVar15 = param_1[8];
-  fVar1 = *pfVar19;
-  fVar2 = pfVar19[1];
-  fVar3 = pfVar19[2];
-  fVar4 = pfVar19[3];
-  fVar5 = pfVar19[4];
-  fVar6 = pfVar19[5];
-  if (pfVar14 != (float *)0x0) {
-    fVar7 = *pfVar14;
-    fVar8 = pfVar14[1];
-    fVar9 = pfVar14[2];
-    fVar10 = pfVar14[3];
-    fVar11 = pfVar14[4];
-    fVar12 = pfVar14[5];
-    if (uVar16 != 0) {
-      do {
-        fVar13 = *(float *)uVar17;
-        dataCacheBlockTouch(uVar17 + 0x34);
-        dataCacheBlockTouch(uVar18 + 0xd8);
-        pfVar19 = (float *)uVar18;
-        if (uVar15 == 0) {
-          *pfVar19 = fVar13 * fVar1;
-          pfVar19[1] = fVar13 * fVar2;
-          pfVar19[2] = fVar13 * fVar3;
-          pfVar19[3] = fVar13 * fVar4;
-          pfVar19[4] = fVar13 * fVar5;
-          pfVar19[5] = fVar13 * fVar6;
-        }
-        else {
-          *pfVar19 = fVar13 * fVar1 + *pfVar19;
-          pfVar19[1] = fVar13 * fVar2 + pfVar19[1];
-          pfVar19[2] = fVar13 * fVar3 + pfVar19[2];
-          pfVar19[3] = fVar13 * fVar4 + pfVar19[3];
-          pfVar19[4] = fVar13 * fVar5 + pfVar19[4];
-          pfVar19[5] = fVar13 * fVar6 + pfVar19[5];
-        }
-        uVar18 = uVar18 + 0x18;
-        fVar1 = fVar7 + fVar1;
-        fVar2 = fVar8 + fVar2;
-        fVar3 = fVar9 + fVar3;
-        fVar4 = fVar10 + fVar4;
-        fVar5 = fVar11 + fVar5;
-        fVar6 = fVar12 + fVar6;
-        uVar16 = uVar16 - 1;
-        uVar17 = uVar17 + 4;
-      } while (uVar16 != 0);
-      return;
-    }
-    return;
-  }
-  if (uVar16 != 0) {
-    do {
-      fVar7 = *(float *)uVar17;
-      dataCacheBlockTouch(uVar17 + 0x34);
-      dataCacheBlockTouch(uVar18 + 0xd8);
-      pfVar19 = (float *)uVar18;
-      if (uVar15 == 0) {
-        *pfVar19 = fVar7 * fVar1;
-        pfVar19[1] = fVar7 * fVar2;
-        pfVar19[2] = fVar7 * fVar3;
-        pfVar19[3] = fVar7 * fVar4;
-        pfVar19[4] = fVar7 * fVar5;
-        pfVar19[5] = fVar7 * fVar6;
-      }
-      else {
-        *pfVar19 = fVar7 * fVar1 + *pfVar19;
-        pfVar19[1] = fVar7 * fVar2 + pfVar19[1];
-        pfVar19[2] = fVar7 * fVar3 + pfVar19[2];
-        pfVar19[3] = fVar7 * fVar4 + pfVar19[3];
-        pfVar19[4] = fVar7 * fVar5 + pfVar19[4];
-        pfVar19[5] = fVar7 * fVar6 + pfVar19[5];
-      }
-      uVar18 = uVar18 + 0x18;
-      uVar16 = uVar16 - 1;
-      uVar17 = uVar17 + 4;
-    } while (uVar16 != 0);
-    return;
-  }
-  return;
-}
+    const float *source = params->source;
+    float *destination = params->destination;
+    const float *volumes = params->volumes;
+    const float *deltas = params->volumeDeltas;
+    unsigned int frames = params->frameCount;
+    int accumulate = params->accumulate;
+    float v0 = volumes[0];
+    float v1 = volumes[1];
+    float v2 = volumes[2];
+    float v3 = volumes[3];
+    float v4 = volumes[4];
+    float v5 = volumes[5];
+    float d0;
+    float d1;
+    float d2;
+    float d3;
+    float d4;
+    float d5;
+    float sample;
 
+    if (deltas == 0) {
+        for (; frames != 0; frames--) {
+            sample = *source++;
+            __dcbt(0, source + 12);
+            __dcbt(0, destination + 54);
+            if (accumulate != 0) {
+                *destination = sample * v0 + *destination;
+                destination++;
+                *destination = sample * v1 + *destination;
+                destination++;
+                *destination = sample * v2 + *destination;
+                destination++;
+                *destination = sample * v3 + *destination;
+                destination++;
+                *destination = sample * v4 + *destination;
+                destination++;
+                *destination = sample * v5 + *destination;
+                destination++;
+            } else {
+                *destination++ = sample * v0;
+                *destination++ = sample * v1;
+                *destination++ = sample * v2;
+                *destination++ = sample * v3;
+                *destination++ = sample * v4;
+                *destination++ = sample * v5;
+            }
+        }
+    } else {
+        d0 = deltas[0];
+        d1 = deltas[1];
+        d2 = deltas[2];
+        d3 = deltas[3];
+        d4 = deltas[4];
+        d5 = deltas[5];
+        for (; frames != 0; frames--) {
+            sample = *source++;
+            __dcbt(0, source + 12);
+            __dcbt(0, destination + 54);
+            if (accumulate != 0) {
+                *destination = sample * v0 + *destination;
+                destination++;
+                *destination = sample * v1 + *destination;
+                destination++;
+                *destination = sample * v2 + *destination;
+                destination++;
+                *destination = sample * v3 + *destination;
+                destination++;
+                *destination = sample * v4 + *destination;
+                destination++;
+                *destination = sample * v5 + *destination;
+                destination++;
+            } else {
+                *destination++ = sample * v0;
+                *destination++ = sample * v1;
+                *destination++ = sample * v2;
+                *destination++ = sample * v3;
+                *destination++ = sample * v4;
+                *destination++ = sample * v5;
+            }
+            v0 += d0;
+            v1 += d1;
+            v2 += d2;
+            v3 += d3;
+            v4 += d4;
+            v5 += d5;
+        }
+    }
+}

@@ -1,49 +1,71 @@
-extern unsigned int *auStack_30;
-extern int fn_8233EB88();
-extern int fn_8257A9F0();
-extern unsigned int lbl_821CA460;
+/* Refills the play order with 0..count-1 and shuffles it (std::random_shuffle with the game's
+   random generator; the vector's erase and push_back are the shared out-of-line copies). */
+typedef struct Order_822FAF40 {
+    unsigned int *first; /* 0x0 */
+    unsigned int *last;  /* 0x4 */
+    unsigned int *end;   /* 0x8 */
+} Order_822FAF40;
+
+typedef struct Playlist_822FAF40 {
+    unsigned int count;   /* 0x0 */
+    Order_822FAF40 order; /* 0x4 */
+} Playlist_822FAF40;
+
 extern unsigned int lbl_83265A28;
+extern unsigned int **fn_8233EB88(unsigned int **out, Order_822FAF40 *self, unsigned int *first,
+                                  unsigned int *last);
+extern void fn_8257A9F0(Order_822FAF40 *self, const unsigned int *value);
 
-
-void fn_822FAF40(unsigned int *param_1)
-
+static __forceinline float RandomUnit(void)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  float fVar5;
-  int iVar6;
-  int iVar7;
-  unsigned int *puVar8;
-  unsigned int auStack_30;
-  
-  puVar8 = param_1 + 1;
-  fn_8233EB88(&auStack_30,puVar8,param_1[1],param_1[2]);
-  auStack_30 = 0;
-  if (*param_1 != 0) {
-    do {
-      fn_8257A9F0(puVar8,&auStack_30);
-      auStack_30 = auStack_30 + 1;
-    } while (auStack_30 < *param_1);
-  }
-  fVar5 = lbl_821CA460;
-  puVar1 = (unsigned int *)param_1[2];
-  puVar2 = (unsigned int *)*puVar8;
-  if (puVar2 != puVar1) {
-    iVar7 = 2;
-    puVar4 = puVar2;
-    while (puVar4 = puVar4 + 1, puVar4 != puVar1) {
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      uVar3 = *puVar4;
-      iVar6 = (int)(((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - fVar5) * (float)(__int64)iVar7
-                   );
-      iVar6 = iVar6 - (iVar6 / iVar7) * iVar7;
-      iVar7 = iVar7 + 1;
-      *puVar4 = puVar2[iVar6];
-      puVar2[iVar6] = uVar3;
-    }
-  }
-  return;
+    union {
+        unsigned int bits;
+        float value;
+    } u;
+
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    u.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return u.value - 1.0f;
 }
 
+static __forceinline int RandomBelow(float limit)
+{
+    return (int)(RandomUnit() * limit);
+}
+
+static __forceinline void Shuffle(unsigned int *first, unsigned int *last)
+{
+    unsigned int *next = first;
+    unsigned int *other;
+    unsigned int value;
+    int index;
+
+    if (first != last) {
+        for (index = 2; ++next != last; ++index) {
+            other = first + RandomBelow((float)index) % index;
+            value = *next;
+            *next = *other;
+            *other = value;
+        }
+    }
+}
+
+static __forceinline void Clear(Order_822FAF40 *order)
+{
+    unsigned int *erased;
+
+    fn_8233EB88(&erased, order, order->first, order->last);
+}
+
+void fn_822FAF40(Playlist_822FAF40 *self)
+{
+    Clear(&self->order);
+    {
+        unsigned int i;
+
+        for (i = 0; i < self->count; i++) {
+            fn_8257A9F0(&self->order, &i);
+        }
+    }
+    Shuffle(self->order.first, self->order.last);
+}

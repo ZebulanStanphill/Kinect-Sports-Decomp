@@ -1,72 +1,87 @@
-extern int fn_8265C940();
-extern int fn_82C038C8();
-extern int fn_82F68CC0();
+#include <string.h>
 
+typedef struct Parser_82C14A80 {
+    unsigned __int64 offset; /* 0x0 */
+    char pad8[0xd4];
+    unsigned int dataSize; /* 0xdc */
+    unsigned char *data;   /* 0xe0 */
+} Parser_82C14A80;
 
-unsigned __int64 fn_82C14A80(__int64 *param_1,__int64 param_2)
+extern unsigned int fn_82C038C8(Parser_82C14A80 *parser, unsigned __int64 offset, unsigned int size,
+                                unsigned char **data);
+extern void *fn_8265C940(unsigned int size, unsigned int attributes);
 
+#define LOAD_DWORD(value, p)                                                                                 \
+    {                                                                                                        \
+        (value) = (((unsigned int)(p)[3] * 256 + (p)[2]) * 256 + (p)[1]) * 256 + (p)[0];                     \
+        (p) += 4;                                                                                            \
+    }
+
+#define SKIP_DWORD(p)                                                                                        \
+    {                                                                                                        \
+        (p) += 4;                                                                                            \
+    }
+
+int fn_82C14A80(Parser_82C14A80 *parser, unsigned int objectSize)
 {
-  unsigned __int64 uVar1;
-  int iVar4;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  int aiStack_40 [16];
-  
-  aiStack_40[0] = 0;
-  if (param_1 == (__int64 *)0x0) {
-    return 2;
-  }
-  uVar5 = param_2 - 0x18;
-  if (((uVar5 & 0xffffffff) < 8) ||
-     (iVar4 = fn_82C038C8(param_1,*param_1,8,aiStack_40), iVar4 != 8)) {
-LAB_82c14ab8:
-    uVar1 = 3;
-  }
-  else {
-    uVar7 = 8;
-    uVar2 = (((unsigned __int64)*(unsigned char *)(aiStack_40[0] + 7) * 0x100 +
-             (unsigned __int64)*(unsigned char *)(aiStack_40[0] + 6)) * 0x100 +
-            (unsigned __int64)*(unsigned char *)(aiStack_40[0] + 5)) * 0x100 +
-            (unsigned __int64)*(unsigned char *)(aiStack_40[0] + 4);
-    *(int *)((int)param_1 + 0xdc) = (int)uVar2;
-    if ((uVar5 & 0xffffffff) < (uVar2 + 8 & 0xffffffff)) {
-      return 7;
-    }
-    aiStack_40[0] = aiStack_40[0] + 8;
-    iVar4 = fn_8265C940(uVar2,0x248c8000);
-    *(int *)(param_1 + 0x1c) = iVar4;
-    if (iVar4 == 0) {
-      return 5;
-    }
-    uVar6 = 0;
-    if (uVar2 < 0x81) {
-      uVar7 = fn_82C038C8(param_1,*param_1 + 8,uVar2,aiStack_40);
-      if ((uVar7 & 0xffffffff) != uVar2) goto LAB_82c14ab8;
-      fn_82F68CC0(*(unsigned int *)(param_1 + 0x1c),aiStack_40[0],uVar7);
-    }
-    else {
-      do {
-        uVar8 = 0x80;
-        if ((uVar2 & 0xffffffff) < 0x81) {
-          uVar8 = uVar2;
-        }
-        uVar3 = fn_82C038C8(param_1,(uVar7 & 0xffffffff) + *param_1,uVar8,aiStack_40);
-        if ((uVar3 & 0xffffffff) != (uVar8 & 0xffffffff)) goto LAB_82c14ab8;
-        uVar7 = uVar7 + uVar3;
-        uVar2 = uVar2 - uVar3;
-        if ((unsigned __int64)*(unsigned int *)((int)param_1 + 0xdc) < (uVar6 + uVar3 & 0xffffffff))
-        goto LAB_82c14ab8;
-        fn_82F68CC0(*(unsigned int *)(param_1 + 0x1c) + uVar6,aiStack_40[0],uVar3);
-        uVar6 = uVar6 + uVar3;
-      } while ((uVar2 & 0xffffffff) != 0);
-    }
-    uVar1 = 0;
-    *param_1 = (uVar5 & 0xffffffff) + *param_1;
-  }
-  return uVar1;
-}
+    unsigned char *data;
+    unsigned int bodySize;
+    unsigned int remaining;
+    unsigned int position;
+    unsigned int copied;
+    unsigned int chunk;
+    unsigned int bytesRead;
+    unsigned int total;
+    unsigned __int64 startOffset;
 
+    data = 0;
+    if (parser == 0) {
+        return 2;
+    }
+    bodySize = objectSize - 0x18;
+    if (bodySize < 8) {
+        return 3;
+    }
+    startOffset = parser->offset;
+    bytesRead = fn_82C038C8(parser, startOffset, 8, &data);
+    if (bytesRead != 8) {
+        return 3;
+    }
+    position = 8;
+    SKIP_DWORD(data);
+    LOAD_DWORD(parser->dataSize, data);
+    remaining = parser->dataSize;
+    if (remaining + 8 > bodySize) {
+        return 7;
+    }
+    parser->data = (unsigned char *)fn_8265C940(remaining, 0x248C8000);
+    if (parser->data == 0) {
+        return 5;
+    }
+    if (remaining > 0x80) {
+        copied = 0;
+        do {
+            chunk = (remaining > 0x80) ? 0x80 : remaining;
+            bytesRead = fn_82C038C8(parser, parser->offset + position, chunk, &data);
+            if (bytesRead != chunk) {
+                return 3;
+            }
+            total = copied + bytesRead;
+            position += bytesRead;
+            remaining -= bytesRead;
+            if (total > parser->dataSize) {
+                return 3;
+            }
+            memcpy(parser->data + copied, data, bytesRead);
+            copied = total;
+        } while (remaining != 0);
+    } else {
+        bytesRead = fn_82C038C8(parser, parser->offset + 8, remaining, &data);
+        if (bytesRead != remaining) {
+            return 3;
+        }
+        memcpy(parser->data, data, bytesRead);
+    }
+    parser->offset += bodySize;
+    return 0;
+}

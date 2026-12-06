@@ -1,51 +1,38 @@
-extern unsigned int lbl_820FDD78;
+typedef struct QuantEntry_82C94128 {
+    char pad0[0x10];
+    int scale; /* 0x10 */
+} QuantEntry_82C94128;
 
+typedef struct Decoder_82C94128 {
+    char pad0[0x19d0];
+    QuantEntry_82C94128 *quantTable; /* 0x19d0 */
+} Decoder_82C94128;
 
-void fn_82C94128(int param_1,int param_2,short *param_3,short *param_4,int param_5)
+typedef struct Block_82C94128 {
+    char pad0[4];
+    unsigned char qp; /* 0x4 */
+    char pad5[0x13];
+} Block_82C94128;
 
+extern const int lbl_820FDD78[64];
+
+void fn_82C94128(Decoder_82C94128 *decoder, int mode, const short *in, short *out,
+                 const Block_82C94128 *block)
 {
-  int iVar1;
-  short *psVar2;
-  __int64 lVar3;
-  
-  if ((((param_2 != 0) && (param_2 != 2)) && (param_2 != 4)) && (param_2 != 5)) {
-    iVar1 = (int)param_3 - (int)param_4;
-    lVar3 = 0x10;
-    do {
-      *param_4 = *(short *)(iVar1 + (int)param_4);
-      param_4 = param_4 + 1;
-      lVar3 = lVar3 + -1;
-    } while (lVar3 != 0);
-    return;
-  }
-  psVar2 = param_4 + 2;
-  iVar1 = (int)param_3 - (int)param_4;
-  lVar3 = 3;
-  *param_4 = (short)(*(int *)(&lbl_820FDD78 +
-                             (*(unsigned int *)((unsigned int)*(unsigned char *)(param_5 + 4) * 0x14 +
-                                        *(int *)(param_1 + 0x19d0) + 0x10) & 0x3f) * 4) *
-                     *(int *)((unsigned int)*(unsigned char *)(param_5 + -0x14) * 0x14 + *(int *)(param_1 + 0x19d0) +
-                             0x10) * (int)*param_3 + 0x20000 >> 0x12);
-  do {
-    psVar2[-1] = (short)((int)(*(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_5 + 4) & 0x3f) * 4) *
-                               (unsigned int)*(unsigned char *)(param_5 + -0x14) * (int)param_3[1] + 0x20000) >> 0x12
-                        );
-    *psVar2 = (short)((int)(*(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_5 + 4) & 0x3f) * 4) *
-                            (int)*(short *)((int)psVar2 + iVar1) * (unsigned int)*(unsigned char *)(param_5 + -0x14)
-                           + 0x20000) >> 0x12);
-    psVar2[1] = (short)((int)(*(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_5 + 4) & 0x3f) * 4) *
-                              (unsigned int)*(unsigned char *)(param_5 + -0x14) * (int)param_3[3] + 0x20000) >> 0x12)
-    ;
-    psVar2[2] = (short)((int)(*(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_5 + 4) & 0x3f) * 4) *
-                              (unsigned int)*(unsigned char *)(param_5 + -0x14) * (int)param_3[4] + 0x20000) >> 0x12)
-    ;
-    param_3 = param_3 + 5;
-    psVar2[3] = (short)((int)(*(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_5 + 4) & 0x3f) * 4) *
-                              (unsigned int)*(unsigned char *)(param_5 + -0x14) * (int)*param_3 + 0x20000) >> 0x12);
-    psVar2 = psVar2 + 5;
-    lVar3 = lVar3 + -1;
-  } while (lVar3 != 0);
-  param_4[8] = *param_4;
-  return;
-}
+    int i;
 
+    if (mode == 0 || mode == 2 || mode == 4 || mode == 5) {
+        out[0] = (short)((lbl_820FDD78[decoder->quantTable[block->qp].scale & 0x3f] *
+                              decoder->quantTable[block[-1].qp].scale * in[0] +
+                          0x20000) >>
+                         18);
+        for (i = 1; i < 16; i++) {
+            out[i] = (short)((lbl_820FDD78[block->qp & 0x3f] * block[-1].qp * in[i] + 0x20000) >> 18);
+        }
+        out[8] = out[0];
+    } else {
+        for (i = 0; i < 16; i++) {
+            out[i] = in[i];
+        }
+    }
+}

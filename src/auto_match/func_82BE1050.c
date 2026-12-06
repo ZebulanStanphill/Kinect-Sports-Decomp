@@ -1,31 +1,55 @@
-extern int cos();
-extern int fn_82F6A548();
-extern int fn_82F6A594();
-extern unsigned int lbl_82005730;
-extern unsigned int lbl_820E88E0;
+#include <math.h>
 
+typedef struct Complex_82BE1050 {
+    float re;
+    float im;
+} Complex_82BE1050;
 
-/* WARNING: Removing unreachable block (ram,0x82be1118) */
-/* WARNING: Removing unreachable block (ram,0x82be112c) */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void fn_82BE1050(void)
-
+void fn_82BE1050(Complex_82BE1050 *twiddles, float *cosTable, float *sinTable, int count)
 {
-  int in_r6;
-  double dVar1;
-  
-  fn_82F6A548();
-  dVar1 = lbl_820E88E0 / (double)(__int64)(in_r6 << 2);
-  if (0 < in_r6) {
-                    /* WARNING: Subroutine does not return */
-    cos((lbl_82005730 + 0.0) * dVar1);
-  }
-  if (in_r6 < 1) {
-    fn_82F6A594();
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  cos((lbl_82005730 + 0.0) * dVar1);
-}
+    double step;
+    double angle;
+    int i;
+    int written;
 
+    step = 3.1415926 / (double)(count * 4);
+    for (i = 0; i < count; i++) {
+        angle = (i + 0.5) * step;
+        twiddles[i].re = (float)cos(angle);
+        twiddles[i].im = (float)-sin(angle);
+    }
+    written = 0;
+    for (i = 0; i < count; i++) {
+        if (i != 0 && i % 10 == 0) {
+            cosTable[written] = 0.0f;
+            sinTable[written] = 0.0f;
+            written++;
+            cosTable[written] = 0.0f;
+            sinTable[written] = 0.0f;
+            written++;
+            cosTable[written] = 0.0f;
+            sinTable[written] = 0.0f;
+            written++;
+            cosTable[written] = 0.0f;
+            sinTable[written] = 0.0f;
+            written++;
+            cosTable[written] = 0.0f;
+            sinTable[written] = 0.0f;
+            written++;
+            cosTable[written] = 0.0f;
+            sinTable[written] = 0.0f;
+            written++;
+        }
+        angle = (i + 0.5) * step;
+        cosTable[written] = (float)cos(angle);
+        sinTable[written] = (float)-sin(angle);
+        written++;
+    }
+    if (written > 9) {
+        while (written % 16 != 0) {
+            cosTable[written] = 0.0f;
+            sinTable[written] = 0.0f;
+            written++;
+        }
+    }
+}

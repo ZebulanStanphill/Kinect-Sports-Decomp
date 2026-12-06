@@ -1,61 +1,71 @@
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_825200A8();
-extern int fn_82631488();
-extern int fn_82631830();
-extern int fn_8265CA60();
+/* Resolves a material's optional texture handles: the base texture, the overlay texture with its
+   blend mode, and the list of extra layers. */
+typedef struct Handle_82578308 {
+    int value;
+} Handle_82578308;
 
+typedef struct Source_82578308 {
+    char pad0[0xc0];
+    Handle_82578308 base;      /* 0xc0 */
+    Handle_82578308 overlay;   /* 0xc4 */
+    int layerCount;            /* 0xc8 */
+    Handle_82578308 layers[4]; /* 0xcc */
+    int blend;                 /* 0xdc */
+} Source_82578308;
 
-void fn_82578308(int param_1,__int64 param_2)
+typedef struct Material_82578308 {
+    char pad0[0x8];
+    int hasBase;    /* 0x08 */
+    int hasOverlay; /* 0x0c */
+    char pad10[0xa4];
+    void *baseTexture;    /* 0xb4 */
+    void *overlayTexture; /* 0xb8 */
+    int layerCount;       /* 0xbc */
+    void **layers;        /* 0xc0 */
+    int blend;            /* 0xc4 */
+} Material_82578308;
 
+extern const Handle_82578308 lbl_82196288;
+
+extern int fn_825200A8(const Handle_82578308 *a, const Handle_82578308 *b);
+extern void *fn_8251F720(const Handle_82578308 *handle, int flags);
+extern void fn_8251FA58(void *resource);
+extern void *fn_82631830(void *resource);
+extern void *fn_82631488(void *resource);
+extern void *fn_8265CA60(unsigned int size);
+
+static __forceinline void AllocateLayers(void ***layers, int count)
 {
-  unsigned int uVar1;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned __int64 uVar2;
-  __int64 lVar5;
-  
-  uVar3 = fn_825200A8(param_2 + 0xc0,0xffffffff82196288);
-  lVar5 = param_2 + 0xc4;
-  *(unsigned int *)(param_1 + 8) = (unsigned int)LZCOUNT(uVar3) >> 5;
-  iVar4 = fn_825200A8(lVar5);
-  *(unsigned int *)(param_1 + 0xc) = (unsigned int)(iVar4 == 0);
-  if (iVar4 == 0) {
-    uVar2 = fn_8251F720(lVar5,0);
-    uVar3 = fn_82631830();
-    *(unsigned int *)(param_1 + 0xb8) = uVar3;
-    fn_8251FA58(uVar2);
-    *(unsigned int *)(param_1 + 0xc4) = *(unsigned int *)((int)param_2 + 0xdc);
-  }
-  if (*(int *)(param_1 + 8) != 0) {
-    uVar2 = fn_8251F720(param_2 + 0xc0,0);
-    uVar3 = fn_82631488();
-    *(unsigned int *)(param_1 + 0xb4) = uVar3;
-    fn_8251FA58(uVar2);
-    uVar1 = *(unsigned int *)((int)param_2 + 200);
-    iVar4 = 0;
-    *(unsigned int *)(param_1 + 0xbc) = uVar1;
-    if (uVar1 == 0) {
-      *(unsigned int *)(param_1 + 0xc0) = 0;
+    if (count != 0) {
+        *layers = fn_8265CA60((unsigned int)count <= 0x3fffffff ? count * 4 : 0xffffffff);
+    } else {
+        *layers = 0;
     }
-    else {
-      lVar5 = ((unsigned __int64)uVar1 & 0x3fffffff) << 2;
-      if (0x3fffffff < uVar1) {
-        lVar5 = -1;
-      }
-      uVar3 = fn_8265CA60(lVar5);
-      *(unsigned int *)(param_1 + 0xc0) = uVar3;
-    }
-    if (0 < *(int *)(param_1 + 0xbc)) {
-      lVar5 = 0;
-      do {
-        uVar3 = fn_8251F720(param_2 + 0xcc + lVar5,0);
-        iVar4 = iVar4 + 1;
-        *(unsigned int *)(*(int *)(param_1 + 0xc0) + (int)lVar5) = uVar3;
-        lVar5 = lVar5 + 4;
-      } while (iVar4 < *(int *)(param_1 + 0xbc));
-    }
-  }
-  return;
 }
 
+void fn_82578308(Material_82578308 *self, Source_82578308 *source)
+{
+    void *resource;
+    int count;
+    int i;
+
+    self->hasBase = !fn_825200A8(&source->base, &lbl_82196288);
+    self->hasOverlay = !fn_825200A8(&source->overlay, &lbl_82196288);
+    if (self->hasOverlay) {
+        resource = fn_8251F720(&source->overlay, 0);
+        self->overlayTexture = fn_82631830(resource);
+        fn_8251FA58(resource);
+        self->blend = source->blend;
+    }
+    if (self->hasBase != 0) {
+        resource = fn_8251F720(&source->base, 0);
+        self->baseTexture = fn_82631488(resource);
+        fn_8251FA58(resource);
+        count = source->layerCount;
+        self->layerCount = count;
+        AllocateLayers(&self->layers, count);
+        for (i = 0; i < self->layerCount; i++) {
+            self->layers[i] = fn_8251F720(&source->layers[i], 0);
+        }
+    }
+}

@@ -1,45 +1,63 @@
-extern int fn_82C038C8();
+typedef struct Guid_82C12F10 {
+    unsigned int data1;
+    unsigned short data2;
+    unsigned short data3;
+    unsigned char data4[8];
+} Guid_82C12F10;
 
+typedef struct ObjectSize_82C12F10 {
+    unsigned int low;
+    unsigned int high;
+} ObjectSize_82C12F10;
 
-unsigned char fn_82C12F10(__int64 *param_1,int *param_2,unsigned int *param_3)
+extern unsigned int fn_82C038C8(void *stream, unsigned __int64 offset, unsigned int size,
+                                unsigned char **data);
 
+#define LOAD_DWORD(value, p)                                                                                 \
+    {                                                                                                        \
+        (value) = (((unsigned int)(p)[3] * 256 + (p)[2]) * 256 + (p)[1]) * 256 + (p)[0];                     \
+        (p) += 4;                                                                                            \
+    }
+
+#define LOAD_WORD(value, p)                                                                                  \
+    {                                                                                                        \
+        (value) = (unsigned short)((p)[1] * 256 + (p)[0]);                                                   \
+        (p) += 2;                                                                                            \
+    }
+
+#define LOAD_BYTE(value, p)                                                                                  \
+    {                                                                                                        \
+        (value) = *(p);                                                                                      \
+        (p) += 1;                                                                                            \
+    }
+
+int fn_82C12F10(unsigned __int64 *stream, Guid_82C12F10 *guid, ObjectSize_82C12F10 *size)
 {
-  int iVar1;
-  unsigned char bVar2;
-  unsigned int uVar3;
-  unsigned char * apbStack_30;
-  
-  apbStack_30 = (unsigned char *)0x0;
-  if (param_1 == (__int64 *)0x0) {
-    bVar2 = 2;
-  }
-  else {
-    iVar1 = fn_82C038C8(param_1,*param_1,0x18,&apbStack_30);
-    if (iVar1 == 0x18) {
-      *param_1 = *param_1 + 0x18;
-      *param_2 = (((unsigned int)apbStack_30[3] * 0x100 + (unsigned int)apbStack_30[2]) * 0x100 +
-                 (unsigned int)apbStack_30[1]) * 0x100 + (unsigned int)*apbStack_30;
-      *(unsigned short *)(param_2 + 1) = (unsigned short)apbStack_30[5] * 0x100 + (unsigned short)apbStack_30[4];
-      *(unsigned short *)((int)param_2 + 6) = (unsigned short)apbStack_30[7] * 0x100 + (unsigned short)apbStack_30[6];
-      *(unsigned char *)(param_2 + 2) = apbStack_30[8];
-      *(unsigned char *)((int)param_2 + 9) = apbStack_30[9];
-      *(unsigned char *)((int)param_2 + 10) = apbStack_30[10];
-      *(unsigned char *)((int)param_2 + 0xb) = apbStack_30[0xb];
-      *(unsigned char *)(param_2 + 3) = apbStack_30[0xc];
-      *(unsigned char *)((int)param_2 + 0xd) = apbStack_30[0xd];
-      *(unsigned char *)((int)param_2 + 0xe) = apbStack_30[0xe];
-      *(unsigned char *)((int)param_2 + 0xf) = apbStack_30[0xf];
-      uVar3 = (((unsigned int)apbStack_30[0x13] * 0x100 + (unsigned int)apbStack_30[0x12]) * 0x100 +
-              (unsigned int)apbStack_30[0x11]) * 0x100 + (unsigned int)apbStack_30[0x10];
-      *param_3 = uVar3;
-      bVar2 = -(uVar3 < 0x18) & 4;
-      param_3[1] = (((unsigned int)apbStack_30[0x17] * 0x100 + (unsigned int)apbStack_30[0x16]) * 0x100 +
-                   (unsigned int)apbStack_30[0x15]) * 0x100 + (unsigned int)apbStack_30[0x14];
-    }
-    else {
-      bVar2 = 3;
-    }
-  }
-  return bVar2;
-}
+    unsigned char *data;
 
+    data = 0;
+    if (stream == 0) {
+        return 2;
+    }
+    if (fn_82C038C8(stream, *stream, 0x18, &data) != 0x18) {
+        return 3;
+    }
+    *stream += 0x18;
+    LOAD_DWORD(guid->data1, data);
+    LOAD_WORD(guid->data2, data);
+    LOAD_WORD(guid->data3, data);
+    LOAD_BYTE(guid->data4[0], data);
+    LOAD_BYTE(guid->data4[1], data);
+    LOAD_BYTE(guid->data4[2], data);
+    LOAD_BYTE(guid->data4[3], data);
+    LOAD_BYTE(guid->data4[4], data);
+    LOAD_BYTE(guid->data4[5], data);
+    LOAD_BYTE(guid->data4[6], data);
+    LOAD_BYTE(guid->data4[7], data);
+    size->low = (((unsigned int)data[3] * 256 + data[2]) * 256 + data[1]) * 256 + data[0];
+    size->high = (((unsigned int)data[7] * 256 + data[6]) * 256 + data[5]) * 256 + data[4];
+    if (size->low < 0x18) {
+        return 4;
+    }
+    return 0;
+}
