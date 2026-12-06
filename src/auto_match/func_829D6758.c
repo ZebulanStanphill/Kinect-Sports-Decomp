@@ -1,148 +1,118 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_60;
-extern unsigned int fStack_38;
-extern int fn_824DCB30();
-extern int fn_829CFE50();
-extern int fn_829D4E08();
-extern unsigned int iStack_54;
-extern unsigned int lbl_832179FC;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct NuiPlayer_829D6758 {
+    __vector4 joints[3]; /* 0x00 */
+    __vector4 head;      /* 0x30 */
+    char pad40[0x110];
+} NuiPlayer_829D6758;
 
-void fn_829D6758(unsigned int *param_1)
+typedef struct NuiContext_829D6758 {
+    char users[0xc0];              /* 0x00000 */
+    NuiPlayer_829D6758 players[6]; /* 0x000C0 */
+    char pad8a0[0x240e0];
+    char lock[0x1c]; /* 0x24980 */
+    char pad2499c[0x6a694];
+    float minDepth; /* 0x8F030 */
+} NuiContext_829D6758;
 
+typedef struct ModeTable_829D6758 {
+    int modes[20];      /* 0x00 */
+    unsigned int count; /* 0x50 */
+} ModeTable_829D6758;
+
+typedef struct Point_829D6758 {
+    int x;
+    int y;
+} Point_829D6758;
+
+typedef struct Tracker_829D6758 {
+    int kind;            /* 0x00 */
+    int unk04;           /* 0x04 */
+    unsigned int flags;  /* 0x08 */
+    unsigned int player; /* 0x0c */
+    char pad10[0x4c];
+    unsigned int counter; /* 0x5c */
+    char pad60[0x8];
+    int state;         /* 0x68 */
+    unsigned int mode; /* 0x6c */
+    int valid;         /* 0x70 */
+    int x;             /* 0x74 */
+    int y;             /* 0x78 */
+} Tracker_829D6758;
+
+extern NuiContext_829D6758 *lbl_832179FC;
+extern void RtlEnterCriticalSection(void *section);
+extern void RtlLeaveCriticalSection(void *section);
+extern ModeTable_829D6758 *fn_829D4E08(int kind, unsigned int flags);
+extern void fn_824DCB30(int *x, int *y, unsigned short *depth, __vector4 point);
+extern int fn_829CFE50(int resolution, void *view, int x, int y, unsigned short depth, int *colorX,
+                       int *colorY);
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+static __forceinline __vector4 Replicate(float s)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  float *pfVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  int in_r0;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs40 [16];
-  unsigned char in_vs41 [16];
-  unsigned char in_vs42 [16];
-  unsigned char in_vs43 [16];
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  float in_register_000103d0;
-  float in_register_000103d4;
-  float in_register_000103d8;
-  float in_vr61;
-  float in_register_000103e0;
-  float in_register_000103e4;
-  float in_register_000103e8;
-  float in_vr62;
-  float in_register_000103f0;
-  float in_register_000103f4;
-  float in_register_000103f8;
-  float in_vr63;
-  unsigned short auStack_60 [2];
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  int iStack_54;
-  int aiStack_50 [4];
-  unsigned char auStack_40 [8];
-  float fStack_38;
-  
-  iVar9 = lbl_832179FC + 0x24980;
-  RtlEnterCriticalSection(iVar9);
-  iVar8 = lbl_832179FC;
-  if (param_1[0x1a] == 2) {
-    iVar6 = fn_829D4E08(*param_1,param_1[2]);
-    uVar2 = param_1[0x17];
-    uVar1 = *(unsigned int *)(iVar6 + 0x50);
-    trapWord(6,(unsigned __int64)uVar1,0);
-    iVar6 = *(int *)((uVar2 - (uVar2 / uVar1) * uVar1) * 4 + iVar6);
-    param_1[0x17] = uVar2 + 1;
-    if (iVar6 == 3) goto LAB_829d6954;
-    param_1[0x1b] = iVar6;
-  }
-  else {
-    param_1[0x1b] = 0;
-  }
-  uVar2 = param_1[0x1b];
-  if (uVar2 == 0) {
-    puVar4 = (unsigned int *)(param_1[3] * 0x150 + iVar8 + 0xf0U & 0xfffffff0);
-    uVar10 = puVar4[1];
-    uVar11 = puVar4[2];
-    uVar12 = puVar4[3];
-    puVar5 = (unsigned int *)((unsigned int)(auStack_40 + in_r0) & 0xfffffff0);
-    *puVar5 = *puVar4;
-    puVar5[1] = uVar10;
-    puVar5[2] = uVar11;
-    puVar5[3] = uVar12;
-  }
-  else {
-    if (uVar2 != 1) {
-      if (uVar2 < 3) {
-        param_1[0x1c] = 0;
-        param_1[0x1d] = 0;
-        param_1[0x1e] = 0;
-      }
-      goto LAB_829d6954;
-    }
-    altv207_13(in_vs32,in_vs42);
-    altv207_13(in_vs42,in_vs43);
-    altv207_13(in_vs42,in_vs41);
-    altv300_21(in_vs32,in_vs40);
-    pfVar3 = (float *)((unsigned int)(auStack_40 + in_r0) & 0xfffffff0);
-    *pfVar3 = (in_register_000103d0 + in_register_000103e0 + in_register_000103f0) *
-              in_register_000103d0;
-    pfVar3[1] = (in_register_000103d4 + in_register_000103e4 + in_register_000103f4) *
-                in_register_000103d0;
-    pfVar3[2] = (in_register_000103d8 + in_register_000103e8 + in_register_000103f8) *
-                in_register_000103d0;
-    pfVar3[3] = (in_vr61 + in_vr62 + in_vr63) * in_register_000103d0;
-  }
-  if (*(float *)(lbl_832179FC + 0x8f030) <= fStack_38) {
-    fn_824DCB30(&uStack_58,&uStack_5c,auStack_60);
-    fn_829CFE50(2,0,uStack_58,uStack_5c,auStack_60[0],&iStack_54,aiStack_50);
-    param_1[0x1c] = 1;
-    iVar8 = (aiStack_50[0] + -0xf0) * 2;
-    param_1[0x1e] = iVar8;
-    iVar6 = (iStack_54 + -0x140) * 2;
-    param_1[0x1d] = iVar6;
-    iVar7 = iVar6;
-    if (iVar6 < -0x13f) {
-      iVar7 = -0x140;
-    }
-    if (iVar7 < 0x140) {
-      if (iVar6 < -0x13f) {
-        iVar6 = -0x140;
-      }
-    }
-    else {
-      iVar6 = 0x140;
-    }
-    param_1[0x1d] = iVar6;
-    iVar6 = iVar8;
-    if (iVar8 < -0xef) {
-      iVar6 = -0xf0;
-    }
-    if (iVar6 < 0xf0) {
-      if (iVar8 < -0xef) {
-        iVar8 = -0xf0;
-      }
-    }
-    else {
-      iVar8 = 0xf0;
-    }
-    param_1[0x1e] = iVar8;
-  }
-  else {
-    param_1[0x1c] = 0;
-    param_1[0x1d] = 0;
-    param_1[0x1e] = 0;
-  }
-LAB_829d6954:
-  RtlLeaveCriticalSection(iVar9);
-  return;
+    return __vspltw(__lvlx(&s, 0), 0);
 }
 
+void fn_829D6758(Tracker_829D6758 *tracker)
+{
+    void *lock = lbl_832179FC->lock;
+    NuiContext_829D6758 *context;
+    NuiPlayer_829D6758 *player;
+    __vector4 point;
+    int depthX;
+    int depthY;
+    unsigned short depth;
+    int colorX;
+    int colorY;
+
+    RtlEnterCriticalSection(lock);
+    context = lbl_832179FC;
+    if (tracker->state != 2) {
+        tracker->mode = 0;
+    } else {
+        ModeTable_829D6758 *table = fn_829D4E08(tracker->kind, tracker->flags);
+        int mode = table->modes[tracker->counter++ % table->count];
+
+        if (mode == 3) {
+            goto done;
+        }
+        tracker->mode = mode;
+    }
+    player = &context->players[tracker->player];
+    switch (tracker->mode) {
+    case 0:
+        point = player->head;
+        break;
+    case 1:
+        point = __vmulfp(__vaddfp(__vaddfp(player->joints[2], player->joints[1]), player->joints[0]),
+                         Replicate(1.0f / 3.0f));
+        break;
+    case 2:
+        tracker->valid = 0;
+        tracker->x = 0;
+        tracker->y = 0;
+        RtlLeaveCriticalSection(lock);
+        return;
+    default:
+        RtlLeaveCriticalSection(lock);
+        return;
+    }
+    if (point.z < lbl_832179FC->minDepth) {
+        tracker->valid = 0;
+        tracker->x = 0;
+        tracker->y = 0;
+    } else {
+        fn_824DCB30(&depthX, &depthY, &depth, point);
+        fn_829CFE50(2, 0, depthX, depthY, depth, &colorX, &colorY);
+        tracker->x = (colorX - 320) * 2;
+        tracker->valid = 1;
+        tracker->y = (colorY - 240) * 2;
+        tracker->x = MIN(MAX(tracker->x, -320), 320);
+        tracker->y = MIN(MAX(tracker->y, -240), 240);
+    }
+done:
+    RtlLeaveCriticalSection(lock);
+}

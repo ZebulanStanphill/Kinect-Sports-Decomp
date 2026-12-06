@@ -1,100 +1,87 @@
-extern int fn_82F29E38();
-extern unsigned int iStack00000024;
-extern unsigned int stack0x0000001c;
-extern unsigned int stack0x00000024;
-extern unsigned int uStack0000001c;
+int abs(int value);
 
+typedef struct MotionVector_82F18188 {
+    int x : 16;
+    int y : 12;
+    unsigned int hybrid : 1;
+    unsigned int intra : 1;
+    unsigned int type : 2;
+} MotionVector_82F18188;
 
-unsigned __int64
-fn_82F18188(int param_1,__int64 param_2,unsigned __int64 param_3,unsigned int *param_4,unsigned __int64 param_5)
+typedef struct Decoder_82F18188 {
+    char pad0[0x2d0];
+    int mbWidth; /* 0x2d0 */
+    char pad2d4[0x89c - 0x2d4];
+    int mvScaleMode; /* 0x89c */
+    char pad8a0[0x9f0 - 0x8a0];
+    short *mvX; /* 0x9f0 */
+    short *mvY; /* 0x9f4 */
+    char pad9f8[0xa2c - 0x9f8];
+    int rangeX; /* 0xa2c */
+    int rangeY; /* 0xa30 */
+    int maskX;  /* 0xa34 */
+    int maskY;  /* 0xa38 */
+} Decoder_82F18188;
 
+extern int fn_82F29E38(Decoder_82F18188 *dec, int x, int y, int arg, int *predX, int *predY);
+
+int fn_82F18188(Decoder_82F18188 *dec, int x, int y, MotionVector_82F18188 *mv, int arg)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  short sVar13;
-  unsigned int uVar14;
-  short sVar15;
-  unsigned int uVar16;
-  unsigned __int64 uVar17;
-  unsigned int uStack0000001c;
-  int iStack00000024;
-  
-  uVar10 = *param_4;
-  uStack0000001c = (unsigned int)param_2;
-  uVar8 = (unsigned __int64)*(unsigned int *)(param_1 + 0x2d0) & 0x7fffffff;
-  iStack00000024 = (int)param_3;
-  *param_4 = uVar10 & 0xfffffff4;
-  uVar17 = (__int64)((int)uVar8 * 2) * (__int64)iStack00000024 + param_2;
-  iVar6 = (int)((uVar17 & 0x7fffffff) << 1);
-  if (*(short *)(*(int *)(param_1 + 0x9f0) + iVar6) == 0x4000) {
-    uVar9 = 1;
-    *param_4 = uVar10 & 0xffff0000 | 4;
-    *(unsigned short *)param_4 = 0;
-  }
-  else {
-    uVar10 = fn_82F29E38(param_1,param_2,param_3,param_5,&stack0x0000001c,&stack0x00000024);
-    *param_4 = uVar10 & 3 | *param_4 & 0xfffffffc;
-    if ((uVar10 & 3) == 0) {
-      sVar15 = (short)uStack0000001c;
-    }
-    else {
-      iVar1 = *(int *)(param_1 + 0x9f0);
-      iVar2 = *(int *)(param_1 + 0x9f4);
-      sVar15 = *(short *)(iVar1 + iVar6 + -2);
-      iVar7 = (int)((uVar17 + uVar8 * -2 & 0x7fffffff) << 1);
-      uVar12 = (int)*(short *)(iVar2 + iVar7) - (int)*(short *)(iVar2 + iVar6);
-      uVar16 = (-(unsigned int)(*(short *)(iVar7 + iVar1) != 0x4000) & (int)*(short *)(iVar7 + iVar1)) -
-               (int)*(short *)(iVar1 + iVar6);
-      uVar14 = (int)*(short *)(iVar2 + iVar6 + -2) - (int)*(short *)(iVar2 + iVar6);
-      uVar11 = (-(unsigned int)(sVar15 != 0x4000) & (int)sVar15) - (int)*(short *)(iVar1 + iVar6);
-      uVar10 = (int)uVar12 >> 0x1f;
-      uVar3 = (int)uVar16 >> 0x1f;
-      uVar4 = (int)uVar14 >> 0x1f;
-      uVar5 = (int)uVar11 >> 0x1f;
-      if ((int)(((uVar14 ^ uVar4) - uVar4) + ((uVar11 ^ uVar5) - uVar5)) <
-          (int)(((uVar12 ^ uVar10) - uVar10) + ((uVar16 ^ uVar3) - uVar3))) {
-        *param_4 = *param_4 & 0xfffffffc | 1;
-        sVar15 = *(short *)(*(int *)(param_1 + 0x9f0) + iVar6 + -2);
-        sVar13 = *(short *)(*(int *)(param_1 + 0x9f4) + iVar6 + -2);
-      }
-      else {
-        *param_4 = *param_4 & 0xfffffffc | 2;
-        sVar15 = *(short *)(*(int *)(param_1 + 0x9f0) + iVar7);
-        sVar13 = *(short *)(*(int *)(param_1 + 0x9f4) + iVar7);
-      }
-      iStack00000024 = (int)sVar13;
-      if (sVar15 == 0x4000) {
-        sVar15 = 0;
-        iStack00000024 = 0;
-      }
-    }
-    sVar13 = (short)*(unsigned int *)(param_1 + 0xa2c);
-    *(unsigned short *)param_4 =
-         ((*(short *)(*(int *)(param_1 + 0x9f0) + iVar6) - sVar15) + sVar13 &
-         (unsigned short)*(unsigned int *)(param_1 + 0xa34)) - sVar13;
-    uVar10 = *param_4;
-    uVar3 = ((*(short *)(*(int *)(param_1 + 0x9f4) + iVar6) - iStack00000024) +
-             *(unsigned int *)(param_1 + 0xa30) & 0xfffffff & *(unsigned int *)(param_1 + 0xa38) & 0xfffffff) * 0x10
-            + (*(unsigned int *)(param_1 + 0xa30) & 0xfffffff) * -0x10 & 0xfff0;
-    *param_4 = uVar3 | uVar10 & 0xffff000b;
-    if (((uVar10 & 0xffff0000) != 0) || (uVar9 = 0, uVar3 != 0)) {
-      uVar9 = 1;
-    }
-    if ((*(int *)(param_1 + 0x89c) == 2) || (*(int *)(param_1 + 0x89c) == 3)) {
-      *(short *)param_4 = (short)((int)*param_4 >> 0x11);
-      *param_4 = *param_4 & 0xffff000f | (int)*param_4 >> 1 & 0xfff0U;
-    }
-  }
-  return uVar9;
-}
+    int stride = dec->mbWidth * 2;
+    int pos = stride * y + x;
+    int curX;
+    int curY;
+    int leftX;
+    int leftY;
+    int topY;
+    int topX;
+    int left;
+    int top;
+    int result;
 
+    mv->type = 0;
+    mv->hybrid = 0;
+    if (dec->mvX[pos] == 0x4000) {
+        mv->intra = 1;
+        mv->y = 0;
+        mv->x = 0;
+        return 1;
+    }
+    mv->type = fn_82F29E38(dec, x, y, arg, &x, &y);
+    if (mv->type != 0) {
+        curX = dec->mvX[pos];
+        leftX = dec->mvX[pos - 1];
+        topX = dec->mvX[pos - stride];
+        if (leftX == 0x4000)
+            leftX = 0;
+        topY = dec->mvY[pos - stride];
+        leftY = dec->mvY[pos - 1];
+        curY = dec->mvY[pos];
+        if (topX == 0x4000)
+            topX = 0;
+        top = abs(topY - curY) + abs(topX - curX);
+        left = abs(leftY - curY) + abs(leftX - curX);
+        if (left < top) {
+            mv->type = 1;
+            x = dec->mvX[pos - 1];
+            y = dec->mvY[pos - 1];
+        } else {
+            mv->type = 2;
+            x = dec->mvX[pos - stride];
+            y = dec->mvY[pos - stride];
+        }
+        if (x == 0x4000) {
+            y = 0;
+            x = 0;
+        }
+    }
+    mv->x = ((dec->mvX[pos] - x + dec->rangeX) & dec->maskX) - dec->rangeX;
+    mv->y = ((dec->mvY[pos] - y + dec->rangeY) & dec->maskY) - dec->rangeY;
+    mv->intra = 0;
+    result = mv->x != 0 || mv->y != 0;
+    if (dec->mvScaleMode == 2 || dec->mvScaleMode == 3) {
+        mv->x >>= 1;
+        mv->y >>= 1;
+    }
+    return result;
+}

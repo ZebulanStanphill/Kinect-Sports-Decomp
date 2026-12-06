@@ -1,103 +1,80 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8299F910();
+typedef struct Node_8299FA58 {
+    char pad00[0x10];
+    unsigned int component; /* 0x10 */
+    char pad14[0x5a];
+    unsigned char format; /* 0x6E */
+} Node_8299FA58;
 
+typedef struct Instruction_8299FA58 {
+    unsigned int opcode;       /* 0x0: opcode in the top 12 bits, width in the low 20 */
+    unsigned int operandCount; /* 0x4 */
+    unsigned int *operands;    /* 0x8 */
+} Instruction_8299FA58;
 
-unsigned __int64
-fn_8299FA58(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int *param_4,unsigned int *param_5,
-             unsigned int *param_6,unsigned int *param_7,unsigned __int64 param_8)
+typedef struct Graph_8299FA58 {
+    char pad[0x14];
+    Node_8299FA58 **nodes; /* 0x14 */
+} Graph_8299FA58;
 
+extern Instruction_8299FA58 *fn_8299F910(Graph_8299FA58 *self, Instruction_8299FA58 **sets,
+                                         unsigned int setCount, unsigned int *ids, unsigned int idCount,
+                                         int loose);
+
+int fn_8299FA58(Graph_8299FA58 *self, Instruction_8299FA58 **sets, unsigned int setCount,
+                Instruction_8299FA58 *group, unsigned int *outFormat, unsigned int *outOffset,
+                Instruction_8299FA58 **outSet, int vector, int unordered)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  bool bVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned int *puVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  __int64 lVar13;
-  int in_stack_00000054;
-  
-  uVar1 = *param_4;
-  *param_7 = 0;
-  *param_6 = 0;
-  *param_5 = 0;
-  uVar9 = (unsigned __int64)uVar1 & 0xfffff;
-  if ((uVar1 & 0xfffff) == 0) {
-    uVar5 = 0xffffffff80004005;
-  }
-  else {
-    trapWord(6,uVar9,0);
-    uVar12 = param_4[1] / uVar9;
-    if ((in_stack_00000054 == 0) && (uVar6 = 0, uVar12 != 0)) {
-      lVar8 = 0;
-      do {
-        uVar11 = 0;
-        if ((uVar1 & 0xfffff) != 0) {
-          do {
-            if ((unsigned __int64)
-                *(unsigned int *)(*(int *)(*(int *)((int)((lVar8 + uVar11 & 0xffffffff) << 2) + param_4[2])
-                                   * 4 + *(int *)(param_1 + 0x14)) + 0x10) != (uVar11 & 0xffffffff))
-            {
-              return 1;
-            }
-            uVar11 = uVar11 + 1;
-          } while ((uVar11 & 0xffffffff) < uVar9);
-        }
-        uVar6 = uVar6 + 1;
-        lVar8 = lVar8 + uVar9;
-      } while ((uVar6 & 0xffffffff) < uVar12);
-    }
-    bVar4 = false;
-    uVar6 = 0;
-    if (uVar12 != 0) {
-      lVar8 = 0;
-      lVar13 = 0;
-      do {
-        puVar7 = (unsigned int *)fn_8299F910(param_1,param_2,param_3,lVar13 + (unsigned __int64)param_4[2]);
-        if (puVar7 != (unsigned int *)0x0) {
-          uVar3 = *puVar7 & 0xfff00000;
-          if ((int)param_8 == 0) {
-            uVar10 = 0x72100000;
-LAB_8299fb88:
-            if (uVar3 != uVar10) goto LAB_8299fbf8;
-          }
-          else if (((uVar3 != 0x60000000) && (uVar3 != 0x60500000)) && (uVar3 != 0x60a00000)) {
-            uVar10 = 0x60f00000;
-            goto LAB_8299fb88;
-          }
-          if (bVar4) {
-            *param_6 = 0;
-            *param_5 = 0;
-            *param_7 = 0;
-            return 1;
-          }
-          *param_7 = puVar7;
-          bVar4 = true;
-          *param_6 = (int)lVar8;
-          if ((int)param_8 == 0) {
-            iVar2 = *(int *)(*(int *)puVar7[2] * 4 + *(int *)(param_1 + 0x14));
-          }
-          else {
-            iVar2 = *(int *)(*(int *)((*puVar7 & 0xfffff) * 4 + puVar7[2]) * 4 +
-                            *(int *)(param_1 + 0x14));
-          }
-          *param_5 = (unsigned int)*(unsigned char *)(iVar2 + 0x6e);
-        }
-LAB_8299fbf8:
-        uVar6 = uVar6 + 1;
-        lVar8 = lVar8 + uVar9;
-        lVar13 = ((unsigned __int64)uVar1 & 0xfffff) * 4 + lVar13;
-      } while ((uVar6 & 0xffffffff) < uVar12);
-    }
-    uVar5 = 0;
-  }
-  return uVar5;
-}
+    unsigned int width;
+    unsigned int count;
+    unsigned int i;
+    unsigned int j;
+    int found;
+    Instruction_8299FA58 *set;
+    unsigned int opcode;
+    Node_8299FA58 *node;
 
+    width = group->opcode & 0xfffff;
+    *outSet = 0;
+    *outOffset = 0;
+    *outFormat = 0;
+    if (width == 0) {
+        return 0x80004005;
+    }
+    count = group->operandCount / width;
+    if (unordered == 0) {
+        for (i = 0; i < count; i++) {
+            for (j = 0; j < width; j++) {
+                if (self->nodes[group->operands[i * width + j]]->component != j) {
+                    return 1;
+                }
+            }
+        }
+    }
+    found = 0;
+    for (i = 0; i < count; i++) {
+        set = fn_8299F910(self, sets, setCount, &group->operands[i * width], width, vector);
+        if (set != 0) {
+            opcode = set->opcode & 0xfff00000;
+            if ((vector != 0 && (opcode == 0x60000000 || opcode == 0x60500000 || opcode == 0x60a00000 ||
+                                 opcode == 0x60f00000)) ||
+                (vector == 0 && opcode == 0x72100000)) {
+                if (found) {
+                    *outOffset = 0;
+                    *outFormat = 0;
+                    *outSet = 0;
+                    return 1;
+                }
+                *outSet = set;
+                found = 1;
+                *outOffset = i * width;
+                if (vector == 0) {
+                    node = self->nodes[set->operands[0]];
+                } else {
+                    node = self->nodes[set->operands[set->opcode & 0xfffff]];
+                }
+                *outFormat = node->format;
+            }
+        }
+    }
+    return 0;
+}

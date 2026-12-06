@@ -1,96 +1,109 @@
-typedef unsigned char bool;
-#define false 0
-extern unsigned int INFINITY;
-extern int fn_82AC6560();
-extern int fn_82F6DFB0();
-extern unsigned int lbl_82005710;
+typedef struct Range_82B82378 {
+    int kind;                    /* 0x00 */
+    struct Range_82B82378 *next; /* 0x04 */
+    double low[4];               /* 0x08 */
+    double high[4];              /* 0x28 */
+} Range_82B82378;
 
+typedef struct Value_82B82378 {
+    char pad0[0xc];
+    unsigned int flags : 16; /* 0x0c */
+    unsigned int signs : 16; /* 0x0e */
+    Range_82B82378 *ranges;  /* 0x10 */
+} Value_82B82378;
 
-bool fn_82B82378(double param_1,double param_2,int param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-                  unsigned __int64 param_6,unsigned __int64 param_7)
+extern int fn_82F6DFB0(double x);
+extern Range_82B82378 *fn_82AC6560(void *pool, int size, int tag);
 
+static __forceinline float BitsToFloat(int bits)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int *piVar4;
-  int *piVar5;
-  unsigned int uVar6;
-  bool bVar7;
-  bool bVar8;
-  __int64 lVar9;
-  double dVar10;
-  
-  iVar3 = fn_82F6DFB0();
-  if (iVar3 == 0) {
-    param_1 = -INFINITY;
-  }
-  iVar3 = fn_82F6DFB0(param_2);
-  if (iVar3 == 0) {
-    param_2 = INFINITY;
-  }
-  uVar2 = *(unsigned short *)(param_3 + 0xe) >> ((unsigned int)((param_4 & 0xffffffff) << 2) & 0x3c) & 0xf;
-  uVar1 = (unsigned int)((param_4 & 0xffffffff) << 2);
-  if (uVar2 == 2) {
-    param_1 = lbl_82005710;
-    if (param_2 < lbl_82005710) {
-      param_2 = lbl_82005710;
-    }
-  }
-  else if ((uVar2 == 1) && (param_2 = lbl_82005710, lbl_82005710 < param_1)) {
-    param_1 = lbl_82005710;
-  }
-  for (piVar4 = *(int **)(param_3 + 0x10); (piVar4 != (int *)0x0 && (*piVar4 != 1));
-      piVar4 = (int *)piVar4[1]) {
-  }
-  dVar10 = lbl_82005710;
-  if (piVar4 == (int *)0x0) {
-    if ((param_1 == -INFINITY) && (param_2 == INFINITY)) {
-      return false;
-    }
-    piVar4 = (int *)fn_82AC6560(param_7,0x48,0x17);
-    piVar5 = piVar4 + 8;
-    *piVar4 = 1;
-    lVar9 = 4;
-    do {
-      piVar5[-0xffffffff00000006] = -0x100000;
-      piVar5[-0xffffffff00000005] = 0;
-      piVar5 = piVar5 + 2;
-      piVar5[0] = 0x7ff00000;
-      piVar5[1] = 0;
-      lVar9 = lVar9 + -1;
-    } while (lVar9 != 0);
-    piVar4[1] = *(int *)(param_3 + 0x10);
-    *(int **)(param_3 + 0x10) = piVar4;
-  }
-  iVar3 = (int)((param_4 + 1 & 0xffffffff) << 3);
-  bVar7 = *(double *)(iVar3 + (int)piVar4) != param_1;
-  if (bVar7) {
-    *(double *)(iVar3 + (int)piVar4) = param_1;
-  }
-  iVar3 = (int)((param_4 + 5 & 0xffffffff) << 3);
-  bVar8 = *(double *)(iVar3 + (int)piVar4) != param_2;
-  if (bVar8) {
-    *(double *)(iVar3 + (int)piVar4) = param_2;
-  }
-  bVar8 = bVar8 || bVar7;
-  uVar6 = 0;
-  if (dVar10 <= param_1) {
-    uVar6 = 2;
-  }
-  if (param_2 <= dVar10) {
-    uVar6 = uVar6 | 1;
-  }
-  if (uVar2 != uVar6) {
-    uVar6 = uVar6 << (uVar1 & 0x3c);
-    uVar1 = 3 << (uVar1 & 0x3c);
-    bVar7 = (*(unsigned int *)(param_3 + 0xc) & uVar1 & 0xffff) != uVar6;
-    if (bVar7) {
-      *(unsigned short *)(param_3 + 0xe) = (unsigned short)*(unsigned int *)(param_3 + 0xc) & ~(unsigned short)uVar1 | (unsigned short)uVar6
-      ;
-    }
-    bVar8 = bVar7 || bVar8;
-  }
-  return bVar8;
+    return *(float *)&bits;
 }
 
+static __forceinline Range_82B82378 *FindRange(Range_82B82378 *range, int kind)
+{
+    for (; range != 0; range = range->next) {
+        if (range->kind == kind) {
+            return range;
+        }
+    }
+    return 0;
+}
+
+unsigned char fn_82B82378(Value_82B82378 *value, unsigned int component, double low, double high, void *pool)
+{
+    unsigned int sign;
+    unsigned int shift;
+    unsigned int newSign;
+    unsigned int mask;
+    Range_82B82378 *range;
+    unsigned char changed;
+    unsigned char signChanged;
+    int i;
+
+    if (!fn_82F6DFB0(low)) {
+        low = BitsToFloat(0xff800000);
+    }
+    if (!fn_82F6DFB0(high)) {
+        high = BitsToFloat(0x7f800000);
+    }
+    sign = (value->signs >> (unsigned short)(component << 2)) & 0xf;
+    shift = component << 2;
+    if (sign == 2) {
+        low = 0.0;
+        if (high < 0.0) {
+            high = 0.0;
+        }
+    } else if (sign == 1) {
+        high = 0.0;
+        if (low > 0.0) {
+            low = 0.0;
+        }
+    }
+    range = FindRange(value->ranges, 1);
+    if (range == 0) {
+        if (BitsToFloat(0xff800000) == low && BitsToFloat(0x7f800000) == high) {
+            return 0;
+        }
+        range = fn_82AC6560(pool, 0x48, 0x17);
+        range->kind = 1;
+        {
+            float negInf = BitsToFloat(0xff800000);
+            float posInf = BitsToFloat(0x7f800000);
+
+            for (i = 0; i < 4; i++) {
+                range->low[i] = negInf;
+                range->high[i] = posInf;
+            }
+        }
+        range->next = value->ranges;
+        value->ranges = range;
+    }
+    changed = 0;
+    if (range->low[component] != low) {
+        range->low[component] = low;
+        changed = 1;
+    }
+    if (range->high[component] != high) {
+        range->high[component] = high;
+        changed = 1;
+    }
+    newSign = 0;
+    if (!(low < 0.0)) {
+        newSign = 2;
+    }
+    if (!(high > 0.0)) {
+        newSign |= 1;
+    }
+    if (sign == newSign) {
+        return changed;
+    }
+    mask = 3 << shift;
+    if ((value->signs & mask) == newSign << shift) {
+        signChanged = 0;
+    } else {
+        value->signs = (value->signs & ~mask) | (newSign << shift);
+        signChanged = 1;
+    }
+    return signChanged | changed;
+}

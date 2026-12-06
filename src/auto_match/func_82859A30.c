@@ -1,68 +1,75 @@
-extern int fn_82809CB0();
-extern int fn_828599B0();
-extern int fn_828611B8();
-extern int fn_82F68CC0();
-extern int fn_82F6A548();
-extern int fn_82F6A594();
-extern unsigned int lbl_83211320;
-extern unsigned int lbl_83211328;
+typedef struct Vec3_82859A30 {
+    float x;
+    float y;
+    float z;
+} Vec3_82859A30;
 
+typedef struct Direction_82859A30 {
+    float x;
+    float y;
+    float z;
+    float projection;
+} Direction_82859A30;
 
-void fn_82859A30(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,float *param_4,
-                  unsigned __int64 param_5)
+typedef struct Pose_82859A30 {
+    Vec3_82859A30 vertices[6];        /* 0x00 */
+    Direction_82859A30 directions[6]; /* 0x48 */
+} Pose_82859A30;
 
+typedef struct Frustum_82859A30 {
+    unsigned int id;    /* 0x00 */
+    float weight;       /* 0x04 */
+    Pose_82859A30 pose; /* 0x08 */
+    float params[6];    /* 0xB0 */
+    float min[2];       /* 0xC8 */
+    float max[2];       /* 0xD0 */
+} Frustum_82859A30;
+
+typedef struct FrustumList_83211320 {
+    unsigned short count; /* 0x0 */
+    unsigned short pad2;
+    unsigned int capacity;   /* 0x4 */
+    Frustum_82859A30 *items; /* 0x8 */
+} FrustumList_83211320;
+
+extern FrustumList_83211320 lbl_83211320;
+
+extern void fn_828599B0(float *a, float *b, float *min, float *max);
+extern void fn_828611B8(const float *params, float *matrix, unsigned char vertexMask,
+                        unsigned char directionMask, Pose_82859A30 *out);
+extern float fn_82809CB0(float x);
+void *memcpy(void *dst, const void *src, unsigned int n);
+
+void fn_82859A30(float *matrix, float *b, float *a, float *scales, Pose_82859A30 *pose)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  
-  uVar2 = fn_82F6A548();
-  iVar5 = lbl_83211328;
-  fn_82F68CC0(lbl_83211328 + 8,param_5,0xa8);
-  fn_828599B0(param_3,param_2,iVar5 + 200,iVar5 + 0xd0);
-  dVar6 = (double)fn_82809CB0((double)*param_4);
-  dVar7 = (double)fn_82809CB0((double)param_4[1]);
-  dVar8 = (double)fn_82809CB0((double)param_4[2]);
-  dVar9 = (double)fn_82809CB0((double)param_4[3]);
-  iVar5 = 1;
-  if (1 < lbl_83211320) {
-    iVar1 = (int)param_5;
-    iVar4 = 0xd8;
-    do {
-      iVar3 = iVar4 + lbl_83211328;
-      *(float *)(iVar3 + 0xb0) = (float)((double)*(float *)(iVar3 + 0xd4) * dVar6);
-      *(float *)(iVar3 + 0xb4) = (float)((double)*(float *)(iVar3 + 0xcc) * dVar7);
-      *(float *)(iVar3 + 0xb8) = (float)((double)*(float *)(iVar3 + 200) * dVar8);
-      *(float *)(iVar3 + 0xbc) = (float)(dVar9 * (double)*(float *)(iVar3 + 0xd0));
-      *(float *)(iVar3 + 0xc0) = param_4[4];
-      *(float *)(iVar3 + 0xc4) = param_4[5];
-      *(unsigned int *)(iVar3 + 0x38) = *(unsigned int *)(iVar1 + 0x30);
-      *(unsigned int *)(iVar3 + 0x3c) = *(unsigned int *)(iVar1 + 0x34);
-      *(unsigned int *)(iVar3 + 0x40) = *(unsigned int *)(iVar1 + 0x38);
-      *(unsigned int *)(iVar3 + 0x44) = *(unsigned int *)(iVar1 + 0x3c);
-      *(unsigned int *)(iVar3 + 0x48) = *(unsigned int *)(iVar1 + 0x40);
-      *(unsigned int *)(iVar3 + 0x4c) = *(unsigned int *)(iVar1 + 0x44);
-      *(unsigned int *)(iVar3 + 0x90) = *(unsigned int *)(iVar1 + 0x88);
-      *(unsigned int *)(iVar3 + 0x94) = *(unsigned int *)(iVar1 + 0x8c);
-      *(unsigned int *)(iVar3 + 0x98) = *(unsigned int *)(iVar1 + 0x90);
-      *(unsigned int *)(iVar3 + 0x9c) = *(unsigned int *)(iVar1 + 0x94);
-      *(unsigned int *)(iVar3 + 0xa0) = *(unsigned int *)(iVar1 + 0x98);
-      *(unsigned int *)(iVar3 + 0xa4) = *(unsigned int *)(iVar1 + 0x9c);
-      *(unsigned int *)(iVar3 + 0xa8) = *(unsigned int *)(iVar1 + 0xa0);
-      *(unsigned int *)(iVar3 + 0xac) = *(unsigned int *)(iVar1 + 0xa4);
-      fn_828611B8(iVar3 + 0xb0,uVar2,0xf0,0xf0,iVar3 + 8);
-      fn_828599B0(param_3,param_2,iVar3 + 200,iVar3 + 0xd0);
-      iVar5 = iVar5 + 1;
-      iVar4 = iVar4 + 0xd8;
-    } while (iVar5 < (int)(unsigned int)lbl_83211320);
-  }
-  fn_82F6A594();
-  return;
-}
+    Frustum_82859A30 *first;
+    Frustum_82859A30 *item;
+    float s0;
+    float s1;
+    float s2;
+    float s3;
+    int i;
 
+    first = lbl_83211320.items;
+    memcpy(&first->pose, pose, sizeof(Pose_82859A30));
+    fn_828599B0(a, b, first->min, first->max);
+    s0 = fn_82809CB0(scales[0]);
+    s1 = fn_82809CB0(scales[1]);
+    s2 = fn_82809CB0(scales[2]);
+    s3 = fn_82809CB0(scales[3]);
+    for (i = 1; i < lbl_83211320.count; i++) {
+        item = &lbl_83211320.items[i];
+        item->params[0] = item->max[1] * s0;
+        item->params[1] = item->min[1] * s1;
+        item->params[2] = item->min[0] * s2;
+        item->params[3] = s3 * item->max[0];
+        item->params[4] = scales[4];
+        item->params[5] = scales[5];
+        item->pose.vertices[4] = pose->vertices[4];
+        item->pose.vertices[5] = pose->vertices[5];
+        item->pose.directions[4] = pose->directions[4];
+        item->pose.directions[5] = pose->directions[5];
+        fn_828611B8(item->params, matrix, 0xf0, 0xf0, &item->pose);
+        fn_828599B0(a, b, item->min, item->max);
+    }
+}

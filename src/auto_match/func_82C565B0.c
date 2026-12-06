@@ -1,99 +1,105 @@
-void fn_82C565B0(int param_1,unsigned int param_2)
+typedef struct StepEntry_82C565B0 {
+    int levelStep;   /* 0x00 */
+    int levelOffset; /* 0x04 */
+    int pad8[2];
+    int dcStep; /* 0x10 */
+} StepEntry_82C565B0;
 
+typedef struct Decoder_82C565B0 {
+    char pad0[0xf8];
+    int quant;     /* 0x0f8 */
+    int quantBase; /* 0x0fc */
+    char pad100[0x12c - 0x100];
+    int lumaDcStep;   /* 0x12c */
+    int chromaDcStep; /* 0x130 */
+    char pad134[0x13c - 0x134];
+    int levelStep;   /* 0x13c */
+    int levelOffset; /* 0x140 */
+    int evenQuant;   /* 0x144 */
+    char pad148[0x770 - 0x148];
+    short *lumaDcScale;   /* 0x770 */
+    short *chromaDcScale; /* 0x774 */
+    char pad778[0xbbc - 0x778];
+    int flags; /* 0xbbc */
+    char padbc0[0x19d0 - 0xbc0];
+    StepEntry_82C565B0 *stepTable; /* 0x19d0 */
+    char pad19d4[0x39e4 - 0x19d4];
+    int smallQuantSteps; /* 0x39e4 */
+    char pad39e8[0x3cb0 - 0x39e8];
+    int version; /* 0x3cb0 */
+} Decoder_82C565B0;
+
+void fn_82C565B0(Decoder_82C565B0 *d, int quant)
 {
-  unsigned int uVar1;
-  unsigned short uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar5;
-  
-  iVar4 = *(int *)(param_1 + 0x3cb0);
-  *(unsigned int *)(param_1 + 0xf8) = param_2;
-  if (5 < iVar4) {
-    *(unsigned int *)(param_1 + 0x144) = 0;
-    iVar4 = (*(int *)(param_1 + 0xfc) + param_2 * 2) * 0x14 + *(int *)(param_1 + 0x19d0);
-    *(unsigned int *)(param_1 + 0x140) = *(unsigned int *)(iVar4 + -0x10);
-    *(unsigned int *)(param_1 + 0x13c) = *(unsigned int *)(iVar4 + -0x14);
-    uVar1 = *(unsigned int *)(iVar4 + -4);
-    if (uVar1 == 0) {
-      return;
-    }
-    *(unsigned int *)(param_1 + 300) = uVar1;
-    *(unsigned int *)(param_1 + 0x130) = uVar1;
-    if ((*(unsigned int *)(param_1 + 0xbbc) & 1) != 0) {
-      *(unsigned short *)(*(int *)(param_1 + 0x770) + 0x10) = 0;
-      **(unsigned short **)(param_1 + 0x770) = 0;
-      *(unsigned short *)(*(int *)(param_1 + 0x774) + 0x10) = 0;
-      **(unsigned short **)(param_1 + 0x774) = 0;
-      return;
-    }
-    trapWord(6,(unsigned __int64)uVar1,0);
-    uVar3 = ((int)uVar1 >> 1) + 0x400;
-    uVar2 = (unsigned short)((int)uVar3 / (int)uVar1);
-    *(unsigned short *)(*(int *)(param_1 + 0x770) + 0x10) = uVar2;
-    trapWord(5,(unsigned __int64)uVar1 &
-               ~((((unsigned __int64)uVar3 & 0x7fffffff) << 1 | (unsigned __int64)(uVar3 >> 0x1f)) - 1),0xffff);
-    **(unsigned short **)(param_1 + 0x770) = uVar2;
-    goto code_r0x82c56790;
-  }
-  iVar5 = param_2 << 1;
-  *(unsigned int *)(param_1 + 0x130) = 8;
-  *(unsigned int *)(param_1 + 0x144) = ~param_2 & 1;
-  *(int *)(param_1 + 0x13c) = iVar5;
-  *(unsigned int *)(param_1 + 0x140) = param_2 - (~param_2 & 1);
-  *(unsigned int *)(param_1 + 300) = 8;
-  if ((iVar4 < 3) && (iVar4 != 0)) {
-    return;
-  }
-  if ((int)param_2 < 5) {
-    *(unsigned int *)(param_1 + 300) = 8;
-    *(unsigned int *)(param_1 + 0x130) = 8;
-    if ((*(int *)(param_1 + 0x39e4) != 0) && ((int)param_2 < 3)) {
-      *(int *)(param_1 + 300) = iVar5;
-code_r0x82c5674c:
-      *(int *)(param_1 + 0x130) = iVar5;
-    }
-  }
-  else if (iVar4 < 4) {
-    if ((int)param_2 < 9) {
-      *(unsigned int *)(param_1 + 300) = param_2 << 1;
-      *(int *)(param_1 + 0x130) = (int)(param_2 + 0xd) >> 1;
-    }
-    else {
-      if (0x18 < (int)param_2) {
-        iVar5 = param_2 - 6;
-        *(unsigned int *)(param_1 + 300) = (param_2 - 8) * 2;
-        goto code_r0x82c5674c;
-      }
-      *(unsigned int *)(param_1 + 300) = param_2 + 8;
-      *(int *)(param_1 + 0x130) = (int)(param_2 + 0xd) >> 1;
-    }
-  }
-  else {
-    iVar5 = ((int)param_2 >> 1) + 6;
-    *(int *)(param_1 + 0x130) = iVar5;
-    *(int *)(param_1 + 300) = iVar5;
-  }
-  if (iVar4 < 3) {
-    return;
-  }
-  uVar1 = *(unsigned int *)(param_1 + 300);
-  trapWord(6,(unsigned __int64)uVar1,0);
-  uVar3 = ((int)uVar1 >> 1) + 0x400;
-  uVar2 = (unsigned short)((int)uVar3 / (int)uVar1);
-  *(unsigned short *)(*(int *)(param_1 + 0x770) + 0x10) = uVar2;
-  trapWord(5,(unsigned __int64)uVar1 &
-             ~((((unsigned __int64)uVar3 & 0x7fffffff) << 1 | (unsigned __int64)(uVar3 >> 0x1f)) - 1),0xffff);
-  **(unsigned short **)(param_1 + 0x770) = uVar2;
-code_r0x82c56790:
-  uVar1 = *(unsigned int *)(param_1 + 0x130);
-  trapWord(6,(unsigned __int64)uVar1,0);
-  uVar3 = ((int)uVar1 >> 1) + 0x400;
-  uVar2 = (unsigned short)((int)uVar3 / (int)uVar1);
-  *(unsigned short *)(*(int *)(param_1 + 0x774) + 0x10) = uVar2;
-  trapWord(5,(unsigned __int64)uVar1 &
-             ~((((unsigned __int64)uVar3 & 0x7fffffff) << 1 | (unsigned __int64)(uVar3 >> 0x1f)) - 1),0xffff);
-  **(unsigned short **)(param_1 + 0x774) = uVar2;
-  return;
-}
+    int version = d->version;
+    short scale;
 
+    d->quant = quant;
+    if (version >= 6) {
+        StepEntry_82C565B0 *entry;
+        int step;
+
+        d->evenQuant = 0;
+        entry = &d->stepTable[d->quantBase + quant * 2 - 1];
+        d->levelOffset = entry->levelOffset;
+        d->levelStep = entry->levelStep;
+        step = entry->dcStep;
+        if (step == 0) {
+            return;
+        }
+        d->lumaDcStep = step;
+        d->chromaDcStep = step;
+        if (d->flags & 1) {
+            d->lumaDcScale[8] = 0;
+            d->lumaDcScale[0] = 0;
+            d->chromaDcScale[8] = 0;
+            d->chromaDcScale[0] = 0;
+            return;
+        }
+        scale = (short)(((step >> 1) + 1024) / step);
+        d->lumaDcScale[8] = scale;
+        d->lumaDcScale[0] = scale;
+        scale = (short)(((d->chromaDcStep >> 1) + 1024) / d->chromaDcStep);
+        d->chromaDcScale[8] = scale;
+        d->chromaDcScale[0] = scale;
+        return;
+    } else {
+        d->chromaDcStep = 8;
+        d->evenQuant = !(quant & 1);
+        d->levelStep = quant * 2;
+        d->levelOffset = quant - d->evenQuant;
+        d->lumaDcStep = 8;
+        if (version < 3 && version != 0) {
+            return;
+        }
+        if (quant <= 4) {
+            d->lumaDcStep = 8;
+            d->chromaDcStep = 8;
+            if (d->smallQuantSteps != 0 && quant <= 2) {
+                d->lumaDcStep = quant * 2;
+                d->chromaDcStep = quant * 2;
+            }
+        } else if (version >= 4) {
+            d->chromaDcStep = (quant >> 1) + 6;
+            d->lumaDcStep = (quant >> 1) + 6;
+        } else if (quant <= 8) {
+            d->lumaDcStep = quant << 1;
+            d->chromaDcStep = (quant + 13) >> 1;
+        } else if (quant <= 24) {
+            d->lumaDcStep = quant + 8;
+            d->chromaDcStep = (quant + 13) >> 1;
+        } else {
+            d->lumaDcStep = (quant - 8) * 2;
+            d->chromaDcStep = quant - 6;
+        }
+        if (version < 3) {
+            return;
+        }
+        scale = (short)(((d->lumaDcStep >> 1) + 1024) / d->lumaDcStep);
+        d->lumaDcScale[8] = scale;
+        d->lumaDcScale[0] = scale;
+    }
+    scale = (short)(((d->chromaDcStep >> 1) + 1024) / d->chromaDcStep);
+    d->chromaDcScale[8] = scale;
+    d->chromaDcScale[0] = scale;
+}

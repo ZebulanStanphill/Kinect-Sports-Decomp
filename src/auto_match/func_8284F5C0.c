@@ -1,47 +1,53 @@
-extern int fn_8284E5C0();
-extern int fn_82A1DDC0();
+typedef struct Node_8284E5C0 {
+    unsigned int unk0;
+    unsigned int unk4;
+    unsigned int countA;
+    unsigned int unkC;
+    unsigned int countB;
+} Node_8284E5C0;
 
+typedef struct Entry_8284F5C0 {
+    unsigned int words[5];
+} Entry_8284F5C0;
 
-void fn_8284F5C0(int param_1,unsigned int param_2,int param_3,unsigned __int64 param_4,__int64 param_5)
+typedef struct Instance_8284F5C0 {
+    unsigned int unk00;
+    unsigned int value;      /* 0x04 */
+    Entry_8284F5C0 *entries; /* 0x08 */
+    char pad0C[0x1c];
+    struct Instance_8284F5C0 **children; /* 0x28 */
+    int childCount;                      /* 0x2C */
+    Node_8284E5C0 **childNodes;          /* 0x30 */
+    char pad34[0xc];
+} Instance_8284F5C0;
 
+extern unsigned int fn_8284E5C0(Node_8284E5C0 *node, Node_8284E5C0 **children, int count);
+extern void fn_82A1DDC0(void *dst, const void *src, unsigned int n);
+
+void fn_8284F5C0(Node_8284E5C0 *node, unsigned int value, unsigned int *childValues, Instance_8284F5C0 *src,
+                 Instance_8284F5C0 *dst)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  int iVar8;
-  
-  iVar1 = (int)param_4;
-  lVar5 = param_5;
-  uVar3 = fn_8284E5C0(param_1,*(unsigned int *)(iVar1 + 0x30),*(unsigned int *)(iVar1 + 0x2c));
-  fn_82A1DDC0(lVar5,param_4,uVar3);
-  iVar2 = (int)param_5;
-  *(unsigned int *)(iVar2 + 4) = param_2;
-  iVar6 = 0;
-  *(int *)(iVar2 + 8) = (int)(param_5 + 0x40);
-  lVar5 = ((unsigned __int64)*(unsigned int *)(param_1 + 8) * 0xc + (unsigned __int64)*(unsigned int *)(param_1 + 0x10)) * 0x14 +
-          param_5 + 0x40;
-  *(int *)(iVar2 + 0x28) = (int)lVar5;
-  uVar7 = ((unsigned __int64)*(unsigned int *)(iVar1 + 0x2c) & 0x3fffffff) * 4 + lVar5 + 0xf & 0xfffffff0;
-  if (0 < (int)*(unsigned int *)(iVar1 + 0x2c)) {
-    iVar8 = 0;
-    do {
-      if (*(int *)(iVar8 + *(int *)(iVar1 + 0x28)) != 0) {
-        *(int *)(iVar8 + *(int *)(iVar2 + 0x28)) = (int)uVar7;
-        uVar4 = (unsigned __int64)*(unsigned int *)(*(int *)(iVar1 + 0x30) + iVar8);
-        lVar5 = fn_8284E5C0(uVar4,0,0);
-        uVar7 = lVar5 + uVar7;
-        fn_8284F5C0(uVar4,*(unsigned int *)(iVar8 + param_3),0,
-                      *(unsigned int *)(iVar8 + *(int *)(iVar1 + 0x28)),
-                      *(unsigned int *)(iVar8 + *(int *)(iVar2 + 0x28)));
-      }
-      iVar6 = iVar6 + 1;
-      iVar8 = iVar8 + 4;
-    } while (iVar6 < *(int *)(iVar1 + 0x2c));
-  }
-  return;
-}
+    unsigned int next;
+    Node_8284E5C0 *childNode;
+    int i;
+    Instance_8284F5C0 ***dstChildren;
 
+    fn_82A1DDC0(dst, src, fn_8284E5C0(node, src->childNodes, src->childCount));
+    dst->value = value;
+    dst->entries = (Entry_8284F5C0 *)(dst + 1);
+    dst->children = (Instance_8284F5C0 **)(dst->entries + (node->countA * 12 + node->countB));
+    next = ((unsigned int)(dst->children + src->childCount) + 0xf) & ~0xf;
+    i = 0;
+    if (src->childCount > 0) {
+        do {
+            if (src->children[i] != 0) {
+                dstChildren = &dst->children;
+                (*dstChildren)[i] = (Instance_8284F5C0 *)next;
+                childNode = src->childNodes[i];
+                next += fn_8284E5C0(childNode, 0, 0);
+                fn_8284F5C0(childNode, childValues[i], 0, src->children[i], (*dstChildren)[i]);
+            }
+            i++;
+        } while (i < src->childCount);
+    }
+}

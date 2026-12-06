@@ -1,55 +1,69 @@
-extern unsigned int *auStack_40;
-extern int fn_82CE1A58();
-extern int fn_82CE1B40();
+typedef struct Task_828ED508 Task_828ED508;
 
+typedef struct TaskVtbl_828ED508 {
+    void *slots[21];
+    void (*OnSized)(Task_828ED508 *self, unsigned int size); /* 0x54 */
+    void (*OnFailed)(Task_828ED508 *self);                   /* 0x58 */
+} TaskVtbl_828ED508;
 
-void fn_828ED508(int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
+struct Task_828ED508 {
+    TaskVtbl_828ED508 *vt; /* 0x000 */
+    int unk004;
+    int started;                /* 0x008 */
+    unsigned char pending;      /* 0x00C */
+    unsigned int event;         /* 0x010 */
+    unsigned int overlapped[7]; /* 0x014 */
+    char buffer1[0x300];        /* 0x030 */
+    unsigned int size1;         /* 0x330 */
+    char buffer2[0x100];        /* 0x334 */
+    unsigned int size2;         /* 0x434 */
+    unsigned char done;         /* 0x438 */
+};
 
+extern unsigned int fn_82CE1A58(unsigned int a, unsigned int b, int c, unsigned short size1,
+                                unsigned short size2, void *buffer1, void *buffer2, unsigned int *result,
+                                unsigned int event, void *overlapped);
+extern unsigned int fn_82CE1B40(unsigned int a, unsigned int b, int c, unsigned int count,
+                                unsigned short size1, unsigned short size2, void *buffer1, void *buffer2,
+                                unsigned int *result, unsigned int event, void *overlapped);
+
+void fn_828ED508(Task_828ED508 *self, unsigned int a, unsigned int b, int c, unsigned int count)
 {
-  int iVar1;
-  int *piVar2;
-  __int64 lVar3;
-  unsigned int auStack_40 [8];
-  
-  if (4 < (param_5 & 0xffffffff)) {
-    param_5 = 4;
-  }
-  if (param_1[2] == 0) {
-    auStack_40[0] = 0;
-    if ((param_5 & 0xffffffff) == 0) {
-      fn_82CE1A58();
-    }
-    else {
-      fn_82CE1B40(param_2,param_3,param_4,param_5,0,0,0,0);
-    }
-    (**(int (***)())(*param_1 + 0x54))(param_1,auStack_40[0]);
-    if (param_1[4] != 0) {
-      piVar2 = param_1 + 4;
-      lVar3 = 7;
-      do {
-        piVar2 = piVar2 + 1;
-        *piVar2 = 0;
-        lVar3 = lVar3 + -1;
-      } while (lVar3 != 0);
-      if ((param_5 & 0xffffffff) == 0) {
-        iVar1 = fn_82CE1A58(param_2,param_3,param_4,param_1[0xcc] & 0xffff,
-                                  param_1[0x10d] & 0xffff,param_1 + 0xc,param_1 + 0xcd,auStack_40);
-      }
-      else {
-        iVar1 = fn_82CE1B40(param_2,param_3,param_4,param_5,param_1[0xcc] & 0xffff,
-                                param_1[0x10d] & 0xffff,param_1 + 0xc,param_1 + 0xcd);
-      }
-      if (iVar1 == 0x3e5) {
-        *(unsigned char *)(param_1 + 0x10e) = 0;
-        param_1[2] = 1;
-        *(unsigned char *)(param_1 + 3) = 1;
-      }
-      else {
-        (**(int (***)())(*param_1 + 0x58))(param_1);
-      }
-    }
-  }
-  return;
-}
+    unsigned int result;
+    unsigned int status;
+    int i;
 
+    if (count > 4) {
+        count = 4;
+    }
+    if (self->started != 0) {
+        return;
+    }
+    result = 0;
+    if (count == 0) {
+        fn_82CE1A58(a, b, c, 0, 0, 0, 0, &result, 0, 0);
+    } else {
+        fn_82CE1B40(a, b, c, count, 0, 0, 0, 0, &result, 0, 0);
+    }
+    self->vt->OnSized(self, result);
+    if (self->event == 0) {
+        return;
+    }
+    for (i = 0; i < 7; i++) {
+        self->overlapped[i] = 0;
+    }
+    if (count == 0) {
+        status = fn_82CE1A58(a, b, c, (unsigned short)self->size1, (unsigned short)self->size2, self->buffer1,
+                             self->buffer2, &result, self->event, self->overlapped);
+    } else {
+        status = fn_82CE1B40(a, b, c, count, (unsigned short)self->size1, (unsigned short)self->size2,
+                             self->buffer1, self->buffer2, &result, self->event, self->overlapped);
+    }
+    if (status == 0x3e5) {
+        self->done = 0;
+        self->started = 1;
+        self->pending = 1;
+    } else {
+        self->vt->OnFailed(self);
+    }
+}
