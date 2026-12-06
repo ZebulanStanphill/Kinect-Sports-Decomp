@@ -16,11 +16,11 @@ A decompilation of **Kinect Sports** for Xbox 360.
 | --- | ---: |
 | Function ranges indexed by Jeff | 57,731 |
 | Functions with Ghidra C | 57,614 |
-| Functions with matching code | 45,212 |
-| Matched code | 6,226,652 / 15,706,236 (39.64446%) |
-| Fully linked code | 6,216,872 / 15,706,236 (39.58219%) |
-| Units with source | 54,259 |
-| Fuzzy match | 57.67939% |
+| Functions with matching code | 45,256 |
+| Matched code | 6,241,088 / 15,706,236 (39.73637%) |
+| Fully linked code | 6,231,308 / 15,706,236 (39.67410%) |
+| Units with source | 54,262 |
+| Fuzzy match | 57.72990% |
 
 *Matched code* counts the code of functions that compile to exactly the original instructions. *Fully linked code* counts only units in which every function matches, since only those are linked into the rebuilt game. *Fuzzy match* is objdiff's average similarity over all code, including unmatched functions.
 
