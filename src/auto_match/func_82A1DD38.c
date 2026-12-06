@@ -1,23 +1,23 @@
-extern int fn_82A1DBD8();
-extern int fn_82A1DC88();
-extern int fn_82F68CC0();
+extern void *memcpy(void *, const void *, unsigned int);
+extern unsigned int MmQueryAddressProtect(void *address);
+extern void fn_82A1DBD8(void *destination, const void *source, unsigned int size);
+extern void fn_82A1DC88(void *destination, const void *source, unsigned int size);
 
-
-void XMemCpy(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+void XMemCpy(void *destination, const void *source, unsigned int size)
 {
-  unsigned int uVar1;
-  
-  if ((param_3 & 0xffffffff) < 0x100) {
-    fn_82F68CC0();
-  }
-  else if ((((param_1 & 0xffffffff) < 0xa0000000) || (0xfffffffe < (param_1 & 0xffffffff))) ||
-          (uVar1 = MmQueryAddressProtect(param_1), (uVar1 >> 10 & 1) == 0)) {
-    fn_82A1DC88(param_1,param_2,param_3);
-  }
-  else {
-    fn_82A1DBD8(param_1,param_2,param_3);
-  }
-  return;
-}
+    int writeCombined;
 
+    if (size < 0x100) {
+        memcpy(destination, source, size);
+        return;
+    }
+    writeCombined = 0;
+    if ((unsigned int)destination >= 0xa0000000 && (unsigned int)destination < 0xffffffff) {
+        writeCombined = (MmQueryAddressProtect(destination) & 0x400) != 0;
+    }
+    if (writeCombined) {
+        fn_82A1DBD8(destination, source, size);
+    } else {
+        fn_82A1DC88(destination, source, size);
+    }
+}

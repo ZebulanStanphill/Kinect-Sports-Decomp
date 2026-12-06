@@ -1,69 +1,63 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Node_82642938 {
+    char pad0[0x8];
+    unsigned char kind; /* 0x08: low 3 bits */
+    char pad9[0xb];
+    unsigned int flags;    /* 0x14: bit 18, bit 17, count in bits 5-9 */
+    int countA;            /* 0x18 */
+    int countB;            /* 0x1c */
+    int f20;               /* 0x20 */
+    unsigned int slots[1]; /* 0x24 */
+} Node_82642938;
 
-
-char fn_82642938(int param_1,int param_2)
-
+/* Checks whether source's entries (sorted by their low byte) fit node's slots after slot countA + countB:
+   0 = no, 1 = yes with changes, 2 = yes unchanged or not applicable. */
+unsigned char fn_82642938(Node_82642938 *node, Node_82642938 *source)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  bool bVar5;
-  bool bVar6;
-  unsigned int uVar7;
-  unsigned int *puVar8;
-  unsigned int *puVar9;
-  unsigned int uVar10;
-  
-  if ((((*(unsigned char *)(param_1 + 8) & 7) == 7) || ((*(unsigned int *)(param_1 + 0x14) & 0x40000) != 0)) ||
-     ((param_2 != 0 && ((*(unsigned int *)(param_2 + 0x14) & 0x20000) != 0)))) {
-    return '\x02';
-  }
-  uVar3 = *(unsigned int *)(param_1 + 0x14) >> 5 & 0x1f;
-  uVar10 = 0;
-  puVar8 = (unsigned int *)(param_2 + 0x20);
-  uVar4 = *(unsigned int *)(param_2 + 0x14) >> 5 & 0x1f;
-  bVar5 = false;
-  uVar7 = 0;
-  puVar9 = (unsigned int *)((*(int *)(param_1 + 0x1c) + *(int *)(param_1 + 0x18) + 9) * 4 + param_1);
-  bVar6 = false;
-  if (uVar4 != 0) {
-    do {
-      bVar5 = bVar6;
-      uVar1 = *puVar8;
-      if (uVar3 <= uVar10) {
-        return '\0';
-      }
-      do {
-        if ((uVar1 & 0xff) <= (unsigned int)(unsigned char)*puVar9) break;
-        uVar10 = uVar10 + 1;
-        puVar9 = puVar9 + 1;
-      } while (uVar10 < uVar3);
-      if (uVar3 <= uVar10) {
-        return '\0';
-      }
-      uVar2 = *puVar9;
-      if ((uVar1 & 0xff) < (uVar2 & 0xff)) {
-        return '\0';
-      }
-      if ((uVar1 >> 0xc & ~(uVar2 >> 0xc) & 0xf) != 0) {
-        return '\0';
-      }
-      if (((uVar2 ^ uVar1) & 0xf00) != 0) {
-        bVar5 = true;
-      }
-      uVar7 = uVar7 + 1;
-      puVar9 = puVar9 + 1;
-      puVar8 = puVar8 + 1;
-      uVar10 = uVar10 + 1;
-      bVar6 = bVar5;
-    } while (uVar7 < uVar4);
-  }
-  if (uVar10 < uVar3) {
-    bVar5 = true;
-  }
-  return !bVar5 + '\x01';
-}
+    unsigned int nodeCount;
+    unsigned int sourceCount;
+    unsigned int i;
+    unsigned int j;
+    unsigned int *scan;
+    unsigned int *in;
+    unsigned int entry;
+    unsigned int key;
+    unsigned int slot;
+    int changed;
+    int kind;
 
+    kind = node->kind & 7;
+    if (kind == 7 || (node->flags & 0x40000) != 0 || (source != 0 && (source->flags & 0x20000) != 0))
+        return 2;
+    nodeCount = (node->flags >> 5) & 0x1f;
+    i = 0;
+    in = (unsigned int *)&source->f20;
+    sourceCount = (source->flags >> 5) & 0x1f;
+    changed = 0;
+    j = 0;
+    scan = &node->slots[node->countB + node->countA];
+    for (; j < sourceCount; j++) {
+        entry = *in;
+        key = entry & 0xff;
+        if (i >= nodeCount)
+            return 0;
+        while (i < nodeCount && (*scan & 0xff) < key) {
+            i++;
+            scan++;
+        }
+        if (i >= nodeCount)
+            return 0;
+        slot = *scan;
+        if ((slot & 0xff) > key)
+            return 0;
+        if (((entry >> 12) & ~(slot >> 12) & 0xf) != 0)
+            return 0;
+        if (((slot ^ entry) & 0xf00) != 0)
+            changed = 1;
+        scan++;
+        in++;
+        i++;
+    }
+    if (i < nodeCount)
+        changed = 1;
+    return !changed + 1;
+}

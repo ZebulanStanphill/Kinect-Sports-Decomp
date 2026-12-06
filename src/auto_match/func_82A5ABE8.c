@@ -1,22 +1,32 @@
-extern int fn_82A5A8E0();
-extern int fn_82A5A9E0();
+typedef struct Node_82A5ABE8 {
+    unsigned int id;
+    struct Node_82A5ABE8 *next;
+} Node_82A5ABE8;
 
+typedef struct Owner_82A5ABE8 {
+    char pad0[0x84];
+    char table[0xcc];     /* 0x84 */
+    Node_82A5ABE8 *nodes; /* 0x150 */
+} Owner_82A5ABE8;
 
-unsigned __int64 fn_82A5ABE8(int param_1,int param_2,unsigned __int64 param_3)
+extern int fn_82A5A8E0(void *table, int value);
+extern int fn_82A5A9E0(void *table, Node_82A5ABE8 *node);
 
+unsigned int fn_82A5ABE8(Owner_82A5ABE8 *self, unsigned int id, int value)
 {
-  int *piVar1;
-  __int64 lVar2;
-  
-  if (param_2 == 0) {
-    lVar2 = fn_82A5A8E0(param_1 + 0x84,param_3);
-  }
-  else {
-    for (piVar1 = *(int **)(param_1 + 0x150); (piVar1 != (int *)0x0 && (*piVar1 != param_2));
-        piVar1 = (int *)piVar1[1]) {
-    }
-    lVar2 = fn_82A5A9E0(param_1 + 0x84,piVar1);
-  }
-  return -(unsigned __int64)(lVar2 == 0) & 0xffffffff8007000e;
-}
+    unsigned int key = id;
+    Node_82A5ABE8 *node;
+    int result;
 
+    if (id == 0) {
+        result = fn_82A5A8E0(self->table, value);
+        return result == 0 ? 0x8007000e : 0;
+    }
+    for (node = self->nodes; node != 0; node = node->next) {
+        if (node->id == key) {
+            break;
+        }
+    }
+    result = fn_82A5A9E0(self->table, node);
+    return result == 0 ? 0x8007000e : 0;
+}

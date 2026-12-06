@@ -1,39 +1,53 @@
-extern int fn_82FA5060();
-extern int fn_82FA5190();
-extern int fn_83016050();
-extern int fn_830162F8();
+typedef struct Lock_830161E8 {
+    char bytes[0x1c];
+} Lock_830161E8;
+
+typedef struct Table_830161E8 {
+    Lock_830161E8 lock;  /* 0x000 */
+    void *buckets[0xc1]; /* 0x01c */
+    int count;           /* 0x320 */
+} Table_830161E8;
+
+extern Table_830161E8 *fn_83016050(void);
+extern void *fn_82FA5060(unsigned int heap, unsigned int size);
+extern void fn_82FA5190(unsigned int heap, void *memory);
+extern unsigned int fn_830162F8(void *owner, int key, Table_830161E8 *table);
+extern void RtlInitializeCriticalSection(Lock_830161E8 *lock);
 extern unsigned int lbl_831BC768;
 
-
-int fn_830161E8(__int64 param_1,unsigned __int64 param_2)
-
+static __forceinline void Construct_830161E8(Table_830161E8 *table)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  __int64 lVar4;
-  
-  iVar1 = fn_83016050();
-  if (iVar1 == 0) {
-    iVar1 = fn_82FA5060(lbl_831BC768,0x324);
-    if (iVar1 != 0) {
-      RtlInitializeCriticalSection();
-      *(unsigned int *)(iVar1 + 800) = 0;
-      *(unsigned int *)(iVar1 + 800) = 0;
-      puVar3 = (unsigned int *)(iVar1 + 0x18);
-      lVar4 = 0xc1;
-      do {
-        puVar3 = puVar3 + 1;
-        *puVar3 = 0;
-        lVar4 = lVar4 + -1;
-      } while (lVar4 != 0);
-      iVar2 = fn_830162F8(param_1 + 0x1c,param_2,iVar1);
-      if (iVar2 == 0) {
-        fn_82FA5190(lbl_831BC768,iVar1);
-        iVar1 = 0;
-      }
+    int i;
+
+    RtlInitializeCriticalSection(&table->lock);
+    table->count = 0;
+    {
+        int *count = &table->count;
+        *count = 0;
     }
-  }
-  return iVar1;
+    for (i = 0; i < 0xc1; i++) {
+        table->buckets[i] = 0;
+    }
 }
 
+Table_830161E8 *fn_830161E8(char *owner, int key)
+{
+    Table_830161E8 *table;
+    Table_830161E8 *result;
+
+    result = fn_83016050();
+    if (result == 0) {
+        table = (Table_830161E8 *)fn_82FA5060(lbl_831BC768, sizeof(Table_830161E8));
+        result = table;
+        if (table != 0) {
+            Construct_830161E8(table);
+            if (fn_830162F8(owner + 0x1c, key, table) == 0) {
+                fn_82FA5190(lbl_831BC768, table);
+                result = 0;
+            } else {
+                result = table;
+            }
+        }
+    }
+    return result;
+}

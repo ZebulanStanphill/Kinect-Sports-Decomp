@@ -1,15 +1,15 @@
-void fn_826F67B0(unsigned char *param_1,int param_2)
-
+void fn_826F67B0(unsigned char *out, unsigned char *self)
 {
-  unsigned char bVar1;
-  int iVar2;
-  
-  iVar2 = 1;
-  if ((*(unsigned char *)(param_2 + 4) & 0x80) != 0) {
-    iVar2 = 5;
-  }
-  bVar1 = *(unsigned char *)(param_2 + 4 + iVar2);
-  *param_1 = (((bVar1 & 0xfe) << 1 | bVar1 & 3) & 5) << 5 | *(unsigned char *)(param_2 + 4) & 0x5f;
-  return;
-}
+    unsigned char *data;
+    unsigned char header;
+    unsigned char value;
+    int offset = 1;
 
+    data = self + 4;
+    header = data[0];
+    if ((header & 0x80) != 0) {
+        offset = 5;
+    }
+    value = data[offset];
+    *out = (((value & 0xfe) << 1 | value & 3) & 5) << 5 | header & 0x5f;
+}

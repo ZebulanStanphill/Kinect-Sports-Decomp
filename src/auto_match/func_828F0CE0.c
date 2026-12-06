@@ -1,42 +1,48 @@
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_8291AF98();
-extern int fn_8291BDB8();
-extern int fn_8291C2D8();
+typedef struct Shader_828F0CE0 Shader_828F0CE0;
 
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern void fn_8265C990(void *p, unsigned int flags);
+extern void fn_8291AF98(Shader_828F0CE0 *self);
+extern Shader_828F0CE0 *fn_8291BDB8(void *mem);
+extern int fn_8291C2D8(Shader_828F0CE0 *self, const unsigned int *code, int flags);
 
-__int64 fn_828F0CE0(unsigned int *param_1,unsigned int *param_2)
-
+int fn_828F0CE0(const unsigned int *code, Shader_828F0CE0 **out)
 {
-  unsigned int uVar1;
-  int iVar3;
-  __int64 lVar2;
-  unsigned __int64 uVar4;
-  
-  uVar4 = 0;
-  if (param_2 != (unsigned int *)0x0) {
-    *param_2 = 0;
-  }
-  if ((param_1 == (unsigned int *)0x0) || (param_2 == (unsigned int *)0x0)) {
-    return -0x7789f794;
-  }
-  if ((((*param_1 & 0xffffff00) == 0x102a1100) ||
-      (uVar1 = *param_1 & 0xffff0000, uVar1 == 0xfffe0000)) || (uVar1 == 0xffff0000)) {
-    iVar3 = fn_8265C940(0x20,0x24810000);
-    if (iVar3 != 0) {
-      uVar4 = fn_8291BDB8();
-    }
-    if ((uVar4 & 0xffffffff) == 0) {
-      return -0x7ff8fff2;
-    }
-    lVar2 = fn_8291C2D8(uVar4,param_1,0);
-    if (lVar2 < 0) {
-      fn_8291AF98(uVar4);
-      fn_8265C990(uVar4,0x24810000);
-      return lVar2;
-    }
-  }
-  *param_2 = (int)uVar4;
-  return 0;
-}
+    Shader_828F0CE0 *shader = 0;
+    void *mem;
+    unsigned int version;
+    int hr;
 
+    if (out != 0) {
+        *out = 0;
+    }
+    if (code == 0) {
+        return 0x8876086c;
+    }
+    if (out == 0) {
+        return 0x8876086c;
+    }
+    if ((*code & 0xffffff00) == 0x102a1100 || (version = *code & 0xffff0000, version == 0xfffe0000) ||
+        version == 0xffff0000) {
+        mem = fn_8265C940(0x20, 0x24810000);
+        if (mem != 0) {
+            shader = fn_8291BDB8(mem);
+        } else {
+            shader = 0;
+        }
+        if (shader == 0) {
+            return 0x8007000e;
+        }
+        hr = fn_8291C2D8(shader, code, 0);
+        if (hr < 0) {
+            fn_8291AF98(shader);
+            fn_8265C990(shader, 0x24810000);
+            return hr;
+        }
+        *out = shader;
+        return 0;
+    }
+    /* Not a supported shader version: succeed without a shader. */
+    *out = shader;
+    return 0;
+}

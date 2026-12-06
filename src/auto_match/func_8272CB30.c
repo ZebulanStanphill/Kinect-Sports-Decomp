@@ -1,24 +1,45 @@
-extern int fn_827A0C20();
+typedef struct Rect_8272CB30 {
+    float left;
+    float top;
+    float right;
+    float bottom;
+} Rect_8272CB30;
 
+typedef struct Point_8272CB30 {
+    float x;
+    float y;
+} Point_8272CB30;
 
-unsigned __int64 fn_8272CB30(int *param_1,float *param_2,unsigned __int64 param_3)
+typedef struct Obj_8272CB30 Obj_8272CB30;
 
+typedef struct ObjVt_8272CB30 {
+    void *f0;
+    void *f4;
+    unsigned char (*IsActive)(Obj_8272CB30 *self);
+} ObjVt_8272CB30;
+
+struct Obj_8272CB30 {
+    ObjVt_8272CB30 *vt;
+    char pad4[0x88];
+    unsigned int : 20;
+    unsigned int hidden : 1; /* 0x8c */
+    unsigned int : 11;
+    char pad90[0x10];
+    int bounds; /* 0xa0 */
+};
+
+extern Rect_8272CB30 *fn_827A0C20(int bounds);
+
+static __forceinline unsigned char Contains(Rect_8272CB30 *r, Point_8272CB30 *pt)
 {
-  unsigned __int64 uVar1;
-  char cVar3;
-  float *pfVar2;
-  
-  if ((((unsigned int)param_1[0x23] >> 0xb & 1) == 0) &&
-     (((param_3 & 2) == 0 || (cVar3 = (**(int (***)())(*param_1 + 8))(param_1), cVar3 != '\0')))) {
-    pfVar2 = (float *)fn_827A0C20(param_1[0x28]);
-    if ((((pfVar2[2] < *param_2) || (*param_2 < *pfVar2)) || (pfVar2[3] < param_2[1])) ||
-       (uVar1 = 1, param_2[1] < pfVar2[1])) {
-      uVar1 = 0;
-    }
-  }
-  else {
-    uVar1 = 0;
-  }
-  return uVar1;
+    return !(pt->x > r->right || pt->x < r->left || pt->y > r->bottom || pt->y < r->top);
 }
 
+unsigned char fn_8272CB30(Obj_8272CB30 *o, Point_8272CB30 *pt, unsigned int flags)
+{
+    if ((unsigned char)o->hidden)
+        return 0;
+    if ((flags & 2) != 0 && !o->vt->IsActive(o))
+        return 0;
+    return Contains(fn_827A0C20(o->bounds), pt);
+}

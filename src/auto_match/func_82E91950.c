@@ -1,96 +1,111 @@
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82E91718();
-extern int fn_82E91820();
-extern int fn_82F17D48();
-extern int fn_82F17EB8();
+typedef struct Cell_82E91950 {
+    struct Cell_82E91950 *next;
+    void *item;
+} Cell_82E91950;
 
+typedef struct Pool_82E91950 {
+    Cell_82E91950 *head;
+    Cell_82E91950 *tail;
+    Cell_82E91950 *free;
+    Cell_82E91950 *freetail;
+    int count;
+} Pool_82E91950;
 
-void fn_82E91950(unsigned int *param_1,int *param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+typedef struct List_82E91950 {
+    int f0;
+    int f4;
+    int f8;
+    Pool_82E91950 *pool; /* 0x0c */
+} List_82E91950;
 
+typedef struct Range_82E91950 {
+    int lo[2];
+    int hi[2];
+} Range_82E91950;
+
+typedef struct Item_82E91950 {
+    Range_82E91950 r0; /* 0x00 */
+    Range_82E91950 r1; /* 0x10 */
+    char pad20[0x48 - 0x20];
+    Range_82E91950 r2; /* 0x48 */
+    char pad58[0x60 - 0x58];
+    Range_82E91950 r3; /* 0x60 */
+    char pad70[0x78 - 0x70];
+    Range_82E91950 r4; /* 0x78 */
+    char pad88[0x94 - 0x88];
+} Item_82E91950;
+
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern void fn_8265C990(void *p, unsigned int flags);
+extern Pool_82E91950 *fn_82E91718(void *mem, int *err, int count);
+extern void fn_82E91820(List_82E91950 *list);
+extern void fn_82F17D48(Item_82E91950 *item);
+extern void fn_82F17EB8(Item_82E91950 *item, int *err, int a, int b, int c, int d, int e);
+
+static __forceinline void Range_Init(Range_82E91950 *r)
 {
-  int *piVar1;
-  int *piVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  unsigned int *puVar6;
-  
-  *param_1 = 0;
-  param_1[2] = 0;
-  uVar4 = fn_8265C940(0x18,0x248c8000);
-  if ((uVar4 & 0xffffffff) == 0) {
-    iVar5 = 0;
-  }
-  else {
-    iVar5 = fn_82E91718(uVar4,param_2,param_5);
-  }
-  param_1[3] = iVar5;
-  if (iVar5 == 0) {
-    *param_2 = -3;
-  }
-  else if (*param_2 == 0) {
-    iVar5 = 0;
-    if (0 < (int)param_5) {
-      do {
-        puVar6 = (unsigned int *)fn_8265C940(0x94,0x248c8000);
-        if (puVar6 == (unsigned int *)0x0) {
-          *param_2 = -3;
-          fn_82E91820(param_1);
-          return;
-        }
-        puVar6[1] = 0;
-        *puVar6 = 0;
-        puVar6[3] = 0xffffffff;
-        puVar6[2] = 0xffffffff;
-        puVar6[5] = 0;
-        puVar6[4] = 0;
-        puVar6[7] = 0xffffffff;
-        puVar6[6] = 0xffffffff;
-        puVar6[0x13] = 0;
-        puVar6[0x12] = 0;
-        puVar6[0x15] = 0xffffffff;
-        puVar6[0x14] = 0xffffffff;
-        puVar6[0x19] = 0;
-        puVar6[0x18] = 0;
-        puVar6[0x1b] = 0xffffffff;
-        puVar6[0x1a] = 0xffffffff;
-        puVar6[0x1f] = 0;
-        puVar6[0x1e] = 0;
-        puVar6[0x21] = 0xffffffff;
-        puVar6[0x20] = 0xffffffff;
-        fn_82F17EB8(puVar6,param_2,param_3,param_4,param_6,param_7,param_8);
-        if (*param_2 != 0) {
-          fn_82F17D48(puVar6);
-          fn_8265C990(puVar6,0x248c8000);
-          goto LAB_82e91b18;
-        }
-        piVar1 = (int *)param_1[3];
-        if (-1 < piVar1[4]) {
-          piVar2 = (int *)piVar1[2];
-          iVar3 = *piVar2;
-          piVar1[2] = iVar3;
-          if (iVar3 == 0) {
-            piVar1[3] = 0;
-          }
-          piVar2[1] = (int)puVar6;
-          *piVar2 = *piVar1;
-          *piVar1 = (int)piVar2;
-          if (piVar1[1] == 0) {
-            piVar1[1] = (int)piVar2;
-          }
-          piVar1[4] = piVar1[4] + 1;
-        }
-        iVar5 = iVar5 + 1;
-      } while (iVar5 < (int)param_5);
-    }
-    *param_2 = 0;
-  }
-  else {
-LAB_82e91b18:
-    fn_82E91820(param_1);
-  }
-  return;
+    r->lo[1] = 0;
+    r->lo[0] = 0;
+    r->hi[1] = -1;
+    r->hi[0] = -1;
 }
 
+void fn_82E91950(List_82E91950 *list, int *err, int a, int b, int count, int c, int d, int e)
+{
+    void *mem;
+    Pool_82E91950 *pool;
+    int i;
+
+    list->f0 = 0;
+    list->f8 = 0;
+    mem = fn_8265C940(0x18, 0x248c8000);
+    pool = mem != 0 ? fn_82E91718(mem, err, count) : 0;
+    list->pool = pool;
+    if (pool == 0) {
+        *err = -3;
+        return;
+    }
+    if (*err != 0) {
+        goto fail;
+    }
+    for (i = 0; i < count; i++) {
+        Item_82E91950 *item = (Item_82E91950 *)fn_8265C940(0x94, 0x248c8000);
+        Pool_82E91950 *p;
+        if (item == 0) {
+            *err = -3;
+            fn_82E91820(list);
+            return;
+        }
+        Range_Init(&item->r0);
+        Range_Init(&item->r1);
+        Range_Init(&item->r2);
+        Range_Init(&item->r3);
+        Range_Init(&item->r4);
+        fn_82F17EB8(item, err, a, b, c, d, e);
+        if (*err != 0) {
+            fn_82F17D48(item);
+            fn_8265C990(item, 0x248c8000);
+            goto fail;
+        }
+        p = list->pool;
+        if (p->count >= 0) {
+            Cell_82E91950 *cell = p->free;
+            Cell_82E91950 *next = cell->next;
+            p->free = next;
+            if (next == 0) {
+                p->freetail = 0;
+            }
+            cell->item = item;
+            cell->next = p->head;
+            p->head = cell;
+            if (p->tail == 0) {
+                p->tail = cell;
+            }
+            p->count = p->count + 1;
+        }
+    }
+    *err = 0;
+    return;
+fail:
+    fn_82E91820(list);
+}

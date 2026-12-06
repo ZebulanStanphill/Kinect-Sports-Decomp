@@ -1,70 +1,77 @@
-extern int fn_82E4FE40();
-extern int fn_82E50BE8();
-extern int fn_82F377E8();
-extern int fn_82F48E20();
+typedef struct Unknown_82F38188 Unknown_82F38188;
 
+typedef struct UnknownVtbl_82F38188 {
+    int (*QueryInterface)(Unknown_82F38188 *self, const void *iid, void **out);
+    unsigned int (*AddRef)(Unknown_82F38188 *self);
+    unsigned int (*Release)(Unknown_82F38188 *self);
+} UnknownVtbl_82F38188;
 
-unsigned __int64 fn_82F38188(int param_1,unsigned __int64 param_2)
+struct Unknown_82F38188 {
+    UnknownVtbl_82F38188 *vt;
+};
 
+typedef struct Source_82F38188 {
+    char pad0[8];
+    char list[0x70 - 8]; /* 0x08 */
+    unsigned int count;  /* 0x70 */
+} Source_82F38188;
+
+extern char lbl_82154C28[];
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern void fn_82E4FE40(void *p);
+extern void fn_82F377E8(void *list, unsigned int index, unsigned int **item);
+extern Unknown_82F38188 *fn_82F48E20(void *mem, unsigned int *first, unsigned int *last);
+
+int fn_82F38188(Source_82F38188 *src, void **out)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  int iVar4;
-  int *piVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  int iVar9;
-  unsigned int *apuStack_40 [16];
-  
-  if ((param_2 & 0xffffffff) == 0) {
-    uVar2 = 0xffffffff80070057;
-  }
-  else {
-    uVar1 = *(unsigned int *)(param_1 + 0x70);
-    lVar3 = ((unsigned __int64)uVar1 & 0x3fffffff) << 2;
-    if (0x3fffffff < uVar1) {
-      lVar3 = -1;
-    }
-    iVar4 = fn_82E50BE8(lVar3,0,0,0,0);
-    if ((iVar4 == 0) || (uVar1 == 0)) {
-      iVar9 = 0;
-      iVar7 = 0;
-    }
-    else {
-      uVar8 = 0;
-      puVar6 = (unsigned int *)(iVar4 + -4);
-      do {
-        fn_82F377E8(param_1 + 8,uVar8,apuStack_40);
-        uVar8 = uVar8 + 1;
-        puVar6 = puVar6 + 1;
-        *puVar6 = *apuStack_40[0];
-      } while ((uVar8 & 0xffffffff) < (unsigned __int64)uVar1);
-      iVar7 = uVar1 * 4 + iVar4;
-      iVar9 = iVar4;
-    }
-    uVar8 = fn_82E50BE8(0x14,0,0,0,0);
-    if ((uVar8 & 0xffffffff) == 0) {
-      piVar5 = (int *)0x0;
-    }
-    else {
-      piVar5 = (int *)fn_82F48E20(uVar8,iVar9,iVar7);
-    }
-    if (piVar5 == (int *)0x0) {
-      if (iVar4 != 0) {
-        fn_82E4FE40(iVar4);
-      }
-      uVar2 = 0xffffffff8007000e;
-    }
-    else {
-      uVar2 = (**(int (***)())*piVar5)(piVar5,0xffffffff82154c28,param_2);
-      (**(int (***)())(*piVar5 + 8))(piVar5);
-      if (iVar4 != 0) {
-        fn_82E4FE40(iVar4);
-      }
-    }
-  }
-  return uVar2;
-}
+    unsigned int count;
+    unsigned int size;
+    unsigned int i;
+    unsigned int *buf;
+    unsigned int *first;
+    unsigned int *last;
+    unsigned int *item;
+    void *mem;
+    Unknown_82F38188 *obj;
+    int hr;
 
+    if (out == 0) {
+        return 0x80070057;
+    }
+    count = src->count;
+    if (count <= 0x3fffffff) {
+        size = count << 2;
+    } else {
+        size = (unsigned int)-1;
+    }
+    buf = (unsigned int *)fn_82E50BE8(size, 0, 0, 0, 0);
+    if (buf == 0 || count == 0) {
+        first = 0;
+        last = 0;
+    } else {
+        for (i = 0; i < count; i++) {
+            fn_82F377E8(src->list, i, &item);
+            buf[i] = *item;
+        }
+        first = buf;
+        last = buf + count;
+    }
+    mem = fn_82E50BE8(0x14, 0, 0, 0, 0);
+    if (mem != 0) {
+        obj = fn_82F48E20(mem, first, last);
+    } else {
+        obj = 0;
+    }
+    if (obj == 0) {
+        if (buf != 0) {
+            fn_82E4FE40(buf);
+        }
+        return 0x8007000e;
+    }
+    hr = obj->vt->QueryInterface(obj, lbl_82154C28, out);
+    obj->vt->Release(obj);
+    if (buf != 0) {
+        fn_82E4FE40(buf);
+    }
+    return hr;
+}

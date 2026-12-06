@@ -1,124 +1,79 @@
-typedef unsigned char bool;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_28;
-extern int fn_822315A0();
-extern int fn_824D2AE8();
-extern int fn_82F51468();
-extern int fn_82F53418();
-extern unsigned int iStack_2c;
-extern unsigned int uStack_30;
-extern unsigned __int64 storeWordConditionalIndexed();
+extern long _InterlockedDecrement(long *);
+struct RefObj_824E1C78;
 
+typedef struct RefObjVt_824E1C78 {
+    void *s0;
+    void (*destroy)(struct RefObj_824E1C78 *);
+} RefObjVt_824E1C78;
 
-void fn_824E1C78(int param_1)
+typedef struct RefObj_824E1C78 {
+    RefObjVt_824E1C78 *vt;
+    int x4;
+    long refs;
+} RefObj_824E1C78;
 
+typedef struct Ref_824E1C78 {
+    int x0;
+    RefObj_824E1C78 *p;
+} Ref_824E1C78;
+
+typedef struct SP_824E1C78 {
+    void *first;
+    void *second;
+} SP_824E1C78;
+
+typedef struct Slots_824E1C78 {
+    void *res[12];     /* 0x00 */
+    char names[12][4]; /* 0x30 */
+} Slots_824E1C78;
+
+typedef struct Obj_824E1C78 {
+    char pad[0x20];
+    int x20; /* 0x20 */
+    char pad24[0xd8];
+    Slots_824E1C78 *slots; /* 0xfc */
+} Obj_824E1C78;
+
+extern void *fn_82F51468(Ref_824E1C78 *, int);
+extern void fn_824D2AE8(SP_824E1C78 *, void *);
+extern void *fn_82F53418(void *dev, const char *name, int flag);
+extern void fn_822315A0(void *);
+
+static __forceinline void release(RefObj_824E1C78 *p)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  __int64 lVar4;
-  __int64 lVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  char in_RESERVE;
-  unsigned char in_cr0;
-  unsigned int uStack_30;
-  int iStack_2c;
-  unsigned char auStack_28 [4];
-  int *piStack_24;
-  
-  uVar2 = fn_82F51468(auStack_28,*(unsigned int *)(param_1 + 0x20));
-  fn_824D2AE8(&uStack_30,uVar2);
-  if (ZEXT48(piStack_24) != 0) {
-    lVar5 = ZEXT48(piStack_24) + 8;
-    do {
-      puVar6 = (unsigned int *)lVar5;
-      lVar4 = (unsigned __int64)*puVar6 - 1;
-      if (in_RESERVE != '\0') {
-        uVar1 = storeWordConditionalIndexed(lVar4,0,lVar5);
-        *puVar6 = uVar1;
-        in_cr0 = 2;
-      }
-    } while (!(bool)(in_cr0 >> 1 & 1));
-    if ((int)lVar4 == 0) {
-      (**(int (***)())(*piStack_24 + 4))();
-    }
-  }
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x30,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  **(int **)(param_1 + 0xfc) = iVar7;
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x3c,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  *(int *)(*(int *)(param_1 + 0xfc) + 0xc) = iVar7;
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x40,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  *(int *)(*(int *)(param_1 + 0xfc) + 0x10) = iVar7;
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x44,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  *(int *)(*(int *)(param_1 + 0xfc) + 0x14) = iVar7;
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x48,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  *(int *)(*(int *)(param_1 + 0xfc) + 0x18) = iVar7;
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x4c,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  *(int *)(*(int *)(param_1 + 0xfc) + 0x1c) = iVar7;
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x34,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  *(int *)(*(int *)(param_1 + 0xfc) + 4) = iVar7;
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x38,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  *(int *)(*(int *)(param_1 + 0xfc) + 8) = iVar7;
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x50,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  *(int *)(*(int *)(param_1 + 0xfc) + 0x20) = iVar7;
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x54,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  *(int *)(*(int *)(param_1 + 0xfc) + 0x24) = iVar7;
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x58,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  *(int *)(*(int *)(param_1 + 0xfc) + 0x28) = iVar7;
-  iVar3 = fn_82F53418(uStack_30,(unsigned __int64)*(unsigned int *)(param_1 + 0xfc) + 0x5c,1);
-  iVar7 = 0;
-  if (iVar3 != 0) {
-    iVar7 = iVar3;
-  }
-  *(int *)(*(int *)(param_1 + 0xfc) + 0x2c) = iVar7;
-  if (iStack_2c != 0) {
-    fn_822315A0();
-  }
-  return;
+    if (_InterlockedDecrement(&p->refs) == 0)
+        p->vt->destroy(p);
 }
 
+static __forceinline void *orNull(void *p)
+{
+    void *v = 0;
+    if (p != 0)
+        v = p;
+    return v;
+}
+
+void fn_824E1C78(Obj_824E1C78 *o)
+{
+    SP_824E1C78 sp;
+    Ref_824E1C78 r;
+    void *dev;
+    fn_824D2AE8(&sp, fn_82F51468(&r, o->x20));
+    if (r.p != 0)
+        release(r.p);
+    dev = sp.first;
+    o->slots->res[0] = orNull(fn_82F53418(dev, o->slots->names[0], 1));
+    o->slots->res[3] = orNull(fn_82F53418(dev, o->slots->names[3], 1));
+    o->slots->res[4] = orNull(fn_82F53418(dev, o->slots->names[4], 1));
+    o->slots->res[5] = orNull(fn_82F53418(dev, o->slots->names[5], 1));
+    o->slots->res[6] = orNull(fn_82F53418(dev, o->slots->names[6], 1));
+    o->slots->res[7] = orNull(fn_82F53418(dev, o->slots->names[7], 1));
+    o->slots->res[1] = orNull(fn_82F53418(dev, o->slots->names[1], 1));
+    o->slots->res[2] = orNull(fn_82F53418(dev, o->slots->names[2], 1));
+    o->slots->res[8] = orNull(fn_82F53418(dev, o->slots->names[8], 1));
+    o->slots->res[9] = orNull(fn_82F53418(dev, o->slots->names[9], 1));
+    o->slots->res[10] = orNull(fn_82F53418(dev, o->slots->names[10], 1));
+    o->slots->res[11] = orNull(fn_82F53418(dev, o->slots->names[11], 1));
+    if (sp.second != 0)
+        fn_822315A0(sp.second);
+}

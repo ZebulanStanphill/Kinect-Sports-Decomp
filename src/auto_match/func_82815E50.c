@@ -1,100 +1,108 @@
-extern unsigned int *auStack_70;
-extern int fn_828148D8();
-extern int fn_82815268();
-extern int fn_82815BA8();
-extern int fn_82820290();
-extern int (*lbl_8320A5D0)();
+/* The layout seen through one of its two 0x14-byte range records at 0x58 (the layout pointer is
+   advanced by the record offset). */
+typedef struct Range_82815E50 {
+    char pad0[0x58];
+    unsigned int size;  /* 0x58 */
+    unsigned int start; /* 0x5c */
+    unsigned int align; /* 0x60 */
+    char pad64[4];
+    unsigned int used; /* 0x68 */
+} Range_82815E50;
 
+typedef struct Layout_82815E50 {
+    char pad0[0x52];
+    unsigned char hasRanges; /* 0x52 */
+} Layout_82815E50;
 
-unsigned __int64 fn_82815E50(int param_1,int param_2,int param_3)
+typedef struct Stream_82815E50 Stream_82815E50;
+typedef struct Owner_82815E50 Owner_82815E50;
 
+typedef int (*Done_82815E50)(Owner_82815E50 *owner, Stream_82815E50 *stream, int result);
+
+struct Owner_82815E50 {
+    char pad0[0xc];
+    int (*issue)(int handle, unsigned int dst, unsigned int used, unsigned int src, unsigned int size,
+                 Done_82815E50 done, Stream_82815E50 *stream); /* 0x0c */
+};
+
+struct Stream_82815E50 {
+    char pad0[0xc];
+    int error;            /* 0x0c */
+    unsigned int flags;   /* 0x10 */
+    int result;           /* 0x14 */
+    int handle;           /* 0x18 */
+    char *layout;         /* 0x1c */
+    unsigned int context; /* 0x20 */
+    char pad24[0x6c - 0x24];
+    unsigned int pending; /* 0x6c */
+};
+
+extern int fn_82815268(Owner_82815E50 *owner, Stream_82815E50 *stream, int result);
+extern int fn_82815BA8(Owner_82815E50 *owner, Stream_82815E50 *stream, int result);
+extern void fn_828148D8(Stream_82815E50 *stream);
+extern void fn_82820290(unsigned int context, int index, unsigned int *offset);
+extern int (*lbl_8320A5D0)(int handle, unsigned int dst, unsigned int used, unsigned int src,
+                           unsigned int size);
+
+int fn_82815E50(Owner_82815E50 *owner, Stream_82815E50 *stream, int failed)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  int iVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  unsigned int auStack_70;
-  
-  iVar1 = *(int *)(param_2 + 0x20);
-  uVar7 = 0;
-  if (param_3 != 0) {
-    *(unsigned int *)(param_2 + 0xc) = *(unsigned int *)(param_2 + 0xc) | 0x40;
-  }
-  lVar4 = (unsigned __int64)*(unsigned int *)(param_2 + 0x6c) - 1;
-  *(int *)(param_2 + 0x6c) = (int)lVar4;
-  if (lVar4 == 0) {
-    if (*(int *)(param_2 + 0xc) == 0) {
-      *(unsigned int *)(param_2 + 0x10) = *(unsigned int *)(param_2 + 0x10) | 0x40;
-      fn_828148D8(param_2);
-      *(unsigned int *)(param_2 + 0x6c) = 0;
-      if (*(char *)(*(int *)(param_2 + 0x1c) + 0x52) != '\0') {
-        iVar6 = 0;
-        lVar4 = 2;
-        do {
-          iVar5 = iVar6 + *(int *)(param_2 + 0x1c);
-          if (*(unsigned int *)(iVar5 + 0x68) < *(unsigned int *)(iVar5 + 0x58)) {
-            *(int *)(param_2 + 0x6c) = *(int *)(param_2 + 0x6c) + 1;
-          }
-          iVar6 = iVar6 + 0x14;
-          lVar4 = lVar4 + -1;
-        } while (lVar4 != 0);
-      }
-      if ((*(int *)(param_2 + 0x6c) == 0) || ((*(unsigned int *)(param_2 + 0x10) & 0x1000) != 0)) {
-        *(int *)(param_2 + 0x6c) = *(int *)(param_2 + 0x6c) + 1;
-        uVar7 = fn_82815BA8(param_1,param_2,0);
-      }
-      else {
-        lVar4 = 0;
-        uVar8 = 0;
-        do {
-          iVar6 = *(int *)(param_2 + 0x1c) + uVar8;
-          uVar10 = (unsigned __int64)*(unsigned int *)(iVar6 + 0x68);
-          uVar9 = (unsigned __int64)*(unsigned int *)(iVar6 + 0x58);
-          if (uVar10 < uVar9) {
-            uVar3 = (unsigned __int64)*(unsigned int *)(iVar6 + 0x5c);
-            lVar11 = ((uVar3 - uVar10) + (unsigned __int64)*(unsigned int *)(iVar6 + 0x60) + uVar9 + 0x43 &
-                     0xfffffffc) - (unsigned __int64)*(unsigned int *)(iVar6 + 0x60);
-            if (iVar1 != 0) {
-              fn_82820290(iVar1,lVar4 + 1,&auStack_70);
-              lVar11 = (unsigned __int64)auStack_70 + lVar11;
-              uVar3 = auStack_70 + uVar3;
-            }
-            if ((*(unsigned int *)(param_2 + 0x10) & 2) == 0) {
-              if (lbl_8320A5D0 == (int (**)())0x0) goto LAB_82816014;
-              uVar2 = (*lbl_8320A5D0)(*(unsigned int *)(param_2 + 0x18),lVar11,uVar10,uVar3,uVar9);
-            }
-            else {
-              if (*(int (***)())(param_1 + 0xc) != (int (**)())0x0) {
-                (**(int (***)())(param_1 + 0xc))
-                          (*(unsigned int *)(param_2 + 0x18),lVar11,uVar10,uVar3,uVar9,
-                           0xffffffff82815ba8,param_2);
-                goto LAB_82816028;
-              }
-LAB_82816014:
-              uVar2 = 0;
-            }
-            uVar7 = fn_82815BA8(param_1,param_2,uVar2);
-          }
-LAB_82816028:
-          uVar8 = uVar8 + 0x14;
-          lVar4 = lVar4 + 1;
-        } while (uVar8 < 0x28);
-      }
-    }
-    else {
-      uVar7 = fn_82815268(param_1,param_2,*(unsigned int *)(param_2 + 0x14));
-    }
-  }
-  else {
-    uVar7 = (unsigned __int64)*(unsigned int *)(param_2 + 0xc);
-  }
-  return uVar7;
-}
+    unsigned int context = stream->context;
+    int ret = 0;
+    unsigned int i;
+    unsigned int offset;
 
+    if (failed != 0) {
+        int *error = &stream->error;
+        *error |= 0x40;
+    }
+    if (--stream->pending != 0)
+        return stream->error;
+    if (stream->error != 0)
+        return fn_82815268(owner, stream, stream->result);
+    stream->flags |= 0x40;
+    fn_828148D8(stream);
+    stream->pending = 0;
+    if (((Layout_82815E50 *)stream->layout)->hasRanges != 0) {
+        int k;
+        for (k = 0; k < 2; k++) {
+            Range_82815E50 *range = (Range_82815E50 *)(stream->layout + k * 0x14);
+            if (range->used < range->size)
+                stream->pending++;
+        }
+    }
+    if (stream->pending == 0 || (stream->flags & 0x1000) != 0) {
+        stream->pending++;
+        ret = fn_82815BA8(owner, stream, 0);
+    } else {
+        for (i = 0; i < 2; i++) {
+            Range_82815E50 *range = (Range_82815E50 *)(stream->layout + i * 0x14);
+            unsigned int used = range->used;
+            unsigned int size = range->size;
+            if (used < size) {
+                unsigned int dst =
+                    ((range->start - used) + range->align + size + 0x43 & 0xfffffffc) - range->align;
+                unsigned int src = range->start;
+                int result;
+                if (context != 0) {
+                    fn_82820290(context, i + 1, &offset);
+                    dst += offset;
+                    src += offset;
+                }
+                if ((stream->flags & 2) != 0) {
+                    if (owner->issue != 0) {
+                        owner->issue(stream->handle, dst, used, src, size, fn_82815BA8, stream);
+                    } else {
+                        ret = fn_82815BA8(owner, stream, 0);
+                    }
+                } else {
+                    if (lbl_8320A5D0 != 0)
+                        result = lbl_8320A5D0(stream->handle, dst, used, src, size);
+                    else
+                        result = 0;
+                    ret = fn_82815BA8(owner, stream, result);
+                }
+            }
+        }
+    }
+    return ret;
+}
