@@ -1,126 +1,105 @@
-extern int fn_82C2B580();
-extern int fn_82C37940();
-extern int fn_82C37B50();
+typedef struct Decoder_82C37D00 {
+    char pad0[0x6c];
+    int enabled; /* 0x6c */
+    char pad70[0x94];
+    int **f104; /* 0x104 */
+    int **f108; /* 0x108 */
+    int **f10c; /* 0x10c */
+    int **f110; /* 0x110 */
+    char pad114[0x14];
+    int *f128; /* 0x128 */
+} Decoder_82C37D00;
 
+extern char lbl_820EE404[];
 
-unsigned __int64 fn_82C37D00(int param_1,unsigned __int64 param_2)
+extern void *fn_82C2B580(int size);
+extern int fn_82C37940(const void *table, int value);
+extern int fn_82C37B50(Decoder_82C37D00 *self, int value);
 
+#define ABS_DIFF(a, b) ((a) - (b) > 0 ? (a) - (b) : (b) - (a))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+int fn_82C37D00(Decoder_82C37D00 *self, int index)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  unsigned int uVar8;
-  unsigned int *puVar9;
-  __int64 lVar10;
-  unsigned int *puVar11;
-  int iVar12;
-  unsigned __int64 uVar13;
-  unsigned int uVar14;
-  __int64 lVar15;
-  
-  uVar13 = 0;
-  puVar3 = (unsigned int *)0x0;
-  iVar5 = 0;
-  puVar11 = (unsigned int *)0x0;
-  iVar12 = 0;
-  if (*(int *)(param_1 + 0x6c) != 0) {
-    puVar3 = (unsigned int *)fn_82C2B580(0x1004);
-    puVar11 = (unsigned int *)0x0;
-    iVar5 = 0;
-    if (puVar3 != (unsigned int *)0x0) {
-      uVar14 = 0;
-      puVar11 = puVar3 + -1;
-      do {
-        if ((uVar14 & 0x7ffff) == 0x400) {
-          uVar6 = 0;
-        }
-        else {
-          uVar6 = fn_82C37940(0xffffffff820ee404);
-        }
-        uVar4 = fn_82C37B50(param_1,uVar6);
-        uVar14 = uVar14 + 1;
-        puVar11 = puVar11 + 1;
-        *puVar11 = uVar4;
-      } while ((int)uVar14 < 0x401);
-      if (0x13fffff < (int)*puVar3) {
-        *puVar3 = puVar3[1];
-      }
-      iVar5 = fn_82C2B580(0x1004);
-      puVar11 = puVar3;
-      if (iVar5 != 0) {
-        lVar7 = 0;
-        lVar15 = 0x400;
-        puVar9 = puVar3;
-        do {
-          lVar10 = (unsigned __int64)puVar9[1] - (unsigned __int64)*puVar9;
-          if (lVar10 < 1) {
-            lVar10 = (unsigned __int64)*puVar9 - (unsigned __int64)puVar9[1];
-          }
-          if ((int)lVar7 < (int)lVar10) {
-            lVar7 = lVar10;
-          }
-          puVar9 = puVar9 + 1;
-          lVar15 = lVar15 + -1;
-        } while (lVar15 != 0);
-        if ((int)lVar7 < 3) {
-          lVar7 = 2;
-        }
-        uVar4 = 0;
-        uVar14 = 0;
-        if (1 < (lVar7 - 1U & 0xffffffff)) {
-          do {
-            uVar4 = uVar14 + 1;
-            uVar14 = uVar4;
-          } while (1 < (unsigned int)(lVar7 - 1U) >> (uVar4 & 0x3f));
-        }
-        iVar12 = (int)((param_2 & 0x3fffffff) << 2);
-        *(unsigned int *)(iVar12 + *(int *)(param_1 + 0x128)) = 0x1d - uVar4;
-        if (*(int *)(iVar12 + *(int *)(param_1 + 0x128)) < 1) {
-          uVar8 = 0;
-        }
-        else {
-          uVar8 = *(unsigned int *)(iVar12 + *(int *)(param_1 + 0x128));
-        }
-        iVar2 = iVar5 - (int)puVar3;
-        *(unsigned int *)(iVar12 + *(int *)(param_1 + 0x128)) = uVar8;
-        lVar7 = 0x400;
-        puVar9 = puVar3;
-        do {
-          iVar1 = (int)(puVar9[1] - *puVar9 <<
-                       (*(unsigned int *)(iVar12 + *(int *)(param_1 + 0x128)) & 0x3f)) >> 0xd;
-          *(int *)(iVar2 + (int)puVar9) = iVar1;
-          uVar14 = puVar9[1];
-          if ((int)*puVar9 < (int)uVar14) {
-            if ((int)uVar14 <
-                (int)((iVar1 * 0x1fff >> (*(unsigned int *)(iVar12 + *(int *)(param_1 + 0x128)) & 0x3f)) +
-                     *puVar9)) {
-LAB_82c37f04:
-              *(unsigned int *)(iVar2 + (int)puVar9) = 0;
-            }
-          }
-          else if ((int)((*(int *)(iVar2 + (int)puVar9) * 0x1fff >>
-                         (*(unsigned int *)(iVar12 + *(int *)(param_1 + 0x128)) & 0x3f)) + *puVar9) <
-                   (int)uVar14) goto LAB_82c37f04;
-          puVar9 = puVar9 + 1;
-          lVar7 = lVar7 + -1;
-        } while (lVar7 != 0);
-        *(unsigned int *)(iVar5 + 0x1000) = 0;
-        iVar12 = iVar5;
-        goto LAB_82c37f14;
-      }
-    }
-    uVar13 = 0xffffffff8007000e;
-  }
-LAB_82c37f14:
-  iVar2 = (int)((param_2 & 0x3fffffff) << 2);
-  *(unsigned int **)(*(int *)(param_1 + 0x10c) + iVar2) = puVar3;
-  *(unsigned int **)(*(int *)(param_1 + 0x104) + iVar2) = puVar11;
-  *(int *)(*(int *)(param_1 + 0x110) + iVar2) = iVar5;
-  *(int *)(*(int *)(param_1 + 0x108) + iVar2) = iVar12;
-  return uVar13;
-}
+    int hr = 0;
+    int *table = 0;
+    int *tableBase = 0;
+    int *slopes = 0;
+    int *slopesBase = 0;
+    int i;
+    int *p;
 
+    if (self->enabled != 0) {
+        int maxDelta;
+        unsigned int range;
+        int bits;
+        int overflow;
+
+        table = (int *)fn_82C2B580(0x1004);
+        if (table == 0) {
+            hr = 0x8007000e;
+            goto done;
+        }
+        tableBase = table;
+        for (i = 0; i <= 0x400; i++) {
+            int position = i << 13;
+            int value;
+
+            if (position == 0x800000) {
+                value = 0;
+            } else {
+                value = fn_82C37940(lbl_820EE404, position);
+            }
+            table[i] = fn_82C37B50(self, value);
+        }
+        overflow = table[0] >= 0x1400000;
+        if (overflow) {
+            table[0] = table[1];
+        }
+        slopes = (int *)fn_82C2B580(0x1004);
+        if (slopes == 0) {
+            goto out_of_memory;
+        }
+        slopesBase = slopes;
+        maxDelta = 0;
+        p = table;
+        for (i = 0x400; i != 0; i--) {
+            int delta = ABS_DIFF(p[1], p[0]);
+
+            if (delta > maxDelta) {
+                maxDelta = delta;
+            }
+            p++;
+        }
+        if (maxDelta <= 2) {
+            maxDelta = 2;
+        }
+        range = maxDelta - 1;
+        bits = 0;
+        while (range >> bits > 1) {
+            bits++;
+        }
+        self->f128[index] = 29 - bits;
+        self->f128[index] = MAX(self->f128[index], 0);
+        for (i = 0; i < 0x400; i++) {
+            slopes[i] = ((table[i + 1] - table[i]) << self->f128[index]) >> 13;
+            if (table[i + 1] > table[i]) {
+                if (table[i] + ((slopes[i] * 8191) >> self->f128[index]) > table[i + 1]) {
+                    slopes[i] = 0;
+                }
+            } else if (table[i] + ((slopes[i] * 8191) >> self->f128[index]) < table[i + 1]) {
+                slopes[i] = 0;
+            }
+        }
+        slopes[0x400] = 0;
+    }
+    goto done;
+out_of_memory:
+    hr = 0x8007000e;
+done:
+    self->f10c[index] = table;
+    self->f104[index] = tableBase;
+    self->f110[index] = slopes;
+    self->f108[index] = slopesBase;
+    return hr;
+}

@@ -8229,7 +8229,7 @@ auto_match/func_82287F00.c:
 	.pdata      start:0x821E0720 end:0x821E0728
 	.text       start:0x82287F00 end:0x82288040
 
-auto_match/func_82288040.c:
+auto_match/func_82288040.cpp:
 	.pdata      start:0x821E0728 end:0x821E0730
 	.text       start:0x82288040 end:0x82288224
 
@@ -12140,7 +12140,7 @@ auto_match/func_822CFA98.c:
 	.pdata      start:0x821E22B8 end:0x821E22C0
 	.text       start:0x822CFA98 end:0x822CFB50
 
-auto_match/func_822CFB50.c:
+auto_match/func_822CFB50.cpp:
 	.pdata      start:0x821E22C0 end:0x821E22C8
 	.text       start:0x822CFB50 end:0x822CFD2C
 

@@ -1,19 +1,19 @@
-extern int fn_830676A8();
+typedef struct Progress_830679A8 {
+    char pad0[0x10];
+    int total;   /* 0x10 */
+    int dots;    /* 0x14 */
+    int next;    /* 0x18 */
+    int count;   /* 0x1c */
+    int printed; /* 0x20 */
+} Progress_830679A8;
 
+extern void fn_830676A8(Progress_830679A8 *self, const char *format, ...);
 
-void fn_830679A8(int param_1)
-
+void fn_830679A8(Progress_830679A8 *self)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)(param_1 + 0x1c) + 1;
-  *(int *)(param_1 + 0x1c) = iVar1;
-  if (iVar1 == *(int *)(param_1 + 0x18)) {
-    iVar1 = *(int *)(param_1 + 0x20);
-    *(int *)(param_1 + 0x20) = iVar1 + 1;
-    *(int *)(param_1 + 0x18) = ((iVar1 + 2) * *(int *)(param_1 + 0x14)) / *(int *)(param_1 + 0x10);
-    fn_830676A8(param_1,0xffffffff8217e8c0);
-  }
-  return;
+    if (++self->count == self->next) {
+        self->printed++;
+        self->next = (self->printed + 1) * self->dots / self->total;
+        fn_830676A8(self, ".");
+    }
 }
-

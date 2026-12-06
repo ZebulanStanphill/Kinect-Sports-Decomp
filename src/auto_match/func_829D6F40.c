@@ -1,107 +1,155 @@
-extern int fn_829D4038();
-extern int fn_829D4800();
-extern int fn_829D55E0();
-extern int fn_829DFCD8();
-extern int fn_82A1DDC0();
-extern int fn_82A1F2F8();
-extern unsigned int iStack_7c;
-extern unsigned int lbl_832179FC;
-extern unsigned int uStack_80;
+typedef struct Entry_829D6F40 {
+    int state; /* 0x00 */
+    int pad04[2];
+    unsigned int value; /* 0x0c */
+    unsigned int stamp; /* 0x10 */
+    int pad14;
+} Entry_829D6F40;
 
+typedef struct Port_829D6F40 {
+    unsigned char data[0x140];
+    int index;          /* 0x140 */
+    unsigned int stamp; /* 0x144 */
+    int state;          /* 0x148 */
+    int pad14c;
+} Port_829D6F40;
 
-void fn_829D6F40(int param_1)
+typedef struct Session_829D6F40 {
+    char pad00[0x1c];
+    unsigned int stamp; /* 0x1c */
+    char pad20[0x38];
+} Session_829D6F40;
 
+typedef struct Slot_829D6F40 {
+    char pad[0x11fb0];
+} Slot_829D6F40;
+
+typedef struct Stat_829D6F40 {
+    unsigned int total;
+    int count;
+} Stat_829D6F40;
+
+typedef struct Device_829D6F40 {
+    Entry_829D6F40 entries[8];    /* 0x00000 */
+    Port_829D6F40 ports[6];       /* 0x000c0 */
+    Session_829D6F40 sessions[2]; /* 0x008a0 */
+    char pad950[0xc0];
+    Slot_829D6F40 slots[2]; /* 0x00a10 */
+    unsigned int stamp;     /* 0x24970 */
+    char pad24974[0xc];
+    char cs[0x1c]; /* 0x24980 */
+    char pad2499c[0x8f3e8 - 0x2499c];
+    Stat_829D6F40 stat; /* 0x8f3e8 */
+} Device_829D6F40;
+
+typedef struct PortIn_829D6F40 {
+    int state;          /* 0x00 */
+    unsigned int stamp; /* 0x04 */
+    int index;          /* 0x08 */
+    unsigned int value; /* 0x0c */
+    char pad10[0x10];
+    unsigned char data[0x140]; /* 0x20 */
+    char pad160[0x60];
+} PortIn_829D6F40;
+
+typedef struct Update_829D6F40 {
+    char pad00[8];
+    unsigned int stamp; /* 0x08 */
+    char pad0c[0x24];
+    PortIn_829D6F40 ports[6]; /* 0x30 */
+} Update_829D6F40;
+
+typedef struct Timer_829D6F40 {
+    unsigned int start;
+    Stat_829D6F40 *stat;
+} Timer_829D6F40;
+
+extern Device_829D6F40 *lbl_832179FC;
+
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern unsigned long DbgPrint(const char *fmt, ...);
+extern void fn_82A1DDC0(void *dst, const void *src, unsigned int size);
+extern void fn_829D4038(Device_829D6F40 *dev, Session_829D6F40 *session, int mode);
+extern unsigned int fn_829D55E0(Device_829D6F40 *dev, unsigned int port);
+extern void fn_829DFCD8(Slot_829D6F40 *slot, unsigned int port, Update_829D6F40 *update);
+extern unsigned int fn_82A1F2F8(void);
+extern void fn_829D4800(Timer_829D6F40 *timer);
+
+static Session_829D6F40 *FindSession(Device_829D6F40 *dev, unsigned int stamp)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  int iVar5;
-  __int64 lVar6;
-  unsigned int *puVar7;
-  unsigned int *puVar8;
-  unsigned int *puVar9;
-  unsigned int *puVar10;
-  unsigned int *puVar12;
-  unsigned __int64 uVar11;
-  unsigned int uStack_80;
-  int iStack_7c;
-  
-  if (lbl_832179FC != 0) {
-    iVar5 = lbl_832179FC + 0x24980;
-    RtlEnterCriticalSection(iVar5);
-    iVar1 = lbl_832179FC;
-    puVar9 = (unsigned int *)(param_1 + 0x30);
-    puVar10 = (unsigned int *)(lbl_832179FC + 0x200);
-    lVar6 = 6;
-    puVar8 = puVar10;
-    puVar12 = puVar9;
-    do {
-      puVar7 = (unsigned int *)0x0;
-      if (*puVar8 < 8) {
-        puVar7 = (unsigned int *)(*puVar8 * 0x18 + iVar1);
-      }
-      if (*puVar12 == 2) {
-        fn_82A1DDC0(puVar8 + -0x50,puVar12 + 8,0x140);
-      }
-      if ((puVar8[2] == 2) && ((*puVar12 != 2 || (puVar12[1] != puVar8[1])))) {
-        if (puVar7 != (unsigned int *)0x0) {
-          *puVar7 = 1;
-          puVar7[4] = *(unsigned int *)(param_1 + 8);
+    unsigned int i;
+
+    for (i = 0; i < 2; i++) {
+        if (dev->sessions[i].stamp == stamp) {
+            return &dev->sessions[i];
         }
-        uVar4 = 0;
-        puVar3 = (unsigned int *)(iVar1 + 0x8bc);
-        do {
-          if (*puVar3 == puVar8[1]) {
-            iVar2 = uVar4 * 0x58 + iVar1 + 0x8a0;
-            goto LAB_829d7038;
-          }
-          uVar4 = uVar4 + 1;
-          puVar3 = puVar3 + 0x16;
-        } while (uVar4 < 2);
-        iVar2 = 0;
-LAB_829d7038:
-        if (iVar2 != 0) {
-          if ((*puVar12 == 1) && (puVar12[1] == puVar8[1])) {
-            DbgPrint(0xffffffff82057568);
-          }
-          fn_829D4038(iVar1,iVar2,4);
-        }
-        *puVar8 = 0xffffffff;
-      }
-      puVar12[2] = *puVar8;
-      if (puVar7 == (unsigned int *)0x0) {
-        uVar4 = 0xfe;
-      }
-      else {
-        uVar4 = puVar7[3];
-      }
-      lVar6 = lVar6 + -1;
-      puVar12[3] = uVar4;
-      puVar8[2] = *puVar12;
-      puVar3 = puVar12 + 1;
-      puVar12 = puVar12 + 0x70;
-      puVar8[1] = *puVar3;
-      puVar8 = puVar8 + 0x54;
-    } while (lVar6 != 0);
-    uVar11 = 0;
-    *(unsigned int *)(iVar1 + 0x24970) = *(unsigned int *)(param_1 + 8);
-    do {
-      if (puVar10[2] == 2) {
-        iVar2 = fn_829D55E0(iVar1,uVar11);
-        if (((*puVar10 == 0xfffffffc) || (*puVar10 == 0xffffffff)) && (*puVar9 == 2)) {
-          iStack_7c = lbl_832179FC + 0x8f3e8;
-          uStack_80 = fn_82A1F2F8();
-          fn_829DFCD8(iVar2 * 0x11fb0 + iVar1 + 0xa10,uVar11,param_1);
-          fn_829D4800(&uStack_80);
-        }
-      }
-      uVar11 = uVar11 + 1;
-      puVar9 = puVar9 + 0x70;
-      puVar10 = puVar10 + 0x54;
-    } while ((uVar11 & 0xffffffff) < 6);
-    RtlLeaveCriticalSection(iVar5);
-  }
-  return;
+    }
+    return 0;
 }
 
+void fn_829D6F40(Update_829D6F40 *update)
+{
+    Device_829D6F40 *dev;
+    void *cs;
+    PortIn_829D6F40 *in;
+    Port_829D6F40 *port;
+    Entry_829D6F40 *entry;
+    Session_829D6F40 *session;
+    Slot_829D6F40 *slot;
+    Timer_829D6F40 timer;
+    unsigned int i;
+
+    if (lbl_832179FC == 0) {
+        return;
+    }
+    cs = lbl_832179FC->cs;
+    RtlEnterCriticalSection(cs);
+    dev = lbl_832179FC;
+    for (i = 0; i < 6; i++) {
+        in = &update->ports[i];
+        port = &dev->ports[i];
+        entry = 0;
+        if ((unsigned int)port->index < 8) {
+            entry = &dev->entries[port->index];
+        }
+        if (in->state == 2) {
+            fn_82A1DDC0(port->data, in->data, 0x140);
+        }
+        if (port->state == 2 && (in->state != 2 || in->stamp != port->stamp)) {
+            if (entry != 0) {
+                entry->state = 1;
+                entry->stamp = update->stamp;
+            }
+            session = FindSession(dev, port->stamp);
+            if (session != 0) {
+                if (in->state == 1 && in->stamp == port->stamp) {
+                    DbgPrint("NuiApi: Identity operation on dwTrackingId=0x%x terminated since "
+                             "tracking was changed to NUI_SKELETON_POSITION_ONLY.\n",
+                             in->stamp);
+                }
+                fn_829D4038(dev, session, 4);
+            }
+            port->index = -1;
+        }
+        in->index = port->index;
+        in->value = entry != 0 ? entry->value : 0xfe;
+        port->state = in->state;
+        port->stamp = in->stamp;
+    }
+    dev->stamp = update->stamp;
+    for (i = 0; i < 6; i++) {
+        in = &update->ports[i];
+        port = &dev->ports[i];
+        if (port->state == 2) {
+            slot = &dev->slots[fn_829D55E0(dev, i)];
+            if ((port->index == -4 || port->index == -1) && in->state == 2) {
+                timer.stat = &lbl_832179FC->stat;
+                timer.start = fn_82A1F2F8();
+                fn_829DFCD8(slot, i, update);
+                fn_829D4800(&timer);
+            }
+        }
+    }
+    RtlLeaveCriticalSection(cs);
+}

@@ -1,82 +1,117 @@
-extern int fn_8225F160();
-extern int fn_82486958();
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_8251FBA8();
-extern int XMemCpy();
-extern int fn_82F68CC0();
-extern unsigned int lbl_821CA460;
+typedef struct Item_82486098 {
+    char data[0x20];
+    char tail[4];
+} Item_82486098;
+
+typedef struct Lists_82486098 {
+    Item_82486098 *on;
+    Item_82486098 *off;
+} Lists_82486098;
+
+typedef struct Player_82486098 {
+    unsigned int state;
+    char buffer[0x3e8];
+    char pad3ec[0x420 - 0x3ec];
+} Player_82486098;
+
+typedef struct Self_82486098 {
+    char pad0[0x840];
+    Player_82486098 players[3];
+    char pad14a0[0x18b8 - 0x14a0];
+    int mode;
+    char pad18bc[0x18f0 - 0x18bc];
+    Lists_82486098 lists[4];
+} Self_82486098;
+
+typedef struct Choice_82486098 {
+    Item_82486098 item;
+    int valid;
+} Choice_82486098;
+
+typedef struct Game_82486098 {
+    char pad0[0x12c];
+    Choice_82486098 choices[3];
+} Game_82486098;
+
 extern unsigned int lbl_83265A28;
+extern float lbl_821CA45C[];
+extern unsigned int fn_8251FBA8(Item_82486098 *items);
+extern int fn_82486958(Self_82486098 *self);
+extern Game_82486098 *fn_8225F160(void);
+extern void *fn_8251F720(char *tail, int arg);
+extern void fn_8251FA58(void *data);
+extern void XMemCpy(void *dst, const void *src, unsigned int size);
 
-
-unsigned __int64 fn_82486098(int param_1,int param_2,int param_3,unsigned __int64 param_4)
-
+int fn_82486098(Self_82486098 *self, int player, int on, void *out)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int iVar4;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  
-  uVar1 = *(unsigned int *)((param_2 + 2) * 0x420 + param_1);
-  if (param_3 == 0) {
-    if (uVar1 == 0) {
-      uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x18f4);
-    }
-    else if (uVar1 == 1) {
-      uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x18fc);
-    }
-    else if (uVar1 < 3) {
-      uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x1904);
-    }
-    else {
-      if (uVar1 != 3) {
-        return 0xffffffffffffffff;
-      }
-      uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x190c);
-    }
-  }
-  else if (uVar1 == 0) {
-    uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x18f0);
-  }
-  else if (uVar1 == 1) {
-    uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x18f8);
-  }
-  else if (uVar1 < 3) {
-    uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x1900);
-  }
-  else {
-    if (uVar1 != 3) {
-      return 0xffffffffffffffff;
-    }
-    uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x1908);
-  }
-  if (uVar5 == 0) {
-    return 0xffffffffffffffff;
-  }
-  uVar2 = fn_8251FBA8(uVar5);
-  lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  uVar2 = (unsigned __int64)
-          (unsigned int)(int)(((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - lbl_821CA460) *
-                     (float)(__int64)(int)((uVar2 & 0xffffffff) / 0x24));
-  if (((*(int *)(param_1 + 0x18b8) == 1) && (param_2 == 2)) &&
-     (iVar4 = fn_82486958(param_1), iVar4 == 3)) {
-    iVar4 = fn_8225F160();
-    fn_82F68CC0(iVar4 + 0x154,uVar2 * 0x24 + uVar5,0x24);
-    *(unsigned int *)(iVar4 + 0x178) = 1;
-  }
-  iVar4 = fn_8225F160();
-  iVar4 = param_2 * 0x28 + iVar4;
-  lVar6 = uVar2 * 0x24 + uVar5;
-  fn_82F68CC0(iVar4 + 300,lVar6,0x24);
-  *(unsigned int *)(iVar4 + 0x150) = 1;
-  uVar3 = fn_8251F720(lVar6 + 0x20,0);
-  if ((param_4 & 0xffffffff) != 0) {
-    XMemCpy(param_4,uVar3,1000);
-  }
-  XMemCpy(param_2 * 0x420 + param_1 + 0x844,uVar3,1000);
-  fn_8251FA58(uVar3);
-  return uVar2;
-}
+    Item_82486098 *items;
+    Game_82486098 *game;
+    void *data;
 
+    union {
+        unsigned int u;
+        float f;
+    } cv;
+
+    float count;
+    int idx;
+
+    if (on != 0) {
+        switch (self->players[player].state) {
+        case 0:
+            items = self->lists[0].on;
+            break;
+        case 1:
+            items = self->lists[1].on;
+            break;
+        case 2:
+            items = self->lists[2].on;
+            break;
+        case 3:
+            items = self->lists[3].on;
+            break;
+        default:
+            items = 0;
+            break;
+        }
+    } else {
+        switch (self->players[player].state) {
+        case 0:
+            items = self->lists[0].off;
+            break;
+        case 1:
+            items = self->lists[1].off;
+            break;
+        case 2:
+            items = self->lists[2].off;
+            break;
+        case 3:
+            items = self->lists[3].off;
+            break;
+        default:
+            items = 0;
+            break;
+        }
+    }
+    if (items != 0) {
+        count = (float)(int)(fn_8251FBA8(items) / sizeof(Item_82486098));
+        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+        cv.u = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+        idx = (int)((cv.f - lbl_821CA45C[1]) * count);
+        if (self->mode == 1 && player == 2 && fn_82486958(self) == 3) {
+            game = fn_8225F160();
+            game->choices[1].item = items[idx];
+            game->choices[1].valid = 1;
+        }
+        game = fn_8225F160();
+        game->choices[player].item = items[idx];
+        game->choices[player].valid = 1;
+        data = fn_8251F720(items[idx].tail, 0);
+        if (out != 0)
+            XMemCpy(out, data, 0x3e8);
+        XMemCpy(self->players[player].buffer, data, 0x3e8);
+        fn_8251FA58(data);
+        return idx;
+    }
+    return -1;
+}

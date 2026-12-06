@@ -1,73 +1,144 @@
-extern int fn_82AB15D0();
-extern int fn_82BAAC50();
-extern int fn_82BAB1C8();
-extern unsigned int lbl_820E3014;
-extern unsigned int lbl_820E30A8;
-extern unsigned int lbl_8316FF50;
+unsigned long _byteswap_ulong(unsigned long value);
+#pragma intrinsic(_byteswap_ulong)
 
+typedef struct OpInfo_82BACE10 {
+    unsigned int pad0 : 29;
+    unsigned int is_scalar : 1;
+    unsigned int pad30 : 2;
+    char pad4[0x30];
+} OpInfo_82BACE10;
 
-/* WARNING: Removing unreachable block (ram,0x82bacf44) */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef union Swizzle_82BACE10 {
+    struct {
+        unsigned char X;
+        unsigned char Y;
+        unsigned char Z;
+        unsigned char W;
+    } bits;
 
-void fn_82BACE10(int *param_1,int param_2,unsigned int *param_3)
+    unsigned int all;
+} Swizzle_82BACE10;
 
+typedef struct Word0_82BACE10 {
+    unsigned int opcode : 6;
+    unsigned int pad6 : 10;
+    unsigned int serialize : 1;
+    unsigned int pad17 : 15;
+} Word0_82BACE10;
+
+typedef struct Word1_82BACE10 {
+    unsigned int pad0 : 3;
+    unsigned int pred_sel : 2;
+    unsigned int pad5 : 3;
+    unsigned int swizzle_a : 8;
+    unsigned int swizzle_b : 8;
+    unsigned int swizzle_c : 8;
+} Word1_82BACE10;
+
+typedef struct Word2_82BACE10 {
+    unsigned int pad0 : 3;
+    unsigned int vector_op : 5;
+    unsigned int pad8 : 24;
+} Word2_82BACE10;
+
+typedef struct Microcode_82BACE10 {
+    Word0_82BACE10 w0;
+    Word1_82BACE10 w1;
+    Word2_82BACE10 w2;
+} Microcode_82BACE10;
+
+typedef struct Instr_82BACE10 Instr_82BACE10;
+
+typedef struct InstrVtbl_82BACE10 {
+    void *slot0;
+    int (*SourceCount)(Instr_82BACE10 *self); /* 0x4 */
+} InstrVtbl_82BACE10;
+
+struct Instr_82BACE10 {
+    InstrVtbl_82BACE10 *vt;
+    char pad4[0x14];
+    int opcode; /* 0x18 */
+    char pad1c[0x18];
+    unsigned int next_pred; /* 0x34 */
+    char pad38[0x48];
+    Swizzle_82BACE10 aModifiers[2]; /* 0x80 */
+};
+
+typedef struct Owner_82BACE10 {
+    Instr_82BACE10 *first;
+    Instr_82BACE10 *second;
+} Owner_82BACE10;
+
+typedef struct Program_82BACE10 {
+    int pad0;
+    Microcode_82BACE10 *code; /* 0x4 */
+    char pad8[0x2c];
+    Owner_82BACE10 *owners; /* 0x34 */
+} Program_82BACE10;
+
+#define ASM_FILE                                                                                             \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\asm\\asm.cpp"
+
+extern OpInfo_82BACE10 lbl_8316FF50[];
+extern unsigned int lbl_820E2FB8[];
+
+extern void fn_82AB15D0(int, const char *, const char *, const char *, int);
+extern void fn_82BAAC50(Instr_82BACE10 *self, Microcode_82BACE10 *code, int operand, int slot);
+extern void fn_82BAB1C8(Instr_82BACE10 *self, Microcode_82BACE10 *code);
+
+static __forceinline int WrapComponent(int value)
 {
-  char cVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int *piVar5;
-  unsigned __int64 uVar4;
-  
-  piVar5 = (int *)((((int)param_3 - *(int *)(param_2 + 4)) / 0xc) * 8 + *(int *)(param_2 + 0x34));
-  if (*piVar5 == 0) {
-    *piVar5 = (int)param_1;
-  }
-  else {
-    piVar5[1] = (int)param_1;
-  }
-  if ((*(unsigned int *)(&lbl_8316FF50 + param_1[6] * 0x34) >> 2 & 1) == 0) {
-    param_3[2] = (lbl_820E3014 & 0x1f) << 0x18 | param_3[2] & 0xe0ffffff;
-    iVar3 = (**(int (***)())(*param_1 + 4))(param_1);
-    if (0 < iVar3) {
-      fn_82BAAC50(param_1,param_3,1,1);
-      fn_82BAAC50(param_1,param_3,1,2);
-      uVar2 = param_1[0x21];
-      uVar4 = ((unsigned __int64)uVar2 & 0xff) << 0x18 |
-              ((unsigned __int64)uVar2 & 0xff00) << 8 |
-              (unsigned __int64)(uVar2 >> 8) & 0xff00 | (unsigned __int64)(uVar2 >> 0x18);
-      *(unsigned char *)((int)param_3 + 5) =
-           (unsigned char)((uVar4 + 0x1000000 & 0xffffffff) >> 0x12) & 0xc0 |
-           (unsigned char)((uVar4 - 0x100 & 0xffffffff) >> 6) & 0xc |
-           (unsigned char)((uVar4 - 0x20000 & 0xffffffff) >> 0xc) & 0x30 | (unsigned char)(uVar2 >> 0x18) & 3;
-      *(char *)((int)param_3 + 6) = (char)*(unsigned short *)(param_3 + 1);
+    if (value < 0) {
+        value += 4;
     }
-  }
-  else {
-    *param_3 = lbl_820E30A8 << 0x1a | *param_3 & 0x3ffffff;
-    iVar3 = (**(int (***)())(*param_1 + 4))();
-    if (0 < iVar3) {
-      fn_82BAAC50(param_1,param_3,1,3);
-      *(unsigned char *)((int)param_3 + 7) = 0;
-      cVar1 = *(char *)(param_1 + 0x21);
-      if (((cVar1 != *(char *)((int)param_1 + 0x85)) || (cVar1 != *(char *)((int)param_1 + 0x86)))
-         || (cVar1 != *(char *)((int)param_1 + 0x87))) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820df830,0xffffffff820df268,0xa3d);
-      }
-      uVar4 = (unsigned __int64)*(unsigned char *)(param_1 + 0x21) - 3;
-      if ((__int64)uVar4 < 0) {
-        uVar4 = (unsigned __int64)*(unsigned char *)(param_1 + 0x21) + 1;
-      }
-      *(unsigned char *)((int)param_3 + 7) = (unsigned char)((uVar4 & 0xffffffff) << 6) | (unsigned char)param_3[1];
-      *(unsigned char *)((int)param_3 + 7) = (unsigned char)param_3[1] | *(unsigned char *)(param_1 + 0x21);
-    }
-  }
-  fn_82BAB1C8(param_1,param_3);
-  uVar2 = param_3[1] >> 0x1b & 3;
-  if ((uVar2 != 0) && (uVar2 != param_1[0xd])) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820df77c,0xffffffff820df268,0xa58);
-  }
-  param_3[1] = (param_1[0xd] & 3U) << 0x1b | param_3[1] & 0xe7ffffff;
-  *param_3 = *param_3 | 0x8000;
-  return;
+    return value;
 }
 
+void fn_82BACE10(Instr_82BACE10 *self, Program_82BACE10 *program, Microcode_82BACE10 *code)
+{
+    Owner_82BACE10 *owner = &program->owners[code - program->code];
+    unsigned int swizzle;
+    Swizzle_82BACE10 modifier;
+
+    if (owner->first == 0) {
+        owner->first = self;
+    } else {
+        owner->second = self;
+    }
+    if ((unsigned char)lbl_8316FF50[self->opcode].is_scalar) {
+        code->w0.opcode = lbl_820E2FB8[60];
+        if (self->vt->SourceCount(self) >= 1) {
+            fn_82BAAC50(self, code, 1, 3);
+            code->w1.swizzle_c = 0;
+            if (self->aModifiers[1].bits.X != self->aModifiers[1].bits.Y ||
+                self->aModifiers[1].bits.X != self->aModifiers[1].bits.Z ||
+                self->aModifiers[1].bits.X != self->aModifiers[1].bits.W) {
+                fn_82AB15D0(0, "Assertion failed: %s (%s:%u)",
+                            "( aModifiers[1].bits.X == aModifiers[1].bits.Y && "
+                            "aModifiers[1].bits.X == aModifiers[1].bits.Z && "
+                            "aModifiers[1].bits.X == aModifiers[1].bits.W )",
+                            ASM_FILE, 0xa3d);
+            }
+            code->w1.swizzle_c = (WrapComponent(self->aModifiers[1].bits.X - 3) << 6) | code->w1.swizzle_c;
+            code->w1.swizzle_c = code->w1.swizzle_c | WrapComponent(self->aModifiers[1].bits.X);
+        }
+    } else {
+        code->w2.vector_op = lbl_820E2FB8[23];
+        if (self->vt->SourceCount(self) >= 1) {
+            fn_82BAAC50(self, code, 1, 1);
+            fn_82BAAC50(self, code, 1, 2);
+            modifier = self->aModifiers[1];
+            swizzle = _byteswap_ulong(modifier.all);
+            code->w1.swizzle_a = (((swizzle - 0x03000000) >> 18) & 0xc0) |
+                                 (((swizzle - 0x00000100) >> 6) & 0x0c) |
+                                 (((swizzle - 0x00020000) >> 12) & 0x30) | (swizzle & 0x03);
+            code->w1.swizzle_b = code->w1.swizzle_a;
+        }
+    }
+    fn_82BAB1C8(self, code);
+    if (code->w1.pred_sel != 0 && code->w1.pred_sel != self->next_pred) {
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "p->pred_sel == next_pred", ASM_FILE, 0xa58);
+    }
+    code->w1.pred_sel = self->next_pred;
+    code->w0.serialize = 1;
+}

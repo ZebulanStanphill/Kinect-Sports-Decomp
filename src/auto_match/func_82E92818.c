@@ -1,123 +1,127 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82E91F20();
-extern int fn_82E927B8();
-extern unsigned int lbl_82005344;
-extern unsigned int lbl_8207F248;
-extern unsigned int lbl_8215F720;
-extern unsigned int lbl_8215F728;
-extern unsigned int lbl_821AAD20;
+extern double fabs(double);
+#pragma intrinsic(fabs)
 
+typedef struct Detector_82E92818 {
+    int triggered;     /* 0x00 */
+    int frames;        /* 0x04 */
+    int minFrames;     /* 0x08 */
+    float peak;        /* 0x0c */
+    float base;        /* 0x10 */
+    int fallingFrames; /* 0x14 */
+    int stillFrames;   /* 0x18 */
+    int crossings;     /* 0x1c */
+    int startFrames;   /* 0x20 */
+    int jumps;         /* 0x24 */
+    float samples[21]; /* 0x28 */
+    int sampleCount;   /* 0x7c */
+    float samplePeak;  /* 0x80 */
+    int sampleIndex;   /* 0x84 */
+} Detector_82E92818;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+extern void fn_82E91F20(Detector_82E92818 *self);
+extern void fn_82E927B8(Detector_82E92818 *self);
+extern const double lbl_8215F728;
+extern const double lbl_8215F720;
+extern const float lbl_8207F248;
+static const float zero = 0.0f;
+extern const float two;
 
-void fn_82E92818(double param_1,double param_2,double param_3,double param_4,unsigned int *param_5)
-
+void fn_82E92818(Detector_82E92818 *self, float previous, float current, float slopeA, float slopeB)
 {
-  int iVar1;
-  bool bVar2;
-  float fVar3;
-  bool bVar4;
-  int iVar5;
-  double dVar6;
-  double extraout_f1;
-  double dVar7;
-  double dVar8;
-  
-  if ((int)param_5[2] < 1) {
-    return;
-  }
-  iVar5 = param_5[0x1f];
-  param_5[0x1f] = iVar5 + 1;
-  iVar1 = iVar5 / 0x15 + (iVar5 >> 0x1f);
-  iVar5 = iVar5 + (iVar1 - (iVar1 >> 0x1f)) * -0x15;
-  param_5[0x21] = iVar5;
-  param_5[iVar5 + 10] = (float)ABS(param_2);
-  if (param_5[1] == 0) {
-    param_5 = (unsigned int *)fn_82E91F20();
-    param_1 = extraout_f1;
-  }
-  if (param_5[1] == 0) {
-    if (lbl_8215F728 <= param_2) {
-      return;
-    }
-    param_5[4] = (float)param_2;
-    param_5[1] = 1;
-    param_5[8] = 1;
-    return;
-  }
-  iVar5 = param_5[1] + 1;
-  bVar4 = false;
-  param_5[1] = iVar5;
-  if ((double)(float)param_5[4] <= param_2) {
-    dVar6 = (double)lbl_821AAD20;
-    if (((dVar6 < param_3) && (param_4 < dVar6)) || ((param_3 < dVar6 && (dVar6 < param_4)))) {
-      param_5[7] = param_5[7] + 1;
-    }
-    if (0 < (int)param_5[7]) goto code_r0x82e92a80;
-    if (param_2 <= param_1) {
-      param_5[5] = param_5[5] + 1;
-      param_5[6] = param_5[6] + 1;
-    }
-    else {
-      if (3 < (int)param_5[5]) goto code_r0x82e92a80;
-      if ((double)(float)param_5[3] < param_2) {
-        param_5[3] = (float)param_2;
-      }
-      param_5[6] = 0;
-      if (lbl_82005344 < (float)(param_2 - param_1)) {
-        param_5[9] = param_5[9] + 1;
-      }
-    }
-  }
-  else {
-    if (iVar5 == 2) {
-      if (lbl_82005344 < (float)(param_1 - param_2)) {
-        param_5[8] = param_5[8] + 1;
-      }
-    }
-    else {
-      param_5[8] = 1;
-    }
-    param_5[4] = (float)param_2;
-    param_5[1] = 1;
-    param_5[5] = 0;
-    param_5[6] = 0;
-    param_5[7] = 0;
-    fVar3 = lbl_821AAD20;
-    param_5[9] = 0;
-    param_5[3] = fVar3;
-  }
-  dVar8 = (double)(float)param_5[4];
-  dVar7 = -dVar8;
-  dVar6 = (double)(float)param_5[3];
-  bVar2 = false;
-  if ((dVar6 < dVar7) &&
-     ((3 < (int)param_5[8] ||
-      (bVar2 = true, -(float)(dVar8 / (double)(__int64)(int)param_5[8]) <= lbl_8207F248)))) {
-    bVar2 = false;
-  }
-  if (((int)param_5[9] < 4) &&
-     (lbl_8207F248 < (float)(dVar6 - dVar8) / (float)(__int64)(int)param_5[9])) {
-    bVar4 = true;
-  }
-  if ((int)param_5[1] < (int)param_5[2]) {
-    if ((int)param_5[6] < 2) {
-      return;
-    }
-    if (((int)param_5[1] < 6) || (dVar6 <= lbl_8215F720)) goto code_r0x82e92a80;
-  }
-  else if (dVar6 < lbl_8215F720) goto code_r0x82e92a80;
-  if (dVar7 < dVar6) {
-    dVar6 = dVar7;
-  }
-  if ((((double)(float)param_5[0x20] <= dVar6) && (!bVar2)) && (!bVar4)) {
-    *param_5 = 1;
-    return;
-  }
-code_r0x82e92a80:
-  fn_82E927B8();
-  return;
-}
+    int badStart;
+    int badJump;
+    float peak;
+    float base;
+    float depth;
 
+    if (self->minFrames <= 0) {
+        return;
+    }
+    self->sampleIndex = self->sampleCount++ % 21;
+    self->samples[self->sampleIndex] = (float)fabs(current);
+    if (self->frames == 0) {
+        fn_82E91F20(self);
+    }
+    if (self->frames == 0) {
+        if (current < lbl_8215F728) {
+            self->base = current;
+            self->frames = 1;
+            self->startFrames = 1;
+        }
+        return;
+    }
+    self->frames++;
+    if (current < self->base) {
+        if (self->frames == 2) {
+            if (previous - current > two) {
+                self->startFrames++;
+            }
+        } else {
+            self->startFrames = 1;
+        }
+        self->base = current;
+        self->frames = 1;
+        self->fallingFrames = 0;
+        self->stillFrames = 0;
+        self->crossings = 0;
+        self->jumps = 0;
+        self->peak = zero;
+    } else {
+        if ((slopeA > zero && slopeB < zero) || (slopeA < zero && slopeB > zero)) {
+            self->crossings++;
+        }
+        if (self->crossings > 0) {
+            fn_82E927B8(self);
+            return;
+        }
+        if (current > previous) {
+            if (self->fallingFrames > 3) {
+                fn_82E927B8(self);
+                return;
+            }
+            if (self->peak < current) {
+                self->peak = current;
+            }
+            self->stillFrames = 0;
+            if (current - previous > two) {
+                self->jumps++;
+            }
+        } else {
+            self->fallingFrames++;
+            self->stillFrames++;
+        }
+    }
+    base = self->base;
+    depth = -base;
+    peak = self->peak;
+    badStart = 0;
+    if (peak < depth) {
+        badStart = self->startFrames < 4 && -(base / (float)self->startFrames) > lbl_8207F248;
+    }
+    badJump = 0;
+    if (self->jumps < 4 && (peak - base) / (float)self->jumps > lbl_8207F248) {
+        badJump = 1;
+    }
+    if (self->frames >= self->minFrames) {
+        if (peak < lbl_8215F720) {
+            fn_82E927B8(self);
+            return;
+        }
+    } else {
+        if (self->stillFrames < 2) {
+            return;
+        }
+        if (self->frames < 6 || peak <= lbl_8215F720) {
+            fn_82E927B8(self);
+            return;
+        }
+    }
+    if (depth < peak) {
+        peak = depth;
+    }
+    if (peak >= self->samplePeak && !badStart && !badJump) {
+        self->triggered = 1;
+        return;
+    }
+    fn_82E927B8(self);
+}

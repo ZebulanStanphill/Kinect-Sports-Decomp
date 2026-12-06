@@ -1,223 +1,128 @@
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT17(h,l) ((unsigned __int64)((((unsigned char)(h)) << 56) | ((unsigned __int64)(l))))
-#define CONCAT21(h,l) ((unsigned int)((((unsigned short)(h)) << 8) | ((unsigned char)(l))))
-extern unsigned int *auStack_20;
-extern unsigned int *auStack_30;
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_80;
-extern int fn_82695FA0();
-extern int fn_82696330();
-extern int fn_82713EE8();
-extern unsigned int uStack_50;
-extern unsigned int uStack_60;
-extern unsigned int uStack_70;
-extern unsigned int uStack_90;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_c0;
-extern unsigned int uStack_d0;
+#include <string.h>
 
+typedef struct Value_82748160 {
+    unsigned char type; /* 0x00 */
+    double number;      /* 0x08 */
+} Value_82748160;
 
-unsigned __int64 fn_82748160(int param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned __int64 param_4)
+typedef struct Channel_82748160 {
+    float multiplier;
+    float offset;
+} Channel_82748160;
 
+typedef struct ColorTransform_82748160 {
+    char pad0[0x20];
+    Channel_82748160 red;   /* 0x20 */
+    Channel_82748160 green; /* 0x28 */
+    Channel_82748160 blue;  /* 0x30 */
+    Channel_82748160 alpha; /* 0x38 */
+} ColorTransform_82748160;
+
+typedef struct Name_82748160 {
+    const char *text;
+} Name_82748160;
+
+extern const char lbl_82012BC4[]; /* "redMultiplier" */
+extern const char lbl_82012BB4[]; /* "greenMultiplier" */
+extern const char lbl_82012BA4[]; /* "blueMultiplier" */
+extern const char lbl_82012B94[]; /* "alphaMultiplier" */
+extern const char lbl_82012B88[]; /* "redOffset" */
+extern const char lbl_82012B7C[]; /* "greenOffset" */
+extern const char lbl_82012B70[]; /* "blueOffset" */
+extern const char lbl_82012B64[]; /* "alphaOffset" */
+extern const char lbl_82012B60[]; /* "rgb" */
+
+extern void fn_82695FA0(void *value, const Value_82748160 *source);
+extern void fn_82696330(Value_82748160 *value);
+extern int fn_82713EE8(ColorTransform_82748160 *self, void *env, Name_82748160 **name, void *value);
+
+int fn_82748160(ColorTransform_82748160 *self, void *env, Name_82748160 **name, void *value)
 {
-  char cVar1;
-  char cVar2;
-  unsigned char uVar3;
-  unsigned char uVar4;
-  unsigned __int64 *puVar6;
-  unsigned __int64 uVar5;
-  char *pcVar7;
-  char *pcVar8;
-  char *pcVar9;
-  unsigned __int64 uStack_d0;
-  double dStack_c8;
-  unsigned __int64 uStack_c0;
-  double dStack_b8;
-  unsigned __int64 uStack_b0;
-  double dStack_a8;
-  unsigned __int64 uStack_a0;
-  double dStack_98;
-  unsigned __int64 uStack_90;
-  double dStack_88;
-  unsigned char auStack_80 [8];
-  double dStack_78;
-  unsigned __int64 uStack_70;
-  double dStack_68;
-  unsigned __int64 uStack_60;
-  double dStack_58;
-  unsigned __int64 uStack_50;
-  double dStack_48;
-  unsigned char auStack_40 [16];
-  unsigned char auStack_30 [16];
-  unsigned char auStack_20 [32];
-  
-  pcVar7 = "redMultiplier";
-  pcVar9 = *(char **)*param_3;
-  pcVar8 = pcVar9;
-  do {
-    cVar1 = *pcVar8;
-    cVar2 = *pcVar7;
-    if (cVar1 == '\0') break;
-    pcVar8 = pcVar8 + 1;
-    pcVar7 = pcVar7 + 1;
-  } while (cVar1 == cVar2);
-  if (cVar1 == cVar2) {
-    dStack_c8 = (double)*(float *)(param_1 + 0x20);
-    uStack_d0 = CONCAT17(3,(((unsigned __int64)(uStack_d0) >> 8) & 0xFFFFFFFFFFFFFF));
-    fn_82695FA0(param_4,&uStack_d0);
-    puVar6 = &uStack_d0;
-  }
-  else {
-    pcVar7 = "greenMultiplier";
-    pcVar8 = pcVar9;
-    do {
-      cVar1 = *pcVar8;
-      cVar2 = *pcVar7;
-      if (cVar1 == '\0') break;
-      pcVar8 = pcVar8 + 1;
-      pcVar7 = pcVar7 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 == cVar2) {
-      dStack_68 = (double)*(float *)(param_1 + 0x28);
-      uStack_70 = ((((unsigned __int64)(uStack_70)) & (~(((unsigned __int64)0xFF) << 0))) | ((((unsigned __int64)(3)) & ((unsigned __int64)0xFF)) << 0));
-      fn_82695FA0(param_4,&uStack_70);
-      puVar6 = &uStack_70;
-    }
-    else {
-      pcVar7 = "blueMultiplier";
-      pcVar8 = pcVar9;
-      do {
-        cVar1 = *pcVar8;
-        cVar2 = *pcVar7;
-        if (cVar1 == '\0') break;
-        pcVar8 = pcVar8 + 1;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        dStack_48 = (double)*(float *)(param_1 + 0x30);
-        uStack_50 = ((((unsigned __int64)(uStack_50)) & (~(((unsigned __int64)0xFF) << 0))) | ((((unsigned __int64)(3)) & ((unsigned __int64)0xFF)) << 0));
-        fn_82695FA0(param_4,&uStack_50);
-        puVar6 = &uStack_50;
-      }
-      else {
-        pcVar7 = "alphaMultiplier";
-        pcVar8 = pcVar9;
-        do {
-          cVar1 = *pcVar8;
-          cVar2 = *pcVar7;
-          if (cVar1 == '\0') break;
-          pcVar8 = pcVar8 + 1;
-          pcVar7 = pcVar7 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          dStack_88 = (double)*(float *)(param_1 + 0x38);
-          uStack_90 = ((((unsigned __int64)(uStack_90)) & (~(((unsigned __int64)0xFF) << 0))) | ((((unsigned __int64)(3)) & ((unsigned __int64)0xFF)) << 0));
-          fn_82695FA0(param_4,&uStack_90);
-          puVar6 = &uStack_90;
-        }
-        else {
-          pcVar7 = "redOffset";
-          pcVar8 = pcVar9;
-          do {
-            cVar1 = *pcVar8;
-            cVar2 = *pcVar7;
-            if (cVar1 == '\0') break;
-            pcVar8 = pcVar8 + 1;
-            pcVar7 = pcVar7 + 1;
-          } while (cVar1 == cVar2);
-          if (cVar1 == cVar2) {
-            dStack_58 = (double)*(float *)(param_1 + 0x24);
-            uStack_60 = ((((unsigned __int64)(uStack_60)) & (~(((unsigned __int64)0xFF) << 0))) | ((((unsigned __int64)(3)) & ((unsigned __int64)0xFF)) << 0));
-            fn_82695FA0(param_4,&uStack_60);
-            puVar6 = &uStack_60;
-          }
-          else {
-            pcVar7 = "greenOffset";
-            pcVar8 = pcVar9;
-            do {
-              cVar1 = *pcVar8;
-              cVar2 = *pcVar7;
-              if (cVar1 == '\0') break;
-              pcVar8 = pcVar8 + 1;
-              pcVar7 = pcVar7 + 1;
-            } while (cVar1 == cVar2);
-            if (cVar1 == cVar2) {
-              dStack_b8 = (double)*(float *)(param_1 + 0x2c);
-              uStack_c0 = ((((unsigned __int64)(uStack_c0)) & (~(((unsigned __int64)0xFF) << 0))) | ((((unsigned __int64)(3)) & ((unsigned __int64)0xFF)) << 0));
-              fn_82695FA0(param_4,&uStack_c0);
-              puVar6 = &uStack_c0;
-            }
-            else {
-              pcVar7 = "blueOffset";
-              pcVar8 = pcVar9;
-              do {
-                cVar1 = *pcVar8;
-                cVar2 = *pcVar7;
-                if (cVar1 == '\0') break;
-                pcVar8 = pcVar8 + 1;
-                pcVar7 = pcVar7 + 1;
-              } while (cVar1 == cVar2);
-              if (cVar1 == cVar2) {
-                dStack_a8 = (double)*(float *)(param_1 + 0x34);
-                uStack_b0 = ((((unsigned __int64)(uStack_b0)) & (~(((unsigned __int64)0xFF) << 0))) | ((((unsigned __int64)(3)) & ((unsigned __int64)0xFF)) << 0));
-                fn_82695FA0(param_4,&uStack_b0);
-                puVar6 = &uStack_b0;
-              }
-              else {
-                pcVar7 = "alphaOffset";
-                pcVar8 = pcVar9;
-                do {
-                  cVar1 = *pcVar8;
-                  cVar2 = *pcVar7;
-                  if (cVar1 == '\0') break;
-                  pcVar8 = pcVar8 + 1;
-                  pcVar7 = pcVar7 + 1;
-                } while (cVar1 == cVar2);
-                if (cVar1 == cVar2) {
-                  dStack_98 = (double)*(float *)(param_1 + 0x3c);
-                  uStack_a0 = ((((unsigned __int64)(uStack_a0)) & (~(((unsigned __int64)0xFF) << 0))) | ((((unsigned __int64)(3)) & ((unsigned __int64)0xFF)) << 0));
-                  fn_82695FA0(param_4,&uStack_a0);
-                  puVar6 = &uStack_a0;
-                }
-                else {
-                  pcVar8 = "rgb";
-                  do {
-                    cVar1 = *pcVar9;
-                    cVar2 = *pcVar8;
-                    if (cVar1 == '\0') break;
-                    pcVar9 = pcVar9 + 1;
-                    pcVar8 = pcVar8 + 1;
-                  } while (cVar1 == cVar2);
-                  if (cVar1 != cVar2) {
-                    uVar5 = fn_82713EE8(param_1,param_2,param_3,param_4);
-                    return uVar5;
-                  }
-                  uStack_d0 = ((((unsigned __int64)(uStack_d0)) & (~(((unsigned __int64)0xFF) << 56))) | ((((unsigned __int64)((unsigned char)(__int64)*(float *)(param_1 + 0x2c))) & ((unsigned __int64)0xFF)) << 56));
-                  uVar3 = (unsigned char)uStack_d0;
-                  uStack_d0 = ((((unsigned __int64)(uStack_d0)) & (~(((unsigned __int64)0xFF) << 56))) | ((((unsigned __int64)((unsigned char)(__int64)*(float *)(param_1 + 0x34))) & ((unsigned __int64)0xFF)) << 56));
-                  uVar4 = (unsigned char)uStack_d0;
-                  uStack_d0 = ((((unsigned __int64)(uStack_d0)) & (~(((unsigned __int64)0xFF) << 56))) | ((((unsigned __int64)((unsigned char)(__int64)*(float *)(param_1 + 0x24))) & ((unsigned __int64)0xFF)) << 56));
-                  auStack_20[0] = 0;
-                  auStack_30[0] = 0;
-                  auStack_40[0] = 0;
-                  auStack_80[0] = 3;
-                  uStack_d0 = (unsigned __int64)CONCAT21(CONCAT11((unsigned char)uStack_d0,uVar3),uVar4);
-                  dStack_78 = (double)uStack_d0;
-                  fn_82695FA0(param_4,auStack_80);
-                  fn_82696330(auStack_80);
-                  fn_82696330(auStack_40);
-                  fn_82696330(auStack_30);
-                  puVar6 = (unsigned __int64 *)auStack_20;
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  fn_82696330(puVar6);
-  return 1;
-}
+    const char *s = (*name)->text;
+    Value_82748160 redMultiplier;
+    Value_82748160 greenMultiplier;
+    Value_82748160 blueMultiplier;
+    Value_82748160 alphaMultiplier;
+    Value_82748160 redOffset;
+    Value_82748160 greenOffset;
+    Value_82748160 blueOffset;
+    Value_82748160 alphaOffset;
+    Value_82748160 rgbValue;
+    Value_82748160 redTemp;
+    Value_82748160 greenTemp;
+    Value_82748160 blueTemp;
 
+    if (strcmp(s, lbl_82012BC4) == 0) {
+        redMultiplier.type = 3;
+        redMultiplier.number = self->red.multiplier;
+        fn_82695FA0(value, &redMultiplier);
+        fn_82696330(&redMultiplier);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012BB4) == 0) {
+        greenMultiplier.type = 3;
+        greenMultiplier.number = self->green.multiplier;
+        fn_82695FA0(value, &greenMultiplier);
+        fn_82696330(&greenMultiplier);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012BA4) == 0) {
+        blueMultiplier.type = 3;
+        blueMultiplier.number = self->blue.multiplier;
+        fn_82695FA0(value, &blueMultiplier);
+        fn_82696330(&blueMultiplier);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B94) == 0) {
+        alphaMultiplier.type = 3;
+        alphaMultiplier.number = self->alpha.multiplier;
+        fn_82695FA0(value, &alphaMultiplier);
+        fn_82696330(&alphaMultiplier);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B88) == 0) {
+        redOffset.type = 3;
+        redOffset.number = self->red.offset;
+        fn_82695FA0(value, &redOffset);
+        fn_82696330(&redOffset);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B7C) == 0) {
+        greenOffset.type = 3;
+        greenOffset.number = self->green.offset;
+        fn_82695FA0(value, &greenOffset);
+        fn_82696330(&greenOffset);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B70) == 0) {
+        blueOffset.type = 3;
+        blueOffset.number = self->blue.offset;
+        fn_82695FA0(value, &blueOffset);
+        fn_82696330(&blueOffset);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B64) == 0) {
+        alphaOffset.type = 3;
+        alphaOffset.number = self->alpha.offset;
+        fn_82695FA0(value, &alphaOffset);
+        fn_82696330(&alphaOffset);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012B60) == 0) {
+        unsigned char r = (unsigned char)self->red.offset;
+        unsigned char g = (unsigned char)self->green.offset;
+        unsigned char b = (unsigned char)self->blue.offset;
+        redTemp.type = 0;
+        greenTemp.type = 0;
+        blueTemp.type = 0;
+        rgbValue.type = 3;
+        rgbValue.number = (unsigned int)((((r << 8) | g) << 8) | b);
+        fn_82695FA0(value, &rgbValue);
+        fn_82696330(&rgbValue);
+        fn_82696330(&blueTemp);
+        fn_82696330(&greenTemp);
+        fn_82696330(&redTemp);
+        return 1;
+    }
+    return fn_82713EE8(self, env, name, value);
+}
