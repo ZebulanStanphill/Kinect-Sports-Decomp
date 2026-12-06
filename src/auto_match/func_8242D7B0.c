@@ -1,68 +1,85 @@
-extern unsigned int *auStack_40;
-extern int fn_822ABA88();
-extern int fn_822B7620();
-extern int fn_822C6880();
-extern int fn_82359C18();
-extern int fn_8242C410();
-extern int fn_82F56790();
-extern unsigned int uStack_30;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Callback_8242D7B0 {
+    const void *vt; /* 0x00 */
+    void *target;   /* 0x04 */
+    char pad08[0x8];
+    void *impl; /* 0x10 */
+} Callback_8242D7B0;
 
-void fn_8242D7B0(unsigned __int64 param_1,int param_2,int param_3)
+typedef struct Movement_8242D7B0 {
+    __vector4 velocity; /* 0x00 */
+    __vector4 spin;     /* 0x10 */
+    char pad20[0xc];
+    int moving; /* 0x2c */
+} Movement_8242D7B0;
 
+typedef struct Motion_8242D7B0 {
+    char pad0[0x50];
+    Movement_8242D7B0 movement; /* 0x50 */
+} Motion_8242D7B0;
+
+typedef struct Player_8242D7B0 {
+    char pad0[0x24];
+    unsigned int id; /* 0x24 */
+    char pad28[0x98];
+    char aim[0x54];          /* 0xc0 */
+    Motion_8242D7B0 *motion; /* 0x114 */
+    char pad118[0x28];
+    char listeners[1]; /* 0x140 */
+} Player_8242D7B0;
+
+typedef struct Map_8242D7B0 Map_8242D7B0;
+
+typedef struct Group_8242D7B0 {
+    Map_8242D7B0 **maps; /* 0x00 */
+    char pad4[0xc];
+    int current; /* 0x10 */
+} Group_8242D7B0;
+
+typedef struct Groups_8242D7B0 {
+    Group_8242D7B0 **first; /* 0x0 */
+    Group_8242D7B0 **last;  /* 0x4 */
+} Groups_8242D7B0;
+
+typedef struct Team_8242D7B0 {
+    char pad0[0x8];
+    Groups_8242D7B0 *groups; /* 0x08 */
+} Team_8242D7B0;
+
+extern int fn_8242C410(Team_8242D7B0 *team);
+extern Player_8242D7B0 *fn_822ABA88(Map_8242D7B0 *map, unsigned int key);
+extern void fn_82F56790(char *list, Callback_8242D7B0 *callback);
+extern void fn_82359C18(Callback_8242D7B0 *callback);
+extern void fn_822C6880(void *aim, __vector4 v);
+extern void fn_822B7620(Player_8242D7B0 *player);
+
+void fn_8242D7B0(Team_8242D7B0 *self, int clearListeners, unsigned int id)
 {
-  int *piVar1;
-  unsigned int *puVar2;
-  unsigned __int64 in_r0;
-  int iVar4;
-  __int64 lVar3;
-  int iVar5;
-  __int64 lVar6;
-  __int64 lVar7;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  unsigned char auStack_40 [16];
-  unsigned int uStack_30;
-  
-  lVar6 = 0;
-  iVar4 = fn_8242C410();
-  if (0 < iVar4) {
-    lVar7 = 0;
-    iVar4 = **(int **)((int)param_1 + 8);
-    do {
-      piVar1 = *(int **)((int)lVar7 + iVar4);
-      lVar3 = fn_822ABA88(*(unsigned int *)(piVar1[4] * 4 + *piVar1),0);
-      iVar5 = (int)in_r0;
-      if (*(int *)((int)lVar3 + 0x24) == param_3) {
-        if (param_2 != 0) {
-          uStack_30 = 0;
-          fn_82F56790(lVar3 + 0x140,auStack_40);
-          fn_82359C18(auStack_40);
-          return;
-        }
-        fn_822C6880(lVar3 + 0xc0);
-        iVar4 = *(int *)((int)lVar3 + 0x114);
-        puVar2 = (unsigned int *)(iVar5 + iVar4 + 0x50 & 0xfffffff0);
-        *puVar2 = in_register_000104d0;
-        puVar2[1] = in_register_000104d4;
-        puVar2[2] = in_register_000104d8;
-        puVar2[3] = in_vr77;
-        *(unsigned int *)(iVar4 + 0x7c) = 0;
-        puVar2 = (unsigned int *)(iVar4 + 0x60U & 0xfffffff0);
-        *puVar2 = in_register_000104d0;
-        puVar2[1] = in_register_000104d4;
-        puVar2[2] = in_register_000104d8;
-        puVar2[3] = in_vr77;
-        fn_822B7620(lVar3);
-        return;
-      }
-      lVar6 = lVar6 + 1;
-      lVar7 = lVar7 + 4;
-      iVar5 = fn_8242C410(param_1);
-    } while ((int)lVar6 < iVar5);
-  }
-  return;
-}
+    int i;
 
+    for (i = 0; i < fn_8242C410(self); i++) {
+        Group_8242D7B0 *group = self->groups->first[i];
+        Player_8242D7B0 *player = fn_822ABA88(group->maps[group->current], 0);
+
+        if (player->id == id) {
+            if (clearListeners != 0) {
+                Callback_8242D7B0 callback;
+
+                callback.impl = 0;
+                fn_82F56790(player->listeners, &callback);
+                fn_82359C18(&callback);
+            } else {
+                Movement_8242D7B0 *movement;
+
+                fn_822C6880(player->aim, __VMXGetReg(77));
+                movement = &player->motion->movement;
+                movement->velocity = __VMXGetReg(77);
+                movement->moving = 0;
+                movement->spin = __VMXGetReg(77);
+                fn_822B7620(player);
+            }
+            return;
+        }
+    }
+}

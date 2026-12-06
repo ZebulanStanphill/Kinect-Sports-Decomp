@@ -1,43 +1,53 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_822ABA88();
+typedef struct Actor_82351510 {
+    char pad0[0x1d0];
+    int visible; /* 0x1d0 */
+} Actor_82351510;
 
+typedef struct Item_82351510 {
+    char pad0[0x14];
+    Actor_82351510 *actor; /* 0x14 */
+} Item_82351510;
 
-void fn_82351510(unsigned __int64 param_1,__int64 param_2)
+typedef struct Map_82351510 {
+    void *allocator;
+    void *head;
+    unsigned int size; /* 0x8 */
+} Map_82351510;
 
+typedef struct Group_82351510 {
+    Map_82351510 **maps; /* 0x00 */
+    char pad4[0xc];
+    int current; /* 0x10 */
+} Group_82351510;
+
+typedef struct Groups_82351510 {
+    Group_82351510 **first; /* 0x0 */
+    Group_82351510 **last;  /* 0x4 */
+} Groups_82351510;
+
+typedef struct Obj_82351510 {
+    char pad0[0x1c];
+    Groups_82351510 *groups; /* 0x1c */
+    char pad20[0x304];
+    int visible; /* 0x324 */
+} Obj_82351510;
+
+extern Item_82351510 *fn_822ABA88(Map_82351510 *map, unsigned int key);
+
+void fn_82351510(Obj_82351510 *self, int visible)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  
-  iVar2 = (int)param_1;
-  if ((int)param_2 != *(int *)(iVar2 + 0x324)) {
-    lVar7 = (__int64)((*(int **)(iVar2 + 0x1c))[1] - **(int **)(iVar2 + 0x1c) >> 2);
-    if (0 < lVar7) {
-      lVar5 = 0;
-      do {
-        uVar3 = 0;
-        piVar1 = *(int **)(**(int **)((int)param_1 + 0x1c) + (int)lVar5);
-        uVar6 = ZEXT48(piVar1);
-        if (*(int *)(*(int *)(piVar1[4] * 4 + *piVar1) + 8) != 0) {
-          uVar4 = (unsigned __int64)(param_2 != 0);
-          do {
-            iVar2 = fn_822ABA88();
-            uVar3 = uVar3 + 1;
-            *(int *)(*(int *)(iVar2 + 0x14) + 0x1d0) = (int)uVar4;
-          } while ((uVar3 & 0xffffffff) <
-                   (unsigned __int64)*(unsigned int *)(*(int *)(((int *)uVar6)[4] * 4 + *(int *)uVar6) + 8));
-        }
-        iVar2 = (int)param_1;
-        lVar7 = lVar7 + -1;
-        lVar5 = lVar5 + 4;
-      } while (lVar7 != 0);
-    }
-    *(int *)(iVar2 + 0x324) = (int)param_2;
-  }
-  return;
-}
+    int count;
+    int i;
+    unsigned int j;
 
+    if (visible == self->visible)
+        return;
+    count = self->groups->last - self->groups->first;
+    for (i = 0; i < count; i++) {
+        Group_82351510 *group = self->groups->first[i];
+
+        for (j = 0; j < group->maps[group->current]->size; j++)
+            fn_822ABA88(group->maps[group->current], j)->actor->visible = visible != 0;
+    }
+    self->visible = visible;
+}

@@ -1,69 +1,77 @@
-extern int fn_82B7F508();
-extern int fn_82B9CF38();
-extern int fn_82B9D1D8();
-extern unsigned int uStack_30;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+/* Applies a vertex fetch patch description to a copied microcode program: the fetch constant's format,
+   flags, stride and offset are written into the fetch instruction's bit fields, followed by the four
+   destination swizzle selects. */
 
+typedef struct PatchDescription_82B7F5B8 {
+    int kind;       /* 0x00: 0 = vertex fetch */
+    int element;    /* 0x04 */
+    int offset;     /* 0x08: byte offset of the instruction in the program */
+    int baseOffset; /* 0x0c */
+} PatchDescription_82B7F5B8;
 
-void fn_82B7F5B8(int param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4)
+typedef struct FetchInfo_82B7F5B8 {
+    int signedFormat; /* 0x00 */
+    int normalize;    /* 0x04 */
+    int roundIndex;   /* 0x08 */
+    int fractional;   /* 0x0c */
+    int exponentSign; /* 0x10 */
+    int format;       /* 0x14 */
+    int exponent;     /* 0x18 */
+    int stride;       /* 0x1c: bytes */
+    int offset;       /* 0x20: bytes */
+} FetchInfo_82B7F5B8;
 
+typedef struct VertexFetch_82B7F5B8 {
+    unsigned int pad0 : 19;
+    unsigned int signedFormat : 1;
+    unsigned int pad1 : 12;
+    unsigned int swizzleX : 3;
+    unsigned int swizzleY : 3;
+    unsigned int swizzleZ : 3;
+    unsigned int swizzleW : 3;
+    unsigned int normalize : 1;
+    unsigned int roundIndex : 1;
+    unsigned int fractional : 1;
+    unsigned int exponentSign : 1;
+    unsigned int format : 6;
+    unsigned int pad2 : 2;
+    unsigned int exponent : 6;
+    unsigned int pad3 : 2;
+    unsigned int stride : 8;
+    unsigned int offset : 23;
+    unsigned int pad4 : 1;
+} VertexFetch_82B7F5B8;
+
+typedef struct Program_82B7F5B8 {
+    unsigned int header[2];
+    unsigned char code[1];
+} Program_82B7F5B8;
+
+extern int fn_82B9D1D8(void *patches, int element, int a, const char **swizzle, void *context, int b, int c);
+extern int fn_82B9CF38(void *patches, int element, FetchInfo_82B7F5B8 *info, void *context, int a, int b);
+extern int fn_82B7F508(char mask);
+
+void fn_82B7F5B8(const PatchDescription_82B7F5B8 *description, Program_82B7F5B8 *program, void *patches,
+                 void *context)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned char * apuStack_60;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  unsigned int uStack_30;
-  
-  apuStack_60 = (unsigned char *)0x0;
-  fn_82B9D1D8(param_3,*(unsigned int *)(param_1 + 4),0,&apuStack_60,param_4,0,0);
-  fn_82B9CF38(param_3,*(unsigned int *)(param_1 + 4),&uStack_50,param_4,0,0);
-  param_2 = *(int *)(param_1 + 8) + param_2;
-  uVar7 = *(unsigned int *)(param_2 + 0xc);
-  *(unsigned int *)(param_2 + 8) = (uStack_50 & 1) << 0xc | *(unsigned int *)(param_2 + 8) & 0xffffefff;
-  uVar1 = (uStack_4c & 1) << 0x13;
-  *(unsigned int *)(param_2 + 0xc) = uVar1 | uVar7 & 0xfff7ffff;
-  uVar2 = (uStack_48 & 1) << 0x12;
-  *(unsigned int *)(param_2 + 0xc) = uVar2 | uVar1 | uVar7 & 0xfff3ffff;
-  uVar3 = (uStack_44 & 1) << 0x11;
-  *(unsigned int *)(param_2 + 0xc) = uVar3 | uVar2 | uVar1 | uVar7 & 0xfff1ffff;
-  uVar4 = (uStack_40 & 1) << 0x10;
-  *(unsigned int *)(param_2 + 0xc) = uVar4 | uVar3 | uVar2 | uVar1 | uVar7 & 0xfff0ffff;
-  uVar5 = (uStack_3c & 0x3f) << 10;
-  *(unsigned int *)(param_2 + 0xc) = uVar5 | uVar4 | uVar3 | uVar2 | uVar1 | uVar7 & 0xfff003ff;
-  *(unsigned int *)(param_2 + 0xc) =
-       (uStack_38 & 0x3f) << 2 | uVar5 | uVar4 | uVar3 | uVar2 | uVar1 | uVar7 & 0xfff00303;
-  *(char *)(param_2 + 0x10) =
-       (char)((int)uStack_34 >> 2) + ((int)uStack_34 < 0 && (uStack_34 & 3) != 0);
-  *(unsigned int *)(param_2 + 0x10) =
-       (((int)uStack_30 >> 2) + (unsigned int)((int)uStack_30 < 0 && (uStack_30 & 3) != 0) +
-       *(int *)(param_1 + 0xc)) * 2 & 0xfffffe | *(unsigned int *)(param_2 + 0x10) & 0xff000001;
-  iVar6 = fn_82B7F508(*apuStack_60);
-  *(unsigned int *)(param_2 + 0xc) = iVar6 << 0x1d | *(unsigned int *)(param_2 + 0xc) & 0x1fffffff;
-  uVar7 = fn_82B7F508(apuStack_60[1]);
-  *(unsigned int *)(param_2 + 0xc) = (uVar7 & 7) << 0x1a | *(unsigned int *)(param_2 + 0xc) & 0xe3ffffff;
-  uVar7 = fn_82B7F508(apuStack_60[2]);
-  *(unsigned int *)(param_2 + 0xc) = (uVar7 & 7) << 0x17 | *(unsigned int *)(param_2 + 0xc) & 0xfc7fffff;
-  uVar7 = fn_82B7F508(apuStack_60[3]);
-  *(unsigned int *)(param_2 + 0xc) = (uVar7 & 7) << 0x14 | *(unsigned int *)(param_2 + 0xc) & 0xff8fffff;
-  return;
-}
+    const char *swizzle = 0;
+    FetchInfo_82B7F5B8 info;
+    VertexFetch_82B7F5B8 *fetch;
 
+    fn_82B9D1D8(patches, description->element, 0, &swizzle, context, 0, 0);
+    fn_82B9CF38(patches, description->element, &info, context, 0, 0);
+    fetch = (VertexFetch_82B7F5B8 *)(program->code + description->offset);
+    fetch->signedFormat = info.signedFormat;
+    fetch->normalize = info.normalize;
+    fetch->roundIndex = info.roundIndex;
+    fetch->fractional = info.fractional;
+    fetch->exponentSign = info.exponentSign;
+    fetch->format = info.format;
+    fetch->exponent = info.exponent;
+    fetch->stride = info.stride / 4;
+    fetch->offset = info.offset / 4 + description->baseOffset;
+    fetch->swizzleX = fn_82B7F508(swizzle[0]);
+    fetch->swizzleY = fn_82B7F508(swizzle[1]);
+    fetch->swizzleZ = fn_82B7F508(swizzle[2]);
+    fetch->swizzleW = fn_82B7F508(swizzle[3]);
+}

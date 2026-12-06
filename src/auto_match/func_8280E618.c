@@ -1,31 +1,31 @@
-typedef unsigned char bool;
-extern unsigned int fStack_14;
-extern unsigned int fStack_18;
-extern unsigned int fStack_1c;
-extern unsigned int fStack_20;
-extern int fn_8280DED0();
+typedef struct Quat_8280E618 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Quat_8280E618;
 
+extern float fn_8280DED0(const Quat_8280E618 *q, const Quat_8280E618 *r, Quat_8280E618 *out);
 
-bool fn_8280E618(double param_1,float *param_2,unsigned __int64 param_3)
-
+/* Returns whether q, flipped onto r's hemisphere, lies within the squared distance tolerance of r. */
+int fn_8280E618(const Quat_8280E618 *q, const Quat_8280E618 *r, float tolerance)
 {
-  float *pfVar1;
-  struct { float first; float second; } stack_pair_20;
+    Quat_8280E618 aligned;
+    float dx;
+    float dy;
+    float dz;
+    float dw;
 
-  float fStack_18;
-  float fStack_14;
-  
-  if (param_2 != &stack_pair_20.first) {
-    stack_pair_20.first = *param_2;
-    stack_pair_20.second = param_2[1];
-    fStack_18 = param_2[2];
-    fStack_14 = param_2[3];
-  }
-  fn_8280DED0(param_2,param_3,&stack_pair_20.first);
-  pfVar1 = (float *)param_3;
-  return (double)((stack_pair_20.first - *pfVar1) * (stack_pair_20.first - *pfVar1) +
-                 (stack_pair_20.second - pfVar1[1]) * (stack_pair_20.second - pfVar1[1]) +
-                 (fStack_14 - pfVar1[3]) * (fStack_14 - pfVar1[3]) +
-                 (fStack_18 - pfVar1[2]) * (fStack_18 - pfVar1[2])) <= param_1;
+    if (q != &aligned) {
+        aligned.x = q->x;
+        aligned.y = q->y;
+        aligned.z = q->z;
+        aligned.w = q->w;
+    }
+    fn_8280DED0(q, r, &aligned);
+    dz = aligned.z - r->z;
+    dw = aligned.w - r->w;
+    dy = aligned.y - r->y;
+    dx = aligned.x - r->x;
+    return dx * dx + (dy * dy + (dw * dw + dz * dz)) <= tolerance;
 }
-

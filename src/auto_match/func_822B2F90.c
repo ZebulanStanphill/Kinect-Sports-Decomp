@@ -1,61 +1,53 @@
-typedef unsigned char bool;
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern int fn_822B2EA8();
-extern unsigned int ltcg_pool_0_0f;
-extern V16 vectorCompareEqualToFloatingPoint();
-extern V16 vectorSubtractFloatingPoint();
+// Projects `position` onto the closest quad edge (fn_822B2EA8) and returns the edge index with
+// the parameter of the projected point along that edge (0 for a degenerate edge).
 
+#include "xdk/vectorintrinsics.h"
 
-float * fn_822B2F90(float *param_1,int param_2)
+typedef struct Closest_822B2F90 {
+    int edge;        /* 0x00 */
+    __vector4 point; /* 0x10 */
+} Closest_822B2F90;
 
+typedef struct Quad_822B2F90 {
+    __vector4 pad0;
+    __vector4 corner[4]; /* 0x10 */
+} Quad_822B2F90;
+
+typedef struct EdgePoint_822B2F90 {
+    int edge; /* 0x0 */
+    float t;  /* 0x4 */
+} EdgePoint_822B2F90;
+
+extern void fn_822B2EA8(Closest_822B2F90 *out, const Quad_822B2F90 *quad, __vector4 position);
+
+static __forceinline int Vector3Equal(__vector4 a, __vector4 b)
 {
-  float fVar1;
-  unsigned int uVar2;
-  float *pfVar3;
-  int in_r0;
-  unsigned __int64 uVar4;
-  unsigned char in_cr6;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs43 [16];
-  unsigned char in_vs44 [16];
-  unsigned char in_vs45 [16];
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float afStack_40 [10];
-  
-  fn_822B2EA8(afStack_40);
-  uVar4 = (unsigned __int64)(unsigned int)afStack_40[0] + 1;
-  uVar2 = (int)(((unsigned __int64)(unsigned int)afStack_40[0] + 1 & 0xffffffff) << 4) + param_2 & 0xfffffff0;
-  fVar7 = *(float *)(uVar2 + 4);
-  fVar8 = *(float *)(uVar2 + 8);
-  uVar2 = (int)((uVar4 + ((__int64)((int)uVar4 >> 2) +
-                          (unsigned __int64)((int)uVar4 < 0 && (uVar4 & 3) != 0) & 0x3fffffff) * -4 + 1 &
-                0xffffffff) << 4) + param_2 & 0xfffffff0;
-  fVar5 = *(float *)(uVar2 + 4);
-  fVar6 = *(float *)(uVar2 + 8);
-  vectorSubtractFloatingPoint(in_vs32,in_vs45);
-  vectorCompareEqualToFloatingPoint(in_vs43,in_vs44);
-  fVar1 = ltcg_pool_0_0f;
-  if (!(bool)(in_cr6 >> 3 & 1)) {
-    fVar1 = fVar5 * fVar5 + 0.0 + fVar6 * fVar6;
-    vectorSubtractFloatingPoint(in_vs43,in_vs45);
-    pfVar3 = (float *)((int)afStack_40 + in_r0 & 0xfffffff0);
-    *pfVar3 = fVar1;
-    pfVar3[1] = fVar1;
-    pfVar3[2] = fVar1;
-    pfVar3[3] = fVar1;
-    fVar1 = fVar5 * fVar7 + 0.0 + fVar6 * fVar8;
-    pfVar3 = (float *)((int)afStack_40 + in_r0 & 0xfffffff0);
-    *pfVar3 = fVar1;
-    pfVar3[1] = fVar1;
-    pfVar3[2] = fVar1;
-    pfVar3[3] = fVar1;
-    fVar1 = afStack_40[0] / afStack_40[0];
-  }
-  param_1[1] = fVar1;
-  *param_1 = afStack_40[0];
-  return param_1;
+    unsigned int cr = 0;
+
+    __vcmpeqfpR(__vpermwi(a, 24), __vpermwi(b, 24), &cr);
+    return (cr & 0x80) != 0;
 }
 
+EdgePoint_822B2F90 *fn_822B2F90(EdgePoint_822B2F90 *out, const Quad_822B2F90 *quad, __vector4 position)
+{
+    Closest_822B2F90 closest;
+    __vector4 start;
+    __vector4 edge;
+    __vector4 lengthSq;
+    __vector4 along;
+    float t;
+
+    fn_822B2EA8(&closest, quad, position);
+    start = quad->corner[closest.edge];
+    edge = __vsubfp(quad->corner[(closest.edge + 1) % 4], start);
+    if (Vector3Equal(edge, __VMXGetReg(77))) {
+        t = 0.0f;
+    } else {
+        lengthSq = __vmsum3fp(edge, edge);
+        along = __vmsum3fp(edge, __vsubfp(closest.point, start));
+        t = along.vector4_f32[0] / lengthSq.vector4_f32[0];
+    }
+    out->t = t;
+    out->edge = closest.edge;
+    return out;
+}

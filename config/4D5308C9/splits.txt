@@ -36377,7 +36377,7 @@ auto_match/func_824C8FA8.c:
 auto_match/func_824C9080.c:
 	.text       start:0x824C9080 end:0x824C91E8
 
-auto_match/func_824C91E8.c:
+auto_match/func_824C91E8.cpp:
 	.text       start:0x824C91E8 end:0x824C9298
 
 auto_match/func_824C9298.cpp:

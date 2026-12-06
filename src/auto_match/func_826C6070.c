@@ -1,46 +1,70 @@
-extern unsigned int *auStack_40;
-extern int fn_82696330();
-extern int fn_826C5FD0();
+typedef struct StringNode_826C6070 {
+    const char *data;
+    int pad4[3];
+    unsigned int size;
+} StringNode_826C6070;
 
+typedef struct String_826C6070 {
+    StringNode_826C6070 *node;
+} String_826C6070;
 
-void fn_826C6070(int param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned char param_4)
+typedef struct Value_826C6070 {
+    unsigned char type;
+    char pad1[15];
+} Value_826C6070;
 
+typedef struct Members_826C6070 Members_826C6070;
+
+typedef struct MembersVtbl_826C6070 {
+    void *slots[11];
+    unsigned char (*GetMember)(Members_826C6070 *self, void *context, String_826C6070 *name,
+                               Value_826C6070 *value);
+} MembersVtbl_826C6070;
+
+struct Members_826C6070 {
+    MembersVtbl_826C6070 *vtable;
+};
+
+typedef struct Object_826C6070 {
+    char pad0[0x10];
+    Members_826C6070 members;
+    char pad14[0x20];
+    unsigned char handlerMask;
+} Object_826C6070;
+
+extern unsigned char fn_826C5FD0(void *context, String_826C6070 *name);
+extern void fn_82696330(Value_826C6070 *value);
+
+void fn_826C6070(Object_826C6070 *self, void *context, String_826C6070 *name, unsigned char enable)
 {
-  char *pcVar1;
-  char cVar2;
-  unsigned char bVar3;
-  unsigned __int64 uVar4;
-  unsigned char auStack_40 [16];
-  
-  if ((unsigned int)((unsigned int *)*param_3)[4] < 3) {
-    return;
-  }
-  pcVar1 = *(char **)*param_3;
-  if (*pcVar1 != 'o') {
-    return;
-  }
-  if (pcVar1[1] != 'n') {
-    return;
-  }
-  auStack_40[0] = 0;
-  cVar2 = (**(int (***)())(*(int *)(param_1 + 0x10) + 0x2c))(param_1 + 0x10,param_2,param_3,auStack_40);
-  if (cVar2 == '\0') {
-    if (param_4 != 0) goto LAB_826c6124;
-  }
-  else if (param_4 == 0) goto LAB_826c6124;
-  uVar4 = (unsigned __int64)param_4;
-  bVar3 = fn_826C5FD0(param_2,param_3);
-  if (bVar3 != 0) {
-    if ((uVar4 & 0xffffffff) == 0) {
-      bVar3 = *(unsigned char *)(param_1 + 0x34) | bVar3;
-    }
-    else {
-      bVar3 = *(unsigned char *)(param_1 + 0x34) & ~bVar3;
-    }
-    *(unsigned char *)(param_1 + 0x34) = bVar3;
-  }
-LAB_826c6124:
-  fn_82696330(auStack_40);
-  return;
-}
+    StringNode_826C6070 *node = name->node;
 
+    if (node->size > 2 && node->data[0] == 'o' && node->data[1] == 'n') {
+        Value_826C6070 value;
+        unsigned char found;
+        unsigned char mask;
+
+        value.type = 0;
+        found = self->members.vtable->GetMember(&self->members, context, name, &value);
+        /* Update the mask only when the member's presence agrees with enable. */
+        if (found) {
+            if (enable) {
+                /* present while enabling: update below */
+            } else {
+                goto done;
+            }
+        } else if (enable) {
+            goto done;
+        }
+        mask = fn_826C5FD0(context, name);
+        if (mask != 0) {
+            if (enable) {
+                self->handlerMask &= ~mask;
+            } else {
+                self->handlerMask |= mask;
+            }
+        }
+    done:
+        fn_82696330(&value);
+    }
+}

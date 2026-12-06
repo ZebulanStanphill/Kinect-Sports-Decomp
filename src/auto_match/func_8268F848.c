@@ -1,35 +1,33 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8268F7F8();
+typedef struct Block_8268F848 {
+    unsigned int start;
+    int a;
+    int b;
+} Block_8268F848;
 
+typedef struct Heap_8268F848 {
+    char pad0[0x10];
+    unsigned int blockSize;
+    char pad14[0x8];
+    Block_8268F848 blocks[0x20];
+    unsigned int blockCount;
+} Heap_8268F848;
 
-unsigned __int64 fn_8268F848(int param_1,unsigned int param_2)
+extern unsigned int fn_8268F7F8(Heap_8268F848 *heap, unsigned int address);
 
+static unsigned char Contains(Heap_8268F848 *heap, Block_8268F848 *block, unsigned int address)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  unsigned __int64 uVar3;
-  
-  uVar3 = fn_8268F7F8();
-  if ((uVar3 & 0xffffffff) != 0) {
-    uVar1 = *(unsigned int *)((int)uVar3 * 0xc + param_1 + 0x10);
-    if ((param_2 < uVar1) || (bVar2 = true, *(int *)(param_1 + 0x10) + uVar1 <= param_2)) {
-      bVar2 = false;
-    }
-    if (bVar2) {
-      return uVar3 - 1;
-    }
-  }
-  if ((uVar3 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 0x19c)) {
-    uVar1 = *(unsigned int *)((int)uVar3 * 0xc + param_1 + 0x1c);
-    if ((param_2 < uVar1) || (bVar2 = true, *(int *)(param_1 + 0x10) + uVar1 <= param_2)) {
-      bVar2 = false;
-    }
-    if (bVar2) {
-      return uVar3;
-    }
-  }
-  return (unsigned __int64)*(unsigned int *)(param_1 + 0x19c);
+    return address >= block->start && address < heap->blockSize + block->start;
 }
 
+unsigned int fn_8268F848(Heap_8268F848 *heap, unsigned int address)
+{
+    unsigned int index = fn_8268F7F8(heap, address);
+
+    if (index != 0 && Contains(heap, &heap->blocks[index - 1], address)) {
+        return index - 1;
+    }
+    if (index < heap->blockCount && Contains(heap, &heap->blocks[index], address)) {
+        return index;
+    }
+    return heap->blockCount;
+}

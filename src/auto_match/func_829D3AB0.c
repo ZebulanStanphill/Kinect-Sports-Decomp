@@ -1,58 +1,64 @@
-extern unsigned int *auStack_b0;
-extern unsigned int *auStack_c0;
-extern int fn_829D3A28();
-extern int fn_82F67FE8();
-extern int fn_82F68958();
+/* Parses a "%d,%d,%d,%d,%d,%d,%s" record: six counters (the first three scaled by 100), a rate derived from
+   the last three, and four comma-separated digit strings. */
 
+typedef struct Digits_829D3AB0 {
+    int vals[20];       /* 0x00 */
+    unsigned int count; /* 0x50 */
+} Digits_829D3AB0;
 
-unsigned __int64 fn_829D3AB0(unsigned __int64 param_1,int *param_2)
+typedef struct Record_829D3AB0 {
+    int first;                 /* 0x00 */
+    int second;                /* 0x04 */
+    int third;                 /* 0x08 */
+    unsigned int high;         /* 0x0c: fifth value */
+    unsigned int low;          /* 0x10: fourth value */
+    unsigned int total;        /* 0x14 */
+    unsigned int rate;         /* 0x18 */
+    Digits_829D3AB0 digits[4]; /* 0x1c */
+} Record_829D3AB0;
 
+extern int fn_82F67FE8(const char *src, const char *fmt, ...);
+extern char *fn_82F68958(char *string, const char *control, char **context);
+extern int fn_829D3A28(const char *s, Digits_829D3AB0 *o);
+
+int fn_829D3AB0(const char *text, Record_829D3AB0 *record)
 {
-  int iVar4;
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  int *piVar7;
-  int *piVar8;
-  unsigned int auStack_c0 [4];
-  unsigned char auStack_b0 [176];
-  
-  piVar8 = param_2 + 2;
-  piVar7 = param_2 + 1;
-  iVar4 = fn_82F67FE8(param_1,0xffffffff82057450,param_2,piVar7,piVar8,param_2 + 4,param_2 + 3
-                            ,param_2 + 5);
-  if (iVar4 == 7) {
-    uVar5 = (unsigned __int64)(unsigned int)param_2[4];
-    *piVar7 = *piVar7 * 100;
-    uVar6 = (unsigned __int64)(unsigned int)param_2[3];
-    *param_2 = *param_2 * 100;
-    *piVar8 = *piVar8 * 100;
-    if (uVar5 < uVar6) {
-      uVar6 = uVar6 - uVar5;
-      trapWord(6,uVar6,0);
-      param_2[6] = (int)((unsigned __int64)(unsigned int)param_2[5] / (uVar6 & 0xffffffff));
-    }
-    else {
-      param_2[6] = 0;
-    }
-    auStack_c0[0] = 0;
-    uVar1 = fn_82F68958(auStack_b0,0xffffffff82196fac,auStack_c0);
-    uVar2 = fn_82F68958(auStack_c0[0],0xffffffff82196fac,auStack_c0);
-    uVar3 = fn_82F68958(auStack_c0[0],0xffffffff82196fac,auStack_c0);
-    uVar5 = (unsigned __int64)auStack_c0[0];
-    uVar1 = fn_829D3A28(uVar1,param_2 + 7);
-    if ((-1 < (int)uVar1) && (uVar1 = fn_829D3A28(uVar2,param_2 + 0x1c), -1 < (int)uVar1)) {
-      uVar1 = fn_829D3A28(uVar3,param_2 + 0x31);
-      if (-1 < (int)uVar1) {
-        uVar1 = fn_829D3A28(uVar5,param_2 + 0x46);
-      }
-    }
-  }
-  else {
-    uVar1 = 0xffffffff80004005;
-  }
-  return uVar1;
-}
+    char buffer[120];
+    char *context;
+    char *token0;
+    char *token1;
+    char *token2;
+    char *token3;
+    int result;
 
+    if (fn_82F67FE8(text, "%d,%d,%d,%d,%d,%d,%s", &record->first, &record->second, &record->third,
+                    &record->low, &record->high, &record->total, buffer, sizeof(buffer)) != 7) {
+        return (int)0x80004005;
+    }
+    record->first *= 100;
+    record->second *= 100;
+    record->third *= 100;
+    if (record->high <= record->low) {
+        record->rate = 0;
+    } else {
+        record->rate = record->total / (record->high - record->low);
+    }
+    context = 0;
+    token0 = fn_82F68958(buffer, ",", &context);
+    token1 = fn_82F68958(context, ",", &context);
+    token2 = fn_82F68958(context, ",", &context);
+    token3 = context;
+    result = fn_829D3A28(token0, &record->digits[0]);
+    if (result < 0) {
+        return result;
+    }
+    result = fn_829D3A28(token1, &record->digits[1]);
+    if (result < 0) {
+        return result;
+    }
+    result = fn_829D3A28(token2, &record->digits[2]);
+    if (result < 0) {
+        return result;
+    }
+    return fn_829D3A28(token3, &record->digits[3]);
+}

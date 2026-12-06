@@ -1,57 +1,53 @@
-extern int fn_826F6968();
+typedef struct Event_826F6AB0 {
+    int type;
+    float x;
+    float y;
+    short value;
+    unsigned char m0e;
+    unsigned char flags;
+    unsigned char index;
+} Event_826F6AB0;
 
+typedef struct EventQueue_826F6AB0 {
+    Event_826F6AB0 events[100];
+    unsigned int head;
+    unsigned int count;
+    float positions[4][2];
+    unsigned int pending;
+} EventQueue_826F6AB0;
 
-__int64 fn_826F6AB0(__int64 param_1)
+extern Event_826F6AB0 *fn_826F6968(EventQueue_826F6AB0 *queue);
 
+Event_826F6AB0 *fn_826F6AB0(EventQueue_826F6AB0 *queue)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  int iVar10;
-  unsigned int uVar6;
-  
-  iVar1 = *(int *)((int)param_1 + 0x7d4);
-  uVar5 = 0;
-  uVar6 = 0;
-  if (iVar1 == 0) {
-    uVar7 = 0;
-    uVar8 = 1;
-    lVar9 = param_1 + 0x7dc;
-    do {
-      if ((*(unsigned int *)((int)param_1 + 0x7f8) & uVar8) != 0) {
-        puVar4 = (unsigned int *)fn_826F6968(param_1);
-        *puVar4 = (int)uVar5;
-        *(char *)(puVar4 + 4) = (char)uVar7;
-        puVar4[1] = ((unsigned int *)lVar9)[-1];
-        uVar6 = *(unsigned int *)lVar9;
-        *(unsigned char *)((int)puVar4 + 0xf) = 0x40;
-        puVar4[2] = uVar6;
-        *(short *)(puVar4 + 3) = (short)uVar5;
-        *(unsigned int *)((int)param_1 + 0x7f8) = *(unsigned int *)((int)param_1 + 0x7f8) & ~(unsigned int)uVar8;
-      }
-      uVar6 = (unsigned int)uVar5;
-      uVar7 = uVar7 + 1;
-      lVar9 = lVar9 + 8;
-      uVar8 = (uVar8 & 0x7fffffff) << 1;
-    } while ((uVar7 & 0xffffffff) < 4);
-    iVar1 = *(int *)((int)param_1 + 0x7d4);
-    if (iVar1 == 0) {
-      return 0;
-    }
-  }
-  iVar3 = (int)param_1;
-  uVar2 = *(unsigned int *)(iVar3 + 2000);
-  iVar10 = uVar2 + 1;
-  *(int *)(iVar3 + 0x7d4) = iVar1 + -1;
-  *(int *)(iVar3 + 2000) = iVar10;
-  if (iVar10 == 100) {
-    *(unsigned int *)(iVar3 + 2000) = uVar6;
-  }
-  return (unsigned __int64)uVar2 * 0x14 + param_1;
-}
+    unsigned int head;
 
+    if (queue->count == 0) {
+        unsigned int i;
+        unsigned int mask;
+
+        for (i = 0, mask = 1; i < 4; i++, mask <<= 1) {
+            if (queue->pending & mask) {
+                Event_826F6AB0 *event = fn_826F6968(queue);
+
+                event->type = 0;
+                event->index = (unsigned char)i;
+                event->x = queue->positions[i][0];
+                event->y = queue->positions[i][1];
+                event->flags = 0x40;
+                event->value = 0;
+                queue->pending &= ~mask;
+            }
+        }
+        if (queue->count == 0) {
+            return 0;
+        }
+    }
+    head = queue->head;
+    queue->count--;
+    queue->head = head + 1;
+    if (queue->head == 100) {
+        queue->head = 0;
+    }
+    return &queue->events[head];
+}

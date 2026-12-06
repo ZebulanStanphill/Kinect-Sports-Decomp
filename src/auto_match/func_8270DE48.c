@@ -1,54 +1,42 @@
-extern unsigned int fStack_34;
-extern unsigned int fStack_3c;
-extern unsigned int fStack_40;
-extern int fn_8268D1D0();
-extern int fn_8270D7A0();
-extern unsigned int uStack_30;
-extern unsigned int uStack_38;
+typedef struct Map_8270DE48 Map_8270DE48;
 
+typedef struct Region_8270DE48 {
+    float x1;
+    float y1;
+    float x2;
+    float y2;
+    char shape[0x18];
+} Region_8270DE48;
 
-void fn_8270DE48(int param_1)
+struct Map_8270DE48 {
+    char pad0[0x160];
+    Region_8270DE48 *regions;
+    unsigned int regionCount;
+};
 
+extern void fn_8270D7A0(Map_8270DE48 *map, float *px, float *py);
+extern void fn_8268D1D0(void *shape, float x1, float y1, float x2, float y2, float *points);
+
+void fn_8270DE48(Map_8270DE48 *map)
 {
-  int iVar1;
-  float *pfVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  unsigned int uVar5;
-  __int64 lVar6;
-  float fStack_40;
-  float fStack_3c;
-  unsigned int uStack_38;
-  float fStack_34;
-  unsigned int uStack_30;
-  float afStack_2c [11];
-  
-  uVar5 = 0;
-  if (*(int *)(param_1 + 0x164) != 0) {
-    lVar6 = 0;
-    do {
-      lVar4 = lVar6 + (unsigned __int64)*(unsigned int *)(param_1 + 0x160);
-      fStack_40 = *(float *)((int)lVar6 + *(unsigned int *)(param_1 + 0x160));
-      iVar1 = (int)lVar4;
-      if (fStack_40 < *(float *)(iVar1 + 8)) {
-        fStack_3c = *(float *)(iVar1 + 4);
-        afStack_2c[0] = *(float *)(iVar1 + 0xc);
-        if (fStack_3c < afStack_2c[0]) {
-          uStack_38 = *(unsigned int *)(iVar1 + 8);
-          fStack_34 = fStack_3c;
-          uStack_30 = uStack_38;
-          uVar3 = fn_8270D7A0(param_1,&fStack_40,&fStack_3c);
-          uVar3 = fn_8270D7A0(uVar3,&uStack_38,&fStack_34);
-          fn_8270D7A0(uVar3,&uStack_30,afStack_2c);
-          pfVar2 = (float *)lVar4;
-          fn_8268D1D0((double)*pfVar2,(double)pfVar2[1],(double)pfVar2[2],(double)pfVar2[3],
-                            lVar4 + 0x10);
-        }
-      }
-      uVar5 = uVar5 + 1;
-      lVar6 = lVar6 + 0x28;
-    } while (uVar5 < *(unsigned int *)(param_1 + 0x164));
-  }
-  return;
-}
+    unsigned int i;
 
+    for (i = 0; i < map->regionCount; i++) {
+        Region_8270DE48 *region = &map->regions[i];
+
+        if (region->x1 < region->x2 && region->y1 < region->y2) {
+            float points[6];
+
+            points[0] = region->x1;
+            points[1] = region->y1;
+            points[2] = region->x2;
+            points[3] = region->y1;
+            points[4] = region->x2;
+            points[5] = region->y2;
+            fn_8270D7A0(map, &points[0], &points[1]);
+            fn_8270D7A0(map, &points[2], &points[3]);
+            fn_8270D7A0(map, &points[4], &points[5]);
+            fn_8268D1D0(region->shape, region->x1, region->y1, region->x2, region->y2, points);
+        }
+    }
+}
