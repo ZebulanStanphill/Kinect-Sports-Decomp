@@ -1,190 +1,154 @@
-typedef unsigned char bool;
-extern unsigned int lbl_8202E370;
-extern unsigned int lbl_8202E380;
+typedef struct TypeDesc_82918760 {
+    unsigned short typeClass; /* 0x0 */
+    char pad02[0x2];
+    unsigned short rows;        /* 0x4 */
+    unsigned short columns;     /* 0x6 */
+    unsigned short elements;    /* 0x8 */
+    unsigned short memberCount; /* 0xa */
+} TypeDesc_82918760;
 
+typedef struct Constant_82918760 Constant_82918760;
 
-unsigned int fn_82918760(int param_1,unsigned __int64 param_2,int param_3,unsigned int param_4,__int64 param_5)
+typedef int (*SetConstants_82918760)(void *device, unsigned int start, const unsigned int *data,
+                                     unsigned int *scratch, unsigned int count);
 
+struct Constant_82918760 {
+    char pad00[0x8];
+    unsigned short padding;       /* 0x08 */
+    unsigned short registerIndex; /* 0x0a */
+    unsigned short registerCount; /* 0x0c */
+    char pad0E[0xa];
+    TypeDesc_82918760 *type;   /* 0x18 */
+    SetConstants_82918760 set; /* 0x1c */
+    unsigned int *scratch;     /* 0x20 */
+    char pad24[0x8];
+    int registersPerElement;     /* 0x2c */
+    unsigned int size;           /* 0x30 */
+    unsigned int elementSize;    /* 0x34 */
+    Constant_82918760 **members; /* 0x38 */
+};
+
+extern unsigned int lbl_8202E370[4];
+extern unsigned int lbl_8202E380[4];
+
+int fn_82918760(Constant_82918760 *self, void *device, const unsigned int *data, unsigned int count,
+                unsigned int offset)
 {
-  bool bVar1;
-  unsigned short uVar2;
-  unsigned short uVar3;
-  unsigned short *puVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned char *puVar8;
-  __int64 lVar9;
-  unsigned int *puVar10;
-  unsigned int uVar12;
-  unsigned __int64 uVar11;
-  unsigned int uVar14;
-  __int64 lVar13;
-  int iVar17;
-  unsigned __int64 uVar15;
-  unsigned __int64 uVar16;
-  int iVar18;
-  unsigned __int64 uVar19;
-  unsigned __int64 uVar20;
-  int iVar21;
-  __int64 lVar22;
-  
-  puVar4 = *(unsigned short **)(param_1 + 0x18);
-  iVar21 = *(int *)(param_1 + 0x20);
-  uVar2 = *puVar4;
-  if (uVar2 == 0) {
-    uVar2 = puVar4[4];
-    bVar1 = uVar2 < param_4;
-  }
-  else {
-    if (uVar2 == 1) {
-      uVar20 = (unsigned __int64)puVar4[3];
-    }
-    else {
-      if (2 < uVar2) {
-        if (uVar2 != 3) {
-          if (uVar2 != 5) {
-            return 0x80004001;
-          }
-          uVar20 = (unsigned __int64)param_4 / (unsigned __int64)*(unsigned int *)(param_1 + 0x34);
-          trapWord(6,(unsigned __int64)*(unsigned int *)(param_1 + 0x34),0);
-          if (puVar4[4] < uVar20) {
-            uVar20 = (unsigned __int64)puVar4[4];
-          }
-          uVar19 = 0;
-          if (uVar20 != 0) {
-            do {
-              uVar12 = 0;
-              if (puVar4[5] != 0) {
-                iVar21 = 0;
-                do {
-                  iVar18 = *(int *)(iVar21 + *(int *)(param_1 + 0x38));
-                  uVar6 = fn_82918760(iVar18,param_2,param_3,*(unsigned int *)(iVar18 + 0x30),
-                                        param_5);
-                  if ((int)uVar6 < 0) {
-                    return uVar6;
-                  }
-                  uVar12 = uVar12 + 1;
-                  iVar21 = iVar21 + 4;
-                  param_3 = *(int *)(iVar18 + 0x30) * 4 + param_3;
-                } while (uVar12 < puVar4[5]);
-              }
-              uVar19 = uVar19 + 1;
-            } while ((uVar19 & 0xffffffff) < uVar20);
-          }
-          return 0;
-        }
-        uVar12 = (unsigned int)puVar4[3];
-        uVar6 = (unsigned int)puVar4[2];
-        uVar19 = (__int64)(int)(unsigned int)puVar4[2] * (__int64)(int)(unsigned int)puVar4[3];
-        uVar20 = param_4 / uVar19;
-        trapWord(6,uVar19,0);
-        if (puVar4[4] < uVar20) {
-          uVar20 = (unsigned __int64)puVar4[4];
-        }
-        param_4 = (unsigned int)uVar20;
-        uVar7 = 0;
-        iVar18 = iVar21;
-        if (uVar20 != 0) {
-          puVar10 = (unsigned int *)(iVar21 + -4);
-          do {
-            uVar14 = 0;
-            if (uVar12 != 0) {
-              do {
-                uVar12 = 0;
-                if (uVar6 != 0) {
-                  do {
-                    iVar17 = uVar6 * uVar7 + uVar12;
-                    uVar12 = uVar12 + 1;
-                    puVar10 = puVar10 + 1;
-                    *puVar10 = *(unsigned int *)((iVar17 * (unsigned int)puVar4[3] + uVar14) * 4 + param_3);
-                    uVar6 = (unsigned int)puVar4[2];
-                  } while (uVar12 < uVar6);
-                }
-                uVar12 = (unsigned int)puVar4[3];
-                uVar14 = uVar14 + 1;
-              } while (uVar14 < uVar12);
-            }
-            uVar7 = uVar7 + 1;
-          } while (uVar7 < uVar20);
-        }
-        goto LAB_8291892c;
-      }
-      uVar20 = (__int64)(int)(unsigned int)puVar4[3] * (__int64)(int)(unsigned int)puVar4[2];
-    }
-    uVar2 = puVar4[4];
-    uVar19 = (unsigned __int64)param_4;
-    param_4 = (unsigned int)(uVar19 / uVar20);
-    trapWord(6,uVar20,0);
-    bVar1 = (unsigned __int64)uVar2 < uVar19 / uVar20;
-  }
-  iVar18 = param_3;
-  if (bVar1) {
-    param_4 = (unsigned int)uVar2;
-  }
-LAB_8291892c:
-  iVar17 = iVar18;
-  if (*(short *)(param_1 + 8) != 0) {
-    if (*puVar4 == 3) {
-      uVar2 = puVar4[2];
-      uVar3 = puVar4[3];
-    }
-    else {
-      uVar2 = puVar4[3];
-      uVar3 = puVar4[2];
-    }
-    uVar20 = (unsigned __int64)uVar2;
-    if ((uVar2 & 3) != 0) {
-      if (*(short *)(param_1 + 8) == 1) {
-        puVar8 = &lbl_8202E380;
-      }
-      else {
-        puVar8 = &lbl_8202E370;
-      }
-      uVar11 = (__int64)(int)(unsigned int)uVar3 * (__int64)(int)param_4;
-      uVar19 = uVar20 + 3 & 0xfffffffc;
-      iVar17 = iVar21;
-      if (uVar11 != 0) {
-        lVar13 = (__int64)(int)uVar11 * (__int64)(int)uVar19;
-        lVar9 = (__int64)(int)uVar11 * (__int64)(int)(unsigned int)uVar2;
-        do {
-          uVar11 = uVar11 - 1;
-          lVar9 = lVar9 - uVar20;
-          lVar13 = lVar13 - uVar19;
-          uVar16 = uVar20;
-          uVar5 = uVar20;
-          if ((unsigned int)uVar2 < uVar19) {
-            lVar22 = uVar19 - uVar20;
-            uVar15 = uVar19;
-            do {
-              uVar15 = uVar15 - 1;
-              *(unsigned int *)((int)((lVar13 + uVar15 & 0xffffffff) << 2) + iVar21) =
-                   *(unsigned int *)(puVar8 + ((unsigned int)((uVar15 & 0xffffffff) << 2) & 0xc));
-              lVar22 = lVar22 + -1;
-            } while (lVar22 != 0);
-          }
-          for (; uVar5 != 0; uVar5 = uVar5 - 1) {
-            uVar16 = uVar16 - 1;
-            *(unsigned int *)((int)((lVar13 + uVar16 & 0xffffffff) << 2) + iVar21) =
-                 *(unsigned int *)((int)((lVar9 + uVar16 & 0xffffffff) << 2) + iVar18);
-          }
-        } while ((uVar11 & 0xffffffff) != 0);
-      }
-    }
-  }
-  uVar20 = (__int64)*(int *)(param_1 + 0x2c) * (__int64)(int)param_4;
-  if ((unsigned __int64)*(unsigned short *)(param_1 + 0xc) < (uVar20 & 0xffffffff)) {
-    uVar20 = (unsigned __int64)*(unsigned short *)(param_1 + 0xc);
-  }
-  if (*(int (***)())(param_1 + 0x1c) == (int (**)())0x0) {
-    uVar12 = 0x80004005;
-  }
-  else {
-    uVar12 = (**(int (***)())(param_1 + 0x1c))
-                       (param_2,(unsigned __int64)*(unsigned short *)(param_1 + 10) + param_5,iVar17,iVar21,uVar20)
-    ;
-    uVar12 = (int)uVar12 >> 0x1f & uVar12;
-  }
-  return uVar12;
-}
+    TypeDesc_82918760 *type = self->type;
+    unsigned int *scratch = self->scratch;
+    const unsigned int *values = data;
+    unsigned int elements;
+    unsigned int structs;
+    unsigned int element;
+    unsigned int width;
+    unsigned int height;
+    unsigned int padded;
+    unsigned int rowCount;
+    unsigned int i;
+    unsigned int j;
+    unsigned int k;
+    const unsigned int *fill;
+    unsigned int *out;
+    int hr;
 
+    switch (type->typeClass) {
+    case 0:
+        elements = count;
+        if (elements > type->elements) {
+            elements = type->elements;
+        }
+        break;
+    case 1:
+        elements = count / type->columns;
+        if (elements > type->elements) {
+            elements = type->elements;
+        }
+        break;
+    case 2:
+        elements = count / (type->columns * type->rows);
+        if (elements > type->elements) {
+            elements = type->elements;
+        }
+        break;
+    case 3:
+        elements = count / (type->rows * type->columns);
+        if (elements > type->elements) {
+            elements = type->elements;
+        }
+        out = scratch;
+        for (element = 0; element < elements; element++) {
+            for (j = 0; j < type->columns; j++) {
+                for (i = 0; i < type->rows; i++) {
+                    *out++ = data[(type->rows * element + i) * type->columns + j];
+                }
+            }
+        }
+        values = scratch;
+        break;
+    case 5:
+        structs = count / self->elementSize;
+        if (structs > type->elements) {
+            structs = type->elements;
+        }
+        for (element = 0; element < structs; element++) {
+            for (i = 0; i < type->memberCount; i++) {
+                Constant_82918760 *member = self->members[i];
+
+                hr = fn_82918760(member, device, values, member->size, offset);
+                if (hr < 0) {
+                    return hr;
+                }
+                values += member->size;
+            }
+        }
+        return 0;
+    default:
+        return 0x80004001;
+    }
+
+    if (self->padding != 0) {
+        if (type->typeClass != 3) {
+            width = type->columns;
+            height = type->rows;
+        } else {
+            width = type->rows;
+            height = type->columns;
+        }
+        if ((width & 3) != 0) {
+            if (self->padding == 1) {
+                fill = lbl_8202E380;
+            } else {
+                fill = lbl_8202E370;
+            }
+            padded = (width + 3) & ~3;
+            rowCount = height * elements;
+            if (rowCount != 0) {
+                do {
+                    rowCount--;
+                    for (k = padded; k > width;) {
+                        k--;
+                        scratch[rowCount * padded + k] = fill[k & 3];
+                    }
+                    for (k = width; k != 0;) {
+                        k--;
+                        scratch[rowCount * padded + k] = values[rowCount * width + k];
+                    }
+                } while (rowCount != 0);
+            }
+            values = scratch;
+        }
+    }
+
+    count = self->registersPerElement * elements;
+    if (count > self->registerCount) {
+        count = self->registerCount;
+    }
+    if (self->set == 0) {
+        return 0x80004005;
+    }
+    hr = self->set(device, self->registerIndex + offset, values, scratch, count);
+    if (hr < 0) {
+        return hr;
+    }
+    return 0;
+}

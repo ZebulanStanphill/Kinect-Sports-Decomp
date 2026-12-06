@@ -1,67 +1,85 @@
-extern int fn_82964588();
-extern int fn_82F691F0();
+extern const char lbl_8201261C[];
+extern const char lbl_821CE344[];
+extern const char lbl_821CE348[];
+extern const char lbl_8200BEFC[];
+extern const char lbl_82029A14[];
+extern const char lbl_82029A30[];
+extern const char lbl_82029A34[];
 
+typedef struct Effect_8296DA28 Effect_8296DA28;
 
-unsigned __int64
-fn_8296DA28(int param_1,unsigned int param_2,int param_3,unsigned int param_4,unsigned int param_5)
+typedef struct EffectVtbl_8296DA28 {
+    void *slot00;
+    void *slot04;
+    void *slot08;
+    int (*Reset)(Effect_8296DA28 *self); /* 0x0c */
+} EffectVtbl_8296DA28;
 
+struct Effect_8296DA28 {
+    EffectVtbl_8296DA28 *vtbl; /* 0x00 */
+    unsigned int kind;         /* 0x04 */
+    char pad08[0x20];
+    char state[0x4c]; /* 0x28 */
+    int params[18];   /* 0x74 */
+    char padBC[0x4];
+    unsigned int width;  /* 0xc0 */
+    void *source;        /* 0xc4 */
+    unsigned int height; /* 0xc8 */
+    unsigned int depth;  /* 0xcc */
+    void *buffer;        /* 0xd0 */
+    unsigned int count;  /* 0xd4 */
+    unsigned int used;   /* 0xd8 */
+    unsigned int cursor; /* 0xdc */
+};
+
+extern int fn_82964588(Effect_8296DA28 *owner, const char *name, int type, unsigned int index, int size);
+extern void fn_8265C990(void *mem, unsigned int tag);
+extern void *memset(void *dst, int value, unsigned int size);
+
+int fn_8296DA28(Effect_8296DA28 *self, unsigned int width, void *source, unsigned int height,
+                unsigned int depth)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  
-  if (param_3 == 0) {
-    uVar1 = 0xffffffff80004005;
-  }
-  else {
-    *(unsigned int *)(param_1 + 0xc0) = param_2;
-    *(int *)(param_1 + 0xc4) = param_3;
-    *(unsigned int *)(param_1 + 200) = param_4;
-    *(unsigned int *)(param_1 + 0xcc) = param_5;
-    *(unsigned int *)(param_1 + 0xd4) = 0;
-    *(unsigned int *)(param_1 + 0xd8) = 0;
-    *(unsigned int *)(param_1 + 0xdc) = 0;
-    uVar2 = fn_82964588(param_1,0xffffffff821ce358,0,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0x74) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff82029a18,0x311,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0x78) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff8201261c,0x251,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0x7c) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff82029a48,0x51,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0x80) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff821ce344,0x62,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0x84) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff821ce348,3,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0x88) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff8200befc,6,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0x8c) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff82029a14,10,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0x90) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff82029a30,0x2d1,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0x94) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff82029a34,0x1003,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0x98) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff8201261c,0x2251,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0x9c) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff82029a14,0x400a,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0xa0) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff820387e8,0xc00a,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0xa4) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff8200bef8,0x10042,0,4);
-    *(unsigned int *)(param_1 + 0xa8) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff821ce35c,0x20003,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0xac) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff82029a34,0x40211,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0xb0) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff820387e4,0x2062,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0xb4) = uVar2;
-    uVar2 = fn_82964588(param_1,0xffffffff820387e0,0x40062,0xffffffffffffffff,4);
-    *(unsigned int *)(param_1 + 0xb8) = uVar2;
-    if (*(int *)(param_1 + 4) == 0x12) {
-                    /* WARNING: Subroutine does not return */
-      fn_82F691F0(param_1 + 0x28,0,0x4c);
-    }
-    uVar1 = 0xffffffff8007000e;
-  }
-  return uVar1;
-}
+    int hr;
+    unsigned int anyIndex;
 
+    if (source == 0) {
+        return 0x80004005;
+    }
+    self->width = width;
+    self->source = source;
+    self->height = height;
+    self->depth = depth;
+    anyIndex = ~0u;
+    self->count = 0;
+    self->used = 0;
+    self->cursor = 0;
+    self->params[0] = fn_82964588(self, "x", 0, anyIndex, 4);
+    self->params[1] = fn_82964588(self, "l", 0x311, anyIndex, 4);
+    self->params[2] = fn_82964588(self, lbl_8201261C, 0x251, anyIndex, 4);
+    self->params[3] = fn_82964588(self, "v", 0x51, anyIndex, 4);
+    self->params[4] = fn_82964588(self, lbl_821CE344, 0x62, anyIndex, 4);
+    self->params[5] = fn_82964588(self, lbl_821CE348, 3, anyIndex, 4);
+    self->params[6] = fn_82964588(self, lbl_8200BEFC, 6, anyIndex, 4);
+    self->params[7] = fn_82964588(self, lbl_82029A14, 10, anyIndex, 4);
+    self->params[8] = fn_82964588(self, lbl_82029A30, 0x2d1, anyIndex, 4);
+    self->params[9] = fn_82964588(self, lbl_82029A34, 0x1003, anyIndex, 4);
+    self->params[10] = fn_82964588(self, lbl_8201261C, 0x2251, anyIndex, 4);
+    self->params[11] = fn_82964588(self, lbl_82029A14, 0x400a, anyIndex, 4);
+    self->params[12] = fn_82964588(self, "q", 0xc00a, anyIndex, 4);
+    self->params[13] = fn_82964588(self, "d", 0x10042, 0, 4);
+    self->params[14] = fn_82964588(self, "y", 0x20003, anyIndex, 4);
+    self->params[15] = fn_82964588(self, lbl_82029A34, 0x40211, anyIndex, 4);
+    self->params[16] = fn_82964588(self, "k", 0x2062, anyIndex, 4);
+    self->params[17] = fn_82964588(self, "j", 0x40062, anyIndex, 4);
+    if (self->kind != 0x12) {
+        return 0x8007000e;
+    }
+    memset(self->state, 0, sizeof(self->state));
+    hr = self->vtbl->Reset(self);
+    if (hr < 0) {
+        return hr;
+    }
+    fn_8265C990(self->buffer, 0x24810000);
+    self->buffer = 0;
+    return 0;
+}

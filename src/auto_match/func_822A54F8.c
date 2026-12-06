@@ -1,95 +1,84 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern int fn_822A5680();
-extern int fn_82539560();
-extern int fn_82559D80();
-extern int fn_82559E70();
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_831D1334;
-extern unsigned int lbl_831D1338;
-extern unsigned int lbl_831D133C;
-extern V16 vectorAddFloatingPoint();
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Clip_822A54F8 {
+    char pad0[0xc];
+    float duration; /* 0x0c */
+    char *track;    /* 0x10 */
+} Clip_822A54F8;
 
-void fn_822A54F8(double param_1,unsigned int *param_2,unsigned __int64 param_3)
+typedef struct Fader_822A54F8 {
+    unsigned int state;       /* 0x00 */
+    int target;               /* 0x04 */
+    Clip_822A54F8 *openClip;  /* 0x08 */
+    Clip_822A54F8 *closeClip; /* 0x0c */
+    Clip_822A54F8 *clip;      /* 0x10 */
+    float time;               /* 0x14 */
+    char pad18[0x8];
+    __vector4 position; /* 0x20 */
+    __vector4 rotation; /* 0x30 */
+    float level;        /* 0x40 */
+    char pad44[0x3c];
+    __vector4 offset; /* 0x80 */
+} Fader_822A54F8;
 
+typedef struct Tuning_822A54F8 {
+    int interpolate;  /* 0x00 */
+    float openLevel;  /* 0x04 */
+    float closeLevel; /* 0x08 */
+} Tuning_822A54F8;
+
+extern Tuning_822A54F8 lbl_831D1334;
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
+extern void fn_822A5680(Fader_822A54F8 *self, float dt);
+extern void fn_82559D80(void *track, float t, __vector4 *out, int interpolate);
+extern void fn_82559E70(void *track, float t, __vector4 *out, int interpolate);
+
+void fn_822A54F8(Fader_822A54F8 *self, float dt)
 {
-  float fVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  int in_r0;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  __int64 lVar6;
-  unsigned int *puVar7;
-  double dVar8;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs45 [16];
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  
-  uVar4 = *param_2;
-  if (uVar4 == 0) {
-    param_2[0x10] = (unsigned int)lbl_831D133C;
-    if (param_2[1] != 1) goto LAB_822a5620;
-    uVar4 = param_2[3];
-    uVar5 = 3;
-LAB_822a560c:
-    param_2[4] = uVar4;
-    *param_2 = uVar5;
-    fVar1 = ltcg_pool_0_0f;
-  }
-  else {
-    if (uVar4 == 1) {
-      param_2[0x10] = (unsigned int)lbl_831D1338;
-      if (param_2[1] != 0) goto LAB_822a5620;
-      uVar4 = param_2[2];
-      uVar5 = 2;
-      goto LAB_822a560c;
-    }
-    if (uVar4 < 3) {
-      uVar4 = param_2[4];
-      dVar8 = (double)(float)((double)(float)param_2[5] + param_1);
-      param_2[5] = (unsigned int)(float)((double)(float)param_2[5] + param_1);
-      uVar5 = (unsigned int)((double)*(float *)(uVar4 + 0xc) <= dVar8);
-      dVar8 = (double)fn_82539560(dVar8,(double)ltcg_pool_0_0f,(double)*(float *)(uVar4 + 0xc),
-                                   (double)lbl_831D1338,(double)lbl_831D133C);
-      param_2[0x10] = (unsigned int)(float)dVar8;
-      if (uVar5 == 0) goto LAB_822a5620;
-      uVar5 = 0;
-    }
-    else {
-      if (uVar4 != 3) goto LAB_822a5620;
-      uVar4 = param_2[4];
-      dVar8 = (double)(float)((double)(float)param_2[5] + param_1);
-      param_2[5] = (unsigned int)(float)((double)(float)param_2[5] + param_1);
-      uVar5 = (unsigned int)((double)*(float *)(uVar4 + 0xc) <= dVar8);
-      dVar8 = (double)fn_82539560(dVar8,(double)ltcg_pool_0_0f,(double)*(float *)(uVar4 + 0xc),
-                                   (double)lbl_831D133C,(double)lbl_831D1338);
-      param_2[0x10] = (unsigned int)(float)dVar8;
-      if (uVar5 == 0) goto LAB_822a5620;
-      uVar5 = 1;
-    }
-    *param_2 = uVar5;
-    fVar1 = *(float *)(uVar4 + 0xc);
-  }
-  param_2[5] = (unsigned int)fVar1;
-LAB_822a5620:
-  fn_822A5680(param_1,param_2);
-  puVar7 = param_2 + 8;
-  lVar6 = (unsigned __int64)*(unsigned int *)(param_2[4] + 0x10) + 4;
-  fn_82559D80((double)(float)param_2[5],lVar6,param_3,puVar7,lbl_831D1334);
-  fn_82559E70((double)(float)param_2[5],lVar6,param_3,param_2 + 0xc,lbl_831D1334);
-  puVar2 = (unsigned int *)(in_r0 + (int)puVar7 & 0xfffffff0);
-  uVar9 = puVar2[1];
-  uVar10 = puVar2[2];
-  uVar11 = puVar2[3];
-  vectorAddFloatingPoint(in_vs32,in_vs45);
-  puVar3 = (unsigned int *)(in_r0 + (int)puVar7 & 0xfffffff0);
-  *puVar3 = *puVar2;
-  puVar3[1] = uVar9;
-  puVar3[2] = uVar10;
-  puVar3[3] = uVar11;
-  return;
-}
+    int done;
+    void *track;
 
+    switch (self->state) {
+    case 0:
+        self->level = lbl_831D1334.closeLevel;
+        if (self->target == 1) {
+            self->clip = self->closeClip;
+            self->state = 3;
+            self->time = 0.0f;
+        }
+        break;
+    case 1:
+        self->level = lbl_831D1334.openLevel;
+        if (self->target == 0) {
+            self->clip = self->openClip;
+            self->state = 2;
+            self->time = 0.0f;
+        }
+        break;
+    case 2:
+        self->time += dt;
+        done = self->time >= self->clip->duration;
+        self->level = fn_82539560(self->time, 0.0f, self->clip->duration, lbl_831D1334.openLevel,
+                                  lbl_831D1334.closeLevel);
+        if (done) {
+            self->state = 0;
+            self->time = self->clip->duration;
+        }
+        break;
+    case 3:
+        self->time += dt;
+        done = self->time >= self->clip->duration;
+        self->level = fn_82539560(self->time, 0.0f, self->clip->duration, lbl_831D1334.closeLevel,
+                                  lbl_831D1334.openLevel);
+        if (done) {
+            self->state = 1;
+            self->time = self->clip->duration;
+        }
+        break;
+    }
+    fn_822A5680(self, dt);
+    track = self->clip->track + 4;
+    fn_82559D80(track, self->time, &self->position, lbl_831D1334.interpolate);
+    fn_82559E70(track, self->time, &self->rotation, lbl_831D1334.interpolate);
+    self->position = __vaddfp(self->position, self->offset);
+}
