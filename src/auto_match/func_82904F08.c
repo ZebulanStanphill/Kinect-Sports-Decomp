@@ -1,102 +1,104 @@
-extern int fn_82904258();
+typedef struct Compiler_82904F08 {
+    char pad00[0x14];
+    unsigned int flags; /* 0x14 */
+} Compiler_82904F08;
 
+typedef struct Node_82904F08 Node_82904F08;
 
-int fn_82904F08(int param_1,int param_2,int param_3)
+struct Node_82904F08 {
+    int reserved;
+    int kind;               /* 0x4 */
+    Node_82904F08 *head;    /* 0x8 */
+    Node_82904F08 *tail;    /* 0xc */
+    Node_82904F08 *element; /* 0x10 */
+    unsigned int type;      /* 0x14: base type, or element count for arrays */
+    Node_82904F08 *inner;   /* 0x18 */
+    int rows;               /* 0x1c */
+    int columns;            /* 0x20 */
+    char pad24[0xc];
+    Node_82904F08 *target; /* 0x30 */
+};
 
+extern int fn_82904258(Compiler_82904F08 *self, void *object, int kind, const char *format, ...);
+
+unsigned int fn_82904F08(Compiler_82904F08 *self, Node_82904F08 *node, unsigned int *out)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  int iVar5;
-  
-  if (param_2 == 0) {
-    return 0;
-  }
-  iVar2 = *(int *)(param_2 + 4);
-  iVar5 = 0;
-  if (iVar2 == 1) {
-    do {
-      if (*(int *)(param_2 + 4) != 1) break;
-      iVar2 = fn_82904F08(param_1,*(unsigned int *)(param_2 + 8),iVar5 * 4 + param_3);
-      param_2 = *(int *)(param_2 + 0xc);
-      iVar5 = iVar2 + iVar5;
-    } while (param_2 != 0);
-    if (param_2 == 0) {
-      return iVar5;
-    }
-    iVar2 = fn_82904F08(param_1,param_2,iVar5 * 4 + param_3);
-    return iVar2 + iVar5;
-  }
-  if (iVar2 == 6) {
-    uVar1 = *(unsigned int *)(param_2 + 0x18);
-LAB_82905084:
-    iVar2 = fn_82904F08(param_1,uVar1,param_3);
-    return iVar2;
-  }
-  if (iVar2 == 8) {
-    uVar3 = 0;
-    if (*(int *)(param_2 + 0x14) == 0) {
-      return 0;
-    }
-    do {
-      iVar2 = fn_82904F08(param_1,*(unsigned int *)(param_2 + 0x10),iVar5 * 4 + param_3);
-      uVar3 = uVar3 + 1;
-      iVar5 = iVar2 + iVar5;
-    } while (uVar3 < *(unsigned int *)(param_2 + 0x14));
-    return iVar5;
-  }
-  if (iVar2 != 9) {
-    if (iVar2 != 0xb) {
-      fn_82904258(param_1,0,0,0xffffffff8202dc94);
-      return 0;
-    }
-    uVar1 = *(unsigned int *)(param_2 + 0x30);
-    goto LAB_82905084;
-  }
-  uVar3 = 0;
-  iVar2 = *(int *)(param_2 + 0x20) * *(int *)(param_2 + 0x1c);
-  switch(*(unsigned int *)(param_2 + 0x14)) {
-  case 0:
-    uVar3 = 0x17;
-    break;
-  case 2:
-  case 6:
-    uVar3 = 2;
-    break;
-  case 3:
-  case 7:
-    uVar3 = 0x2000000;
-    goto code_r0x82904fdc;
-  case 4:
-  case 8:
-    uVar3 = 0x4000000;
-    goto code_r0x82904fdc;
-  case 5:
-  case 9:
-    uVar3 = 0x8000000;
-code_r0x82904fdc:
-    uVar3 = uVar3 | 2;
-    break;
-  case 0xb:
-    uVar3 = 0x2000000;
-    break;
-  case 0xc:
-    uVar3 = 0x4000000;
-    break;
-  case 0xd:
-    uVar3 = 0x8000000;
-  }
-  if ((*(unsigned int *)(param_1 + 0x14) & 0x20) != 0) {
-    uVar3 = uVar3 & 0xf1ffffff | 0x2000000;
-  }
-  if (iVar2 != 0) {
-    puVar4 = (unsigned int *)(param_3 + -4);
-    for (iVar5 = iVar2; iVar5 != 0; iVar5 = iVar5 + -1) {
-      puVar4 = puVar4 + 1;
-      *puVar4 = uVar3;
-    }
-  }
-  return iVar2;
-}
+    unsigned int count;
+    unsigned int value;
+    unsigned int i;
+    unsigned int *cursor;
 
+    if (node == 0) {
+        return 0;
+    }
+    count = 0;
+    switch (node->kind) {
+    case 1:
+        while (node != 0 && node->kind == 1) {
+            count += fn_82904F08(self, node->head, out + count);
+            node = node->tail;
+        }
+        if (node != 0) {
+            count += fn_82904F08(self, node, out + count);
+        }
+        break;
+    case 6:
+        count = fn_82904F08(self, node->inner, out);
+        break;
+    case 8:
+        for (i = 0; i < node->type; i++) {
+            count += fn_82904F08(self, node->element, out + count);
+        }
+        break;
+    case 9:
+        value = 0;
+        count = node->columns * node->rows;
+        switch (node->type) {
+        case 0:
+            value = 0x17;
+            break;
+        case 2:
+        case 6:
+            value = 2;
+            break;
+        case 3:
+        case 7:
+            value = 0x2000002;
+            break;
+        case 4:
+        case 8:
+            value = 0x4000002;
+            break;
+        case 5:
+        case 9:
+            value = 0x8000002;
+            break;
+        case 11:
+            value = 0x2000000;
+            break;
+        case 12:
+            value = 0x4000000;
+            break;
+        case 13:
+            value = 0x8000000;
+            break;
+        }
+        if (self->flags & 0x20) {
+            value = (value & ~0x0E000000) | 0x02000000;
+        }
+        if (count != 0) {
+            cursor = out;
+            for (i = count; i != 0; i--) {
+                *cursor++ = value;
+            }
+        }
+        break;
+    case 11:
+        count = fn_82904F08(self, node->target, out);
+        break;
+    default:
+        fn_82904258(self, 0, 0, "internal error: unknown node");
+        break;
+    }
+    return count;
+}

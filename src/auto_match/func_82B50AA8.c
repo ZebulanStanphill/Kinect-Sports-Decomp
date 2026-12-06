@@ -1,19 +1,23 @@
-extern int fn_82B4DE70();
-extern int fn_82B507E0();
+typedef struct Obj_82B50AA8 {
+    int pad[7];
+    unsigned int flags;
+} Obj_82B50AA8;
 
+extern int fn_82B4DE70(Obj_82B50AA8 *obj);
+extern int fn_82B507E0(Obj_82B50AA8 *obj, int value);
 
-unsigned __int64 fn_82B50AA8(int param_1)
-
+static __forceinline unsigned int GetHandle(Obj_82B50AA8 *obj)
 {
-  unsigned __int64 uVar1;
-  
-  if (((*(unsigned int *)(param_1 + 0x1c) & 1) == 0) && (*(unsigned int *)(param_1 + 0x1c) != 0)) {
-    uVar1 = fn_82B4DE70(param_1);
-    uVar1 = fn_82B507E0(param_1,uVar1);
-  }
-  else {
-    uVar1 = 0;
-  }
-  return uVar1;
+    if (obj->flags & 1) {
+        return 0;
+    }
+    return obj->flags;
 }
 
+int fn_82B50AA8(Obj_82B50AA8 *obj)
+{
+    if (GetHandle(obj) == 0) {
+        return 0;
+    }
+    return fn_82B507E0(obj, fn_82B4DE70(obj));
+}

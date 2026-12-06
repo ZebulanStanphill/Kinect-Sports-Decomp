@@ -1,69 +1,89 @@
-extern int fn_826909B0();
-extern int fn_82690BA0();
+typedef struct Segment_8270AAF8 {
+    char pad0[0x1c];
+    char *base;
+    unsigned int bits[1];
+} Segment_8270AAF8;
 
+typedef struct Block_8270AAF8 {
+    struct Block_8270AAF8 *next;
+    struct Block_8270AAF8 *prev;
+    Segment_8270AAF8 *segment;
+    unsigned short size;
+    char pade[0x2];
+    unsigned int largeSize;
+} Block_8270AAF8;
 
-int fn_8270AAF8(unsigned int *param_1,unsigned int param_2,int *param_3)
+typedef struct Bins_8270AAF8 {
+    char pad0[0x190];
+} Bins_8270AAF8;
 
+typedef struct Allocator_8270AAF8 {
+    unsigned int shift;
+    int pad4;
+    Bins_8270AAF8 bins;
+} Allocator_8270AAF8;
+
+extern Block_8270AAF8 *fn_82690BA0(Bins_8270AAF8 *bins, unsigned int blocks);
+extern void fn_826909B0(Bins_8270AAF8 *bins, Block_8270AAF8 *block);
+
+static unsigned int GetBlockCount(Block_8270AAF8 *block)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  int iVar11;
-  
-  uVar1 = *param_1;
-  uVar10 = (unsigned __int64)(param_2 >> (uVar1 & 0x3f));
-  iVar7 = fn_82690BA0(param_1 + 2,uVar10);
-  if (iVar7 != 0) {
-    uVar9 = (unsigned __int64)*(unsigned short *)(iVar7 + 0xc);
-    iVar2 = *(int *)(iVar7 + 8);
-    if (0x20 < uVar9) {
-      uVar9 = (unsigned __int64)*(unsigned int *)(iVar7 + 0x10);
-    }
-    uVar9 = uVar9 - uVar10;
-    iVar11 = (int)uVar9;
-    uVar3 = iVar11 << (uVar1 & 0x3f);
-    if (uVar3 < 0x10) {
-      param_2 = uVar3 + param_2;
-    }
-    else {
-      iVar6 = iVar7 + param_2;
-      iVar4 = uVar3 + iVar6;
-      if ((uVar9 & 0xffffffff) < 0x21) {
-        *(short *)(iVar4 + -2) = (short)uVar9;
-        *(short *)(iVar6 + 0xc) = (short)uVar9;
-      }
-      else {
-        *(unsigned short *)(iVar4 + -2) = 0x21;
-        *(unsigned short *)(iVar6 + 0xc) = 0x21;
-        *(int *)(iVar4 + -8) = iVar11;
-        *(int *)(iVar6 + 0x10) = iVar11;
-      }
-      *(int *)(iVar6 + 8) = iVar2;
-      fn_826909B0(param_1 + 2);
-      iVar11 = iVar2 + 0x20;
-      uVar3 = (iVar7 - *(int *)(iVar2 + 0x1c)) + param_2 >> (uVar1 & 0x3f);
-      uVar5 = uVar3 >> 3 & 0x1ffffffc;
-      uVar10 = (uVar3 + uVar9) - 1;
-      *(unsigned int *)(uVar5 + iVar11) = *(unsigned int *)(uVar5 + iVar11) & ~(1 << (uVar3 & 0x1f));
-      uVar3 = (unsigned int)((uVar10 & 0xffffffff) >> 3) & 0x1ffffffc;
-      *(unsigned int *)(uVar3 + iVar11) = *(unsigned int *)(uVar3 + iVar11) & ~(1 << ((unsigned int)uVar10 & 0x1f));
-    }
-    iVar11 = iVar2 + 0x20;
-    uVar3 = iVar7 - *(int *)(iVar2 + 0x1c) >> (uVar1 & 0x3f);
-    uVar5 = uVar3 >> 3 & 0x1ffffffc;
-    uVar8 = ((param_2 >> (uVar1 & 0x3f)) + uVar3) - 1;
-    *(unsigned int *)(uVar5 + iVar11) = 1 << (uVar3 & 0x1f) | *(unsigned int *)(uVar5 + iVar11);
-    uVar1 = uVar8 >> 3 & 0x1ffffffc;
-    *(unsigned int *)(uVar1 + iVar11) = 1 << (uVar8 & 0x1f) | *(unsigned int *)(uVar1 + iVar11);
-    *param_3 = iVar2;
-  }
-  return iVar7;
+    return block->size < 0x21 ? block->size : block->largeSize;
 }
 
+static void SetBlockCount(Block_8270AAF8 *block, unsigned int blocks, unsigned int bytes)
+{
+    if (blocks < 0x21) {
+        ((unsigned short *)((char *)block + bytes))[-1] = (unsigned short)blocks;
+        block->size = (unsigned short)blocks;
+    } else {
+        ((unsigned short *)((char *)block + bytes))[-1] = 0x21;
+        block->size = 0x21;
+        ((unsigned int *)((char *)block + bytes))[-2] = blocks;
+        block->largeSize = blocks;
+    }
+}
+
+static void ClearBit(unsigned int *bits, unsigned int index)
+{
+    bits[index >> 5] &= ~(1 << (index & 31));
+}
+
+static void SetBit(unsigned int *bits, unsigned int index)
+{
+    bits[index >> 5] |= 1 << (index & 31);
+}
+
+/* Takes a free block of at least size bytes, returns any large enough tail to the free bins
+ * and marks the first and last taken cells in the segment bitmap. */
+Block_8270AAF8 *fn_8270AAF8(Allocator_8270AAF8 *allocator, unsigned int size, Segment_8270AAF8 **segmentOut)
+{
+    unsigned int shift = allocator->shift;
+    unsigned int blocks = size >> shift;
+    Block_8270AAF8 *block = fn_82690BA0(&allocator->bins, blocks);
+
+    if (block != 0) {
+        Segment_8270AAF8 *segment = block->segment;
+        unsigned int rest = GetBlockCount(block) - blocks;
+        int start;
+
+        if ((rest << shift) >= 0x10) {
+            Block_8270AAF8 *remainder = (Block_8270AAF8 *)((char *)block + size);
+            unsigned int first;
+
+            SetBlockCount(remainder, rest, rest << shift);
+            remainder->segment = segment;
+            fn_826909B0(&allocator->bins, remainder);
+            first = ((char *)block - segment->base + size) >> shift;
+            ClearBit(segment->bits, first);
+            ClearBit(segment->bits, first + rest - 1);
+        } else {
+            size += rest << shift;
+        }
+        start = (int)((char *)block - segment->base) >> shift;
+        SetBit(segment->bits, start);
+        SetBit(segment->bits, (size >> shift) + start - 1);
+        *segmentOut = segment;
+    }
+    return block;
+}

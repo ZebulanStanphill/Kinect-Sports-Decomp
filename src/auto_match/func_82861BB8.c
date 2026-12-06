@@ -1,116 +1,97 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_d0;
-extern unsigned int *auStack_e0;
-extern unsigned int *auStack_f0;
-extern unsigned int *fStack_100;
-extern unsigned int fStack_f8;
-extern unsigned int *fStack_fc;
-extern int fn_82809CB0();
-extern int fn_8280AD30();
-extern int fn_8280B0E8();
-extern int fn_8280BA60();
-extern int fn_8280BFD8();
-extern int fn_8280CB70();
-extern int fn_8280CED8();
-extern int fn_82810280();
-extern int fn_82810470();
-extern int fn_828105C8();
-extern int fn_82810B78();
-extern int fn_828611B8();
-extern int fn_828616F0();
-extern int fn_82F68CC0();
-extern int fn_82F6A538();
-extern int fn_82F6A584();
-extern unsigned int lbl_8200133C;
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
+#include <string.h>
 
+typedef float Matrix_82861BB8[4][4];
 
-void fn_82861BB8(unsigned __int64 param_1,__int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  int param_5)
+typedef struct Camera_82861BB8 {
+    int frame;   /* 0x000 */
+    int version; /* 0x004 */
+    char pad008[0x10];
+    unsigned char flags; /* 0x018 */
+    char pad019[7];
+    Matrix_82861BB8 view;       /* 0x020 */
+    Matrix_82861BB8 inverse;    /* 0x060 */
+    Matrix_82861BB8 projection; /* 0x0a0 */
+    char pad0e0[0x1c];
+    char frustum[0x18]; /* 0x0fc */
+    float viewport[3];  /* 0x114 */
+    float nearPlane;    /* 0x120 */
+    char planes[0xac];  /* 0x124 */
+} Camera_82861BB8;
 
+extern void fn_8280BFD8(Matrix_82861BB8 out, const float *eye, const float *target);
+extern void fn_8280CB70(Matrix_82861BB8 a, Matrix_82861BB8 b, Matrix_82861BB8 out);
+extern void fn_8280CED8(Matrix_82861BB8 in, Matrix_82861BB8 out);
+extern void fn_828611B8(void *frustum, Matrix_82861BB8 inverse, int width, int height, void *planes);
+extern void fn_8280AD30(Matrix_82861BB8 m, const float *point, float *out);
+extern void fn_8280B0E8(Matrix_82861BB8 m, const float *vector, float *out);
+extern int fn_82810470(const float *v);
+extern void fn_828105C8(float *v, float x, float y, float z);
+extern void fn_82810B78(const float *v, float *out);
+extern float fn_82810280(const float *a, const float *b);
+extern float fn_82809CB0(float v);
+extern void fn_8280BA60(Matrix_82861BB8 out, float m00, float m01, float m02, float m03, float m10, float m11,
+                        float m12, float m13, float m20, float m21, float m22, float m23, float m30,
+                        float m31, float m32, float m33);
+extern void fn_828616F0(float *viewport, Matrix_82861BB8 inverse, void *planes);
+
+void fn_82861BB8(Camera_82861BB8 *self, Camera_82861BB8 *source, const float *eye, const float *target,
+                 int mode)
 {
-  bool bVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  float fStack_100;
-  float fStack_fc;
-  float fStack_f8;
-  unsigned char auStack_f0 [16];
-  unsigned char auStack_e0 [16];
-  unsigned char auStack_d0 [208];
-  
-  puVar2 = (unsigned int *)fn_82F6A538();
-  bVar1 = false;
-  fn_82F68CC0();
-  *puVar2 = 0;
-  puVar2[1] = 0;
-  fn_8280BFD8(auStack_d0,param_3,param_4);
-  puVar5 = puVar2 + 8;
-  fn_8280CB70(param_2 + 0x20,auStack_d0,puVar5);
-  puVar4 = puVar2 + 0x18;
-  fn_8280CED8(puVar5,puVar4);
-  if ((*(unsigned char *)(puVar2 + 6) & 1) != 0) {
-    fn_828611B8(puVar2 + 0x3f,puVar4,0xfc,0xfc,puVar2 + 0x49);
-    goto code_r0x82861de0;
-  }
-  if ((*(unsigned char *)(puVar2 + 6) & 2) != 0) goto code_r0x82861de0;
-  if (param_5 != 0) {
-    fn_8280AD30(puVar5,param_3,auStack_f0);
-    fn_8280B0E8(puVar5,param_4,&fStack_100);
-    dVar12 = (double)lbl_82002AE0;
-    dVar14 = (double)lbl_821AAD20;
-    if (param_5 == 1) {
-      iVar3 = fn_82810470(auStack_f0);
-      if (iVar3 != 0) {
-        fn_828105C8(dVar14,dVar14,dVar12,auStack_f0);
-      }
-      fn_82810B78(auStack_f0,auStack_e0);
-      dVar6 = (double)fn_82810280(auStack_e0,&fStack_100);
-      if (((dVar14 < dVar6) && ((double)fStack_f8 < dVar14)) ||
-         ((dVar6 < dVar14 && (dVar14 < (double)fStack_f8)))) goto code_r0x82861d08;
-    }
-    else if (param_5 == 2) {
-code_r0x82861d08:
-      bVar1 = true;
-    }
-    if (bVar1) {
-      dVar10 = (double)fStack_f8;
-      dVar6 = (double)fn_82810280(auStack_f0,&fStack_100);
-      iVar3 = (int)param_2;
-      dVar9 = (double)*(float *)(iVar3 + 0x120);
-      dVar13 = (double)lbl_8200133C;
-      dVar11 = (double)((float)(dVar12 / (double)fStack_f8) * fStack_100);
-      dVar8 = (double)((float)(dVar12 / (double)fStack_f8) * fStack_fc);
-      dVar7 = (double)(float)(dVar6 * (double)(float)(dVar13 / dVar10));
-      dVar12 = (double)fn_82809CB0(dVar11);
-      dVar10 = (double)*(float *)(iVar3 + 0xb4);
-      dVar6 = (double)(float)(dVar12 * (double)(float)(dVar9 / (double)*(float *)(iVar3 + 0xa0)));
-      dVar12 = (double)fn_82809CB0(dVar8);
-      dVar12 = (double)(float)((double)(float)(dVar13 / (double)(float)((double)(float)((double)(
-                                                  float)(dVar12 * (double)(float)(dVar9 / dVar10) +
-                                                        dVar6) + dVar9) - dVar7)) * dVar9);
-      fn_8280BA60((double)*(float *)(iVar3 + 0xa0),dVar14,dVar14,dVar14,dVar14,dVar10,dVar14,
-                      dVar14,(double)(float)(dVar12 * dVar11),(double)(float)(dVar12 * dVar8),dVar12
-                      ,(double)(float)(dVar12 * dVar7),dVar14,puVar2 + 0x28);
-    }
-  }
-  fn_828616F0(puVar2 + 0x45,puVar4,puVar2 + 0x49);
-code_r0x82861de0:
-  fn_82F6A584();
-  return;
-}
+    Matrix_82861BB8 look;
+    float position[4];
+    float normal[4];
+    float plane[4];
+    unsigned char oblique = 0;
 
+    memcpy(self, source, sizeof(Camera_82861BB8));
+    self->frame = 0;
+    self->version = 0;
+    fn_8280BFD8(look, eye, target);
+    fn_8280CB70(source->view, look, self->view);
+    fn_8280CED8(self->view, self->inverse);
+    if (self->flags & 1) {
+        fn_828611B8(self->frustum, self->inverse, 0xfc, 0xfc, self->planes);
+        return;
+    }
+    if (self->flags & 2) {
+        return;
+    }
+    if (mode != 0) {
+        fn_8280AD30(self->view, eye, position);
+        fn_8280B0E8(self->view, target, plane);
+        switch (mode) {
+        case 1: {
+            float side;
+
+            if (fn_82810470(position) != 0) {
+                fn_828105C8(position, 0.0f, 0.0f, 1.0f);
+            }
+            fn_82810B78(position, normal);
+            side = fn_82810280(normal, plane);
+            if ((side > 0.0f && plane[2] < 0.0f) || (side < 0.0f && plane[2] > 0.0f)) {
+                oblique = 1;
+            }
+            break;
+        }
+        case 2:
+            oblique = 1;
+            break;
+        }
+        if (oblique) {
+            float depth = plane[2];
+            float distance = fn_82810280(position, plane);
+            float offset = (-1.0f / depth) * distance;
+            float nearPlane = source->nearPlane;
+            float x = plane[0] / plane[2];
+            float y = plane[1] / plane[2];
+            float scaleX = fn_82809CB0(x) * (nearPlane / source->projection[0][0]);
+            float scaleY = source->projection[1][1];
+            float scale =
+                nearPlane * (-1.0f / (fn_82809CB0(y) * (nearPlane / scaleY) + scaleX + nearPlane - offset));
+
+            fn_8280BA60(self->projection, source->projection[0][0], 0.0f, 0.0f, 0.0f, 0.0f, scaleY, 0.0f,
+                        0.0f, scale * x, scale * y, scale, scale * offset, 0.0f, 0.0f, -1.0f, 0.0f);
+        }
+    }
+    fn_828616F0(self->viewport, self->inverse, self->planes);
+}

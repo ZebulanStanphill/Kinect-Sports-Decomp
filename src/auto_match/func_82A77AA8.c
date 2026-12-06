@@ -1,19 +1,30 @@
-extern int fn_82A77548();
+typedef struct Listener_82A77AA8 Listener_82A77AA8;
 
+typedef struct ListenerVtbl_82A77AA8 {
+    void (*notify)(Listener_82A77AA8 *self);
+} ListenerVtbl_82A77AA8;
 
-void fn_82A77AA8(int param_1)
+struct Listener_82A77AA8 {
+    ListenerVtbl_82A77AA8 *vtbl;
+};
 
+typedef struct Obj_82A77AA8 {
+    char pad0[0x74];
+    int f74; /* 0x74 */
+    char pad78[0x4];
+    int f7c; /* 0x7c */
+    char pad80[0x88];
+    Listener_82A77AA8 *listener; /* 0x108 */
+} Obj_82A77AA8;
+
+extern void fn_82A77548(Obj_82A77AA8 *self);
+
+void fn_82A77AA8(Obj_82A77AA8 *self)
 {
-  int iVar1;
-  unsigned int uVar2;
-  
-  uVar2 = 0;
-  *(unsigned int *)(param_1 + 0x7c) = 0;
-  iVar1 = fn_82A77548();
-  *(unsigned int *)(iVar1 + 0x74) = uVar2;
-  if (*(unsigned int **)(iVar1 + 0x108) != (unsigned int *)0x0) {
-    (**(int (***)())**(unsigned int **)(iVar1 + 0x108))();
-  }
-  return;
+    self->f7c = 0;
+    fn_82A77548(self);
+    self->f74 = 0;
+    if (self->listener != 0) {
+        self->listener->vtbl->notify(self->listener);
+    }
 }
-

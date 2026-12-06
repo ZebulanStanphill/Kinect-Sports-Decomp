@@ -1,130 +1,132 @@
-extern unsigned int *auStack_b8;
-extern unsigned int *auStack_c8;
-extern unsigned int fStack_8c;
-extern unsigned int fStack_94;
-extern unsigned int fStack_98;
-extern unsigned int fStack_9c;
-extern unsigned int fStack_a0;
-extern int fn_82809950();
-extern int fn_82810360();
-extern int fn_82810558();
-extern int fn_828106B8();
-extern int fn_8285A808();
-extern int fn_8285A830();
-extern int fn_8285DA18();
-extern int fn_82862A00();
-extern int fn_82862A08();
-extern int fn_82862A18();
-extern int fn_82862A20();
-extern int fn_82862A28();
-extern int fn_82862B18();
-extern int fn_82F68CC0();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_82005344;
-extern unsigned int lbl_8201DCB8;
-extern unsigned int lbl_8201F840;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_83211400;
-extern unsigned int lbl_83211404;
-extern unsigned int lbl_8321157C;
-extern unsigned int lbl_83211580;
-extern unsigned int lbl_83211584;
-extern unsigned int lbl_8321158C;
-extern unsigned int lbl_83211590;
-extern unsigned int lbl_83211594;
-extern unsigned int lbl_83211598;
-extern unsigned int lbl_8321159C;
-extern unsigned int lbl_832115A0;
-extern unsigned int lbl_832115A4;
-extern unsigned int lbl_832115A5;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
-extern unsigned int uStack_90;
-extern unsigned int uStack_cc;
-extern unsigned int uStack_d0;
+typedef float Matrix_8285E178[4][4];
 
+typedef struct Camera_8285E178 {
+    Matrix_8285E178 view;             /* 0x000 */
+    Matrix_8285E178 projection;       /* 0x040 */
+    Matrix_8285E178 world;            /* 0x080 */
+    const Matrix_8285E178 *parent;    /* 0x0c0 */
+    const Matrix_8285E178 *transform; /* 0x0c4 */
+    char frustum[0xc0];               /* 0x0c8 */
+    char planes[0x60];                /* 0x188 */
+    float position[3];                /* 0x1e8 */
+    char pad1f4[0x23c - 0x1f4];
+    const void *key; /* 0x23c */
+    int mode;        /* 0x240 */
+    float time;      /* 0x244 */
+    char pad248[4];
+    int bounds[5];        /* 0x24c */
+    int layer;            /* 0x260 */
+    unsigned char dirty;  /* 0x264 */
+    unsigned char active; /* 0x265 */
+} Camera_8285E178;
 
-void fn_8285E178(unsigned __int64 param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+typedef struct Owner_8285E178 {
+    char pad00[0x2c];
+    int mode;   /* 0x2c */
+    float time; /* 0x30 */
+} Owner_8285E178;
 
+typedef struct Node_8285E178 {
+    char pad00[0x10];
+    Matrix_8285E178 transform; /* 0x10 */
+    char pad50[0x94 - 0x50];
+    const Matrix_8285E178 *parent; /* 0x94 */
+    char pad98[4];
+    int bounds[5]; /* 0x9c */
+} Node_8285E178;
+
+typedef struct Layer_8285E178 {
+    char pad00[4];
+    float position[3]; /* 0x04 */
+    char pad10[0x2c - 0x10];
+    int layer; /* 0x2c */
+} Layer_8285E178;
+
+typedef struct Shape_8285E178 {
+    float origin[3];    /* 0x00 */
+    float direction[3]; /* 0x0c */
+    float radius;       /* 0x18 */
+    float angle;        /* 0x1c */
+} Shape_8285E178;
+
+typedef struct Rect6_8285E178 {
+    float values[6];
+} Rect6_8285E178;
+
+extern Camera_8285E178 lbl_83211340;
+extern Shape_8285E178 lbl_832115B0;
+extern const float lbl_8201F840;
+
+extern Node_8285E178 *fn_8285A808(Owner_8285E178 *self, const void *key);
+extern Layer_8285E178 *fn_8285A830(Owner_8285E178 *self, const void *key);
+extern void fn_82862A08(Shape_8285E178 *shape, float **origin);
+extern void fn_82862A00(Shape_8285E178 *shape, float **direction);
+extern void fn_82810360(const float *src, float *dst);
+extern Shape_8285E178 *fn_82862B18(Shape_8285E178 *self, const float *origin, const float *direction,
+                                   float radius, float angle);
+extern unsigned char fn_82862A28(Shape_8285E178 *shape);
+extern float fn_82862A20(Shape_8285E178 *shape);
+extern float fn_82862A18(Shape_8285E178 *shape);
+extern float fn_82809950(float value);
+extern void fn_828106B8(const float *src, float *dst, int flags);
+extern void fn_82810558(const float *a, const float *b, float scale, float *out);
+extern void fn_8285DA18(const float *eye, const float *at, const float *up, Rect6_8285E178 *viewport,
+                        Rect6_8285E178 *screen);
+
+void fn_8285E178(Owner_8285E178 *self, const void *key, const float *position, float radius, float angle,
+                 const float *direction)
 {
-  int iVar2;
-  int iVar3;
-  unsigned __int64 uVar1;
-  char cVar4;
-  double dVar5;
-  double dVar6;
-  unsigned int uStack_d0;
-  unsigned int uStack_cc;
-  unsigned char auStack_c8 [16];
-  unsigned char auStack_b8 [24];
-  float fStack_a0;
-  float fStack_9c;
-  float fStack_98;
-  float fStack_94;
-  unsigned int uStack_90;
-  float fStack_8c;
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  
-  iVar2 = fn_8285A808();
-  iVar3 = fn_8285A830(param_3,param_4);
-  fn_82862A08(0xffffffff832115b0,&uStack_d0);
-  fn_82862A00(0xffffffff832115b0,&uStack_cc);
-  fn_82810360(param_5,iVar3 + 4);
-  fn_82810360(param_5,0xffffffff83211528);
-  lbl_8321157C = (unsigned int)param_4;
-  lbl_83211580 = *(unsigned int *)(param_3 + 0x2c);
-  lbl_83211584 = *(unsigned int *)(param_3 + 0x30);
-  lbl_8321158C = *(unsigned int *)(iVar2 + 0x9c);
-  lbl_83211590 = *(unsigned int *)(iVar2 + 0xa0);
-  lbl_83211594 = *(unsigned int *)(iVar2 + 0xa4);
-  lbl_83211598 = *(unsigned int *)(iVar2 + 0xa8);
-  lbl_8321159C = *(unsigned int *)(iVar2 + 0xac);
-  lbl_832115A0 = *(unsigned int *)(iVar3 + 0x2c);
-  lbl_83211400 = 0;
-  lbl_83211404 = 0;
-  if (*(int *)(iVar2 + 0x94) != 0) {
-    lbl_83211404 = iVar2 + 0x10;
-    lbl_83211400 = *(int *)(iVar2 + 0x94);
-  }
-  lbl_832115A5 = 0;
-  uVar1 = fn_82862B18(param_1,param_2,&uStack_80,param_5,param_8);
-  fn_82F68CC0(0xffffffff832115b0,uVar1,0x20);
-  cVar4 = fn_82862A28(0xffffffff832115b0);
-  if (cVar4 != '\0') {
-    dVar5 = (double)fn_82862A20(0xffffffff832115b0);
-    dVar5 = (double)fn_82809950((double)(float)(dVar5 * (double)lbl_82002C5C));
-    dVar6 = (double)fn_82862A18(0xffffffff832115b0);
-    dVar6 = (double)(float)(dVar5 * dVar6);
-    fn_828106B8(uStack_d0,auStack_b8,0);
-    fn_82810558((double)lbl_82005344,uStack_d0,uStack_cc);
-    dVar5 = (double)fn_82862A18(0xffffffff832115b0);
-    fStack_a0 = (float)dVar6;
-    fStack_94 = (float)dVar6;
-    fStack_9c = (float)-dVar6;
-    fStack_8c = (float)(dVar5 + (double)lbl_8201DCB8);
-    uStack_90 = lbl_8201F840;
-    uStack_80 = lbl_821AAD20;
-    uStack_7c = lbl_821AAD20;
-    uStack_78 = lbl_82002AE0;
-    uStack_74 = lbl_82002AE0;
-    uStack_70 = lbl_821AAD20;
-    fStack_98 = (float)-dVar6;
-    uStack_6c = lbl_82002AE0;
-    fn_8285DA18(uStack_cc,auStack_b8,auStack_c8,&fStack_a0,&uStack_80);
-    lbl_832115A5 = 1;
-  }
-  lbl_832115A4 = 1;
-  return;
-}
+    Node_8285E178 *node = fn_8285A808(self, key);
+    Layer_8285E178 *layer = fn_8285A830(self, key);
+    Camera_8285E178 *camera = &lbl_83211340;
+    float *origin;
+    float *axis;
+    int layerIndex;
 
+    fn_82862A08(&lbl_832115B0, &origin);
+    fn_82862A00(&lbl_832115B0, &axis);
+    fn_82810360(position, layer->position);
+    fn_82810360(position, camera->position);
+    camera->key = key;
+    camera->mode = self->mode;
+    camera->time = self->time;
+    camera->bounds[0] = node->bounds[0];
+    camera->bounds[1] = node->bounds[1];
+    camera->bounds[2] = node->bounds[2];
+    camera->bounds[3] = node->bounds[3];
+    camera->bounds[4] = node->bounds[4];
+    layerIndex = layer->layer;
+    camera->parent = 0;
+    camera->transform = 0;
+    camera->layer = layerIndex;
+    if (node->parent != 0) {
+        camera->parent = node->parent;
+        camera->transform = &node->transform;
+    }
+    camera->active = 0;
+    {
+        Shape_8285E178 shape;
+
+        lbl_832115B0 = *fn_82862B18(&shape, position, direction, radius, angle);
+    }
+    if (fn_82862A28(&lbl_832115B0)) {
+        float halfWidth;
+        float range;
+        float at[3];
+        float up[3];
+
+        halfWidth = fn_82809950(fn_82862A20(&lbl_832115B0) * 0.5f) * fn_82862A18(&lbl_832115B0);
+        fn_828106B8(origin, at, 0);
+        fn_82810558(origin, axis, 2.0f, up);
+        range = fn_82862A18(&lbl_832115B0);
+        {
+            Rect6_8285E178 viewport = {halfWidth, -halfWidth,   -halfWidth,
+                                       halfWidth, lbl_8201F840, range + 1e-5f};
+            Rect6_8285E178 screen = {0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f};
+
+            fn_8285DA18(axis, at, up, &viewport, &screen);
+        }
+        camera->active = 1;
+    }
+    camera->dirty = 1;
+}

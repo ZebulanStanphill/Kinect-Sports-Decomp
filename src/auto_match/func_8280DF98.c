@@ -1,33 +1,24 @@
-void fn_8280DF98(float *param_1,float *param_2,float *param_3)
+typedef struct Vec3_8280DF98 {
+    float x, y, z;
+} Vec3_8280DF98;
 
+typedef struct Quat_8280DF98 {
+    float x, y, z, w;
+} Quat_8280DF98;
+
+/* Rotates the vector in by the quaternion q (q * v * conjugate(q)). */
+/* Rotates the vector in by the quaternion q (q * v * conjugate(q)). */
+void fn_8280DF98(const Quat_8280DF98 *q, const Vec3_8280DF98 *in, Vec3_8280DF98 *out)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  
-  fVar1 = *param_2;
-  fVar2 = param_1[1];
-  fVar3 = param_1[2];
-  fVar4 = param_2[1];
-  fVar5 = param_1[3];
-  fVar6 = param_2[2];
-  fVar7 = *param_1;
-  fVar9 = fVar7 * fVar4 + (fVar6 * fVar5 - fVar2 * fVar1);
-  fVar8 = fVar6 * fVar2 + (fVar1 * fVar5 - fVar4 * fVar3);
-  fVar10 = fVar7 * fVar1 + fVar2 * fVar4 + fVar6 * fVar3;
-  fVar1 = fVar3 * fVar1 + (fVar4 * fVar5 - fVar7 * fVar6);
-  *param_3 = -(fVar3 * fVar1 - (fVar5 * fVar8 + fVar7 * fVar10 + fVar2 * fVar9));
-  param_3[1] = -(*param_1 * fVar9 - (fVar1 * param_1[3] + param_1[2] * fVar8 + fVar10 * param_1[1]))
-  ;
-  param_3[2] = -(fVar8 * param_1[1] - (fVar9 * param_1[3] + param_1[2] * fVar10 + *param_1 * fVar1))
-  ;
-  return;
-}
+    float z = q->z;
+    float w = q->w;
+    float vy = in->y;
+    float b = in->z * q->y + (in->x * q->w - in->y * z);
+    float a = in->y * q->x + (in->z * w - in->x * q->y);
+    float d = (in->y * q->w - in->z * q->x) + in->x * q->z;
+    float c = q->x * in->x + (q->z * in->z + vy * q->y);
 
+    out->x = q->w * b + (a * q->y + q->x * c) - q->z * d;
+    out->y = q->z * b + d * q->w + q->y * c - q->x * a;
+    out->z = q->z * c + a * q->w + q->x * d - b * q->y;
+}

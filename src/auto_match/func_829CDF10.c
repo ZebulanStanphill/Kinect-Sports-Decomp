@@ -1,89 +1,108 @@
-extern int fn_8262FDE8();
-extern int fn_82631C78();
-extern int fn_82645708();
-extern int fn_826458A0();
-extern int fn_82647588();
-extern int fn_8264CB18();
-extern int fn_829C9438();
-extern int fn_829F5000();
-extern unsigned int lbl_83215008;
-extern unsigned int lbl_8321501C;
-extern unsigned int lbl_83215054;
-extern unsigned int lbl_83217344;
-extern unsigned int lbl_83217368;
-extern unsigned int lbl_8321740C;
-extern unsigned int uStack_40;
-extern unsigned int uStack_48;
-extern unsigned int uStack_50;
-extern unsigned int uStack_58;
-extern unsigned int uStack_60;
-extern unsigned int uStack_70;
-extern unsigned int uStack_78;
-extern unsigned int uStack_80;
-extern unsigned int uStack_88;
-extern unsigned int uStack_90;
-extern unsigned int uStack_a0;
+#include <string.h>
+#define __sync() __emit(0x7C0004AC)
 
+typedef struct Frame_829CDF10 {
+    unsigned int front; /* 0x00 */
+    unsigned int pad04[2];
+    unsigned int depth;      /* 0x0c */
+    unsigned int targets[3]; /* 0x10 */
+    unsigned int pad1c[2];
+    unsigned int busy; /* 0x24 */
+} Frame_829CDF10;
 
-void fn_829CDF10(void)
+typedef struct Globals_829CDF10 {
+    char pad0000[0x8];
+    int resolveAll; /* 0x0008 */
+    char pad000c[0x10];
+    void *device; /* 0x001c */
+    char pad0020[0x34];
+    int fence; /* 0x0054 */
+    char pad0058[0x2344 - 0x58];
+    Frame_829CDF10 frames[5]; /* 0x2344 */
+    unsigned int frameIndex;  /* 0x240c */
+} Globals_829CDF10;
 
+typedef struct Message_829CDF10 {
+    int status;
+    void *device;
+    unsigned int data;
+} Message_829CDF10;
+
+typedef struct Rect_829CDF10 {
+    __int64 left;
+    __int64 top;
+    __int64 right;
+    __int64 bottom;
+    __int64 slice;
+} Rect_829CDF10;
+
+extern Globals_829CDF10 lbl_83215000;
+
+extern void fn_829F5000(int kind, Message_829CDF10 *message, unsigned int size);
+extern void fn_8262FDE8(void *device);
+extern void fn_82647588(void *device, int enable);
+extern void fn_826458A0(void *device, int enable, void (*callback)(unsigned int), unsigned int context);
+extern void fn_82631C78(void *device, int a, int b, int c);
+extern void fn_8264CB18(void *device, Rect_829CDF10 *source, Rect_829CDF10 *dest, unsigned int flags,
+                        unsigned int *target);
+extern void fn_829C9438(Frame_829CDF10 *frame);
+extern int fn_82645708(void *device);
+extern void fn_829CDC78(unsigned int context);
+extern void fn_829C93E0(unsigned int context);
+
+static __forceinline void Notify_829CDF10(int kind, unsigned int data)
 {
-  int iVar1;
-  __int64 lVar2;
-  unsigned char *puVar3;
-  unsigned __int64 uStack_a0;
-  unsigned char *puStack_98;
-  unsigned __int64 uStack_90;
-  unsigned __int64 uStack_88;
-  unsigned __int64 uStack_80;
-  unsigned __int64 uStack_78;
-  unsigned __int64 uStack_70;
-  unsigned __int64 uStack_60;
-  unsigned __int64 uStack_58;
-  unsigned __int64 uStack_50;
-  unsigned __int64 uStack_48;
-  unsigned __int64 uStack_40;
-  
-  iVar1 = lbl_8321740C * 0x28;
-  puVar3 = &lbl_83217344 + iVar1;
-  *(unsigned int *)(&lbl_83217368 + iVar1) = 0;
-  sync(0);
-  uStack_a0 = (unsigned __int64)lbl_8321501C;
-  puStack_98 = puVar3;
-  fn_829F5000(8,&uStack_a0,0xc);
-  fn_8262FDE8(lbl_8321501C);
-  fn_82647588(lbl_8321501C,1);
-  fn_826458A0(lbl_8321501C,1,0xffffffff829cdc78,lbl_8321740C);
-  fn_82631C78(lbl_8321501C,0,0x10,0x70);
-  uStack_60 = 0xffffffffffffffff;
-  uStack_58 = 0xffffffffffffffff;
-  uStack_50 = 0xffffffffffffffff;
-  uStack_48 = 0xffffffffffffffff;
-  uStack_40 = 0xffffffffffffffff;
-  uStack_90 = 0xffffffffffffffff;
-  uStack_88 = 0xffffffffffffffff;
-  uStack_80 = 0xffffffffffffffff;
-  uStack_78 = 0xffffffffffffffff;
-  uStack_70 = 0xffffffffffffffff;
-  fn_8264CB18(lbl_8321501C,&uStack_60,&uStack_90,0x60000000,puVar3);
-  if (lbl_83215008 != 0) {
-    fn_8264CB18(lbl_8321501C,&uStack_60,&uStack_90,0x60000000,iVar1 + -0x7cde8cb0);
-    iVar1 = iVar1 + -0x7cde8cac;
-    lVar2 = 3;
-    do {
-      fn_8264CB18(lbl_8321501C,&uStack_60,&uStack_90,0x60000000,iVar1);
-      lVar2 = lVar2 + -1;
-      iVar1 = iVar1 + 4;
-    } while (lVar2 != 0);
-  }
-  fn_829C9438(puVar3);
-  lbl_8321740C = (lbl_8321740C + 1) % 5;
-  fn_82631C78(lbl_8321501C,0,0,0);
-  fn_826458A0(lbl_8321501C,0,0xffffffff829c93e0,0);
-  lbl_83215054 = fn_82645708(lbl_8321501C);
-  uStack_a0 = (unsigned __int64)lbl_8321501C;
-  puStack_98 = (unsigned char *)lbl_8321740C;
-  fn_829F5000(9,&uStack_a0,0xc);
-  return;
+    Message_829CDF10 message;
+
+    memset(&message, 0, sizeof(message));
+    message.status = 0;
+    message.device = lbl_83215000.device;
+    message.data = data;
+    fn_829F5000(kind, &message, sizeof(message));
 }
 
+static __forceinline void Resolve_829CDF10(Frame_829CDF10 *frame)
+{
+    Rect_829CDF10 dest = {-1};
+    Rect_829CDF10 source = {-1};
+    int i;
+
+    dest.left = -1;
+    dest.top = -1;
+    dest.right = -1;
+    dest.bottom = -1;
+    dest.slice = -1;
+    source.left = -1;
+    source.top = -1;
+    source.right = -1;
+    source.bottom = -1;
+    source.slice = -1;
+    fn_8264CB18(lbl_83215000.device, &dest, &source, 0x60000000, &frame->front);
+    if (lbl_83215000.resolveAll != 0) {
+        fn_8264CB18(lbl_83215000.device, &dest, &source, 0x60000000, &frame->depth);
+        for (i = 0; i < 3; i++) {
+            fn_8264CB18(lbl_83215000.device, &dest, &source, 0x60000000, &frame->targets[i]);
+        }
+    }
+}
+
+void fn_829CDF10(void)
+{
+    Frame_829CDF10 *frame;
+
+    frame = &lbl_83215000.frames[lbl_83215000.frameIndex];
+    frame->busy = 0;
+    __sync();
+    Notify_829CDF10(8, (unsigned int)frame);
+    fn_8262FDE8(lbl_83215000.device);
+    fn_82647588(lbl_83215000.device, 1);
+    fn_826458A0(lbl_83215000.device, 1, fn_829CDC78, lbl_83215000.frameIndex);
+    fn_82631C78(lbl_83215000.device, 0, 0x10, 0x70);
+    Resolve_829CDF10(frame);
+    fn_829C9438(frame);
+    lbl_83215000.frameIndex = (lbl_83215000.frameIndex + 1) % 5;
+    fn_82631C78(lbl_83215000.device, 0, 0, 0);
+    fn_826458A0(lbl_83215000.device, 0, fn_829C93E0, 0);
+    lbl_83215000.fence = fn_82645708(lbl_83215000.device);
+    Notify_829CDF10(9, lbl_83215000.frameIndex);
+}
