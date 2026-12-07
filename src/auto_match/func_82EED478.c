@@ -1,130 +1,224 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_60;
-extern int fn_82EE1260();
-extern int fn_82EE1A60();
-extern int fn_82EE1B38();
-extern int fn_82EE1C28();
-extern int fn_82EEBD40();
-extern int fn_82EEBD90();
-extern int fn_82EECBE8();
-extern int fn_82EECCB0();
-extern int fn_82F418F0();
-extern int fn_82F41BD0();
-extern unsigned int uStack_50;
-extern unsigned int uStack_58;
-extern unsigned int uStack_70;
+#include <string.h>
 
+typedef struct Entry_82EED478 {
+    unsigned short f0;
+    unsigned short number;
+    int kind;
+    unsigned int f8;
+    unsigned int fc;
+    unsigned int f10;
+    unsigned int f14;
+} Entry_82EED478;
 
-/* WARNING: Removing unreachable block (ram,0x82eed5dc) */
-/* WARNING: Removing unreachable block (ram,0x82eed584) */
-/* WARNING: Removing unreachable block (ram,0x82eed588) */
-/* WARNING: Removing unreachable block (ram,0x82eed5d4) */
-/* WARNING: Removing unreachable block (ram,0x82eed5a8) */
-/* WARNING: Removing unreachable block (ram,0x82eed59c) */
-/* WARNING: Removing unreachable block (ram,0x82eed5a0) */
-/* WARNING: Removing unreachable block (ram,0x82eed5b4) */
-/* WARNING: Removing unreachable block (ram,0x82eed5bc) */
-/* WARNING: Removing unreachable block (ram,0x82eed590) */
-/* WARNING: Removing unreachable block (ram,0x82eed594) */
-/* WARNING: Removing unreachable block (ram,0x82eed5c4) */
-/* WARNING: Removing unreachable block (ram,0x82eed5cc) */
-/* WARNING: Removing unreachable block (ram,0x82eed628) */
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct Item_82EED478 {
+    char pad0[4];
+    unsigned short index;
+    char pad6[2];
+    int f8;
+    char padc[8];
+    unsigned short number;
+    char pad16[2];
+    unsigned int f18;
+    char pad1c[0x20];
+    int type;
+    unsigned short f40;
+    char pad42[2];
+    unsigned int f44;
+    unsigned int f48;
+    char pad4c[8];
+    int f54;
+    int f58;
+} Item_82EED478;
 
-__int64 fn_82EED478(int param_1,unsigned __int64 param_2,int param_3)
+typedef struct List_82EED478 List_82EED478;
 
+typedef struct ListVtbl_82EED478 {
+    void *slot0;
+    void *slot4;
+    unsigned long (*Release)(List_82EED478 *self);
+} ListVtbl_82EED478;
+
+struct List_82EED478 {
+    ListVtbl_82EED478 *vtbl;
+};
+
+typedef struct Sink_82EED478 Sink_82EED478;
+
+typedef struct SinkVtbl_82EED478 {
+    void *slots[6];
+    int (*Notify)(Sink_82EED478 *self, unsigned int flags, Item_82EED478 *item);
+} SinkVtbl_82EED478;
+
+struct Sink_82EED478 {
+    SinkVtbl_82EED478 *vtbl;
+};
+
+typedef struct Self_82EED478 {
+    void *vtbl;
+    int *vbptr;
+} Self_82EED478;
+
+extern List_82EED478 *fn_82EEBD40(char *outer);
+extern List_82EED478 *fn_82EEBD90(char *outer);
+extern int fn_82EE1A60(List_82EED478 *list, int a, int b, unsigned short *count);
+extern int fn_82EE1B38(List_82EED478 *list, int a, int b, unsigned short index, Entry_82EED478 *entry);
+extern int fn_82EE1C28(List_82EED478 *list, int a, int b, unsigned short index);
+extern int fn_82EE1260(List_82EED478 *list, Entry_82EED478 *entry);
+extern int fn_82EECCB0(char *outer, Entry_82EED478 *entry, unsigned int name, unsigned int data);
+extern void fn_82EECBE8(char *outer, Entry_82EED478 *entry);
+extern int fn_82F41BD0(Item_82EED478 *item, unsigned int value);
+extern int fn_82F418F0(Item_82EED478 *item, unsigned short *index);
+
+#define SINK(self) ((Sink_82EED478 *)((char *)&(self)->vbptr + (self)->vbptr[2]))
+
+int fn_82EED478(Self_82EED478 *self, unsigned int flags, Item_82EED478 *item)
 {
-  int *piVar1;
-  int iVar2;
-  short *psVar3;
-  __int64 lVar4;
-  unsigned short uStack_70;
-  short asStack_6e [7];
-  unsigned char auStack_60 [8];
-  unsigned __int64 uStack_58;
-  unsigned __int64 uStack_50;
-  
-  asStack_6e[1] = 0;
-  asStack_6e[2] = 0;
-  uStack_70 = 0;
-  uStack_58 = 0;
-  lVar4 = 0;
-  piVar1 = (int *)0x0;
-  uStack_50 = 0;
-  if ((param_2 & 0x100) != 0) goto LAB_82eed7ac;
-  if ((param_2 & 0xa00) == 0) {
-LAB_82eed56c:
-    if ((param_2 & 0x200) != 0) {
-      if (-1 < (int)lVar4) {
-        *(unsigned int *)(param_3 + 0x3c) = 1;
-        *(unsigned short *)(param_3 + 0x14) = 0;
-        lVar4 = fn_82F41BD0(param_3,(((unsigned __int64)(uStack_58) >> 32) & 0xFFFFFFFF));
-        if (-1 < lVar4) {
-          *(unsigned short *)(param_3 + 0x40) = 0;
-          *(unsigned int *)(param_3 + 0x48) = (((unsigned __int64)(uStack_50) >> 32) & 0xFFFFFFFF);
-          *(unsigned int *)(param_3 + 0x44) = (((unsigned __int64)(uStack_50) >> 0) & 0xFFFFFFFF);
-          iVar2 = *(int *)(*(int *)(param_1 + 4) + 8) + param_1;
-          lVar4 = (**(int (***)())(*(int *)(iVar2 + 4) + 0x18))(iVar2 + 4,param_2,param_3);
-          if (-1 < lVar4) {
-            *(unsigned int *)(param_3 + 8) = 1;
-          }
-        }
-      }
-      goto LAB_82eed7ac;
-    }
-    if ((param_2 & 0x400) == 0) {
-      if (((param_2 & 0x800) != 0) &&
-         (lVar4 = fn_82EE1C28(piVar1,0,0,*(unsigned short *)(param_3 + 4)), -1 < lVar4)) {
-        *(unsigned int *)(param_3 + 0x58) = 1;
-      }
-      goto LAB_82eed7ac;
-    }
-    if (piVar1 != (int *)0x0) {
-      (**(int (***)())(*piVar1 + 8))(piVar1);
-    }
-    piVar1 = (int *)fn_82EEBD90(param_1 + -4);
-    if (piVar1 != (int *)0x0) {
-      asStack_6e[0] = 1;
-      lVar4 = fn_82F418F0(param_3,asStack_6e);
-      if (-1 < lVar4) {
-        uStack_50 = CONCAT44(*(unsigned int *)(param_3 + 0x44),(((unsigned __int64)(uStack_50) >> 32) & 0xFFFFFFFF));
-        if (asStack_6e[0] == 2) {
-          uStack_50 = CONCAT44(2,(((unsigned __int64)(uStack_50) >> 32) & 0xFFFFFFFF));
-        }
-        lVar4 = fn_82EECCB0(param_1 + -4,auStack_60,*(unsigned int *)(param_3 + 0x18),
-                                *(unsigned int *)(param_3 + 0x48));
-        if ((-1 < lVar4) && (lVar4 = fn_82EE1260(piVar1,auStack_60), -1 < lVar4)) {
-          *(unsigned int *)(param_3 + 8) = 1;
-          psVar3 = (short *)(param_3 + 4);
-          lVar4 = fn_82EE1A60(piVar1,0,0,psVar3);
-          if (-1 < lVar4) {
-            *psVar3 = *psVar3 + -1;
-          }
-        }
-      }
-      goto LAB_82eed7ac;
-    }
-  }
-  else {
-    piVar1 = (int *)fn_82EEBD40(param_1 + -4);
-    if (piVar1 != (int *)0x0) {
-      lVar4 = fn_82EE1A60(piVar1,0,0,&uStack_70);
-      if (lVar4 < 0) goto LAB_82eed7ac;
-      if (*(unsigned short *)(param_3 + 4) < uStack_70) {
-        lVar4 = fn_82EE1B38(piVar1,0,0,*(unsigned short *)(param_3 + 4),auStack_60);
-        if (((lVar4 < 0) || (lVar4 = fn_82EECCB0(param_1 + -4,auStack_60,0,0), lVar4 < 0)) ||
-           (lVar4 = fn_82EE1B38(piVar1,0,0,*(unsigned short *)(param_3 + 4),auStack_60), lVar4 < 0))
-        goto LAB_82eed7ac;
-        goto LAB_82eed56c;
-      }
-    }
-  }
-  lVar4 = 1;
-LAB_82eed7ac:
-  fn_82EECBE8(param_1 + -4,auStack_60);
-  if (piVar1 != (int *)0x0) {
-    (**(int (***)())(*piVar1 + 8))(piVar1);
-  }
-  return lVar4;
-}
+    Entry_82EED478 entry;
+    List_82EED478 *list;
+    char *outer;
+    int flag;
+    unsigned short count;
+    unsigned short index;
+    int kind;
+    int hr;
 
+    flag = 0;
+    count = 0;
+    memset(&entry, 0, sizeof(entry));
+    hr = 0;
+    list = 0;
+    if ((flags & 0x100) != 0) {
+        goto done;
+    }
+    if ((flags & 0xa00) != 0) {
+        outer = (char *)self - 4;
+        list = fn_82EEBD40(outer);
+        if (list == 0) {
+            hr = 1;
+            goto done;
+        }
+        hr = fn_82EE1A60(list, 0, 0, &count);
+        if (hr < 0) {
+            goto done;
+        }
+        if (count <= item->index) {
+            hr = 1;
+            goto done;
+        }
+        hr = fn_82EE1B38(list, 0, 0, item->index, &entry);
+        if (hr < 0) {
+            goto done;
+        }
+        hr = fn_82EECCB0(outer, &entry, 0, 0);
+        if (hr < 0) {
+            goto done;
+        }
+        hr = fn_82EE1B38(list, 0, 0, item->index, &entry);
+        if (hr < 0) {
+            goto done;
+        }
+    }
+    if ((flags & 0x200) != 0) {
+        switch (entry.kind) {
+        case 0:
+            kind = 1;
+            break;
+        case 1:
+            kind = 2;
+            break;
+        case 2:
+            kind = 3;
+            break;
+        case 3:
+            kind = 0;
+            break;
+        case 4:
+            kind = 4;
+            break;
+        case 5:
+            kind = 5;
+            break;
+        case 6:
+            kind = 6;
+            break;
+        default:
+            hr = 0x80004005;
+            break;
+        }
+        if (hr < 0) {
+            goto done;
+        }
+        item->type = kind;
+        item->number = entry.number;
+        hr = fn_82F41BD0(item, entry.fc);
+        if (hr < 0) {
+            goto done;
+        }
+        item->f40 = entry.f0;
+        if (entry.kind == 2) {
+            flag = 0 != *(unsigned short *)entry.f14;
+            item->f48 = (unsigned int)&flag;
+            item->f44 = 4;
+        } else {
+            item->f48 = entry.f14;
+            item->f44 = entry.f10;
+        }
+        hr = SINK(self)->vtbl->Notify(SINK(self), flags, item);
+        if (hr < 0) {
+            goto done;
+        }
+        item->f8 = 1;
+        goto done;
+    }
+    if ((flags & 0x400) != 0) {
+        if (list != 0) {
+            list->vtbl->Release(list);
+        }
+        outer = (char *)self - 4;
+        list = fn_82EEBD90(outer);
+        if (list == 0) {
+            hr = 1;
+            goto done;
+        }
+        index = 1;
+        hr = fn_82F418F0(item, &index);
+        if (hr < 0) {
+            goto done;
+        }
+        entry.kind = index;
+        entry.f10 = item->f44;
+        entry.number = item->number;
+        entry.f0 = item->f40;
+        if (entry.kind == 2) {
+            entry.f10 = 2;
+        }
+        hr = fn_82EECCB0(outer, &entry, item->f18, item->f48);
+        if (hr < 0) {
+            goto done;
+        }
+        hr = fn_82EE1260(list, &entry);
+        if (hr < 0) {
+            goto done;
+        }
+        item->f8 = 1;
+        hr = fn_82EE1A60(list, 0, 0, &item->index);
+        if (hr < 0) {
+            goto done;
+        }
+        item->index--;
+        goto done;
+    }
+    if ((flags & 0x800) != 0) {
+        hr = fn_82EE1C28(list, 0, 0, item->index);
+        if (hr < 0) {
+            goto done;
+        }
+        item->f58 = 1;
+    }
+done:
+    fn_82EECBE8((char *)self - 4, &entry);
+    if (list != 0) {
+        list->vtbl->Release(list);
+    }
+    return hr;
+}

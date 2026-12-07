@@ -1,49 +1,45 @@
-extern unsigned int fStack_1c;
-extern unsigned int fStack_20;
-extern int fn_8280A668();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
+typedef struct Vector3_8280FAD0 {
+    float x;
+    float y;
+    float z;
+} Vector3_8280FAD0;
 
+typedef struct Matrix_8280FAD0 {
+    float m[4][4];
+} Matrix_8280FAD0;
 
-void fn_8280FAD0(float *param_1,unsigned __int64 param_2,float *param_3)
+extern void fn_8280A668(float angle, float *sine, float *cosine); /* sincosf */
 
+/* Builds the rotation matrix of the given angle about a unit axis. */
+void fn_8280FAD0(const Vector3_8280FAD0 *axis, float angle, Matrix_8280FAD0 *out)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fStack_20;
-  float fStack_1c;
-  
-  fn_8280A668(param_1,&fStack_1c,&fStack_20);
-  fVar8 = lbl_821AAD20;
-  fVar7 = lbl_82002AE0;
-  fVar1 = *param_1;
-  fVar6 = -(fVar1 * fStack_20 - fVar1);
-  fVar2 = param_1[2];
-  fVar3 = param_1[1];
-  fVar5 = -(fVar3 * fStack_20 - fVar3);
-  fVar4 = -(fVar2 * fStack_20 - fVar2);
-  *param_3 = fVar1 * fVar6 + fStack_20;
-  param_3[4] = fVar6 * param_1[1] - fVar2 * fStack_1c;
-  param_3[8] = param_1[2] * fVar6 + fVar3 * fStack_1c;
-  param_3[0xc] = fVar8;
-  param_3[1] = *param_1 * fVar5 + fVar2 * fStack_1c;
-  param_3[5] = fVar5 * param_1[1] + fStack_20;
-  param_3[9] = param_1[2] * fVar5 - fVar1 * fStack_1c;
-  param_3[0xd] = fVar8;
-  param_3[2] = *param_1 * fVar4 - fVar3 * fStack_1c;
-  param_3[6] = fVar4 * param_1[1] + fVar1 * fStack_1c;
-  param_3[10] = param_1[2] * fVar4 + fStack_20;
-  param_3[0xe] = fVar8;
-  param_3[3] = fVar8;
-  param_3[7] = fVar8;
-  param_3[0xb] = fVar8;
-  param_3[0xf] = fVar7;
-  return;
-}
+    float s;
+    float c;
+    float tx, ty, tz;
+    float xs, ys, zs;
 
+    fn_8280A668(angle, &s, &c);
+    ty = axis->y - axis->y * c;
+    tx = axis->x - axis->x * c;
+    zs = axis->z * s;
+    ys = axis->y * s;
+    xs = axis->x * s;
+    tz = axis->z - axis->z * c;
+
+    out->m[0][0] = axis->x * tx + c;
+    out->m[1][0] = tx * axis->y - zs;
+    out->m[2][0] = axis->z * tx + ys;
+    out->m[3][0] = 0.0f;
+    out->m[0][1] = axis->x * ty + zs;
+    out->m[1][1] = ty * axis->y + c;
+    out->m[2][1] = axis->z * ty - xs;
+    out->m[3][1] = 0.0f;
+    out->m[0][2] = axis->x * tz - ys;
+    out->m[1][2] = tz * axis->y + xs;
+    out->m[2][2] = axis->z * tz + c;
+    out->m[3][2] = 0.0f;
+    out->m[0][3] = 0.0f;
+    out->m[1][3] = 0.0f;
+    out->m[2][3] = 0.0f;
+    out->m[3][3] = 1.0f;
+}

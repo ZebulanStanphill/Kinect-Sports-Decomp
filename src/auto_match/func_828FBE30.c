@@ -1,310 +1,101 @@
-extern int fn_82F65B18();
-extern int fn_82F66A40();
-extern int fn_82F66A80();
-extern int fn_82F6EDF8();
+#include <ctype.h>
+#include <string.h>
 
+extern unsigned int fn_82F65B18(const char *text);
+extern const char lbl_8202C540[]; /* "POSITION" */
+extern const char lbl_8202C534[]; /* "BLENDWEIGHT" */
+extern const char lbl_8202C524[]; /* "BLENDINDICES" */
+extern const char lbl_821B87E0[]; /* "NORMAL" */
+extern const char lbl_8202C51C[]; /* "PSIZE" */
+extern const char lbl_8202C510[]; /* "TEXCOORD" */
+extern const char lbl_8202C508[]; /* "TANGENT" */
+extern const char lbl_8202C4FC[]; /* "BINORMAL" */
+extern const char lbl_8202C4F0[]; /* "TESSFACTOR" */
+extern const char lbl_8202C4E4[]; /* "POSITIONT" */
+extern const char lbl_82015A68[]; /* "COLOR" */
+extern const char lbl_8202C4E0[]; /* "FOG" */
+extern const char lbl_8202C4D8[]; /* "DEPTH" */
+extern const char lbl_8202C4D0[]; /* "SAMPLE" */
+extern const char lbl_8202C4C8[]; /* "VFACE" */
+extern const char lbl_8202C4C0[]; /* "VPOS" */
+extern const char lbl_8202C4B8[]; /* "DIFFUSE" */
+extern const char lbl_8202C4AC[]; /* "SPECULAR" */
 
-unsigned __int64 fn_828FBE30(char *param_1,unsigned char *param_2,unsigned char *param_3)
-
+/* Parses a semantic name such as "TEXCOORD3" into its usage and usage index. */
+long fn_828FBE30(const char *semantic, unsigned char *usage, unsigned char *usageIndex)
 {
-  char cVar1;
-  unsigned char bVar4;
-  int iVar2;
-  int iVar3;
-  char cVar5;
-  char *pcVar6;
-  unsigned char uVar8;
-  char *pcVar7;
-  unsigned int uVar9;
-  char acStack_60 [96];
-  
-  cVar5 = *param_1;
-  pcVar6 = param_1;
-  while ((cVar5 != '\0' && (iVar2 = fn_82F66A40(*pcVar6), iVar2 != 0))) {
-    pcVar6 = pcVar6 + 1;
-    cVar5 = *pcVar6;
-  }
-  if (*pcVar6 == '\0') {
-    bVar4 = 0;
-  }
-  else {
-    bVar4 = fn_82F65B18(pcVar6);
-  }
-  if (bVar4 < 0x10) {
-    uVar9 = (int)pcVar6 - (int)param_1;
-    if ((uVar9 != 0) && (uVar9 < 0x15)) {
-      cVar5 = *pcVar6;
-      while ((cVar5 != '\0' && (iVar2 = fn_82F66A80(), iVar2 != 0))) {
-        pcVar6 = pcVar6 + 1;
-        cVar5 = *pcVar6;
-      }
-      if (*pcVar6 == '\0') {
-        if (*param_1 != '\0') {
-          iVar2 = -(int)param_1;
-          do {
-            iVar3 = fn_82F66A40(*param_1);
-            if (iVar3 == 0) break;
-            cVar5 = fn_82F6EDF8(*param_1);
-            param_1[(int)(acStack_60 + iVar2)] = cVar5;
-            param_1 = param_1 + 1;
-          } while (*param_1 != '\0');
-        }
-        pcVar7 = acStack_60;
-        pcVar6 = "POSITION";
-        acStack_60[uVar9] = '\0';
-        do {
-          cVar5 = *pcVar7;
-          cVar1 = *pcVar6;
-          if (cVar5 == '\0') break;
-          pcVar7 = pcVar7 + 1;
-          pcVar6 = pcVar6 + 1;
-        } while (cVar5 == cVar1);
-        if (cVar5 == cVar1) {
-          uVar8 = 0;
-        }
-        else {
-          pcVar7 = acStack_60;
-          pcVar6 = "BLENDWEIGHT";
-          do {
-            cVar5 = *pcVar7;
-            cVar1 = *pcVar6;
-            if (cVar5 == '\0') break;
-            pcVar7 = pcVar7 + 1;
-            pcVar6 = pcVar6 + 1;
-          } while (cVar5 == cVar1);
-          if (cVar5 == cVar1) {
-            uVar8 = 1;
-          }
-          else {
-            pcVar7 = acStack_60;
-            pcVar6 = "BLENDINDICES";
-            do {
-              cVar5 = *pcVar7;
-              cVar1 = *pcVar6;
-              if (cVar5 == '\0') break;
-              pcVar7 = pcVar7 + 1;
-              pcVar6 = pcVar6 + 1;
-            } while (cVar5 == cVar1);
-            if (cVar5 == cVar1) {
-              uVar8 = 2;
-            }
-            else {
-              pcVar7 = acStack_60;
-              pcVar6 = "NORMAL";
-              do {
-                cVar5 = *pcVar7;
-                cVar1 = *pcVar6;
-                if (cVar5 == '\0') break;
-                pcVar7 = pcVar7 + 1;
-                pcVar6 = pcVar6 + 1;
-              } while (cVar5 == cVar1);
-              if (cVar5 == cVar1) {
-                uVar8 = 3;
-              }
-              else {
-                pcVar7 = acStack_60;
-                pcVar6 = "PSIZE";
-                do {
-                  cVar5 = *pcVar7;
-                  cVar1 = *pcVar6;
-                  if (cVar5 == '\0') break;
-                  pcVar7 = pcVar7 + 1;
-                  pcVar6 = pcVar6 + 1;
-                } while (cVar5 == cVar1);
-                if (cVar5 == cVar1) {
-                  uVar8 = 4;
-                }
-                else {
-                  pcVar7 = acStack_60;
-                  pcVar6 = "TEXCOORD";
-                  do {
-                    cVar5 = *pcVar7;
-                    cVar1 = *pcVar6;
-                    if (cVar5 == '\0') break;
-                    pcVar7 = pcVar7 + 1;
-                    pcVar6 = pcVar6 + 1;
-                  } while (cVar5 == cVar1);
-                  if (cVar5 == cVar1) {
-                    uVar8 = 5;
-                  }
-                  else {
-                    pcVar7 = acStack_60;
-                    pcVar6 = "TANGENT";
-                    do {
-                      cVar5 = *pcVar7;
-                      cVar1 = *pcVar6;
-                      if (cVar5 == '\0') break;
-                      pcVar7 = pcVar7 + 1;
-                      pcVar6 = pcVar6 + 1;
-                    } while (cVar5 == cVar1);
-                    if (cVar5 == cVar1) {
-                      uVar8 = 6;
-                    }
-                    else {
-                      pcVar7 = acStack_60;
-                      pcVar6 = "BINORMAL";
-                      do {
-                        cVar5 = *pcVar7;
-                        cVar1 = *pcVar6;
-                        if (cVar5 == '\0') break;
-                        pcVar7 = pcVar7 + 1;
-                        pcVar6 = pcVar6 + 1;
-                      } while (cVar5 == cVar1);
-                      if (cVar5 == cVar1) {
-                        uVar8 = 7;
-                      }
-                      else {
-                        pcVar7 = acStack_60;
-                        pcVar6 = "TESSFACTOR";
-                        do {
-                          cVar5 = *pcVar7;
-                          cVar1 = *pcVar6;
-                          if (cVar5 == '\0') break;
-                          pcVar7 = pcVar7 + 1;
-                          pcVar6 = pcVar6 + 1;
-                        } while (cVar5 == cVar1);
-                        if (cVar5 == cVar1) {
-                          uVar8 = 8;
-                        }
-                        else {
-                          pcVar7 = acStack_60;
-                          pcVar6 = "POSITIONT";
-                          do {
-                            cVar5 = *pcVar7;
-                            cVar1 = *pcVar6;
-                            if (cVar5 == '\0') break;
-                            pcVar7 = pcVar7 + 1;
-                            pcVar6 = pcVar6 + 1;
-                          } while (cVar5 == cVar1);
-                          if (cVar5 == cVar1) {
-                            uVar8 = 9;
-                          }
-                          else {
-                            pcVar7 = acStack_60;
-                            pcVar6 = "COLOR";
-                            do {
-                              cVar5 = *pcVar7;
-                              cVar1 = *pcVar6;
-                              if (cVar5 == '\0') break;
-                              pcVar7 = pcVar7 + 1;
-                              pcVar6 = pcVar6 + 1;
-                            } while (cVar5 == cVar1);
-                            if (cVar5 != cVar1) {
-                              pcVar7 = acStack_60;
-                              pcVar6 = "FOG";
-                              do {
-                                cVar5 = *pcVar7;
-                                cVar1 = *pcVar6;
-                                if (cVar5 == '\0') break;
-                                pcVar7 = pcVar7 + 1;
-                                pcVar6 = pcVar6 + 1;
-                              } while (cVar5 == cVar1);
-                              if (cVar5 == cVar1) {
-                                uVar8 = 0xb;
-                                goto LAB_828fc3c0;
-                              }
-                              pcVar7 = acStack_60;
-                              pcVar6 = "DEPTH";
-                              do {
-                                cVar5 = *pcVar7;
-                                cVar1 = *pcVar6;
-                                if (cVar5 == '\0') break;
-                                pcVar7 = pcVar7 + 1;
-                                pcVar6 = pcVar6 + 1;
-                              } while (cVar5 == cVar1);
-                              if (cVar5 == cVar1) {
-                                uVar8 = 0xc;
-                                goto LAB_828fc3c0;
-                              }
-                              pcVar7 = acStack_60;
-                              pcVar6 = "SAMPLE";
-                              do {
-                                cVar5 = *pcVar7;
-                                cVar1 = *pcVar6;
-                                if (cVar5 == '\0') break;
-                                pcVar7 = pcVar7 + 1;
-                                pcVar6 = pcVar6 + 1;
-                              } while (cVar5 == cVar1);
-                              if (cVar5 == cVar1) {
-                                uVar8 = 0xd;
-                                goto LAB_828fc3c0;
-                              }
-                              pcVar7 = acStack_60;
-                              pcVar6 = "VFACE";
-                              do {
-                                cVar5 = *pcVar7;
-                                cVar1 = *pcVar6;
-                                if (cVar5 == '\0') break;
-                                pcVar7 = pcVar7 + 1;
-                                pcVar6 = pcVar6 + 1;
-                              } while (cVar5 == cVar1);
-                              if (cVar5 == cVar1) {
-                                uVar8 = 0xe;
-                                goto LAB_828fc3c0;
-                              }
-                              pcVar7 = acStack_60;
-                              pcVar6 = "VPOS";
-                              do {
-                                cVar5 = *pcVar7;
-                                cVar1 = *pcVar6;
-                                if (cVar5 == '\0') break;
-                                pcVar7 = pcVar7 + 1;
-                                pcVar6 = pcVar6 + 1;
-                              } while (cVar5 == cVar1);
-                              if (cVar5 == cVar1) {
-                                uVar8 = 0xf;
-                                goto LAB_828fc3c0;
-                              }
-                              pcVar7 = acStack_60;
-                              pcVar6 = "DIFFUSE";
-                              do {
-                                cVar5 = *pcVar7;
-                                cVar1 = *pcVar6;
-                                if (cVar5 == '\0') break;
-                                pcVar7 = pcVar7 + 1;
-                                pcVar6 = pcVar6 + 1;
-                              } while (cVar5 == cVar1);
-                              if (cVar5 == cVar1) {
-                                bVar4 = 0;
-                              }
-                              else {
-                                pcVar7 = acStack_60;
-                                pcVar6 = "SPECULAR";
-                                do {
-                                  cVar5 = *pcVar7;
-                                  cVar1 = *pcVar6;
-                                  if (cVar5 == '\0') break;
-                                  pcVar7 = pcVar7 + 1;
-                                  pcVar6 = pcVar6 + 1;
-                                } while (cVar5 == cVar1);
-                                if (cVar5 != cVar1) {
-                                  return 0xffffffff80004005;
-                                }
-                                bVar4 = 1;
-                              }
-                            }
-                            uVar8 = 10;
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-LAB_828fc3c0:
-        *param_2 = uVar8;
-        *param_3 = bVar4;
-        return 0;
-      }
-    }
-  }
-  else {
-    *param_2 = 0;
-    *param_3 = 0xff;
-  }
-  return 0xffffffff80004005;
-}
+    char name[32];
+    const char *p;
+    unsigned int length;
+    unsigned char index;
+    unsigned char kind;
 
+    p = semantic;
+    while (*p != '\0' && isalpha(*p)) {
+        p++;
+    }
+    index = (*p != '\0') ? fn_82F65B18(p) : 0;
+    if (index > 15) {
+        *usage = 0;
+        *usageIndex = 0xff;
+        return 0x80004005;
+    }
+    length = p - semantic;
+    if (length == 0 || length > 20) {
+        return 0x80004005;
+    }
+    while (*p != '\0' && isdigit(*p)) {
+        p++;
+    }
+    if (*p != '\0') {
+        return 0x80004005;
+    }
+    for (p = semantic; *p != '\0' && isalpha(*p); p++) {
+        name[p - semantic] = toupper(*p);
+    }
+    name[length] = '\0';
+    if (strcmp(name, lbl_8202C540) == 0) {
+        kind = 0;
+    } else if (strcmp(name, lbl_8202C534) == 0) {
+        kind = 1;
+    } else if (strcmp(name, lbl_8202C524) == 0) {
+        kind = 2;
+    } else if (strcmp(name, lbl_821B87E0) == 0) {
+        kind = 3;
+    } else if (strcmp(name, lbl_8202C51C) == 0) {
+        kind = 4;
+    } else if (strcmp(name, lbl_8202C510) == 0) {
+        kind = 5;
+    } else if (strcmp(name, lbl_8202C508) == 0) {
+        kind = 6;
+    } else if (strcmp(name, lbl_8202C4FC) == 0) {
+        kind = 7;
+    } else if (strcmp(name, lbl_8202C4F0) == 0) {
+        kind = 8;
+    } else if (strcmp(name, lbl_8202C4E4) == 0) {
+        kind = 9;
+    } else if (strcmp(name, lbl_82015A68) == 0) {
+        kind = 10;
+    } else if (strcmp(name, lbl_8202C4E0) == 0) {
+        kind = 11;
+    } else if (strcmp(name, lbl_8202C4D8) == 0) {
+        kind = 12;
+    } else if (strcmp(name, lbl_8202C4D0) == 0) {
+        kind = 13;
+    } else if (strcmp(name, lbl_8202C4C8) == 0) {
+        kind = 14;
+    } else if (strcmp(name, lbl_8202C4C0) == 0) {
+        kind = 15;
+    } else if (strcmp(name, lbl_8202C4B8) == 0) {
+        kind = 10;
+        index = 0;
+    } else if (strcmp(name, lbl_8202C4AC) == 0) {
+        kind = 10;
+        index = 1;
+    } else {
+        return 0x80004005;
+    }
+    *usage = kind;
+    *usageIndex = index;
+    return 0;
+}

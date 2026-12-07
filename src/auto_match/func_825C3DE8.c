@@ -1,84 +1,105 @@
-#define true 1
-typedef struct { unsigned __int64 lo, hi; } V16;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int fStack_80;
-extern int fn_82560690();
-extern int fn_82577EE0();
-extern unsigned int lbl_82192510;
-extern unsigned int stack0x00000000;
-extern V16 loadVectorLeftIndexed128();
-extern V16 vectorRotateLeftImmediateMaskInsert128();
-extern void *memcpy(void *, const void *, unsigned int);
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Matrix_825C3DE8 {
+    float m[4][4];
+} Matrix_825C3DE8;
 
-void fn_825C3DE8(int param_1,int param_2)
+typedef struct View_825C3DE8 {
+    char pad00[0x40];
+    Matrix_825C3DE8 matrix;
+    char pad80[0xa0 - 0x80];
+    int valid;
+    char pada4[0xb0 - 0xa4];
+} View_825C3DE8;
 
+typedef struct Marker_825C3DE8 {
+    char pad000[0xa0];
+    __vector4 position;
+    char padb0[0x190 - 0xb0];
+    int visible;
+} Marker_825C3DE8;
+
+typedef struct Pair_825C3DE8 {
+    char pad00[0x8];
+    Marker_825C3DE8 *markers[2];
+    Marker_825C3DE8 *shadows[2];
+} Pair_825C3DE8;
+
+typedef struct World_825C3DE8 {
+    char pad000[0x8c4];
+    void *ground;
+} World_825C3DE8;
+
+extern View_825C3DE8 lbl_83296BE0[2];
+extern Matrix_825C3DE8 lbl_83296890;
+extern unsigned int fn_82560690(int arg);
+extern int fn_82577EE0(void *ground, __vector4 *position, float *height, int flags);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-  unsigned __int64 in_r0;
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  __int64 lVar6;
-  unsigned int *puVar7;
-  double dVar8;
-  unsigned char in_vr0 [16];
-  unsigned char in_vr11 [16];
-  unsigned char auVar9 [16];
-  unsigned char in_vr12 [16];
-  unsigned char in_vr13 [16];
-  float fStack_80;
+    __vector4 vx, vy, vz, vw;
 
-  uVar1 = ZEXT48(&stack0x00000000);
-  uVar2 = fn_82560690(0);
-  dVar8 = (double)lbl_82192510;
-  uVar5 = 0;
-  puVar7 = (unsigned int *)(param_1 + 8);
-  lVar6 = 2;
-  do {
-    uVar4 = *puVar7;
-    if (uVar5 < uVar2) {
-      if ((uVar4 != 0) && (puVar7[2] != 0)) {
-        uVar4 = *puVar7;
-        loadVectorLeftIndexed128(in_r0,uVar1 - 0x7c);
-        loadVectorLeftIndexed128(in_r0,uVar1 - 0x78);
-        loadVectorLeftIndexed128(in_r0,0xffffffff821cc160);
-        loadVectorLeftIndexed128(in_r0,uVar1 - 0x74);{ V16 _vt0 = vectorRotateLeftImmediateMaskInsert128(in_vr13,in_vr0,4,3); memcpy(in_vr13, &_vt0, 16); }{ V16 _vt1 = vectorRotateLeftImmediateMaskInsert128(in_vr11,in_vr12,4,3); memcpy(auVar9, &_vt1, 16); }{ V16 _vt2 = vectorRotateLeftImmediateMaskInsert128(auVar9,in_vr13,3,2); memcpy(in_vr11, &_vt2, 16); }
-        memcpy((void *)((const void *)(uVar4 + 0xa0 & 0xfffffff0)), in_vr11, 16);
-        if ((*(int *)(param_2 + 0x8c4) == 0) ||
-           (iVar3 = fn_82577EE0(*(int *)(param_2 + 0x8c4),(unsigned __int64)*puVar7 + 0xa0,
-                                      uVar1 - 0x80,0,uVar4,uVar1 - 0x78,uVar1 - 0x7c,uVar1 - 0x74),
-           iVar3 == 0)) {
-          *(unsigned int *)(*puVar7 + 400) = 0;
-          uVar4 = puVar7[2];
-          goto LAB_825c3fa8;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+static __forceinline int World_ProbeGround(World_825C3DE8 *world, __vector4 *position, float *height)
+{
+    if (!world->ground) {
+        return 0;
+    }
+    return fn_82577EE0(world->ground, position, height, 0);
+}
+
+void fn_825C3DE8(Pair_825C3DE8 *self, World_825C3DE8 *world)
+{
+    const Matrix_825C3DE8 *matrix;
+    unsigned int count;
+    unsigned int i;
+    float height;
+
+    count = fn_82560690(0);
+    for (i = 0; i < 2; i++) {
+        if (i < count) {
+            if (self->markers[i] && self->shadows[i]) {
+                if (lbl_83296BE0[i].valid) {
+                    matrix = &lbl_83296BE0[i].matrix;
+                } else {
+                    matrix = &lbl_83296890;
+                }
+                self->markers[i]->position =
+                    VectorSet(-(matrix->m[0][0] * matrix->m[3][0] + matrix->m[0][1] * matrix->m[3][1] +
+                                matrix->m[0][2] * matrix->m[3][2]),
+                              -(matrix->m[1][0] * matrix->m[3][0] + matrix->m[1][1] * matrix->m[3][1] +
+                                matrix->m[1][2] * matrix->m[3][2]),
+                              -(matrix->m[2][0] * matrix->m[3][0] + matrix->m[2][1] * matrix->m[3][1] +
+                                matrix->m[2][2] * matrix->m[3][2]),
+                              0.0f);
+                if (World_ProbeGround(world, &self->markers[i]->position, &height)) {
+                    height = height - 15.0f;
+                    if (height < self->markers[i]->position.vector4_f32[1]) {
+                        self->markers[i]->position.vector4_f32[1] = height;
+                    }
+                    self->shadows[i]->position = self->markers[i]->position;
+                    self->markers[i]->visible = 1;
+                    self->shadows[i]->visible = 1;
+                } else {
+                    self->markers[i]->visible = 0;
+                    self->shadows[i]->visible = 0;
+                }
+            }
+        } else {
+            if (self->markers[i]) {
+                self->markers[i]->visible = 0;
+            }
+            if (self->shadows[i]) {
+                self->shadows[i]->visible = 0;
+            }
         }
-        fStack_80 = (float)((double)fStack_80 - dVar8);
-        if (fStack_80 < *(float *)(*puVar7 + 0xa4)) {
-          *(float *)(*puVar7 + 0xa4) = fStack_80;
-        }
-        memcpy((void *)(in_vr0), (const void *)(*puVar7 + 0xa0 & 0xfffffff0), 16);
-        memcpy((void *)((const void *)(puVar7[2] + 0xa0 & 0xfffffff0)), in_vr0, 16);
-        *(unsigned int *)(*puVar7 + 400) = 1;
-        *(unsigned int *)(puVar7[2] + 400) = 1;
-      }
     }
-    else {
-      if (uVar4 != 0) {
-        *(unsigned int *)(uVar4 + 400) = 0;
-      }
-      uVar4 = puVar7[2];
-      if (uVar4 != 0) {
-LAB_825c3fa8:
-        *(unsigned int *)(uVar4 + 400) = 0;
-      }
-    }
-    lVar6 = lVar6 + -1;
-    uVar5 = uVar5 + 1;
-    puVar7 = puVar7 + 1;
-    if (lVar6 == 0) {
-      return;
-    }
-  } while( true );
 }

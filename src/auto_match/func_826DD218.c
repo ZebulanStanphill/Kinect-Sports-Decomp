@@ -1,105 +1,120 @@
-typedef unsigned char bool;
-extern int fn_8267BC98();
-extern int fn_8267BE38();
-extern int fn_8267C488();
-extern int fn_8267C498();
-extern int fn_8267C4F0();
-extern int fn_826D6420();
-extern int fn_826D6780();
-extern int fn_826D96A8();
-extern int fn_826DA0A0();
-extern int fn_826DA118();
-extern int fn_826DA190();
-extern int fn_826DCDA8();
-extern int fn_826EA050();
-extern int fn_82758FE8();
-extern int fn_8275F258();
-extern unsigned int lbl_8200C6D8;
-extern unsigned __int64 storeWordConditionalIndexed();
+extern long _InterlockedExchangeAdd(volatile long *value, long amount);
+extern void RtlEnterCriticalSection(void *section);
+extern void RtlLeaveCriticalSection(void *section);
 
+typedef struct Entry_826DD218 {
+    unsigned int value; /* 0x00 */
+    unsigned int extra; /* 0x04 */
+} Entry_826DD218;
 
-void fn_826DD218(unsigned int *param_1)
+typedef struct Text_826DD218 {
+    unsigned int length; /* 0x00 */
+    long refs;           /* 0x04 */
+} Text_826DD218;
 
+typedef struct Session_826DD218 {
+    void *vtable;              /* 0x000 */
+    unsigned int pad04;        /* 0x004 */
+    char base[0x10];           /* 0x008 */
+    void *worker;              /* 0x018 */
+    unsigned int pad1C;        /* 0x01c */
+    void *owner;               /* 0x020 */
+    unsigned int name;         /* 0x024 */
+    char pad28[0x24];          /* 0x028 */
+    char list[0x20];           /* 0x04c */
+    void *scratch;             /* 0x06c */
+    unsigned int pad70;        /* 0x070 */
+    int mode;                  /* 0x074 */
+    char pad78[0xc];           /* 0x078 */
+    void *buffer;              /* 0x084 */
+    char table[0x24];          /* 0x088 */
+    char lock[0x1c];           /* 0x0ac */
+    char setC8[4];             /* 0x0c8 */
+    char setCC[4];             /* 0x0cc */
+    char setD0[4];             /* 0x0d0 */
+    char lockD4[0x1c];         /* 0x0d4 */
+    Entry_826DD218 *entries;   /* 0x0f0 */
+    unsigned int entryCount;   /* 0x0f4 */
+    unsigned int padF8;        /* 0x0f8 */
+    Entry_826DD218 *pending;   /* 0x0fc */
+    unsigned int pendingCount; /* 0x100 */
+    char pad104[8];            /* 0x104 */
+    char map[8];               /* 0x10c */
+    void *handle;              /* 0x114 */
+} Session_826DD218;
+
+extern void *lbl_8200C6D8;
+extern void fn_82758FE8(Entry_826DD218 *entry);
+extern void fn_8275F258(void *worker);
+extern void fn_8267BE38(void *data);
+extern void fn_8267C498(void *handle);
+extern void fn_826DA0A0(void *map);
+extern void fn_826EA050(void *lock);
+extern void fn_826DA190(void *set);
+extern void fn_826DA118(void *set);
+extern void fn_826D96A8(void *set);
+extern void fn_826DCDA8(void *table);
+extern void fn_8267C4F0(void *buffer);
+extern void fn_826D6780(void *list);
+extern void fn_8267BC98(void *owner);
+extern void fn_826D6420(void *base);
+extern void fn_8267C488(void *self);
+
+void fn_826DD218(Session_826DD218 *session)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned __int64 uVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  __int64 lVar6;
-  char in_RESERVE;
-  unsigned char in_cr0;
-  
-  *param_1 = &lbl_8200C6D8;
-  puVar4 = (unsigned int *)0x0;
-  if ((int)param_1[0x1d] < 2) {
-    RtlEnterCriticalSection(param_1 + 0x2b);
-    puVar4 = param_1;
-  }
-  uVar5 = 0;
-  if (param_1[0x3d] != 0) {
-    lVar6 = 0;
-    do {
-      fn_82758FE8(lVar6 + (unsigned __int64)(unsigned int)param_1[0x3c]);
-      uVar5 = uVar5 + 1;
-      lVar6 = lVar6 + 8;
-    } while (uVar5 < (unsigned int)param_1[0x3d]);
-  }
-  uVar5 = 0;
-  if (param_1[0x40] != 0) {
-    lVar6 = 0;
-    do {
-      fn_82758FE8((unsigned __int64)(unsigned int)param_1[0x3f] + lVar6);
-      uVar5 = uVar5 + 1;
-      lVar6 = lVar6 + 8;
-    } while (uVar5 < (unsigned int)param_1[0x40]);
-  }
-  iVar1 = param_1[6];
-  if (iVar1 != 0) {
-    fn_8275F258(iVar1);
-    fn_8267BE38(iVar1);
-  }
-  if (param_1[0x1b] != 0) {
-    fn_8267BE38();
-    param_1[0x1b] = 0;
-  }
-  if (param_1[0x45] != 0) {
-    fn_8267C498();
-  }
-  if (puVar4 != (unsigned int *)0x0) {
-    RtlLeaveCriticalSection(puVar4 + 0x2b);
-  }
-  fn_826DA0A0(param_1 + 0x43);
-  fn_8267BE38(param_1[0x3f]);
-  fn_8267BE38(param_1[0x3c]);
-  fn_826EA050(param_1 + 0x35);
-  fn_826DA190(param_1 + 0x34);
-  fn_826DA118(param_1 + 0x33);
-  fn_826D96A8(param_1 + 0x32);
-  fn_826EA050(param_1 + 0x2b);
-  fn_826DCDA8(param_1 + 0x22);
-  if (param_1[0x21] != 0) {
-    fn_8267C4F0();
-  }
-  fn_826D6780(param_1 + 0x13);
-  lVar6 = ((unsigned __int64)(unsigned int)param_1[9] & 0xfffffffc) + 4;
-  do {
-    puVar2 = (unsigned int *)lVar6;
-    uVar3 = (unsigned __int64)*puVar2;
-    if (in_RESERVE != '\0') {
-      uVar5 = storeWordConditionalIndexed(uVar3 - 1,0,lVar6);
-      *puVar2 = uVar5;
-      in_cr0 = 2;
-    }
-  } while (!(bool)(in_cr0 >> 1 & 1));
-  if (uVar3 == 1) {
-    fn_8267BE38();
-  }
-  if (param_1[8] != 0) {
-    fn_8267BC98();
-  }
-  fn_826D6420(param_1 + 2);
-  fn_8267C488(param_1);
-  return;
-}
+    Session_826DD218 *self = session;
+    Session_826DD218 *locked;
+    unsigned int i;
+    void *worker;
+    Text_826DD218 *name;
 
+    self->vtable = &lbl_8200C6D8;
+    locked = 0;
+    if (self->mode < 2) {
+        locked = self;
+        RtlEnterCriticalSection(self->lock);
+    }
+    for (i = 0; i < self->entryCount; i++) {
+        fn_82758FE8(&self->entries[i]);
+    }
+    for (i = 0; i < self->pendingCount; i++) {
+        fn_82758FE8(&self->pending[i]);
+    }
+    worker = self->worker;
+    if (worker != 0) {
+        fn_8275F258(worker);
+        fn_8267BE38(worker);
+    }
+    if (self->scratch != 0) {
+        fn_8267BE38(self->scratch);
+        self->scratch = 0;
+    }
+    if (self->handle != 0) {
+        fn_8267C498(self->handle);
+    }
+    if (locked != 0) {
+        RtlLeaveCriticalSection(locked->lock);
+    }
+    fn_826DA0A0(self->map);
+    fn_8267BE38(self->pending);
+    fn_8267BE38(self->entries);
+    fn_826EA050(self->lockD4);
+    fn_826DA190(self->setD0);
+    fn_826DA118(self->setCC);
+    fn_826D96A8(self->setC8);
+    fn_826EA050(self->lock);
+    fn_826DCDA8(self->table);
+    if (self->buffer != 0) {
+        fn_8267C4F0(self->buffer);
+    }
+    fn_826D6780(self->list);
+    name = (Text_826DD218 *)(self->name & ~3u);
+    if (_InterlockedExchangeAdd(&name->refs, -1) - 1 == 0) {
+        fn_8267BE38(name);
+    }
+    if (self->owner != 0) {
+        fn_8267BC98(self->owner);
+    }
+    fn_826D6420(self->base);
+    fn_8267C488(self);
+}

@@ -1,222 +1,42 @@
-extern unsigned int *auStack_140;
-extern int fn_8265BF48();
-extern unsigned int uStack_100;
-extern unsigned int uStack_104;
-extern unsigned int uStack_108;
-extern unsigned int uStack_10c;
-extern unsigned int uStack_110;
-extern unsigned int uStack_114;
-extern unsigned int uStack_118;
-extern unsigned int uStack_11c;
-extern unsigned int uStack_120;
-extern unsigned int uStack_124;
-extern unsigned int uStack_128;
-extern unsigned int uStack_12c;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
-extern unsigned int uStack_84;
-extern unsigned int uStack_88;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_90;
-extern unsigned int uStack_94;
-extern unsigned int uStack_98;
-extern unsigned int uStack_9c;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_a4;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_ac;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_b4;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_bc;
-extern unsigned int uStack_c0;
-extern unsigned int uStack_c4;
-extern unsigned int uStack_c8;
-extern unsigned int uStack_cc;
-extern unsigned int uStack_d0;
-extern unsigned int uStack_d4;
-extern unsigned int uStack_d8;
-extern unsigned int uStack_dc;
-extern unsigned int uStack_e0;
-extern unsigned int uStack_e4;
-extern unsigned int uStack_e8;
-extern unsigned int uStack_ec;
-extern unsigned int uStack_f0;
-extern unsigned int uStack_f4;
-extern unsigned int uStack_f8;
-extern unsigned int uStack_fc;
+/* Maps a set-piece animation name to its player role slots (up to three). */
+extern unsigned int fn_8265BF48(const char *name, int flags);
 
+#define ROLE_NONE 0xFFFFFFFFu
 
-__int64 fn_823D9AB0(unsigned __int64 param_1,unsigned int *param_2)
+typedef struct SetPieceRoles_823D9AB0 {
+    unsigned int nameHash;
+    unsigned int roles[3];
+} SetPieceRoles_823D9AB0;
 
+int fn_823D9AB0(const char *name, int *rolesOut)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned int uVar4;
-  __int64 lVar5;
-  __int64 lVar6;
-  unsigned int auStack_140 [5];
-  unsigned int uStack_12c;
-  unsigned int uStack_128;
-  unsigned int uStack_124;
-  unsigned int uStack_120;
-  unsigned int uStack_11c;
-  unsigned int uStack_118;
-  unsigned int uStack_114;
-  unsigned int uStack_110;
-  unsigned int uStack_10c;
-  unsigned int uStack_108;
-  unsigned int uStack_104;
-  unsigned int uStack_100;
-  unsigned int uStack_fc;
-  unsigned int uStack_f8;
-  unsigned int uStack_f4;
-  unsigned int uStack_f0;
-  unsigned int uStack_ec;
-  unsigned int uStack_e8;
-  unsigned int uStack_e4;
-  unsigned int uStack_e0;
-  unsigned int uStack_dc;
-  unsigned int uStack_d8;
-  unsigned int uStack_d4;
-  unsigned int uStack_d0;
-  unsigned int uStack_cc;
-  unsigned int uStack_c8;
-  unsigned int uStack_c4;
-  unsigned int uStack_c0;
-  unsigned int uStack_bc;
-  unsigned int uStack_b8;
-  unsigned int uStack_b4;
-  unsigned int uStack_b0;
-  unsigned int uStack_ac;
-  unsigned int uStack_a8;
-  unsigned int uStack_a4;
-  unsigned int uStack_a0;
-  unsigned int uStack_9c;
-  unsigned int uStack_98;
-  unsigned int uStack_94;
-  unsigned int uStack_90;
-  unsigned int uStack_8c;
-  unsigned int uStack_88;
-  unsigned int uStack_84;
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  
-  auStack_140[0] = fn_8265BF48(0xffffffff821b629c,0);
-  auStack_140[2] = 2;
-  auStack_140[1] = 1;
-  auStack_140[3] = 3;
-  auStack_140[4] = fn_8265BF48(0xffffffff821b6508,0);
-  uStack_12c = 3;
-  uStack_128 = 4;
-  uStack_124 = 5;
-  uStack_120 = fn_8265BF48(0xffffffff821b64fc,0);
-  uStack_11c = 2;
-  uStack_118 = 3;
-  uStack_114 = 4;
-  uStack_110 = fn_8265BF48(0xffffffff821b64f0,0);
-  uStack_10c = 4;
-  uStack_104 = 5;
-  uStack_108 = 6;
-  uStack_100 = fn_8265BF48(0xffffffff821b64e4,0);
-  uStack_fc = 4;
-  uStack_f8 = 6;
-  uStack_f4 = 5;
-  uStack_f0 = fn_8265BF48(0xffffffff821b64d8,0);
-  uStack_ec = 4;
-  uStack_e8 = 6;
-  uStack_e4 = 5;
-  uStack_e0 = fn_8265BF48(0xffffffff821b64c0,0);
-  uStack_dc = 4;
-  uStack_d8 = 3;
-  uStack_d4 = 0xffffffff;
-  uStack_d0 = fn_8265BF48(0xffffffff821b64b4,0);
-  uStack_cc = 4;
-  uStack_c8 = 3;
-  uStack_c4 = 0xffffffff;
-  uStack_c0 = fn_8265BF48(0xffffffff821b64a8,0);
-  uStack_bc = 4;
-  uStack_b8 = 3;
-  uStack_b4 = 0xffffffff;
-  uStack_b0 = fn_8265BF48(0xffffffff821b649c,0);
-  uStack_ac = 6;
-  uStack_a8 = 3;
-  uStack_a4 = 0xffffffff;
-  uStack_a0 = fn_8265BF48(0xffffffff821b6490,0);
-  uStack_9c = 6;
-  uStack_98 = 3;
-  uStack_94 = 0xffffffff;
-  uStack_90 = fn_8265BF48(0xffffffff821b6478,0);
-  uStack_8c = 3;
-  uStack_88 = 5;
-  uStack_84 = 0xffffffff;
-  uStack_80 = fn_8265BF48(0xffffffff821b646c,0);
-  uStack_7c = 3;
-  uStack_78 = 5;
-  uStack_74 = 0xffffffff;
-  uStack_70 = fn_8265BF48(0xffffffff821b6460,0);
-  uStack_6c = 3;
-  uStack_68 = 5;
-  uStack_64 = 0xffffffff;
-  uStack_60 = fn_8265BF48(0xffffffff821b6454,0);
-  uStack_5c = 3;
-  uStack_58 = 6;
-  uStack_54 = 0xffffffff;
-  uStack_50 = fn_8265BF48(0xffffffff821b6448,0);
-  uStack_44 = 0xffffffff;
-  uStack_4c = 3;
-  uStack_48 = 6;
-  lVar5 = 0;
-  uVar1 = fn_8265BF48(param_1,0);
-  uVar4 = 0;
-  puVar2 = auStack_140;
-  do {
-    if (uVar1 == *puVar2) {
-      iVar3 = 0;
-      lVar6 = 3;
-      do {
-        if (auStack_140[uVar4 * 4 + iVar3 + 1] != 0xffffffff) {
-          *param_2 = auStack_140[uVar4 * 4 + iVar3 + 1];
-          lVar5 = lVar5 + 1;
-        }
-        iVar3 = iVar3 + 1;
-        param_2 = param_2 + 1;
-        lVar6 = lVar6 + -1;
-      } while (lVar6 != 0);
-      return lVar5;
-    }
-    uVar4 = uVar4 + 1;
-    puVar2 = puVar2 + 4;
-  } while (uVar4 < 0x10);
-  return 0;
-}
+    SetPieceRoles_823D9AB0 table[16] = {
+        {fn_8265BF48("goalkick", 0), {1, 2, 3}},           {fn_8265BF48("goalkick2", 0), {3, 4, 5}},
+        {fn_8265BF48("goalkick3", 0), {2, 3, 4}},          {fn_8265BF48("centerpass", 0), {4, 6, 5}},
+        {fn_8265BF48("centerpass2", 0), {4, 6, 5}},        {fn_8265BF48("centerpass3", 0), {4, 6, 5}},
+        {fn_8265BF48("leftpass0", 0), {4, 3, ROLE_NONE}},  {fn_8265BF48("leftpass", 0), {4, 3, ROLE_NONE}},
+        {fn_8265BF48("leftpass2", 0), {4, 3, ROLE_NONE}},  {fn_8265BF48("leftpass3", 0), {6, 3, ROLE_NONE}},
+        {fn_8265BF48("leftpass4", 0), {6, 3, ROLE_NONE}},  {fn_8265BF48("rightpass0", 0), {3, 5, ROLE_NONE}},
+        {fn_8265BF48("rightpass", 0), {3, 5, ROLE_NONE}},  {fn_8265BF48("rightpass2", 0), {3, 5, ROLE_NONE}},
+        {fn_8265BF48("rightpass3", 0), {3, 6, ROLE_NONE}}, {fn_8265BF48("rightpass4", 0), {3, 6, ROLE_NONE}},
+    };
+    unsigned int hash;
+    unsigned int i;
+    int j;
+    int count;
 
+    count = 0;
+    hash = fn_8265BF48(name, 0);
+    for (i = 0; i < 16; i++) {
+        if (hash == table[i].nameHash) {
+            for (j = 0; j < 3; j++) {
+                if (table[i].roles[j] != ROLE_NONE) {
+                    rolesOut[j] = table[i].roles[j];
+                    count++;
+                }
+            }
+            break;
+        }
+    }
+    return count;
+}
