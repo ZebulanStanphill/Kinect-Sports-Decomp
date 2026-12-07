@@ -1,141 +1,188 @@
-extern int fn_82AB15D0();
+#define SSM_ASSERT(e, line)                                                                                  \
+    if (!(e))                                                                                                \
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e,                                                       \
+                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\translator" \
+                "\\xltconvert.cpp",                                                                          \
+                line)
 
+typedef struct OpCode_82B75830 {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int control : 13;
+    unsigned int code : 16;
+} OpCode_82B75830;
 
-unsigned int * fn_82B75830(unsigned int *param_1,unsigned int *param_2,unsigned int *param_3,unsigned short param_4,unsigned int *param_5)
+typedef union Register_82B75830 {
+    unsigned int word;
 
+    struct {
+        unsigned int header : 8;
+        unsigned int relativeAddress : 1;
+        unsigned int modifierPresent : 1;
+        unsigned int registerType : 6;
+        unsigned int registerNum : 16;
+    } bits;
+} Register_82B75830;
+
+typedef union SourceModifier_82B75830 {
+    unsigned int word;
+
+    struct {
+        unsigned int other0 : 8;
+        unsigned int component : 3;
+        unsigned int other1 : 5;
+        unsigned int negateW : 1;
+        unsigned int swizzleW : 3;
+        unsigned int negateZ : 1;
+        unsigned int swizzleZ : 3;
+        unsigned int negateY : 1;
+        unsigned int swizzleY : 3;
+        unsigned int negateX : 1;
+        unsigned int swizzleX : 3;
+    } bits;
+} SourceModifier_82B75830;
+
+typedef struct DestinationModifier_82B75830 {
+    unsigned int reserved : 19;
+    unsigned int shiftScale : 4;
+    unsigned int clamp : 1;
+    unsigned int maskW : 2;
+    unsigned int maskZ : 2;
+    unsigned int maskY : 2;
+    unsigned int maskX : 2;
+} DestinationModifier_82B75830;
+
+extern void fn_82AB15D0(int level, const char *format, const char *expression, const char *file,
+                        unsigned int line);
+
+unsigned int *fn_82B75830(const Register_82B75830 *source, const SourceModifier_82B75830 *modifier,
+                          const unsigned int *relative, unsigned int registerNum, unsigned int *out)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int *puVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar7;
-  unsigned int *puVar8;
-  unsigned int *puVar9;
-  
-  uVar6 = *param_2;
-  *(unsigned short *)((int)param_5 + 2) = 0x51;
-  *param_5 = *param_5 & 0xe000ffff | 0x20000;
-  *(unsigned short *)((int)param_5 + 6) = param_4;
-  uVar4 = uVar6 >> 0x15 & 7;
-  puVar8 = param_5 + 2;
-  param_5[1] = param_5[1] & 0xff00ffff | 0x40000;
-  *(short *)((int)param_5 + 10) = (short)*param_1;
-  uVar6 = *puVar8;
-  uVar1 = *param_1;
-  *puVar8 = uVar6 & 0xffc0ffff | uVar1 & 0x3f0000;
-  *puVar8 = uVar6 & 0xff40ffff | uVar1 & 0x3f0000 | *param_1 & 0x800000 | 0x400000;
-  if (uVar4 == 1) {
-    uVar7 = 1;
-  }
-  else if (uVar4 == 2) {
-    uVar7 = 2;
-  }
-  else {
-    if (uVar4 != 3) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff821b597c,0xffffffff820da3b8,0x2985);
-    }
-    uVar7 = 3;
-  }
-  param_5[3] = (unsigned int)(uVar7 << 0xc) |
-               (unsigned int)((uVar7 << 4 | uVar7) << 4) | param_5[3] & 0xffff8888 | (unsigned int)uVar7;
-  *(unsigned short *)((int)param_5 + 0x12) = 0x49;
-  param_5[4] = param_5[4] & 0xe000ffff;
-  *(unsigned short *)((int)param_5 + 0x16) = param_4;
-  param_5[5] = param_5[5] & 0xff00ffff | 0x440000;
-  puVar8 = param_5 + 6;
-  *puVar8 = 0;
-  if (uVar4 == 1) {
-LAB_82b759a0:
-    uVar6 = *puVar8 & 0xfffffff0 | 5;
-  }
-  else {
-    if (uVar4 == 2) {
-LAB_82b75994:
-      *puVar8 = *puVar8 & 0xffffffcf | 0x10;
-      goto LAB_82b759a0;
-    }
-    if (uVar4 == 3) {
-      *puVar8 = 0x40;
-      goto LAB_82b75994;
-    }
-    uVar6 = 0x55;
-  }
-  *puVar8 = uVar6;
-  puVar8 = param_5 + 7;
-  *(short *)((int)param_5 + 0x1e) = (short)*param_1;
-  uVar6 = *param_1;
-  uVar1 = *puVar8;
-  *puVar8 = uVar1 & 0xffc0ffff | uVar6 & 0x3f0000;
-  *puVar8 = uVar1 & 0xff40ffff | uVar6 & 0x3f0000 | *param_1 & 0x800000 | 0x400000;
-  puVar8 = param_5 + 8;
-  uVar1 = *puVar8;
-  uVar2 = *param_2 & 7;
-  *puVar8 = uVar1 & 0xfffffff8 | uVar2;
-  uVar3 = *param_2 & 0x70;
-  *puVar8 = uVar1 & 0xffffff88 | uVar2 | uVar3;
-  uVar6 = *param_2;
-  *puVar8 = uVar1 & 0xfffff888 | uVar2 | uVar3 | uVar6 & 0x700;
-  *puVar8 = uVar1 & 0xffff8888 | uVar2 | uVar3 | uVar6 & 0x700 | *param_2 & 0x7000;
-  puVar8 = param_5 + 9;
-  if ((*param_1 & 0x800000) != 0) {
-    *puVar8 = *param_3;
-    puVar8 = param_5 + 10;
-  }
-  *(unsigned short *)((int)puVar8 + 2) = param_4;
-  *puVar8 = *puVar8 & 0xff00ffff | 0x40000;
-  *(unsigned short *)((int)puVar8 + 6) = 0x41;
-  puVar8[1] = puVar8[1] & 0xe000ffff;
-  *(unsigned short *)((int)puVar8 + 10) = param_4;
-  puVar8[2] = puVar8[2] & 0xff00ffff | 0x440000;
-  puVar9 = puVar8 + 3;
-  *puVar9 = 0;
-  if (uVar4 == 1) {
-    *puVar9 = 0x10;
-  }
-  else if (uVar4 != 2) goto LAB_82b75aa4;
-  *puVar9 = *puVar9 & 0xffffff3f | 0x40;
-LAB_82b75aa4:
-  puVar9 = puVar8 + 4;
-  *(short *)((int)puVar8 + 0x12) = (short)*param_1;
-  uVar6 = *puVar9;
-  uVar1 = *param_1;
-  *puVar9 = uVar6 & 0xffc0ffff | uVar1 & 0x3f0000;
-  *puVar9 = uVar6 & 0xff40ffff | uVar1 & 0x3f0000 | *param_1 & 0x800000 | 0x400000;
-  puVar9 = puVar8 + 5;
-  uVar1 = *puVar9;
-  uVar4 = *param_2 & 7;
-  *puVar9 = uVar1 & 0xfffffff8 | uVar4;
-  uVar2 = *param_2 & 0x70;
-  *puVar9 = uVar1 & 0xffffff88 | uVar4 | uVar2;
-  uVar6 = *param_2;
-  *puVar9 = uVar1 & 0xfffff888 | uVar4 | uVar2 | uVar6 & 0x700;
-  *puVar9 = uVar1 & 0xffff8888 | uVar4 | uVar2 | uVar6 & 0x700 | *param_2 & 0x7000;
-  puVar9 = puVar8 + 6;
-  if ((*param_1 & 0x800000) != 0) {
-    *puVar9 = *param_3;
-    puVar9 = puVar8 + 7;
-  }
-  *(short *)((int)puVar9 + 2) = (short)*param_1;
-  uVar6 = *puVar9;
-  uVar1 = *param_1;
-  *puVar9 = uVar6 & 0xffc0ffff | uVar1 & 0x3f0000;
-  *puVar9 = uVar6 & 0xff40ffff | uVar1 & 0x3f0000 | *param_1 & 0x800000 | 0x400000;
-  puVar8 = puVar9 + 1;
-  uVar1 = *puVar8;
-  puVar5 = puVar9 + 2;
-  uVar4 = *param_2 & 7;
-  *puVar8 = uVar1 & 0xfffffff8 | uVar4;
-  uVar2 = *param_2 & 0x70;
-  *puVar8 = uVar1 & 0xffffff88 | uVar4 | uVar2;
-  uVar6 = *param_2;
-  *puVar8 = uVar1 & 0xfffff888 | uVar4 | uVar2 | uVar6 & 0x700;
-  *puVar8 = uVar1 & 0xffff8888 | uVar4 | uVar2 | uVar6 & 0x700 | *param_2 & 0x7000;
-  if ((*param_1 & 0x800000) != 0) {
-    *puVar5 = *param_3;
-    puVar5 = puVar9 + 3;
-  }
-  return puVar5;
-}
+    unsigned int component = modifier->bits.component;
+    unsigned int swizzle;
 
+    ((OpCode_82B75830 *)out)->code = 0x51;
+    ((OpCode_82B75830 *)out)->control = 2;
+    ++out;
+    ((Register_82B75830 *)out)->bits.registerNum = registerNum;
+    ((Register_82B75830 *)out)->bits.registerType = 4;
+    ((Register_82B75830 *)out)->bits.modifierPresent = 0;
+    ((Register_82B75830 *)out)->bits.relativeAddress = 0;
+    ++out;
+    ((Register_82B75830 *)out)->bits.registerNum = source->bits.registerNum;
+    ((Register_82B75830 *)out)->bits.registerType = source->bits.registerType;
+    ((Register_82B75830 *)out)->bits.relativeAddress = source->bits.relativeAddress;
+    ((Register_82B75830 *)out)->bits.modifierPresent = 1;
+    ++out;
+    switch (component) {
+    default:
+        SSM_ASSERT(0, 0x2985);
+    case 3:
+        swizzle = 3;
+        break;
+    case 2:
+        swizzle = 2;
+        break;
+    case 1:
+        swizzle = 1;
+        break;
+    }
+    ((SourceModifier_82B75830 *)out)->bits.swizzleX = swizzle;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleY = swizzle;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleZ = swizzle;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleW = swizzle;
+    ++out;
+
+    ((OpCode_82B75830 *)out)->code = 0x49;
+    ((OpCode_82B75830 *)out)->control = 0;
+    ++out;
+    ((Register_82B75830 *)out)->bits.registerNum = registerNum;
+    ((Register_82B75830 *)out)->bits.registerType = 4;
+    ((Register_82B75830 *)out)->bits.modifierPresent = 1;
+    ((Register_82B75830 *)out)->bits.relativeAddress = 0;
+    ++out;
+    *out = 0;
+    switch (component) {
+    default:
+        ((DestinationModifier_82B75830 *)out)->maskW = 1;
+        ((DestinationModifier_82B75830 *)out)->maskZ = 1;
+        ((DestinationModifier_82B75830 *)out)->maskY = 1;
+        ((DestinationModifier_82B75830 *)out)->maskX = 1;
+        break;
+    case 3:
+        ((DestinationModifier_82B75830 *)out)->maskW = 1;
+    case 2:
+        ((DestinationModifier_82B75830 *)out)->maskZ = 1;
+    case 1:
+        ((DestinationModifier_82B75830 *)out)->maskY = 1;
+        ((DestinationModifier_82B75830 *)out)->maskX = 1;
+        break;
+    }
+    ++out;
+    ((Register_82B75830 *)out)->bits.registerNum = source->bits.registerNum;
+    ((Register_82B75830 *)out)->bits.registerType = source->bits.registerType;
+    ((Register_82B75830 *)out)->bits.relativeAddress = source->bits.relativeAddress;
+    ((Register_82B75830 *)out)->bits.modifierPresent = 1;
+    ++out;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleX = modifier->bits.swizzleX;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleY = modifier->bits.swizzleY;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleZ = modifier->bits.swizzleZ;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleW = modifier->bits.swizzleW;
+    ++out;
+    if (source->bits.relativeAddress) {
+        *out = *relative;
+        ++out;
+    }
+    ((Register_82B75830 *)out)->bits.registerNum = registerNum;
+    ((Register_82B75830 *)out)->bits.registerType = 4;
+    ((Register_82B75830 *)out)->bits.modifierPresent = 0;
+    ((Register_82B75830 *)out)->bits.relativeAddress = 0;
+    ++out;
+
+    ((OpCode_82B75830 *)out)->code = 0x41;
+    ((OpCode_82B75830 *)out)->control = 0;
+    ++out;
+    ((Register_82B75830 *)out)->bits.registerNum = registerNum;
+    ((Register_82B75830 *)out)->bits.registerType = 4;
+    ((Register_82B75830 *)out)->bits.modifierPresent = 1;
+    ((Register_82B75830 *)out)->bits.relativeAddress = 0;
+    ++out;
+    *out = 0;
+    switch (component) {
+    case 1:
+        ((DestinationModifier_82B75830 *)out)->maskZ = 1;
+    case 2:
+        ((DestinationModifier_82B75830 *)out)->maskW = 1;
+        break;
+    }
+    ++out;
+    ((Register_82B75830 *)out)->bits.registerNum = source->bits.registerNum;
+    ((Register_82B75830 *)out)->bits.registerType = source->bits.registerType;
+    ((Register_82B75830 *)out)->bits.relativeAddress = source->bits.relativeAddress;
+    ((Register_82B75830 *)out)->bits.modifierPresent = 1;
+    ++out;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleX = modifier->bits.swizzleX;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleY = modifier->bits.swizzleY;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleZ = modifier->bits.swizzleZ;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleW = modifier->bits.swizzleW;
+    ++out;
+    if (source->bits.relativeAddress) {
+        *out = *relative;
+        ++out;
+    }
+    ((Register_82B75830 *)out)->bits.registerNum = source->bits.registerNum;
+    ((Register_82B75830 *)out)->bits.registerType = source->bits.registerType;
+    ((Register_82B75830 *)out)->bits.relativeAddress = source->bits.relativeAddress;
+    ((Register_82B75830 *)out)->bits.modifierPresent = 1;
+    ++out;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleX = modifier->bits.swizzleX;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleY = modifier->bits.swizzleY;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleZ = modifier->bits.swizzleZ;
+    ((SourceModifier_82B75830 *)out)->bits.swizzleW = modifier->bits.swizzleW;
+    ++out;
+    if (source->bits.relativeAddress) {
+        *out = *relative;
+        ++out;
+    }
+    return out;
+}

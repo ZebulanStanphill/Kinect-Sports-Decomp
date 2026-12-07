@@ -1,70 +1,119 @@
-extern int fn_822A0AD8();
-extern int fn_822A0BC8();
-extern int fn_822ABA88();
-extern int fn_82399CB8();
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Entity_823A1558 {
+    char pad0[0x20];
+    float value;
+} Entity_823A1558;
 
+typedef struct Slot_823A1558 {
+    Entity_823A1558 **items;
+    char pad4[0xc];
+    int current;
+} Slot_823A1558;
 
-void fn_823A1558(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+typedef struct SlotList_823A1558 {
+    Slot_823A1558 **slots;
+} SlotList_823A1558;
 
+typedef struct Selector_823A1558 Selector_823A1558;
+
+typedef struct SelectorVtbl_823A1558 {
+    void *pad0;
+    int (*getDefault)(Selector_823A1558 *self);
+    void *pad8[30];
+    int (*getTarget)(Selector_823A1558 *self);
+    void *pad84[4];
+    int (*getSlotIndex)(Selector_823A1558 *self);
+    int (*getEntityIndex)(Selector_823A1558 *self);
+} SelectorVtbl_823A1558;
+
+struct Selector_823A1558 {
+    SelectorVtbl_823A1558 *vtbl;
+    char pad4[8];
+    int slotIndex;
+    char pad10[0x3c];
+    int fixedSlot;
+    int fixedTarget;
+};
+
+typedef struct Game_823A1558 {
+    char pad0[8];
+    SlotList_823A1558 *slotList;
+    char padC[0xc8];
+    int camera;
+    char padD8[0x208];
+    Selector_823A1558 *selector;
+} Game_823A1558;
+
+typedef struct State_823A1558 {
+    char pad0[4];
+    unsigned int mode;
+    Game_823A1558 *game;
+    int target;
+    char pad10[4];
+    int active;
+    char pad18[4];
+    float elapsed;
+    float duration;
+} State_823A1558;
+
+extern void fn_822A0AD8(int camera, int target, float duration);
+extern void fn_822A0BC8(int camera, int target, float duration, char *focus);
+extern char *fn_822ABA88(Entity_823A1558 *entity, int index);
+extern int fn_82399CB8(Game_823A1558 *game);
+
+#define SLOT_ENTITY(slot) ((slot)->items[(slot)->current])
+
+void fn_823A1558(State_823A1558 *self)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  int iVar4;
-  unsigned __int64 uVar3;
-  int iVar5;
-  __int64 lVar6;
-  int *piVar7;
-  
-  iVar4 = *(int *)(param_1 + 4);
-  *(unsigned int *)(param_1 + 0x1c) = ltcg_pool_0_0f;
-  if (iVar4 == 10) {
-    iVar4 = *(int *)(param_1 + 8);
-    uVar3 = (unsigned __int64)*(unsigned int *)(*(int *)(iVar4 + 0x2e0) + 0x50);
-    piVar7 = *(int **)(*(int *)(*(int *)(iVar4 + 0x2e0) + 0x4c) * 4 + **(int **)(iVar4 + 8));
-LAB_823a170c:
-    lVar6 = fn_822ABA88(*(unsigned int *)(piVar7[4] * 4 + *piVar7),uVar3);
-    lVar6 = lVar6 + 0x30;
-    uVar2 = *(unsigned int *)(iVar4 + 0xd4);
-  }
-  else {
-    if (iVar4 == 0xb) {
-      iVar5 = (**(int (***)())(**(int **)(*(int *)(param_1 + 8) + 0x2e0) + 0x94))();
-      uVar3 = (**(int (***)())(**(int **)(*(int *)(param_1 + 8) + 0x2e0) + 0x98))();
-      iVar4 = *(int *)(param_1 + 8);
-      piVar7 = *(int **)(**(int **)(iVar4 + 8) + iVar5 * 4);
-      goto LAB_823a170c;
-    }
-    if (iVar4 == 0xc) {
-      uVar3 = (**(int (***)())(**(int **)(*(int *)(param_1 + 8) + 0x2e0) + 0x80))();
-      iVar4 = *(int *)(param_1 + 8);
-      piVar7 = *(int **)(*(int *)(*(int *)(iVar4 + 0x2e0) + 0xc) * 4 + **(int **)(iVar4 + 8));
-      goto LAB_823a170c;
-    }
-    if (iVar4 != 0xf) {
-      fn_822A0AD8((double)*(float *)(param_1 + 0x20),
-                        *(unsigned int *)(*(int *)(param_1 + 8) + 0xd4),*(unsigned int *)(param_1 + 0xc)
-                       );
-      goto LAB_823a1734;
-    }
-    piVar7 = (int *)**(int **)(*(int *)(param_1 + 8) + 8);
-    piVar1 = (int *)*piVar7;
-    piVar7 = (int *)piVar7[1];
-    if ((int)*(float *)(*(int *)(piVar1[4] * 4 + *piVar1) + 0x20) ==
-        (int)*(float *)(*(int *)(piVar7[4] * 4 + *piVar7) + 0x20)) {
-      iVar4 = (**(int (***)())(**(int **)(*(int *)(param_1 + 8) + 0x2e0) + 4))();
-    }
-    else {
-      iVar4 = fn_82399CB8();
-    }
-    uVar2 = *(unsigned int *)(*(int *)(param_1 + 8) + 0xd4);
-    piVar7 = *(int **)(**(int **)(*(int *)(param_1 + 8) + 8) + iVar4 * 4);
-    lVar6 = (unsigned __int64)*(unsigned int *)(piVar7[4] * 4 + *piVar7) + 0xa8;
-  }
-  fn_822A0BC8((double)*(float *)(param_1 + 0x20),uVar2,*(unsigned int *)(param_1 + 0xc),param_3,
-                    lVar6);
-LAB_823a1734:
-  *(unsigned int *)(param_1 + 0x14) = 0;
-  return;
-}
+    Game_823A1558 *game;
+    Slot_823A1558 *slot;
+    Slot_823A1558 *first;
+    Slot_823A1558 *second;
+    int slotIndex;
+    int index;
 
+    self->elapsed = 0.0f;
+    switch (self->mode) {
+    case 10:
+        game = self->game;
+        index = game->selector->fixedTarget;
+        slot = game->slotList->slots[game->selector->fixedSlot];
+        fn_822A0BC8(game->camera, self->target, self->duration, fn_822ABA88(SLOT_ENTITY(slot), index) + 0x30);
+        self->active = 0;
+        return;
+    case 11:
+        slotIndex = self->game->selector->vtbl->getSlotIndex(self->game->selector);
+        index = self->game->selector->vtbl->getEntityIndex(self->game->selector);
+        game = self->game;
+        slot = game->slotList->slots[slotIndex];
+        fn_822A0BC8(game->camera, self->target, self->duration, fn_822ABA88(SLOT_ENTITY(slot), index) + 0x30);
+        self->active = 0;
+        return;
+    case 12:
+        index = self->game->selector->vtbl->getTarget(self->game->selector);
+        game = self->game;
+        slot = game->slotList->slots[game->selector->slotIndex];
+        fn_822A0BC8(game->camera, self->target, self->duration, fn_822ABA88(SLOT_ENTITY(slot), index) + 0x30);
+        self->active = 0;
+        return;
+    case 15:
+        game = self->game;
+        first = game->slotList->slots[0];
+        second = game->slotList->slots[1];
+        if ((int)SLOT_ENTITY(first)->value != (int)SLOT_ENTITY(second)->value) {
+            slotIndex = fn_82399CB8(game);
+        } else {
+            slotIndex = game->selector->vtbl->getDefault(game->selector);
+        }
+        game = self->game;
+        slot = game->slotList->slots[slotIndex];
+        fn_822A0BC8(game->camera, self->target, self->duration, (char *)SLOT_ENTITY(slot) + 0xa8);
+        self->active = 0;
+        return;
+    default:
+        fn_822A0AD8(self->game->camera, self->target, self->duration);
+        self->active = 0;
+        return;
+    }
+    fn_822A0BC8(game->camera, self->target, self->duration, fn_822ABA88(SLOT_ENTITY(slot), index) + 0x30);
+    self->active = 0;
+}

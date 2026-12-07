@@ -1,97 +1,107 @@
-#define true 1
-extern int fn_82AB15D0();
-extern int fn_82F68CC0();
+extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char *file, int line);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
 
+#define ICA_SOURCE_FILE                                                          \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\" \
+    "ssm\\statecompiler\\internalconstallocator.cpp"
 
-unsigned __int64 fn_82AB8340(unsigned int *param_1,unsigned int *param_2)
+#define ICA_ASSERT(e, line) \
+    if (!(e))               \
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e, ICA_SOURCE_FILE, line)
 
+typedef void *(*AllocFn_82AB8340)(void *context, unsigned int size);
+typedef void (*FreeFn_82AB8340)(void *context, void *p);
+
+typedef struct VecConst_82AB8340 {
+    unsigned int flags;
+    unsigned int components[8];
+} VecConst_82AB8340;
+
+typedef struct ScalarConst_82AB8340 {
+    unsigned int flags;
+    unsigned int value;
+    unsigned int extra;
+} ScalarConst_82AB8340;
+
+typedef struct ICA_82AB8340 {
+    void *context;
+    AllocFn_82AB8340 AllocateSysMem;
+    FreeFn_82AB8340 FreeSysMem;
+    void *pRegistry;
+    VecConst_82AB8340 vecConsts[32];
+    ScalarConst_82AB8340 scalarConsts[128];
+} ICA_82AB8340;
+
+typedef struct ICB_82AB8340 {
+    void *context;
+    FreeFn_82AB8340 FreeSysMem;
+    unsigned int numVecConsts;
+    unsigned int numScalarConsts;
+    VecConst_82AB8340 vecConsts[1];
+} ICB_82AB8340;
+
+/* Builds the compact constant block (ICB) from the allocator's used vector and scalar constants. */
+int fn_82AB8340(ICA_82AB8340 *pICA, ICB_82AB8340 **ppICB)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned int *puVar7;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  
-  puVar1 = (unsigned int *)0x0;
-  uVar5 = 0;
-  uVar8 = 0;
-  uVar6 = 0;
-  if (param_1 == (unsigned int *)0x0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6f98,0xffffffff820d6fa0,0x191);
-  }
-  if (param_2 == (unsigned int *)0x0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d7018,0xffffffff820d6fa0,0x192);
-  }
-  if ((param_1 == (unsigned int *)0x0) || (param_2 == (unsigned int *)0x0)) {
-    uVar5 = 0x19;
-  }
-  else {
-    puVar2 = param_1 + 4;
-    lVar9 = 0x20;
-    puVar3 = puVar2;
-    do {
-      if ((*puVar3 & 0xf00000) != 0) {
-        uVar8 = uVar8 + 1;
-      }
-      puVar3 = puVar3 + 9;
-      lVar9 = lVar9 + -1;
-    } while (lVar9 != 0);
-    puVar4 = param_1 + 0x124;
-    lVar9 = 0x80;
-    puVar3 = puVar4;
-    do {
-      if ((*puVar3 & 0x800000) != 0) {
-        uVar6 = uVar6 + 1;
-      }
-      puVar3 = puVar3 + 3;
-      lVar9 = lVar9 + -1;
-    } while (lVar9 != 0);
-    if (((uVar8 & 0xffffffff) != 0) || ((uVar6 & 0xffffffff) != 0)) {
-      puVar1 = (unsigned int *)(*(int (**)())param_1[1])(*param_1,(uVar8 * 3 + uVar6) * 0xc + 0x10);
-      if (puVar1 == (unsigned int *)0x0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d7010,0xffffffff820d6fa0,0x1bb);
-        uVar5 = 0x10;
-      }
-      else {
-        *puVar1 = *param_1;
-        puVar1[1] = param_1[2];
-        puVar1[2] = (int)uVar8;
-        puVar1[3] = (int)uVar6;
-        if ((uVar8 & 0xffffffff) != 0) {
-          puVar7 = puVar1 + 4;
-          puVar3 = puVar2;
-          do {
-            if ((*puVar3 & 0xf00000) != 0) {
-              fn_82F68CC0(puVar7,puVar3,0x24);
-              puVar7 = puVar7 + 9;
-              uVar8 = uVar8 - 1;
-            }
-            puVar3 = puVar3 + 9;
-          } while ((uVar8 & 0xffffffff) != 0);
-        }
-        if ((uVar6 & 0xffffffff) != 0) {
-          puVar3 = puVar1 + puVar1[2] * 9 + 4;
-          if ((uVar8 & 0xffffffff) != 0) {
-            do {
-              if ((*puVar2 & 0xf00000) != 0) {
-                *puVar3 = *puVar4;
-                puVar3[1] = puVar4[1];
-                puVar3[2] = puVar4[2];
-                puVar3 = puVar3 + 3;
-              }
-              puVar2 = puVar2 + 9;
-              puVar4 = puVar4 + 3;
-            } while( true );
-          }
-        }
-      }
-    }
-    *param_2 = puVar1;
-  }
-  return uVar5;
-}
+    ICB_82AB8340 *pICB = 0;
+    int hr = 0;
+    unsigned int numVec = 0;
+    unsigned int numScalar = 0;
+    VecConst_82AB8340 *pVec;
+    unsigned int i;
 
+    ICA_ASSERT(pICA, 0x191);
+    ICA_ASSERT(ppICB, 0x192);
+    if (pICA == 0 || ppICB == 0) {
+        return 0x19;
+    }
+    for (i = 0; i < 32; i++) {
+        if (pICA->vecConsts[i].flags & 0xf00000) {
+            numVec++;
+        }
+    }
+    for (i = 0; i < 128; i++) {
+        if (pICA->scalarConsts[i].flags & 0x800000) {
+            numScalar++;
+        }
+    }
+    if (numVec != 0 || numScalar != 0) {
+        pICB = (ICB_82AB8340 *)pICA->AllocateSysMem(pICA->context, (numVec * 3 + numScalar) * 12 + 0x10);
+        if (pICB == 0) {
+            ICA_ASSERT(pICB, 0x1bb);
+            hr = 0x10;
+        } else {
+            pICB->context = pICA->context;
+            pICB->FreeSysMem = pICA->FreeSysMem;
+            pICB->numVecConsts = numVec;
+            pICB->numScalarConsts = numScalar;
+            if (numVec != 0) {
+                VecConst_82AB8340 *pDst = pICB->vecConsts;
+
+                pVec = pICA->vecConsts;
+                do {
+                    if (pVec->flags & 0xf00000) {
+                        memcpy(pDst, pVec, sizeof(VecConst_82AB8340));
+                        pDst++;
+                        numVec--;
+                    }
+                    pVec++;
+                } while (numVec != 0);
+            }
+            if (numScalar != 0) {
+                ScalarConst_82AB8340 *pDst = (ScalarConst_82AB8340 *)&pICB->vecConsts[pICB->numVecConsts];
+
+                /* The binary tests the vector count here (already 0), so this loop either never runs
+                   or never ends; the scalar entries follow the vector entries' flags. */
+                for (i = 0; numVec != 0; i++) {
+                    if (pICA->vecConsts[i].flags & 0xf00000) {
+                        *pDst = pICA->scalarConsts[i];
+                        pDst++;
+                    }
+                }
+            }
+        }
+    }
+    *ppICB = pICB;
+    return hr;
+}

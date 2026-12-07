@@ -1,188 +1,141 @@
-extern unsigned int *auStack_48;
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_58;
-extern int fn_822315A0();
-extern int fn_82266D28();
-extern int fn_822997C8();
-extern int fn_82299948();
-extern int fn_8229A7B8();
-extern int fn_8229AE10();
-extern int fn_8229CDE0();
-extern int fn_822A3CC0();
-extern int fn_822A3E40();
-extern int fn_823F2E20();
-extern int fn_8265C9E0();
-extern int fn_8266EC60();
-extern int fn_8266EF20();
-extern int fn_8266F6A8();
-extern int fn_82673A28();
-extern unsigned int iStack_44;
-extern unsigned int iStack_4c;
-extern unsigned int iStack_54;
-extern unsigned int iStack_5c;
-extern unsigned int lbl_821AA2D0;
-extern unsigned int uStack_60;
+typedef unsigned short wchar16;
 
+typedef struct Ref_82291680 {
+    void *p;
+    void *rc;
+} Ref_82291680;
 
-unsigned int *
-fn_82291680(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned int *param_5)
+typedef struct Base_82291680 {
+    void *vt;
+    Ref_82291680 sub;
+    void *f0c;
+    void *f10;
+    void *f14;
+    void *f18;
+    void *f1c;
+    void *f20;
+    void *f24;
+    int f28;
+} Base_82291680;
 
+typedef struct Text_82291680 {
+    char padding[0x30];
+    unsigned char dirty; /* 0x30 */
+} Text_82291680;
+
+typedef struct Id_82291680 {
+    unsigned int value;
+} Id_82291680;
+
+typedef struct TextHolder_82291680 {
+    Text_82291680 *text;
+} TextHolder_82291680;
+
+typedef struct Obj_82291680 {
+    Base_82291680 base;
+    int mode; /* 0x2c */
+    void *f30;
+    void *f34;
+    void *f38;
+    Ref_82291680 movie; /* 0x3c */
+    void *f44;
+    TextHolder_82291680 text; /* 0x48 */
+    void *pages[11];          /* 0x4c */
+    void *f78;
+} Obj_82291680;
+
+extern char lbl_821AA2D0[];
+extern wchar16 lbl_820E975C[];
+
+extern void fn_8229A7B8(Base_82291680 *o, void *param_2, int param_3);
+extern void fn_822315A0(void *p);
+extern void fn_82266D28(Ref_82291680 *ref, int v);
+extern void *fn_8265C9E0(unsigned int size);
+extern Text_82291680 *fn_822A3CC0(void *p);
+extern void fn_822A3E40(TextHolder_82291680 *holder, const wchar16 *value);
+extern void *fn_822997C8(void *p);
+extern void *fn_82299948(void *p, int a, int b);
+extern void *fn_8229CDE0(void *p, void *owner, int flags);
+extern Ref_82291680 *fn_8229AE10(Ref_82291680 *out, Obj_82291680 *o);
+extern void fn_82673A28(void *movie, void (*callback)(void *), void *context);
+extern void fn_822923A0(void *context);
+extern void fn_8266F6A8(void *movie, int mode);
+extern void *fn_8266EC60(void);
+extern Ref_82291680 *fn_8266EF20(Ref_82291680 *out, void *a, Id_82291680 *id, int b, int c, int flags);
+extern void fn_823F2E20(Ref_82291680 *dst, Ref_82291680 *src);
+
+Obj_82291680 *fn_82291680(Obj_82291680 *o, void *param_2, int param_3, void *owner, Id_82291680 *id)
 {
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar1;
-  unsigned int *puVar5;
-  unsigned __int64 uVar2;
-  struct { unsigned int first; int second; } stack_pair_60;
+    Ref_82291680 empty;
+    Ref_82291680 movie;
+    Ref_82291680 movie2;
+    Ref_82291680 ref;
+    void *p;
+    TextHolder_82291680 *holder;
 
-  unsigned char auStack_58 [4];
-  int iStack_54;
-  unsigned char auStack_50 [4];
-  int iStack_4c;
-  unsigned char auStack_48 [4];
-  int iStack_44;
-  
-  fn_8229A7B8();
-  param_1[0xc] = 0;
-  *param_1 = &lbl_821AA2D0;
-  param_1[0xb] = 2;
-  param_1[0xd] = 0;
-  param_1[0xe] = 0;
-  param_1[0xf] = 0;
-  param_1[0x10] = 0;
-  param_1[0x11] = 0;
-  iVar3 = fn_8265C9E0(0x2c0);
-  if (iVar3 == 0) {
-    iVar3 = 0;
-  }
-  else {
-    iVar3 = fn_822A3CC0();
-  }
-  param_1[0x12] = iVar3;
-  *(unsigned char *)(iVar3 + 0x30) = 0;
-  fn_822A3E40(param_1 + 0x12,0xffffffff820e975c);
-  iVar3 = fn_8265C9E0(0x1230);
-  if (iVar3 == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_822997C8();
-  }
-  param_1[0x13] = uVar4;
-  uVar1 = fn_8265C9E0(0x1230);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_82299948(uVar1,6,1);
-  }
-  param_1[0x14] = uVar4;
-  uVar1 = fn_8265C9E0(0x1230);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_82299948(uVar1,6,2);
-  }
-  param_1[0x15] = uVar4;
-  uVar1 = fn_8265C9E0(0x1230);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_82299948(uVar1,4,0);
-  }
-  param_1[0x16] = uVar4;
-  uVar1 = fn_8265C9E0(0x1230);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_82299948(uVar1,4,1);
-  }
-  param_1[0x17] = uVar4;
-  uVar1 = fn_8265C9E0(0x1230);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_82299948(uVar1,4,2);
-  }
-  param_1[0x18] = uVar4;
-  uVar1 = fn_8265C9E0(0x1230);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_82299948(uVar1,0,3);
-  }
-  param_1[0x19] = uVar4;
-  uVar1 = fn_8265C9E0(0x1230);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_82299948(uVar1,0,3);
-  }
-  param_1[0x1a] = uVar4;
-  uVar1 = fn_8265C9E0(0x1230);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_82299948(uVar1,0,2);
-  }
-  param_1[0x1b] = uVar4;
-  uVar1 = fn_8265C9E0(0x1230);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_82299948(uVar1,0,1);
-  }
-  param_1[0x1c] = uVar4;
-  uVar1 = fn_8265C9E0(0x1230);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_82299948(uVar1,7,0);
-  }
-  param_1[0x1d] = uVar4;
-  uVar1 = fn_8265C9E0(0x10);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_8229CDE0(uVar1,param_4,0);
-  }
-  param_1[0x1e] = uVar4;
-  puVar5 = (unsigned int *)fn_8229AE10(auStack_58,param_1);
-  fn_82673A28(*puVar5,0xffffffff822923a0,param_1);
-  if (iStack_54 != 0) {
-    fn_822315A0();
-  }
-  puVar5 = (unsigned int *)fn_8229AE10(auStack_50,param_1);
-  fn_8266F6A8(*puVar5,3);
-  if (iStack_4c != 0) {
-    fn_822315A0();
-  }
-  if (*param_5 == 0 || 0x79ffffff < (*param_5 & 0xff000000)) {
-    stack_pair_60.first = 0;
-    stack_pair_60.second = 0;
-    fn_82266D28(&stack_pair_60.first,0);
-    fn_823F2E20(param_1 + 0xf,&stack_pair_60.first);
-    iStack_44 = stack_pair_60.second;
-  }
-  else {
-    uVar2 = fn_8266EC60();
-    uVar2 = fn_8266EF20(auStack_48,uVar2,param_5,0,0,0x18280143);
-    fn_823F2E20(param_1 + 0xf,uVar2);
-  }
-  if (iStack_44 != 0) {
-    fn_822315A0();
-  }
-  return param_1;
+    fn_8229A7B8(&o->base, param_2, param_3);
+    o->base.vt = lbl_821AA2D0;
+    o->mode = 2;
+    o->f30 = 0;
+    o->f34 = 0;
+    o->f38 = 0;
+    o->movie.p = 0;
+    o->movie.rc = 0;
+    o->f44 = 0;
+
+    holder = &o->text;
+    p = fn_8265C9E0(0x2c0);
+    holder->text = p != 0 ? fn_822A3CC0(p) : 0;
+    holder->text->dirty = 0;
+    fn_822A3E40(holder, lbl_820E975C);
+
+    p = fn_8265C9E0(0x1230);
+    o->pages[0] = p != 0 ? fn_822997C8(p) : 0;
+    p = fn_8265C9E0(0x1230);
+    o->pages[1] = p != 0 ? fn_82299948(p, 6, 1) : 0;
+    p = fn_8265C9E0(0x1230);
+    o->pages[2] = p != 0 ? fn_82299948(p, 6, 2) : 0;
+    p = fn_8265C9E0(0x1230);
+    o->pages[3] = p != 0 ? fn_82299948(p, 4, 0) : 0;
+    p = fn_8265C9E0(0x1230);
+    o->pages[4] = p != 0 ? fn_82299948(p, 4, 1) : 0;
+    p = fn_8265C9E0(0x1230);
+    o->pages[5] = p != 0 ? fn_82299948(p, 4, 2) : 0;
+    p = fn_8265C9E0(0x1230);
+    o->pages[6] = p != 0 ? fn_82299948(p, 0, 3) : 0;
+    p = fn_8265C9E0(0x1230);
+    o->pages[7] = p != 0 ? fn_82299948(p, 0, 3) : 0;
+    p = fn_8265C9E0(0x1230);
+    o->pages[8] = p != 0 ? fn_82299948(p, 0, 2) : 0;
+    p = fn_8265C9E0(0x1230);
+    o->pages[9] = p != 0 ? fn_82299948(p, 0, 1) : 0;
+    p = fn_8265C9E0(0x1230);
+    o->pages[10] = p != 0 ? fn_82299948(p, 7, 0) : 0;
+    p = fn_8265C9E0(0x10);
+    o->f78 = p != 0 ? fn_8229CDE0(p, owner, 0) : 0;
+
+    fn_82673A28(fn_8229AE10(&movie, o)->p, fn_822923A0, o);
+    if (movie.rc != 0) {
+        fn_822315A0(movie.rc);
+    }
+    fn_8266F6A8(fn_8229AE10(&movie2, o)->p, 3);
+    if (movie2.rc != 0) {
+        fn_822315A0(movie2.rc);
+    }
+
+    if (id->value != 0 ? (id->value & 0xff000000) < 0x7a000000 : 0) {
+        fn_823F2E20(&o->movie, fn_8266EF20(&ref, fn_8266EC60(), id, 0, 0, 0x18280143));
+        if (ref.rc != 0) {
+            fn_822315A0(ref.rc);
+        }
+    } else {
+        empty.p = 0;
+        empty.rc = 0;
+        fn_82266D28(&empty, 0);
+        fn_823F2E20(&o->movie, &empty);
+        if (empty.rc != 0) {
+            fn_822315A0(empty.rc);
+        }
+    }
+    return o;
 }
-

@@ -7113,7 +7113,7 @@ auto_match/func_82271780.c:
 	.pdata      start:0x821DFF38 end:0x821DFF40
 	.text       start:0x82271780 end:0x82271830
 
-auto_match/func_82271830.c:
+auto_match/func_82271830.cpp:
 	.pdata      start:0x821DFF40 end:0x821DFF48
 	.text       start:0x82271830 end:0x8227192C
 
@@ -10965,7 +10965,7 @@ auto_match/func_822B76B8.c:
 	.pdata      start:0x821E1AA0 end:0x821E1AA8
 	.text       start:0x822B76B8 end:0x822B7774
 
-auto_match/func_822B7778.c:
+auto_match/func_822B7778.cpp:
 	.pdata      start:0x821E1AA8 end:0x821E1AB0
 	.text       start:0x822B7778 end:0x822B789C
 
@@ -32907,7 +32907,7 @@ auto_match/func_8248BE38.c:
 	.pdata      start:0x821EB040 end:0x821EB048
 	.text       start:0x8248BE38 end:0x8248BEA8
 
-auto_match/func_8248BEA8.c:
+auto_match/func_8248BEA8.cpp:
 	.pdata      start:0x821EB048 end:0x821EB050
 	.text       start:0x8248BEA8 end:0x8248BFB4
 
@@ -45748,7 +45748,7 @@ auto_match/func_825A2FE8.c:
 	.pdata      start:0x821F0A30 end:0x821F0A38
 	.text       start:0x825A2FE8 end:0x825A302C
 
-auto_match/func_825A3030.c:
+auto_match/func_825A3030.cpp:
 	.pdata      start:0x821F0A38 end:0x821F0A40
 	.text       start:0x825A3030 end:0x825A30FC
 
@@ -66382,7 +66382,7 @@ auto_match/func_826FF828.cpp:
 	.pdata      start:0x821F90E8 end:0x821F90F0
 	.text       start:0x826FF828 end:0x826FFAD8
 
-auto_match/func_826FFAD8.c:
+auto_match/func_826FFAD8.cpp:
 	.pdata      start:0x821F90F0 end:0x821F90F8
 	.text       start:0x826FFAD8 end:0x826FFD88
 
@@ -68963,7 +68963,7 @@ auto_match/func_82725AC8.c:
 auto_match/func_82725AD0.cpp:
 	.text       start:0x82725AD0 end:0x82725AD8
 
-auto_match/func_82725AD8.c:
+auto_match/func_82725AD8.cpp:
 	.pdata      start:0x821FA258 end:0x821FA260
 	.text       start:0x82725AD8 end:0x82725D38
 
@@ -69152,7 +69152,7 @@ auto_match/func_82729418.c:
 	.pdata      start:0x821FA3B8 end:0x821FA3C0
 	.text       start:0x82729418 end:0x82729478
 
-auto_match/func_82729478.c:
+auto_match/func_82729478.cpp:
 	.pdata      start:0x821FA3C0 end:0x821FA3C8
 	.text       start:0x82729478 end:0x827297C4
 
@@ -79990,7 +79990,7 @@ auto_match/func_827E63B0.cpp:
 	.pdata      start:0x821FF468 end:0x821FF480
 	.text       start:0x827E63B0 end:0x827E64F4
 
-auto_match/func_827E64F8.c:
+auto_match/func_827E64F8.cpp:
 	.pdata      start:0x821FF480 end:0x821FF488
 	.text       start:0x827E64F8 end:0x827E6814
 
@@ -150748,7 +150748,7 @@ auto_match/func_82D9A670.c:
 	.pdata      start:0x82219470 end:0x82219478
 	.text       start:0x82D9A670 end:0x82D9A730
 
-auto_match/func_82D9A730.c:
+auto_match/func_82D9A730.cpp:
 	.pdata      start:0x82219478 end:0x82219480
 	.text       start:0x82D9A730 end:0x82D9AA48
 
@@ -154834,7 +154834,7 @@ Havok/Physics/Utilities/Constraint/Bilateral/hkpConstraintUtils/func_82DED890.c:
 	.pdata      start:0x8221A9E8 end:0x8221A9F0
 	.text       start:0x82DED890 end:0x82DED8F0
 
-Havok/Physics/Utilities/Constraint/Bilateral/hkpConstraintUtils/func_82DED8F0.c:
+Havok/Physics/Utilities/Constraint/Bilateral/hkpConstraintUtils/func_82DED8F0.cpp:
 	.pdata      start:0x8221A9F0 end:0x8221A9F8
 	.text       start:0x82DED8F0 end:0x82DEDBA4
 
@@ -156350,7 +156350,7 @@ auto_match/func_82E010B0.c:
 	.pdata      start:0x8221B188 end:0x8221B190
 	.text       start:0x82E010B0 end:0x82E01388
 
-auto_match/func_82E01388.c:
+auto_match/func_82E01388.cpp:
 	.pdata      start:0x8221B190 end:0x8221B198
 	.text       start:0x82E01388 end:0x82E0164C
 
@@ -158213,7 +158213,7 @@ Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E150A0.c:
 	.pdata      start:0x8221BAA0 end:0x8221BAA8
 	.text       start:0x82E150A0 end:0x82E15190
 
-Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15190.c:
+Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15190.cpp:
 	.pdata      start:0x8221BAA8 end:0x8221BAB0
 	.text       start:0x82E15190 end:0x82E15258
 

@@ -1,43 +1,88 @@
-#define CONCAT22(h,l) ((unsigned int)((((unsigned short)(h)) << 16) | ((unsigned short)(l))))
-#define CONCAT42(h,l) ((unsigned __int64)((((unsigned int)(h)) << 16) | ((unsigned short)(l))))
-#define CONCAT62(h,l) ((unsigned __int64)((((unsigned __int64)(h)) << 16) | ((unsigned short)(l))))
-extern int fn_827B6CF8();
-extern int fn_827B7A60();
+/* Releases a rectangle: its slot's tree is freed, a pending size from its source is merged in,
+   the slot is reset to the rectangle's span and the rectangle joins the free list again. */
+typedef __declspec(align(8)) struct Span_827B7AE0 {
+    unsigned short start;
+    unsigned short sourceA;
+    unsigned short size;
+    unsigned short sourceB;
+} Span_827B7AE0;
 
+typedef struct Slot_827B7AE0 {
+    void *next; /* 0x00 */
+    char unk04[0x10 - 0x04];
+    void *left;         /* 0x10 */
+    void *right;        /* 0x14 */
+    Span_827B7AE0 span; /* 0x18 */
+} Slot_827B7AE0;
 
-void fn_827B7AE0(int param_1,int param_2)
+typedef struct Source_827B7AE0 {
+    unsigned short unk00;
+    unsigned short a;       /* 0x02 */
+    unsigned short b;       /* 0x04 */
+    unsigned short pending; /* 0x06 */
+    char unk08[0x14 - 0x08];
+    struct Rect_827B7AE0 *owner; /* 0x14 */
+} Source_827B7AE0;
 
+typedef struct Rect_827B7AE0 {
+    struct Rect_827B7AE0 *next;     /* 0x00 */
+    struct Rect_827B7AE0 *prev;     /* 0x04 */
+    Slot_827B7AE0 *slot;            /* 0x08 */
+    struct Rect_827B7AE0 *left;     /* 0x0C */
+    struct Rect_827B7AE0 *right;    /* 0x10 */
+    struct Rect_827B7AE0 *freeNext; /* 0x14 */
+    struct Rect_827B7AE0 *freePrev; /* 0x18 */
+    Source_827B7AE0 *source;        /* 0x1C */
+    unsigned short flags;           /* 0x20 */
+    unsigned short start;           /* 0x22 */
+    unsigned short size;            /* 0x24 */
+    unsigned short used;            /* 0x26 */
+} Rect_827B7AE0;
+
+typedef struct Allocator_827B7AE0 {
+    char unk00[0x3C];
+    Rect_827B7AE0 freeHead; /* 0x3C */
+    char unk64[0x84 - 0x64];
+    char tree[4]; /* 0x84 */
+} Allocator_827B7AE0;
+
+extern void fn_827B6CF8(void *tree, Slot_827B7AE0 *slot);
+extern void fn_827B7A60(Allocator_827B7AE0 *self, void *node);
+
+static __forceinline void PushFree_827B7AE0(Rect_827B7AE0 *head, Rect_827B7AE0 *rect)
 {
-  int iVar1;
-  unsigned int uVar2;
-  
-  fn_827B7A60(param_1,*(unsigned int *)(*(int *)(param_2 + 8) + 0x10));
-  fn_827B7A60(param_1,*(unsigned int *)(*(int *)(param_2 + 8) + 0x14));
-  if (**(int **)(param_2 + 8) != 0) {
-    fn_827B6CF8(param_1 + 0x84);
-  }
-  iVar1 = *(int *)(param_2 + 0x1c);
-  if ((*(short *)(iVar1 + 6) != 0) && (param_2 == *(int *)(iVar1 + 0x14))) {
-    *(short *)(param_2 + 0x24) = *(short *)(param_2 + 0x24) + *(short *)(iVar1 + 6);
-    *(unsigned short *)(iVar1 + 6) = 0;
-  }
-  **(unsigned int **)(param_2 + 8) = 0;
-  *(unsigned __int64 *)(*(int *)(param_2 + 8) + 0x18) =
-       CONCAT62(CONCAT42(CONCAT22(*(unsigned short *)(param_2 + 0x22),
-                                  *(unsigned short *)(*(int *)(param_2 + 0x1c) + 2)),
-                         *(unsigned short *)(param_2 + 0x24)),
-                *(unsigned short *)(*(int *)(param_2 + 0x1c) + 4));
-  *(unsigned int *)(*(int *)(param_2 + 8) + 0x10) = 0;
-  *(unsigned int *)(*(int *)(param_2 + 8) + 0x14) = 0;
-  *(unsigned short *)(param_2 + 0x26) = 0;
-  if ((*(unsigned short *)(param_2 + 0x20) & 0x4000) != 0) {
-    *(unsigned short *)(param_2 + 0x20) = *(unsigned short *)(param_2 + 0x20) & 0xbfff;
-    uVar2 = *(unsigned int *)(param_1 + 0x54);
-    *(int *)(param_2 + 0x14) = param_1 + 0x3c;
-    *(unsigned int *)(param_2 + 0x18) = uVar2;
-    *(int *)(*(int *)(param_1 + 0x54) + 0x14) = param_2;
-    *(int *)(param_1 + 0x54) = param_2;
-  }
-  return;
+    rect->freePrev = head->freePrev;
+    rect->freeNext = head;
+    head->freePrev->freeNext = rect;
+    head->freePrev = rect;
 }
 
+void fn_827B7AE0(Allocator_827B7AE0 *self, Rect_827B7AE0 *rect)
+{
+    Source_827B7AE0 *source;
+    Span_827B7AE0 span;
+
+    fn_827B7A60(self, rect->slot->left);
+    fn_827B7A60(self, rect->slot->right);
+    if (rect->slot->next != 0) {
+        fn_827B6CF8(self->tree, rect->slot);
+    }
+    source = rect->source;
+    if (source->pending != 0 && rect == source->owner) {
+        rect->size += source->pending;
+        source->pending = 0;
+    }
+    rect->slot->next = 0;
+    span.start = rect->start;
+    span.sourceA = rect->source->a;
+    span.size = rect->size;
+    span.sourceB = rect->source->b;
+    rect->slot->span = span;
+    rect->slot->left = 0;
+    rect->slot->right = 0;
+    rect->used = 0;
+    if (rect->flags & 0x4000) {
+        rect->flags &= ~0x4000;
+        PushFree_827B7AE0(&self->freeHead, rect);
+    }
+}

@@ -1,68 +1,92 @@
-unsigned int * fn_82B75BC0(unsigned int *param_1,unsigned int *param_2,unsigned int *param_3,unsigned short param_4,unsigned int *param_5)
+typedef struct OpCode_82B75BC0 {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int control : 13;
+    unsigned int code : 16;
+} OpCode_82B75BC0;
 
+typedef union Register_82B75BC0 {
+    unsigned int word;
+
+    struct {
+        unsigned int header : 8;
+        unsigned int relativeAddress : 1;
+        unsigned int modifierPresent : 1;
+        unsigned int registerType : 6;
+        unsigned int registerNum : 16;
+    } bits;
+} Register_82B75BC0;
+
+typedef union SourceModifier_82B75BC0 {
+    unsigned int word;
+
+    struct {
+        unsigned int other : 16;
+        unsigned int negateW : 1;
+        unsigned int swizzleW : 3;
+        unsigned int negateZ : 1;
+        unsigned int swizzleZ : 3;
+        unsigned int negateY : 1;
+        unsigned int swizzleY : 3;
+        unsigned int negateX : 1;
+        unsigned int swizzleX : 3;
+    } bits;
+} SourceModifier_82B75BC0;
+
+/* Writes an opcode 0x49 instruction for register registerNum: the source register with its swizzle
+   (and relative address token when present), then a type 1 register whose swizzle is 3 for each
+   negated source component and 1 otherwise. */
+unsigned int *fn_82B75BC0(const Register_82B75BC0 *source, const SourceModifier_82B75BC0 *modifier,
+                          const unsigned int *relative, unsigned int registerNum, unsigned int *out)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  
-  *(unsigned short *)((int)param_5 + 2) = 0x49;
-  *param_5 = *param_5 & 0xe000ffff;
-  *(unsigned short *)((int)param_5 + 6) = param_4;
-  param_5[1] = param_5[1] & 0xff00ffff | 0x40000;
-  puVar5 = param_5 + 2;
-  *(short *)((int)param_5 + 10) = (short)*param_1;
-  uVar4 = *puVar5;
-  uVar1 = *param_1;
-  *puVar5 = uVar4 & 0xffc0ffff | uVar1 & 0x3f0000;
-  *puVar5 = uVar4 & 0xff40ffff | uVar1 & 0x3f0000 | *param_1 & 0x800000 | 0x400000;
-  puVar5 = param_5 + 3;
-  uVar1 = *puVar5;
-  uVar2 = *param_2 & 7;
-  *puVar5 = uVar1 & 0xfffffff8 | uVar2;
-  uVar3 = *param_2 & 0x70;
-  *puVar5 = uVar1 & 0xffffff88 | uVar2 | uVar3;
-  uVar4 = *param_2;
-  *puVar5 = uVar1 & 0xfffff888 | uVar2 | uVar3 | uVar4 & 0x700;
-  *puVar5 = uVar1 & 0xffff8888 | uVar2 | uVar3 | uVar4 & 0x700 | *param_2 & 0x7000;
-  puVar5 = param_5 + 4;
-  if ((*param_1 & 0x800000) != 0) {
-    *puVar5 = *param_3;
-    puVar5 = param_5 + 5;
-  }
-  *(unsigned short *)((int)puVar5 + 2) = 0;
-  *puVar5 = *puVar5 & 0xff00ffff | 0x410000;
-  *(unsigned char *)puVar5 = 1;
-  puVar6 = puVar5 + 1;
-  if ((*param_2 & 8) == 0) {
-    uVar4 = *puVar6 & 0xfffffff8 | 1;
-  }
-  else {
-    uVar4 = *puVar6 & 0xfffffff8 | 3;
-  }
-  *puVar6 = uVar4;
-  if ((*param_2 & 0x80) == 0) {
-    uVar4 = *puVar6 & 0xffffff8f | 0x10;
-  }
-  else {
-    uVar4 = *puVar6 & 0xffffff8f | 0x30;
-  }
-  *puVar6 = uVar4;
-  if ((*param_2 & 0x800) == 0) {
-    uVar4 = *puVar6 & 0xfffff8ff | 0x100;
-  }
-  else {
-    uVar4 = *puVar6 & 0xfffff8ff | 0x300;
-  }
-  *puVar6 = uVar4;
-  if ((*param_2 & 0x8000) == 0) {
-    *puVar6 = *puVar6 & 0xffff8fff | 0x1000;
-  }
-  else {
-    *puVar6 = *puVar6 & 0xffff8fff | 0x3000;
-  }
-  return puVar5 + 2;
+    ((OpCode_82B75BC0 *)out)->code = 0x49;
+    ((OpCode_82B75BC0 *)out)->control = 0;
+    ++out;
+    ((Register_82B75BC0 *)out)->bits.registerNum = registerNum;
+    ((Register_82B75BC0 *)out)->bits.registerType = 4;
+    ((Register_82B75BC0 *)out)->bits.modifierPresent = 0;
+    ((Register_82B75BC0 *)out)->bits.relativeAddress = 0;
+    ++out;
+    ((Register_82B75BC0 *)out)->bits.registerNum = source->bits.registerNum;
+    ((Register_82B75BC0 *)out)->bits.registerType = source->bits.registerType;
+    ((Register_82B75BC0 *)out)->bits.relativeAddress = source->bits.relativeAddress;
+    ((Register_82B75BC0 *)out)->bits.modifierPresent = 1;
+    ++out;
+    ((SourceModifier_82B75BC0 *)out)->bits.swizzleX = modifier->bits.swizzleX;
+    ((SourceModifier_82B75BC0 *)out)->bits.swizzleY = modifier->bits.swizzleY;
+    ((SourceModifier_82B75BC0 *)out)->bits.swizzleZ = modifier->bits.swizzleZ;
+    ((SourceModifier_82B75BC0 *)out)->bits.swizzleW = modifier->bits.swizzleW;
+    ++out;
+    if (source->bits.relativeAddress) {
+        *out = *relative;
+        ++out;
+    }
+    ((Register_82B75BC0 *)out)->bits.registerNum = 0;
+    ((Register_82B75BC0 *)out)->bits.registerType = 1;
+    ((Register_82B75BC0 *)out)->bits.modifierPresent = 1;
+    ((Register_82B75BC0 *)out)->bits.relativeAddress = 0;
+    ((Register_82B75BC0 *)out)->bits.header = 1;
+    ++out;
+    if (modifier->bits.negateX) {
+        ((SourceModifier_82B75BC0 *)out)->bits.swizzleX = 3;
+    } else {
+        ((SourceModifier_82B75BC0 *)out)->bits.swizzleX = 1;
+    }
+    if (modifier->bits.negateY) {
+        ((SourceModifier_82B75BC0 *)out)->bits.swizzleY = 3;
+    } else {
+        ((SourceModifier_82B75BC0 *)out)->bits.swizzleY = 1;
+    }
+    if (modifier->bits.negateZ) {
+        ((SourceModifier_82B75BC0 *)out)->bits.swizzleZ = 3;
+    } else {
+        ((SourceModifier_82B75BC0 *)out)->bits.swizzleZ = 1;
+    }
+    if (modifier->bits.negateW) {
+        ((SourceModifier_82B75BC0 *)out)->bits.swizzleW = 3;
+    } else {
+        ((SourceModifier_82B75BC0 *)out)->bits.swizzleW = 1;
+    }
+    ++out;
+    return out;
 }
-

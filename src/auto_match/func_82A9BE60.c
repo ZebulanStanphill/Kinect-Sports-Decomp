@@ -1,56 +1,67 @@
-extern int fn_82A99B70();
-extern int fn_82A99BC8();
-extern int fn_82A99C28();
-extern int fn_82A99D88();
-extern int fn_82A9A810();
-extern int fn_82A9A860();
-extern unsigned int lbl_8315FBB0;
-extern unsigned int lbl_8315FBFC;
+/* Writes a <type> element: its class and type names, dimensions and, for a struct, its members. */
+typedef struct TypeMember_82A9BE60 {
+    int nameOffset; /* 0x00 */
+    int typeOffset; /* 0x04 */
+} TypeMember_82A9BE60;
 
+typedef struct Type_82A9BE60 {
+    unsigned short typeClass;   /* 0x00 */
+    unsigned short type;        /* 0x02 */
+    unsigned short rows;        /* 0x04 */
+    unsigned short columns;     /* 0x06 */
+    unsigned short elements;    /* 0x08 */
+    unsigned short memberCount; /* 0x0a */
+    int membersOffset;          /* 0x0c */
+} Type_82A9BE60;
 
-void fn_82A9BE60(unsigned __int64 param_1,unsigned __int64 param_2,int param_3,unsigned short *param_4,
-                  unsigned __int64 param_5)
+typedef struct Writer_82A9BE60 Writer_82A9BE60;
 
+#define TYPE_CLASS_STRUCT 5
+
+extern char lbl_8204F014[];        /* "class" (the tail of a longer string in the original) */
+extern const char *lbl_8315FBFC[]; /* class names */
+extern const char *lbl_8315FBB0[]; /* type names */
+extern void fn_82A99BC8(Writer_82A9BE60 *w);
+extern void fn_82A99B70(Writer_82A9BE60 *w, const char *fmt, ...);
+extern void fn_82A99D88(Writer_82A9BE60 *w, const char *name, const char *value);
+extern void fn_82A9A810(Writer_82A9BE60 *w);
+extern void fn_82A9A860(Writer_82A9BE60 *w);
+extern void fn_82A99C28(Writer_82A9BE60 *w, const char *name);
+
+void fn_82A9BE60(void *pdb, Writer_82A9BE60 *w, int base, const Type_82A9BE60 *type, const char *name)
 {
-  int *piVar1;
-  unsigned __int64 uVar2;
-  int *piVar3;
-  
-  fn_82A99BC8(param_2);
-  fn_82A99B70(param_2,0xffffffff820d28b4,0xffffffff820065b0);
-  if ((param_5 & 0xffffffff) != 0) {
-    fn_82A99D88(param_2,0xffffffff820d2ac0,param_5);
-  }
-  fn_82A99D88(param_2,0xffffffff8204f014,(&lbl_8315FBFC)[*param_4]);
-  if (*param_4 != 5) {
-    fn_82A99D88(param_2,0xffffffff820065b0,(&lbl_8315FBB0)[param_4[1]]);
-    if (param_4[2] != 1) {
-      fn_82A99B70(param_2,0xffffffff820d2864,0xffffffff820d2a94);
-    }
-    if (param_4[3] != 1) {
-      fn_82A99B70(param_2,0xffffffff820d2864,0xffffffff820d2ab8);
-    }
-  }
-  if (param_4[4] != 1) {
-    fn_82A99B70(param_2,0xffffffff820d2864,0xffffffff82038aa4);
-  }
-  if (*param_4 == 5) {
-    uVar2 = (unsigned __int64)param_4[5];
-    fn_82A9A860();
-    if (uVar2 != 0) {
-      piVar3 = (int *)(*(int *)(param_4 + 6) + param_3 + -8);
-      do {
-        piVar1 = piVar3 + 3;
-        piVar3 = piVar3 + 2;
-        fn_82A9BE60(param_1,param_2,param_3,*piVar1 + param_3,*piVar3 + param_3);
-        uVar2 = uVar2 - 1;
-      } while (uVar2 != 0);
-    }
-    fn_82A99C28(param_2,0xffffffff820065b0);
-  }
-  else {
-    fn_82A9A810(param_2);
-  }
-  return;
-}
+    unsigned int count;
+    unsigned int i;
+    const TypeMember_82A9BE60 *member;
 
+    fn_82A99BC8(w);
+    fn_82A99B70(w, "<%s", "type");
+    if (name != 0) {
+        fn_82A99D88(w, "name", name);
+    }
+    fn_82A99D88(w, lbl_8204F014, lbl_8315FBFC[type->typeClass]);
+    if (type->typeClass != TYPE_CLASS_STRUCT) {
+        fn_82A99D88(w, "type", lbl_8315FBB0[type->type]);
+        if (type->rows != 1) {
+            fn_82A99B70(w, " %s=\"%d\"", "rows", type->rows);
+        }
+        if (type->columns != 1) {
+            fn_82A99B70(w, " %s=\"%d\"", "columns", type->columns);
+        }
+    }
+    if (type->elements != 1) {
+        fn_82A99B70(w, " %s=\"%d\"", "elements", type->elements);
+    }
+    if (type->typeClass == TYPE_CLASS_STRUCT) {
+        count = type->memberCount;
+        fn_82A9A860(w);
+        member = (const TypeMember_82A9BE60 *)(type->membersOffset + base);
+        for (i = 0; i < count; i++) {
+            fn_82A9BE60(pdb, w, base, (const Type_82A9BE60 *)(member[i].typeOffset + base),
+                        (const char *)(member[i].nameOffset + base));
+        }
+        fn_82A99C28(w, "type");
+    } else {
+        fn_82A9A810(w);
+    }
+}
