@@ -1,45 +1,62 @@
-extern unsigned int *auStack_40;
-extern int fn_822315A0();
-extern int fn_82522588();
-extern unsigned int iStack_3c;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Entity_824932C0 {
+    char pad0[0x284];
+    int state; /* 0x284 */
+    char pad288[0x2a8 - 0x288];
+    float *curve; /* 0x2a8 */
+    char pad2ac[0x2b4 - 0x2ac];
+    int owner; /* 0x2b4 */
+    char pad2b8[0x2d0 - 0x2b8];
+    float blend; /* 0x2d0 */
+} Entity_824932C0;
 
+typedef struct Handle_824932C0 {
+    Entity_824932C0 *obj;
+    void *ref;
+} Handle_824932C0;
 
-void fn_824932C0(int param_1)
+typedef struct Range_824932C0 {
+    Handle_824932C0 *begin;
+    Handle_824932C0 *end;
+} Range_824932C0;
 
+typedef struct Group_824932C0 {
+    char pad0[0x58];
+    int owner;              /* 0x58 */
+    Range_824932C0 **range; /* 0x5c */
+    int dirty;              /* 0x60 */
+} Group_824932C0;
+
+typedef struct TuningData_831D3300 {
+    char pad0[0xc8];
+    float curve[4]; /* 0xc8 */
+} TuningData_831D3300;
+
+extern TuningData_831D3300 Tuning_831D3300;
+
+extern void fn_822315A0(void *ref);
+extern Entity_824932C0 **fn_82522588(Handle_824932C0 *out, Handle_824932C0 *it);
+
+void fn_824932C0(Group_824932C0 *self)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  int *piVar5;
-  unsigned __int64 uVar6;
-  double dVar7;
-  unsigned char auStack_40 [4];
-  int iStack_3c;
-  
-  if (*(int *)(param_1 + 0x60) != 0) {
-    piVar1 = *(int **)(param_1 + 0x5c);
-    uVar2 = *(unsigned int *)(param_1 + 0x58);
-    puVar3 = (unsigned int *)*piVar1;
-    uVar6 = (unsigned __int64)*puVar3;
-    if (uVar6 != puVar3[1]) {
-      dVar7 = (double)ltcg_pool_0_0f;
-      do {
-        piVar5 = (int *)fn_82522588(auStack_40,uVar6);
-        iVar4 = *piVar5;
-        *(float *)(iVar4 + 0x2d0) = (float)dVar7;
-        *(unsigned int *)(iVar4 + 0x2a8) = 0x831d33c8;
-        *(unsigned int *)(iVar4 + 0x2b4) = uVar2;
-        *(unsigned int *)(iVar4 + 0x284) = 2;
-        if (iStack_3c != 0) {
-          fn_822315A0();
-        }
-        uVar6 = uVar6 + 8;
-      } while ((uVar6 & 0xffffffff) != (unsigned __int64)*(unsigned int *)(*piVar1 + 4));
-    }
-    *(unsigned int *)(param_1 + 0x60) = 0;
-  }
-  return;
-}
+    Range_824932C0 **range;
+    int owner;
+    Handle_824932C0 *it;
+    Entity_824932C0 *entity;
+    Handle_824932C0 handle;
 
+    if (self->dirty != 0) {
+        range = self->range;
+        owner = self->owner;
+        for (it = (*range)->begin; it != (*range)->end; it++) {
+            entity = *fn_82522588(&handle, it);
+            entity->blend = 0.0f;
+            entity->curve = Tuning_831D3300.curve;
+            entity->owner = owner;
+            entity->state = 2;
+            if (handle.ref != 0) {
+                fn_822315A0(handle.ref);
+            }
+        }
+        self->dirty = 0;
+    }
+}

@@ -1,39 +1,51 @@
-extern int fn_82250A18();
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_831D44F8;
-extern int (*lbl_83276798)();
-extern unsigned int lbl_832975B0;
+typedef int (*Hook_82358810)(void);
 
+typedef struct Settings_82358810 {
+    int pad0;
+    unsigned char enabled; /* 0x4 */
+} Settings_82358810;
 
-unsigned __int64 fn_82358810(int param_1,int param_2)
+typedef struct Clock_82358810 {
+    char pad0[0x8];
+    float scale; /* 0x8 */
+} Clock_82358810;
 
+typedef struct Sport_82358810 {
+    char pad0[0xf0];
+    int active; /* 0xf0 */
+} Sport_82358810;
+
+extern Hook_82358810 lbl_83276774[];
+extern Settings_82358810 *lbl_832975B0;
+extern Clock_82358810 lbl_831D44F0;
+
+extern Settings_82358810 *fn_82250A18(void);
+
+static __forceinline Settings_82358810 *GetSettings(void)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  
-  if (param_2 == 0) {
-    if (*(int *)(param_1 + 0xf0) != 0) {
-      iVar2 = lbl_832975B0;
-      if (lbl_832975B0 == 0) {
-        iVar2 = fn_82250A18();
-      }
-      if (*(char *)(iVar2 + 4) == '\0') {
-        if (lbl_83276798 == (int (**)())0x0) {
-          iVar2 = 0;
-        }
-        else {
-          iVar2 = (*lbl_83276798)();
-        }
-        if ((iVar2 != 0) && (lbl_831D44F8 == ltcg_pool_0_0f)) {
-          return 1;
-        }
-      }
+    Settings_82358810 *settings = lbl_832975B0;
+
+    if (lbl_832975B0 == 0) {
+        settings = fn_82250A18();
     }
-    uVar1 = 0;
-  }
-  else {
-    uVar1 = 1;
-  }
-  return uVar1;
+    return settings;
 }
 
+static __forceinline int CallHook(void)
+{
+    if (lbl_83276774[9] != 0) {
+        return lbl_83276774[9]();
+    }
+    return 0;
+}
+
+int fn_82358810(Sport_82358810 *self, int force)
+{
+    if (force != 0) {
+        return 1;
+    }
+    if (self->active != 0 && GetSettings()->enabled == 0 && CallHook() != 0 && lbl_831D44F0.scale == 0.0f) {
+        return 1;
+    }
+    return 0;
+}

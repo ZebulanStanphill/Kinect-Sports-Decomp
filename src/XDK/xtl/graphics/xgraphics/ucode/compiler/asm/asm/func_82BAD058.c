@@ -1,103 +1,162 @@
-extern int fn_82AB15D0();
-extern int fn_82BAAC50();
-extern int fn_82BD09F0();
-extern unsigned int lbl_820E3014;
-extern unsigned int lbl_820E30A8;
+unsigned long _byteswap_ulong(unsigned long value);
+#pragma intrinsic(_byteswap_ulong)
 
+typedef union Swizzle_82BAD058 {
+    struct {
+        unsigned char X;
+        unsigned char Y;
+        unsigned char Z;
+        unsigned char W;
+    } bits;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+    unsigned int all;
+} Swizzle_82BAD058;
 
-void fn_82BAD058(int param_1,int param_2,unsigned int *param_3,int param_4)
+typedef struct Word0_82BAD058 {
+    unsigned int opcode : 6;
+    unsigned int scalar_clamp : 1;
+    unsigned int vector_clamp : 1;
+    unsigned int scalar_mask : 4;
+    unsigned int vector_mask : 4;
+    unsigned int export_data : 1;
+    unsigned int scalar_dest_rel : 1;
+    unsigned int scalar_dest : 6;
+    unsigned int pad24 : 2;
+    unsigned int vector_dest : 6;
+} Word0_82BAD058;
 
+typedef struct Word1_82BAD058 {
+    unsigned int pad0 : 3;
+    unsigned int pred_sel : 2;
+    unsigned int pad5 : 3;
+    unsigned int swizzle_a : 8;
+    unsigned int swizzle_b : 8;
+    unsigned int swizzle_c : 8;
+} Word1_82BAD058;
+
+typedef struct Word2_82BAD058 {
+    unsigned int pad0 : 3;
+    unsigned int vector_op : 5;
+    unsigned int pad8 : 24;
+} Word2_82BAD058;
+
+typedef struct Microcode_82BAD058 {
+    Word0_82BAD058 w0;
+    Word1_82BAD058 w1;
+    Word2_82BAD058 w2;
+} Microcode_82BAD058;
+
+typedef struct Instr_82BAD058 {
+    void *vt;
+    char pad4[0x30];
+    int next_pred; /* 0x34 */
+    char pad38[0x48];
+    Swizzle_82BAD058 aModifiers[3]; /* 0x80 */
+    char pad8c[0x60];
+    void *constant;  /* 0xec */
+    void *constant2; /* 0xf0 */
+} Instr_82BAD058;
+
+typedef struct Owner_82BAD058 {
+    Instr_82BAD058 *first;
+    Instr_82BAD058 *second;
+} Owner_82BAD058;
+
+typedef struct Program_82BAD058 {
+    int pad0;
+    Microcode_82BAD058 *code; /* 0x4 */
+    char pad8[0x2c];
+    Owner_82BAD058 *owners; /* 0x34 */
+} Program_82BAD058;
+
+typedef struct Compiler_82BAD058 {
+    char pad0[0xab0];
+    void *constants; /* 0xab0 */
+} Compiler_82BAD058;
+
+#define ASM_FILE                                                                                             \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\asm\\asm.cpp"
+
+extern unsigned int lbl_820E2FB8[];
+extern char lbl_82196F10[]; /* "false" */
+
+extern void fn_82AB15D0(int, const char *, const char *, const char *, int);
+extern void fn_82BAAC50(Instr_82BAD058 *self, Microcode_82BAD058 *code, int operand, int slot);
+extern int fn_82BD09F0(void *constants, const void *key);
+
+static __forceinline unsigned int ConvertSwizzle(Swizzle_82BAD058 modifier)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int *piVar4;
-  unsigned __int64 uVar3;
-  unsigned int uVar5;
-  __int64 lVar6;
-  
-  piVar4 = (int *)((((int)param_3 - *(int *)(param_2 + 4)) / 0xc) * 8 + *(int *)(param_2 + 0x34));
-  if (*piVar4 == 0) {
-    *piVar4 = param_1;
-  }
-  else {
-    piVar4[1] = param_1;
-  }
-  fn_82BAAC50(param_1,param_3,1,1);
-  fn_82BAAC50(param_1,param_3,1,2);
-  uVar5 = 0;
-  lVar6 = 4;
-  param_3[2] = (lbl_820E3014 & 0x1f) << 0x18 | param_3[2] & 0xe0ffffff;
-  *param_3 = *param_3 & 0xfff0ffff;
-  do {
-    uVar1 = uVar5 & 0x3f;
-    uVar5 = uVar5 + 1;
-    *param_3 = *param_3 & 0xfff0ffff | ((1 << uVar1) << 0x10 | *param_3) & 0xf0000;
-    lVar6 = lVar6 + -1;
-  } while (lVar6 != 0);
-  *(unsigned char *)((int)param_3 + 5) = 0;
-  *(unsigned char *)((int)param_3 + 6) = 0;
-  if ((*(int *)(param_1 + 0xec) != 0) &&
-     (iVar2 = fn_82BD09F0(*(unsigned int *)(param_4 + 0xab0)), -1 < iVar2)) {
-    uVar5 = *(unsigned int *)(param_1 + 0x84);
-    uVar3 = ((unsigned __int64)uVar5 & 0xff) << 0x18 |
-            ((unsigned __int64)uVar5 & 0xff00) << 8 |
-            (unsigned __int64)(uVar5 >> 8) & 0xff00 | (unsigned __int64)(uVar5 >> 0x18);
-    *(unsigned char *)((int)param_3 + 5) =
-         (unsigned char)((uVar3 + 0x1000000 & 0xffffffff) >> 0x12) & 0xc0 |
-         (unsigned char)((uVar3 - 0x100 & 0xffffffff) >> 6) & 0xc |
-         (unsigned char)((uVar3 - 0x20000 & 0xffffffff) >> 0xc) & 0x30 | (unsigned char)(uVar5 >> 0x18) & 3;
-    *(char *)((int)param_3 + 6) = (char)*(unsigned short *)(param_3 + 1);
-  }
-  uVar5 = *(unsigned int *)(param_1 + 0x80);
-  *param_3 = (unsigned int)((~(((((unsigned __int64)uVar5 & 0xff) << 0x11 | ((unsigned __int64)uVar5 & 0x100) << 8) >> 7 |
-                       (unsigned __int64)(uVar5 >> 8) & 0x100) >> 7 | (unsigned __int64)(uVar5 >> 0x18) & 1) &
-                    0xffffffff) << 0x10) & 0xf0000 | *param_3 & 0xfff0ffff;
-  iVar2 = fn_82BD09F0(*(unsigned int *)(param_4 + 0xab0),param_1);
-  *param_3 = *param_3 & 0xffffffc0 | iVar2 + 0x10U & 0x3f;
-  fn_82BAAC50(param_1,param_3,2,3);
-  *param_3 = lbl_820E30A8 << 0x1a | *param_3 & 0x3ffffff;
-  iVar2 = fn_82BD09F0(*(unsigned int *)(param_4 + 0xab0),*(unsigned int *)(param_1 + 0xf0));
-  if (-1 < iVar2) {
-    uVar5 = *(unsigned int *)(param_1 + 0x88);
-    uVar3 = ((unsigned __int64)uVar5 & 0xff) << 0x18 |
-            ((unsigned __int64)uVar5 & 0xff00) << 8 |
-            (unsigned __int64)(uVar5 >> 8) & 0xff00 | (unsigned __int64)(uVar5 >> 0x18);
-    *(unsigned char *)((int)param_3 + 7) =
-         (unsigned char)((uVar3 + 0x1000000 & 0xffffffff) >> 0x12) & 0xc0 |
-         (unsigned char)((uVar3 - 0x100 & 0xffffffff) >> 6) & 0xc |
-         (unsigned char)((uVar3 - 0x20000 & 0xffffffff) >> 0xc) & 0x30 | (unsigned char)(uVar5 >> 0x18) & 3;
-  }
-  *param_3 = *param_3 & 0xfd0fc0ff | 0x2001000;
-  iVar2 = *(int *)(param_1 + 0x34);
-  if (iVar2 == 0) {
-    if ((param_3[1] & 0x18000000) != 0) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820df8f4,0xffffffff820df268,0xa96);
-    }
-    uVar5 = param_3[1] & 0xe7ffffff;
-  }
-  else if (iVar2 == 2) {
-    uVar5 = param_3[1] >> 0x1b & 3;
-    if ((uVar5 != 0) && (uVar5 != 2)) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820df908,0xffffffff820df268,0xa9a);
-    }
-    uVar5 = param_3[1] & 0xe7ffffff | 0x10000000;
-  }
-  else {
-    if (iVar2 != 3) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff82196f10,0xffffffff820df268,0xaa2);
-      goto LAB_82bad394;
-    }
-    uVar5 = param_3[1] >> 0x1b & 3;
-    if ((uVar5 != 0) && (uVar5 != 3)) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820df930,0xffffffff820df268,0xa9e);
-    }
-    uVar5 = param_3[1] | 0x18000000;
-  }
-  param_3[1] = uVar5;
-LAB_82bad394:
-  *param_3 = *param_3 | 0x8000;
-  return;
+    unsigned int swizzle = _byteswap_ulong(modifier.all);
+    return (((swizzle - 0x03000000) >> 18) & 0xc0) | (((swizzle - 0x00000100) >> 6) & 0x0c) |
+           (((swizzle - 0x00020000) >> 12) & 0x30) | (swizzle & 0x03);
 }
 
+static __forceinline unsigned int ConvertMask(Swizzle_82BAD058 modifier)
+{
+    unsigned int mask = _byteswap_ulong(modifier.all);
+    return ((mask >> 21) & 8) | ((mask >> 14) & 4) | ((mask >> 7) & 2) | (mask & 1);
+}
+
+void fn_82BAD058(Instr_82BAD058 *self, Program_82BAD058 *program, Microcode_82BAD058 *code,
+                 Compiler_82BAD058 *compiler)
+{
+    Owner_82BAD058 *owner = &program->owners[code - program->code];
+    int i;
+    void *constants;
+
+    if (owner->first == 0) {
+        owner->first = self;
+    } else {
+        owner->second = self;
+    }
+    fn_82BAAC50(self, code, 1, 1);
+    fn_82BAAC50(self, code, 1, 2);
+    code->w2.vector_op = lbl_820E2FB8[23];
+    code->w0.vector_mask = 0;
+    for (i = 0; i < 4; i++) {
+        code->w0.vector_mask |= 1 << i;
+    }
+    code->w1.swizzle_a = 0;
+    code->w1.swizzle_b = 0;
+    if (self->constant != 0 && fn_82BD09F0(compiler->constants, self->constant) >= 0) {
+        code->w1.swizzle_a = ConvertSwizzle(self->aModifiers[1]);
+        code->w1.swizzle_b = code->w1.swizzle_a;
+    }
+    code->w0.vector_mask = ~ConvertMask(self->aModifiers[0]);
+    code->w0.vector_dest = fn_82BD09F0(compiler->constants, self) + 0x10;
+    fn_82BAAC50(self, code, 2, 3);
+    code->w0.opcode = lbl_820E2FB8[60];
+    constants = compiler->constants;
+    if (fn_82BD09F0(constants, self->constant2) >= 0) {
+        code->w1.swizzle_c = ConvertSwizzle(self->aModifiers[2]);
+    }
+    code->w0.scalar_dest = 0x10;
+    code->w0.scalar_mask = 0;
+    code->w0.scalar_clamp = 1;
+    switch (self->next_pred) {
+    default:
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", lbl_82196F10, ASM_FILE, 0xaa2);
+        break;
+    case 3:
+        if (code->w1.pred_sel != 0 && code->w1.pred_sel != 3) {
+            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "p->pred_sel == 0 || p->pred_sel == 3", ASM_FILE,
+                        0xa9e);
+        }
+        code->w1.pred_sel = 3;
+        break;
+    case 2:
+        if (code->w1.pred_sel != 0 && code->w1.pred_sel != 2) {
+            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "p->pred_sel == 0 || p->pred_sel == 2", ASM_FILE,
+                        0xa9a);
+        }
+        code->w1.pred_sel = 2;
+        break;
+    case 0:
+        if (code->w1.pred_sel != 0) {
+            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "p->pred_sel == 0", ASM_FILE, 0xa96);
+        }
+        code->w1.pred_sel = 0;
+        break;
+    }
+    code->w0.export_data = 1;
+}

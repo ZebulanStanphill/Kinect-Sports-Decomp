@@ -1,48 +1,37 @@
-extern unsigned int iStack_c;
-extern unsigned int lbl_82195598;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+extern double __fctid(double);
+extern double __fcfid(double);
 
+typedef struct Curve_825B98E0 {
+    unsigned short count; /* 0x0 */
+    char pad02[2];
+    float duration; /* 0x4 */
+    float *values;  /* 0x8 */
+} Curve_825B98E0;
 
-double fn_825B98E0(double param_1,unsigned short *param_2,unsigned __int64 param_3,unsigned int *param_4,
-                    unsigned int *param_5)
-
+float fn_825B98E0(Curve_825B98E0 *curve, float time, float *from, float *to)
 {
-  float fVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  double dVar4;
-  double dVar5;
-  int iStack_c;
-  
-  uVar3 = (unsigned int)*param_2;
-  if (uVar3 == 1) {
-    uVar2 = **(unsigned int **)(param_2 + 4);
-    *param_5 = uVar2;
-    dVar4 = (double)ltcg_pool_0_0f;
-    *param_4 = uVar2;
-    return dVar4;
-  }
-  dVar4 = (double)lbl_821CA460;
-  fVar1 = (float)((double)*param_2 - dVar4);
-  dVar5 = (double)(fVar1 * (float)(param_1 / (double)*(float *)(param_2 + 2)));
-  iStack_c = (int)(__int64)(fVar1 * (float)(param_1 / (double)*(float *)(param_2 + 2)));
-  if (iStack_c == 0) {
-    *param_4 = **(unsigned int **)(param_2 + 4);
-    dVar4 = (double)ltcg_pool_0_0f;
-    uVar2 = *(unsigned int *)(*(int *)(param_2 + 4) + 4);
-  }
-  else {
-    if (iStack_c != uVar3 - 1) {
-      dVar4 = dVar5 - lbl_82195598;
-      *param_4 = *(unsigned int *)(iStack_c * 4 + *(int *)(param_2 + 4));
-      *param_5 = *(unsigned int *)(iStack_c * 4 + *(int *)(param_2 + 4) + 4);
-      return (double)(float)(dVar5 - (double)(__int64)dVar4);
-    }
-    *param_4 = *(unsigned int *)((uVar3 - 2) * 4 + *(int *)(param_2 + 4));
-    uVar2 = *(unsigned int *)((unsigned int)*param_2 * 4 + *(int *)(param_2 + 4) + -4);
-  }
-  *param_5 = uVar2;
-  return dVar4;
-}
+    unsigned int index;
+    float position;
+    float result;
 
+    if (curve->count == 1) {
+        *from = *to = curve->values[0];
+        return 0.0f;
+    }
+    index = (unsigned int)(((float)curve->count - 1.0f) * (time / curve->duration));
+    position = ((float)curve->count - 1.0f) * (time / curve->duration);
+    if (index == 0) {
+        result = 0.0f;
+        *from = curve->values[0];
+        *to = curve->values[1];
+    } else if (index == curve->count - 1) {
+        *from = curve->values[curve->count - 2];
+        result = 1.0f;
+        *to = curve->values[curve->count - 1];
+    } else {
+        *from = curve->values[index];
+        *to = curve->values[index + 1];
+        result = (float)((double)position - (float)__fcfid(__fctid(position - 0.49999999)));
+    }
+    return result;
+}

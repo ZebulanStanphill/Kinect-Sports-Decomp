@@ -1,62 +1,59 @@
-extern unsigned int *fStack_30;
-extern int fn_825B98E0();
-extern int fn_825B99F8();
-extern unsigned int lbl_821CA460;
+typedef struct Curve_82569440 {
+    unsigned short count;
+    short pad2;
+    float range;   /* 0x04 */
+    float *values; /* 0x08 */
+} Curve_82569440;
 
+typedef struct Pose_82569440 {
+    char pad00[0x60];
+    Curve_82569440 curves[4]; /* 0x60 */
+} Pose_82569440;
 
-void fn_82569440(unsigned __int64 param_1,int param_2,float *param_3,float *param_4,float *param_5,
-                  float *param_6,unsigned __int64 param_7,int param_8)
+typedef struct Clip_82569440 {
+    int id;             /* 0x00 */
+    Pose_82569440 pose; /* 0x04 */
+} Clip_82569440;
 
+typedef struct Animation_82569440 {
+    char pad00[0x10];
+    Clip_82569440 *clips; /* 0x10 */
+} Animation_82569440;
+
+typedef struct Player_82569440 {
+    char pad00[0x74];
+    unsigned int clip;            /* 0x74 */
+    char pad78[0x58];
+    Animation_82569440 *animation; /* 0xd0 */
+} Player_82569440;
+
+extern float fn_825B99F8(Curve_82569440 *curve, float t);
+extern float fn_825B98E0(Curve_82569440 *curve, float t, float *from, float *to);
+
+static __forceinline float Blend(Curve_82569440 *curve, float t)
 {
-  __int64 lVar1;
-  double dVar2;
-  double dVar3;
-  float fStack_30;
-  float afStack_2c [11];
-  
-  dVar3 = (double)lbl_821CA460;
-  lVar1 = (unsigned __int64)*(unsigned int *)(param_2 + 0x74) * 0x94 +
-          (unsigned __int64)*(unsigned int *)(*(int *)(param_2 + 0xd0) + 0x10);
-  if (param_3 != (float *)0x0) {
-    if (param_8 == 0) {
-      dVar2 = (double)fn_825B99F8(lVar1 + 100);
-    }
-    else {
-      dVar2 = (double)fn_825B98E0(lVar1 + 100,param_3,afStack_2c,&fStack_30);
-      dVar2 = (double)((float)(dVar3 - dVar2) * afStack_2c[0] + (float)((double)fStack_30 * dVar2));
-    }
-    *param_3 = (float)dVar2;
-  }
-  if (param_4 != (float *)0x0) {
-    if (param_8 == 0) {
-      dVar2 = (double)fn_825B99F8(param_1,lVar1 + 0x70);
-    }
-    else {
-      dVar2 = (double)fn_825B98E0();
-      dVar2 = (double)((float)(dVar3 - dVar2) * fStack_30 + (float)((double)afStack_2c[0] * dVar2));
-    }
-    *param_4 = (float)dVar2;
-  }
-  if (param_5 != (float *)0x0) {
-    if (param_8 == 0) {
-      dVar2 = (double)fn_825B99F8(param_1,lVar1 + 0x7c);
-    }
-    else {
-      dVar2 = (double)fn_825B98E0();
-      dVar2 = (double)((float)(dVar3 - dVar2) * fStack_30 + (float)((double)afStack_2c[0] * dVar2));
-    }
-    *param_5 = (float)dVar2;
-  }
-  if (param_6 != (float *)0x0) {
-    if (param_8 == 0) {
-      dVar3 = (double)fn_825B99F8(param_1,lVar1 + 0x88);
-    }
-    else {
-      dVar2 = (double)fn_825B98E0();
-      dVar3 = (double)((float)(dVar3 - dVar2) * fStack_30 + (float)((double)afStack_2c[0] * dVar2));
-    }
-    *param_6 = (float)dVar3;
-  }
-  return;
+    float from;
+    float to;
+    float f = fn_825B98E0(curve, t, &from, &to);
+
+    return (1.0f - f) * from + to * f;
 }
 
+void fn_82569440(Player_82569440 *self, float *out0, float *out1, float *out2, float *out3, float t,
+                 int interpolate)
+{
+    Pose_82569440 *pose = &self->animation->clips[self->clip].pose;
+
+    if (out0 != 0) {
+        *out0 = interpolate != 0 ? Blend(&pose->curves[0], t) : fn_825B99F8(&pose->curves[0], t);
+    }
+    if (out1 != 0) {
+        *out1 = interpolate != 0 ? Blend(&pose->curves[1], t) : fn_825B99F8(&pose->curves[1], t);
+    }
+    if (out2 != 0) {
+        *out2 = interpolate != 0 ? Blend(&pose->curves[2], t) : fn_825B99F8(&pose->curves[2], t);
+    }
+    if (out3 != 0) {
+        *out3 = interpolate != 0 ? Blend(&pose->curves[3], t) : fn_825B99F8(&pose->curves[3], t);
+    }
+}

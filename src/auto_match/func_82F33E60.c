@@ -1,35 +1,48 @@
-extern int fn_82E4FE40();
-extern int fn_82F339C0();
-extern int fn_82F33B70();
-extern int fn_82F691F0();
+typedef struct Bound_82F33E60 {
+    unsigned int count;
+    long lowerBound;
+} Bound_82F33E60;
 
+typedef struct Array_82F33E60 {
+    unsigned short dims;
+    unsigned short features;
+    unsigned int elemSize;
+    unsigned int locks;
+    void *data;
+    Bound_82F33E60 bounds[1];
+} Array_82F33E60;
 
-unsigned __int64 fn_82F33E60(unsigned short *param_1,int param_2)
+extern unsigned int fn_82F33B70(unsigned short count, unsigned int initial, Bound_82F33E60 *bounds);
+extern void fn_82F339C0(Array_82F33E60 *array, void *data, unsigned int size, unsigned short features,
+                        unsigned int elemSize);
+extern void fn_82E4FE40(void *data);
+extern void *memset(void *dst, int value, unsigned int size);
 
+long fn_82F33E60(Array_82F33E60 *array, int release)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  
-  if (param_1 != (unsigned short *)0x0) {
-    if (*(int *)(param_1 + 4) != 0) {
-      return 0xffffffff8002000d;
-    }
-    iVar1 = *(int *)(param_1 + 6);
-    if (iVar1 != 0) {
-      uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 2);
-      uVar2 = fn_82F33B70(*param_1,uVar3,param_1 + 8);
-      if ((param_2 != 0) &&
-         (fn_82F339C0(param_1,iVar1,uVar2,param_1[1],uVar3), (param_1[1] & 2) != 0)) {
-                    /* WARNING: Subroutine does not return */
-        fn_82F691F0(*(unsigned int *)(param_1 + 6),0,uVar2);
-      }
-      if (((param_1[1] & 7) == 0) || ((param_1[1] & 0x1000) != 0)) {
-        fn_82E4FE40(*(unsigned int *)(param_1 + 6));
-        *(unsigned int *)(param_1 + 6) = 0;
-      }
-    }
-  }
-  return 0;
-}
+    void *data;
+    unsigned int size;
 
+    if (array == 0) {
+        return 0;
+    }
+    if (array->locks > 0) {
+        return (long)0x8002000d;
+    }
+    data = array->data;
+    if (data == 0) {
+        return 0;
+    }
+    size = fn_82F33B70(array->dims, array->elemSize, array->bounds);
+    if (release != 0) {
+        fn_82F339C0(array, data, size, array->features, array->elemSize);
+        if (array->features & 2) {
+            memset(array->data, 0, size);
+        }
+    }
+    if ((array->features & 7) == 0 || (array->features & 0x1000) != 0) {
+        fn_82E4FE40(array->data);
+        array->data = 0;
+    }
+    return 0;
+}

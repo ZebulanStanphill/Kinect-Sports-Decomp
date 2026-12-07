@@ -1,56 +1,66 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AE7110();
-extern int fn_82B50AA8();
-extern int fn_82B50B00();
+typedef struct Token_82B524E8 {
+    struct Token_82B524E8 *next;
+    unsigned int count;
+    unsigned int unused[2];
+    void *value;
+} Token_82B524E8;
 
+typedef struct FreeList_82B524E8 {
+    char padding[0x20];
+    Token_82B524E8 *head;
+} FreeList_82B524E8;
 
-unsigned __int64 fn_82B524E8(int param_1,unsigned __int64 param_2)
+typedef struct Parser_82B524E8 {
+    char padding[0x3cc];
+    FreeList_82B524E8 freeList;
+} Parser_82B524E8;
 
+extern Token_82B524E8 *fn_82AE7110(Parser_82B524E8 *, void *, int, int);
+extern unsigned char fn_82B50AA8(Token_82B524E8 *);
+extern int fn_82B50B00(Token_82B524E8 *);
+
+static __forceinline unsigned char Empty_82B524E8(Token_82B524E8 *token)
 {
-  bool bVar1;
-  unsigned int *puVar2;
-  char cVar4;
-  int iVar3;
-  
-  puVar2 = (unsigned int *)fn_82AE7110(param_1,param_2,0,0);
-  do {
-    if (puVar2[1] == 0) {
-      cVar4 = fn_82B50AA8(puVar2);
-      bVar1 = true;
-      if (cVar4 != '\0') goto LAB_82b52530;
-    }
-    else {
-LAB_82b52530:
-      bVar1 = false;
-    }
-    if (bVar1) {
-      *puVar2 = *(unsigned int *)(param_1 + 0x3ec);
-      *(unsigned int **)(param_1 + 0x3ec) = puVar2;
-      return 0;
-    }
-    iVar3 = fn_82B50B00(puVar2);
-    if (iVar3 < 0x27) {
-      if (iVar3 < 0x21) {
-        if (iVar3 < 0x16) {
-          return 1;
-        }
-        if ((0x19 < iVar3) && (iVar3 != 0x1b)) {
-          if (iVar3 < 0x1d) {
-            return 1;
-          }
-          if (0x1e < iVar3) {
-            return 1;
-          }
-        }
-      }
-    }
-    else if ((iVar3 < 0x2a) ||
-            ((0x2b < iVar3 && ((iVar3 < 0x2d || ((0x2f < iVar3 && (iVar3 != 0x37)))))))) {
-      return 1;
-    }
-    puVar2[1] = 0;
-  } while( true );
+    return token->count == 0 && !fn_82B50AA8(token);
 }
 
+static __forceinline void Push_82B524E8(FreeList_82B524E8 *list, Token_82B524E8 *token)
+{
+    token->next = list->head;
+    list->head = token;
+}
+
+int fn_82B524E8(Parser_82B524E8 *self, void *input)
+{
+    Token_82B524E8 *token = fn_82AE7110(self, input, 0, 0);
+
+    while (!Empty_82B524E8(token)) {
+        switch (fn_82B50B00(token)) {
+        case 0x16:
+        case 0x17:
+        case 0x18:
+        case 0x19:
+        case 0x1b:
+        case 0x1d:
+        case 0x1e:
+        case 0x21:
+        case 0x22:
+        case 0x23:
+        case 0x24:
+        case 0x25:
+        case 0x26:
+        case 0x2a:
+        case 0x2b:
+        case 0x2d:
+        case 0x2e:
+        case 0x2f:
+        case 0x37:
+            break;
+        default:
+            return 1;
+        }
+        token->count = 0;
+    }
+    Push_82B524E8(&self->freeList, token);
+    return 0;
+}

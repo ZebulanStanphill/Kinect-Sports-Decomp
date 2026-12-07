@@ -1,40 +1,45 @@
-extern int fn_82B7BD28();
-extern int fn_82BA03B8();
-extern int fn_82BC0110();
-extern int fn_82BC01C0();
+typedef struct Vec_82BC0400 {
+    int pad0;
+    unsigned int size;
+} Vec_82BC0400;
 
+typedef struct Tab_82BC0400 {
+    unsigned int n;
+    unsigned int count;
+    int *buckets;
+    int (*eq)(unsigned int, unsigned int);
+    unsigned int (*hash)(unsigned int);
+    unsigned int heap;
+} Tab_82BC0400;
 
-void fn_82BC0400(unsigned int *param_1,unsigned __int64 param_2)
+extern unsigned int *fn_82B7BD28(unsigned int heap, int size);
+extern void fn_82BA03B8(Vec_82BC0400 *vec, unsigned int heap);
+extern unsigned int *fn_82BC0110(Vec_82BC0400 *vec, int index);
+extern void fn_82BC01C0(Tab_82BC0400 *t);
 
+void fn_82BC0400(Tab_82BC0400 *t, unsigned int key)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  
-  uVar1 = (*(int (**)())param_1[4])(param_2);
-  iVar4 = (*param_1 - 1 & uVar1) * 4;
-  if (*(int *)(param_1[2] + iVar4) == 0) {
-    uVar1 = param_1[5];
-    puVar2 = (unsigned int *)fn_82B7BD28(uVar1,0x14);
-    puVar5 = puVar2 + 1;
-    *puVar2 = uVar1;
-    if (puVar5 == (unsigned int *)0x0) {
-      puVar5 = (unsigned int *)0x0;
-    }
-    else {
-      fn_82BA03B8(puVar5,param_1[5]);
-    }
-    *(unsigned int **)(param_1[2] + iVar4) = puVar5;
-  }
-  iVar4 = *(int *)(param_1[2] + iVar4);
-  puVar3 = (unsigned int *)fn_82BC0110(iVar4,0);
-  *puVar3 = (int)param_2;
-  if (*param_1 < *(unsigned int *)(iVar4 + 4)) {
-    fn_82BC01C0(param_1);
-  }
-  param_1[1] = param_1[1] + 1;
-  return;
-}
+    unsigned int h = t->hash(key);
+    int *buckets = t->buckets;
+    int index = (t->n - 1) & h;
+    Vec_82BC0400 *bucket;
 
+    if (buckets[index] == 0) {
+        unsigned int heap = t->heap;
+        unsigned int *block = fn_82B7BD28(heap, 0x14);
+        Vec_82BC0400 *vec = (Vec_82BC0400 *)(block + 1);
+        *block = heap;
+        if (vec != 0) {
+            fn_82BA03B8(vec, t->heap);
+        } else {
+            vec = 0;
+        }
+        t->buckets[index] = (int)vec;
+    }
+    bucket = (Vec_82BC0400 *)t->buckets[index];
+    *fn_82BC0110(bucket, 0) = key;
+    if (bucket->size > t->n) {
+        fn_82BC01C0(t);
+    }
+    t->count++;
+}

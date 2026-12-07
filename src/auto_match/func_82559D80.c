@@ -1,41 +1,37 @@
-extern unsigned int *fStack_10;
-extern int fn_825B98E0();
-extern int fn_825B99F8();
-extern unsigned int lbl_821CA460;
+typedef struct Curve_82559D80 {
+    unsigned short count;
+    short pad2;
+    float range;   /* 0x04 */
+    float *values; /* 0x08 */
+} Curve_82559D80;
 
+typedef struct Track_82559D80 {
+    Curve_82559D80 x; /* 0x00 */
+    Curve_82559D80 y; /* 0x0c */
+    Curve_82559D80 z; /* 0x18 */
+} Track_82559D80;
 
-void fn_82559D80(unsigned __int64 param_1,__int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  int param_5)
+extern float fn_825B99F8(Curve_82559D80 *curve, float t);
+extern float fn_825B98E0(Curve_82559D80 *curve, float t, float *from, float *to);
 
+static __forceinline float Sample(Curve_82559D80 *curve, float t)
 {
-  __int64 lVar1;
-  float *pfVar2;
-  double extraout_f1;
-  double dVar3;
-  double dVar4;
-  float fStack_10;
-  float afStack_c [3];
-  
-  if (param_5 == 0) {
-    dVar3 = (double)fn_825B99F8();
-    pfVar2 = (float *)param_4;
-    *pfVar2 = (float)dVar3;
-    dVar3 = (double)fn_825B99F8(param_1,param_2 + 0xc);
-    pfVar2[1] = (float)dVar3;
-    dVar3 = (double)fn_825B99F8(param_1,param_2 + 0x18);
-    pfVar2[2] = (float)dVar3;
-  }
-  else {
-    lVar1 = fn_825B98E0(param_2,param_4,afStack_c,&fStack_10);
-    dVar4 = (double)lbl_821CA460;
-    pfVar2 = (float *)param_4;
-    *pfVar2 = (float)(dVar4 - extraout_f1) * afStack_c[0] + (float)((double)fStack_10 * extraout_f1)
-    ;
-    dVar3 = (double)fn_825B98E0(param_1,lVar1 + 0xc);
-    pfVar2[1] = (float)(dVar4 - dVar3) * fStack_10 + (float)((double)afStack_c[0] * dVar3);
-    dVar3 = (double)fn_825B98E0(param_1,param_2 + 0x18);
-    pfVar2[2] = (float)(dVar4 - dVar3) * fStack_10 + (float)((double)afStack_c[0] * dVar3);
-  }
-  return;
+    float from;
+    float to;
+    float f = fn_825B98E0(curve, t, &from, &to);
+
+    return (1.0f - f) * from + to * f;
 }
 
+void fn_82559D80(Track_82559D80 *self, float t, float *out, int interpolate)
+{
+    if (interpolate != 0) {
+        out[0] = Sample(&self->x, t);
+        out[1] = Sample(&self->y, t);
+        out[2] = Sample(&self->z, t);
+    } else {
+        out[0] = fn_825B99F8(&self->x, t);
+        out[1] = fn_825B99F8(&self->y, t);
+        out[2] = fn_825B99F8(&self->z, t);
+    }
+}

@@ -26558,7 +26558,7 @@ auto_match/func_824011D8.cpp:
 	.pdata      start:0x821E85A0 end:0x821E85A8
 	.text       start:0x824011D8 end:0x82401490
 
-auto_match/func_82401490.c:
+auto_match/func_82401490.cpp:
 	.pdata      start:0x821E85A8 end:0x821E85B0
 	.text       start:0x82401490 end:0x824016B0
 
@@ -39815,7 +39815,7 @@ auto_match/func_8251B708.c:
 	.pdata      start:0x821EE0A0 end:0x821EE0A8
 	.text       start:0x8251B708 end:0x8251B7EC
 
-auto_match/func_8251B7F0.c:
+auto_match/func_8251B7F0.cpp:
 	.pdata      start:0x821EE0A8 end:0x821EE0B0
 	.text       start:0x8251B7F0 end:0x8251B8B4
 
@@ -55217,7 +55217,7 @@ auto_match/func_82672358.c:
 	.pdata      start:0x821F4810 end:0x821F4818
 	.text       start:0x82672358 end:0x8267259C
 
-auto_match/func_826725A0.c:
+auto_match/func_826725A0.cpp:
 	.pdata      start:0x821F4818 end:0x821F4820
 	.text       start:0x826725A0 end:0x82672660
 
@@ -94346,7 +94346,7 @@ auto_match/func_82883D20.c:
 	.pdata      start:0x82203990 end:0x82203998
 	.text       start:0x82883D20 end:0x82883DBC
 
-auto_match/func_82883DC0.c:
+auto_match/func_82883DC0.cpp:
 	.pdata      start:0x82203998 end:0x822039A0
 	.text       start:0x82883DC0 end:0x82883E60
 
@@ -102859,7 +102859,7 @@ auto_match/func_828F4C10.c:
 	.pdata      start:0x82207038 end:0x82207040
 	.text       start:0x828F4C10 end:0x828F4E08
 
-auto_match/func_828F4E08.c:
+auto_match/func_828F4E08.cpp:
 	.pdata      start:0x82207040 end:0x82207048
 	.text       start:0x828F4E08 end:0x828F538C
 
@@ -127568,7 +127568,7 @@ auto_match/func_82BC21F8.c:
 auto_match/func_82BC22A8.c:
 	.text       start:0x82BC22A8 end:0x82BC22B4
 
-auto_match/func_82BC22B8.c:
+auto_match/func_82BC22B8.cpp:
 	.pdata      start:0x822116F0 end:0x822116F8
 	.text       start:0x82BC22B8 end:0x82BC2360
 
@@ -193338,7 +193338,7 @@ auto_match/func_830996D0.c:
 	.pdata      start:0x82228CD0 end:0x82228CD8
 	.text       start:0x830996D0 end:0x830997F4
 
-auto_match/func_830997F8.c:
+auto_match/func_830997F8.cpp:
 	.pdata      start:0x82228CD8 end:0x82228CE0
 	.text       start:0x830997F8 end:0x83099B44
 

@@ -1,37 +1,74 @@
-extern int fn_82459C60();
-extern int fn_8245CBE0();
-extern int Sleep();
+typedef struct Listener_8245BFF0 Listener_8245BFF0;
 
+typedef struct ListenerVtbl_8245BFF0 {
+    void *slots[10];
+    void (*Notify)(Listener_8245BFF0 *self, unsigned int id, unsigned int value); /* 0x28 */
+} ListenerVtbl_8245BFF0;
 
-void fn_8245BFF0(int param_1,unsigned __int64 param_2)
+struct Listener_8245BFF0 {
+    ListenerVtbl_8245BFF0 *vtbl;
+};
 
+typedef struct Obj_8245BFF0 {
+    char lock[0x40];
+    char sub[0x84]; /* 0x40 */
+    int fc4;        /* 0xc4 */
+    int fc8;        /* 0xc8 */
+    int fcc;        /* 0xcc */
+    char padd0[8];
+    int fd8; /* 0xd8 */
+    char paddc[0x570 - 0xdc];
+    Listener_8245BFF0 *listener; /* 0x570 */
+    int f574;                    /* 0x574 */
+    int f578;                    /* 0x578 */
+    int f57c;                    /* 0x57c */
+    unsigned int value;          /* 0x580 */
+    char pad584[0x6b0 - 0x584];
+    int ticks; /* 0x6b0 */
+    char pad6b4[0x71c - 0x6b4];
+    unsigned int id; /* 0x71c */
+} Obj_8245BFF0;
+
+extern void fn_82459C60(void *sub);
+extern void fn_8245CBE0(Obj_8245BFF0 *self);
+extern void Sleep(unsigned int ms);
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+
+static int IsPaused_8245BFF0(Obj_8245BFF0 *self)
 {
-  *(int *)(param_1 + 0x580) = (int)param_2;
-  Sleep(100);
-  if ((*(int *)(param_1 + 0x574) == 0) && (*(int *)(param_1 + 0x578) == 0)) {
-    if (*(int *)(param_1 + 0x570) != 0) {
-      if (*(int *)(param_1 + 0x6b0) == 2) {
-        RtlEnterCriticalSection(param_1);
-        (**(int (***)())(**(int **)(param_1 + 0x570) + 0x28))
-                  (*(int **)(param_1 + 0x570),*(unsigned int *)(param_1 + 0x71c),param_2);
-        *(unsigned int *)(param_1 + 0x6b0) = 0;
-        RtlLeaveCriticalSection(param_1);
-      }
-      else {
-        *(int *)(param_1 + 0x6b0) = *(int *)(param_1 + 0x6b0) + 1;
-      }
-    }
-  }
-  else {
-    *(unsigned int *)(param_1 + 0x578) = 0;
-    *(unsigned int *)(param_1 + 0x57c) = 0;
-  }
-  *(unsigned int *)(param_1 + 0xc4) = 0;
-  *(unsigned int *)(param_1 + 200) = 0;
-  *(unsigned int *)(param_1 + 0xd8) = 0;
-  *(unsigned int *)(param_1 + 0xcc) = 0;
-  fn_82459C60(param_1 + 0x40);
-  fn_8245CBE0(param_1);
-  return;
+    return self->f574 != 0 || self->f578 != 0;
 }
 
+static void Notify_8245BFF0(Obj_8245BFF0 *self, unsigned int value)
+{
+    if (self->listener == 0) {
+        return;
+    }
+    if (self->ticks == 2) {
+        RtlEnterCriticalSection(self);
+        self->listener->vtbl->Notify(self->listener, self->id, value);
+        self->ticks = 0;
+        RtlLeaveCriticalSection(self);
+    } else {
+        self->ticks = self->ticks + 1;
+    }
+}
+
+void fn_8245BFF0(Obj_8245BFF0 *self, unsigned int value)
+{
+    self->value = value;
+    Sleep(100);
+    if (IsPaused_8245BFF0(self)) {
+        self->f578 = 0;
+        self->f57c = 0;
+    } else {
+        Notify_8245BFF0(self, value);
+    }
+    self->fc4 = 0;
+    self->fc8 = 0;
+    self->fd8 = 0;
+    self->fcc = 0;
+    fn_82459C60(self->sub);
+    fn_8245CBE0(self);
+}
