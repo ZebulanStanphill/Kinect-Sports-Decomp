@@ -1,82 +1,84 @@
-extern int fn_83001FE8();
-extern int fn_83004190();
-extern int fn_83007940();
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_3a;
+#pragma pack(push, 1)
 
+typedef struct PackedFloat_83002C08 {
+    float value;
+} PackedFloat_83002C08;
 
-void fn_83002C08(int param_1,int *param_2)
+#pragma pack(pop)
 
+typedef struct Extents_83002C08 {
+    char pad0[0x4];
+    float position[2]; /* 0x04 */
+    float scale[2];    /* 0x0c */
+    float pivot[2];    /* 0x14 */
+    float offset[2];   /* 0x1c */
+} Extents_83002C08;
+
+typedef struct Widget_83002C08 {
+    char pad0[0x2c];
+    short width;  /* 0x2c */
+    short height; /* 0x2e */
+    short angle;  /* 0x30 */
+    char pad32[0xa];
+    unsigned char alpha; /* 0x3c */
+    unsigned char flags; /* 0x3d */
+    char pad3e[0x2a];
+    Extents_83002C08 *extents; /* 0x68 */
+} Widget_83002C08;
+
+extern void fn_83004190(short *out, float value);
+extern unsigned char fn_83001FE8(Widget_83002C08 *self);
+extern void fn_83007940(Widget_83002C08 *self, unsigned int id);
+
+static __forceinline float ReadFloat_83002C08(unsigned char **stream)
 {
-  float *pfVar1;
-  float fVar2;
-  float fVar3;
-  unsigned int uVar4;
-  char cVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  unsigned short uStack_3a;
-  
-  pfVar1 = (float *)*param_2;
-  *param_2 = (int)(pfVar1 + 1);
-  fn_83004190((double)*pfVar1,param_1 + 0x2c);
-  pfVar1 = (float *)*param_2;
-  dVar6 = (double)*pfVar1;
-  dVar8 = (double)lbl_821AAD20;
-  dVar7 = (double)pfVar1[1];
-  *param_2 = (int)(pfVar1 + 2);
-  if (((dVar6 != dVar8) || (dVar7 != dVar8)) && (cVar5 = fn_83001FE8(param_1), cVar5 != '\0'))
-  {
-    *(float *)(*(int *)(param_1 + 0x68) + 4) = (float)dVar6;
-    *(float *)(*(int *)(param_1 + 0x68) + 8) = (float)dVar7;
-  }
-  pfVar1 = (float *)*param_2;
-  *param_2 = (int)(pfVar1 + 1);
-  fn_83004190((double)*pfVar1,param_1 + 0x2e);
-  pfVar1 = (float *)*param_2;
-  fVar2 = *pfVar1;
-  fVar3 = pfVar1[1];
-  *param_2 = (int)(pfVar1 + 2);
-  dVar6 = (double)fVar2;
-  dVar7 = (double)fVar3;
-  if (((dVar6 != dVar8) || (dVar7 != dVar8)) && (cVar5 = fn_83001FE8(param_1), cVar5 != '\0'))
-  {
-    *(float *)(*(int *)(param_1 + 0x68) + 0xc) = (float)dVar6;
-    *(float *)(*(int *)(param_1 + 0x68) + 0x10) = (float)dVar7;
-  }
-  pfVar1 = (float *)*param_2;
-  *param_2 = (int)(pfVar1 + 1);
-  uStack_3a = (unsigned short)(int)*pfVar1;
-  *(unsigned short *)(param_1 + 0x30) = uStack_3a;
-  pfVar1 = (float *)*param_2;
-  fVar2 = *pfVar1;
-  fVar3 = pfVar1[1];
-  *param_2 = (int)(pfVar1 + 2);
-  dVar6 = (double)fVar2;
-  dVar7 = (double)fVar3;
-  if (((dVar6 != dVar8) || (dVar7 != dVar8)) && (cVar5 = fn_83001FE8(param_1), cVar5 != '\0'))
-  {
-    *(float *)(*(int *)(param_1 + 0x68) + 0x14) = (float)dVar6;
-    *(float *)(*(int *)(param_1 + 0x68) + 0x18) = (float)dVar7;
-  }
-  pfVar1 = (float *)*param_2;
-  *param_2 = (int)(pfVar1 + 1);
-  uStack_3a = ((((unsigned __int64)(uStack_3a)) & (~(((unsigned __int64)0xFF) << 8))) | ((((unsigned __int64)((unsigned char)(__int64)*pfVar1)) & ((unsigned __int64)0xFF)) << 8));
-  *(unsigned char *)(param_1 + 0x3c) = (unsigned char)uStack_3a;
-  pfVar1 = (float *)*param_2;
-  dVar7 = (double)pfVar1[1];
-  dVar6 = (double)*pfVar1;
-  *param_2 = (int)(pfVar1 + 2);
-  if (((dVar6 != dVar8) || (dVar7 != dVar8)) && (cVar5 = fn_83001FE8(param_1), cVar5 != '\0'))
-  {
-    *(float *)(*(int *)(param_1 + 0x68) + 0x1c) = (float)dVar6;
-    *(float *)(*(int *)(param_1 + 0x68) + 0x20) = (float)dVar7;
-  }
-  *(unsigned char *)(param_1 + 0x3d) = *(unsigned char *)(param_1 + 0x3d) | 4;
-  uVar4 = *(unsigned int *)*param_2;
-  *param_2 = (int)((unsigned int *)*param_2 + 1);
-  fn_83007940(param_1,uVar4);
-  return;
+    PackedFloat_83002C08 *p = (PackedFloat_83002C08 *)*stream;
+
+    *stream += sizeof(PackedFloat_83002C08);
+    return p->value;
 }
 
+static __forceinline unsigned int ReadU32_83002C08(unsigned char **stream)
+{
+    unsigned int value = *(unsigned int *)*stream;
+
+    *stream += sizeof(unsigned int);
+    return value;
+}
+
+void fn_83002C08(Widget_83002C08 *self, unsigned char **stream)
+{
+    float x;
+    float y;
+
+    fn_83004190(&self->width, ReadFloat_83002C08(stream));
+    x = ReadFloat_83002C08(stream);
+    y = ReadFloat_83002C08(stream);
+    if ((x != 0.0f || y != 0.0f) && fn_83001FE8(self)) {
+        self->extents->position[0] = x;
+        self->extents->position[1] = y;
+    }
+    fn_83004190(&self->height, ReadFloat_83002C08(stream));
+    x = ReadFloat_83002C08(stream);
+    y = ReadFloat_83002C08(stream);
+    if ((x != 0.0f || y != 0.0f) && fn_83001FE8(self)) {
+        self->extents->scale[0] = x;
+        self->extents->scale[1] = y;
+    }
+    self->angle = (short)ReadFloat_83002C08(stream);
+    x = ReadFloat_83002C08(stream);
+    y = ReadFloat_83002C08(stream);
+    if ((x != 0.0f || y != 0.0f) && fn_83001FE8(self)) {
+        self->extents->pivot[0] = x;
+        self->extents->pivot[1] = y;
+    }
+    self->alpha = (unsigned char)ReadFloat_83002C08(stream);
+    x = ReadFloat_83002C08(stream);
+    y = ReadFloat_83002C08(stream);
+    if ((x != 0.0f || y != 0.0f) && fn_83001FE8(self)) {
+        self->extents->offset[0] = x;
+        self->extents->offset[1] = y;
+    }
+    self->flags |= 4;
+    fn_83007940(self, ReadU32_83002C08(stream));
+}

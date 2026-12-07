@@ -1,48 +1,36 @@
-extern unsigned int *auStack_110;
-extern unsigned int *auStack_50;
-extern int fn_8294AC48();
-extern unsigned int uStack_100;
-extern unsigned int uStack_e8;
-extern unsigned int uStack_ec;
-extern unsigned int uStack_f0;
-extern unsigned int uStack_f4;
-extern unsigned int uStack_f8;
-extern unsigned int uStack_fc;
+extern char lbl_82050B90[];
+extern int fn_8294AC48(int obj, unsigned int *desc, void *table, unsigned char *buf, unsigned int *aux,
+                       void *out, int *idx, int n, int flag);
 
+typedef struct {
+    unsigned int v[3];
+} Vec3_82997150;
 
-unsigned __int64 fn_82997150(int param_1)
+typedef struct {
+    Vec3_82997150 head;
+    unsigned int rest[37];
+} Out_82997150;
 
+int fn_82997150(int param_1)
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  unsigned int auStack_110 [4];
-  struct { unsigned int first; unsigned int second; } stack_pair_100;
+    unsigned int aux;
+    int idx[4];
+    Out_82997150 out;
+    unsigned char buf[64];
+    int result;
 
-  unsigned int uStack_f8;
-  unsigned int uStack_f4;
-  unsigned int uStack_f0;
-  unsigned int uStack_ec;
-  unsigned int uStack_e8;
-  unsigned char auStack_50 [64];
-  
-  auStack_110[0] = 0;
-  stack_pair_100.first = 0;
-  stack_pair_100.second = 1;
-  uStack_f8 = 2;
-  uStack_f4 = 3;
-  if ((**(unsigned int **)(param_1 + 0x104) & 0xfffff) == 3) {
-    uVar2 = fn_8294AC48(param_1,*(unsigned int **)(param_1 + 0x104),0xffffffff82050b90,auStack_50,
-                              auStack_110,&uStack_f0,&stack_pair_100.first,3);
-    if ((int)uVar2 == 0) {
-      puVar1 = *(unsigned int **)(*(int *)(param_1 + 0x104) + 8);
-      *puVar1 = uStack_f0;
-      puVar1[1] = uStack_ec;
-      puVar1[2] = uStack_e8;
+    aux = 0;
+    idx[0] = 0;
+    idx[1] = 1;
+    idx[2] = 2;
+    idx[3] = 3;
+    if ((**(unsigned int **)(param_1 + 0x104) & 0xfffff) != 3) {
+        return 1;
     }
-  }
-  else {
-    uVar2 = 1;
-  }
-  return uVar2;
+    result =
+        fn_8294AC48(param_1, *(unsigned int **)(param_1 + 0x104), lbl_82050B90, buf, &aux, &out, idx, 3, 1);
+    if (result == 0) {
+        **(Vec3_82997150 **)(*(int *)(param_1 + 0x104) + 8) = out.head;
+    }
+    return result;
 }
-

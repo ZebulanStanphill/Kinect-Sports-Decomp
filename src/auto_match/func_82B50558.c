@@ -1,64 +1,99 @@
-#define true 1
-extern int fn_82AA6648();
-extern int fn_82AD6090();
+/* Pops nodes off a chunked work stack, pushing the child of every kind-1 node
+ * on its way along the next links; returns the first node of another kind, or 0
+ * once the stack is empty. The stack keeps its chunks in a list whose links
+ * carry a tag bit. */
+typedef struct Chunk_82B50558 {
+    unsigned int next;
+    unsigned int prev;
+    unsigned int count;
+    unsigned int capacity;
+    unsigned int items[1];
+} Chunk_82B50558;
 
+typedef struct Stack_82B50558 {
+    unsigned int link;
+    unsigned int tag;
+} Stack_82B50558;
 
-unsigned int fn_82B50558(int param_1)
+typedef struct Node_82B50558 {
+    int unk0;
+    int kind;
+    struct Node_82B50558 *next;
+    unsigned int child;
+} Node_82B50558;
 
+typedef struct Walker_82B50558 {
+    int unk0;
+    Stack_82B50558 *stack;
+} Walker_82B50558;
+
+extern void fn_82AA6648(Stack_82B50558 *stack, Chunk_82B50558 *chunk, unsigned int size);
+extern Chunk_82B50558 *fn_82AD6090(Stack_82B50558 *stack, int count);
+
+static __forceinline unsigned int First(Stack_82B50558 *stack)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  
-  do {
-    do {
-      puVar1 = *(unsigned int **)(param_1 + 4);
-      uVar7 = puVar1[1];
-      if (((uVar7 & 1) != 0) || (uVar7 == 0)) {
+    unsigned int tag = stack->tag;
+    if ((stack->tag & 1) != 0) {
         return 0;
-      }
-      if ((uVar7 & 1) == 0) {
-        puVar5 = (unsigned int *)((*puVar1 & 0xfffffffe) - 4);
-      }
-      else {
-        puVar5 = (unsigned int *)0x0;
-      }
-      uVar6 = puVar5[2] - 1;
-      uVar7 = puVar5[puVar5[2] + 3];
-      puVar5[2] = uVar6;
-      if (uVar6 == 0) {
-        *(unsigned int *)(puVar5[1] & 0xfffffffe) = *puVar5;
-        *(unsigned int *)(*puVar5 & 0xfffffffe) = puVar5[1];
-        fn_82AA6648(puVar1,puVar5,((unsigned __int64)puVar5[3] + 4 & 0x3fffffff) << 2);
-      }
-    } while (uVar7 == 0);
-    do {
-      if (*(int *)(uVar7 + 4) != 1) break;
-      iVar2 = *(int *)(uVar7 + 0xc);
-      if (iVar2 != 0) {
-        puVar1 = *(unsigned int **)(param_1 + 4);
-        if ((puVar1[1] & 1) == 0) {
-          uVar6 = *puVar1 & 0xfffffffe;
-          iVar4 = uVar6 - 4;
-          if ((iVar4 == 0) || (*(unsigned int *)(uVar6 + 8) < *(int *)(uVar6 + 4) + 1U)) goto LAB_82b50648;
-        }
-        else {
-LAB_82b50648:
-          iVar4 = fn_82AD6090(puVar1,1);
-        }
-        iVar3 = *(int *)(iVar4 + 8);
-        *(int *)(iVar4 + 8) = iVar3 + 1;
-        *(int *)((iVar3 + 4) * 4 + iVar4) = iVar2;
-      }
-      uVar7 = *(unsigned int *)(uVar7 + 8);
-    } while (uVar7 != 0);
-    if (uVar7 != 0) {
-      return uVar7;
     }
-  } while( true );
+    return tag;
 }
 
+static __forceinline Chunk_82B50558 *Top(Stack_82B50558 *stack)
+{
+    if ((stack->tag & 1) != 0) {
+        return 0;
+    }
+    return (Chunk_82B50558 *)((stack->link & ~1u) - 4);
+}
+
+static __forceinline unsigned int Pop(Stack_82B50558 *stack)
+{
+    Chunk_82B50558 *chunk = Top(stack);
+    unsigned int item = chunk->items[chunk->count - 1];
+    if (--chunk->count == 0) {
+        Chunk_82B50558 *links = (Chunk_82B50558 *)((unsigned int)chunk & ~1u);
+        *(unsigned int *)(links->prev & ~1u) = links->next;
+        *(unsigned int *)(links->next & ~1u) = links->prev;
+        fn_82AA6648(stack, chunk, (chunk->capacity + 4) << 2);
+    }
+    return item;
+}
+
+static __forceinline void Push(Stack_82B50558 *stack, unsigned int item)
+{
+    Chunk_82B50558 *chunk = Top(stack);
+    unsigned int *slot;
+
+    if (chunk == 0 || chunk->count + 1 > chunk->capacity) {
+        chunk = fn_82AD6090(stack, 1);
+    }
+    slot = &chunk->items[chunk->count];
+    chunk->count++;
+    *slot = item;
+}
+
+Node_82B50558 *fn_82B50558(Walker_82B50558 *self)
+{
+    Node_82B50558 *node;
+    unsigned int item;
+    Stack_82B50558 *stack;
+
+    while (First(stack = self->stack) != 0) {
+        item = Pop(stack);
+        node = (Node_82B50558 *)item;
+        if (item == 0) {
+            continue;
+        }
+        while (node != 0 && node->kind == 1) {
+            if (node->child != 0) {
+                Push(self->stack, node->child);
+            }
+            node = node->next;
+        }
+        if (node != 0) {
+            return node;
+        }
+    }
+    return 0;
+}

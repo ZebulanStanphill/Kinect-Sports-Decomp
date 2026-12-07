@@ -1,52 +1,80 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_8264B4A0();
-extern unsigned int uStack_40;
+typedef struct Cmd_82639F78 {
+    unsigned int top : 1;
+    unsigned int flag : 1;
+    unsigned int addr : 30;
+    unsigned int value;
+} Cmd_82639F78;
 
+typedef struct Resource_82639F78 {
+    unsigned int mask;
+    int a;
+    unsigned int fence;
+    char padc[0x18 - 0xc];
+    unsigned int base; /* 0x18 */
+    int size;          /* 0x1c */
+} Resource_82639F78;
 
-void fn_82639F78(int param_1,__int64 param_2,int param_3,int param_4,unsigned __int64 param_5,
-                  unsigned __int64 param_6)
+typedef struct Range_82639F78 {
+    unsigned int addr;
+    int size;
+} Range_82639F78;
 
+typedef struct Device_82639F78 {
+    char pad0[0x10];
+    unsigned __int64 dirty;     /* 0x10 */
+    unsigned __int64 slotDirty; /* 0x18 */
+    char pad20[0x6f0 - 0x20];
+    Range_82639F78 ranges[18]; /* 0x6f0 */
+    char pad780[0x2a9c - 0x780];
+    unsigned int fence; /* 0x2a9c */
+    unsigned int mask;  /* 0x2aa0 */
+    char pad2aa4[0x2ee8 - 0x2aa4];
+    unsigned char lastFlags[18]; /* 0x2ee8 */
+    char pad2efa[0x315c - 0x2efa];
+    Resource_82639F78 *resources[17]; /* 0x315c */
+    unsigned char flags[18];          /* 0x31a0 */
+    char pad31b2[0x35a8 - 0x31b2];
+    Cmd_82639F78 *cmd;    /* 0x35a8 */
+    Cmd_82639F78 *cmdEnd; /* 0x35ac */
+} Device_82639F78;
+
+extern Cmd_82639F78 *fn_8264B4A0(Device_82639F78 *dev);
+
+void fn_82639F78(Device_82639F78 *dev, int index, Resource_82639F78 *resource, int offset, unsigned int flags,
+                 unsigned __int64 mask)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 *puVar5;
-  unsigned int uVar6;
-  unsigned int uStack_40;
-  
-  if (param_3 != 0) {
-    iVar1 = *(int *)(param_3 + 0x1c);
-    uVar6 = *(int *)(param_3 + 0x18) + param_4;
-    *(unsigned int *)((int)((-param_2 + 0xefU & 0xffffffff) << 3) + param_1) =
-         ((uVar6 >> 0x14) + 0x200 & 0x1000) + (uVar6 & 0x1fffffff);
-    *(int *)((int)((-param_2 + 0x11U & 0xffffffff) << 3) + param_1 + 0x6f4) = iVar1 - param_4;
-    *(unsigned __int64 *)(param_1 + 0x18) = *(unsigned __int64 *)(param_1 + 0x18) | param_6;
-  }
-  iVar1 = (int)((param_2 + 0xc57U & 0xffffffff) << 2);
-  puVar2 = *(unsigned int **)(iVar1 + param_1);
-  if (puVar2 != (unsigned int *)0x0) {
-    if (*(unsigned int *)(param_1 + 0x2a9c) == 0) {
-      if ((*(unsigned int *)(param_1 + 0x2aa0) & *puVar2) != 0) {
-        puVar5 = *(unsigned __int64 **)(param_1 + 0x35a8);
-        if (*(unsigned __int64 **)(param_1 + 0x35ac) <= puVar5) {
-          puVar5 = (unsigned __int64 *)fn_8264B4A0(param_1);
-        }
-        *puVar5 = CONCAT44((unsigned int)puVar2 >> 2 | uStack_40 & 0x80000000,0xffffffff);
-        *(unsigned __int64 **)(param_1 + 0x35a8) = puVar5 + 1;
-      }
-    }
-    else {
-      puVar2[2] = *(unsigned int *)(param_1 + 0x2a9c);
-    }
-  }
-  iVar4 = param_1 + (int)param_2;
-  *(int *)(iVar1 + param_1) = param_3;
-  uVar3 = (param_5 & 0xffffffff) >> 2;
-  *(char *)(iVar4 + 0x31a0) = (char)((param_5 & 0xffffffff) >> 2);
-  if ((uVar3 != 0) && (uVar3 != *(unsigned char *)(iVar4 + 0x2ee8))) {
-    *(unsigned __int64 *)(param_1 + 0x10) = *(unsigned __int64 *)(param_1 + 0x10) | 0x80000;
-  }
-  return;
-}
+    Resource_82639F78 *old;
+    unsigned char packed;
 
+    if (resource != 0) {
+        unsigned int addr = resource->base + offset;
+        int reverse = 0x11 - index;
+        int size = resource->size - offset;
+
+        dev->ranges[reverse].addr = (((addr >> 20) + 0x200) & 0x1000) + (addr & 0x1fffffff);
+        dev->ranges[reverse].size = size;
+        dev->slotDirty |= mask;
+    }
+    old = dev->resources[index];
+    if (old != 0) {
+        if (dev->fence != 0) {
+            old->fence = dev->fence;
+        } else if ((dev->mask & old->mask) != 0) {
+            Cmd_82639F78 cmd;
+            Cmd_82639F78 *p = dev->cmd;
+            if (p >= dev->cmdEnd) {
+                p = fn_8264B4A0(dev);
+            }
+            cmd.addr = (unsigned int)old >> 2;
+            cmd.value = 0xffffffff;
+            cmd.flag = 0;
+            *p = cmd;
+            dev->cmd = p + 1;
+        }
+    }
+    dev->resources[index] = resource;
+    dev->flags[index] = (unsigned char)(flags >> 2);
+    if ((flags >> 2) != 0 && (flags >> 2) != dev->lastFlags[index]) {
+        dev->dirty |= 0x80000;
+    }
+}

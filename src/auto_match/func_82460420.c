@@ -1,49 +1,72 @@
-extern int fn_82270B70();
-extern int fn_82472120();
-extern int fn_82472D48();
-extern unsigned int lbl_831C6C34;
-extern unsigned int lbl_832960B8;
+extern int lbl_832960A0[];
+extern float lbl_831C6B70[];
+extern void fn_82472D48(int *, int);
+extern void fn_82472120(int *, float);
 
+typedef struct Node_82460420 {
+    struct Node_82460420 *next;
+    int p4;
+    unsigned f8;
+    int pc, p10;
+    int f14;
+    char pad[0x10b4 - 0x18];
+    int f10b4;
+} Node_82460420;
 
-void fn_82460420(double param_1,int param_2)
+typedef struct Mgr_82460420 {
+    char pad[0xa8];
+    Node_82460420 *list;
+} Mgr_82460420;
 
+extern Mgr_82460420 *fn_82270B70();
+
+typedef struct Sub_82460420 {
+    char pad[0xc];
+    int fc;
+    int f10;
+    char pad2[0x70];
+    float f84;
+    char pad3[0x280];
+    unsigned f308;
+} Sub_82460420;
+
+typedef struct Obj_82460420 {
+    char pad[0x38];
+    Sub_82460420 *s;
+    char pad2[0x10];
+    int *f4c;
+    char pad3[4];
+    int f54;
+} Obj_82460420;
+
+void fn_82460420(Obj_82460420 *o, float dt)
 {
-  float fVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  double dVar6;
-  
-  if (*(int *)(param_2 + 0x54) == 5) {
-    if (lbl_832960B8 == 0) {
-      iVar2 = **(int **)(param_2 + 0x4c);
-      if ((iVar2 != 3) && (iVar2 != 4)) {
-        fn_82472D48(*(int **)(param_2 + 0x4c),3);
-      }
-    }
-    if (**(int **)(param_2 + 0x4c) != 4) {
-      fn_82472120(param_1);
-    }
-  }
-  iVar2 = *(int *)(param_2 + 0x38);
-  if ((*(int *)(iVar2 + 0xc) == 6) && (*(int *)(iVar2 + 0x10) == 0)) {
-    fVar1 = (float)((double)*(float *)(iVar2 + 0x84) + param_1);
-    dVar6 = (double)fVar1;
-    *(float *)(iVar2 + 0x84) = fVar1;
-    if (((double)lbl_831C6C34 <= dVar6) &&
-       (((double)(float)(dVar6 - param_1) < (double)lbl_831C6C34 &&
-        (iVar2 = *(int *)(iVar2 + 0x308), iVar2 != 0)))) {
-      iVar4 = fn_82270B70();
-      puVar5 = *(unsigned int **)(iVar4 + 0xa8);
-      for (puVar3 = (unsigned int *)*puVar5; puVar3 != puVar5; puVar3 = (unsigned int *)*puVar3) {
-        if ((puVar3[2] == iVar2) && (puVar3[0x42d] == 0)) {
-          puVar3[5] = 1;
+    Sub_82460420 *s;
+    Mgr_82460420 *m;
+    Node_82460420 *n;
+    unsigned k;
+    if (o->f54 == 5) {
+        if (lbl_832960A0[6] == 0) {
+            int t = *o->f4c;
+            if (t != 3 && t != 4)
+                fn_82472D48(o->f4c, 3);
         }
-        puVar5 = *(unsigned int **)(iVar4 + 0xa8);
-      }
+        if (*o->f4c != 4)
+            fn_82472120(o->f4c, dt);
     }
-  }
-  return;
+    s = o->s;
+    if (s->fc == 6 && s->f10 == 0) {
+        float *time = &s->f84;
+        *time += dt;
+        if (*time >= lbl_831C6B70[0x31] && *time - dt < lbl_831C6B70[0x31]) {
+            k = s->f308;
+            if (k != 0) {
+                m = fn_82270B70();
+                for (n = m->list->next; n != m->list; n = n->next) {
+                    if (n->f8 == k && n->f10b4 == 0)
+                        n->f14 = 1;
+                }
+            }
+        }
+    }
 }
-
