@@ -1,144 +1,104 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int iStack_a8;
-extern unsigned int iStack_ac;
-extern unsigned int iStack_b0;
+typedef void (*CostFn_82EF55A8)(void *cur, void *ref, int pos, int stride, int *costA, int *costB);
 
+typedef struct Search_82EF55A8 {
+    char pad0[0x6da4];
+    int keepLast; /* 0x6da4 */
+    char pad6da8[0x6dd0 - 0x6da8];
+    int maxCandidates; /* 0x6dd0 */
+    char pad6dd4[0x6dd8 - 0x6dd4];
+    int threshold; /* 0x6dd8 */
+    char pad6ddc[0x6f38 - 0x6ddc];
+    CostFn_82EF55A8 cost; /* 0x6f38 */
+} Search_82EF55A8;
 
-unsigned __int64 fn_82EF55A8(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,__int64 param_4,
-                       __int64 param_5)
-
+int fn_82EF55A8(Search_82EF55A8 *s, void *cur, void *ref, int pos, int stride, int unused6, int unused7,
+                int unused8, int xMin, int xMax, int yMin, int yMax, int *listA, int *listB)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  __int64 lVar4;
-  __int64 lVar5;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  int iVar12;
-  unsigned __int64 uVar11;
-  unsigned int in_stack_00000054;
-  int in_stack_0000005c;
-  int in_stack_00000064;
-  int in_stack_0000006c;
-  int *in_stack_00000074;
-  int *in_stack_0000007c;
-  int iStack_b0;
-  int iStack_ac;
-  int iStack_a8;
-  int aiStack_a4 [41];
-  
-  uVar2 = *(unsigned int *)(param_1 + 0x6dd0);
-  (**(int (***)())(param_1 + 0x6f38))(param_2,param_3,param_4,param_5,&iStack_b0,&iStack_ac);
-  *in_stack_00000074 = iStack_b0;
-  in_stack_0000007c[0x40] = 0;
-  *in_stack_0000007c = iStack_ac;
-  in_stack_0000007c[0x20] = 0;
-  in_stack_00000074[0x40] = 0;
-  in_stack_00000074[0x20] = 0;
-  if (*(int *)(param_1 + 0x6da4) != 0) {
-    in_stack_0000007c[*(int *)(param_1 + 0x6dd0) + 0x40] = 0;
-    in_stack_0000007c[*(int *)(param_1 + 0x6dd0) + 0x20] = 0;
-    in_stack_00000074[*(int *)(param_1 + 0x6dd0) + 0x40] = 0;
-    in_stack_00000074[*(int *)(param_1 + 0x6dd0) + 0x20] = 0;
-  }
-  uVar9 = 1;
-  uVar10 = 1;
-  in_stack_0000007c[1] = 0xfffffff;
-  in_stack_00000074[1] = 0xfffffff;
-  if ((*(int *)(param_1 + 0x6dd8) < iStack_b0) || (*(int *)(param_1 + 0x6dd8) < iStack_ac)) {
-    param_4 = (__int64)(int)param_5 * (__int64)in_stack_00000064 + param_4;
-    if (in_stack_00000064 <= in_stack_0000006c) {
-      do {
-        if ((int)in_stack_00000054 <= in_stack_0000005c) {
-          lVar7 = (uVar10 & 0x3fffffff) * 4 + ZEXT48(in_stack_0000007c);
-          lVar8 = (uVar9 & 0x3fffffff) * 4 + ZEXT48(in_stack_00000074);
-          uVar11 = (unsigned __int64)in_stack_00000054;
-          do {
-            iVar12 = (int)uVar11;
-            if ((in_stack_00000064 != 0) || (iVar12 != 0)) {
-              (**(int (***)())(param_1 + 0x6f38))
-                        (param_2,param_3,uVar11 + param_4,param_5,&iStack_a8,aiStack_a4);
-              if (iStack_a8 < *(int *)lVar8) {
-                uVar6 = 0;
-                iVar3 = *in_stack_00000074;
-                uVar1 = ZEXT48(in_stack_00000074);
-                while (iVar3 < iStack_a8) {
-                  uVar1 = uVar1 + 4;
-                  uVar6 = uVar6 + 1;
-                  iVar3 = *(int *)uVar1;
-                }
-                if ((int)uVar6 < (int)uVar9) {
-                  lVar4 = uVar9 - uVar6;
-                  lVar5 = lVar8 + 0x104;
-                  do {
-                    iVar3 = (int)lVar5;
-                    *(unsigned int *)(iVar3 + -0x104) = *(unsigned int *)(iVar3 + -0x108);
-                    *(unsigned int *)(iVar3 + -0x84) = *(unsigned int *)(iVar3 + -0x88);
-                    lVar5 = lVar5 + -4;
-                    *(unsigned int *)lVar5 = *(unsigned int *)(iVar3 + -8);
-                    lVar4 = lVar4 + -1;
-                  } while (lVar4 != 0);
-                }
-                *(int *)((int)((uVar6 & 0xffffffff) << 2) + (int)in_stack_00000074) = iStack_a8;
-                *(int *)((int)((uVar6 + 0x20 & 0xffffffff) << 2) + (int)in_stack_00000074) = iVar12;
-                *(int *)((int)((uVar6 + 0x40 & 0xffffffff) << 2) + (int)in_stack_00000074) =
-                     in_stack_00000064;
-                if ((int)uVar9 < *(int *)(param_1 + 0x6dd0) + -1) {
-                  uVar9 = uVar9 + 1;
-                  lVar8 = lVar8 + 4;
-                }
-              }
-              if (aiStack_a4[0] < *(int *)lVar7) {
-                uVar6 = 0;
-                iVar3 = *in_stack_0000007c;
-                uVar1 = ZEXT48(in_stack_0000007c);
-                while (iVar3 < aiStack_a4[0]) {
-                  uVar1 = uVar1 + 4;
-                  uVar6 = uVar6 + 1;
-                  iVar3 = *(int *)uVar1;
-                }
-                if ((int)uVar6 < (int)uVar10) {
-                  lVar4 = uVar10 - uVar6;
-                  lVar5 = lVar7 + 0x104;
-                  do {
-                    iVar3 = (int)lVar5;
-                    *(unsigned int *)(iVar3 + -0x104) = *(unsigned int *)(iVar3 + -0x108);
-                    *(unsigned int *)(iVar3 + -0x84) = *(unsigned int *)(iVar3 + -0x88);
-                    lVar5 = lVar5 + -4;
-                    *(unsigned int *)lVar5 = *(unsigned int *)(iVar3 + -8);
-                    lVar4 = lVar4 + -1;
-                  } while (lVar4 != 0);
-                }
-                *(int *)((int)((uVar6 & 0xffffffff) << 2) + (int)in_stack_0000007c) = aiStack_a4[0];
-                *(int *)((int)((uVar6 + 0x20 & 0xffffffff) << 2) + (int)in_stack_0000007c) = iVar12;
-                *(int *)((int)((uVar6 + 0x40 & 0xffffffff) << 2) + (int)in_stack_0000007c) =
-                     in_stack_00000064;
-                if ((int)uVar10 < *(int *)(param_1 + 0x6dd0) + -1) {
-                  uVar10 = uVar10 + 1;
-                  lVar7 = lVar7 + 4;
-                }
-              }
-            }
-            uVar11 = uVar11 + 1;
-          } while ((int)uVar11 <= in_stack_0000005c);
-        }
-        in_stack_00000064 = in_stack_00000064 + 1;
-        param_4 = param_4 + param_5;
-      } while (in_stack_00000064 <= in_stack_0000006c);
-    }
-    if ((*(int *)(param_1 + 0x6da4) == 0) ||
-       ((uVar9 = (unsigned __int64)uVar2 + 1, iStack_b0 <= in_stack_00000074[uVar2 - 1] &&
-        (iStack_ac <= in_stack_0000007c[uVar2 - 1])))) {
-      uVar9 = (unsigned __int64)uVar2;
-    }
-  }
-  else {
-    uVar9 = 1;
-  }
-  return uVar9;
-}
+    int maxCount;
+    int costA;
+    int costB;
+    int candA;
+    int candB;
+    int countA;
+    int countB;
+    int rowPos;
+    int x;
+    int y;
+    int i;
+    int j;
 
+    maxCount = s->maxCandidates;
+    s->cost(cur, ref, pos, stride, &costA, &costB);
+    listA[0] = costA;
+    listB[0x40] = 0;
+    listB[0] = costB;
+    listB[0x20] = 0;
+    listA[0x40] = 0;
+    listA[0x20] = 0;
+    if (s->keepLast != 0) {
+        listB[s->maxCandidates + 0x40] = 0;
+        listB[s->maxCandidates + 0x20] = 0;
+        listA[s->maxCandidates + 0x40] = 0;
+        listA[s->maxCandidates + 0x20] = 0;
+    }
+    countA = 1;
+    countB = 1;
+    listB[1] = 0x0fffffff;
+    listA[1] = 0x0fffffff;
+    if (costA <= s->threshold && costB <= s->threshold) {
+        return 1;
+    }
+    rowPos = yMin * stride + pos;
+    for (y = yMin; y <= yMax; y++) {
+        for (x = xMin; x <= xMax; x++) {
+            if (y == 0 && x == 0) {
+                continue;
+            }
+            s->cost(cur, ref, rowPos + x, stride, &candA, &candB);
+            if (candA < listA[countA]) {
+                i = 0;
+                while (candA > listA[i]) {
+                    i++;
+                }
+                for (j = countA; j > i; j--) {
+                    listA[j] = listA[j - 1];
+                    listA[j + 0x20] = listA[j + 0x1f];
+                    listA[j + 0x40] = listA[j + 0x3f];
+                }
+                listA[i] = candA;
+                listA[i + 0x20] = x;
+                listA[i + 0x40] = y;
+                if (countA < s->maxCandidates - 1) {
+                    countA++;
+                }
+            }
+            if (candB < listB[countB]) {
+                i = 0;
+                while (candB > listB[i]) {
+                    i++;
+                }
+                for (j = countB; j > i; j--) {
+                    listB[j] = listB[j - 1];
+                    listB[j + 0x20] = listB[j + 0x1f];
+                    listB[j + 0x40] = listB[j + 0x3f];
+                }
+                listB[i] = candB;
+                listB[i + 0x20] = x;
+                listB[i + 0x40] = y;
+                if (countB < s->maxCandidates - 1) {
+                    countB++;
+                }
+            }
+        }
+        rowPos += stride;
+    }
+    if (s->keepLast != 0) {
+        if (listA[maxCount - 1] < costA) {
+            return maxCount + 1;
+        }
+        if (listB[maxCount - 1] < costB) {
+            return maxCount + 1;
+        }
+    }
+    return maxCount;
+}

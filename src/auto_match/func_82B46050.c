@@ -1,124 +1,120 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_20;
-extern int fn_82AA66A8();
-extern int fn_82F6DCE0();
+typedef struct Value_82B46050 {
+    int pad0;
+    int kind; /* 0x4: 0xb */
+    char pad8[0x10 - 0x8];
+    unsigned int index; /* 0x10 */
+} Value_82B46050;
 
+typedef struct Operand_82B46050 {
+    char pad0[0x10];
+    unsigned int file; /* 0x10 */
+    char pad14[0x18 - 0x14];
+    unsigned int index; /* 0x18 */
+    char pad1c[0x2c - 0x1c];
+    Value_82B46050 *value; /* 0x2c */
+} Operand_82B46050;
 
-unsigned int fn_82B46050(int param_1,int param_2,int *param_3)
+typedef struct Register_82B46050 {
+    unsigned int bits0; /* 0x0 */
+    unsigned int bits4; /* 0x4 */
+    char pad8[0x28 - 0x8];
+} Register_82B46050;
 
+typedef struct Context_82B46050 {
+    char pad0[0xc];
+    Register_82B46050 *registers; /* 0xc */
+    unsigned int registerCount;   /* 0x10 */
+    char pad14[0x28 - 0x14];
+    unsigned int flags; /* 0x28 */
+    char pad2c[0x258 - 0x2c];
+    unsigned int constBase; /* 0x258 */
+} Context_82B46050;
+
+extern __declspec(noreturn) void fn_82AA66A8(void *ctx, int code, ...);
+extern int fn_82F6DCE0(char *buffer, unsigned int count, const char *format, ...);
+
+unsigned int fn_82B46050(Context_82B46050 *ctx, Operand_82B46050 *op, unsigned int *offset)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  int iVar7;
-  int iVar8;
-  unsigned char auStack_20 [16];
-  
-  if (*(int *)(param_2 + 0x2c) == 0) {
-    iVar7 = *(int *)(param_2 + 0x10);
-    if ((*(unsigned int *)(param_1 + 0x28) & 0x40000) == 0) {
-      switch(iVar7) {
-      case 0:
-        uVar6 = *(unsigned int *)(param_2 + 0x18);
-        break;
-      default:
-                    /* WARNING: Subroutine does not return */
-        fn_82AA66A8(param_1,0x12c1);
-      case 2:
-        uVar6 = *(int *)(param_2 + 0x18) + 0x40;
-        break;
-      case 3:
-        uVar6 = *(int *)(param_2 + 0x18) + 0x2d0;
-        break;
-      case 4:
-      case 6:
-      case 8:
-      case 9:
-        uVar6 = *(int *)(param_2 + 0x18) + 0x270;
-        break;
-      case 10:
-        uVar6 = *(int *)(param_2 + 0x18) + 0x2b0;
-        break;
-      case 0xe:
-        uVar6 = *(int *)(param_2 + 0x18) + 0x160;
-        break;
-      case 0xf:
-        uVar6 = *(int *)(param_2 + 0x18) + 0x140;
-        break;
-      case 0x13:
-        uVar6 = *(int *)(param_2 + 0x18) + 0x2d1;
-      }
-      iVar8 = uVar6 * 0x28;
-      uVar3 = *(unsigned int *)(iVar8 + *(int *)(param_1 + 0xc));
-      iVar7 = 0;
-      uVar4 = CONCAT44(uVar3,uVar3);
-      while ((uVar4 & 7) == 5) {
-        if (uVar6 == 0) {
-                    /* WARNING: Subroutine does not return */
-          fn_82AA66A8(param_1,0x12c0);
-        }
-        iVar8 = iVar8 + -0x28;
-        uVar6 = uVar6 - 1;
-        iVar7 = iVar7 + 1;
-        uVar3 = *(unsigned int *)(iVar8 + *(int *)(param_1 + 0xc));
-        uVar4 = CONCAT44(uVar3,uVar3);
-      }
-      *param_3 = iVar7;
-    }
-    else {
-      if (iVar7 == 2) {
-        uVar6 = 0;
-        if (*(unsigned int *)(param_1 + 0x10) != 0) {
-          iVar7 = 0;
-          do {
-            uVar2 = *(unsigned int *)(iVar7 + *(int *)(param_1 + 0xc));
-            if ((uVar2 & 0x80000) != 0) {
-              uVar1 = *(unsigned int *)(iVar7 + *(int *)(param_1 + 0xc) + 4);
-              uVar5 = uVar1 >> 4 & 7;
-              if ((uVar5 == 2) || (uVar5 == 7)) {
-                uVar2 = uVar2 >> 0x14 & 0x1ff;
-                if ((uVar2 <= *(unsigned int *)(param_2 + 0x18)) &&
-                   (*(unsigned int *)(param_2 + 0x18) < (uVar1 >> 0x10 & 0x1ff) + uVar2)) {
-                  return uVar6;
-                }
-              }
-            }
-            uVar6 = uVar6 + 1;
-            iVar7 = iVar7 + 0x28;
-          } while (uVar6 < *(unsigned int *)(param_1 + 0x10));
-        }
-        fn_82F6DCE0(auStack_20,10,0xffffffff820d87f0,*(unsigned int *)(param_2 + 0x18));
-                    /* WARNING: Subroutine does not return */
-        fn_82AA66A8(param_1,0xdc1,auStack_20);
-      }
-      if (iVar7 != 4) {
-                    /* WARNING: Subroutine does not return */
-        fn_82AA66A8(param_1,0xde2);
-      }
-      if ((*(unsigned int *)(param_2 + 0x18) < 0x20) || (0x25 < *(unsigned int *)(param_2 + 0x18))) {
-                    /* WARNING: Subroutine does not return */
-        fn_82AA66A8(param_1,0xdd4);
-      }
-      *param_3 = 0;
-      uVar6 = (*(int *)(param_1 + 600) + *(int *)(param_2 + 0x18)) - 0x20;
-    }
-  }
-  else {
-    iVar7 = *(int *)(param_2 + 0x18) + -1;
-    if (*(int *)(param_2 + 0x18) == 0) {
-      iVar7 = 0;
-    }
-    *param_3 = iVar7;
-    iVar7 = *(int *)(param_2 + 0x2c);
-    if ((iVar7 == 0) || (*(int *)(iVar7 + 4) != 0xb)) {
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_1,0x12c1);
-    }
-    uVar6 = *(unsigned int *)(iVar7 + 0x10);
-  }
-  return uVar6;
-}
+    unsigned int index;
+    unsigned int count;
+    char name[10];
 
+    if (op->value != 0) {
+        *offset = op->index != 0 ? op->index - 1 : 0;
+        if (op->value != 0 && op->value->kind == 0xb) {
+            return op->value->index;
+        }
+        fn_82AA66A8(ctx, 0x12c1);
+    }
+    if (ctx->flags & 0x40000) {
+        if (op->file == 2) {
+            for (index = 0; index < ctx->registerCount; index++) {
+                Register_82B46050 *registers = ctx->registers;
+                Register_82B46050 *reg = &registers[index];
+                unsigned int type;
+
+                if (reg->bits0 & 0x80000) {
+                    type = (reg->bits4 >> 4) & 7;
+                    if (type == 2 || type == 7) {
+                        unsigned int first = (reg->bits0 >> 20) & 0x1ff;
+
+                        if (op->index >= first && op->index < first + ((reg->bits4 >> 16) & 0x1ff)) {
+                            return index;
+                        }
+                    }
+                }
+            }
+            fn_82F6DCE0(name, sizeof(name), "c%u", op->index);
+            fn_82AA66A8(ctx, 0xdc1, name);
+        }
+        if (op->file != 4) {
+            fn_82AA66A8(ctx, 0xde2);
+        }
+        if (op->index >= 0x20 && op->index <= 0x25) {
+            *offset = 0;
+            return ctx->constBase + op->index - 0x20;
+        }
+        fn_82AA66A8(ctx, 0xdd4);
+    }
+    switch (op->file) {
+    case 0:
+        index = op->index;
+        break;
+    case 2:
+        index = op->index + 0x40;
+        break;
+    case 3:
+        index = op->index + 0x2d0;
+        break;
+    case 4:
+    case 6:
+    case 8:
+    case 9:
+        index = op->index + 0x270;
+        break;
+    case 10:
+        index = op->index + 0x2b0;
+        break;
+    case 14:
+        index = op->index + 0x160;
+        break;
+    case 15:
+        index = op->index + 0x140;
+        break;
+    case 19:
+        index = op->index + 0x2d1;
+        break;
+    default:
+        fn_82AA66A8(ctx, 0x12c1);
+    }
+    count = 0;
+    while ((ctx->registers[index].bits0 & 7) == 5) {
+        if (index == 0) {
+            fn_82AA66A8(ctx, 0x12c0);
+        }
+        index--;
+        count++;
+    }
+    *offset = count;
+    return index;
+}

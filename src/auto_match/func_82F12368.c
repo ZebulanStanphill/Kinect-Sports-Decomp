@@ -1,101 +1,83 @@
-extern unsigned int *auStack_2a0;
-extern unsigned int *auStack_700;
-extern unsigned int *auStack_810;
-extern int fn_82F111E8();
-extern int fn_82F117F0();
-extern int fn_82F11878();
-extern int fn_82F1A430();
-extern unsigned int lbl_82005710;
-extern unsigned int lbl_82005730;
-extern unsigned int lbl_820DA2C8;
+typedef void (*Transform_82F12368)(unsigned char *src, int stride, short *dst, int flags);
+typedef void (*Inverse_82F12368)(short *dst, short *src, int stride, int max);
+typedef void (*Clip_82F12368)(short *dst, short *src, int count);
 
+typedef struct Band_82F12368 {
+    char pad00[0x30];
+    float scale; /* 0x30 */
+} Band_82F12368;
 
-void fn_82F12368(int param_1,int param_2,unsigned __int64 param_3,int param_4,int param_5,int param_6,
-                  unsigned __int64 param_7,int *param_8)
+typedef struct Rate_82F12368 {
+    char pad00[0x70];
+    int lambda; /* 0x70 */
+} Rate_82F12368;
 
+typedef struct Encoder_82F12368 {
+    char pad0000[0x9d4];
+    Clip_82F12368 clip; /* 0x9d4 */
+    char pad09d8[0x15b0];
+    Transform_82F12368 forward; /* 0x1f88 */
+    char pad1f8c[0xc];
+    Inverse_82F12368 inverse; /* 0x1f98 */
+    char pad1f9c[0x94];
+    int *scanOrder; /* 0x2030 */
+    char pad2034[0x4cf0];
+    Band_82F12368 *bands; /* 0x6d24 */
+} Encoder_82F12368;
+
+extern const double lbl_820DA2C8;
+extern const double lbl_82005710;
+
+int fn_82F1A430(Encoder_82F12368 *enc, short *levels, short *coefficients, int count, Band_82F12368 *band,
+                int *table, short *weights);
+void fn_82F117F0(Encoder_82F12368 *enc, const short *input, short *output, unsigned int count,
+                 unsigned int selected);
+int fn_82F11878(Encoder_82F12368 *enc, short *output, const short *coefficients, const int *scanOrder,
+                int count);
+int fn_82F111E8(Encoder_82F12368 *enc, short *runs, int count, Rate_82F12368 *rate, void *context);
+
+void fn_82F12368(Encoder_82F12368 *enc, unsigned char *src, unsigned char *block, int stride, int bandIndex,
+                 Rate_82F12368 *rate, void *context, int *cost, int *dc)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  short *psVar3;
-  short *psVar4;
-  short *psVar5;
-  short *psVar6;
-  unsigned char *pbVar7;
-  short *psVar8;
-  short *psVar9;
-  short *psVar10;
-  unsigned char *pbVar11;
-  unsigned char *pbVar12;
-  unsigned char *pbVar13;
-  unsigned char *pbVar14;
-  unsigned char *pbVar15;
-  unsigned char *pbVar16;
-  int iVar17;
-  short *psVar18;
-  unsigned char *pbVar19;
-  int iVar20;
-  __int64 lVar21;
-  double dVar22;
-  double dVar23;
-  int *in_stack_00000054;
-  short asStack_910 [128];
-  unsigned char auStack_810 [272];
-  unsigned char auStack_700 [576];
-  short asStack_4c0 [264];
-  short asStack_2b0 [1];
-  unsigned char auStack_2a0 [672];
-  
-  uVar2 = *(unsigned int *)(param_1 + 0x2030);
-  iVar20 = 0;
-  iVar17 = *(int *)(param_1 + 0x6d24) + param_5 * 0x34;
-  (**(int (***)())(param_1 + 0x1f88))(param_3,param_4,asStack_4c0,0);
-  dVar22 = (double)*(float *)(iVar17 + 0x30);
-  dVar23 = dVar22 * (double)(__int64)asStack_4c0[0];
-  if (dVar22 * (double)(__int64)asStack_4c0[0] * lbl_820DA2C8 <= lbl_82005710) {
-    asStack_910[0] = (short)(int)(dVar23 * lbl_820DA2C8 - lbl_82005730);
-  }
-  else {
-    asStack_910[0] = (short)(int)(dVar23 * lbl_820DA2C8 + lbl_82005730);
-  }
-  fn_82F1A430(param_1,asStack_910,asStack_4c0,0x40,iVar17,0,0);
-  fn_82F117F0(param_1,asStack_910,auStack_700,0x40,param_5);
-  iVar17 = fn_82F11878(param_1,auStack_810,asStack_910,uVar2,0x40);
-  iVar17 = fn_82F111E8(param_1,auStack_810,iVar17 >> 1,param_6,param_7);
-  (**(int (***)())(param_1 + 0x1f98))(auStack_2a0,auStack_700,8,0xff);
-  (**(int (***)())(param_1 + 0x9d4))(auStack_2a0,auStack_2a0,0x40);
-  pbVar19 = (unsigned char *)(param_2 + 6);
-  psVar18 = asStack_2b0;
-  lVar21 = 8;
-  do {
-    psVar3 = psVar18 + 0xf;
-    psVar4 = psVar18 + 0xe;
-    psVar5 = psVar18 + 10;
-    psVar6 = psVar18 + 9;
-    pbVar7 = pbVar19 + 1;
-    bVar1 = *pbVar19;
-    psVar8 = psVar18 + 0xd;
-    psVar9 = psVar18 + 0xc;
-    psVar10 = psVar18 + 0xb;
-    psVar18 = psVar18 + 8;
-    pbVar11 = pbVar19 + -6;
-    pbVar12 = pbVar19 + -5;
-    pbVar13 = pbVar19 + -3;
-    pbVar14 = pbVar19 + -2;
-    pbVar15 = pbVar19 + -1;
-    pbVar16 = pbVar19 + -4;
-    pbVar19 = pbVar19 + param_4;
-    iVar20 = ((int)*psVar3 - (unsigned int)*pbVar7) * ((int)*psVar3 - (unsigned int)*pbVar7) +
-             ((int)*psVar4 - (unsigned int)bVar1) * ((int)*psVar4 - (unsigned int)bVar1) +
-             ((int)*psVar18 - (unsigned int)*pbVar11) * ((int)*psVar18 - (unsigned int)*pbVar11) +
-             ((int)*psVar6 - (unsigned int)*pbVar12) * ((int)*psVar6 - (unsigned int)*pbVar12) +
-             ((int)*psVar5 - (unsigned int)*pbVar16) * ((int)*psVar5 - (unsigned int)*pbVar16) +
-             ((int)*psVar10 - (unsigned int)*pbVar13) * ((int)*psVar10 - (unsigned int)*pbVar13) +
-             ((int)*psVar9 - (unsigned int)*pbVar14) * ((int)*psVar9 - (unsigned int)*pbVar14) +
-             ((int)*psVar8 - (unsigned int)*pbVar15) * ((int)*psVar8 - (unsigned int)*pbVar15) + iVar20;
-    lVar21 = lVar21 + -1;
-  } while (lVar21 != 0);
-  *param_8 = *(int *)(param_6 + 0x70) * iVar17 + (iVar20 * 200 >> 8);
-  *in_stack_00000054 = (int)asStack_910[0];
-  return;
-}
+    short levels[128];
+    short runs[128];
+    short reconRaw[288];
+    short coefficientRaw[272];
+    short pixelRaw[288];
+    short *recon = (short *)(((unsigned int)reconRaw + 31) & ~31);
+    short *coefficients = (short *)(((unsigned int)coefficientRaw + 31) & ~31);
+    short *pixels = (short *)(((unsigned int)pixelRaw + 31) & ~31);
+    int *scanOrder = enc->scanOrder;
+    int distortion = 0;
+    Band_82F12368 *band = &enc->bands[bandIndex];
+    int count;
+    int level;
+    int row;
+    int bits;
+    short *output;
 
+    enc->forward(block, stride, coefficients, 0);
+    if (band->scale * (double)coefficients[0] * lbl_820DA2C8 > lbl_82005710) {
+        level = (int)(band->scale * (double)coefficients[0] * lbl_820DA2C8 + 0.5);
+    } else {
+        level = (int)(band->scale * (double)coefficients[0] * lbl_820DA2C8 - 0.5);
+    }
+    levels[0] = (short)level;
+    fn_82F1A430(enc, levels, coefficients, 64, band, 0, 0);
+    fn_82F117F0(enc, levels, recon, 64, bandIndex);
+    count = fn_82F11878(enc, runs, levels, scanOrder, 64) >> 1;
+    bits = fn_82F111E8(enc, runs, count, rate, context);
+    enc->inverse(pixels, recon, 8, 0xff);
+    enc->clip(pixels, pixels, 64);
+    output = pixels;
+    for (row = 0; row < 8; row++) {
+        int col;
+        for (col = 0; col < 8; col++) {
+            distortion += (output[col] - src[col]) * (output[col] - src[col]);
+        }
+        output += 8;
+        src += stride;
+    }
+    *cost = rate->lambda * bits + (distortion * 200 >> 8);
+    *dc = levels[0];
+}

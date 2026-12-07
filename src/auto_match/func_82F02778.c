@@ -1,137 +1,199 @@
-void fn_82F02778(int param_1,int param_2)
+typedef struct Plane_82F02778 {
+    int width;         /* 0x00 */
+    int halfWidth;     /* 0x04 */
+    int height;        /* 0x08 */
+    int halfHeight;    /* 0x0c */
+    int dispWidth;     /* 0x10 */
+    int dispHeight;    /* 0x14 */
+    int stride;        /* 0x18 */
+    int halfStride;    /* 0x1c */
+    int size;          /* 0x20 */
+    int exact;         /* 0x24 */
+    int mbWidth;       /* 0x28 */
+    int mbHeight;      /* 0x2c */
+    int mbCount;       /* 0x30 */
+    int mbLast;        /* 0x34 */
+    int padWidth;      /* 0x38 */
+    int halfPadWidth;  /* 0x3c */
+    int padHeight;     /* 0x40 */
+    int halfPadHeight; /* 0x44 */
+    int f48;           /* 0x48 */
+    int f4c;           /* 0x4c */
+    int f50;           /* 0x50 */
+    int f54;           /* 0x54 */
+} Plane_82F02778;
 
+typedef struct Encoder_82F02778 {
+    char pad0[4];
+    int mode; /* 0x04 */
+    char pad8[0x2d0 - 0x8];
+    int mbWidth;  /* 0x2d0 */
+    int mbHeight; /* 0x2d4 */
+    int mbCount;  /* 0x2d8 */
+    int mbLast;   /* 0x2dc */
+    char pad2e0[0x31c - 0x2e0];
+    int dispWidth;  /* 0x31c */
+    int dispHeight; /* 0x320 */
+    char pad324[0x340 - 0x324];
+    int exact; /* 0x340 */
+    char pad344[0x548 - 0x344];
+    int width;         /* 0x548 */
+    int stride;        /* 0x54c */
+    int height;        /* 0x550 */
+    int halfWidth;     /* 0x554 */
+    int halfStride;    /* 0x558 */
+    int halfHeight;    /* 0x55c */
+    int size;          /* 0x560 */
+    int padWidth;      /* 0x564 */
+    int halfPadWidth;  /* 0x568 */
+    int padHeight;     /* 0x56c */
+    int halfPadHeight; /* 0x570 */
+    int f574;          /* 0x574 */
+    int f578;          /* 0x578 */
+    int f57c;          /* 0x57c */
+    int f580;          /* 0x580 */
+    char pad584[0x6a8 - 0x584];
+    Plane_82F02778 planes[4]; /* 0x6a8 */
+} Encoder_82F02778;
+
+void fn_82F02778(Encoder_82F02778 *enc, int full)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned __int64 uVar10;
-  unsigned int uVar11;
-  int iVar12;
-  unsigned int uVar13;
-  unsigned int uVar14;
-  int iVar15;
-  unsigned int uVar16;
-  
-  *(unsigned int *)(param_1 + 0x6a8) = *(unsigned int *)(param_1 + 0x548);
-  *(unsigned int *)(param_1 + 0x6ac) = *(unsigned int *)(param_1 + 0x554);
-  *(unsigned int *)(param_1 + 0x6b0) = *(unsigned int *)(param_1 + 0x550);
-  *(unsigned int *)(param_1 + 0x6b4) = *(unsigned int *)(param_1 + 0x55c);
-  *(unsigned int *)(param_1 + 0x6b8) = *(unsigned int *)(param_1 + 0x31c);
-  *(unsigned int *)(param_1 + 0x6bc) = *(unsigned int *)(param_1 + 800);
-  *(unsigned int *)(param_1 + 0x6c0) = *(unsigned int *)(param_1 + 0x54c);
-  *(unsigned int *)(param_1 + 0x6c4) = *(unsigned int *)(param_1 + 0x558);
-  *(unsigned int *)(param_1 + 0x6c8) = *(unsigned int *)(param_1 + 0x560);
-  *(unsigned int *)(param_1 + 0x6cc) = *(unsigned int *)(param_1 + 0x340);
-  *(unsigned int *)(param_1 + 0x6d0) = *(unsigned int *)(param_1 + 0x2d0);
-  *(unsigned int *)(param_1 + 0x6d4) = *(unsigned int *)(param_1 + 0x2d4);
-  *(unsigned int *)(param_1 + 0x6d8) = *(unsigned int *)(param_1 + 0x2d8);
-  *(unsigned int *)(param_1 + 0x6dc) = *(unsigned int *)(param_1 + 0x2dc);
-  *(unsigned int *)(param_1 + 0x6e0) = *(unsigned int *)(param_1 + 0x564);
-  *(unsigned int *)(param_1 + 0x6e4) = *(unsigned int *)(param_1 + 0x568);
-  *(unsigned int *)(param_1 + 0x6e8) = *(unsigned int *)(param_1 + 0x56c);
-  *(unsigned int *)(param_1 + 0x6ec) = *(unsigned int *)(param_1 + 0x570);
-  *(unsigned int *)(param_1 + 0x6f0) = *(unsigned int *)(param_1 + 0x574);
-  *(unsigned int *)(param_1 + 0x6f4) = *(unsigned int *)(param_1 + 0x578);
-  *(unsigned int *)(param_1 + 0x6f8) = *(unsigned int *)(param_1 + 0x57c);
-  *(unsigned int *)(param_1 + 0x6fc) = *(unsigned int *)(param_1 + 0x580);
-  if ((param_2 == 0) || ((*(int *)(param_1 + 4) != 8 && (*(int *)(param_1 + 4) != 7)))) {
-    uVar11 = (*(int *)(param_1 + 0x550) >> 1) + 0xf;
-    uVar10 = (__int64)(*(int *)(param_1 + 0x548) >> 1) + 0xfU & 0xfffffff0;
-    uVar14 = uVar11 & 0xfffffff0;
-    iVar15 = (int)uVar10;
-    *(int *)(param_1 + 0x700) = iVar15;
-    iVar1 = iVar15 >> 1;
-    iVar2 = (int)uVar14 >> 1;
-    *(int *)(param_1 + 0x704) = iVar1;
-    iVar3 = *(int *)(param_1 + 0x31c) >> 1;
-    iVar12 = iVar1 + 0x20;
-    uVar4 = *(int *)(param_1 + 800) >> 1;
-    iVar5 = iVar15 >> 4;
-    iVar6 = (int)uVar11 >> 4;
-    uVar9 = (unsigned int)((uVar10 + 0x41 & 0xffffffff) << 5);
-    iVar7 = (iVar1 + 0x21) * 0x10;
-    uVar8 = (unsigned int)((uVar10 + 0x40 & 0xffffffff) << 4);
-    *(unsigned int *)(param_1 + 0x708) = *(unsigned int *)(param_1 + 0x550);
-    *(unsigned int *)(param_1 + 0x70c) = *(unsigned int *)(param_1 + 0x55c);
-    *(int *)(param_1 + 0x710) = iVar3;
-    *(unsigned int *)(param_1 + 0x714) = *(unsigned int *)(param_1 + 800);
-    *(int *)(param_1 + 0x718) = iVar15 + 0x20;
-    *(int *)(param_1 + 0x71c) = iVar1 + 0x10;
-    *(int *)(param_1 + 0x720) = *(int *)(param_1 + 0x550) * iVar15;
-    if ((iVar15 != iVar3) || (uVar13 = 1, *(int *)(param_1 + 0x550) != *(int *)(param_1 + 800))) {
-      uVar13 = 0;
-    }
-    *(unsigned int *)(param_1 + 0x724) = uVar13;
-    *(int *)(param_1 + 0x728) = iVar5;
-    *(unsigned int *)(param_1 + 0x72c) = *(unsigned int *)(param_1 + 0x2d4);
-    *(int *)(param_1 + 0x730) = *(int *)(param_1 + 0x2d4) * iVar5;
-    *(int *)(param_1 + 0x734) = iVar5 + -1;
-    uVar13 = (unsigned int)(uVar10 + 0x40);
-    *(unsigned int *)(param_1 + 0x738) = uVar13;
-    *(int *)(param_1 + 0x73c) = iVar12;
-    *(unsigned int *)(param_1 + 0x740) = *(unsigned int *)(param_1 + 0x56c);
-    *(unsigned int *)(param_1 + 0x744) = *(unsigned int *)(param_1 + 0x570);
-    *(int *)(param_1 + 0x74c) = iVar7;
-    *(unsigned int *)(param_1 + 0x750) = uVar8;
-    *(int *)(param_1 + 0x754) = iVar12 * 8;
-    *(unsigned int *)(param_1 + 0x748) = uVar9;
-    *(unsigned int *)(param_1 + 0x758) = *(unsigned int *)(param_1 + 0x548);
-    *(unsigned int *)(param_1 + 0x75c) = *(unsigned int *)(param_1 + 0x554);
-    *(unsigned int *)(param_1 + 0x760) = uVar14;
-    *(int *)(param_1 + 0x764) = iVar2;
-    *(unsigned int *)(param_1 + 0x768) = *(unsigned int *)(param_1 + 0x31c);
-    *(unsigned int *)(param_1 + 0x76c) = uVar4;
-    *(unsigned int *)(param_1 + 0x770) = *(unsigned int *)(param_1 + 0x54c);
-    *(unsigned int *)(param_1 + 0x774) = *(unsigned int *)(param_1 + 0x558);
-    *(unsigned int *)(param_1 + 0x778) = *(int *)(param_1 + 0x548) * uVar14;
-    if ((*(int *)(param_1 + 0x548) != *(int *)(param_1 + 0x31c)) || (uVar16 = 1, uVar14 != uVar4)) {
-      uVar16 = 0;
-    }
-    *(unsigned int *)(param_1 + 0x77c) = uVar16;
-    *(int *)(param_1 + 0x784) = iVar6;
-    *(unsigned int *)(param_1 + 0x780) = *(unsigned int *)(param_1 + 0x2d0);
-    *(int *)(param_1 + 0x788) = *(int *)(param_1 + 0x2d0) * iVar6;
-    *(unsigned int *)(param_1 + 0x78c) = *(unsigned int *)(param_1 + 0x2dc);
-    *(unsigned int *)(param_1 + 0x790) = *(unsigned int *)(param_1 + 0x564);
-    *(unsigned int *)(param_1 + 0x798) = uVar14 + 0x40;
-    *(unsigned int *)(param_1 + 0x794) = *(unsigned int *)(param_1 + 0x568);
-    *(int *)(param_1 + 0x79c) = iVar2 + 0x20;
-    *(unsigned int *)(param_1 + 0x7a0) = *(unsigned int *)(param_1 + 0x574);
-    *(unsigned int *)(param_1 + 0x7a4) = *(unsigned int *)(param_1 + 0x578);
-    *(unsigned int *)(param_1 + 0x7a8) = *(unsigned int *)(param_1 + 0x57c);
-    *(unsigned int *)(param_1 + 0x7ac) = *(unsigned int *)(param_1 + 0x580);
-    *(int *)(param_1 + 0x7b0) = iVar15;
-    *(int *)(param_1 + 0x7b4) = iVar1;
-    *(unsigned int *)(param_1 + 0x7b8) = uVar14;
-    *(int *)(param_1 + 0x7bc) = iVar2;
-    *(int *)(param_1 + 0x7c0) = iVar3;
-    *(unsigned int *)(param_1 + 0x7c4) = uVar4;
-    *(int *)(param_1 + 0x7c8) = iVar15 + 0x20;
-    *(int *)(param_1 + 0x7cc) = iVar1 + 0x10;
-    *(unsigned int *)(param_1 + 2000) = uVar14 * iVar15;
-    if ((iVar15 != iVar3) || (uVar16 = 1, uVar14 != uVar4)) {
-      uVar16 = 0;
-    }
-    *(unsigned int *)(param_1 + 0x7d4) = uVar16;
-    *(int *)(param_1 + 0x7d8) = iVar5;
-    *(int *)(param_1 + 0x7dc) = iVar6;
-    *(int *)(param_1 + 0x7e0) = iVar6 * iVar5;
-    *(int *)(param_1 + 0x7e4) = iVar5 + -1;
-    *(unsigned int *)(param_1 + 0x7e8) = uVar13;
-    *(int *)(param_1 + 0x7ec) = iVar12;
-    *(unsigned int *)(param_1 + 0x7f0) = uVar14 + 0x40;
-    *(int *)(param_1 + 0x7f4) = iVar2 + 0x20;
-    *(unsigned int *)(param_1 + 0x7f8) = uVar9;
-    *(int *)(param_1 + 0x7fc) = iVar7;
-    *(unsigned int *)(param_1 + 0x800) = uVar8;
-    *(int *)(param_1 + 0x804) = iVar12 * 8;
-  }
-  return;
-}
+    Plane_82F02778 *p;
+    int width;
+    int height;
+    int halfWidth;
+    int halfHeight;
+    int dispWidth;
+    int dispHeight;
+    int mbWidth;
+    int mbHeight;
+    int mbLast;
+    int stride;
+    int halfStride;
+    int padWidth;
+    int halfPadWidth;
+    int padHeight;
+    int halfPadHeight;
+    int f48;
+    int f4c;
+    int f50;
+    int f54;
 
+    p = &enc->planes[0];
+    p->width = enc->width;
+    p->halfWidth = enc->halfWidth;
+    p->height = enc->height;
+    p->halfHeight = enc->halfHeight;
+    p->dispWidth = enc->dispWidth;
+    p->dispHeight = enc->dispHeight;
+    p->stride = enc->stride;
+    p->halfStride = enc->halfStride;
+    p->size = enc->size;
+    p->exact = enc->exact;
+    p->mbWidth = enc->mbWidth;
+    p->mbHeight = enc->mbHeight;
+    p->mbCount = enc->mbCount;
+    p->mbLast = enc->mbLast;
+    p->padWidth = enc->padWidth;
+    p->halfPadWidth = enc->halfPadWidth;
+    p->padHeight = enc->padHeight;
+    p->halfPadHeight = enc->halfPadHeight;
+    p->f48 = enc->f574;
+    p->f4c = enc->f578;
+    p->f50 = enc->f57c;
+    p->f54 = enc->f580;
+    if (full != 0 && (enc->mode == 8 || enc->mode == 7)) {
+        return;
+    }
+    width = ((enc->width >> 1) + 15) & ~15;
+    height = ((enc->height >> 1) + 15) & ~15;
+    halfWidth = width >> 1;
+    halfHeight = height >> 1;
+    dispWidth = enc->dispWidth >> 1;
+    dispHeight = enc->dispHeight >> 1;
+    stride = width + 0x20;
+    halfStride = halfWidth + 0x10;
+    padWidth = width + 0x40;
+    halfPadWidth = halfWidth + 0x20;
+    mbWidth = width >> 4;
+    mbHeight = height >> 4;
+    mbLast = mbWidth - 1;
+    padHeight = height + 0x40;
+    halfPadHeight = halfHeight + 0x20;
+    f48 = (padWidth + 1) << 5;
+    f4c = (halfPadWidth + 1) << 4;
+    f50 = padWidth << 4;
+    f54 = halfPadWidth << 3;
+
+    p = &enc->planes[1];
+    p->width = width;
+    p->halfWidth = halfWidth;
+    p->height = enc->height;
+    p->halfHeight = enc->halfHeight;
+    p->dispWidth = dispWidth;
+    p->dispHeight = enc->dispHeight;
+    p->stride = stride;
+    p->halfStride = halfStride;
+    p->size = enc->height * width;
+    p->exact = width == dispWidth && enc->height == enc->dispHeight;
+    p->mbWidth = mbWidth;
+    p->mbHeight = enc->mbHeight;
+    p->mbCount = enc->mbHeight * mbWidth;
+    p->mbLast = mbLast;
+    p->padWidth = padWidth;
+    p->halfPadWidth = halfPadWidth;
+    p->padHeight = enc->padHeight;
+    p->halfPadHeight = enc->halfPadHeight;
+    p->f48 = f48;
+    p->f4c = f4c;
+    p->f50 = f50;
+    p->f54 = f54;
+
+    p = &enc->planes[2];
+    p->width = enc->width;
+    p->halfWidth = enc->halfWidth;
+    p->height = height;
+    p->halfHeight = halfHeight;
+    p->dispWidth = enc->dispWidth;
+    p->dispHeight = dispHeight;
+    p->stride = enc->stride;
+    p->halfStride = enc->halfStride;
+    p->size = enc->width * height;
+    p->exact = enc->width == enc->dispWidth && height == dispHeight;
+    p->mbWidth = enc->mbWidth;
+    p->mbHeight = mbHeight;
+    p->mbCount = enc->mbWidth * mbHeight;
+    p->mbLast = enc->mbLast;
+    p->padWidth = enc->padWidth;
+    p->halfPadWidth = enc->halfPadWidth;
+    p->padHeight = padHeight;
+    p->halfPadHeight = halfPadHeight;
+    p->f48 = enc->f574;
+    p->f4c = enc->f578;
+    p->f50 = enc->f57c;
+    p->f54 = enc->f580;
+
+    p = &enc->planes[3];
+    p->width = width;
+    p->halfWidth = halfWidth;
+    p->height = height;
+    p->halfHeight = halfHeight;
+    p->dispWidth = dispWidth;
+    p->dispHeight = dispHeight;
+    p->stride = stride;
+    p->halfStride = halfStride;
+    p->size = height * width;
+    p->exact = width == dispWidth && height == dispHeight;
+    p->mbWidth = mbWidth;
+    p->mbHeight = mbHeight;
+    p->mbCount = mbHeight * mbWidth;
+    p->mbLast = mbLast;
+    p->padWidth = padWidth;
+    p->halfPadWidth = halfPadWidth;
+    p->padHeight = padHeight;
+    p->halfPadHeight = halfPadHeight;
+    p->f48 = f48;
+    p->f4c = f4c;
+    p->f50 = f50;
+    p->f54 = f54;
+}

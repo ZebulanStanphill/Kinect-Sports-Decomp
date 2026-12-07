@@ -1,60 +1,61 @@
-#define true 1
-extern int _blkmov();
-extern int fn_83016C90();
-extern int fn_8301B2D0();
-extern unsigned int iStack_50;
-extern unsigned int uStack_4c;
+typedef struct Record_8301AF50 {
+    unsigned int key;
+    unsigned int data[2];
+} Record_8301AF50;
 
+typedef struct List_8301AF50 {
+    Record_8301AF50 *begin;
+    Record_8301AF50 *end;
+    Record_8301AF50 *capacity;
+} List_8301AF50;
 
-unsigned __int64 fn_8301AF50(__int64 param_1,int param_2,unsigned __int64 param_3)
+typedef struct Node_8301AF50 {
+    struct Node_8301AF50 *next;
+    unsigned int key;
+    char *value;
+} Node_8301AF50;
 
+typedef struct Iterator_8301AF50 {
+    Node_8301AF50 **table;
+    unsigned int bucket;
+    Node_8301AF50 *node;
+} Iterator_8301AF50;
+
+extern void fn_83016C90(Iterator_8301AF50 *iter, void *table);
+extern void fn_8301B2D0(List_8301AF50 *, unsigned int);
+
+int fn_8301AF50(char *self, unsigned int key, char *owner)
 {
-  int iVar1;
-  int *piVar2;
-  int *piVar3;
-  struct { int first; unsigned int second; } stack_pair_50;
+    Iterator_8301AF50 it;
+    List_8301AF50 *list;
+    Record_8301AF50 *entry;
+    Record_8301AF50 *end;
 
-  int *piStack_48;
-  
-  if ((param_3 & 0xffffffff) == 0) {
-    fn_83016C90(&stack_pair_50.first,param_1 + 0x24);
-    if (piStack_48 != (int *)0x0) {
-      do {
-        do {
-          iVar1 = piStack_48[2];
-          piVar3 = *(int **)(iVar1 + 0x34);
-          piVar2 = *(int **)(iVar1 + 0x38);
-          if (piVar3 != piVar2) {
-            do {
-              if (*piVar3 == param_2) break;
-              piVar3 = piVar3 + 3;
-            } while (piVar3 != piVar2);
-            if (piVar3 != piVar2) {
-              if (piVar3 < piVar2 + -3) {
-                _blkmov(piVar3,piVar3 + 3,
-                             ((unsigned int)((int)piVar2 + (-0xd - (int)piVar3)) / 0xc + 1) * 0xc);
-              }
-              *(int *)(iVar1 + 0x38) = *(int *)(iVar1 + 0x38) + -0xc;
-            }
-          }
-          piStack_48 = (int *)*piStack_48;
-        } while (piStack_48 != (int *)0x0);
-        do {
-          stack_pair_50.second = stack_pair_50.second + 1;
-          if (0xc0 < stack_pair_50.second) {
-            if (piStack_48 == (int *)0x0) {
-              return 1;
-            }
-            break;
-          }
-          piStack_48 = *(int **)(stack_pair_50.second * 4 + stack_pair_50.first);
-        } while (piStack_48 == (int *)0x0);
-      } while( true );
+    if (owner != 0) {
+        fn_8301B2D0((List_8301AF50 *)(owner + 0x34), key);
+        return 1;
     }
-  }
-  else {
-    fn_8301B2D0(param_3 + 0x34);
-  }
-  return 1;
+    fn_83016C90(&it, self + 0x24);
+    while (it.node != 0) {
+        list = (List_8301AF50 *)(it.node->value + 0x34);
+        end = list->end;
+        for (entry = list->begin; entry != end; ++entry) {
+            if (entry->key == key) {
+                break;
+            }
+        }
+        if (entry != list->end) {
+            Record_8301AF50 *p;
+            for (p = entry; p < end - 1; ++p) {
+                p[0] = p[1];
+            }
+            --list->end;
+        }
+        it.node = it.node->next;
+        if (it.node == 0) {
+            while (++it.bucket < 0xc1 && (it.node = it.table[it.bucket]) == 0) {
+            }
+        }
+    }
+    return 1;
 }
-

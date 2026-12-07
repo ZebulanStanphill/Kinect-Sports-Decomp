@@ -1,30 +1,43 @@
-extern unsigned int *auStack_3c;
-extern unsigned int *auStack_40;
-extern int fn_82EDD518();
-extern int fn_82F68CC0();
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern int fn_82EDD518(void *decoder, unsigned char *frame, int format, int *outA, void *context, int mode,
+                       int *outB, int flag);
 
+typedef struct Video_82ED5C68 {
+    char pad0[0x548];
+    int lumaHeight;
+    int pad54c;
+    int lumaWidth;
+    int chromaHeight;
+    int pad558;
+    int chromaWidth;
+    char pad560[0x4ac0 - 0x560];
+    int format;
+    char pad4ac4[0x4ae8 - 0x4ac4];
+    int mode;
+    char pad4aec[0x4b00 - 0x4aec];
+    void *decoder;
+    int pad4b04;
+    unsigned char *frame;
+    char pad4b0c[0x6f4c - 0x4b0c];
+    int interlaced;
+} Video_82ED5C68;
 
-void fn_82ED5C68(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
-
+void fn_82ED5C68(Video_82ED5C68 *self, const void *y, const void *u, const void *v, void *context)
 {
-  __int64 lVar1;
-  __int64 lVar2;
-  unsigned char auStack_40 [4];
-  unsigned char auStack_3c [60];
-  
-  if ((((*(int *)(param_1 + 0x4b00) != 0) && ((param_2 & 0xffffffff) != 0)) &&
-      ((param_3 & 0xffffffff) != 0)) &&
-     (((param_4 & 0xffffffff) != 0 && ((param_5 & 0xffffffff) != 0)))) {
-    lVar1 = (__int64)*(int *)(param_1 + 0x550) * (__int64)*(int *)(param_1 + 0x548);
-    lVar2 = (__int64)*(int *)(param_1 + 0x55c) * (__int64)*(int *)(param_1 + 0x554);
-    fn_82F68CC0(*(unsigned int *)(param_1 + 0x4b08),param_2,lVar1);
-    fn_82F68CC0((unsigned __int64)*(unsigned int *)(param_1 + 0x4b08) + lVar1,param_3,lVar2);
-    fn_82F68CC0((unsigned __int64)*(unsigned int *)(param_1 + 0x4b08) + lVar2 + lVar1,param_4,lVar2);
-    fn_82EDD518(*(unsigned int *)(param_1 + 0x4b00),*(unsigned int *)(param_1 + 0x4b08),
-                      *(unsigned int *)(param_1 + 0x4ac0),auStack_3c,param_5,
-                      *(unsigned int *)(param_1 + 0x4ae8),auStack_40,*(int *)(param_1 + 0x6f4c) != 0);
-  }
-  return;
+    int a;
+    int b;
+    unsigned int lumaSize;
+    unsigned int chromaSize;
+    if (self->decoder == 0 || y == 0 || u == 0 || v == 0 || context == 0) {
+        return;
+    }
+    lumaSize = self->lumaWidth * self->lumaHeight;
+    chromaSize = self->chromaWidth * self->chromaHeight;
+    memcpy(self->frame, y, lumaSize);
+    memcpy(self->frame + lumaSize, u, chromaSize);
+    memcpy(self->frame + chromaSize + lumaSize, v, chromaSize);
+    if (self->interlaced == 0)
+        fn_82EDD518(self->decoder, self->frame, self->format, &a, context, self->mode, &b, 0);
+    else
+        fn_82EDD518(self->decoder, self->frame, self->format, &a, context, self->mode, &b, 1);
 }
-

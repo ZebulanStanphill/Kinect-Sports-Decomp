@@ -1,112 +1,116 @@
-extern int fn_82C4E470();
-extern int fn_82C4E5E8();
-extern int fn_82C56578();
-extern int fn_82CA4F48();
-extern unsigned int lbl_82109160;
-extern unsigned int lbl_82109161;
-extern unsigned int lbl_821096F0;
-extern unsigned int lbl_821096F1;
+typedef struct {
+    unsigned __int64 code;
+    int bits;
+    int pad[2];
+    int err;
+} BitReader_82C65578;
 
+typedef struct {
+    char pad[0x54];
+    BitReader_82C65578 *reader;
+} Decoder_82C65578;
 
-unsigned __int64 fn_82C65578(int param_1,unsigned int *param_2)
+typedef struct {
+    unsigned a : 1;
+    unsigned d : 1;
+    unsigned pad0 : 10;
+    unsigned e : 2;
+    unsigned b : 1;
+    unsigned pad1 : 12;
+    unsigned c : 2;
+    unsigned pad2 : 3;
+    char pad3[0xa];
+    unsigned short s[3];
+} Header_82C65578;
 
+extern unsigned char lbl_821096F0[];
+extern unsigned char lbl_82109160[];
+extern void fn_82C4E470(BitReader_82C65578 *, int);
+extern void fn_82C4E5E8(BitReader_82C65578 *);
+extern void fn_82CA4F48(Header_82C65578 *, int, int);
+extern void fn_82C56578(unsigned short *);
+
+int fn_82C65578(Decoder_82C65578 *dec, Header_82C65578 *hdr)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  __int64 *plVar3;
-  unsigned __int64 *puVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  int iVar7;
-  unsigned int uVar8;
-  __int64 lVar9;
-  
-  plVar3 = *(__int64 **)(param_1 + 0x54);
-  lVar6 = *plVar3;
-  uVar8 = *(unsigned int *)(plVar3 + 1);
-  *plVar3 = lVar6 << 1;
-  *(int *)(plVar3 + 1) = (int)((unsigned __int64)uVar8 - 1);
-  if ((__int64)((unsigned __int64)uVar8 - 1) < 0) {
-    fn_82C4E5E8();
-  }
-  uVar8 = *param_2;
-  *param_2 = (int)(lVar6 >> 0x3f) * -0x80000000 | uVar8 & 0x7fffffff;
-  if (*(int *)(*(int *)(param_1 + 0x54) + 0x14) == 0) {
-    if (lVar6 < 0) {
-      *(unsigned short *)((int)param_2 + 0xe) = 0;
-      *(unsigned short *)(param_2 + 4) = 0;
-      *(unsigned short *)((int)param_2 + 0x12) = 0;
-      *param_2 = *param_2 | 0x20000;
-      return 0;
-    }
-    *param_2 = uVar8 & 0x7fffffff;
-    puVar4 = *(unsigned __int64 **)(param_1 + 0x54);
-    iVar7 = (int)((*puVar4 >> 0x37) << 1);
-    fn_82C4E470(puVar4,(&lbl_821096F0)[iVar7]);
-    lVar6 = 3;
-    bVar1 = (&lbl_821096F1)[iVar7];
-    if (bVar1 == 0xff) {
-      *(unsigned int *)((int)puVar4 + 0x14) = 3;
-    }
-    if ((*(int *)(*(int *)(param_1 + 0x54) + 0x14) == 0) && (bVar1 < 0x15)) {
-      iVar7 = (int)(unsigned int)bVar1 >> 2;
-      if (iVar7 == 0) {
-        *param_2 = *param_2 | 0x20000;
-        puVar4 = *(unsigned __int64 **)(param_1 + 0x54);
-        iVar7 = (int)((*puVar4 >> 0x3a) << 1);
-        fn_82C4E470(puVar4,(&lbl_82109160)[iVar7]);
-        bVar2 = (&lbl_82109161)[iVar7];
-        if (bVar2 == 0xff) {
-          *(unsigned int *)((int)puVar4 + 0x14) = 3;
-        }
-        uVar8 = 0xf - bVar2;
-        if (((bVar1 & 3) != 0) || (iVar7 = 1, uVar8 != 0)) {
-          iVar7 = 0;
-        }
-        *param_2 = iVar7 << 0x1e | *param_2 & 0xbfffffff;
-      }
-      else {
-        if (iVar7 != 3) {
-          return 1;
-        }
-        *param_2 = *param_2 & 0xfffdffff;
-        puVar4 = *(unsigned __int64 **)(param_1 + 0x54);
-        uVar8 = *(unsigned int *)(puVar4 + 1);
-        uVar5 = *puVar4;
-        *puVar4 = uVar5 << 1;
-        *(int *)(puVar4 + 1) = (int)((unsigned __int64)uVar8 - 1);
-        if ((__int64)((unsigned __int64)uVar8 - 1) < 0) {
-          fn_82C4E5E8();
-        }
-        *param_2 = (unsigned int)((uVar5 >> 0x3f) << 3) | *param_2 & 0xffffffe7;
-        puVar4 = *(unsigned __int64 **)(param_1 + 0x54);
-        if (*(int *)((int)puVar4 + 0x14) != 0) {
-          return 1;
-        }
-        iVar7 = (int)((*puVar4 >> 0x3a) << 1);
-        fn_82C4E470(puVar4,(&lbl_82109160)[iVar7]);
-        bVar2 = (&lbl_82109161)[iVar7];
-        if (bVar2 == 0xff) {
-          *(unsigned int *)((int)puVar4 + 0x14) = 3;
-        }
-        uVar8 = (unsigned int)bVar2;
-      }
-      if (((*(int *)(*(int *)(param_1 + 0x54) + 0x14) == 0) && (-1 < (int)uVar8)) &&
-         ((int)uVar8 < 0x10)) {
-        fn_82CA4F48(param_2,5,(int)(bVar1 & 3) >> 1);
-        fn_82CA4F48(param_2,6,bVar1 & 1);
-        lVar9 = 1;
-        do {
-          fn_82CA4F48(param_2,lVar9,(int)uVar8 >> ((unsigned int)lVar6 & 0x3f) & 1);
-          lVar6 = lVar6 + -1;
-          lVar9 = lVar9 + 1;
-        } while (-1 < lVar6);
-        fn_82C56578((int)param_2 + 0xe);
-        *param_2 = *param_2 & 0xfff3ffff | 0x80000;
+    BitReader_82C65578 *br = dec->reader;
+    unsigned __int64 code = br->code;
+    int bits = br->bits;
+    unsigned bit = code >> 63;
+    unsigned idx;
+    unsigned v;
+    int k, lo, hi, v2, i, j;
+    br->code = code << 1;
+    br->bits = bits - 1;
+    if (bits - 1 < 0)
+        fn_82C4E5E8(br);
+    hdr->a = bit;
+    if (dec->reader->err != 0)
+        return 1;
+    if (hdr->a) {
+        unsigned short *s = hdr->s;
+        *s++ = 0;
+        *s++ = 0;
+        *s = 0;
+        hdr->b = 1;
         return 0;
-      }
     }
-  }
-  return 1;
+    hdr->a = 0;
+    br = dec->reader;
+    idx = (unsigned)(br->code >> 55) * 2;
+    fn_82C4E470(br, lbl_821096F0[idx]);
+    v = lbl_821096F0[idx + 1];
+    if (v == 0xff)
+        br->err = 3;
+    k = (unsigned char)v;
+    if (dec->reader->err != 0 || k < 0 || k > 20)
+        return 1;
+    hi = k >> 2;
+    lo = k & 3;
+    if (hi != 0) {
+        if (hi != 3)
+            return 1;
+        hdr->b = 0;
+        br = dec->reader;
+        bits = br->bits;
+        code = br->code;
+        bit = code >> 63;
+        br->code = code << 1;
+        br->bits = bits - 1;
+        if (bits - 1 < 0)
+            fn_82C4E5E8(br);
+        hdr->c = (unsigned char)bit;
+        br = dec->reader;
+        if (br->err != 0)
+            return 1;
+        idx = (unsigned)(br->code >> 58) * 2;
+        fn_82C4E470(br, lbl_82109160[idx]);
+        v = lbl_82109160[idx + 1];
+        if (v == 0xff)
+            br->err = 3;
+        v2 = (unsigned char)v;
+    } else {
+        hdr->b = 1;
+        br = dec->reader;
+        idx = (unsigned)(br->code >> 58) * 2;
+        fn_82C4E470(br, lbl_82109160[idx]);
+        v = lbl_82109160[idx + 1];
+        if (v == 0xff)
+            br->err = 3;
+        v2 = 15 - (unsigned char)v;
+        hdr->d = (lo == 0 && v2 == 0) ? 1 : 0;
+    }
+    if (dec->reader->err != 0 || v2 < 0 || v2 > 15)
+        return 1;
+    fn_82CA4F48(hdr, 5, lo >> 1);
+    fn_82CA4F48(hdr, 6, lo & 1);
+    j = 1;
+    i = 3;
+    do {
+        fn_82CA4F48(hdr, j, (v2 >> i) & 1);
+        i--;
+        j++;
+    } while (i >= 0);
+    fn_82C56578(hdr->s);
+    hdr->e = 2;
+    return 0;
 }
-
