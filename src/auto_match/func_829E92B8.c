@@ -1,34 +1,26 @@
-extern int fn_82F691F0();
+void *memset(void *dst, int val, unsigned int size);
 
-
-unsigned __int64 fn_829E92B8(int param_1,unsigned int param_2,unsigned __int64 *param_3,unsigned __int64 param_4)
-
+int fn_829E92B8(const unsigned char *data, unsigned int size, unsigned __int64 *out, unsigned int outSize)
 {
-  unsigned __int64 uVar1;
-  __int64 *plVar2;
-  unsigned __int64 uVar3;
-  
-  if ((param_3 != (unsigned __int64 *)0x0) && ((int)param_4 != 0)) {
-                    /* WARNING: Subroutine does not return */
-    fn_82F691F0(param_3,0,param_4);
-  }
-  if ((param_1 == 0) ||
-     (((param_2 < 0x59 || (param_3 == (unsigned __int64 *)0x0)) || ((int)param_4 != 0x10)))) {
-    uVar1 = 0xffffffff80070057;
-  }
-  else {
-    uVar3 = (unsigned __int64)(param_2 - 0x10 >> 3);
-    if (uVar3 != 0) {
-      plVar2 = (__int64 *)(param_1 + 8);
-      do {
-        *param_3 = *param_3 ^ plVar2[1];
-        plVar2 = plVar2 + 1;
-        param_3[1] = *plVar2 + param_3[1];
-        uVar3 = uVar3 - 1;
-      } while (uVar3 != 0);
-    }
-    uVar1 = 0;
-  }
-  return uVar1;
-}
+    unsigned int count;
+    unsigned int i;
+    const unsigned __int64 *q;
+    unsigned __int64 *second;
+    unsigned __int64 *sum;
 
+    if (out != 0 && outSize != 0) {
+        memset(out, 0, outSize);
+    }
+    if (data == 0 || size <= 0x58 || out == 0 || outSize != 0x10) {
+        return 0x80070057;
+    }
+    count = (size - 0x10) >> 3;
+    q = (const unsigned __int64 *)(data + 0x10);
+    second = &out[1];
+    sum = second;
+    for (i = 0; i < count; i++) {
+        out[0] = out[0] ^ q[i];
+        *sum = q[i] + *sum;
+    }
+    return 0;
+}

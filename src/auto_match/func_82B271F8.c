@@ -1,59 +1,99 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AA6648();
-extern int fn_82AF04D0();
-extern int fn_82B1A538();
-extern int fn_82B207C8();
-extern int fn_82B25248();
-extern unsigned int iStack_38;
-extern unsigned int uStack_3c;
+/* Pops every object off a chunked stack, unregisters each element the object
+ * holds (and hands it to a second handler when one is given), then puts the
+ * object and finally the stack itself on the owner's free list. The stack
+ * keeps its chunks in a list whose links carry a tag bit. */
+typedef struct Stack_82B271F8 {
+    unsigned int link;
+    unsigned int tag;
+} Stack_82B271F8;
 
+typedef struct Chunk_82B271F8 {
+    unsigned int next;
+    unsigned int prev;
+    unsigned int count;
+    unsigned int capacity;
+    unsigned int items[1];
+} Chunk_82B271F8;
 
-void fn_82B271F8(int param_1,unsigned int *param_2,unsigned __int64 param_3)
+typedef struct Iterator_82B271F8 {
+    Stack_82B271F8 *stack;
+    unsigned int chunk;
+    unsigned int index;
+} Iterator_82B271F8;
 
+typedef struct FreeList_82B271F8 {
+    unsigned int pad0;
+    void *head; /* 0x4 */
+} FreeList_82B271F8;
+
+typedef struct Owner_82B271F8 {
+    char pad0[0x3cc];
+    FreeList_82B271F8 freeList; /* 0x3cc */
+} Owner_82B271F8;
+
+extern void fn_82AA6648(Stack_82B271F8 *stack, Chunk_82B271F8 *chunk, unsigned int size);
+extern unsigned int *fn_82B1A538(Iterator_82B271F8 *it);
+extern void fn_82AF04D0(unsigned int element, Owner_82B271F8 *owner);
+extern void fn_82B25248(Owner_82B271F8 *owner, unsigned int element, unsigned int extra);
+extern void fn_82B207C8(Stack_82B271F8 *object);
+
+static __forceinline unsigned int First(Stack_82B271F8 *stack)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  bool bVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  unsigned int uVar6;
-  unsigned int *puStack_40;
-  unsigned int uStack_3c;
-  int iStack_38;
-  
-  while (((param_2[1] & 1) == 0 && (param_2[1] != 0))) {
-    puVar2 = (unsigned int *)(*param_2 & 0xfffffffe);
-    puVar5 = puVar2 + -1;
-    uVar6 = puVar2[1] - 1;
-    puVar1 = (unsigned int *)puVar5[puVar2[1] + 3];
-    puVar2[1] = uVar6;
-    if (uVar6 == 0) {
-      *(unsigned int *)(*puVar2 & 0xfffffffe) = *puVar5;
-      *(unsigned int *)(*puVar5 & 0xfffffffe) = *puVar2;
-      fn_82AA6648(param_2,puVar5,((unsigned __int64)puVar2[2] + 4 & 0x3fffffff) << 2);
+    unsigned int tag = stack->tag;
+    if ((stack->tag & 1) != 0) {
+        return 0;
     }
-    iStack_38 = 0;
-    uStack_3c = -(unsigned int)((puVar1[1] & 1) == 0) & puVar1[1];
-    puStack_40 = puVar1;
-    while( true ) {
-      if ((uStack_3c == 0) || (bVar3 = false, iStack_38 == *(int *)(uStack_3c + 8))) {
-        bVar3 = true;
-      }
-      if (bVar3) break;
-      puVar4 = (unsigned int *)fn_82B1A538(&puStack_40);
-      fn_82AF04D0(*puVar4,param_1);
-      if ((param_3 & 0xffffffff) != 0) {
-        fn_82B25248(param_1,*puVar4,param_3);
-      }
-    }
-    fn_82B207C8(puVar1);
-    *puVar1 = *(unsigned int *)(param_1 + 0x3d0);
-    *(unsigned int **)(param_1 + 0x3d0) = puVar1;
-  }
-  *param_2 = *(unsigned int *)(param_1 + 0x3d0);
-  *(unsigned int **)(param_1 + 0x3d0) = param_2;
-  return;
+    return tag;
 }
 
+static __forceinline unsigned char AtEnd(Iterator_82B271F8 *it)
+{
+    if (it->chunk == 0 || it->index == ((Chunk_82B271F8 *)it->chunk)->count) {
+        return 1;
+    }
+    return 0;
+}
+
+static __forceinline void Release(FreeList_82B271F8 *freeList, void *object)
+{
+    *(void **)object = freeList->head;
+    freeList->head = object;
+}
+
+void fn_82B271F8(Owner_82B271F8 *owner, Stack_82B271F8 *stack, unsigned int extra)
+{
+    while (First(stack) != 0) {
+        Chunk_82B271F8 *chunk;
+        Chunk_82B271F8 *links;
+        Stack_82B271F8 *object;
+        unsigned int count;
+        unsigned int tag;
+        Iterator_82B271F8 it;
+
+        chunk = (Chunk_82B271F8 *)((stack->link & ~1u) - 4);
+        count = chunk->count;
+        object = (Stack_82B271F8 *)chunk->items[count - 1];
+        count = count - 1;
+        chunk->count = count;
+        if (count == 0) {
+            links = (Chunk_82B271F8 *)((unsigned int)chunk & ~1u);
+            *(unsigned int *)(links->prev & ~1u) = links->next;
+            *(unsigned int *)(links->next & ~1u) = links->prev;
+            fn_82AA6648(stack, chunk, (chunk->capacity + 4) * 4);
+        }
+        tag = object->tag;
+        it.stack = object;
+        it.index = 0;
+        it.chunk = (tag & 1) ? 0 : tag;
+        while (!AtEnd(&it)) {
+            unsigned int *element = fn_82B1A538(&it);
+            fn_82AF04D0(*element, owner);
+            if (extra != 0) {
+                fn_82B25248(owner, *element, extra);
+            }
+        }
+        fn_82B207C8(object);
+        Release(&owner->freeList, object);
+    }
+    Release(&owner->freeList, stack);
+}

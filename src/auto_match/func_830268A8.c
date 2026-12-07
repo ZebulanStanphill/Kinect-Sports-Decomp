@@ -1,40 +1,70 @@
-extern int fn_82FA5190();
-extern int fn_8303A1F0();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_831BC770;
+typedef struct Stream_830268A8 Stream_830268A8;
 
+typedef struct StreamVtbl_830268A8 {
+    void *slot0;
+    void *slot4;
+    void (*Stop)(Stream_830268A8 *self); /* 0x08 */
+    void *slotC;
+    void (*Reset)(Stream_830268A8 *self, int mode); /* 0x10 */
+} StreamVtbl_830268A8;
 
-void fn_830268A8(int param_1,unsigned __int64 param_2)
+struct Stream_830268A8 {
+    StreamVtbl_830268A8 *vtbl;
+};
 
+typedef struct Player_830268A8 {
+    int pad0;
+    Stream_830268A8 *stream; /* 0x04 */
+    char pad8[8];
+    char decoder[0x50];   /* 0x10 */
+    unsigned int playing; /* 0x60 */
+    char pad64[4];
+    int format; /* 0x68 */
+    unsigned short f6c;
+    unsigned short f6e;
+    unsigned short f70;
+    char pad72[2];
+    unsigned int buffer; /* 0x74 */
+    int f78;
+    float volume; /* 0x7c */
+    int f80;
+    int f84;
+    char pad88[0x30];
+    unsigned char paused; /* 0xb8 */
+} Player_830268A8;
+
+extern int *lbl_831BC770;
+extern void fn_82FA5190(int *heap, unsigned int buffer);
+extern void fn_8303A1F0(void *decoder);
+
+void fn_830268A8(Player_830268A8 *self, int mode)
 {
-  unsigned int uVar1;
-  
-  if ((int)param_2 != 2) {
-    if (*(int *)(param_1 + 0x60) != 0) {
-      (**(int (***)())(**(int **)(param_1 + 4) + 8))();
-    }
-    if (*(int *)(param_1 + 0x74) != 0) {
-      fn_82FA5190(lbl_831BC770);
-    }
-    *(unsigned int *)(param_1 + 0x60) = 0;
-    *(unsigned short *)(param_1 + 0x6e) = 0;
-    *(unsigned short *)(param_1 + 0x6c) = 0;
-    *(unsigned short *)(param_1 + 0x70) = 0;
-    *(unsigned int *)(param_1 + 0x68) = 0x2b;
-    uVar1 = lbl_82002AE0;
-    *(unsigned int *)(param_1 + 0x74) = 0;
-    *(unsigned int *)(param_1 + 0x7c) = uVar1;
-    *(unsigned int *)(param_1 + 0x78) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0x80) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0x84) = 1;
-    fn_8303A1F0(param_1 + 0x10);
-  }
-  if ((int)param_2 == 0) {
-    *(unsigned char *)(param_1 + 0xb8) = 0;
-  }
-  if (*(char *)(param_1 + 0xb8) == '\0') {
-    (**(int (***)())(**(int **)(param_1 + 4) + 0x10))(*(int **)(param_1 + 4),param_2);
-  }
-  return;
-}
+    float volume;
 
+    if (mode != 2) {
+        if (self->playing != 0) {
+            self->stream->vtbl->Stop(self->stream);
+        }
+        if (self->buffer != 0) {
+            fn_82FA5190(lbl_831BC770, self->buffer);
+        }
+        self->playing = 0;
+        self->f6e = 0;
+        volume = 1.0f;
+        self->f6c = 0;
+        self->volume = volume;
+        self->format = 0x2b;
+        self->f70 = 0;
+        self->buffer = 0;
+        self->f78 = -1;
+        self->f80 = -1;
+        self->f84 = 1;
+        fn_8303A1F0(self->decoder);
+    }
+    if (mode == 0) {
+        self->paused = 0;
+    }
+    if (self->paused == 0) {
+        self->stream->vtbl->Reset(self->stream, mode);
+    }
+}

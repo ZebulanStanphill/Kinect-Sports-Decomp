@@ -1,36 +1,76 @@
-extern int fn_82381BC0();
-extern int fn_8288B760();
-extern int fn_828AAF70();
+typedef struct Node_8236D9D0 {
+    struct Node_8236D9D0 *next; /* 0x0 */
+    int pad4[3];
+    int key; /* 0x10 */
+} Node_8236D9D0;
 
+typedef struct Registry_8236D9D0 {
+    char pad0[0x200];
+    Node_8236D9D0 *head; /* 0x200 */
+} Registry_8236D9D0;
 
-void fn_8236D9D0(int *param_1)
+typedef struct Checker_8236D9D0 Checker_8236D9D0;
 
+typedef struct CheckerVtbl_8236D9D0 {
+    void *slots[14];
+    unsigned char (*isReady)(Checker_8236D9D0 *self, int key); /* 0x38 */
+} CheckerVtbl_8236D9D0;
+
+struct Checker_8236D9D0 {
+    CheckerVtbl_8236D9D0 *vtbl;
+};
+
+typedef struct Target_8236D9D0 {
+    char pad0[0x48];
+    Checker_8236D9D0 checker; /* 0x48 */
+    char pad4C[0x9c - 0x4c];
+    char state[4]; /* 0x9c */
+} Target_8236D9D0;
+
+typedef struct Watcher_8236D9D0 Watcher_8236D9D0;
+
+typedef struct WatcherVtbl_8236D9D0 {
+    void *slots[2];
+    Target_8236D9D0 *(*getTarget)(Watcher_8236D9D0 *self); /* 0x8 */
+} WatcherVtbl_8236D9D0;
+
+struct Watcher_8236D9D0 {
+    WatcherVtbl_8236D9D0 *vtbl;
+    int pad4[3];
+    Registry_8236D9D0 *registry; /* 0x10 */
+    char pad14[0x80 - 0x14];
+    void *enabled; /* 0x80 */
+};
+
+extern unsigned char fn_8288B760(void);
+extern void fn_82381BC0(Node_8236D9D0 **it);
+extern void fn_828AAF70(char *state, int value);
+
+/* Once every registered key is ready on the target, switches the target's state on. */
+void fn_8236D9D0(Watcher_8236D9D0 *self)
 {
-  char cVar3;
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar4;
-  int aiStack_30;
-  
-  if (param_1[0x20] != 0) {
-    cVar3 = fn_8288B760();
-    if (cVar3 != '\0') {
-      iVar2 = (**(int (***)())(*param_1 + 8))(param_1);
-      uVar4 = 1;
-      aiStack_30 = **(int **)(param_1[4] + 0x200);
-      if ((int *)aiStack_30 != *(int **)(param_1[4] + 0x200)) {
-        do {
-          uVar1 = (**(int (***)())(*(int *)(iVar2 + 0x48) + 0x38))
-                            ((int *)(iVar2 + 0x48),*(unsigned int *)(aiStack_30 + 0x10));
-          uVar4 = uVar1 & 0xff & uVar4;
-          fn_82381BC0(&aiStack_30);
-        } while (aiStack_30 != *(int *)(param_1[4] + 0x200));
-      }
-      if (uVar4 != 0) {
-        fn_828AAF70(iVar2 + 0x9c,1);
-      }
-    }
-  }
-  return;
-}
+    Target_8236D9D0 *target;
+    Node_8236D9D0 *head;
+    Node_8236D9D0 *it;
+    unsigned char ready;
 
+    if (self->enabled == 0) {
+        return;
+    }
+    if (!fn_8288B760()) {
+        return;
+    }
+    target = self->vtbl->getTarget(self);
+    ready = 1;
+    head = self->registry->head;
+    it = head->next;
+    if (it != head) {
+        do {
+            ready = ready & target->checker.vtbl->isReady(&target->checker, it->key);
+            fn_82381BC0(&it);
+        } while (it != self->registry->head);
+    }
+    if (ready) {
+        fn_828AAF70(target->state, 1);
+    }
+}

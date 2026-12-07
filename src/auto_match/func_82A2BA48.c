@@ -1,31 +1,42 @@
-extern unsigned int *auStack_28;
-extern int fn_82A2B900();
-extern int fn_82A2B9A0();
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
+typedef struct Slot_82A2BA48 {
+    int value;
+    unsigned char count; /* 0x4 */
+    char pad5[3];
+} Slot_82A2BA48;
 
+typedef struct Entry_82A2BA48 {
+    char pad0[7];
+    unsigned char flags; /* 0x7 */
+} Entry_82A2BA48;
 
-void fn_82A2BA48(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+typedef struct Tree_82A2BA48 {
+    char pad0[0x30];
+    Slot_82A2BA48 *slots; /* 0x30 */
+    char pad34[0x96];
+    unsigned char depth; /* 0xca */
+} Tree_82A2BA48;
 
+extern unsigned int fn_82A2B9A0(Tree_82A2BA48 *tree, int key, unsigned int level, unsigned int *index,
+                                Entry_82A2BA48 **entry);
+extern void fn_82A2B900(Tree_82A2BA48 *tree, unsigned int index, int flag);
+
+void fn_82A2BA48(Tree_82A2BA48 *tree, int key, unsigned int level)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uStack_30;
-  unsigned int uStack_2c;
-  unsigned char auStack_28 [40];
-  
-  iVar2 = fn_82A2B9A0();
-  uVar1 = uStack_30;
-  if (iVar2 != 0) {
-    if (((*(unsigned char *)(uStack_30 + 7) & 0x10) != 0) &&
-       ((param_3 & 0xffffffff) != (unsigned __int64)*(unsigned char *)(param_1 + 0xca) + 1)) {
-      fn_82A2B9A0(param_1,param_2,param_3 + 1,&uStack_30,auStack_28);
-      iVar2 = ((int)(uStack_30 << 0xc | uStack_30 >> 0x14) >> 0xc) * 8 + *(int *)(param_1 + 0x30);
-      *(char *)(iVar2 + 4) = *(char *)(iVar2 + 4) + -1;
-    }
-    *(unsigned char *)(uVar1 + 7) = 0;
-    fn_82A2B900(param_1,uStack_2c,0);
-  }
-  return;
-}
+    unsigned int index;
+    Entry_82A2BA48 *entry;
 
+    if (fn_82A2B9A0(tree, key, level, &index, &entry) != 0) {
+        Entry_82A2BA48 *e = entry;
+        if ((e->flags & 0x10) != 0 && level != tree->depth + 1) {
+            unsigned int childIndex;
+            Entry_82A2BA48 *child;
+            Slot_82A2BA48 *slot;
+
+            fn_82A2B9A0(tree, key, level + 1, &childIndex, &child);
+            slot = tree->slots + (int)(childIndex << 12) / 4096;
+            slot->count--;
+        }
+        e->flags = 0;
+        fn_82A2B900(tree, index, 0);
+    }
+}

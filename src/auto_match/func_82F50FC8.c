@@ -1,112 +1,52 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern unsigned int fStack_4c;
-extern unsigned int fStack_5c;
-extern int XMemCpy();
-extern int fn_82F53548();
-extern int fn_82F59D58();
-extern int fn_82F59E40();
-extern int fn_82F59F48();
-extern int fn_8306ED28();
-extern int fn_8306ED30();
-extern unsigned int lbl_821AAD20;
-extern V16 vectorSubtractFloatingPoint();
-extern void *memcpy(void *, const void *, unsigned int);
+/* Copies a tracked skeleton and re-expresses its joints relative to the hip centre on the
+   floor plane, rotated so the shoulders and hips face the reference direction. */
 
+#include "xdk/vectorintrinsics.h"
 
-void fn_82F50FC8(unsigned __int64 param_1,int *param_2,__int64 param_3)
+typedef struct Skeleton_82F50FC8 {
+    int trackingState; /* 0x000: 2 = tracked */
+    char pad4[0x1c];
+    __vector4 joints[20]; /* 0x020 */
+    char pad160[0x60];
+} Skeleton_82F50FC8;
 
+extern const __vector4 lbl_82165B00;
+
+extern void fn_824B4298(void *dst, const void *src, unsigned int size);
+extern __vector4 fn_8306ED30(__vector4 a, __vector4 b);
+extern __vector4 fn_8306ED28(__vector4 a, __vector4 b);
+extern __vector4 fn_82F53548(__vector4 v);
+extern __vector4 fn_82F59F48(__vector4 a, __vector4 b);
+extern __vector4 fn_82F59E40(__vector4 q);
+extern __vector4 fn_82F59D58(__vector4 v, __vector4 q);
+
+void fn_82F50FC8(void *self, const Skeleton_82F50FC8 *src, Skeleton_82F50FC8 *dst)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned __int64 in_r0;
-  __int64 lVar4;
-  __int64 lVar5;
-  double dVar6;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs45 [16];
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned char auStack_60 [4];
-  float fStack_5c;
-  unsigned char auStack_50 [4];
-  float fStack_4c;
-  
-  XMemCpy(param_3,param_2,0x1c0);
-  if (*param_2 == 2) {
-    puVar1 = (unsigned int *)((unsigned int)(param_2 + 8) & 0xfffffff0);
-    uVar7 = puVar1[1];
-    uVar8 = puVar1[2];
-    uVar9 = puVar1[3];
-    puVar2 = (unsigned int *)((unsigned int)(auStack_50 + (int)in_r0) & 0xfffffff0);
-    *puVar2 = *puVar1;
-    puVar2[1] = uVar7;
-    puVar2[2] = uVar8;
-    puVar2[3] = uVar9;
-    dVar6 = (double)lbl_821AAD20;
-    puVar1 = (unsigned int *)((unsigned int)(param_2 + 0x28) & 0xfffffff0);
-    uVar7 = *puVar1;
-    uVar8 = puVar1[1];
-    uVar9 = puVar1[2];
-    uVar10 = puVar1[3];
-    fStack_4c = lbl_821AAD20;
-    fn_8306ED30();
-    puVar1 = (unsigned int *)((unsigned int)(auStack_60 + (int)in_r0) & 0xfffffff0);
-    *puVar1 = uVar7;
-    puVar1[1] = uVar8;
-    puVar1[2] = uVar9;
-    puVar1[3] = uVar10;
-    fStack_5c = (float)dVar6;
-    fn_82F53548();
-    puVar1 = (unsigned int *)((unsigned int)(param_2 + 0x48) & 0xfffffff0);
-    uVar7 = *puVar1;
-    uVar8 = puVar1[1];
-    uVar9 = puVar1[2];
-    uVar10 = puVar1[3];
-    fn_8306ED30();
-    puVar1 = (unsigned int *)((unsigned int)(auStack_60 + (int)in_r0) & 0xfffffff0);
-    *puVar1 = uVar7;
-    puVar1[1] = uVar8;
-    puVar1[2] = uVar9;
-    puVar1[3] = uVar10;
-    fStack_5c = (float)dVar6;
-    fn_82F53548();
-    fn_8306ED28();
-    fn_82F53548();
-    fn_82F59F48();
-    lVar4 = param_3 + 0x20;
-    lVar5 = 0x14;
-    do {
-      iVar3 = (int)lVar4;
-      puVar1 = (unsigned int *)((int)param_2 + (iVar3 - (int)param_3) & 0xfffffff0);
-      uVar7 = puVar1[1];
-      uVar8 = puVar1[2];
-      uVar9 = puVar1[3];{ V16 _vt0 = vectorSubtractFloatingPoint(in_vs32,in_vs45); memcpy(in_vs32, &_vt0, 16); }
-      puVar2 = (unsigned int *)((int)in_r0 + iVar3 & 0xfffffff0);
-      *puVar2 = *puVar1;
-      puVar2[1] = uVar7;
-      puVar2[2] = uVar8;
-      puVar2[3] = uVar9;
-      fn_82F59E40();
-      puVar1 = (unsigned int *)((int)in_r0 + iVar3 & 0xfffffff0);
-      uVar7 = *puVar1;
-      uVar8 = puVar1[1];
-      uVar9 = puVar1[2];
-      uVar10 = puVar1[3];
-      fn_82F59D58();
-      puVar1 = (unsigned int *)((int)in_r0 + iVar3 & 0xfffffff0);
-      *puVar1 = uVar7;
-      puVar1[1] = uVar8;
-      puVar1[2] = uVar9;
-      puVar1[3] = uVar10;
-      lVar5 = lVar5 + -1;
-      lVar4 = lVar4 + 0x10;
-    } while (lVar5 != 0);
-  }
-  return;
-}
+    __vector4 center;
+    __vector4 shoulders;
+    __vector4 hips;
+    __vector4 facing;
+    __vector4 rotation;
+    int i;
 
+    fn_824B4298(dst, src, sizeof(Skeleton_82F50FC8));
+    if (src->trackingState == 2) {
+        center = src->joints[0];
+        center.y = 0.0f;
+        shoulders = fn_8306ED30(src->joints[8], src->joints[4]);
+        shoulders.y = 0.0f;
+        shoulders = fn_82F53548(shoulders);
+        hips = fn_8306ED30(src->joints[16], src->joints[12]);
+        hips.y = 0.0f;
+        hips = fn_82F53548(hips);
+        facing = fn_82F53548(fn_8306ED28(hips, shoulders));
+        rotation = fn_82F59F48(facing, lbl_82165B00);
+        for (i = 0; i < 20; i++) {
+            __vector4 inverse;
+
+            dst->joints[i] = __vsubfp(src->joints[i], center);
+            inverse = fn_82F59E40(rotation);
+            dst->joints[i] = fn_82F59D58(dst->joints[i], inverse);
+        }
+    }
+}
