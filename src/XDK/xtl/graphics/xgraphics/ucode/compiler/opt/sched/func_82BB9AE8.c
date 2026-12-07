@@ -1,146 +1,193 @@
-extern int fn_82B7BD28();
-extern int fn_82B7BEB0();
-extern int fn_82BA02A8();
-extern int fn_82BA03B8();
-extern int fn_82BA0FD8();
-extern int fn_82BB1BE8();
-extern int fn_82BB5630();
-extern int fn_82BB5EF0();
-extern int fn_82BB6528();
-extern int fn_82BB6580();
-extern int fn_82BB68B0();
-extern int fn_82BB9760();
-extern int fn_82BBFDF0();
-extern int fn_82BBFE28();
-extern int fn_82BC6DC0();
-extern int fn_82BCFB88();
+typedef struct Target_82BB9AE8 {
+    int unk0;
+    int registerCount;
+} Target_82BB9AE8;
 
+typedef struct Context_82BB9AE8 {
+    char pad0[0x550];
+    Target_82BB9AE8 *target; /* 0x550 */
+    char pad554[0x5b0 - 0x554];
+    unsigned int heap; /* 0x5b0 */
+} Context_82BB9AE8;
 
-void fn_82BB9AE8(int *param_1,int param_2)
+typedef struct Block_82BB9AE8 {
+    char pad0[0x8];
+    struct Block_82BB9AE8 *next; /* 0x8 */
+    char padC[0x14 - 0xc];
+    int instructions; /* 0x14 */
+} Block_82BB9AE8;
 
+typedef struct Program_82BB9AE8 {
+    char pad0[0xc];
+    Context_82BB9AE8 *context; /* 0xc */
+    char pad10[0x88 - 0x10];
+    Block_82BB9AE8 *blocks; /* 0x88 */
+} Program_82BB9AE8;
+
+typedef struct Range_82BB9AE8 {
+    int start;
+    int end;
+    int count;
+    int last;
+} Range_82BB9AE8;
+
+typedef struct Queue_82BB9AE8 {
+    int head;
+    int tail;
+    int list;
+} Queue_82BB9AE8;
+
+typedef struct Scheduler_82BB9AE8 {
+    Context_82BB9AE8 *context; /* 0x0 */
+    Program_82BB9AE8 *program; /* 0x4 */
+    void *nodes;               /* 0x8 */
+    Range_82BB9AE8 *range;     /* 0xc */
+    int unk10;                 /* 0x10 */
+    void *readySet;            /* 0x14 */
+    void *waitSet;             /* 0x18 */
+    int blockCycles;           /* 0x1c */
+    Queue_82BB9AE8 *queue;     /* 0x20 */
+    char pad24[0x74 - 0x24];
+    int *registers;       /* 0x74 */
+    int unk78;            /* 0x78 */
+    int totalCycles;      /* 0x7c */
+    int maxLocalRegister; /* 0x80 */
+    int partialWrites;    /* 0x84 */
+    int partialFixes;     /* 0x88 */
+    int unk8C;            /* 0x8c */
+    int unk90;            /* 0x90 */
+} Scheduler_82BB9AE8;
+
+extern unsigned int *fn_82B7BD28(unsigned int heap, unsigned int size);
+extern void fn_82B7BEB0(unsigned int heap, void *block);
+extern void fn_82BA02A8(Context_82BB9AE8 *context, const char *format, ...);
+extern void *fn_82BA03B8(void *set, unsigned int heap);
+extern int *fn_82BA0FD8(int count, unsigned int heap);
+extern void fn_82BB1BE8(Program_82BB9AE8 *program, int reg);
+extern void *fn_82BB5EF0(void *nodes, unsigned int heap);
+extern void fn_82BB6528(Queue_82BB9AE8 *queue, int flags);
+extern void fn_82BB5630(Scheduler_82BB9AE8 *self);
+extern void fn_82BB6580(Scheduler_82BB9AE8 *self);
+extern void fn_82BB68B0(Scheduler_82BB9AE8 *self);
+extern void fn_82BB9760(Scheduler_82BB9AE8 *self, Block_82BB9AE8 *block);
+extern void fn_82BBFDF0(int *list);
+extern int fn_82BBFE28(int *instructions);
+extern void fn_82BC6DC0(void *set, int flags);
+extern void fn_82BCFB88(Program_82BB9AE8 *program);
+
+static __forceinline unsigned int *HeapAlloc_82BB9AE8(Scheduler_82BB9AE8 *self, unsigned int size)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  __int64 lVar6;
-  
-  param_1[1] = param_2;
-  iVar3 = *(int *)(param_2 + 0xc);
-  *param_1 = iVar3;
-  uVar1 = *(unsigned int *)(iVar3 + 0x5b0);
-  puVar2 = (unsigned int *)fn_82B7BD28(uVar1,0x20);
-  lVar6 = 0;
-  *puVar2 = uVar1;
-  if (puVar2 + 1 == (unsigned int *)0x0) {
-    iVar3 = 0;
-  }
-  else {
-    iVar3 = fn_82BB5EF0(puVar2 + 1,*(unsigned int *)(*param_1 + 0x5b0));
-  }
-  param_1[2] = iVar3;
-  uVar1 = *(unsigned int *)(*param_1 + 0x5b0);
-  puVar2 = (unsigned int *)fn_82B7BD28(uVar1,0x14);
-  puVar5 = puVar2 + 1;
-  *puVar2 = uVar1;
-  if (puVar5 == (unsigned int *)0x0) {
-    puVar5 = (unsigned int *)0x0;
-  }
-  else {
-    *puVar5 = 0;
-    puVar2[2] = 0;
-    puVar2[3] = 0;
-    puVar2[4] = 0xffffffff;
-  }
-  param_1[3] = (int)puVar5;
-  uVar1 = *(unsigned int *)(*param_1 + 0x5b0);
-  puVar2 = (unsigned int *)fn_82B7BD28(uVar1,0x14);
-  puVar5 = puVar2 + 1;
-  *puVar2 = uVar1;
-  if (puVar5 == (unsigned int *)0x0) {
-    puVar5 = (unsigned int *)0x0;
-  }
-  else {
-    fn_82BA03B8(puVar5,*(unsigned int *)(*param_1 + 0x5b0));
-  }
-  param_1[5] = (int)puVar5;
-  uVar1 = *(unsigned int *)(*param_1 + 0x5b0);
-  puVar2 = (unsigned int *)fn_82B7BD28(uVar1,0x14);
-  puVar5 = puVar2 + 1;
-  *puVar2 = uVar1;
-  if (puVar5 == (unsigned int *)0x0) {
-    puVar5 = (unsigned int *)0x0;
-  }
-  else {
-    fn_82BA03B8(puVar5,*(unsigned int *)(*param_1 + 0x5b0));
-  }
-  param_1[6] = (int)puVar5;
-  uVar1 = *(unsigned int *)(*param_1 + 0x5b0);
-  puVar2 = (unsigned int *)fn_82B7BD28(uVar1,0x24);
-  puVar5 = puVar2 + 1;
-  *puVar2 = uVar1;
-  if (puVar5 == (unsigned int *)0x0) {
-    puVar5 = (unsigned int *)0x0;
-  }
-  else {
-    fn_82BBFDF0(puVar2 + 3);
-    *puVar5 = 0;
-    puVar2[2] = 0;
-  }
-  param_1[8] = (int)puVar5;
-  iVar3 = fn_82BA0FD8(*(unsigned int *)(*(int *)(*param_1 + 0x550) + 4),
-                            *(unsigned int *)(*param_1 + 0x5b0));
-  param_1[0x1d] = iVar3;
-  param_1[0x1f] = 0;
-  param_1[0x20] = -1;
-  param_1[0x21] = 0;
-  param_1[0x22] = 0;
-  param_1[0x23] = 0;
-  param_1[0x24] = 0;
-  fn_82BB5630(param_1);
-  fn_82BB6580(param_1);
-  fn_82BB68B0(param_1);
-  for (iVar3 = *(int *)(param_1[1] + 0x88); *(int *)(iVar3 + 8) != 0; iVar3 = *(int *)(iVar3 + 8)) {
-    iVar4 = fn_82BBFE28(iVar3 + 0x14);
-    if (2 < iVar4) {
-      fn_82BB9760(param_1,iVar3);
-      param_1[0x1f] = param_1[7] + param_1[0x1f];
-    }
-  }
-  if (-1 < param_1[0x20]) {
-    do {
-      fn_82BB1BE8(param_1[1],lVar6);
-      lVar6 = lVar6 + 1;
-    } while ((int)lVar6 <= param_1[0x20]);
-  }
-  fn_82BA02A8(*param_1,0xffffffff820e07e0,param_1[0x1f]);
-  if (-1 < param_1[0x20]) {
-    fn_82BA02A8(*param_1,0xffffffff820e07bc);
-  }
-  fn_82BA02A8(*param_1,0xffffffff820e0790,param_1[0x21],param_1[0x22]);
-  fn_82BCFB88(param_2);
-  iVar3 = param_1[0x1d];
-  if (iVar3 != 0) {
-    fn_82B7BEB0(*(unsigned int *)(iVar3 + -4),iVar3 + -4);
-  }
-  if (param_1[8] != 0) {
-    fn_82BB6528(param_1[8],1);
-  }
-  if (param_1[6] != 0) {
-    fn_82BC6DC0(param_1[6],1);
-  }
-  if (param_1[5] != 0) {
-    fn_82BC6DC0(param_1[5],1);
-  }
-  iVar3 = param_1[3];
-  if (iVar3 != 0) {
-    fn_82B7BEB0(*(unsigned int *)(iVar3 + -4),iVar3 + -4);
-  }
-  iVar3 = param_1[2];
-  if (iVar3 != 0) {
-    fn_82B7BEB0(*(unsigned int *)(iVar3 + -4),iVar3 + -4);
-  }
-  return;
+    unsigned int heap = self->context->heap;
+    unsigned int *block = fn_82B7BD28(heap, size);
+    *block = heap;
+    return block + 1;
 }
 
+static __forceinline void HeapFree_82BB9AE8(void *object)
+{
+    unsigned int *block = (unsigned int *)object - 1;
+    fn_82B7BEB0(*block, block);
+}
+
+static __forceinline void *NewSet_82BB9AE8(Scheduler_82BB9AE8 *self)
+{
+    void *set = HeapAlloc_82BB9AE8(self, 0x14);
+    if (set != 0) {
+        fn_82BA03B8(set, self->context->heap);
+    } else {
+        set = 0;
+    }
+    return set;
+}
+
+static __forceinline Queue_82BB9AE8 *NewQueue_82BB9AE8(Scheduler_82BB9AE8 *self)
+{
+    Queue_82BB9AE8 *queue = (Queue_82BB9AE8 *)HeapAlloc_82BB9AE8(self, 0x24);
+    Queue_82BB9AE8 *result;
+    if (queue != 0) {
+        fn_82BBFDF0(&queue->list);
+        queue->head = 0;
+        queue->tail = 0;
+        result = queue;
+    } else {
+        result = 0;
+    }
+    return result;
+}
+
+void fn_82BB9AE8(Scheduler_82BB9AE8 *self, Program_82BB9AE8 *program)
+{
+    void *nodes;
+    Range_82BB9AE8 *range;
+    Block_82BB9AE8 *block;
+    int reg;
+    void **waitSlot;
+
+    self->program = program;
+    self->context = program->context;
+    nodes = HeapAlloc_82BB9AE8(self, 0x20);
+    if (nodes != 0) {
+        nodes = fn_82BB5EF0(nodes, self->context->heap);
+    } else {
+        nodes = 0;
+    }
+    self->nodes = nodes;
+    range = (Range_82BB9AE8 *)HeapAlloc_82BB9AE8(self, 0x14);
+    if (range != 0) {
+        range->start = 0;
+        range->end = 0;
+        range->count = 0;
+        range->last = -1;
+    } else {
+        range = 0;
+    }
+    self->range = range;
+    self->readySet = NewSet_82BB9AE8(self);
+    waitSlot = &self->waitSet;
+    *waitSlot = NewSet_82BB9AE8(self);
+    self->queue = NewQueue_82BB9AE8(self);
+    self->registers = fn_82BA0FD8(self->context->target->registerCount, self->context->heap);
+    self->totalCycles = 0;
+    self->maxLocalRegister = -1;
+    self->partialWrites = 0;
+    self->partialFixes = 0;
+    self->unk8C = 0;
+    self->unk90 = 0;
+    fn_82BB5630(self);
+    fn_82BB6580(self);
+    fn_82BB68B0(self);
+    for (block = self->program->blocks; (int)block->next != 0; block = block->next) {
+        if (fn_82BBFE28(&block->instructions) > 2) {
+            fn_82BB9760(self, block);
+            self->totalCycles += self->blockCycles;
+        }
+    }
+    for (reg = 0; reg <= self->maxLocalRegister; reg++) {
+        fn_82BB1BE8(self->program, reg);
+    }
+    fn_82BA02A8(self->context, "Scheduler : Total cycles %d\n", self->totalCycles);
+    if (self->maxLocalRegister >= 0) {
+        fn_82BA02A8(self->context, "Scheduler : Max local register %d\n", self->maxLocalRegister);
+    }
+    fn_82BA02A8(self->context, "Scheduler : Total partial writes %d fix %d\n", self->partialWrites,
+                self->partialFixes);
+    fn_82BCFB88(program);
+    if (self->registers != 0) {
+        HeapFree_82BB9AE8(self->registers);
+    }
+    if (self->queue != 0) {
+        fn_82BB6528(self->queue, 1);
+    }
+    if (*waitSlot != 0) {
+        fn_82BC6DC0(*waitSlot, 1);
+    }
+    if (self->readySet != 0) {
+        fn_82BC6DC0(self->readySet, 1);
+    }
+    if (self->range != 0) {
+        HeapFree_82BB9AE8(self->range);
+    }
+    if (self->nodes != 0) {
+        HeapFree_82BB9AE8(self->nodes);
+    }
+}

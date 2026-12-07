@@ -1,196 +1,161 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8265C940();
-extern int fn_828FAF58();
-extern int fn_828FBB60();
-extern int fn_82F65AC0();
+#include <string.h>
 
+typedef struct Values_828F6890 {
+    double v[4];
+} Values_828F6890;
 
-unsigned __int64 fn_828F6890(int param_1)
+typedef struct Define_828F6890 {
+    char *type;                   /* 0x00 */
+    char *name;                   /* 0x04 */
+    Values_828F6890 values;       /* 0x08 */
+    struct Define_828F6890 *next; /* 0x28 */
+    char pad2c[4];
+} Define_828F6890;
 
+typedef struct Obj_828F6890 {
+    char pad0[0x40];
+    Define_828F6890 *defines; /* 0x40 */
+    char pad44[0x4c - 0x44];
+    int done; /* 0x4c */
+    char pad50[0x278 - 0x50];
+    int handle; /* 0x278 */
+    char pad27c[0x4];
+    int state; /* 0x280 */
+    char pad284[0x4];
+
+    union {
+        char text[4];
+        char *name;
+        int i;
+        unsigned int u;
+        double d;
+    } token; /* 0x288 */
+
+    char pad290[0x2a0 - 0x290];
+    int arg; /* 0x2a0 */
+} Obj_828F6890;
+
+extern char lbl_82027240[]; /* "(" */
+extern char lbl_82196FAC[]; /* "," */
+extern char lbl_821AA634[]; /* "-" */
+extern char lbl_821C24F0[]; /* ")" */
+
+extern int fn_828FBB60(int handle, int arg, int *state);
+extern int fn_828FAF58(int handle, int x);
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern int stricmp(const char *a, const char *b);
+
+int fn_828F6890(Obj_828F6890 *o)
 {
-  char cVar1;
-  char cVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  bool bVar5;
-  unsigned __int64 uVar6;
-  unsigned int *puVar7;
-  int iVar8;
-  char *pcVar9;
-  double *pdVar11;
-  unsigned __int64 uVar10;
-  unsigned int uVar12;
-  double *pdVar13;
-  double *pdVar14;
-  unsigned int *puVar15;
-  int *piVar16;
-  double dVar17;
-  double adStack_80 [16];
-  
-  piVar16 = (int *)(param_1 + 0x280);
-  uVar6 = fn_828FBB60(*(unsigned int *)(param_1 + 0x278),*(unsigned int *)(param_1 + 0x2a0),
-                            piVar16);
-  if ((int)uVar6 < 0) goto LAB_828f6c60;
-  iVar8 = *piVar16;
-  if (iVar8 == 1) {
-    pdVar13 = (double *)(param_1 + 0x288);
-    pcVar9 = "(";
-    pdVar14 = pdVar13;
-    do {
-      cVar1 = *(char *)pdVar14;
-      cVar2 = *pcVar9;
-      if (cVar1 == '\0') break;
-      pdVar14 = (double *)((int)pdVar14 + 1);
-      pcVar9 = pcVar9 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 != cVar2) goto LAB_828f6c40;
-    uVar6 = fn_828FBB60(*(unsigned int *)(param_1 + 0x278),*(unsigned int *)(param_1 + 0x2a0),
-                              piVar16);
-    if ((int)uVar6 < 0) goto LAB_828f6c60;
-    iVar8 = *piVar16;
-    if (iVar8 != 9) goto LAB_828f6c40;
-    uVar3 = *(unsigned int *)pdVar13;
-    uVar6 = fn_828FBB60(*(unsigned int *)(param_1 + 0x278),*(unsigned int *)(param_1 + 0x2a0),
-                              piVar16);
-    if ((int)uVar6 < 0) goto LAB_828f6c60;
-    iVar8 = *piVar16;
-    if (iVar8 != 1) goto LAB_828f6c40;
-    pdVar14 = pdVar13;
-    pcVar9 = ",";
-    do {
-      cVar1 = *(char *)pdVar14;
-      cVar2 = *pcVar9;
-      if (cVar1 == '\0') break;
-      pdVar14 = (double *)((int)pdVar14 + 1);
-      pcVar9 = pcVar9 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 != cVar2) goto LAB_828f6c40;
-    uVar6 = fn_828FBB60(*(unsigned int *)(param_1 + 0x278),*(unsigned int *)(param_1 + 0x2a0),
-                              piVar16);
-    if ((int)uVar6 < 0) goto LAB_828f6c60;
-    iVar8 = *piVar16;
-    if (iVar8 != 9) goto LAB_828f6c40;
-    uVar4 = *(unsigned int *)pdVar13;
-    uVar12 = 0;
-    pdVar14 = adStack_80;
-    do {
-      bVar5 = false;
-      uVar6 = fn_828FBB60(*(unsigned int *)(param_1 + 0x278),*(unsigned int *)(param_1 + 0x2a0),
-                                piVar16);
-      if ((int)uVar6 < 0) goto LAB_828f6c60;
-      iVar8 = *piVar16;
-      pdVar11 = pdVar13;
-      pcVar9 = ",";
-      if (iVar8 != 1) goto LAB_828f6c40;
-      do {
-        cVar1 = *(char *)pdVar11;
-        cVar2 = *pcVar9;
-        if (cVar1 == '\0') break;
-        pdVar11 = (double *)((int)pdVar11 + 1);
-        pcVar9 = pcVar9 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 != cVar2) goto LAB_828f6c40;
-      uVar6 = fn_828FBB60(*(unsigned int *)(param_1 + 0x278),*(unsigned int *)(param_1 + 0x2a0),
-                                piVar16);
-      if ((int)uVar6 < 0) goto LAB_828f6c60;
-      pdVar11 = pdVar13;
-      pcVar9 = "-";
-      if (*piVar16 == 1) {
-        do {
-          cVar1 = *(char *)pdVar11;
-          cVar2 = *pcVar9;
-          if (cVar1 == '\0') break;
-          pdVar11 = (double *)((int)pdVar11 + 1);
-          pcVar9 = pcVar9 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          bVar5 = true;
-          uVar6 = fn_828FBB60(*(unsigned int *)(param_1 + 0x278),
-                                    *(unsigned int *)(param_1 + 0x2a0),piVar16);
-          if ((int)uVar6 < 0) goto LAB_828f6c60;
-        }
-      }
-      iVar8 = *piVar16;
-      if (iVar8 == 2) {
-LAB_828f6ad4:
-        uVar10 = (unsigned __int64)*(unsigned int *)pdVar13;
-LAB_828f6ae0:
-        dVar17 = (double)(__int64)uVar10;
-      }
-      else {
-        if (iVar8 == 3) {
-          uVar10 = (unsigned __int64)(int)*(unsigned int *)pdVar13;
-          goto LAB_828f6ae0;
-        }
-        if (iVar8 == 4) goto LAB_828f6ad4;
-        if ((iVar8 < 5) || (8 < iVar8)) goto LAB_828f6c40;
-        dVar17 = *pdVar13;
-      }
-      *pdVar14 = dVar17;
-      if (bVar5) {
-        *pdVar14 = -dVar17;
-      }
-      uVar12 = uVar12 + 1;
-      pdVar14 = pdVar14 + 1;
-    } while (uVar12 < 4);
-    uVar6 = fn_828FBB60(*(unsigned int *)(param_1 + 0x278),*(unsigned int *)(param_1 + 0x2a0),
-                              piVar16);
-    if ((int)uVar6 < 0) goto LAB_828f6c60;
-    iVar8 = *piVar16;
-    if (iVar8 != 1) goto LAB_828f6c40;
-    pcVar9 = ")";
-    do {
-      cVar1 = *(char *)pdVar13;
-      cVar2 = *pcVar9;
-      if (cVar1 == '\0') break;
-      pdVar13 = (double *)((int)pdVar13 + 1);
-      pcVar9 = pcVar9 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 != cVar2) goto LAB_828f6c40;
-    uVar6 = fn_828FBB60(*(unsigned int *)(param_1 + 0x278),*(unsigned int *)(param_1 + 0x2a0),
-                              piVar16);
-    if ((int)uVar6 < 0) goto LAB_828f6c60;
-    iVar8 = *piVar16;
-    if ((iVar8 != 0xc) && (iVar8 != 0xd)) goto LAB_828f6c40;
-    puVar7 = (unsigned int *)fn_8265C940(0x30,0x24810000);
-    if (puVar7 == (unsigned int *)0x0) {
-      puVar7 = (unsigned int *)0x0;
-    }
-    else {
-      puVar7[10] = 0;
-    }
-    if (puVar7 == (unsigned int *)0x0) {
-      uVar6 = 0xffffffff8007000e;
-      goto LAB_828f6c60;
-    }
-    *puVar7 = uVar3;
-    puVar7[1] = uVar4;
-    puVar15 = (unsigned int *)(param_1 + 0x40);
-    *(double *)(puVar7 + 2) = adStack_80[0];
-    *(double *)(puVar7 + 4) = adStack_80[1];
-    *(double *)(puVar7 + 6) = adStack_80[2];
-    *(double *)(puVar7 + 8) = adStack_80[3];
-    iVar8 = *(int *)(param_1 + 0x40);
-    while ((iVar8 != 0 && (iVar8 = fn_82F65AC0(*(unsigned int *)(iVar8 + 4),puVar7[1]), iVar8 < 0)))
-    {
-      uVar3 = *puVar15;
-      puVar15 = (unsigned int *)(uVar3 + 0x28);
-      iVar8 = *(int *)(uVar3 + 0x28);
-    }
-    puVar7[10] = *puVar15;
-    *puVar15 = (unsigned int)puVar7;
-  }
-  else {
-LAB_828f6c40:
-    if ((iVar8 != 0xc) && (iVar8 != 0xd)) {
-      fn_828FAF58(*(unsigned int *)(param_1 + 0x278),0);
-    }
-  }
-  uVar6 = 0;
-LAB_828f6c60:
-  *(unsigned int *)(param_1 + 0x4c) = 1;
-  return uVar6;
-}
+    int hr;
+    int *state = &o->state;
+    char *type;
+    char *name;
+    unsigned int i;
+    int negate;
+    Values_828F6890 values;
+    Define_828F6890 *def;
+    Define_828F6890 **link;
+    Define_828F6890 *mem;
+    Define_828F6890 *cur;
 
+    hr = fn_828FBB60(o->handle, o->arg, state);
+    if (hr < 0)
+        goto done;
+    if (*state != 1 || strcmp(o->token.text, lbl_82027240) != 0)
+        goto bad;
+    hr = fn_828FBB60(o->handle, o->arg, state);
+    if (hr < 0)
+        goto done;
+    if (*state != 9)
+        goto bad;
+    type = o->token.name;
+    hr = fn_828FBB60(o->handle, o->arg, state);
+    if (hr < 0)
+        goto done;
+    if (*state != 1 || strcmp(o->token.text, lbl_82196FAC) != 0)
+        goto bad;
+    hr = fn_828FBB60(o->handle, o->arg, state);
+    if (hr < 0)
+        goto done;
+    if (*state != 9)
+        goto bad;
+    name = o->token.name;
+    for (i = 0; i < 4; i++) {
+        negate = 0;
+        hr = fn_828FBB60(o->handle, o->arg, state);
+        if (hr < 0)
+            goto done;
+        if (*state != 1 || strcmp(o->token.text, lbl_82196FAC) != 0)
+            goto bad;
+        hr = fn_828FBB60(o->handle, o->arg, state);
+        if (hr < 0)
+            goto done;
+        if (*state == 1 && strcmp(o->token.text, lbl_821AA634) == 0) {
+            negate = 1;
+            hr = fn_828FBB60(o->handle, o->arg, state);
+            if (hr < 0)
+                goto done;
+        }
+        switch (*state) {
+        case 2:
+        case 4:
+            values.v[i] = (double)o->token.u;
+            break;
+        case 3:
+            values.v[i] = (double)o->token.i;
+            break;
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            values.v[i] = o->token.d;
+            break;
+        default:
+            goto bad;
+        }
+        if (negate)
+            values.v[i] = -values.v[i];
+    }
+    hr = fn_828FBB60(o->handle, o->arg, state);
+    if (hr < 0)
+        goto done;
+    if (*state != 1 || strcmp(o->token.text, lbl_821C24F0) != 0)
+        goto bad;
+    hr = fn_828FBB60(o->handle, o->arg, state);
+    if (hr < 0)
+        goto done;
+    if (*state != 0xc && *state != 0xd)
+        goto bad;
+    mem = (Define_828F6890 *)fn_8265C940(sizeof(Define_828F6890), 0x24810000);
+    if (mem != 0) {
+        mem->next = 0;
+        def = mem;
+    } else {
+        def = 0;
+    }
+    if (def == 0) {
+        hr = 0x8007000e;
+        goto done;
+    }
+    def->type = type;
+    def->name = name;
+    memcpy(&def->values, &values, sizeof(values));
+    link = &o->defines;
+    cur = o->defines;
+    while (cur != 0 && stricmp(cur->name, def->name) < 0) {
+        link = &(*link)->next;
+        cur = *link;
+    }
+    def->next = *link;
+    *link = def;
+    hr = 0;
+    goto done;
+bad:
+    if (*state != 0xc && *state != 0xd)
+        fn_828FAF58(o->handle, 0);
+    hr = 0;
+done:
+    o->done = 1;
+    return hr;
+}

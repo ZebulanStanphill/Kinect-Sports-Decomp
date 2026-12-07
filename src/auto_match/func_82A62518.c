@@ -1,239 +1,167 @@
-extern unsigned int fStack_a4;
-extern unsigned int fStack_a8;
-extern int fn_82F6A510();
-extern int fn_82F6A55C();
-extern unsigned int lbl_8201467C;
+typedef struct MixParams_82A62518 {
+    const short *source;       /* 0x0 */
+    float *destination;        /* 0x4 */
+    const float *volumes;      /* 0x8 */
+    const float *volumeDeltas; /* 0xC */
+    int reserved10;            /* 0x10 */
+    unsigned int sampleCount;  /* 0x14 */
+    int reserved18;            /* 0x18 */
+    int reserved1C;            /* 0x1C */
+    int accumulate;            /* 0x20 */
+} MixParams_82A62518;
 
+void __dcbt(int offset, const void *base);
 
-void fn_82A62518(void)
+extern const float lbl_8201467C; /* sample scale */
 
+/* Quad 16-bit source to 5.1: volumes[output * 4 + input]. */
+void fn_82A62518(MixParams_82A62518 *params)
 {
-  float *pfVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float fVar13;
-  float fVar14;
-  float fVar15;
-  float fVar16;
-  float fVar17;
-  float fVar18;
-  float fVar19;
-  float fVar20;
-  float fVar21;
-  float fVar22;
-  float fVar23;
-  float fVar24;
-  float fVar25;
-  float fVar26;
-  float fVar27;
-  float fVar28;
-  float fVar29;
-  float fVar30;
-  float fVar31;
-  float fVar32;
-  float fVar33;
-  float fVar34;
-  float fVar35;
-  float fVar36;
-  float fVar37;
-  float fVar38;
-  float fVar39;
-  float fVar40;
-  float fVar41;
-  float fVar42;
-  float fVar43;
-  float fVar44;
-  float fVar45;
-  float fVar46;
-  float fVar47;
-  float fVar48;
-  float fVar49;
-  float fVar50;
-  float fVar51;
-  float fVar52;
-  float fVar53;
-  float fVar54;
-  unsigned int *puVar55;
-  __int64 lVar56;
-  unsigned __int64 uVar57;
-  float *pfVar58;
-  short *psVar60;
-  unsigned __int64 uVar59;
-  float fStack_a8;
-  float fStack_a4;
-  
-  puVar55 = (unsigned int *)fn_82F6A510();
-  pfVar58 = (float *)puVar55[2];
-  pfVar1 = (float *)puVar55[3];
-  uVar57 = (unsigned __int64)puVar55[1];
-  uVar2 = puVar55[5];
-  uVar3 = puVar55[8];
-  fStack_a8 = pfVar58[0x16] * lbl_8201467C;
-  fVar4 = pfVar58[0x15] * lbl_8201467C;
-  fStack_a4 = pfVar58[0x17] * lbl_8201467C;
-  fVar5 = pfVar58[1] * lbl_8201467C;
-  fVar6 = pfVar58[2] * lbl_8201467C;
-  fVar7 = pfVar58[10] * lbl_8201467C;
-  fVar8 = pfVar58[0xb] * lbl_8201467C;
-  fVar9 = pfVar58[0xc] * lbl_8201467C;
-  fVar10 = pfVar58[0xd] * lbl_8201467C;
-  fVar11 = pfVar58[0xe] * lbl_8201467C;
-  fVar12 = pfVar58[0xf] * lbl_8201467C;
-  fVar13 = pfVar58[0x10] * lbl_8201467C;
-  fVar14 = pfVar58[0x11] * lbl_8201467C;
-  fVar15 = pfVar58[0x12] * lbl_8201467C;
-  fVar16 = *pfVar58 * lbl_8201467C;
-  fVar17 = pfVar58[3] * lbl_8201467C;
-  fVar18 = pfVar58[4] * lbl_8201467C;
-  fVar19 = pfVar58[5] * lbl_8201467C;
-  fVar20 = pfVar58[6] * lbl_8201467C;
-  fVar21 = pfVar58[7] * lbl_8201467C;
-  fVar22 = pfVar58[8] * lbl_8201467C;
-  fVar23 = pfVar58[9] * lbl_8201467C;
-  fVar24 = pfVar58[0x13] * lbl_8201467C;
-  fVar25 = pfVar58[0x14] * lbl_8201467C;
-  if (pfVar1 == (float *)0x0) {
-    if (uVar2 != 0) {
-      lVar56 = (unsigned __int64)(uVar2 - 1 >> 2) + 1;
-      uVar59 = (unsigned __int64)*puVar55;
-      do {
-        psVar60 = (short *)uVar59;
-        fVar27 = (float)(__int64)*psVar60;
-        fVar26 = (float)(__int64)psVar60[1];
-        fVar28 = (float)(__int64)psVar60[2];
-        fVar29 = (float)(__int64)psVar60[3];
-        dataCacheBlockTouch(uVar59 + 0x20);
-        dataCacheBlockTouch(uVar57 + 0xd8);
-        fVar31 = fVar29 * fVar17 + fVar28 * fVar6;
-        fVar30 = fVar29 * fVar21 + fVar28 * fVar20;
-        fVar32 = fVar29 * fVar8 + fVar28 * fVar7;
-        pfVar58 = (float *)uVar57;
-        if (uVar3 == 0) {
-          *pfVar58 = fVar27 * fVar16 + fVar26 * fVar5 + fVar31;
-          pfVar58[1] = fVar27 * fVar18 + fVar26 * fVar19 + fVar30;
-          pfVar58[2] = fVar27 * fVar22 + fVar26 * fVar23 + fVar32;
-          pfVar58[3] = fVar27 * fVar9 + fVar26 * fVar10 + fVar29 * fVar12 + fVar28 * fVar11;
-          pfVar58[4] = fVar27 * fVar13 + fVar26 * fVar14 + fVar29 * fVar24 + fVar28 * fVar15;
-          pfVar58[5] = fVar27 * fVar25 + fVar26 * fVar4 + fVar29 * fStack_a4 + fVar28 * fStack_a8;
-        }
-        else {
-          *pfVar58 = fVar27 * fVar16 + fVar26 * fVar5 + fVar31 + *pfVar58;
-          pfVar58[1] = fVar27 * fVar18 + fVar26 * fVar19 + fVar30 + pfVar58[1];
-          pfVar58[2] = fVar27 * fVar22 + fVar26 * fVar23 + fVar32 + pfVar58[2];
-          pfVar58[3] = fVar27 * fVar9 + fVar26 * fVar10 + fVar29 * fVar12 + fVar28 * fVar11 +
-                       pfVar58[3];
-          pfVar58[4] = fVar27 * fVar13 + fVar26 * fVar14 + fVar29 * fVar24 + fVar28 * fVar15 +
-                       pfVar58[4];
-          pfVar58[5] = fVar27 * fVar25 + fVar26 * fVar4 + fVar29 * fStack_a4 + fVar28 * fStack_a8 +
-                       pfVar58[5];
-        }
-        uVar57 = uVar57 + 0x18;
-        lVar56 = lVar56 + -1;
-        uVar59 = uVar59 + 8;
-      } while (lVar56 != 0);
-      fn_82F6A55C();
-      return;
-    }
-  }
-  else {
-    fVar26 = *pfVar1 * lbl_8201467C;
-    fVar27 = pfVar1[1] * lbl_8201467C;
-    fVar28 = pfVar1[2] * lbl_8201467C;
-    fVar29 = pfVar1[3] * lbl_8201467C;
-    fVar30 = pfVar1[4] * lbl_8201467C;
-    fVar31 = pfVar1[5] * lbl_8201467C;
-    fVar32 = pfVar1[6] * lbl_8201467C;
-    fVar33 = pfVar1[7] * lbl_8201467C;
-    fVar34 = pfVar1[8] * lbl_8201467C;
-    fVar35 = pfVar1[9] * lbl_8201467C;
-    fVar36 = pfVar1[10] * lbl_8201467C;
-    fVar37 = pfVar1[0xb] * lbl_8201467C;
-    fVar38 = pfVar1[0xc] * lbl_8201467C;
-    fVar39 = pfVar1[0xd] * lbl_8201467C;
-    fVar40 = pfVar1[0xe] * lbl_8201467C;
-    fVar41 = pfVar1[0xf] * lbl_8201467C;
-    fVar42 = pfVar1[0x10] * lbl_8201467C;
-    fVar43 = pfVar1[0x11] * lbl_8201467C;
-    fVar44 = pfVar1[0x12] * lbl_8201467C;
-    fVar45 = pfVar1[0x13] * lbl_8201467C;
-    fVar46 = pfVar1[0x14] * lbl_8201467C;
-    fVar47 = pfVar1[0x15] * lbl_8201467C;
-    fVar48 = pfVar1[0x16] * lbl_8201467C;
-    fVar49 = pfVar1[0x17] * lbl_8201467C;
-    if (uVar2 != 0) {
-      lVar56 = (unsigned __int64)(uVar2 - 1 >> 2) + 1;
-      uVar59 = (unsigned __int64)*puVar55;
-      do {
-        psVar60 = (short *)uVar59;
-        fVar51 = (float)(__int64)*psVar60;
-        fVar52 = (float)(__int64)psVar60[2];
-        fVar50 = (float)(__int64)psVar60[1];
-        fVar53 = (float)(__int64)psVar60[3];
-        dataCacheBlockTouch(uVar59 + 0x20);
-        dataCacheBlockTouch(uVar57 + 0xd8);
-        fVar54 = fVar53 * fVar17 + fVar52 * fVar6;
-        pfVar58 = (float *)uVar57;
-        if (uVar3 == 0) {
-          *pfVar58 = fVar51 * fVar16 + fVar50 * fVar5 + fVar54;
-          pfVar58[1] = fVar51 * fVar18 + fVar50 * fVar19 + fVar53 * fVar21 + fVar52 * fVar20;
-          pfVar58[2] = fVar51 * fVar22 + fVar50 * fVar23 + fVar53 * fVar8 + fVar52 * fVar7;
-          pfVar58[3] = fVar51 * fVar9 + fVar50 * fVar10 + fVar53 * fVar12 + fVar52 * fVar11;
-          pfVar58[4] = fVar51 * fVar13 + fVar50 * fVar14 + fVar53 * fVar24 + fVar52 * fVar15;
-          pfVar58[5] = fVar51 * fVar25 + fVar50 * fVar4 + fVar53 * fStack_a4 + fVar52 * fStack_a8;
-        }
-        else {
-          *pfVar58 = fVar51 * fVar16 + fVar50 * fVar5 + fVar54 + *pfVar58;
-          pfVar58[1] = fVar51 * fVar18 + fVar50 * fVar19 + fVar53 * fVar21 + fVar52 * fVar20 +
-                       pfVar58[1];
-          pfVar58[2] = fVar51 * fVar22 + fVar50 * fVar23 + fVar53 * fVar8 + fVar52 * fVar7 +
-                       pfVar58[2];
-          pfVar58[3] = fVar51 * fVar9 + fVar50 * fVar10 + fVar53 * fVar12 + fVar52 * fVar11 +
-                       pfVar58[3];
-          pfVar58[4] = fVar51 * fVar13 + fVar50 * fVar14 + fVar53 * fVar24 + fVar52 * fVar15 +
-                       pfVar58[4];
-          pfVar58[5] = fVar51 * fVar25 + fVar50 * fVar4 + fVar53 * fStack_a4 + fVar52 * fStack_a8 +
-                       pfVar58[5];
-        }
-        uVar57 = uVar57 + 0x18;
-        fVar4 = fVar47 + fVar4;
-        fStack_a8 = fVar48 + fStack_a8;
-        fStack_a4 = fVar49 + fStack_a4;
-        fVar16 = fVar26 + fVar16;
-        fVar5 = fVar27 + fVar5;
-        fVar6 = fVar28 + fVar6;
-        fVar17 = fVar29 + fVar17;
-        fVar18 = fVar30 + fVar18;
-        fVar19 = fVar31 + fVar19;
-        fVar20 = fVar32 + fVar20;
-        fVar21 = fVar33 + fVar21;
-        fVar22 = fVar34 + fVar22;
-        fVar23 = fVar35 + fVar23;
-        fVar7 = fVar36 + fVar7;
-        fVar8 = fVar37 + fVar8;
-        fVar9 = fVar38 + fVar9;
-        fVar10 = fVar39 + fVar10;
-        fVar11 = fVar40 + fVar11;
-        fVar12 = fVar41 + fVar12;
-        fVar13 = fVar42 + fVar13;
-        fVar14 = fVar43 + fVar14;
-        fVar15 = fVar44 + fVar15;
-        fVar24 = fVar45 + fVar24;
-        fVar25 = fVar46 + fVar25;
-        lVar56 = lVar56 + -1;
-        uVar59 = uVar59 + 8;
-      } while (lVar56 != 0);
-    }
-  }
-  fn_82F6A55C();
-  return;
-}
+    const short *source = params->source;
+    float *destination = params->destination;
+    const float *volumes = params->volumes;
+    const float *deltas = params->volumeDeltas;
+    unsigned int samples = params->sampleCount;
+    int accumulate = params->accumulate;
+    float v[24];
+    float d[24];
+    float s0;
+    float s1;
+    float s2;
+    float s3;
+    unsigned int i;
 
+    v[0] = volumes[0] * lbl_8201467C;
+    v[1] = volumes[1] * lbl_8201467C;
+    v[2] = volumes[2] * lbl_8201467C;
+    v[3] = volumes[3] * lbl_8201467C;
+    v[4] = volumes[4] * lbl_8201467C;
+    v[5] = volumes[5] * lbl_8201467C;
+    v[6] = volumes[6] * lbl_8201467C;
+    v[7] = volumes[7] * lbl_8201467C;
+    v[8] = volumes[8] * lbl_8201467C;
+    v[9] = volumes[9] * lbl_8201467C;
+    v[10] = volumes[10] * lbl_8201467C;
+    v[11] = volumes[11] * lbl_8201467C;
+    v[12] = volumes[12] * lbl_8201467C;
+    v[13] = volumes[13] * lbl_8201467C;
+    v[14] = volumes[14] * lbl_8201467C;
+    v[15] = volumes[15] * lbl_8201467C;
+    v[16] = volumes[16] * lbl_8201467C;
+    v[17] = volumes[17] * lbl_8201467C;
+    v[18] = volumes[18] * lbl_8201467C;
+    v[19] = volumes[19] * lbl_8201467C;
+    v[20] = volumes[20] * lbl_8201467C;
+    v[21] = volumes[21] * lbl_8201467C;
+    v[22] = volumes[22] * lbl_8201467C;
+    v[23] = volumes[23] * lbl_8201467C;
+    if (deltas == 0) {
+        for (i = 0; i < samples; i += 4) {
+            s0 = *source++;
+            s1 = *source++;
+            s2 = *source++;
+            s3 = *source++;
+            __dcbt(0, source + 12);
+            __dcbt(0, destination + 54);
+            if (accumulate != 0) {
+                *destination = s0 * v[0] + s1 * v[1] + s2 * v[2] + s3 * v[3] + *destination;
+                destination++;
+                *destination = s0 * v[4] + s1 * v[5] + s2 * v[6] + s3 * v[7] + *destination;
+                destination++;
+                *destination = s0 * v[8] + s1 * v[9] + s2 * v[10] + s3 * v[11] + *destination;
+                destination++;
+                *destination = s0 * v[12] + s1 * v[13] + s2 * v[14] + s3 * v[15] + *destination;
+                destination++;
+                *destination = s0 * v[16] + s1 * v[17] + s2 * v[18] + s3 * v[19] + *destination;
+                destination++;
+                *destination = s0 * v[20] + s1 * v[21] + s2 * v[22] + s3 * v[23] + *destination;
+                destination++;
+            } else {
+                *destination++ = s0 * v[0] + s1 * v[1] + s2 * v[2] + s3 * v[3];
+                *destination++ = s0 * v[4] + s1 * v[5] + s2 * v[6] + s3 * v[7];
+                *destination++ = s0 * v[8] + s1 * v[9] + s2 * v[10] + s3 * v[11];
+                *destination++ = s0 * v[12] + s1 * v[13] + s2 * v[14] + s3 * v[15];
+                *destination++ = s0 * v[16] + s1 * v[17] + s2 * v[18] + s3 * v[19];
+                *destination++ = s0 * v[20] + s1 * v[21] + s2 * v[22] + s3 * v[23];
+            }
+        }
+    } else {
+        d[0] = deltas[0] * lbl_8201467C;
+        d[1] = deltas[1] * lbl_8201467C;
+        d[2] = deltas[2] * lbl_8201467C;
+        d[3] = deltas[3] * lbl_8201467C;
+        d[4] = deltas[4] * lbl_8201467C;
+        d[5] = deltas[5] * lbl_8201467C;
+        d[6] = deltas[6] * lbl_8201467C;
+        d[7] = deltas[7] * lbl_8201467C;
+        d[8] = deltas[8] * lbl_8201467C;
+        d[9] = deltas[9] * lbl_8201467C;
+        d[10] = deltas[10] * lbl_8201467C;
+        d[11] = deltas[11] * lbl_8201467C;
+        d[12] = deltas[12] * lbl_8201467C;
+        d[13] = deltas[13] * lbl_8201467C;
+        d[14] = deltas[14] * lbl_8201467C;
+        d[15] = deltas[15] * lbl_8201467C;
+        d[16] = deltas[16] * lbl_8201467C;
+        d[17] = deltas[17] * lbl_8201467C;
+        d[18] = deltas[18] * lbl_8201467C;
+        d[19] = deltas[19] * lbl_8201467C;
+        d[20] = deltas[20] * lbl_8201467C;
+        d[21] = deltas[21] * lbl_8201467C;
+        d[22] = deltas[22] * lbl_8201467C;
+        d[23] = deltas[23] * lbl_8201467C;
+        for (i = 0; i < samples; i += 4) {
+            s0 = *source++;
+            s1 = *source++;
+            s2 = *source++;
+            s3 = *source++;
+            __dcbt(0, source + 12);
+            __dcbt(0, destination + 54);
+            if (accumulate != 0) {
+                *destination = s0 * v[0] + s1 * v[1] + s2 * v[2] + s3 * v[3] + *destination;
+                destination++;
+                *destination = s0 * v[4] + s1 * v[5] + s2 * v[6] + s3 * v[7] + *destination;
+                destination++;
+                *destination = s0 * v[8] + s1 * v[9] + s2 * v[10] + s3 * v[11] + *destination;
+                destination++;
+                *destination = s0 * v[12] + s1 * v[13] + s2 * v[14] + s3 * v[15] + *destination;
+                destination++;
+                *destination = s0 * v[16] + s1 * v[17] + s2 * v[18] + s3 * v[19] + *destination;
+                destination++;
+                *destination = s0 * v[20] + s1 * v[21] + s2 * v[22] + s3 * v[23] + *destination;
+                destination++;
+            } else {
+                *destination++ = s0 * v[0] + s1 * v[1] + s2 * v[2] + s3 * v[3];
+                *destination++ = s0 * v[4] + s1 * v[5] + s2 * v[6] + s3 * v[7];
+                *destination++ = s0 * v[8] + s1 * v[9] + s2 * v[10] + s3 * v[11];
+                *destination++ = s0 * v[12] + s1 * v[13] + s2 * v[14] + s3 * v[15];
+                *destination++ = s0 * v[16] + s1 * v[17] + s2 * v[18] + s3 * v[19];
+                *destination++ = s0 * v[20] + s1 * v[21] + s2 * v[22] + s3 * v[23];
+            }
+            v[0] += d[0];
+            v[1] += d[1];
+            v[2] += d[2];
+            v[3] += d[3];
+            v[4] += d[4];
+            v[5] += d[5];
+            v[6] += d[6];
+            v[7] += d[7];
+            v[8] += d[8];
+            v[9] += d[9];
+            v[10] += d[10];
+            v[11] += d[11];
+            v[12] += d[12];
+            v[13] += d[13];
+            v[14] += d[14];
+            v[15] += d[15];
+            v[16] += d[16];
+            v[17] += d[17];
+            v[18] += d[18];
+            v[19] += d[19];
+            v[20] += d[20];
+            v[21] += d[21];
+            v[22] += d[22];
+            v[23] += d[23];
+        }
+    }
+}

@@ -1,135 +1,109 @@
-typedef unsigned char bool;
-#define false 0
-extern unsigned int *auStack_70;
-extern int fn_82230110();
-extern int fn_82580E60();
-extern int fn_82580EF8();
-extern int fn_8262FEC8();
-extern int fn_82631BF8();
-extern int fn_826438C0();
-extern unsigned int lbl_83281124;
-extern unsigned int uStack_32;
-extern unsigned int uStack_33;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3a;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_3e;
-extern unsigned int uStack_3f;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_46;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4a;
-extern unsigned int uStack_4b;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
-extern unsigned int uStack_52;
-extern unsigned int uStack_54;
-extern unsigned int uStack_56;
-extern unsigned int uStack_57;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_5e;
-extern unsigned int uStack_60;
+typedef struct String_8252DF10 {
+    char storage[0x1c];
+} String_8252DF10;
 
+typedef struct VertexElement_8252DF10 {
+    unsigned short stream; /* 0x00 */
+    unsigned short offset; /* 0x02 */
+    int type;              /* 0x04 */
+    unsigned char method;  /* 0x08 */
+    unsigned char usage;   /* 0x09 */
+    unsigned char index;   /* 0x0A */
+} VertexElement_8252DF10;
 
-bool fn_8252DF10(int param_1)
+typedef struct ImageFilter_8252DF10 {
+    void *pad00;
+    void *vertexShader;     /* 0x04 */
+    void *ps;               /* 0x08 */
+    void *psNoSb;           /* 0x0C */
+    void *psNoCb;           /* 0x10 */
+    void *psNoStun;         /* 0x14 */
+    void *psNoSbCb;         /* 0x18 */
+    void *psNoSbStun;       /* 0x1C */
+    void *psNoSbStun2;      /* 0x20 */
+    void *psNoCbStun;       /* 0x24 */
+    void *psNoSbCbStun;     /* 0x28 */
+    void *psNoSbCbStunAw;   /* 0x2C */
+    void *psNoGlowSbStun;   /* 0x30 */
+    void *psNoCbGlowSbStun; /* 0x34 */
+    void *psStencil;        /* 0x38 */
+} ImageFilter_8252DF10;
 
+extern void *lbl_83281124;
+
+extern String_8252DF10 *fn_82230110(String_8252DF10 *self, const char *text);
+extern unsigned char fn_82580EF8(String_8252DF10 *name, void **out);
+extern unsigned char fn_82580E60(String_8252DF10 *name, void **out);
+extern void *fn_82631BF8(VertexElement_8252DF10 *elements);
+extern void fn_826438C0(void *shader, int a, void *decl, unsigned int *size, int b);
+extern void fn_8262FEC8(void *decl);
+
+unsigned char fn_8252DF10(ImageFilter_8252DF10 *self)
 {
-  unsigned __int64 uVar1;
-  __int64 lVar2;
-  bool bVar3;
-  unsigned int auStack_70 [4];
-  unsigned short uStack_60;
-  unsigned short uStack_5e;
-  unsigned int uStack_5c;
-  unsigned char uStack_58;
-  unsigned char uStack_57;
-  unsigned char uStack_56;
-  unsigned short uStack_54;
-  unsigned short uStack_52;
-  unsigned int uStack_50;
-  unsigned char uStack_4c;
-  unsigned char uStack_4b;
-  unsigned char uStack_4a;
-  unsigned short uStack_48;
-  unsigned short uStack_46;
-  unsigned int uStack_44;
-  unsigned char uStack_40;
-  unsigned char uStack_3f;
-  unsigned char uStack_3e;
-  unsigned short uStack_3c;
-  unsigned short uStack_3a;
-  unsigned int uStack_38;
-  unsigned char uStack_34;
-  unsigned char uStack_33;
-  unsigned char uStack_32;
-  
-  if (lbl_83281124 == 0) {
-    bVar3 = false;
-  }
-  else {
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c37e8);
-    fn_82580EF8(uVar1,param_1 + 8);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c380c);
-    fn_82580EF8(uVar1,param_1 + 0x10);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c3834);
-    fn_82580EF8(uVar1,param_1 + 0xc);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c385c);
-    fn_82580EF8(uVar1,param_1 + 0x18);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c3884);
-    fn_82580EF8(uVar1,param_1 + 0x14);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c38ac);
-    fn_82580EF8(uVar1,param_1 + 0x1c);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c38ac);
-    fn_82580EF8(uVar1,param_1 + 0x20);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c38d8);
-    fn_82580EF8(uVar1,param_1 + 0x24);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c3904);
-    fn_82580EF8(uVar1,param_1 + 0x28);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c3930);
-    fn_82580EF8(uVar1,param_1 + 0x2c);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c3960);
-    fn_82580EF8(uVar1,param_1 + 0x30);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c3990);
-    fn_82580EF8(uVar1,param_1 + 0x34);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c39c0);
-    fn_82580EF8(uVar1,param_1 + 0x38);
-    uVar1 = fn_82230110(&uStack_60,0xffffffff821c39e8);
-    fn_82580E60(uVar1,(unsigned int *)(param_1 + 4));
-    uStack_3e = 1;
-    uStack_5c = 0x2a23b9;
-    uStack_60 = 0;
-    uStack_5e = 0;
-    uStack_58 = 0;
-    uStack_57 = 0;
-    uStack_56 = 0;
-    uStack_54 = 0;
-    uStack_52 = 0xc;
-    uStack_50 = 0x2c23a5;
-    uStack_4c = 0;
-    uStack_4b = 5;
-    uStack_4a = 0;
-    uStack_48 = 0;
-    uStack_46 = 0x14;
-    uStack_44 = 0x2c23a5;
-    uStack_40 = 0;
-    uStack_3f = 5;
-    uStack_3c = 0xff;
-    uStack_3a = 0;
-    uStack_38 = 0xffffffff;
-    uStack_34 = 0;
-    uStack_33 = 0;
-    uStack_32 = 0;
-    lVar2 = fn_82631BF8(&uStack_60);
-    bVar3 = lVar2 != 0;
-    if (bVar3) {
-      auStack_70[0] = 0x1c;
-      fn_826438C0(*(unsigned int *)(param_1 + 4),0,lVar2,auStack_70,0);
-      fn_8262FEC8(lVar2);
-    }
-  }
-  return bVar3;
-}
+    unsigned char ok;
+    void *decl;
+    unsigned int size;
 
+    ok = 1;
+    if (lbl_83281124 == 0) {
+        return 0;
+    }
+    {
+        String_8252DF10 name;
+
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9"), &self->ps);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9nocb"), &self->psNoCb);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9nosb"), &self->psNoSb);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9nosbcb"), &self->psNoSbCb);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9nostun"), &self->psNoStun);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9nosbstun"), &self->psNoSbStun);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9nosbstun"), &self->psNoSbStun2);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9nocbstun"), &self->psNoCbStun);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9nosbcbstun"), &self->psNoSbCbStun);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9nosbcbstunaw"),
+                    &self->psNoSbCbStunAw);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9noglowsbstun"),
+                    &self->psNoGlowSbStun);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9nocbglowsbstun"),
+                    &self->psNoCbGlowSbStun);
+        fn_82580EF8(fn_82230110(&name, "globalPixelShader_imagefilterps9stencil"), &self->psStencil);
+        fn_82580E60(fn_82230110(&name, "globalVertexShader_imagefiltervs9"), &self->vertexShader);
+    }
+    {
+        VertexElement_8252DF10 elements[4];
+
+        elements[0].stream = 0;
+        elements[0].offset = 0;
+        elements[0].type = 0x2a23b9;
+        elements[0].method = 0;
+        elements[0].usage = 0;
+        elements[0].index = 0;
+        elements[1].stream = 0;
+        elements[1].offset = 0xc;
+        elements[1].type = 0x2c23a5;
+        elements[1].method = 0;
+        elements[1].usage = 5;
+        elements[1].index = 0;
+        elements[2].stream = 0;
+        elements[2].offset = 0x14;
+        elements[2].type = 0x2c23a5;
+        elements[2].method = 0;
+        elements[2].usage = 5;
+        elements[2].index = 1;
+        elements[3].stream = 0xff;
+        elements[3].offset = 0;
+        elements[3].type = -1;
+        elements[3].method = 0;
+        elements[3].usage = 0;
+        elements[3].index = 0;
+        decl = fn_82631BF8(elements);
+    }
+    if (decl == 0) {
+        ok = 0;
+    } else {
+        size = 0x1c;
+        fn_826438C0(self->vertexShader, 0, decl, &size, 0);
+        fn_8262FEC8(decl);
+    }
+    return ok;
+}

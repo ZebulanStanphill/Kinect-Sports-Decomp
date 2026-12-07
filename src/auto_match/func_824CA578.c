@@ -1,111 +1,106 @@
-extern int fn_82230218();
-extern int fn_82230300();
-extern int fn_8223B688();
-extern int fn_824CAAE8();
-extern int fn_824CABA8();
-extern int fn_8265CA20();
+/* std::vector<Elem>::operator= from Visual C++ 2010's <vector>, written out in C.
+ * Elem holds a std::string (fn_82230218 assigns, fn_8223B688 copy-constructs,
+ * fn_82230300 is _Tidy) followed by five floats. clear() is fn_824CAAE8 and
+ * _Buy() is fn_824CABA8. */
+typedef struct String_824CA578 {
+    char b[0x1c];
+} String_824CA578;
 
+typedef struct Elem_824CA578 {
+    String_824CA578 name;
+    float v[5];
+} Elem_824CA578;
 
-int * fn_824CA578(int *param_1,int *param_2)
+typedef struct Vec_824CA578 {
+    Elem_824CA578 *first;
+    Elem_824CA578 *last;
+    Elem_824CA578 *end;
+} Vec_824CA578;
 
+extern String_824CA578 *fn_82230218(String_824CA578 *s, const String_824CA578 *src, unsigned int pos,
+                                    unsigned int n);
+extern void fn_8223B688(String_824CA578 *s, const String_824CA578 *src);
+extern void fn_82230300(String_824CA578 *s, int built, unsigned int new_size);
+extern void fn_824CAAE8(Vec_824CA578 *v);
+extern unsigned char fn_824CABA8(Vec_824CA578 *v, unsigned int count);
+extern void fn_8265CA20(void *ptr);
+
+static __forceinline void Assign_824CA578(Elem_824CA578 *d, const Elem_824CA578 *s)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  char cVar3;
-  unsigned int *puVar4;
-  int iVar5;
-  unsigned int *puVar6;
-  unsigned int *puVar7;
-  int iVar8;
-  int iVar9;
-  
-  if (param_1 != param_2) {
-    puVar7 = (unsigned int *)*param_2;
-    puVar6 = (unsigned int *)param_2[1];
-    uVar2 = ((int)puVar6 - (int)puVar7) / 0x30;
-    if (uVar2 == 0) {
-      fn_824CAAE8();
-    }
-    else {
-      iVar5 = *param_1;
-      iVar9 = param_1[1];
-      uVar1 = (iVar9 - iVar5) / 0x30;
-      if (uVar1 < uVar2) {
-        if ((unsigned int)((param_1[2] - iVar5) / 0x30) < uVar2) {
-          if (iVar5 != 0) {
-            for (; iVar5 != iVar9; iVar5 = iVar5 + 0x30) {
-              fn_82230300(iVar5,1,0);
-            }
-            fn_8265CA20(*param_1);
-          }
-          cVar3 = fn_824CABA8(param_1,(param_2[1] - *param_2) / 0x30);
-          if (cVar3 != '\0') {
-            iVar5 = param_2[1];
-            iVar8 = *param_1;
-            for (iVar9 = *param_2; iVar9 != iVar5; iVar9 = iVar9 + 0x30) {
-              if (iVar8 != 0) {
-                fn_8223B688(iVar8,iVar9);
-                *(unsigned int *)(iVar8 + 0x1c) = *(unsigned int *)(iVar9 + 0x1c);
-                *(unsigned int *)(iVar8 + 0x20) = *(unsigned int *)(iVar9 + 0x20);
-                *(unsigned int *)(iVar8 + 0x24) = *(unsigned int *)(iVar9 + 0x24);
-                *(unsigned int *)(iVar8 + 0x28) = *(unsigned int *)(iVar9 + 0x28);
-                *(unsigned int *)(iVar8 + 0x2c) = *(unsigned int *)(iVar9 + 0x2c);
-              }
-              iVar8 = iVar8 + 0x30;
-            }
-            param_1[1] = iVar8;
-          }
-        }
-        else {
-          puVar6 = puVar7 + uVar1 * 0xc;
-          for (; puVar7 != puVar6; puVar7 = puVar7 + 0xc) {
-            fn_82230218(iVar5,puVar7,0,0xffffffffffffffff);
-            *(unsigned int *)(iVar5 + 0x1c) = puVar7[7];
-            *(unsigned int *)(iVar5 + 0x20) = puVar7[8];
-            *(unsigned int *)(iVar5 + 0x24) = puVar7[9];
-            *(unsigned int *)(iVar5 + 0x28) = puVar7[10];
-            *(unsigned int *)(iVar5 + 0x2c) = puVar7[0xb];
-            iVar5 = iVar5 + 0x30;
-          }
-          puVar7 = (unsigned int *)param_2[1];
-          iVar5 = param_1[1];
-          if (puVar6 != puVar7) {
-            puVar6 = puVar6 + 8;
-            do {
-              if (iVar5 != 0) {
-                fn_8223B688(iVar5,puVar6 + -8);
-                *(unsigned int *)(iVar5 + 0x1c) = puVar6[-1];
-                *(unsigned int *)(iVar5 + 0x20) = *puVar6;
-                *(unsigned int *)(iVar5 + 0x24) = puVar6[1];
-                *(unsigned int *)(iVar5 + 0x28) = puVar6[2];
-                *(unsigned int *)(iVar5 + 0x2c) = puVar6[3];
-              }
-              iVar5 = iVar5 + 0x30;
-              puVar4 = puVar6 + 4;
-              puVar6 = puVar6 + 0xc;
-            } while (puVar4 != puVar7);
-          }
-          param_1[1] = iVar5;
-        }
-      }
-      else {
-        for (; puVar7 != puVar6; puVar7 = puVar7 + 0xc) {
-          fn_82230218(iVar5,puVar7,0,0xffffffffffffffff);
-          *(unsigned int *)(iVar5 + 0x1c) = puVar7[7];
-          *(unsigned int *)(iVar5 + 0x20) = puVar7[8];
-          *(unsigned int *)(iVar5 + 0x24) = puVar7[9];
-          *(unsigned int *)(iVar5 + 0x28) = puVar7[10];
-          *(unsigned int *)(iVar5 + 0x2c) = puVar7[0xb];
-          iVar5 = iVar5 + 0x30;
-        }
-        iVar9 = param_1[1];
-        for (; iVar5 != iVar9; iVar5 = iVar5 + 0x30) {
-          fn_82230300(iVar5,1,0);
-        }
-        param_1[1] = ((param_2[1] - *param_2) / 0x30) * 0x30 + *param_1;
-      }
-    }
-  }
-  return param_1;
+    fn_82230218(&d->name, &s->name, 0, (unsigned int)-1);
+    d->v[0] = s->v[0];
+    d->v[1] = s->v[1];
+    d->v[2] = s->v[2];
+    d->v[3] = s->v[3];
+    d->v[4] = s->v[4];
 }
 
+static __forceinline void Construct_824CA578(Elem_824CA578 *d, const Elem_824CA578 *s)
+{
+    if (d != 0) {
+        fn_8223B688(&d->name, &s->name);
+        d->v[0] = s->v[0];
+        d->v[1] = s->v[1];
+        d->v[2] = s->v[2];
+        d->v[3] = s->v[3];
+        d->v[4] = s->v[4];
+    }
+}
+
+static __forceinline Elem_824CA578 *Copy_824CA578(const Elem_824CA578 *src, const Elem_824CA578 *end,
+                                                  Elem_824CA578 *dst)
+{
+    for (; src != end; src++, dst++) {
+        Assign_824CA578(dst, src);
+    }
+    return dst;
+}
+
+static __forceinline Elem_824CA578 *Ucopy_824CA578(const Elem_824CA578 *src, const Elem_824CA578 *end,
+                                                   Elem_824CA578 *dst)
+{
+    for (; src != end; src++, dst++) {
+        Construct_824CA578(dst, src);
+    }
+    return dst;
+}
+
+static __forceinline void Destroy_824CA578(Elem_824CA578 *first, Elem_824CA578 *last)
+{
+    for (; first != last; first++) {
+        fn_82230300(&first->name, 1, 0);
+    }
+}
+
+static __forceinline unsigned int Size_824CA578(const Vec_824CA578 *v)
+{
+    return v->last - v->first;
+}
+
+Vec_824CA578 *fn_824CA578(Vec_824CA578 *self, const Vec_824CA578 *right)
+{
+    Elem_824CA578 *ptr;
+
+    if (self != right) {
+        if (Size_824CA578(right) == 0) {
+            fn_824CAAE8(self);
+        } else if (Size_824CA578(right) <= Size_824CA578(self)) {
+            ptr = Copy_824CA578(right->first, right->last, self->first);
+            Destroy_824CA578(ptr, self->last);
+            self->last = self->first + Size_824CA578(right);
+        } else if (Size_824CA578(right) <= (unsigned int)(self->end - self->first)) {
+            ptr = right->first + Size_824CA578(self);
+            Copy_824CA578(right->first, ptr, self->first);
+            self->last = Ucopy_824CA578(ptr, right->last, self->last);
+        } else {
+            if (self->first != 0) {
+                Destroy_824CA578(self->first, self->last);
+                fn_8265CA20(self->first);
+            }
+            if (fn_824CABA8(self, Size_824CA578(right))) {
+                self->last = Ucopy_824CA578(right->first, right->last, self->first);
+            }
+        }
+    }
+    return self;
+}
