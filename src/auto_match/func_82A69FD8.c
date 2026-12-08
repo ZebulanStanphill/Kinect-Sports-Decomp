@@ -1,121 +1,154 @@
-extern int fn_82A6E1C0();
-extern int fn_82A6E290();
-extern int fn_82A6E360();
-extern int fn_82C2C918();
-extern int fn_82C2CA28();
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_82005344;
+typedef struct Tile_82A69FD8 {
+    short count;
+    short pad2;
+    int pad4;
+    short *sizes;
+} Tile_82A69FD8;
 
+typedef struct Channel_82A69FD8 {
+    char pad0[0x24];
+    int span;
+    char pad28[0x72 - 0x28];
+    short sizeIndex;
+    short pad74;
+    short size;
+    unsigned short band;
+    unsigned short prevSize;
+    unsigned short curSize;
+    unsigned short nextSize;
+    short lowA;
+    short lowB;
+    short highA;
+    short highB;
+    char pad88[4];
+    int weights;
+    char pad90[0x1a8 - 0x90];
+    Tile_82A69FD8 *tile;
+    char pad1ac[0x6f0 - 0x1ac];
+} Channel_82A69FD8;
 
-unsigned __int64 fn_82A69FD8(int param_1)
+typedef struct Decoder_82A69FD8 {
+    char pad0[0x28];
+    int weighting;
+    char pad2c[0x50 - 0x2c];
+    int sampleRate;
+    char pad54[0xb0 - 0x54];
+    int mode;
+    char padb4[0xf4 - 0xb4];
+    int numSizes;
+    char padf8[0x100 - 0xf8];
+    int frameSize;
+    char pad104[4];
+    int lowCutoff;
+    int highCutoff;
+    int lowFreq;
+    int highFreq;
+    char pad118[0x130 - 0x118];
+    int barkTable;
+    char *bandTable;
+    int countTable;
+    char pad13c[4];
+    Channel_82A69FD8 *channels;
+    char pad144[0x154 - 0x144];
+    int *barkTables;
+    char *bandTables;
+    char pad15c[4];
+    int *countTables;
+    char pad164[0x18c - 0x164];
+    float weightFactor;
+    int weightTable;
+    int weightLimit;
+    char pad198[4];
+    int *weightTables;
+    char pad1a0[0x244 - 0x1a0];
+    short numChannels;
+    short pad246;
+    short *channelIndex;
+} Decoder_82A69FD8;
 
+extern void fn_82C2C918(Decoder_82A69FD8 *dec, Channel_82A69FD8 *ch);
+extern void fn_82C2CA28(Decoder_82A69FD8 *dec, unsigned short band);
+extern void fn_82A6E1C0(Decoder_82A69FD8 *dec, int flag, unsigned short prev, unsigned short cur, short *lowA,
+                        short *lowB);
+extern void fn_82A6E290(Decoder_82A69FD8 *dec, int flag, unsigned short cur, unsigned short next, int weights,
+                        short *highA, short *highB);
+extern void fn_82A6E360(Decoder_82A69FD8 *dec);
+
+static __forceinline int log2u(unsigned int x)
 {
-  unsigned short uVar1;
-  unsigned int uVar2;
-  short *psVar3;
-  short sVar4;
-  int iVar5;
-  int iVar6;
-  short sVar7;
-  int iVar8;
-  short sVar10;
-  unsigned int uVar9;
-  double dVar11;
-  double dVar12;
-  
-  if (*(int *)(param_1 + 0xb0) == 1) {
-    if (0 < *(short *)(param_1 + 0x244)) {
-      iVar5 = 0;
-      iVar6 = 0;
-      do {
-        sVar4 = (short)iVar5 + 1;
-        iVar5 = (int)sVar4;
-        psVar3 = (short *)(iVar6 + *(int *)(param_1 + 0x248));
-        iVar6 = iVar5 << 1;
-        iVar8 = *psVar3 * 0x6f0 + *(int *)(param_1 + 0x140);
-        uVar1 = *(unsigned short *)
-                 (*(short *)(iVar8 + 0x72) * 2 + *(int *)(*(int *)(iVar8 + 0x1a8) + 8));
-        *(unsigned short *)(iVar8 + 0x7c) = uVar1;
-        *(unsigned short *)(iVar8 + 0x76) = uVar1;
-      } while (sVar4 < *(short *)(param_1 + 0x244));
-      return 0;
+    int n = 0;
+    while ((x >> n) > 1) {
+        n++;
     }
-  }
-  else if (*(int *)(param_1 + 0xb0) == 0) {
-    if (0 < *(short *)(param_1 + 0x244)) {
-      iVar5 = 0;
-      iVar6 = 0;
-      dVar11 = (double)lbl_82002C5C;
-      dVar12 = (double)lbl_82005344;
-      do {
-        iVar8 = *(short *)(iVar6 + *(int *)(param_1 + 0x248)) * 0x6f0 + *(int *)(param_1 + 0x140);
-        psVar3 = *(short **)(iVar8 + 0x1a8);
-        iVar6 = *(short *)(iVar8 + 0x72) * 2;
-        sVar4 = *(short *)(iVar6 + *(int *)(psVar3 + 4));
-        *(short *)(iVar8 + 0x7c) = sVar4;
-        *(unsigned short *)(iVar8 + 0x7a) = *(unsigned short *)(iVar6 + *(int *)(psVar3 + 4) + -2);
-        *(unsigned short *)(iVar8 + 0x7e) = *(unsigned short *)(iVar6 + *(int *)(psVar3 + 4) + 2);
-        if (*psVar3 < 2) {
-          sVar10 = 0;
-          uVar2 = **(unsigned int **)(param_1 + 0x154);
-          *(unsigned int *)(param_1 + 0x134) = *(unsigned int *)(param_1 + 0x158);
-          *(unsigned int *)(param_1 + 0x130) = uVar2;
-          *(unsigned int *)(param_1 + 0x138) = **(unsigned int **)(param_1 + 0x160);
-        }
-        else {
-          uVar9 = 0;
-          sVar10 = 0;
-          if (1 < (unsigned int)(*(int *)(param_1 + 0x100) / (int)sVar4)) {
-            do {
-              uVar9 = uVar9 + 1;
-              sVar10 = (short)uVar9;
-            } while (1 < (unsigned int)(*(int *)(param_1 + 0x100) / (int)sVar4) >> (uVar9 & 0x3f));
-          }
-          if (*(int *)(param_1 + 0xf4) <= (int)sVar10) {
-            return 0xffffffff80040002;
-          }
-          if (0 < sVar10) {
-            sVar7 = 0;
-            do {
-              sVar7 = sVar7 + 1;
-            } while (sVar7 < sVar10);
-          }
-          *(unsigned int *)(param_1 + 0x130) = *(unsigned int *)(*(int *)(param_1 + 0x154) + sVar10 * 4)
-          ;
-          *(int *)(param_1 + 0x134) = sVar10 * 0x74 + *(int *)(param_1 + 0x158);
-          *(unsigned int *)(param_1 + 0x138) = *(unsigned int *)(*(int *)(param_1 + 0x160) + sVar10 * 4)
-          ;
-        }
-        *(int *)(param_1 + 0x10c) =
-             (*(int *)(param_1 + 0x114) * (int)sVar4) / *(int *)(param_1 + 0x100);
-        *(int *)(param_1 + 0x108) =
-             (*(int *)(param_1 + 0x110) * (int)sVar4) / *(int *)(param_1 + 0x100);
-        *(short *)(iVar8 + 0x76) = sVar4;
-        *(int *)(iVar8 + 0x24) = *(int *)(param_1 + 0x10c) - *(int *)(param_1 + 0x108);
-        if (*(int *)(param_1 + 0x28) == 1) {
-          iVar6 = (int)((double)((float)((double)(*(float *)(param_1 + 0x18c) *
-                                                 (float)(__int64)(int)sVar4) * dVar12) /
-                                (float)(__int64)*(int *)(param_1 + 0x50)) + dVar11);
-          *(int *)(param_1 + 0x194) = iVar6;
-          if (*(short *)(iVar8 + 0x76) < iVar6) {
-            *(int *)(param_1 + 0x194) = (int)*(short *)(iVar8 + 0x76);
-          }
-          *(unsigned int *)(param_1 + 400) = *(unsigned int *)(sVar10 * 4 + *(int *)(param_1 + 0x19c));
-        }
-        fn_82C2C918(param_1,iVar8);
-        if (iVar5 == 0) {
-          fn_82C2CA28(param_1,*(unsigned short *)(iVar8 + 0x78));
-        }
-        fn_82A6E1C0(param_1,1,*(unsigned short *)(iVar8 + 0x7a),*(unsigned short *)(iVar8 + 0x7c),
-                     iVar8 + 0x80,iVar8 + 0x82);
-        fn_82A6E290(param_1,1,*(unsigned short *)(iVar8 + 0x7c),*(unsigned short *)(iVar8 + 0x7e),
-                     *(unsigned int *)(iVar8 + 0x8c),iVar8 + 0x84,iVar8 + 0x86);
-        iVar5 = (int)(short)((short)iVar5 + 1);
-        iVar6 = iVar5 << 1;
-      } while (iVar5 < *(short *)(param_1 + 0x244));
-    }
-    fn_82A6E360(param_1);
-  }
-  return 0;
+    return n;
 }
 
+int fn_82A69FD8(Decoder_82A69FD8 *dec)
+{
+    int hr = 0;
+    short iCh;
+    short iSize;
+    short i;
+    short size;
+    Channel_82A69FD8 *ch;
+
+    if (dec->mode == 1) {
+        for (iCh = 0; iCh < dec->numChannels; iCh++) {
+            ch = &dec->channels[dec->channelIndex[iCh]];
+            ch->size = ch->curSize = ch->tile->sizes[ch->sizeIndex];
+        }
+        goto exit;
+    }
+    if (dec->mode != 0) {
+        goto exit;
+    }
+    for (iCh = 0; iCh < dec->numChannels; iCh++) {
+        Tile_82A69FD8 *tile;
+        int index;
+        ch = &dec->channels[dec->channelIndex[iCh]];
+        tile = ch->tile;
+        index = ch->sizeIndex;
+        size = tile->sizes[index];
+        ch->curSize = size;
+        ch->prevSize = tile->sizes[index - 1];
+        ch->nextSize = tile->sizes[index + 1];
+        if (tile->count > 1) {
+            iSize = log2u(dec->frameSize / size);
+            if (iSize >= dec->numSizes) {
+                hr = 0x80040002;
+                goto exit;
+            }
+            /* The original keeps this empty counting loop (its body was compiled out). */
+            for (i = 0; i < iSize; i++) {
+            }
+            dec->barkTable = dec->barkTables[iSize];
+            dec->bandTable = dec->bandTables + iSize * 0x74;
+            dec->countTable = dec->countTables[iSize];
+        } else {
+            iSize = 0;
+            dec->barkTable = dec->barkTables[0];
+            dec->bandTable = dec->bandTables;
+            dec->countTable = dec->countTables[0];
+        }
+        dec->highCutoff = dec->highFreq * size / dec->frameSize;
+        dec->lowCutoff = dec->lowFreq * size / dec->frameSize;
+        ch->size = size;
+        ch->span = dec->highCutoff - dec->lowCutoff;
+        if (dec->weighting == 1) {
+            dec->weightLimit = (int)(dec->weightFactor * (float)size * 2.0f / (float)dec->sampleRate + 0.5f);
+            if (dec->weightLimit > ch->size) {
+                dec->weightLimit = ch->size;
+            }
+            dec->weightTable = dec->weightTables[iSize];
+        }
+        fn_82C2C918(dec, ch);
+        if (iCh == 0) {
+            fn_82C2CA28(dec, ch->band);
+        }
+        fn_82A6E1C0(dec, 1, ch->prevSize, ch->curSize, &ch->lowA, &ch->lowB);
+        fn_82A6E290(dec, 1, ch->curSize, ch->nextSize, ch->weights, &ch->highA, &ch->highB);
+    }
+    fn_82A6E360(dec);
+exit:
+    return hr;
+}

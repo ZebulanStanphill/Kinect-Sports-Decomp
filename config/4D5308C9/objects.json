@@ -192704,9 +192704,10 @@
         ]
       },
       "auto_match/func_82A69FD8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
+          "/O2",
+          "/Oc"
         ]
       },
       "auto_match/func_82A6A338.c": {
