@@ -98642,7 +98642,7 @@ auto_match/func_828BC798.cpp:
 	.pdata      start:0x822054B8 end:0x822054C0
 	.text       start:0x828BC798 end:0x828BCA74
 
-auto_match/func_828BCA78.c:
+auto_match/func_828BCA78.cpp:
 	.pdata      start:0x822054C0 end:0x822054C8
 	.text       start:0x828BCA78 end:0x828BCB84
 

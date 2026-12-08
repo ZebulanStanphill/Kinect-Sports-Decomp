@@ -72469,7 +72469,7 @@
         ]
       },
       "auto_match/func_8257AE28.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -163723,11 +163723,12 @@
         ],
         "vc_include": true
       },
-      "auto_match/func_828BCA78.c": {
-        "status": "NonMatching",
+      "auto_match/func_828BCA78.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O2"
+        ],
+        "vc_include": true
       },
       "auto_match/func_828BCB88.c": {
         "status": "Matching",
@@ -295140,9 +295141,9 @@
         ]
       },
       "auto_match/func_82FE7690.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O2"
         ]
       },
       "auto_match/func_82FE7768.c": {
