@@ -7278,7 +7278,7 @@ auto_match/func_822746B8.c:
 	.pdata      start:0x821E0058 end:0x821E0060
 	.text       start:0x822746B8 end:0x82274768
 
-auto_match/func_82274768.c:
+auto_match/func_82274768.cpp:
 	.pdata      start:0x821E0060 end:0x821E0068
 	.text       start:0x82274768 end:0x82274A10
 
