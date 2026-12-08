@@ -18,8 +18,7 @@ typedef struct {
 extern int fn_82A476E0(void *q, unsigned int *out);
 extern void fn_82A47B28(List_82A443F0 *l, Node_82A443F0 *n);
 
-static __forceinline Node_82A443F0 *Find(List_82A443F0 *l, unsigned int key)
-{
+static __forceinline Node_82A443F0 *Find(List_82A443F0 *l, unsigned int key) {
   Node_82A443F0 *n = l->head;
   while (n != 0) {
     if (n->key == key)
@@ -28,8 +27,7 @@ static __forceinline Node_82A443F0 *Find(List_82A443F0 *l, unsigned int key)
   }
   return 0;
 }
-void fn_82A443F0(Obj_82A443F0 *o)
-{
+void fn_82A443F0(Obj_82A443F0 *o) {
   unsigned int key = 0;
   while (fn_82A476E0(o->queue, &key) != 0) {
     List_82A443F0 *l = &o->list;
