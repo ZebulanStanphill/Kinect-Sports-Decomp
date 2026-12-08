@@ -1,139 +1,55 @@
-void fn_8308B0C0(int param_1,unsigned int param_2)
+typedef struct Endpoint_8308B0C0 {
+    unsigned short pos;
+    unsigned short handle;
+} Endpoint_8308B0C0;
 
+typedef struct Box_8308B0C0 {
+    unsigned short edges[6];
+    int pad;
+} Box_8308B0C0;
+
+typedef struct Axis_8308B0C0 {
+    Endpoint_8308B0C0 *endpoints;
+    int count;
+    int capacity;
+} Axis_8308B0C0;
+
+typedef struct Sweep_8308B0C0 {
+    char pad0[0xa0];
+    Box_8308B0C0 *boxes;
+    char pad1[0xac - 0xa4];
+    Axis_8308B0C0 axes[3];
+} Sweep_8308B0C0;
+
+static __forceinline void SortEdgeDown(Box_8308B0C0 *boxes, Endpoint_8308B0C0 *endpoints,
+                                       unsigned short *slot, int edge, unsigned int handle)
 {
-  unsigned short uVar1;
-  int iVar2;
-  short sVar3;
-  unsigned short *puVar4;
-  short *psVar5;
-  unsigned int uVar6;
-  unsigned short uVar7;
-  unsigned short uVar8;
-  short *psVar9;
-  
-  iVar2 = *(int *)(param_1 + 0xa0);
-  puVar4 = (unsigned short *)(param_2 * 0x10 + iVar2);
-  uVar6 = (unsigned int)puVar4[4];
-  psVar9 = (short *)(uVar6 * 4 + *(int *)(param_1 + 0xac));
-  psVar5 = psVar9 + -2;
-  uVar8 = puVar4[4];
-  if (*psVar9 == psVar9[-2]) {
-    do {
-      uVar7 = (unsigned short)uVar6;
-      uVar1 = psVar5[1];
-      uVar8 = uVar7;
-      if (uVar1 <= param_2) break;
-      uVar6 = uVar6 - 1;
-      uVar8 = (unsigned short)uVar6;
-      *(unsigned int *)psVar9 = *(unsigned int *)psVar5;
-      *(unsigned short *)((unsigned int)uVar1 * 0x10 + iVar2 + 8) = uVar7;
-      psVar9 = psVar9 + -2;
-      psVar5 = psVar5 + -2;
-    } while (*psVar9 == *psVar5);
-  }
-  sVar3 = (short)param_2;
-  psVar9[1] = sVar3;
-  puVar4[4] = uVar8;
-  uVar6 = (unsigned int)puVar4[5];
-  psVar9 = (short *)(uVar6 * 4 + *(int *)(param_1 + 0xac));
-  psVar5 = psVar9 + -2;
-  uVar8 = puVar4[5];
-  if (*psVar9 == psVar9[-2]) {
-    do {
-      uVar7 = (unsigned short)uVar6;
-      uVar1 = psVar5[1];
-      uVar8 = uVar7;
-      if (uVar1 <= param_2) break;
-      uVar6 = uVar6 - 1;
-      uVar8 = (unsigned short)uVar6;
-      *(unsigned int *)psVar9 = *(unsigned int *)psVar5;
-      *(unsigned short *)((unsigned int)uVar1 * 0x10 + iVar2 + 10) = uVar7;
-      psVar9 = psVar9 + -2;
-      psVar5 = psVar5 + -2;
-    } while (*psVar9 == *psVar5);
-  }
-  psVar9[1] = sVar3;
-  puVar4[5] = uVar8;
-  uVar6 = (unsigned int)*puVar4;
-  psVar5 = (short *)(uVar6 * 4 + *(int *)(param_1 + 0xb8));
-  psVar9 = psVar5 + -2;
-  uVar8 = *puVar4;
-  if (*psVar5 == psVar5[-2]) {
-    do {
-      uVar7 = (unsigned short)uVar6;
-      uVar1 = psVar9[1];
-      uVar8 = uVar7;
-      if (uVar1 <= param_2) break;
-      uVar6 = uVar6 - 1;
-      uVar8 = (unsigned short)uVar6;
-      *(unsigned int *)psVar5 = *(unsigned int *)psVar9;
-      *(unsigned short *)((unsigned int)uVar1 * 0x10 + iVar2) = uVar7;
-      psVar9 = psVar9 + -2;
-      psVar5 = psVar5 + -2;
-    } while (*psVar5 == *psVar9);
-  }
-  psVar5[1] = sVar3;
-  *puVar4 = uVar8;
-  uVar6 = (unsigned int)puVar4[2];
-  psVar5 = (short *)(uVar6 * 4 + *(int *)(param_1 + 0xb8));
-  psVar9 = psVar5 + -2;
-  uVar8 = puVar4[2];
-  if (*psVar5 == psVar5[-2]) {
-    do {
-      uVar7 = (unsigned short)uVar6;
-      uVar1 = psVar9[1];
-      uVar8 = uVar7;
-      if (uVar1 <= param_2) break;
-      uVar6 = uVar6 - 1;
-      uVar8 = (unsigned short)uVar6;
-      *(unsigned int *)psVar5 = *(unsigned int *)psVar9;
-      *(unsigned short *)((unsigned int)uVar1 * 0x10 + iVar2 + 4) = uVar7;
-      psVar9 = psVar9 + -2;
-      psVar5 = psVar5 + -2;
-    } while (*psVar5 == *psVar9);
-  }
-  psVar5[1] = sVar3;
-  puVar4[2] = uVar8;
-  uVar6 = (unsigned int)puVar4[1];
-  psVar5 = (short *)(uVar6 * 4 + *(int *)(param_1 + 0xc4));
-  psVar9 = psVar5 + -2;
-  uVar8 = puVar4[1];
-  if (*psVar5 == psVar5[-2]) {
-    do {
-      uVar7 = (unsigned short)uVar6;
-      uVar1 = psVar9[1];
-      uVar8 = uVar7;
-      if (uVar1 <= param_2) break;
-      uVar6 = uVar6 - 1;
-      uVar8 = (unsigned short)uVar6;
-      *(unsigned int *)psVar5 = *(unsigned int *)psVar9;
-      *(unsigned short *)((unsigned int)uVar1 * 0x10 + iVar2 + 2) = uVar7;
-      psVar9 = psVar9 + -2;
-      psVar5 = psVar5 + -2;
-    } while (*psVar5 == *psVar9);
-  }
-  psVar5[1] = sVar3;
-  puVar4[1] = uVar8;
-  uVar6 = (unsigned int)puVar4[3];
-  psVar5 = (short *)(uVar6 * 4 + *(int *)(param_1 + 0xc4));
-  psVar9 = psVar5 + -2;
-  uVar8 = puVar4[3];
-  if (*psVar5 == psVar5[-2]) {
-    do {
-      uVar7 = (unsigned short)uVar6;
-      uVar1 = psVar9[1];
-      uVar8 = uVar7;
-      if (uVar1 <= param_2) break;
-      uVar6 = uVar6 - 1;
-      uVar8 = (unsigned short)uVar6;
-      *(unsigned int *)psVar5 = *(unsigned int *)psVar9;
-      *(unsigned short *)((unsigned int)uVar1 * 0x10 + iVar2 + 6) = uVar7;
-      psVar9 = psVar9 + -2;
-      psVar5 = psVar5 + -2;
-    } while (*psVar5 == *psVar9);
-  }
-  psVar5[1] = sVar3;
-  puVar4[3] = uVar8;
-  return;
+    unsigned int index = *slot;
+    Endpoint_8308B0C0 *ep = &endpoints[index];
+
+    while (ep->pos == ep[-1].pos) {
+        unsigned short other = ep[-1].handle;
+        if (handle >= other) {
+            break;
+        }
+        *ep = ep[-1];
+        boxes[other].edges[edge] = (unsigned short)index;
+        index--;
+        ep--;
+    }
+    ep->handle = (unsigned short)handle;
+    *slot = (unsigned short)index;
 }
 
+void fn_8308B0C0(Sweep_8308B0C0 *self, unsigned int handle)
+{
+    Box_8308B0C0 *boxes = self->boxes;
+    Box_8308B0C0 *box = &boxes[handle];
+
+    SortEdgeDown(boxes, self->axes[0].endpoints, &box->edges[4], 4, handle);
+    SortEdgeDown(boxes, self->axes[0].endpoints, &box->edges[5], 5, handle);
+    SortEdgeDown(boxes, self->axes[1].endpoints, &box->edges[0], 0, handle);
+    SortEdgeDown(boxes, self->axes[1].endpoints, &box->edges[2], 2, handle);
+    SortEdgeDown(boxes, self->axes[2].endpoints, &box->edges[1], 1, handle);
+    SortEdgeDown(boxes, self->axes[2].endpoints, &box->edges[3], 3, handle);
+}

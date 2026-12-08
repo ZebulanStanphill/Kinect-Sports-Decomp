@@ -1,115 +1,105 @@
-extern int fn_82FA5060();
-extern unsigned int lbl_831BC770;
+typedef struct Entry_8304EAF8 {
+    int key;
+    unsigned int offset;
+    int value;
+} Entry_8304EAF8;
 
+typedef struct Table_8304EAF8 {
+    int pad0;
+    unsigned int count;      /* 0x04 */
+    Entry_8304EAF8 *entries; /* 0x08 */
+} Table_8304EAF8;
 
-void fn_8304EAF8(int param_1,int param_2,int param_3,unsigned int param_4,unsigned int param_5,unsigned int param_6,
-                  char param_7,unsigned int *param_8)
+typedef struct Source_8304EAF8 {
+    int pad0;
+    int pad4;
+    unsigned int flags; /* 0x08 */
+} Source_8304EAF8;
 
+typedef struct Ref_8304EAF8 {
+    Source_8304EAF8 *source;
+    unsigned int offset;
+    Entry_8304EAF8 entry;
+} Ref_8304EAF8;
+
+typedef struct Range_8304EAF8 {
+    char pad0[0xe];
+    unsigned short length; /* 0x0e */
+    unsigned short count;  /* 0x10 */
+    Ref_8304EAF8 *refs;    /* 0x14 */
+} Range_8304EAF8;
+
+extern void *lbl_831BC770;
+extern void *fn_82FA5060(void *heap, unsigned int size);
+
+void fn_8304EAF8(Table_8304EAF8 *table, Source_8304EAF8 *source, Range_8304EAF8 *range, unsigned int start,
+                 unsigned int wrapStart, unsigned int wrapEnd, unsigned char wrapped, unsigned int *lengthPtr)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int *piVar6;
-  unsigned int uVar7;
-  
-  if ((*(int *)(param_1 + 8) != 0) && ((*(unsigned int *)(param_2 + 8) & 4) != 0)) {
-    if (param_8 == (unsigned int *)0x0) {
-      uVar7 = (unsigned int)*(unsigned short *)(param_3 + 0xe);
-    }
-    else {
-      uVar7 = *param_8;
-    }
-    *(unsigned int *)(param_3 + 0x14) = 0;
-    *(unsigned short *)(param_3 + 0x10) = 0;
-    if (param_7 == '\0') {
-      uVar4 = 0;
-      if (*(int *)(param_1 + 4) != 0) {
-        iVar5 = 0;
-        do {
-          uVar1 = *(unsigned int *)(iVar5 + *(int *)(param_1 + 8) + 4);
-          if ((param_4 <= uVar1) && (uVar1 < uVar7 + param_4)) {
-            *(short *)(param_3 + 0x10) = *(short *)(param_3 + 0x10) + 1;
-          }
-          uVar4 = uVar4 + 1;
-          iVar5 = iVar5 + 0xc;
-        } while (uVar4 < *(unsigned int *)(param_1 + 4));
-      }
-    }
-    else {
-      uVar4 = 0;
-      if (*(int *)(param_1 + 4) != 0) {
-        iVar5 = 0;
-        do {
-          uVar1 = *(unsigned int *)(iVar5 + *(int *)(param_1 + 8) + 4);
-          if (((param_4 <= uVar1) && (uVar1 < param_6)) ||
-             ((param_5 <= uVar1 && (uVar1 < (uVar7 - param_6) + param_4 + param_5)))) {
-            *(short *)(param_3 + 0x10) = *(short *)(param_3 + 0x10) + 1;
-          }
-          uVar4 = uVar4 + 1;
-          iVar5 = iVar5 + 0xc;
-        } while (uVar4 < *(unsigned int *)(param_1 + 4));
-      }
-    }
-    if ((unsigned __int64)*(unsigned short *)(param_3 + 0x10) != 0) {
-      piVar2 = (int *)fn_82FA5060(lbl_831BC770,(unsigned __int64)*(unsigned short *)(param_3 + 0x10) * 0x14);
-      *(int **)(param_3 + 0x14) = piVar2;
-      if (piVar2 == (int *)0x0) {
-        *(unsigned short *)(param_3 + 0x10) = 0;
-      }
-      else {
-        uVar4 = 0;
-        if (param_7 == '\0') {
-          if (*(int *)(param_1 + 4) != 0) {
-            piVar6 = piVar2 + 2;
-            iVar5 = 0;
-            piVar2 = piVar2 + -5;
-            do {
-              uVar1 = *(unsigned int *)(iVar5 + *(int *)(param_1 + 8) + 4);
-              if ((param_4 <= uVar1) && (uVar1 < uVar7 + param_4)) {
-                piVar2 = piVar2 + 5;
-                *piVar2 = param_2;
-                piVar6[-1] = *(int *)(iVar5 + *(int *)(param_1 + 8) + 4) - param_4;
-                iVar3 = iVar5 + *(int *)(param_1 + 8);
-                *piVar6 = *(int *)(iVar5 + *(int *)(param_1 + 8));
-                piVar6[1] = *(int *)(iVar3 + 4);
-                piVar6[2] = *(int *)(iVar3 + 8);
-                piVar6 = piVar6 + 5;
-              }
-              uVar4 = uVar4 + 1;
-              iVar5 = iVar5 + 0xc;
-            } while (uVar4 < *(unsigned int *)(param_1 + 4));
-          }
-        }
-        else if (*(int *)(param_1 + 4) != 0) {
-          iVar5 = 0;
-          do {
-            uVar1 = *(unsigned int *)(iVar5 + *(int *)(param_1 + 8) + 4);
-            if (((param_4 <= uVar1) && (uVar1 < param_6)) ||
-               ((param_5 <= uVar1 && (uVar1 < (uVar7 - param_6) + param_4 + param_5)))) {
-              *piVar2 = param_2;
-              uVar1 = *(unsigned int *)(iVar5 + *(int *)(param_1 + 8) + 4);
-              iVar3 = uVar1 - param_4;
-              if (uVar1 < param_4) {
-                piVar2[1] = (iVar3 - param_5) + param_6;
-              }
-              else {
-                piVar2[1] = iVar3;
-              }
-              iVar3 = iVar5 + *(int *)(param_1 + 8);
-              piVar2[2] = *(int *)(iVar5 + *(int *)(param_1 + 8));
-              piVar2[3] = *(int *)(iVar3 + 4);
-              piVar2[4] = *(int *)(iVar3 + 8);
-              piVar2 = piVar2 + 5;
-            }
-            uVar4 = uVar4 + 1;
-            iVar5 = iVar5 + 0xc;
-          } while (uVar4 < *(unsigned int *)(param_1 + 4));
-        }
-      }
-    }
-  }
-  return;
-}
+    unsigned int length;
+    unsigned int offset;
+    unsigned int i;
+    Ref_8304EAF8 *ref;
 
+    if (table->entries == 0 || !(source->flags & 4)) {
+        return;
+    }
+    if (lengthPtr != 0) {
+        length = *lengthPtr;
+    } else {
+        length = range->length;
+    }
+    range->refs = 0;
+    range->count = 0;
+    if (wrapped) {
+        for (i = 0; i < table->count; i++) {
+            offset = table->entries[i].offset;
+            if ((offset >= start && offset < wrapEnd) ||
+                (offset >= wrapStart && offset < length - wrapEnd + start + wrapStart)) {
+                range->count++;
+            }
+        }
+    } else {
+        for (i = 0; i < table->count; i++) {
+            offset = table->entries[i].offset;
+            if (offset >= start && offset < length + start) {
+                range->count++;
+            }
+        }
+    }
+    if (range->count == 0) {
+        return;
+    }
+    range->refs = (Ref_8304EAF8 *)fn_82FA5060(lbl_831BC770, range->count * sizeof(Ref_8304EAF8));
+    if (range->refs != 0) {
+        ref = range->refs;
+        if (wrapped) {
+            for (i = 0; i < table->count; i++) {
+                offset = table->entries[i].offset;
+                if ((offset >= start && offset < wrapEnd) ||
+                    (offset >= wrapStart && offset < length - wrapEnd + start + wrapStart)) {
+                    ref->source = source;
+                    offset = table->entries[i].offset;
+                    if (offset >= start) {
+                        ref->offset = offset - start;
+                    } else {
+                        ref->offset = offset - start - wrapStart + wrapEnd;
+                    }
+                    ref->entry = table->entries[i];
+                    ref++;
+                }
+            }
+        } else {
+            for (i = 0; i < table->count; i++) {
+                offset = table->entries[i].offset;
+                if (offset >= start && offset < length + start) {
+                    ref->source = source;
+                    ref->offset = table->entries[i].offset - start;
+                    ref->entry = table->entries[i];
+                    ref++;
+                }
+            }
+        }
+    } else {
+        range->count = 0;
+    }
+}

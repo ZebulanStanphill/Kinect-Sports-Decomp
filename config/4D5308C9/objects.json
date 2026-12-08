@@ -188102,9 +188102,9 @@
         ]
       },
       "auto_match/func_82A3C650.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
+          "/O1"
         ]
       },
       "auto_match/func_82A3CCB0.c": {
@@ -309571,7 +309571,7 @@
         ]
       },
       "auto_match/func_8304EAF8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -316898,7 +316898,7 @@
         ]
       },
       "auto_match/func_8308B0C0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
