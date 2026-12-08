@@ -119014,7 +119014,7 @@
         ]
       },
       "auto_match/func_827673B0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -222289,7 +222289,7 @@
         ]
       },
       "auto_match/func_82C53608.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
