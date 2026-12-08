@@ -74,3 +74,5 @@ const void *const sym_8213C484[16] = {
 };
 
 const char sym_8213C4C4[30] = "hkpRagdollConstraintDataAtoms";
+
+__declspec(align(4)) const char sym_8213C4E4[25] = "hkpRagdollConstraintData";

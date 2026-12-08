@@ -48,3 +48,7 @@ const unsigned int lbl_82191650[41] = {
     (unsigned int)fn_824FB738, 0x40C90FDBu,
     0x00000000u,
 };
+
+const unsigned char lbl_821916F4[8] = {
+    0x40, 0x90, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00,
+};

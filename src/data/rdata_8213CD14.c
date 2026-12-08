@@ -40,3 +40,10 @@ const void *const sym_8213CD14[26] = {
     (const void *)fn_82D9B7C8, (const void *)fn_82D9B790,
     (const void *)fn_82D9B820, (const void *)ext_82D932A8,
 };
+
+const unsigned char sym_8213CD7C[20] = {
+    0x68, 0x6B, 0x70, 0x54, 0x68, 0x69, 0x6E, 0x42, 0x6F, 0x78, 0x4D, 0x6F,
+    0x74, 0x69, 0x6F, 0x6E, 0x00, 0x00, 0x00, 0x00,
+};
+
+const char sym_8213CD90[39] = "useVelocityTargetFromConstraintTargets";

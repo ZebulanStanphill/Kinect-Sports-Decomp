@@ -2,26 +2,52 @@ const char sym_82006CE4[8] = "valueOf";
 
 const char sym_82006CEC[8] = "unshift";
 
-const char sym_82006CF4[9] = "toString";
+const unsigned char sym_82006CF4[12] = {
+    0x74, 0x6F, 0x53, 0x74, 0x72, 0x69, 0x6E, 0x67, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82006D00[7] = "splice";
+const unsigned char sym_82006D00[8] = {
+    0x73, 0x70, 0x6C, 0x69, 0x63, 0x65, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82006D08[7] = "sortOn";
+const unsigned char sym_82006D08[8] = {
+    0x73, 0x6F, 0x72, 0x74, 0x4F, 0x6E, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82006D10[5] = "sort";
+const unsigned char sym_82006D10[8] = {
+    0x73, 0x6F, 0x72, 0x74, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82006D18[6] = "slice";
+const unsigned char sym_82006D18[8] = {
+    0x73, 0x6C, 0x69, 0x63, 0x65, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82006D20[6] = "shift";
+const unsigned char sym_82006D20[8] = {
+    0x73, 0x68, 0x69, 0x66, 0x74, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82006D28[8] = "reverse";
+const char sym_82006D28[8] = "reverse";
 
 const char sym_82006D30[4] = "pop";
 
-const char sym_82006D34[5] = "join";
+const unsigned char sym_82006D34[8] = {
+    0x6A, 0x6F, 0x69, 0x6E, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82006D3C[7] = "concat";
+const unsigned char sym_82006D3C[8] = {
+    0x63, 0x6F, 0x6E, 0x63, 0x61, 0x74, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82006D44[11] = "UNIQUESORT";
+const unsigned char sym_82006D44[12] = {
+    0x55, 0x4E, 0x49, 0x51, 0x55, 0x45, 0x53, 0x4F, 0x52, 0x54, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82006D50[19] = "RETURNINDEXEDARRAY";
+const char sym_82006D50[19] = "RETURNINDEXEDARRAY";
+
+__declspec(align(2)) const char sym_82006D64[8] = "NUMERIC";
+
+const unsigned char sym_82006D6C[8] = {
+    0x4C, 0x4F, 0x43, 0x41, 0x4C, 0x45, 0x00, 0x00,
+};
+
+const char sym_82006D74[11] = "DESCENDING";

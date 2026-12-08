@@ -47,3 +47,15 @@ __declspec(allocate(".data")) unsigned char lbl_83214498[4] = { 0 };
 __declspec(allocate(".data")) unsigned char lbl_8321449C[16] = { 0 };
 
 __declspec(allocate(".data")) unsigned char lbl_832144AC[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_832144B0[8] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_832144B8[8] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_832144C0[24] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_832144D8[24] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_832144F0[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_832144F4[1] = { 0 };

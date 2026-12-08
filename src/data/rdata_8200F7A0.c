@@ -1,4 +1,5 @@
 extern void fn_826829A0(void);
+extern void fn_82682B70(void);
 extern void fn_82682C98(void);
 extern void fn_8269A458(void);
 extern void fn_8269A4D8(void);
@@ -46,17 +47,25 @@ extern void fn_826A1248(void);
 extern void fn_826A12B8(void);
 extern void fn_826A12D8(void);
 extern void fn_826A1798(void);
+extern void fn_826A4608(void);
+extern void fn_826A4618(void);
+extern void fn_826BD970(void);
 extern void fn_826BDF50(void);
 extern void fn_826BEC28(void);
 extern void fn_826BF568(void);
+extern void fn_826BF580(void);
 extern void fn_826C0568(void);
 extern void fn_826C0BA8(void);
+extern void fn_826C1328(void);
 extern void fn_826C1370(void);
 extern void fn_826C1BA0(void);
 extern void fn_826C1FF8(void);
 extern void fn_826C2350(void);
 extern void fn_826C25E8(void);
 extern void fn_826C2C50(void);
+extern void fn_826C2EC0(void);
+extern void fn_826C2EC8(void);
+extern void fn_826C3620(void);
 extern void fn_826C50E8(void);
 extern void fn_826C8E98(void);
 extern void fn_826EA050(void);
@@ -102,6 +111,11 @@ extern void fn_82719178(void);
 extern void fn_827195D8(void);
 extern void fn_827197E8(void);
 extern void fn_827198C0(void);
+extern void fn_82719FF0(void);
+extern void fn_8271A2A8(void);
+extern void fn_8271A780(void);
+extern void fn_8271B368(void);
+extern void fn_8273C770(void);
 
 const void *const lbl_8200F7A0[22] = {
     (const void *)fn_82716F40, (const void *)fn_8269AB20,
@@ -188,3 +202,50 @@ const void *const lbl_8200F99C[11] = {
     (const void *)fn_8269AB20, (const void *)fn_827195D8,
     0,
 };
+
+const unsigned char sym_8200F9C8[84] = {
+    0x47, 0x46, 0x78, 0x42, 0x75, 0x74, 0x74, 0x6F, 0x6E, 0x43, 0x68, 0x61,
+    0x72, 0x61, 0x63, 0x74, 0x65, 0x72, 0x44, 0x65, 0x66, 0x3A, 0x3A, 0x52,
+    0x65, 0x61, 0x64, 0x3A, 0x20, 0x41, 0x75, 0x64, 0x69, 0x6F, 0x20, 0x6C,
+    0x69, 0x62, 0x72, 0x61, 0x72, 0x79, 0x20, 0x69, 0x73, 0x20, 0x6E, 0x6F,
+    0x74, 0x20, 0x73, 0x65, 0x74, 0x2E, 0x20, 0x53, 0x6B, 0x69, 0x70, 0x70,
+    0x69, 0x6E, 0x67, 0x20, 0x73, 0x6F, 0x75, 0x6E, 0x64, 0x20, 0x64, 0x65,
+    0x66, 0x69, 0x6E, 0x69, 0x74, 0x69, 0x6F, 0x6E, 0x73, 0x2E, 0x00, 0x00,
+};
+
+const unsigned char sym_8200FA1C[12] = {
+    0x75, 0x6E, 0x6C, 0x6F, 0x61, 0x64, 0x43, 0x6C, 0x69, 0x70, 0x00, 0x00,
+};
+
+const unsigned char sym_8200FA28[12] = {
+    0x6C, 0x6F, 0x61, 0x64, 0x43, 0x6C, 0x69, 0x70, 0x00, 0x00, 0x00, 0x00,
+};
+
+const char sym_8200FA34[12] = "getProgress";
+
+const void *const lbl_8200FA40[8] = {
+    (const void *)sym_8200FA34, (const void *)fn_8271A780,
+    (const void *)sym_8200FA28, (const void *)fn_82719FF0,
+    (const void *)sym_8200FA1C, (const void *)fn_8271A2A8,
+    0, 0,
+};
+
+const void *const lbl_8200FA60[17] = {
+    (const void *)fn_826BF580, (const void *)fn_826C1328,
+    (const void *)fn_8273C770, (const void *)fn_826EA050,
+    (const void *)fn_826BD970, (const void *)fn_82682B70,
+    (const void *)fn_8269AB20, (const void *)fn_8269AB20,
+    (const void *)fn_826EA050, (const void *)fn_826C2EC0,
+    (const void *)fn_826C3620, (const void *)fn_826A4608,
+    (const void *)fn_826C2EC8, (const void *)fn_8269AA80,
+    (const void *)fn_8269AB20, (const void *)fn_8271B368,
+    (const void *)fn_826A4618,
+};
+
+const unsigned char sym_8200FAA4[12] = {
+    0x62, 0x79, 0x74, 0x65, 0x73, 0x54, 0x6F, 0x74, 0x61, 0x6C, 0x00, 0x00,
+};
+
+const char sym_8200FAB0[12] = "bytesLoaded";
+
+const char sym_8200FABC[15] = "onLoadComplete";

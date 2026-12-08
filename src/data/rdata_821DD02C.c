@@ -13,3 +13,27 @@ const unsigned int sym_821DD048[5] = {
     0x00000000u, (unsigned int)ext_831BD1E0,
     (unsigned int)ext_821DCFFC,
 };
+
+const void *const sym_821DD05C[5] = {
+    0, 0,
+    0, (const void *)ext_831BD1E0,
+    (const void *)ext_821DCFFC,
+};
+
+const unsigned int sym_821DD070[5] = {
+    0x00000000u, 0x00000004u,
+    0x00000000u, (unsigned int)ext_831BD1E0,
+    (unsigned int)ext_821DCFFC,
+};
+
+const unsigned int sym_821DD084[5] = {
+    0x00000000u, 0x00000008u,
+    0x00000000u, (unsigned int)ext_831BD1E0,
+    (unsigned int)ext_821DCFFC,
+};
+
+const unsigned int sym_821DD098[5] = {
+    0x00000000u, 0x00000014u,
+    0x00000000u, (unsigned int)ext_831BD1E0,
+    (unsigned int)ext_821DCFFC,
+};

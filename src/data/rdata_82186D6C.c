@@ -1,0 +1,11 @@
+const unsigned char lbl_82186D6C[4] = {
+    0xBF, 0xB2, 0xB8, 0xC2,
+};
+
+const unsigned char lbl_82186D70[4] = {
+    0x3F, 0xB2, 0xB8, 0xC2,
+};
+
+const unsigned char lbl_82186D74[4] = {
+    0xBF, 0x86, 0x0A, 0x92,
+};

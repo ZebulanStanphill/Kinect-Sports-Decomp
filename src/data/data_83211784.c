@@ -37,3 +37,7 @@ __declspec(allocate(".data")) unsigned char lbl_83211884[4] = { 0 };
 __declspec(allocate(".data")) unsigned char lbl_83211888[4] = { 0 };
 
 __declspec(allocate(".data")) unsigned char lbl_8321188C[8] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83211894[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83211898[8] = { 0 };

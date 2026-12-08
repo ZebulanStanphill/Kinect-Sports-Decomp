@@ -1,37 +1,171 @@
+extern void fn_8235A780(void);
+extern void fn_8236D750(void);
+extern void fn_8236D758(void);
+extern void fn_82479BB0(void);
+extern void fn_8247A5A8(void);
+extern void fn_8247A780(void);
+extern void fn_8247A7A8(void);
+extern void fn_8247B560(void);
+extern void fn_8247B5D8(void);
+extern void fn_8247B678(void);
+extern void fn_8247B688(void);
+extern void fn_8247B700(void);
+extern void fn_8247B710(void);
+extern void fn_8247B788(void);
+extern void fn_8247B7D0(void);
+extern void fn_8247B7E0(void);
+extern void fn_8247B858(void);
+extern void fn_8247B860(void);
+extern void fn_8247B870(void);
+extern void fn_8247B8E8(void);
+extern void fn_8247B8F8(void);
+extern void fn_8247B970(void);
+extern void fn_8247B980(void);
+extern void fn_8247B9F8(void);
+extern void fn_8247BA08(void);
+extern void fn_8247BA80(void);
+extern void fn_8247BA90(void);
+extern void fn_8247BB08(void);
+extern void fn_82BA02A8(void);
+
 const char sym_821BD1F4[12] = "eventselect";
 
-const char sym_821BD200[13] = "change_event";
+const unsigned char sym_821BD200[16] = {
+    0x63, 0x68, 0x61, 0x6E, 0x67, 0x65, 0x5F, 0x65, 0x76, 0x65, 0x6E, 0x74,
+    0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_821BD210[12] = "reviewsport";
+const char sym_821BD210[12] = "reviewsport";
 
 const char sym_821BD21C[12] = "reviewevent";
 
-const char sym_821BD228[11] = "reviewteam";
+const unsigned char sym_821BD228[12] = {
+    0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x74, 0x65, 0x61, 0x6D, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_821BD234[10] = "startgame";
+const unsigned char sym_821BD234[12] = {
+    0x73, 0x74, 0x61, 0x72, 0x74, 0x67, 0x61, 0x6D, 0x65, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_821BD240[38] = "reviewscreen_changeopponentdifficulty";
+const unsigned char sym_821BD240[40] = {
+    0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x73, 0x63, 0x72, 0x65, 0x65, 0x6E,
+    0x5F, 0x63, 0x68, 0x61, 0x6E, 0x67, 0x65, 0x6F, 0x70, 0x70, 0x6F, 0x6E,
+    0x65, 0x6E, 0x74, 0x64, 0x69, 0x66, 0x66, 0x69, 0x63, 0x75, 0x6C, 0x74,
+    0x79, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_821BD268[28] = "reviewscreen_changeopponent";
+const char sym_821BD268[28] = "reviewscreen_changeopponent";
 
-const char sym_821BD284[34] = "reviewscreen_changedifficultyteam";
+const unsigned char sym_821BD284[36] = {
+    0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x73, 0x63, 0x72, 0x65, 0x65, 0x6E,
+    0x5F, 0x63, 0x68, 0x61, 0x6E, 0x67, 0x65, 0x64, 0x69, 0x66, 0x66, 0x69,
+    0x63, 0x75, 0x6C, 0x74, 0x79, 0x74, 0x65, 0x61, 0x6D, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_821BD2A8[30] = "reviewscreen_changedifficulty";
+const unsigned char sym_821BD2A8[32] = {
+    0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x73, 0x63, 0x72, 0x65, 0x65, 0x6E,
+    0x5F, 0x63, 0x68, 0x61, 0x6E, 0x67, 0x65, 0x64, 0x69, 0x66, 0x66, 0x69,
+    0x63, 0x75, 0x6C, 0x74, 0x79, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_821BD2C8[24] = "reviewscreen_changeteam";
+const char sym_821BD2C8[24] = "reviewscreen_changeteam";
 
-const char sym_821BD2E0[27] = "reviewscreen_changeplayers";
+const unsigned char sym_821BD2E0[28] = {
+    0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x73, 0x63, 0x72, 0x65, 0x65, 0x6E,
+    0x5F, 0x63, 0x68, 0x61, 0x6E, 0x67, 0x65, 0x70, 0x6C, 0x61, 0x79, 0x65,
+    0x72, 0x73, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_821BD2FC[29] = "reviewscreen_changeopponents";
+const unsigned char sym_821BD2FC[32] = {
+    0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x73, 0x63, 0x72, 0x65, 0x65, 0x6E,
+    0x5F, 0x63, 0x68, 0x61, 0x6E, 0x67, 0x65, 0x6F, 0x70, 0x70, 0x6F, 0x6E,
+    0x65, 0x6E, 0x74, 0x73, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_821BD31C[22] = "|REFERENCE_topticker|";
+const unsigned char sym_821BD31C[24] = {
+    0x7C, 0x52, 0x45, 0x46, 0x45, 0x52, 0x45, 0x4E, 0x43, 0x45, 0x5F, 0x74,
+    0x6F, 0x70, 0x74, 0x69, 0x63, 0x6B, 0x65, 0x72, 0x7C, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_821BD334[25] = "|REFERENCE_Bottomticker|";
+const unsigned char sym_821BD334[28] = {
+    0x7C, 0x52, 0x45, 0x46, 0x45, 0x52, 0x45, 0x4E, 0x43, 0x45, 0x5F, 0x42,
+    0x6F, 0x74, 0x74, 0x6F, 0x6D, 0x74, 0x69, 0x63, 0x6B, 0x65, 0x72, 0x7C,
+    0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_821BD350[9] = "frontend";
+const unsigned char sym_821BD350[12] = {
+    0x66, 0x72, 0x6F, 0x6E, 0x74, 0x65, 0x6E, 0x64, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_821BD35C[54] = 
-    "AMID_BRS_bundle_incubation_olympus_costume_bundle_bin";
+const unsigned char sym_821BD35C[56] = {
+    0x41, 0x4D, 0x49, 0x44, 0x5F, 0x42, 0x52, 0x53, 0x5F, 0x62, 0x75, 0x6E,
+    0x64, 0x6C, 0x65, 0x5F, 0x69, 0x6E, 0x63, 0x75, 0x62, 0x61, 0x74, 0x69,
+    0x6F, 0x6E, 0x5F, 0x6F, 0x6C, 0x79, 0x6D, 0x70, 0x75, 0x73, 0x5F, 0x63,
+    0x6F, 0x73, 0x74, 0x75, 0x6D, 0x65, 0x5F, 0x62, 0x75, 0x6E, 0x64, 0x6C,
+    0x65, 0x5F, 0x62, 0x69, 0x6E, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_821BD394[60] = 
-    "AMID_BRS_bundle_incubation_olympus_costume_streambundle_bin";
+const char sym_821BD394[60] = "AMID_BRS_bundle_incubation_olympus_costume_streambundle_bin";
+
+const void *const lbl_821BD3D0[11] = {
+    (const void *)fn_82479BB0, (const void *)fn_82BA02A8,
+    (const void *)fn_82BA02A8, (const void *)fn_82BA02A8,
+    (const void *)fn_82BA02A8, (const void *)fn_8247A5A8,
+    (const void *)fn_82BA02A8, (const void *)fn_8247A7A8,
+    (const void *)fn_8247A780, (const void *)fn_82BA02A8,
+    (const void *)fn_82BA02A8,
+};
+
+const void *const lbl_821BD3FC[6] = {
+    (const void *)fn_8247B560, (const void *)fn_8247B5D8,
+    (const void *)fn_8247B678, (const void *)fn_8235A780,
+    (const void *)fn_8236D758, (const void *)fn_8236D750,
+};
+
+const void *const lbl_821BD414[6] = {
+    (const void *)fn_8247B688, (const void *)fn_82BA02A8,
+    (const void *)fn_8247B700, (const void *)fn_8235A780,
+    (const void *)fn_8236D758, (const void *)fn_8236D750,
+};
+
+const void *const lbl_821BD42C[6] = {
+    (const void *)fn_8247B710, (const void *)fn_8247B788,
+    (const void *)fn_8247B7D0, (const void *)fn_8235A780,
+    (const void *)fn_8236D758, (const void *)fn_8236D750,
+};
+
+const void *const lbl_821BD444[6] = {
+    (const void *)fn_8247B7E0, (const void *)fn_8247B858,
+    (const void *)fn_8247B860, (const void *)fn_8235A780,
+    (const void *)fn_8236D758, (const void *)fn_8236D750,
+};
+
+const void *const lbl_821BD45C[6] = {
+    (const void *)fn_8247B870, (const void *)fn_8247B858,
+    (const void *)fn_8247B8E8, (const void *)fn_8235A780,
+    (const void *)fn_8236D758, (const void *)fn_8236D750,
+};
+
+const void *const lbl_821BD474[6] = {
+    (const void *)fn_8247B8F8, (const void *)fn_8247B858,
+    (const void *)fn_8247B970, (const void *)fn_8235A780,
+    (const void *)fn_8236D758, (const void *)fn_8236D750,
+};
+
+const void *const lbl_821BD48C[6] = {
+    (const void *)fn_8247B980, (const void *)fn_8247B858,
+    (const void *)fn_8247B9F8, (const void *)fn_8235A780,
+    (const void *)fn_8236D758, (const void *)fn_8236D750,
+};
+
+const void *const lbl_821BD4A4[6] = {
+    (const void *)fn_8247BA08, (const void *)fn_8247B858,
+    (const void *)fn_8247BA80, (const void *)fn_8235A780,
+    (const void *)fn_8236D758, (const void *)fn_8236D750,
+};
+
+const void *const lbl_821BD4BC[6] = {
+    (const void *)fn_8247BA90, (const void *)fn_8247B858,
+    (const void *)fn_8247BB08, (const void *)fn_8235A780,
+    (const void *)fn_8236D758, (const void *)fn_8236D750,
+};

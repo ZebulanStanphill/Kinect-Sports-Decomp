@@ -1,0 +1,3 @@
+const unsigned char lbl_82167C94[4] = {
+    0xBF, 0xC0, 0x00, 0x00,
+};

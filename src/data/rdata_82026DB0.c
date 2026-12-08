@@ -1,81 +1,171 @@
+extern void _purecall(void);
+extern void fn_822DDD50(void);
+extern void fn_8236D498(void);
 extern void fn_823B48A0(void);
 extern void fn_823B48A8(void);
 extern void fn_823B48B0(void);
 extern void fn_823B48C0(void);
 extern void fn_823B48C8(void);
 extern void fn_828865D0(void);
+extern void fn_828A1EC0(void);
 extern void fn_828BD5C8(void);
 extern void fn_828BD660(void);
 extern void fn_828BDA48(void);
 extern void fn_828BDF20(void);
 extern void fn_828BE420(void);
+extern void fn_828CD078(void);
 extern void fn_828DD210(void);
 extern void fn_828DD2D0(void);
 extern void fn_828DD2D8(void);
 extern void fn_828DD418(void);
 extern void fn_828DD470(void);
 extern void fn_828DD528(void);
+extern void fn_828DE128(void);
+extern void fn_828DE2E8(void);
+extern void fn_828DE530(void);
+extern void fn_828DEAF8(void);
+extern void fn_828DEB00(void);
+extern void fn_828DEED0(void);
+extern void fn_828E26A8(void);
+extern void fn_828E2B60(void);
+extern void fn_828E2BF8(void);
+extern void fn_828E2DA8(void);
+extern void fn_828E2DB8(void);
+extern void fn_828E3108(void);
+extern void fn_828E3198(void);
+extern void fn_828E3690(void);
+extern void fn_828E3828(void);
+extern void fn_828E3C70(void);
+extern void fn_828E3CF0(void);
+extern void fn_828E3DD0(void);
+extern void fn_828E6D90(void);
+extern void fn_828E7670(void);
 extern void fn_82BA02A8(void);
 extern void fn_82BFEDC8(void);
 extern void fn_82BFFBC0(void);
 extern void fn_82D7E470(void);
 extern void fn_82D7EA10(void);
+extern void fn_82DAB6E8(void);
+extern char ext_82027228[];
+extern char ext_828E34AC[];
+extern char ext_83159B70[];
 
-const char sym_82026DB0[31] = "CONNECTION_QUERY_TYPE_RESPONSE";
+const unsigned char sym_82026DB0[32] = {
+    0x43, 0x4F, 0x4E, 0x4E, 0x45, 0x43, 0x54, 0x49, 0x4F, 0x4E, 0x5F, 0x51,
+    0x55, 0x45, 0x52, 0x59, 0x5F, 0x54, 0x59, 0x50, 0x45, 0x5F, 0x52, 0x45,
+    0x53, 0x50, 0x4F, 0x4E, 0x53, 0x45, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82026DD0[30] = "CONNECTION_QUERY_TYPE_REQUEST";
+const unsigned char sym_82026DD0[32] = {
+    0x43, 0x4F, 0x4E, 0x4E, 0x45, 0x43, 0x54, 0x49, 0x4F, 0x4E, 0x5F, 0x51,
+    0x55, 0x45, 0x52, 0x59, 0x5F, 0x54, 0x59, 0x50, 0x45, 0x5F, 0x52, 0x45,
+    0x51, 0x55, 0x45, 0x53, 0x54, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82026DF0[31] = "ConnectionQueryMsg_c - reply {";
+const unsigned char sym_82026DF0[32] = {
+    0x43, 0x6F, 0x6E, 0x6E, 0x65, 0x63, 0x74, 0x69, 0x6F, 0x6E, 0x51, 0x75,
+    0x65, 0x72, 0x79, 0x4D, 0x73, 0x67, 0x5F, 0x63, 0x20, 0x2D, 0x20, 0x72,
+    0x65, 0x70, 0x6C, 0x79, 0x20, 0x7B, 0x00, 0x00,
+};
 
-__declspec(align(2)) const unsigned char lbl_82026E10[4] = {
+const unsigned char lbl_82026E10[4] = {
     0x42, 0x34, 0x00, 0x00,
 };
 
-const char sym_82026E14[14] = "SyncTimeMsg_c";
+const unsigned char sym_82026E14[16] = {
+    0x53, 0x79, 0x6E, 0x63, 0x54, 0x69, 0x6D, 0x65, 0x4D, 0x73, 0x67, 0x5F,
+    0x63, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82026E24[9] = " [empty]";
+const unsigned char sym_82026E24[12] = {
+    0x20, 0x5B, 0x65, 0x6D, 0x70, 0x74, 0x79, 0x5D, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82026E30[3] = " {";
+const unsigned char sym_82026E30[4] = {
+    0x20, 0x7B, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82026E34[12] = "Request all";
+const char sym_82026E34[12] = "Request all";
 
-const char sym_82026E40[10] = "Reply all";
+const unsigned char sym_82026E40[12] = {
+    0x52, 0x65, 0x70, 0x6C, 0x79, 0x20, 0x61, 0x6C, 0x6C, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82026E4C[15] = "Request single";
+const unsigned char sym_82026E4C[16] = {
+    0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x20, 0x73, 0x69, 0x6E, 0x67,
+    0x6C, 0x65, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82026E5C[15] = "}, added UID {";
+const unsigned char sym_82026E5C[16] = {
+    0x7D, 0x2C, 0x20, 0x61, 0x64, 0x64, 0x65, 0x64, 0x20, 0x55, 0x49, 0x44,
+    0x20, 0x7B, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82026E6C[15] = "}, added SID {";
+const unsigned char sym_82026E6C[16] = {
+    0x7D, 0x2C, 0x20, 0x61, 0x64, 0x64, 0x65, 0x64, 0x20, 0x53, 0x49, 0x44,
+    0x20, 0x7B, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82026E7C[22] = "}, owner NumPlayers {";
+const unsigned char sym_82026E7C[24] = {
+    0x7D, 0x2C, 0x20, 0x6F, 0x77, 0x6E, 0x65, 0x72, 0x20, 0x4E, 0x75, 0x6D,
+    0x50, 0x6C, 0x61, 0x79, 0x65, 0x72, 0x73, 0x20, 0x7B, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82026E94[15] = "}, owner UID {";
+const unsigned char sym_82026E94[16] = {
+    0x7D, 0x2C, 0x20, 0x6F, 0x77, 0x6E, 0x65, 0x72, 0x20, 0x55, 0x49, 0x44,
+    0x20, 0x7B, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82026EA4[15] = "}, owner SID {";
+const unsigned char sym_82026EA4[16] = {
+    0x7D, 0x2C, 0x20, 0x6F, 0x77, 0x6E, 0x65, 0x72, 0x20, 0x53, 0x49, 0x44,
+    0x20, 0x7B, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82026EB4[17] = "}, join number {";
+const unsigned char sym_82026EB4[20] = {
+    0x7D, 0x2C, 0x20, 0x6A, 0x6F, 0x69, 0x6E, 0x20, 0x6E, 0x75, 0x6D, 0x62,
+    0x65, 0x72, 0x20, 0x7B, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82026EC8[28] = "JoinReplyMsg_c - response {";
+const char sym_82026EC8[28] = "JoinReplyMsg_c - response {";
 
-const char sym_82026EE4[15] = ", num packets=";
+const unsigned char sym_82026EE4[16] = {
+    0x2C, 0x20, 0x6E, 0x75, 0x6D, 0x20, 0x70, 0x61, 0x63, 0x6B, 0x65, 0x74,
+    0x73, 0x3D, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82026EF4[13] = ", channelId=";
+const unsigned char sym_82026EF4[16] = {
+    0x2C, 0x20, 0x63, 0x68, 0x61, 0x6E, 0x6E, 0x65, 0x6C, 0x49, 0x64, 0x3D,
+    0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82026F04[19] = "VoiceMsg_c - slot=";
+const unsigned char sym_82026F04[20] = {
+    0x56, 0x6F, 0x69, 0x63, 0x65, 0x4D, 0x73, 0x67, 0x5F, 0x63, 0x20, 0x2D,
+    0x20, 0x73, 0x6C, 0x6F, 0x74, 0x3D, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82026F18[6] = " them";
+const unsigned char sym_82026F18[8] = {
+    0x20, 0x74, 0x68, 0x65, 0x6D, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82026F20[5] = " is ";
+const unsigned char sym_82026F20[8] = {
+    0x20, 0x69, 0x73, 0x20, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82026F28[7] = " that ";
+const unsigned char sym_82026F28[8] = {
+    0x20, 0x74, 0x68, 0x61, 0x74, 0x20, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82026F30[12] = "Sending to ";
+const char sym_82026F30[12] = "Sending to ";
 
-const char sym_82026F3C[9] = "UNMUTING";
+const unsigned char sym_82026F3C[12] = {
+    0x55, 0x4E, 0x4D, 0x55, 0x54, 0x49, 0x4E, 0x47, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82026F48[7] = "MUTING";
+const unsigned char sym_82026F48[8] = {
+    0x4D, 0x55, 0x54, 0x49, 0x4E, 0x47, 0x00, 0x00,
+};
 
-__declspec(align(2)) const void *const lbl_82026F50[2] = {
+const void *const lbl_82026F50[2] = {
     (const void *)fn_828DD2D0, 0,
 };
 
@@ -98,6 +188,130 @@ const void *const lbl_82026F58[32] = {
     (const void *)fn_82D7E470, (const void *)fn_823B48A0,
 };
 
-const char sym_82026FD8[18] = "version mis-match";
+const unsigned char sym_82026FD8[20] = {
+    0x76, 0x65, 0x72, 0x73, 0x69, 0x6F, 0x6E, 0x20, 0x6D, 0x69, 0x73, 0x2D,
+    0x6D, 0x61, 0x74, 0x63, 0x68, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82026FEC[23] = "}, host's netinst id {";
+const char sym_82026FEC[23] = "}, host's netinst id {";
+
+__declspec(align(2)) const unsigned char sym_82027004[28] = {
+    0x7D, 0x2C, 0x20, 0x73, 0x65, 0x61, 0x72, 0x63, 0x68, 0x65, 0x72, 0x27,
+    0x73, 0x20, 0x6E, 0x65, 0x74, 0x69, 0x6E, 0x73, 0x74, 0x20, 0x69, 0x64,
+    0x20, 0x7B, 0x00, 0x00,
+};
+
+const unsigned char sym_82027020[32] = {
+    0x76, 0x65, 0x72, 0x73, 0x69, 0x6F, 0x6E, 0x20, 0x6D, 0x61, 0x74, 0x63,
+    0x68, 0x2C, 0x20, 0x63, 0x68, 0x65, 0x63, 0x6B, 0x20, 0x76, 0x61, 0x6C,
+    0x75, 0x65, 0x20, 0x7B, 0x00, 0x00, 0x00, 0x00,
+};
+
+const char sym_82027040[20] = "SysLinkFindMsg_c - ";
+
+const unsigned char sym_82027054[24] = {
+    0x46, 0x6F, 0x72, 0x77, 0x61, 0x72, 0x64, 0x4E, 0x65, 0x74, 0x4F, 0x62,
+    0x6A, 0x4D, 0x73, 0x67, 0x5F, 0x63, 0x20, 0x2D, 0x20, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_8202706C[4] = {
+    0x3D, 0x88, 0x88, 0x89,
+};
+
+const unsigned char sym_82027070[4] = {
+    0x41, 0x70, 0x00, 0x00,
+};
+
+const char sym_82027074[14] = ", Properties:";
+
+__declspec(align(4)) const unsigned char sym_82027084[16] = {
+    0x7D, 0x2C, 0x20, 0x43, 0x6F, 0x6E, 0x74, 0x65, 0x78, 0x74, 0x73, 0x3A,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+const char sym_82027094[12] = "}, XNADDR {";
+
+const unsigned char sym_820270A0[12] = {
+    0x7D, 0x2C, 0x20, 0x58, 0x4E, 0x4B, 0x45, 0x59, 0x20, 0x7B, 0x00, 0x00,
+};
+
+const char sym_820270AC[11] = "}, XNKID {";
+
+__declspec(align(2)) const char sym_820270B8[28] = "SysLinkFindResponseMsg_c - ";
+
+const void *const lbl_820270D4[1] = {
+    (const void *)fn_828DEAF8,
+};
+
+const void *const lbl_820270D8[32] = {
+    (const void *)fn_828DEB00, (const void *)fn_82D7EA10,
+    (const void *)fn_828BDF20, (const void *)fn_828BD5C8,
+    (const void *)fn_828BD660, (const void *)fn_82BFEDC8,
+    (const void *)fn_82BFFBC0, (const void *)fn_82BA02A8,
+    (const void *)fn_82D7E470, (const void *)fn_828BE420,
+    (const void *)fn_82D7E470, (const void *)fn_82D7E470,
+    (const void *)fn_823B48C8, (const void *)fn_823B48C0,
+    (const void *)fn_828865D0, (const void *)fn_82D7EA10,
+    (const void *)fn_82D7EA10, (const void *)fn_823B48B0,
+    (const void *)fn_828BDA48, (const void *)fn_823B48A8,
+    (const void *)fn_828DE2E8, (const void *)fn_828DEED0,
+    (const void *)fn_82BA02A8, (const void *)fn_82BA02A8,
+    (const void *)fn_828DE530, (const void *)fn_82D7EA10,
+    (const void *)fn_82D7EA10, (const void *)fn_828DE128,
+    (const void *)fn_82D7E470, (const void *)fn_82D7E470,
+    (const void *)fn_82D7E470, (const void *)fn_823B48A0,
+};
+
+const void *const lbl_82027158[6] = {
+    (const void *)_purecall, (const void *)_purecall,
+    (const void *)_purecall, (const void *)_purecall,
+    (const void *)fn_828E26A8, (const void *)_purecall,
+};
+
+const void *const lbl_82027170[4] = {
+    (const void *)fn_828A1EC0, (const void *)fn_828E3690,
+    (const void *)fn_82DAB6E8, (const void *)fn_82D7E470,
+};
+
+const void *const lbl_82027180[6] = {
+    (const void *)fn_828E3108, (const void *)fn_822DDD50,
+    (const void *)fn_828E2DA8, (const void *)fn_828CD078,
+    (const void *)fn_828E26A8, (const void *)fn_8236D498,
+};
+
+const void *const lbl_82027198[6] = {
+    (const void *)fn_828E3198, (const void *)fn_822DDD50,
+    (const void *)fn_828E2DB8, (const void *)fn_828CD078,
+    (const void *)fn_828E26A8, (const void *)fn_8236D498,
+};
+
+const void *const lbl_820271B0[8] = {
+    (const void *)fn_828E3CF0, (const void *)fn_828E6D90,
+    (const void *)fn_828E3828, (const void *)fn_828E3DD0,
+    (const void *)fn_828E3C70, (const void *)fn_828E2B60,
+    (const void *)fn_828E7670, (const void *)fn_828E2BF8,
+};
+
+const unsigned char sym_820271D0[16] = {
+    0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned int lbl_820271E0[4] = {
+    0x00000008u, (unsigned int)ext_83159B70,
+    0x00000000u, (unsigned int)ext_828E34AC,
+};
+
+const unsigned int sym_820271F0[5] = {
+    0x00000000u, 0x00000000u,
+    0x00000001u, 0x00000001u,
+    (unsigned int)lbl_820271E0,
+};
+
+const unsigned int sym_82027204[9] = {
+    0x19930522u, 0x00000002u,
+    (unsigned int)sym_820271D0, 0x00000001u,
+    (unsigned int)sym_820271F0, 0x00000003u,
+    (unsigned int)ext_82027228, 0x00000000u,
+    0x00000000u,
+};

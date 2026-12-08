@@ -74,3 +74,15 @@ const void *const lbl_820126F0[9] = {
 };
 
 const char sym_82012714[6] = "polar";
+
+__declspec(align(4)) const unsigned char lbl_8201271C[12] = {
+    0x64, 0x69, 0x73, 0x74, 0x61, 0x6E, 0x63, 0x65, 0x00, 0x00, 0x00, 0x00,
+};
+
+const char sym_82012728[12] = "interpolate";
+
+const unsigned char sym_82012734[8] = {
+    0x6F, 0x66, 0x66, 0x73, 0x65, 0x74, 0x00, 0x00,
+};
+
+const char sym_8201273C[10] = "normalize";

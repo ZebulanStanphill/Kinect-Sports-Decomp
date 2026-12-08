@@ -1,0 +1,13 @@
+extern char ext_82143F48[];
+extern char lbl_82196582[];
+
+unsigned char lbl_831853B0[16] = {
+    0xC6, 0x1C, 0x40, 0x00, 0x47, 0xC3, 0x50, 0x00, 0xC6, 0x1C, 0x40, 0x00,
+    0x47, 0xC3, 0x50, 0x00,
+};
+
+unsigned int lbl_831853C0[5] = {
+    0x01000000u, (unsigned int)ext_82143F48,
+    (unsigned int)lbl_82196582, (unsigned int)lbl_82196582,
+    0x00000000u,
+};

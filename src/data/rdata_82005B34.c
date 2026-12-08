@@ -35,6 +35,7 @@ extern void fn_826898C0(void);
 extern void fn_826899B8(void);
 extern void fn_82689A48(void);
 extern void fn_82689A98(void);
+extern void fn_8268AC98(void);
 extern void fn_8268DC28(void);
 extern void fn_8269AA80(void);
 extern void fn_8269AB20(void);
@@ -129,3 +130,37 @@ const void *const lbl_82005C20[7] = {
     (const void *)fn_82689220, (const void *)fn_826890A0,
     (const void *)fn_8269AB20,
 };
+
+const void *const lbl_82005C3C[1] = {
+    (const void *)fn_8268AC98,
+};
+
+const unsigned char sym_82005C40[8] = {
+    0x26, 0x6C, 0x74, 0x3B, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82005C48[8] = {
+    0x26, 0x67, 0x74, 0x3B, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82005C50[8] = {
+    0x26, 0x71, 0x75, 0x6F, 0x74, 0x3B, 0x00, 0x00,
+};
+
+const unsigned char sym_82005C58[8] = {
+    0x26, 0x61, 0x70, 0x6F, 0x73, 0x3B, 0x00, 0x00,
+};
+
+const unsigned char sym_82005C60[8] = {
+    0x26, 0x61, 0x6D, 0x70, 0x3B, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82005C68[8] = {
+    0x71, 0x75, 0x6F, 0x74, 0x3B, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82005C70[8] = {
+    0x61, 0x70, 0x6F, 0x73, 0x3B, 0x00, 0x00, 0x00,
+};
+
+const char sym_82005C78[5] = "amp;";

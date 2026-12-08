@@ -7,6 +7,11 @@ extern char ext_820E2FA8[];
 extern char ext_820E2FAC[];
 extern char ext_820E2FB0[];
 extern char ext_82133FB8[];
+extern char ext_82169630[];
+extern char ext_8216964C[];
+extern char ext_8216966C[];
+extern char ext_82169680[];
+extern char ext_8216969C[];
 extern char ext_821696B0[];
 extern char ext_821696CC[];
 extern char ext_821696F8[];
@@ -137,4 +142,10 @@ const void *const lbl_82169B90[92] = {
     (const void *)ext_82169748, (const void *)ext_82169724,
     (const void *)ext_821696F8, (const void *)ext_821696CC,
     (const void *)ext_821696B0, (const void *)lbl_82196582,
+};
+
+const void *const lbl_82169D00[6] = {
+    (const void *)ext_8216969C, (const void *)ext_82169680,
+    (const void *)ext_8216966C, (const void *)ext_8216964C,
+    (const void *)ext_82169630, 0,
 };

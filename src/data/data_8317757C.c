@@ -2,6 +2,7 @@ extern void fn_82CD9078(void);
 extern void fn_82CD9300(void);
 extern void fn_82CD9690(void);
 extern void fn_82CD9918(void);
+extern char lbl_821B4200[];
 
 unsigned int lbl_8317757C[225] = {
     (unsigned int)fn_82CD9690, (unsigned int)fn_82CD9918,
@@ -117,4 +118,12 @@ unsigned int lbl_8317757C[225] = {
     0x00000001u, 0x00000000u,
     0x00000000u, 0x00000000u,
     0x00000001u,
+};
+
+unsigned int lbl_83177900[10] = {
+    (unsigned int)lbl_821B4200, 0x00000000u,
+    0x00000000u, 0x00000000u,
+    0x00000000u, 0x00000000u,
+    0x00000000u, 0x00000000u,
+    0x00000001u, 0x01010101u,
 };

@@ -21,6 +21,8 @@ extern void fn_82F62428(void);
 extern void fn_82F62460(void);
 extern void fn_82F624A8(void);
 extern void fn_82F63140(void);
+extern char ext_82167EF8[];
+extern char ext_82F628FC[];
 
 const unsigned char lbl_82167DD8[8] = {
     0x3E, 0x19, 0x99, 0x9A, 0x00, 0x00, 0x00, 0x00,
@@ -72,9 +74,11 @@ const void *const lbl_82167E6C[6] = {
 
 const char sym_82167E84[8] = "GENERIC";
 
-const char sym_82167E8C[9] = "iostream";
+const unsigned char sym_82167E8C[12] = {
+    0x69, 0x6F, 0x73, 0x74, 0x72, 0x65, 0x61, 0x6D, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const void *const lbl_82167E98[6] = {
+const void *const lbl_82167E98[6] = {
     (const void *)fn_82F62460, (const void *)fn_8240D930,
     (const void *)fn_82F624A8, (const void *)fn_82F623F0,
     (const void *)fn_82F62428, (const void *)fn_82F62400,
@@ -84,4 +88,16 @@ const void *const lbl_82167EB0[6] = {
     (const void *)fn_82F62460, (const void *)fn_8240D928,
     (const void *)fn_82F624A8, (const void *)fn_82F623F0,
     (const void *)fn_82F62428, (const void *)fn_82F62400,
+};
+
+const unsigned int sym_82167EC8[2] = {
+    0xFFFFFFFFu, (unsigned int)ext_82F628FC,
+};
+
+const unsigned int sym_82167ED0[10] = {
+    0x19930522u, 0x00000001u,
+    (unsigned int)sym_82167EC8, 0x00000000u,
+    0x00000000u, 0x00000003u,
+    (unsigned int)ext_82167EF8, 0x00000000u,
+    0x00000001u, 0x00000000u,
 };

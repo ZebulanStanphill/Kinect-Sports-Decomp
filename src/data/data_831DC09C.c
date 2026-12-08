@@ -1,0 +1,12 @@
+extern char ext_82168064[];
+
+unsigned int sym_831DC09C[16] = {
+    (unsigned int)ext_82168064, 0x00000000u,
+    0x2E3F4156u, 0x3C6C616Du,
+    0x62646130u, 0x3E403F41u,
+    0x30786231u, 0x32653332u,
+    0x34384076u, 0x6F6C6C65u,
+    0x7962616Cu, 0x6C407370u,
+    0x6F727440u, 0x6F6C796Du,
+    0x70757340u, 0x40000000u,
+};

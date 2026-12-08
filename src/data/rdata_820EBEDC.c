@@ -1,0 +1,11 @@
+const unsigned char lbl_820EBEDC[4] = {
+    0x44, 0x20, 0x00, 0x00,
+};
+
+const unsigned char lbl_820EBEE0[4] = {
+    0x3F, 0xAA, 0xAA, 0xAB,
+};
+
+const unsigned char lbl_820EBEE4[4] = {
+    0x3F, 0xE3, 0x8E, 0x39,
+};

@@ -1,0 +1,192 @@
+extern void ext_82D3B298(void);
+extern void ext_82D47BC0(void);
+extern void ext_82D59C48(void);
+extern void ext_82D59CB0(void);
+extern void ext_82D5A658(void);
+extern void ext_82D5A7B0(void);
+extern void ext_82D5A7C8(void);
+extern void ext_82D5ABF8(void);
+extern void ext_82D5AFC0(void);
+extern void ext_82D5B008(void);
+extern void ext_82D5B118(void);
+extern void ext_82D746F0(void);
+extern void ext_82D746F8(void);
+extern void ext_82D74700(void);
+extern void ext_82D74708(void);
+extern void ext_82D74710(void);
+extern void fn_82BA02A8(void);
+extern void fn_82CE3DC0(void);
+extern void fn_82CE3DC8(void);
+extern void fn_82D594F0(void);
+extern void fn_82D5A920(void);
+extern void fn_82D5AF08(void);
+extern void fn_82D5B050(void);
+extern void fn_82D5B948(void);
+extern void fn_82D5B960(void);
+extern void fn_82D5B978(void);
+extern void fn_82D5B990(void);
+extern void fn_82D5B9A8(void);
+extern void fn_82D5B9C0(void);
+extern void fn_82D5BB40(void);
+extern char ext_821D679C[];
+extern char ext_821D67EC[];
+extern char ext_821D6838[];
+extern char ext_821D68D0[];
+extern char ext_821D6968[];
+
+const unsigned char lbl_82138D40[8] = {
+    0xC3, 0xD1, 0x58, 0xE4, 0x6A, 0xBC, 0x9F, 0x80,
+};
+
+const unsigned char sym_82138D48[20] = {
+    0x63, 0x6F, 0x6E, 0x74, 0x61, 0x63, 0x74, 0x4D, 0x67, 0x72, 0x46, 0x61,
+    0x63, 0x74, 0x6F, 0x72, 0x79, 0x00, 0x00, 0x00,
+};
+
+const unsigned int sym_82138D5C[7] = {
+    0x73686170u, 0x65496E68u,
+    0x65726974u, 0x616E6365u,
+    0x41727261u, 0x79000000u,
+    (unsigned int)ext_821D679C,
+};
+
+const void *const sym_82138D78[3] = {
+    (const void *)ext_82D59C48, (const void *)fn_82CE3DC0,
+    (const void *)fn_82D594F0,
+};
+
+const unsigned char sym_82138D84[24] = {
+    0x0A, 0x45, 0x6E, 0x74, 0x72, 0x69, 0x65, 0x73, 0x20, 0x66, 0x6F, 0x72,
+    0x20, 0x28, 0x64, 0x69, 0x73, 0x63, 0x72, 0x65, 0x74, 0x65, 0x29, 0x00,
+};
+
+const unsigned char sym_82138D9C[28] = {
+    0x0A, 0x45, 0x6E, 0x74, 0x72, 0x69, 0x65, 0x73, 0x20, 0x66, 0x6F, 0x72,
+    0x20, 0x28, 0x63, 0x6F, 0x6E, 0x74, 0x69, 0x6E, 0x75, 0x6F, 0x75, 0x73,
+    0x29, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82138DB8[40] = {
+    0x2E, 0x5C, 0x44, 0x69, 0x73, 0x70, 0x61, 0x74, 0x63, 0x68, 0x5C, 0x68,
+    0x6B, 0x70, 0x43, 0x6F, 0x6C, 0x6C, 0x69, 0x73, 0x69, 0x6F, 0x6E, 0x44,
+    0x69, 0x73, 0x70, 0x61, 0x74, 0x63, 0x68, 0x65, 0x72, 0x2E, 0x63, 0x70,
+    0x70, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82138DE0[20] = {
+    0x76, 0x73, 0x20, 0x25, 0x33, 0x30, 0x73, 0x20, 0x3C, 0x25, 0x69, 0x3A,
+    0x25, 0x73, 0x2D, 0x25, 0x73, 0x3E, 0x00, 0x00,
+};
+
+const unsigned int sym_82138DF4[11] = {
+    0x686B7043u, 0x6F6C6C69u,
+    0x73696F6Eu, 0x44697370u,
+    0x61746368u, 0x65723A3Au,
+    0x64656275u, 0x67507269u,
+    0x6E745461u, 0x626C6500u,
+    (unsigned int)ext_821D67EC,
+};
+
+const void *const sym_82138E20[2] = {
+    (const void *)fn_82D5A920, (const void *)ext_82D47BC0,
+};
+
+const unsigned char sym_82138E28[12] = {
+    0x53, 0x74, 0x45, 0x78, 0x61, 0x6D, 0x69, 0x6E, 0x65, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82138E34[12] = {
+    0x53, 0x74, 0x43, 0x6F, 0x6C, 0x6C, 0x69, 0x64, 0x65, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82138E40[16] = {
+    0x53, 0x74, 0x47, 0x65, 0x74, 0x53, 0x70, 0x68, 0x65, 0x72, 0x65, 0x73,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82138E50[16] = {
+    0x4C, 0x74, 0x48, 0x65, 0x69, 0x67, 0x68, 0x74, 0x46, 0x69, 0x65, 0x6C,
+    0x64, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82138E60[12] = {
+    0x53, 0x74, 0x65, 0x78, 0x61, 0x6D, 0x69, 0x6E, 0x65, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82138E6C[12] = {
+    0x53, 0x74, 0x63, 0x6F, 0x6C, 0x6C, 0x69, 0x64, 0x65, 0x00, 0x00, 0x00,
+};
+
+const char sym_82138E78[12] = "Sttransform";
+
+const unsigned char sym_82138E84[16] = {
+    0x53, 0x74, 0x67, 0x65, 0x74, 0x53, 0x70, 0x68, 0x65, 0x72, 0x65, 0x73,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82138E94[8] = {
+    0x53, 0x74, 0x62, 0x54, 0x41, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82138E9C[16] = {
+    0x53, 0x74, 0x43, 0x61, 0x73, 0x74, 0x53, 0x70, 0x68, 0x65, 0x72, 0x65,
+    0x73, 0x00, 0x00, 0x00,
+};
+
+const unsigned int sym_82138EAC[5] = {
+    0x5374436Cu, 0x6F736573u,
+    0x74506F69u, 0x6E747300u,
+    (unsigned int)ext_821D6838,
+};
+
+const void *const sym_82138EC0[14] = {
+    (const void *)ext_82D5B118, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8, (const void *)ext_82D5A7B0,
+    (const void *)ext_82D5A7C8, (const void *)ext_82D5A658,
+    (const void *)ext_82D5ABF8, (const void *)ext_82D59CB0,
+    (const void *)fn_82BA02A8, (const void *)ext_82D746F0,
+    (const void *)ext_82D746F8, (const void *)ext_82D74700,
+    (const void *)ext_82D74708, (const void *)ext_82D74710,
+};
+
+const unsigned int sym_82138EF8[5] = {
+    0x54744865u, 0x69676874u,
+    0x4669656Cu, 0x64000000u,
+    (unsigned int)ext_821D68D0,
+};
+
+const void *const sym_82138F0C[14] = {
+    (const void *)ext_82D5B118, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8, (const void *)ext_82D5AFC0,
+    (const void *)ext_82D5B008, (const void *)fn_82D5B050,
+    (const void *)fn_82D5AF08, (const void *)ext_82D59CB0,
+    (const void *)fn_82BA02A8, (const void *)ext_82D746F0,
+    (const void *)ext_82D746F8, (const void *)ext_82D74700,
+    (const void *)ext_82D74708, (const void *)ext_82D74710,
+};
+
+const unsigned int sym_82138F44[6] = {
+    0x686B436Fu, 0x6E766578u,
+    0x4C697374u, 0x4167656Eu,
+    0x74330000u, (unsigned int)ext_821D6968,
+};
+
+const void *const sym_82138F5C[10] = {
+    (const void *)ext_82D3B298, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8, (const void *)fn_82D5B9C0,
+    (const void *)fn_82D5B960, (const void *)fn_82D5B978,
+    (const void *)fn_82D5B990, (const void *)fn_82D5BB40,
+    (const void *)fn_82D5B9A8, (const void *)fn_82D5B948,
+};
+
+const unsigned char lbl_82138F84[4] = {
+    0xFE, 0xFF, 0xFF, 0xEE,
+};
+
+const unsigned char sym_82138F88[12] = {
+    0x53, 0x74, 0x53, 0x74, 0x72, 0x65, 0x61, 0x6D, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82138F94[8] = {
+    0x53, 0x74, 0x54, 0x69, 0x6D, 0x00, 0x00, 0x00,
+};

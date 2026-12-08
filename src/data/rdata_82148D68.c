@@ -1,8 +1,27 @@
+extern void ext_82E03500(void);
+extern void fn_82CE3DC0(void);
+extern void fn_82CE3DC8(void);
+extern void fn_82E03698(void);
+extern char ext_8200ED78[];
+extern char ext_82011AB8[];
 extern char ext_820D28CC[];
+extern char ext_820D2AC0[];
+extern char ext_8212FCC0[];
+extern char ext_82148D40[];
+extern char ext_82148D50[];
+extern char ext_82148D5C[];
+extern char ext_821DB938[];
+extern char ext_821DB98C[];
+extern char lbl_8323AB38[];
+extern char lbl_8323F74C[];
+extern char lbl_8323F77C[];
 
-const char sym_82148D68[12] = "description";
+const unsigned char sym_82148D68[16] = {
+    0x64, 0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6F, 0x6E, 0x00,
+    0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(8)) const unsigned int lbl_82148D78[12] = {
+const unsigned int lbl_82148D78[12] = {
     (unsigned int)ext_820D28CC, 0x00000000u,
     0x00000000u, 0x0B000000u,
     0x00000000u, 0x00000000u,
@@ -10,3 +29,91 @@ __declspec(align(8)) const unsigned int lbl_82148D78[12] = {
     0x00000000u, 0x21000000u,
     0x00000004u, 0x00000000u,
 };
+
+const unsigned int lbl_82148DA8[43] = {
+    (unsigned int)ext_820D2AC0, 0x00000000u,
+    0x00000000u, 0x21000000u,
+    0x00000014u, 0x00000000u,
+    (unsigned int)ext_8200ED78, (unsigned int)lbl_8323AB38,
+    0x00000000u, 0x14190000u,
+    0x00000018u, 0x00000000u,
+    (unsigned int)ext_82148D5C, 0x00000000u,
+    0x00000000u, 0x16110000u,
+    0x0000001Cu, 0x00000000u,
+    (unsigned int)ext_8212FCC0, (unsigned int)lbl_8323F77C,
+    0x00000000u, 0x16140000u,
+    0x00000028u, 0x00000000u,
+    (unsigned int)ext_82148D50, (unsigned int)lbl_8323F74C,
+    0x00000000u, 0x16190000u,
+    0x00000034u, 0x00000000u,
+    (unsigned int)ext_82148D40, 0x00000000u,
+    0x00000000u, 0x21000000u,
+    0x00000040u, 0x00000000u,
+    (unsigned int)ext_82011AB8, 0x00000000u,
+    0x00000000u, 0x01000000u,
+    0x00000044u, 0x00000000u,
+    (unsigned int)ext_821DB938,
+};
+
+const void *const sym_82148E54[3] = {
+    (const void *)ext_82E03500, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8,
+};
+
+const unsigned char sym_82148E60[24] = {
+    0x68, 0x6B, 0x78, 0x4E, 0x6F, 0x64, 0x65, 0x41, 0x6E, 0x6E, 0x6F, 0x74,
+    0x61, 0x74, 0x69, 0x6F, 0x6E, 0x44, 0x61, 0x74, 0x61, 0x00, 0x00, 0x00,
+};
+
+const char sym_82148E78[8] = "hkxNode";
+
+const unsigned char sym_82148E80[16] = {
+    0x73, 0x65, 0x6C, 0x65, 0x63, 0x74, 0x65, 0x64, 0x4E, 0x6F, 0x64, 0x65,
+    0x73, 0x00, 0x00, 0x00,
+};
+
+const unsigned int lbl_82148E90[13] = {
+    (unsigned int)sym_82148E80, (unsigned int)lbl_8323F77C,
+    0x00000000u, 0x16140000u,
+    0x00000014u, 0x00000000u,
+    (unsigned int)ext_820D2AC0, 0x00000000u,
+    0x00000000u, 0x21000000u,
+    0x00000020u, 0x00000000u,
+    (unsigned int)ext_821DB98C,
+};
+
+const void *const sym_82148EC4[3] = {
+    (const void *)fn_82E03698, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8,
+};
+
+const char sym_82148ED0[20] = "hkxNodeSelectionSet";
+
+const unsigned char sym_82148EE4[20] = {
+    0x61, 0x70, 0x70, 0x6C, 0x69, 0x65, 0x64, 0x54, 0x72, 0x61, 0x6E, 0x73,
+    0x66, 0x6F, 0x72, 0x6D, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82148EF8[16] = {
+    0x73, 0x6B, 0x69, 0x6E, 0x42, 0x69, 0x6E, 0x64, 0x69, 0x6E, 0x67, 0x73,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82148F08[20] = {
+    0x65, 0x78, 0x74, 0x65, 0x72, 0x6E, 0x61, 0x6C, 0x54, 0x65, 0x78, 0x74,
+    0x75, 0x72, 0x65, 0x73, 0x00, 0x00, 0x00, 0x00,
+};
+
+const char sym_82148F1C[16] = "inplaceTextures";
+
+const unsigned char sym_82148F2C[8] = {
+    0x6D, 0x65, 0x73, 0x68, 0x65, 0x73, 0x00, 0x00,
+};
+
+const unsigned char sym_82148F34[8] = {
+    0x6C, 0x69, 0x67, 0x68, 0x74, 0x73, 0x00, 0x00,
+};
+
+const char sym_82148F3C[8] = "cameras";
+
+const char sym_82148F44[14] = "selectionSets";

@@ -11,6 +11,7 @@ extern void fn_82D7E560(void);
 extern void fn_82D981D0(void);
 extern void fn_82D98200(void);
 extern void fn_82D98228(void);
+extern char ext_821D8548[];
 
 const void *const sym_8213CC8C[16] = {
     (const void *)ext_82D3B298, (const void *)fn_82CE3DC0,
@@ -24,3 +25,11 @@ const void *const sym_8213CC8C[16] = {
 };
 
 const char sym_8213CCCC[34] = "hkpStiffSpringConstraintDataAtoms";
+
+__declspec(align(4)) const unsigned int sym_8213CCF0[9] = {
+    0x686B7053u, 0x74696666u,
+    0x53707269u, 0x6E67436Fu,
+    0x6E737472u, 0x61696E74u,
+    0x44617461u, 0x00000000u,
+    (unsigned int)ext_821D8548,
+};

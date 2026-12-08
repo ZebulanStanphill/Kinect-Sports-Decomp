@@ -18,3 +18,8 @@ unsigned int lbl_831C6E04[7] = {
     (unsigned int)ext_82196224, (unsigned int)ext_8219622C,
     (unsigned int)ext_82196224,
 };
+
+unsigned int lbl_831C6E20[3] = {
+    0x3F8CCCCDu, (unsigned int)ext_8219622C,
+    (unsigned int)ext_82196224,
+};

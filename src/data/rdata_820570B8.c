@@ -1,5 +1,0 @@
-const char lbl_820570B8[4] = "Gt$";
-
-__declspec(align(8)) const unsigned char lbl_820570C0[8] = {
-    0x40, 0x36, 0xCC, 0xCC, 0xC0, 0x00, 0x00, 0x00,
-};

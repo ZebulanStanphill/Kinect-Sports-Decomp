@@ -1,3 +1,11 @@
-const char sym_8202C8A0[27] = "invalid register '%s[...]'";
+const unsigned char sym_8202C8A0[28] = {
+    0x69, 0x6E, 0x76, 0x61, 0x6C, 0x69, 0x64, 0x20, 0x72, 0x65, 0x67, 0x69,
+    0x73, 0x74, 0x65, 0x72, 0x20, 0x27, 0x25, 0x73, 0x5B, 0x2E, 0x2E, 0x2E,
+    0x5D, 0x27, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_8202C8BC[26] = "invalid register '%s[%u]'";
+const char sym_8202C8BC[26] = "invalid register '%s[%u]'";
+
+__declspec(align(4)) const char sym_8202C8D8[87] = 
+    "temporary, constant, and output registers are not allowed in vs_3_0 asse"
+    "mbly fragments";

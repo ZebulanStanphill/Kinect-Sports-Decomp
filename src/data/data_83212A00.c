@@ -12,9 +12,9 @@ __declspec(allocate(".data")) unsigned char lbl_83212A1C[12] = { 0 };
 
 __declspec(allocate(".data")) unsigned char lbl_83212A28[12] = { 0 };
 
-__declspec(allocate(".data")) unsigned char lbl_83212A34[1] = { 0 };
+__declspec(allocate(".data")) unsigned char lbl_83212A34[4] = { 0 };
 
-__declspec(align(4)) __declspec(allocate(".data")) unsigned char lbl_83212A38[16] = { 0 };
+__declspec(allocate(".data")) unsigned char lbl_83212A38[16] = { 0 };
 
 __declspec(allocate(".data")) unsigned char lbl_83212A48[8] = { 0 };
 
@@ -95,3 +95,41 @@ __declspec(allocate(".data")) unsigned char sym_83213FD8[4] = { 0 };
 __declspec(allocate(".data")) unsigned char sym_83213FDC[4] = { 0 };
 
 __declspec(allocate(".data")) unsigned char lbl_83213FE0[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83213FE4[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83213FE8[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83213FEC[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83213FF0[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83213FF4[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83213FF8[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83213FFC[28] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83214018[8] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83214020[8] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83214028[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_8321402C[24] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83214044[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83214048[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_8321404C[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83214050[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83214054[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83214058[756] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_8321434C[28] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83214368[16] = { 0 };

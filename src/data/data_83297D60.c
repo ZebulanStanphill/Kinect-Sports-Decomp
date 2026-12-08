@@ -47,3 +47,33 @@ __declspec(allocate(".data")) unsigned char lbl_83298F68[4] = { 0 };
 __declspec(allocate(".data")) unsigned char lbl_83298F6C[4] = { 0 };
 
 __declspec(allocate(".data")) unsigned char lbl_83298F70[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298F74[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298F78[16] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298F88[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298F8C[20] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298FA0[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298FA4[44] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298FD0[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298FD4[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298FD8[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298FDC[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298FE0[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83298FE4[44] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83299010[4] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83299014[48] = { 0 };
+
+__declspec(allocate(".data")) unsigned char lbl_83299044[1] = { 0 };

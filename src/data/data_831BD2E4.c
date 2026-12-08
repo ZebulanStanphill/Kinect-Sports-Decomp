@@ -1,0 +1,3 @@
+unsigned char lbl_831BD2E4[4] = {
+    0x3F, 0x80, 0x00, 0x00,
+};

@@ -1,0 +1,30 @@
+extern char ext_82168064[];
+
+unsigned int sym_831828D0[8] = {
+    (unsigned int)ext_82168064, 0x00000000u,
+    0x2E3F4156u, 0x686B7054u,
+    0x72616E73u, 0x666F726Du,
+    0x4167656Eu, 0x74404000u,
+};
+
+unsigned int sym_831828F0[17] = {
+    (unsigned int)ext_82168064, 0x00000000u,
+    0x2E3F4156u, 0x3F24686Bu,
+    0x7053796Du, 0x6D657472u,
+    0x69634167u, 0x656E744Cu,
+    0x696E6561u, 0x72436173u,
+    0x74405668u, 0x6B705472u,
+    0x616E7366u, 0x6F726D41u,
+    0x67656E74u, 0x40404040u,
+    0x00000000u,
+};
+
+unsigned int sym_83182934[14] = {
+    (unsigned int)ext_82168064, 0x00000000u,
+    0x2E3F4156u, 0x3F24686Bu,
+    0x7053796Du, 0x6D657472u,
+    0x69634167u, 0x656E7440u,
+    0x56686B70u, 0x5472616Eu,
+    0x73666F72u, 0x6D416765u,
+    0x6E744040u, 0x40400000u,
+};

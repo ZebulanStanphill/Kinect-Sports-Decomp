@@ -1,0 +1,20 @@
+extern char ext_82168064[];
+
+unsigned int sym_83185B3C[14] = {
+    (unsigned int)ext_82168064, 0x00000000u,
+    0x2E3F4156u, 0x456E7469u,
+    0x74795365u, 0x6C656374u,
+    0x6F724068u, 0x6B705361u,
+    0x7665436Fu, 0x6E746163u,
+    0x74506F69u, 0x6E747355u,
+    0x74696C40u, 0x40000000u,
+};
+
+unsigned int sym_83185B74[12] = {
+    (unsigned int)ext_82168064, 0x00000000u,
+    0x2E3F4156u, 0x686B456Eu,
+    0x74697479u, 0x53656C65u,
+    0x63746F72u, 0x416C6C40u,
+    0x3F413078u, 0x65306435u,
+    0x62363437u, 0x40400000u,
+};

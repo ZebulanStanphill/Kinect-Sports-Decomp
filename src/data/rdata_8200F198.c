@@ -37,11 +37,16 @@ extern void fn_82713700(void);
 extern void fn_82713740(void);
 extern void fn_82713790(void);
 extern void fn_82713968(void);
+extern void fn_82713B90(void);
+extern void fn_82713C60(void);
 extern void fn_82713EE8(void);
+extern void fn_82714000(void);
 extern void fn_8271C2E8(void);
 extern void fn_8271C2F0(void);
 extern void fn_8271D0F0(void);
 extern void fn_8273C770(void);
+extern char ext_82006CE4[];
+extern char ext_82006CF4[];
 
 const void *const lbl_8200F198[21] = {
     (const void *)fn_82713470, (const void *)fn_82712FB8,
@@ -101,4 +106,14 @@ const void *const lbl_8200F280[21] = {
     (const void *)fn_8269AA80, (const void *)fn_8271C2E8,
     (const void *)fn_826BDF50, (const void *)fn_826C2C50,
     (const void *)fn_826C25E8,
+};
+
+const void *const lbl_8200F2D4[6] = {
+    (const void *)ext_82006CF4, (const void *)fn_82713B90,
+    (const void *)ext_82006CE4, (const void *)fn_82713C60,
+    0, 0,
+};
+
+const void *const lbl_8200F2EC[1] = {
+    (const void *)fn_82714000,
 };

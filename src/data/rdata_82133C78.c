@@ -1,21 +1,253 @@
-const char sym_82133C78[14] = "%s&lt;%s*&gt;";
+extern void _purecall(void);
+extern void ext_82CFE790(void);
+extern void ext_82CFEB80(void);
+extern void ext_82CFEC10(void);
+extern void ext_82CFEE20(void);
+extern void ext_82CFF580(void);
+extern void ext_82CFF598(void);
+extern void ext_82CFF5D0(void);
+extern void ext_82CFFB80(void);
+extern void ext_82D02838(void);
+extern void ext_82D3B298(void);
+extern void fn_823AA970(void);
+extern void fn_82609770(void);
+extern void fn_82BA02A8(void);
+extern void fn_82CE3DC0(void);
+extern void fn_82CE3DC8(void);
+extern void fn_82CFED20(void);
+extern void fn_82CFED28(void);
+extern void fn_82CFED30(void);
+extern void fn_82D7EA10(void);
+extern char ext_821D3F10[];
+extern char ext_821D4008[];
+extern char ext_821D4058[];
+extern char ext_821D40FC[];
+extern char ext_821D4144[];
 
-__declspec(align(4)) const char sym_82133C88[13] = "%s&lt;%s&gt;";
+const unsigned char sym_82133C78[16] = {
+    0x25, 0x73, 0x26, 0x6C, 0x74, 0x3B, 0x25, 0x73, 0x2A, 0x26, 0x67, 0x74,
+    0x3B, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82133C98[14] = "hkSimpleArray";
+const unsigned char sym_82133C88[16] = {
+    0x25, 0x73, 0x26, 0x6C, 0x74, 0x3B, 0x25, 0x73, 0x26, 0x67, 0x74, 0x3B,
+    0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82133CA8[8] = "hkArray";
+const unsigned char sym_82133C98[16] = {
+    0x68, 0x6B, 0x53, 0x69, 0x6D, 0x70, 0x6C, 0x65, 0x41, 0x72, 0x72, 0x61,
+    0x79, 0x00, 0x00, 0x00,
+};
 
-const char sym_82133CB0[14] = "struct %s[%i]";
+const char sym_82133CA8[8] = "hkArray";
 
-__declspec(align(4)) const char sym_82133CC0[10] = "struct %s";
+const unsigned char sym_82133CB0[16] = {
+    0x73, 0x74, 0x72, 0x75, 0x63, 0x74, 0x20, 0x25, 0x73, 0x5B, 0x25, 0x69,
+    0x5D, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82133CCC[9] = "flags %s";
+const unsigned char sym_82133CC0[12] = {
+    0x73, 0x74, 0x72, 0x75, 0x63, 0x74, 0x20, 0x25, 0x73, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82133CD8[8] = "enum %s";
+const unsigned char sym_82133CCC[12] = {
+    0x66, 0x6C, 0x61, 0x67, 0x73, 0x20, 0x25, 0x73, 0x00, 0x00, 0x00, 0x00,
+};
 
-const char sym_82133CE0[6] = "void*";
+const char sym_82133CD8[8] = "enum %s";
 
-__declspec(align(4)) const char sym_82133CE8[11] = "struct %s*";
+const unsigned char sym_82133CE0[8] = {
+    0x76, 0x6F, 0x69, 0x64, 0x2A, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82133CF4[7] = "hkBool";
+const unsigned char sym_82133CE8[12] = {
+    0x73, 0x74, 0x72, 0x75, 0x63, 0x74, 0x20, 0x25, 0x73, 0x2A, 0x00, 0x00,
+};
+
+const char sym_82133CF4[7] = "hkBool";
+
+__declspec(align(2)) const unsigned char sym_82133CFC[8] = {
+    0x68, 0x6B, 0x43, 0x68, 0x61, 0x72, 0x00, 0x00,
+};
+
+const unsigned char sym_82133D04[8] = {
+    0x68, 0x6B, 0x49, 0x6E, 0x74, 0x38, 0x00, 0x00,
+};
+
+const char sym_82133D0C[8] = "hkUint8";
+
+const char sym_82133D14[8] = "hkInt16";
+
+const unsigned char sym_82133D1C[12] = {
+    0x68, 0x6B, 0x55, 0x69, 0x6E, 0x74, 0x31, 0x36, 0x00, 0x00, 0x00, 0x00,
+};
+
+const char sym_82133D28[8] = "hkInt32";
+
+const unsigned char sym_82133D30[12] = {
+    0x68, 0x6B, 0x55, 0x69, 0x6E, 0x74, 0x33, 0x32, 0x00, 0x00, 0x00, 0x00,
+};
+
+const char sym_82133D3C[8] = "hkInt64";
+
+const unsigned char sym_82133D44[12] = {
+    0x68, 0x6B, 0x55, 0x69, 0x6E, 0x74, 0x36, 0x34, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82133D50[8] = {
+    0x68, 0x6B, 0x52, 0x65, 0x61, 0x6C, 0x00, 0x00,
+};
+
+const unsigned char sym_82133D58[12] = {
+    0x68, 0x6B, 0x56, 0x65, 0x63, 0x74, 0x6F, 0x72, 0x34, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82133D64[16] = {
+    0x68, 0x6B, 0x51, 0x75, 0x61, 0x74, 0x65, 0x72, 0x6E, 0x69, 0x6F, 0x6E,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82133D74[12] = {
+    0x68, 0x6B, 0x4D, 0x61, 0x74, 0x72, 0x69, 0x78, 0x33, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82133D80[12] = {
+    0x68, 0x6B, 0x52, 0x6F, 0x74, 0x61, 0x74, 0x69, 0x6F, 0x6E, 0x00, 0x00,
+};
+
+const unsigned char sym_82133D8C[16] = {
+    0x68, 0x6B, 0x51, 0x73, 0x54, 0x72, 0x61, 0x6E, 0x73, 0x66, 0x6F, 0x72,
+    0x6D, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82133D9C[12] = {
+    0x68, 0x6B, 0x4D, 0x61, 0x74, 0x72, 0x69, 0x78, 0x34, 0x00, 0x00, 0x00,
+};
+
+const char sym_82133DA8[12] = "hkTransform";
+
+const unsigned char sym_82133DB4[8] = {
+    0x68, 0x6B, 0x5A, 0x65, 0x72, 0x6F, 0x00, 0x00,
+};
+
+const unsigned char sym_82133DBC[12] = {
+    0x68, 0x6B, 0x50, 0x6F, 0x69, 0x6E, 0x74, 0x65, 0x72, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82133DC8[20] = {
+    0x68, 0x6B, 0x46, 0x75, 0x6E, 0x63, 0x74, 0x69, 0x6F, 0x6E, 0x50, 0x6F,
+    0x69, 0x6E, 0x74, 0x65, 0x72, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82133DDC[16] = {
+    0x68, 0x6B, 0x49, 0x6E, 0x70, 0x6C, 0x61, 0x63, 0x65, 0x41, 0x72, 0x72,
+    0x61, 0x79, 0x00, 0x00,
+};
+
+const char sym_82133DEC[7] = "hkEnum";
+
+__declspec(align(2)) const unsigned char sym_82133DF4[12] = {
+    0x68, 0x6B, 0x53, 0x74, 0x72, 0x75, 0x63, 0x74, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82133E00[20] = {
+    0x68, 0x6B, 0x48, 0x6F, 0x6D, 0x6F, 0x67, 0x65, 0x6E, 0x65, 0x6F, 0x75,
+    0x73, 0x41, 0x72, 0x72, 0x61, 0x79, 0x00, 0x00,
+};
+
+const unsigned char sym_82133E14[12] = {
+    0x68, 0x6B, 0x56, 0x61, 0x72, 0x69, 0x61, 0x6E, 0x74, 0x00, 0x00, 0x00,
+};
+
+const char sym_82133E20[8] = "hkUlong";
+
+const char sym_82133E28[8] = "hkFlags";
+
+const unsigned char sym_82133E30[8] = {
+    0x68, 0x6B, 0x48, 0x61, 0x6C, 0x66, 0x00, 0x00,
+};
+
+const unsigned int sym_82133E38[4] = {
+    0x686B5479u, 0x70654D61u,
+    0x78000000u, (unsigned int)ext_821D3F10,
+};
+
+const void *const sym_82133E48[4] = {
+    (const void *)ext_82CFE790, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8, 0,
+};
+
+const void *const sym_82133E58[10] = {
+    (const void *)ext_82D3B298, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8, (const void *)ext_82CFEC10,
+    (const void *)ext_82CFEB80, (const void *)fn_82BA02A8,
+    (const void *)fn_82CFED30, (const void *)fn_82CFED20,
+    (const void *)fn_82CFED28, 0,
+};
+
+const void *const sym_82133E80[12] = {
+    (const void *)ext_82CFF5D0, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8, (const void *)ext_82CFF598,
+    (const void *)ext_82CFEE20, (const void *)ext_82CFF580,
+    (const void *)fn_82609770, (const void *)fn_82D7EA10,
+    (const void *)fn_82D7EA10, (const void *)fn_82609770,
+    (const void *)fn_82D7EA10, (const void *)fn_823AA970,
+};
+
+const char sym_82133EB0[20] = "hkArrayStreamWriter";
+
+const char sym_82133EC4[8] = "Other  ";
+
+const char sym_82133ECC[8] = "Array  ";
+
+const char sym_82133ED4[8] = "Alloc'd";
+
+const char sym_82133EDC[8] = "Normal ";
+
+const char sym_82133EE4[8] = "Object ";
+
+const char sym_82133EEC[8] = "%.2f Mb";
+
+const unsigned char sym_82133EF4[8] = {
+    0x25, 0x69, 0x20, 0x4B, 0x62, 0x00, 0x00, 0x00,
+};
+
+const char sym_82133EFC[8] = "%.1f Kb";
+
+const unsigned int sym_82133F04[4] = {
+    0x25692042u, 0x79746573u,
+    0x00000000u, (unsigned int)ext_821D4008,
+};
+
+const void *const sym_82133F14[8] = {
+    (const void *)ext_82CFFB80, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8, (const void *)_purecall,
+    (const void *)_purecall, (const void *)_purecall,
+    (const void *)_purecall, (const void *)_purecall,
+};
+
+const unsigned int sym_82133F34[8] = {
+    0x4E6F2073u, 0x7461636Bu,
+    0x20747261u, 0x63652061u,
+    0x7661696Cu, 0x61626C65u,
+    0x00000000u, (unsigned int)ext_821D4058,
+};
+
+const void *const sym_82133F54[3] = {
+    (const void *)ext_82D3B298, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8,
+};
+
+const unsigned int sym_82133F60[5] = {
+    0x686B5374u, 0x61636B54u,
+    0x72616365u, 0x72000000u,
+    (unsigned int)ext_821D40FC,
+};
+
+const void *const sym_82133F74[9] = {
+    (const void *)ext_82D02838, (const void *)_purecall,
+    (const void *)_purecall, (const void *)_purecall,
+    (const void *)_purecall, (const void *)_purecall,
+    (const void *)_purecall, (const void *)_purecall,
+    (const void *)ext_821D4144,
+};

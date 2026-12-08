@@ -1,4 +1,5 @@
 extern void ext_82E03CB0(void);
+extern void ext_82E03DE8(void);
 extern void fn_82CE3DC0(void);
 extern void fn_82CE3DC8(void);
 extern char ext_820D2AC0[];
@@ -8,9 +9,11 @@ extern char ext_821DBB20[];
 
 const char sym_82149238[24] = "hkxSparselyAnimatedBool";
 
-const char sym_82149250[5] = "ints";
+const unsigned char sym_82149250[8] = {
+    0x69, 0x6E, 0x74, 0x73, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const unsigned int lbl_82149258[12] = {
+const unsigned int lbl_82149258[12] = {
     (unsigned int)sym_82149250, 0x00000000u,
     0x00000000u, 0x16070000u,
     0x00000008u, 0x00000000u,
@@ -19,9 +22,12 @@ __declspec(align(4)) const unsigned int lbl_82149258[12] = {
     0x00000014u, 0x00000000u,
 };
 
-const char sym_82149288[23] = "hkxSparselyAnimatedInt";
+const unsigned char sym_82149288[24] = {
+    0x68, 0x6B, 0x78, 0x53, 0x70, 0x61, 0x72, 0x73, 0x65, 0x6C, 0x79, 0x41,
+    0x6E, 0x69, 0x6D, 0x61, 0x74, 0x65, 0x64, 0x49, 0x6E, 0x74, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_821492A0[8] = "strings";
+const char sym_821492A0[8] = "strings";
 
 const unsigned int lbl_821492A8[13] = {
     (unsigned int)sym_821492A0, 0x00000000u,
@@ -38,13 +44,23 @@ const void *const sym_821492DC[3] = {
     (const void *)fn_82CE3DC8,
 };
 
-const char sym_821492E8[26] = "hkxSparselyAnimatedString";
+const unsigned char sym_821492E8[28] = {
+    0x68, 0x6B, 0x78, 0x53, 0x70, 0x61, 0x72, 0x73, 0x65, 0x6C, 0x79, 0x41,
+    0x6E, 0x69, 0x6D, 0x61, 0x74, 0x65, 0x64, 0x53, 0x74, 0x72, 0x69, 0x6E,
+    0x67, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82149304[17] = "originalFilename";
+const unsigned char sym_82149304[20] = {
+    0x6F, 0x72, 0x69, 0x67, 0x69, 0x6E, 0x61, 0x6C, 0x46, 0x69, 0x6C, 0x65,
+    0x6E, 0x61, 0x6D, 0x65, 0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82149318[9] = "filename";
+const unsigned char sym_82149318[16] = {
+    0x66, 0x69, 0x6C, 0x65, 0x6E, 0x61, 0x6D, 0x65, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(8)) const unsigned int lbl_82149328[19] = {
+const unsigned int lbl_82149328[19] = {
     (unsigned int)sym_82149318, 0x00000000u,
     0x00000000u, 0x21000000u,
     0x00000008u, 0x00000000u,
@@ -56,3 +72,10 @@ __declspec(align(8)) const unsigned int lbl_82149328[19] = {
     0x00000010u, 0x00000000u,
     (unsigned int)ext_821DBB20,
 };
+
+const void *const sym_82149374[3] = {
+    (const void *)ext_82E03DE8, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8,
+};
+
+const char sym_82149380[15] = "hkxTextureFile";

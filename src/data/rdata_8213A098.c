@@ -1,0 +1,44 @@
+extern char ext_82139F30[];
+extern char ext_8213A020[];
+extern char ext_8213A034[];
+extern char ext_8213A038[];
+extern char ext_8213A040[];
+extern char ext_8213A044[];
+extern char ext_821D7900[];
+extern char lbl_8323CC00[];
+extern char lbl_8323D9C0[];
+
+const unsigned int lbl_8213A098[36] = {
+    (unsigned int)ext_82139F30, (unsigned int)lbl_8323D9C0,
+    0x00000000u, 0x19000000u,
+    0x0000000Cu, 0x00000000u,
+    (unsigned int)ext_8213A044, (unsigned int)lbl_8323CC00,
+    0x00000000u, 0x16190000u,
+    0x00000018u, 0x00000000u,
+    (unsigned int)ext_8213A040, 0x00000000u,
+    0x00000000u, 0x0B000000u,
+    0x00000024u, 0x00000000u,
+    (unsigned int)ext_8213A038, 0x00000000u,
+    0x00000000u, 0x0B000000u,
+    0x00000028u, 0x00000000u,
+    (unsigned int)ext_8213A034, 0x00000000u,
+    0x00000000u, 0x0B000000u,
+    0x0000002Cu, 0x00000000u,
+    (unsigned int)ext_8213A020, 0x00000000u,
+    0x00000000u, 0x0B000000u,
+    0x00000030u, 0x00000000u,
+};
+
+const unsigned char sym_8213A128[40] = {
+    0x68, 0x6B, 0x70, 0x42, 0x61, 0x6C, 0x6C, 0x53, 0x6F, 0x63, 0x6B, 0x65,
+    0x74, 0x43, 0x68, 0x61, 0x69, 0x6E, 0x44, 0x61, 0x74, 0x61, 0x43, 0x6F,
+    0x6E, 0x73, 0x74, 0x72, 0x61, 0x69, 0x6E, 0x74, 0x49, 0x6E, 0x66, 0x6F,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned int sym_8213A150[7] = {
+    0x686B7042u, 0x616C6C53u,
+    0x6F636B65u, 0x74436861u,
+    0x696E4461u, 0x74610000u,
+    (unsigned int)ext_821D7900,
+};

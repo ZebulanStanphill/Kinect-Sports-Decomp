@@ -58,12 +58,44 @@ const void *const lbl_8200FF20[17] = {
     (const void *)fn_826A4618,
 };
 
-const char sym_8200FF64[3] = "RB";
+const unsigned char sym_8200FF64[4] = {
+    0x52, 0x42, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_8200FF68[3] = "LB";
+const unsigned char sym_8200FF68[4] = {
+    0x4C, 0x42, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_8200FF6C[3] = "TR";
+const unsigned char sym_8200FF6C[4] = {
+    0x54, 0x52, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_8200FF70[3] = "LT";
+const unsigned char sym_8200FF70[4] = {
+    0x4C, 0x54, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_8200FF74[2] = "R";
+const char sym_8200FF74[2] = "R";
+
+__declspec(align(4)) const unsigned char sym_8200FF78[4] = {
+    0x4C, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_8200FF7C[4] = {
+    0x42, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_8200FF80[4] = {
+    0x54, 0x00, 0x00, 0x00,
+};
+
+const char sym_8200FF84[8] = "noScale";
+
+const unsigned char sym_8200FF8C[12] = {
+    0x65, 0x78, 0x61, 0x63, 0x74, 0x46, 0x69, 0x74, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_8200FF98[12] = {
+    0x6E, 0x6F, 0x42, 0x6F, 0x72, 0x64, 0x65, 0x72, 0x00, 0x00, 0x00, 0x00,
+};
+
+const char sym_8200FFA4[8] = "showAll";

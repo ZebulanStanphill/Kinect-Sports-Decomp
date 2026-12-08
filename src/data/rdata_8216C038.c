@@ -54,6 +54,8 @@ extern void fn_82F96ED8(void);
 extern void fn_82F96F00(void);
 extern void fn_82F96F40(void);
 extern void fn_82F96FA8(void);
+extern char ext_8216C198[];
+extern char ext_82F941E0[];
 
 const void *const lbl_8216C038[2] = {
     (const void *)fn_82F938C8, 0,
@@ -83,9 +85,11 @@ const void *const lbl_8216C040[41] = {
     (const void *)fn_82F94010,
 };
 
-const char sym_8216C0E4[10] = "(%hs) %hs";
+const unsigned char sym_8216C0E4[12] = {
+    0x28, 0x25, 0x68, 0x73, 0x29, 0x20, 0x25, 0x68, 0x73, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const void *const lbl_8216C0F0[3] = {
+const void *const lbl_8216C0F0[3] = {
     (const void *)fn_82F96408, (const void *)fn_82F96410,
     (const void *)fn_82F946C0,
 };
@@ -97,4 +101,20 @@ const void *const lbl_8216C0FC[12] = {
     (const void *)fn_82F8E1F8, (const void *)fn_82F8E248,
     (const void *)fn_82F8E298, (const void *)fn_82F946D0,
     (const void *)fn_82F8E2E8, (const void *)fn_82F940E0,
+};
+
+const char sym_8216C12C[32] = "XNetUnregisterInAddr succeeded.";
+
+const char sym_8216C14C[21] = "XNetUnregisterInAddr";
+
+__declspec(align(8)) const unsigned int sym_8216C168[2] = {
+    0xFFFFFFFFu, (unsigned int)ext_82F941E0,
+};
+
+const unsigned int sym_8216C170[10] = {
+    0x19930522u, 0x00000001u,
+    (unsigned int)sym_8216C168, 0x00000000u,
+    0x00000000u, 0x00000002u,
+    (unsigned int)ext_8216C198, 0x00000000u,
+    0x00000001u, 0x00000000u,
 };

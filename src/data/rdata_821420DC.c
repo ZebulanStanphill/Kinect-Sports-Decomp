@@ -1,0 +1,269 @@
+extern void ext_82D3B298(void);
+extern void ext_82DB3150(void);
+extern void ext_82DB3160(void);
+extern void ext_82DB3168(void);
+extern void ext_82DB3230(void);
+extern void ext_82DB3258(void);
+extern void ext_82DB3F88(void);
+extern void ext_82DB4040(void);
+extern void ext_82DBA048(void);
+extern void fn_82BA02A8(void);
+extern void fn_82CE3DC0(void);
+extern void fn_82CE3DC8(void);
+extern void fn_82D7E470(void);
+extern void fn_82DA3170(void);
+extern void fn_82DA36C8(void);
+extern void fn_82DA3FB0(void);
+extern void fn_82DA5308(void);
+extern void fn_82DB2F50(void);
+extern void fn_82DB3288(void);
+extern void fn_82DB3300(void);
+extern void fn_82DB33A0(void);
+extern void fn_82DB3D88(void);
+extern void fn_82DB3EE8(void);
+extern void fn_82DB3EF8(void);
+extern void fn_82DB3F10(void);
+extern void fn_82DB3F18(void);
+extern void fn_82DB3F20(void);
+extern void fn_82DB4098(void);
+extern void fn_82DB4198(void);
+extern void fn_82DB44D8(void);
+extern void fn_82DB44E0(void);
+extern void fn_82DB44E8(void);
+extern void fn_82DB4578(void);
+extern void fn_82DB45C0(void);
+extern void fn_82DB46B8(void);
+extern void fn_82DB4948(void);
+extern void fn_82DB4A08(void);
+extern void fn_82DB4A10(void);
+extern void fn_82DB4D10(void);
+extern void fn_82DB5770(void);
+extern void fn_82DB5860(void);
+extern void fn_82DB58C0(void);
+extern void fn_82DB6D88(void);
+extern void fn_82DB7128(void);
+extern void fn_82DB84E0(void);
+extern void fn_82DB94A8(void);
+extern void fn_82DB95B0(void);
+extern void fn_82DB97D0(void);
+extern char ext_821D96AC[];
+extern char ext_821D9708[];
+extern char ext_821D971C[];
+extern char ext_821D9730[];
+extern char ext_821D9778[];
+extern char ext_821D9808[];
+extern char ext_821D981C[];
+extern char ext_821D98C0[];
+
+const char sym_821420DC[8] = "StClear";
+
+const unsigned char sym_821420E4[12] = {
+    0x53, 0x74, 0x47, 0x61, 0x74, 0x68, 0x65, 0x72, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_821420F0[16] = {
+    0x4C, 0x74, 0x44, 0x79, 0x6E, 0x61, 0x6D, 0x69, 0x63, 0x42, 0x75, 0x69,
+    0x6C, 0x64, 0x00, 0x00,
+};
+
+const char sym_82142100[16] = "StUpdate Active";
+
+const unsigned char sym_82142110[24] = {
+    0x4D, 0x69, 0x4E, 0x75, 0x6D, 0x20, 0x6F, 0x66, 0x20, 0x52, 0x65, 0x6D,
+    0x6F, 0x76, 0x65, 0x64, 0x20, 0x4E, 0x6F, 0x64, 0x65, 0x73, 0x00, 0x00,
+};
+
+const unsigned char sym_82142128[20] = {
+    0x53, 0x74, 0x46, 0x69, 0x6E, 0x64, 0x20, 0x41, 0x63, 0x74, 0x69, 0x76,
+    0x61, 0x74, 0x65, 0x64, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_8214213C[24] = {
+    0x4D, 0x69, 0x4E, 0x75, 0x6D, 0x20, 0x6F, 0x66, 0x20, 0x41, 0x64, 0x64,
+    0x65, 0x64, 0x20, 0x4E, 0x6F, 0x64, 0x65, 0x73, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82142154[24] = {
+    0x53, 0x74, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x20, 0x49, 0x6E, 0x61,
+    0x63, 0x74, 0x69, 0x76, 0x65, 0x20, 0x54, 0x72, 0x65, 0x65, 0x00, 0x00,
+};
+
+const unsigned char sym_8214216C[20] = {
+    0x53, 0x74, 0x46, 0x69, 0x6E, 0x64, 0x20, 0x49, 0x6E, 0x61, 0x63, 0x74,
+    0x69, 0x76, 0x61, 0x74, 0x65, 0x64, 0x00, 0x00,
+};
+
+const unsigned char sym_82142180[16] = {
+    0x53, 0x74, 0x43, 0x6C, 0x65, 0x61, 0x72, 0x20, 0x54, 0x72, 0x65, 0x65,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82142190[20] = {
+    0x4C, 0x74, 0x49, 0x6E, 0x63, 0x72, 0x65, 0x6D, 0x65, 0x6E, 0x74, 0x61,
+    0x6C, 0x42, 0x75, 0x69, 0x6C, 0x64, 0x00, 0x00,
+};
+
+const unsigned char sym_821421A4[16] = {
+    0x4C, 0x74, 0x49, 0x6E, 0x61, 0x63, 0x74, 0x69, 0x76, 0x65, 0x54, 0x72,
+    0x65, 0x65, 0x00, 0x00,
+};
+
+const unsigned char sym_821421B4[16] = {
+    0x4C, 0x74, 0x41, 0x63, 0x74, 0x69, 0x76, 0x65, 0x54, 0x72, 0x65, 0x65,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned int sym_821421C4[4] = {
+    0x54745472u, 0x65654275u,
+    0x696C6400u, (unsigned int)ext_821D971C,
+};
+
+const void *const sym_821421D4[6] = {
+    (const void *)fn_82DB3F18, (const void *)ext_82DB3168,
+    (const void *)ext_82DB3258, (const void *)fn_82DB2F50,
+    (const void *)fn_82BA02A8, (const void *)ext_821D9708,
+};
+
+const void *const sym_821421EC[7] = {
+    (const void *)fn_82DB3F10, (const void *)ext_82DB3150,
+    (const void *)ext_82DB3230, (const void *)fn_82DB2F50,
+    (const void *)ext_82DB3160, (const void *)fn_82BA02A8,
+    (const void *)ext_821D96AC,
+};
+
+const void *const sym_82142208[11] = {
+    (const void *)fn_82DB3F20, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8, (const void *)fn_82DB3D88,
+    (const void *)fn_82DB3EE8, (const void *)fn_82DB3EF8,
+    (const void *)fn_82DB3300, (const void *)fn_82DB3288,
+    (const void *)fn_82DB33A0, (const void *)fn_82D7E470,
+    (const void *)fn_82BA02A8,
+};
+
+const unsigned char sym_82142234[28] = {
+    0x54, 0x74, 0x62, 0x75, 0x69, 0x6C, 0x64, 0x54, 0x72, 0x65, 0x65, 0x53,
+    0x69, 0x6E, 0x67, 0x6C, 0x65, 0x54, 0x68, 0x72, 0x65, 0x61, 0x64, 0x65,
+    0x64, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82142250[12] = {
+    0x53, 0x74, 0x72, 0x65, 0x62, 0x75, 0x69, 0x6C, 0x64, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_8214225C[12] = {
+    0x53, 0x74, 0x67, 0x61, 0x74, 0x68, 0x65, 0x72, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned int sym_82142268[5] = {
+    0x4C746B64u, 0x54726565u,
+    0x55706461u, 0x74650000u,
+    (unsigned int)ext_821D9730,
+};
+
+const void *const sym_8214227C[6] = {
+    (const void *)ext_82DB3F88, (const void *)fn_82BA02A8,
+    (const void *)fn_82BA02A8, (const void *)fn_82BA02A8,
+    (const void *)fn_82BA02A8, (const void *)fn_82BA02A8,
+};
+
+const unsigned char sym_82142294[16] = {
+    0x54, 0x74, 0x43, 0x6F, 0x6C, 0x6C, 0x4C, 0x74, 0x55, 0x74, 0x69, 0x6C,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned int sym_821422A4[5] = {
+    0x5474436Fu, 0x6C6C4C66u,
+    0x5574696Cu, 0x00000000u,
+    (unsigned int)ext_821D981C,
+};
+
+const void *const sym_821422B8[4] = {
+    (const void *)fn_82DB44E0, (const void *)ext_82DB4040,
+    (const void *)fn_82BA02A8, (const void *)ext_821D9808,
+};
+
+const void *const sym_821422C8[7] = {
+    (const void *)fn_82DB44D8, (const void *)fn_82DB4098,
+    (const void *)fn_82DB4198, (const void *)fn_82BA02A8,
+    (const void *)fn_82BA02A8, (const void *)fn_82BA02A8,
+    (const void *)ext_821D9778,
+};
+
+const void *const sym_821422E4[4] = {
+    (const void *)fn_82DB44E8, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8, 0,
+};
+
+const void *const sym_821422F4[6] = {
+    (const void *)ext_82D3B298, (const void *)fn_82CE3DC0,
+    (const void *)fn_82CE3DC8, (const void *)fn_82DB4578,
+    (const void *)fn_82DB45C0, (const void *)fn_82DB46B8,
+};
+
+const char sym_8214230C[12] = "StResetTime";
+
+const char sym_82142318[8] = "StSplit";
+
+const unsigned char sym_82142320[16] = {
+    0x4C, 0x74, 0x4D, 0x61, 0x69, 0x6E, 0x74, 0x65, 0x6E, 0x61, 0x6E, 0x63,
+    0x65, 0x00, 0x00, 0x00,
+};
+
+const char sym_82142330[16] = "TtWaitForExport";
+
+const unsigned char lbl_82142340[4] = {
+    0x3E, 0x36, 0xDB, 0x6E,
+};
+
+const unsigned char lbl_82142344[4] = {
+    0x40, 0xB3, 0x33, 0x33,
+};
+
+const unsigned char lbl_82142348[4] = {
+    0x3E, 0xB6, 0xDB, 0x6E,
+};
+
+const unsigned char sym_8214234C[16] = {
+    0x53, 0x74, 0x47, 0x61, 0x74, 0x68, 0x65, 0x72, 0x41, 0x61, 0x62, 0x62,
+    0x73, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_8214235C[40] = {
+    0x65, 0x6E, 0x74, 0x69, 0x74, 0x69, 0x65, 0x73, 0x4E, 0x65, 0x65, 0x64,
+    0x69, 0x6E, 0x67, 0x50, 0x73, 0x69, 0x43, 0x6F, 0x6C, 0x6C, 0x69, 0x73,
+    0x69, 0x6F, 0x6E, 0x44, 0x65, 0x74, 0x65, 0x63, 0x74, 0x69, 0x6F, 0x6E,
+    0x00, 0x00, 0x00, 0x00,
+};
+
+const char sym_82142384[19] = "toiResourceManager";
+
+__declspec(align(2)) const unsigned char sym_82142398[12] = {
+    0x74, 0x6F, 0x69, 0x45, 0x76, 0x65, 0x6E, 0x74, 0x73, 0x00, 0x00, 0x00,
+};
+
+const unsigned int sym_821423A4[6] = {
+    0x54744E61u, 0x72726F77u,
+    0x50686173u, 0x65544F49u,
+    0x00000000u, (unsigned int)ext_821D98C0,
+};
+
+const void *const sym_821423BC[19] = {
+    (const void *)ext_82DBA048, (const void *)fn_82CE3DC0,
+    (const void *)fn_82DB5770, (const void *)fn_82DA3170,
+    (const void *)fn_82DA3FB0, (const void *)fn_82DA36C8,
+    (const void *)fn_82DB94A8, (const void *)fn_82DA5308,
+    (const void *)fn_82DB5860, (const void *)fn_82DB4948,
+    (const void *)fn_82DB4D10, (const void *)fn_82DB4A08,
+    (const void *)fn_82DB95B0, (const void *)fn_82DB84E0,
+    (const void *)fn_82DB4A10, (const void *)fn_82DB6D88,
+    (const void *)fn_82DB7128, (const void *)fn_82DB97D0,
+    (const void *)fn_82DB58C0,
+};
+
+const unsigned char sym_82142408[58] = {
+    0x2E, 0x5C, 0x57, 0x6F, 0x72, 0x6C, 0x64, 0x5C, 0x53, 0x69, 0x6D, 0x75,
+    0x6C, 0x61, 0x74, 0x69, 0x6F, 0x6E, 0x5C, 0x43, 0x6F, 0x6E, 0x74, 0x69,
+    0x6E, 0x75, 0x6F, 0x75, 0x73, 0x5C, 0x68, 0x6B, 0x70, 0x43, 0x6F, 0x6E,
+    0x74, 0x69, 0x6E, 0x75, 0x6F, 0x75, 0x73, 0x53, 0x69, 0x6D, 0x75, 0x6C,
+    0x61, 0x74, 0x69, 0x6F, 0x6E, 0x2E, 0x63, 0x70, 0x70, 0x00,
+};

@@ -17,3 +17,7 @@ unsigned int lbl_831C10BC[18] = {
     (unsigned int)ext_8219622C, (unsigned int)ext_82196224,
     (unsigned int)ext_8219622C, (unsigned int)ext_82196224,
 };
+
+unsigned char lbl_831C1104[12] = {
+    0xBF, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};

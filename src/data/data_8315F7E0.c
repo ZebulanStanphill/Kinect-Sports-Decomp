@@ -1,3 +1,8 @@
+extern void fn_82A86338(void);
+extern void fn_82A863D0(void);
+extern void fn_82A86478(void);
+extern void fn_82A86500(void);
+extern void fn_82A865F0(void);
 extern char ext_820AA8CC[];
 extern char ext_820AA8D8[];
 extern char ext_820AA8E4[];
@@ -101,4 +106,21 @@ unsigned int lbl_8315F7E0[168] = {
 
 unsigned char lbl_8315FA80[4] = {
     0x00, 0x00, 0x00, 0x01,
+};
+
+unsigned char lbl_8315FA84[4] = {
+    0xFF, 0x00, 0x80, 0x00,
+};
+
+unsigned char lbl_8315FA88[12] = {
+    0x00, 0x00, 0x00, 0x02, 0x40, 0x40, 0x00, 0x00, 0x41, 0x10, 0x00, 0x00,
+};
+
+const void *lbl_8315FA94[2] = {
+    (const void *)fn_82A86500, (const void *)fn_82A865F0,
+};
+
+const void *lbl_8315FA9C[3] = {
+    (const void *)fn_82A86338, (const void *)fn_82A863D0,
+    (const void *)fn_82A86478,
 };

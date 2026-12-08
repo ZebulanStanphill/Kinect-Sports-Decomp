@@ -42,6 +42,9 @@ extern void fn_82F96ED8(void);
 extern void fn_82F96F00(void);
 extern void fn_82F96F40(void);
 extern void fn_82F96FA8(void);
+extern char ext_8216BBE8[];
+extern char ext_82F8FA48[];
+extern char ext_82F8FAA4[];
 
 const void *const lbl_8216BA00[42] = {
     (const void *)fn_82F8F140, (const void *)fn_82F8F170,
@@ -93,4 +96,36 @@ const void *const lbl_8216BAB0[42] = {
     (const void *)fn_82F93F48, (const void *)fn_82F93FB0,
     (const void *)fn_82F93FE0, (const void *)fn_82F96FA8,
     (const void *)fn_82F94010, (const void *)fn_82F8F268,
+};
+
+const unsigned char sym_8216BB58[32] = {
+    0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF,
+    0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+    0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned int lbl_8216BB78[4] = {
+    0x00000040u, 0x00000000u,
+    0x00000000u, (unsigned int)ext_82F8FA48,
+};
+
+const unsigned int lbl_8216BB88[4] = {
+    0x00000040u, 0x00000000u,
+    0x00000000u, (unsigned int)ext_82F8FAA4,
+};
+
+const unsigned int sym_8216BB98[10] = {
+    0x00000000u, 0x00000000u,
+    0x00000001u, 0x00000001u,
+    (unsigned int)lbl_8216BB78, 0x00000002u,
+    0x00000002u, 0x00000003u,
+    0x00000001u, (unsigned int)lbl_8216BB88,
+};
+
+const unsigned int sym_8216BBC0[9] = {
+    0x19930522u, 0x00000004u,
+    (unsigned int)sym_8216BB58, 0x00000002u,
+    (unsigned int)sym_8216BB98, 0x00000008u,
+    (unsigned int)ext_8216BBE8, 0x00000000u,
+    0x00000001u,
 };

@@ -20,6 +20,7 @@ extern void fn_82BFEDC8(void);
 extern void fn_82BFFBC0(void);
 extern void fn_82D7E470(void);
 extern void fn_82D7EA10(void);
+extern char ext_82024270[];
 extern char ext_828A3190[];
 extern char ext_83159B70[];
 
@@ -56,4 +57,12 @@ const unsigned int sym_82024238[5] = {
     0x00000000u, 0x00000000u,
     0x00000001u, 0x00000001u,
     (unsigned int)lbl_82024228,
+};
+
+const unsigned int sym_8202424C[9] = {
+    0x19930522u, 0x00000002u,
+    (unsigned int)sym_82024218, 0x00000001u,
+    (unsigned int)sym_82024238, 0x00000003u,
+    (unsigned int)ext_82024270, 0x00000000u,
+    0x00000000u,
 };

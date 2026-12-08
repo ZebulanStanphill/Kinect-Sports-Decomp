@@ -1,5 +1,63 @@
-const char sym_82038CE4[3] = "Ng";
+const unsigned char sym_82038CE4[4] = {
+    0x4E, 0x67, 0x00, 0x00,
+};
 
-__declspec(align(2)) const char sym_82038CE8[2] = "N";
+const unsigned char sym_82038CE8[4] = {
+    0x4E, 0x00, 0x00, 0x00,
+};
 
-__declspec(align(4)) const char sym_82038CEC[12] = "faceforward";
+const char sym_82038CEC[12] = "faceforward";
+
+const unsigned char sym_82038CF8[8] = {
+    0x65, 0x78, 0x70, 0x32, 0x00, 0x00, 0x00, 0x00,
+};
+
+const char sym_82038D00[4] = "dot";
+
+const char sym_82038D04[12] = "determinant";
+
+const char sym_82038D10[8] = "degrees";
+
+const char sym_82038D18[4] = "ddy";
+
+const char sym_82038D1C[4] = "ddx";
+
+const char sym_82038D20[8] = "varargs";
+
+const unsigned char sym_82038D28[12] = {
+    0x64, 0x62, 0x67, 0x70, 0x72, 0x69, 0x6E, 0x74, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82038D34[8] = {
+    0x63, 0x72, 0x6F, 0x73, 0x73, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82038D3C[8] = {
+    0x63, 0x6F, 0x73, 0x68, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82038D44[8] = {
+    0x63, 0x6C, 0x69, 0x70, 0x00, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82038D4C[8] = {
+    0x63, 0x6C, 0x61, 0x6D, 0x70, 0x00, 0x00, 0x00,
+};
+
+const unsigned char sym_82038D54[8] = {
+    0x61, 0x73, 0x75, 0x69, 0x6E, 0x74, 0x00, 0x00,
+};
+
+const unsigned char sym_82038D5C[8] = {
+    0x61, 0x73, 0x73, 0x65, 0x72, 0x74, 0x00, 0x00,
+};
+
+const unsigned char sym_82038D64[8] = {
+    0x61, 0x73, 0x69, 0x6E, 0x74, 0x00, 0x00, 0x00,
+};
+
+const char sym_82038D6C[8] = "asfloat";
+
+const char sym_82038D74[4] = "any";
+
+const char sym_82038D78[17] = "D3DCOLORtoUBYTE4";

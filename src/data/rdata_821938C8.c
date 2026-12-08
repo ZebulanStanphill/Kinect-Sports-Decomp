@@ -1,6 +1,38 @@
 extern char ext_821A7CD8[];
 extern char ext_821A7CFC[];
 extern char ext_821A8344[];
+extern char ext_821A9D68[];
+extern char ext_821A9D98[];
+extern char ext_821A9DC8[];
+extern char ext_821A9DF8[];
+extern char ext_821A9E48[];
+extern char ext_821AA4DC[];
+extern char ext_821AA4F0[];
+extern char ext_821AA508[];
+extern char ext_821AA518[];
+extern char ext_821AA530[];
+extern char ext_821AA54C[];
+extern char ext_821AA564[];
+extern char ext_821AA57C[];
+extern char ext_821AA594[];
+extern char ext_821AA5A8[];
+extern char ext_821AA5B8[];
+extern char ext_821AA5C8[];
+extern char ext_821AA5D8[];
+extern char ext_821AA5E8[];
+extern char ext_821AA5F8[];
+extern char ext_821AA608[];
+extern char ext_821AA7C0[];
+extern char ext_821AA7D4[];
+extern char ext_821AA7E8[];
+extern char ext_821AA7F8[];
+extern char ext_821AA808[];
+extern char ext_821AA820[];
+extern char ext_821AA838[];
+extern char ext_821AA850[];
+extern char ext_821AA864[];
+extern char ext_821AA87C[];
+extern char ext_821AA888[];
 extern char ext_821AAA48[];
 extern char ext_821AAA58[];
 extern char ext_821AAA68[];
@@ -74,5 +106,33 @@ const unsigned int lbl_82193960[17] = {
     (unsigned int)ext_821AAE34, (unsigned int)ext_821AAE20,
     (unsigned int)ext_821AAE0C, (unsigned int)ext_821AADF8,
     0x40C90FDBu, 0x40000000u,
+    0x40C90FDBu,
+};
+
+const unsigned int lbl_821939A4[13] = {
+    (unsigned int)ext_821AA888, (unsigned int)ext_821AA87C,
+    (unsigned int)ext_821AA864, (unsigned int)ext_821AA850,
+    (unsigned int)ext_821AA838, (unsigned int)ext_821AA820,
+    (unsigned int)ext_821AA808, (unsigned int)ext_821AA508,
+    (unsigned int)ext_821AA7F8, (unsigned int)ext_821AA7E8,
+    (unsigned int)ext_821AA7D4, (unsigned int)ext_821AA7C0,
+    0x40C90FDBu,
+};
+
+const unsigned int lbl_821939D8[18] = {
+    (unsigned int)ext_821AA608, (unsigned int)ext_821AA5F8,
+    (unsigned int)ext_821AA5E8, (unsigned int)ext_821AA5D8,
+    (unsigned int)ext_821AA5C8, (unsigned int)ext_821A9E48,
+    (unsigned int)ext_821AA5B8, (unsigned int)ext_821AA5A8,
+    (unsigned int)ext_821AA594, (unsigned int)ext_821AA57C,
+    (unsigned int)ext_821AA564, (unsigned int)ext_821AA54C,
+    (unsigned int)ext_821AA530, (unsigned int)ext_821AA518,
+    (unsigned int)ext_821AA508, (unsigned int)ext_821AA4F0,
+    (unsigned int)ext_821AA4DC, 0x40C90FDBu,
+};
+
+const unsigned int lbl_82193A20[5] = {
+    (unsigned int)ext_821A9DF8, (unsigned int)ext_821A9DC8,
+    (unsigned int)ext_821A9D98, (unsigned int)ext_821A9D68,
     0x40C90FDBu,
 };
