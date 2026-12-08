@@ -56631,9 +56631,12 @@
         ]
       },
       "auto_match/func_824A6B70.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
+        ],
+        "ltcg_units": [
+          "auto_match/func_82536358.cpp"
         ]
       },
       "auto_match/func_824A6D90.c": {
