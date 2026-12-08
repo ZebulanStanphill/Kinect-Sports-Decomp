@@ -5,8 +5,7 @@ extern unsigned char fn_829D3FE8(unsigned, char *, int *);
 extern int fn_829D4038(char *, char *, int);
 extern char *lbl_832179FC;
 
-int fn_829D5E60(unsigned param_1)
-{
+int fn_829D5E60(unsigned param_1) {
   char *cs;
   char *base;
   char *e;

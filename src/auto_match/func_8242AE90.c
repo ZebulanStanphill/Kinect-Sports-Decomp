@@ -9,16 +9,30 @@ extern int lbl_8328CF70[];
 extern struct Node_8242AE90 *lbl_8327657C;
 extern float lbl_821917A8[];
 
-typedef struct Node_8242AE90 { struct Node_8242AE90 *a; struct Node_8242AE90 *b; } Node_8242AE90;
+typedef struct Node_8242AE90 {
+  struct Node_8242AE90 *a;
+  struct Node_8242AE90 *b;
+} Node_8242AE90;
 struct Obj_8242AE90;
 typedef struct ObjVt_8242AE90 {
   void *slots[19];
   char *(*GetThing)(struct Obj_8242AE90 *);
 } ObjVt_8242AE90;
-typedef struct Obj_8242AE90 { ObjVt_8242AE90 *vt; } Obj_8242AE90;
-typedef struct Inner_8242AE90 { char pad[0x64]; struct Inner2_8242AE90 *i2; } Inner_8242AE90;
-typedef struct Inner2_8242AE90 { char pad[8]; float f8; } Inner2_8242AE90;
-typedef struct Loc_8242AE90 { int w[4]; int w10; } Loc_8242AE90;
+typedef struct Obj_8242AE90 {
+  ObjVt_8242AE90 *vt;
+} Obj_8242AE90;
+typedef struct Inner_8242AE90 {
+  char pad[0x64];
+  struct Inner2_8242AE90 *i2;
+} Inner_8242AE90;
+typedef struct Inner2_8242AE90 {
+  char pad[8];
+  float f8;
+} Inner2_8242AE90;
+typedef struct Loc_8242AE90 {
+  int w[4];
+  int w10;
+} Loc_8242AE90;
 
 typedef struct Self_8242AE90 {
   void *vt;
@@ -29,8 +43,7 @@ typedef struct Self_8242AE90 {
   int f178;
 } Self_8242AE90;
 
-Self_8242AE90 *fn_8242AE90(Self_8242AE90 *param_1, unsigned int param_2)
-{
+Self_8242AE90 *fn_8242AE90(Self_8242AE90 *param_1, unsigned int param_2) {
   Node_8242AE90 *node;
   Loc_8242AE90 loc;
   char *t;

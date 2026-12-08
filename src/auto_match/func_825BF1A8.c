@@ -1,10 +1,15 @@
-typedef struct { void *ptr; void *ctrl; } SP;
+typedef struct {
+  void *ptr;
+  void *ctrl;
+} SP;
 typedef struct Alloc Alloc;
 struct AllocVt {
   void *f0;
   void *(*alloc)(Alloc *a, int size, void *info, int x);
 };
-struct Alloc { struct AllocVt *vt; };
+struct Alloc {
+  struct AllocVt *vt;
+};
 typedef struct {
   int pad0;
   void *ptr;
@@ -26,8 +31,7 @@ extern void fn_82517978(SP *out, void *ptr, void *ctrl, int flag);
 extern void fn_827DE948(Obj *o, int a, SP *sp, int b);
 extern void fn_822315A0(void *ctrl);
 
-static Obj *Obj_make(Obj *o, Self *p, int a, int b)
-{
+static Obj *Obj_make(Obj *o, Self *p, int a, int b) {
   SP t;
   SP arg;
   void *ctrl;
@@ -48,8 +52,7 @@ static Obj *Obj_make(Obj *o, Self *p, int a, int b)
   return o;
 }
 
-Obj *fn_825BF1A8(Self *p, int a, int x, int b)
-{
+Obj *fn_825BF1A8(Self *p, int a, int x, int b) {
   int zero;
   char info[16];
   Obj *o;
