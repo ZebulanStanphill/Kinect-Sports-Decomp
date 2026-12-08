@@ -1,9 +1,0 @@
-// cleanupLoadedObjecthkpConvexTranslateShape: the cleanup function in hkpConvexTranslateShape's hkTypeInfo
-// (HK_REFLECTION_DEFINE_*, Common/Base/Reflection/hkTypeInfo.h). Destroys a loaded object in
-// place through its virtual destructor.
-#include "havok/hkpConvexTranslateShape.h"
-
-void HK_CALL cleanupLoadedObjecthkpConvexTranslateShape(void *p)
-{
-    static_cast<hkpConvexTranslateShape *>(p)->~hkpConvexTranslateShape();
-}

@@ -1,9 +1,0 @@
-// cleanupLoadedObjecthkxMeshSection: the cleanup function in hkxMeshSection's hkTypeInfo
-// (HK_REFLECTION_DEFINE_*, Common/Base/Reflection/hkTypeInfo.h). Destroys a loaded object in
-// place through its virtual destructor.
-#include "havok/hkSceneData.h"
-
-void HK_CALL cleanupLoadedObjecthkxMeshSection(void *p)
-{
-    static_cast<hkxMeshSection *>(p)->~hkxMeshSection();
-}

@@ -126340,53 +126340,11 @@
           "/GF"
         ]
       },
-      "Scaleform/jpeg-6b/jdmaster/func_827C1B78.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Scaleform/jpeg-6b/jdmaster/func_827C1C40.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Scaleform/jpeg-6b/jdmaster/func_827C1EC0.c": {
+      "Scaleform/jpeg-6b/jdmaster.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1",
           "/Oi"
-        ]
-      },
-      "Scaleform/jpeg-6b/jdmaster/func_827C1F78.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Scaleform/jpeg-6b/jdmaster/func_827C2220.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Scaleform/jpeg-6b/jdmaster/func_827C2460.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Scaleform/jpeg-6b/jdmaster/func_827C24B0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Scaleform/jpeg-6b/jdmaster/func_827C2580.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "Scaleform/jpeg-6b/jdcoefct.c": {
@@ -126682,29 +126640,11 @@
           "/O1"
         ]
       },
-      "Scaleform/jpeg-6b/jcdctmgr/func_827CE2E8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Scaleform/jpeg-6b/jcdctmgr/func_827CE568.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Scaleform/jpeg-6b/jcdctmgr/func_827CE6E8.c": {
+      "Scaleform/jpeg-6b/jcdctmgr.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1",
           "/fp:precise"
-        ]
-      },
-      "Scaleform/jpeg-6b/jcdctmgr/func_827CE8C8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "Scaleform/jpeg-6b/jcprepct.c": {
@@ -197546,259 +197486,7 @@
           "/O1"
         ]
       },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB4A28.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB4AA0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB4B88.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB4C70.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB4D18.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB4E50.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB4F50.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5008.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB50D0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5180.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5278.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB53C0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB54D0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB55F0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB56B8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5768.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5818.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5910.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB59E8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5A40.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5AB0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5B20.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5C40.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5D88.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5DE0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5E50.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5EC0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB5FE0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB60F0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB6148.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB6210.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB62A0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB6368.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB63F8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB6498.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB6570.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB6648.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB66F8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB6770.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB67A8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB6800.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB6870.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/func_82AB68E0.c": {
+      "XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
@@ -198124,61 +197812,7 @@
           "/O1"
         ]
       },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore/func_82AB9358.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore/func_82AB9468.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore/func_82AB94D0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore/func_82AB95F8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore/func_82AB9738.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore/func_82AB97B8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore/func_82AB9898.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore/func_82AB9918.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore/func_82AB9A50.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore/func_82AB9C00.c": {
+      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
@@ -226565,52 +226199,16 @@
           "/O2"
         ]
       },
-      "Havok/Common/Base/System/Io/OStream/hkOStreamClass/func_82CE4A10.cpp": {
+      "Havok/Common/Base/System/Io/OStream/hkOStreamClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Common/Base/System/Io/OStream/hkOStreamClass/func_82CE4A28.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/Base/System/Io/OStream/hkOStreamClass/func_82CE4A38.cpp": {
+      "Havok/Common/Base/Object/hkReferencedObjectClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/Base/System/Io/OStream/hkOStreamClass/func_82CE4A58.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/Base/Object/hkReferencedObjectClass/func_82CE4A68.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/Base/Object/hkReferencedObjectClass/func_82CE4A80.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/Base/Object/hkReferencedObjectClass/func_82CE4A90.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/Base/Object/hkReferencedObjectClass/func_82CE4AA8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82CE4AB8.c": {
@@ -226625,28 +226223,10 @@
           "/O1"
         ]
       },
-      "Havok/Common/Base/DebugUtil/TraceStream/hkTraceStreamClass/func_82CE4AD0.cpp": {
+      "Havok/Common/Base/DebugUtil/TraceStream/hkTraceStreamClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/Base/DebugUtil/TraceStream/hkTraceStreamClass/func_82CE4AE8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/Base/DebugUtil/TraceStream/hkTraceStreamClass/func_82CE4AF8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/Base/DebugUtil/TraceStream/hkTraceStreamClass/func_82CE4B18.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82CE4B28.c": {
@@ -235141,28 +234721,10 @@
       },
       "auto_match/func_82D38888.c": "MISSING",
       "auto_match/func_82D38C90.c": "MISSING",
-      "Havok/Physics/Collide/Shape/Convex/Box/hkpBoxShapeClass/func_82D390C0.cpp": {
+      "Havok/Physics/Collide/Shape/Convex/Box/hkpBoxShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Box/hkpBoxShapeClass/func_82D390D8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Box/hkpBoxShapeClass/func_82D390E8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Box/hkpBoxShapeClass/func_82D39128.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D39138.cpp": {
@@ -235183,28 +234745,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/Misc/Bv/hkpBvShapeClass/func_82D39240.cpp": {
+      "Havok/Physics/Collide/Shape/Misc/Bv/hkpBvShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/Bv/hkpBvShapeClass/func_82D39258.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/Bv/hkpBvShapeClass/func_82D39268.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/Bv/hkpBvShapeClass/func_82D392B0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D392C0.cpp": {
@@ -235213,28 +234757,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/Convex/Capsule/hkpCapsuleShapeClass/func_82D39328.cpp": {
+      "Havok/Physics/Collide/Shape/Convex/Capsule/hkpCapsuleShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Capsule/hkpCapsuleShapeClass/func_82D39340.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Capsule/hkpCapsuleShapeClass/func_82D39350.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Capsule/hkpCapsuleShapeClass/func_82D39390.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D393A0.c": {
@@ -235393,28 +234919,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/HeightField/CompressedSampledHeightField/hkpCompressedSampledHeightFieldShapeClass/func_82D39800.cpp": {
+      "Havok/Physics/Collide/Shape/HeightField/CompressedSampledHeightField/hkpCompressedSampledHeightFieldShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/HeightField/CompressedSampledHeightField/hkpCompressedSampledHeightFieldShapeClass/func_82D39818.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/HeightField/CompressedSampledHeightField/hkpCompressedSampledHeightFieldShapeClass/func_82D39828.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/HeightField/CompressedSampledHeightField/hkpCompressedSampledHeightFieldShapeClass/func_82D39890.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D398A0.cpp": {
@@ -235441,28 +234949,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/Misc/ConvexList/hkpConvexListShapeClass/func_82D399F8.cpp": {
+      "Havok/Physics/Collide/Shape/Misc/ConvexList/hkpConvexListShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/ConvexList/hkpConvexListShapeClass/func_82D39A10.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/ConvexList/hkpConvexListShapeClass/func_82D39A20.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/ConvexList/hkpConvexListShapeClass/func_82D39A78.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D39A88.cpp": {
@@ -235531,28 +235021,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Collide/Shape/Convex/ConvexTransform/hkpConvexTransformShapeClass/func_82D39CD8.cpp": {
+      "Havok/Physics/Collide/Shape/Convex/ConvexTransform/hkpConvexTransformShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/ConvexTransform/hkpConvexTransformShapeClass/func_82D39CF0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/ConvexTransform/hkpConvexTransformShapeClass/func_82D39D00.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/ConvexTransform/hkpConvexTransformShapeClass/func_82D39D48.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D39D58.c": {
@@ -235567,52 +235039,16 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/Convex/ConvexTranslate/hkpConvexTranslateShapeClass/func_82D39E80.cpp": {
+      "Havok/Physics/Collide/Shape/Convex/ConvexTranslate/hkpConvexTranslateShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/Convex/ConvexTranslate/hkpConvexTranslateShapeClass/func_82D39E98.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/ConvexTranslate/hkpConvexTranslateShapeClass/func_82D39EA8.cpp": {
+      "Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesConnectivityClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/ConvexTranslate/hkpConvexTranslateShapeClass/func_82D39EF0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesConnectivityClass/func_82D39F00.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesConnectivityClass/func_82D39F18.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesConnectivityClass/func_82D39F28.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesConnectivityClass/func_82D39F40.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D39F50.cpp": {
@@ -235687,28 +235123,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Collide/Filter/DefaultConvexList/hkpDefaultConvexListFilterClass/func_82D3A158.cpp": {
+      "Havok/Physics/Collide/Filter/DefaultConvexList/hkpDefaultConvexListFilterClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Filter/DefaultConvexList/hkpDefaultConvexListFilterClass/func_82D3A170.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Filter/DefaultConvexList/hkpDefaultConvexListFilterClass/func_82D3A180.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Filter/DefaultConvexList/hkpDefaultConvexListFilterClass/func_82D3A198.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D3A1A8.c": {
@@ -236030,28 +235448,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Collide/Shape/Misc/MultiRay/hkpMultiRayShapeClass/func_82D3A918.cpp": {
+      "Havok/Physics/Collide/Shape/Misc/MultiRay/hkpMultiRayShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/MultiRay/hkpMultiRayShapeClass/func_82D3A930.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/MultiRay/hkpMultiRayShapeClass/func_82D3A940.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/MultiRay/hkpMultiRayShapeClass/func_82D3A980.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D3A990.cpp": {
@@ -236066,28 +235466,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/Deprecated/MultiSphere/hkpMultiSphereShapeClass/func_82D3AA68.cpp": {
+      "Havok/Physics/Collide/Shape/Deprecated/MultiSphere/hkpMultiSphereShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Deprecated/MultiSphere/hkpMultiSphereShapeClass/func_82D3AA80.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Deprecated/MultiSphere/hkpMultiSphereShapeClass/func_82D3AA90.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Deprecated/MultiSphere/hkpMultiSphereShapeClass/func_82D3AAD0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "Havok/Physics/Collide/Filter/Null/hkpNullCollisionFilterClass/func_82D3AAE0.cpp": {
@@ -236156,28 +235538,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/HeightField/Plane/hkpPlaneShapeClass/func_82D3AC60.cpp": {
+      "Havok/Physics/Collide/Shape/HeightField/Plane/hkpPlaneShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/HeightField/Plane/hkpPlaneShapeClass/func_82D3AC78.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/HeightField/Plane/hkpPlaneShapeClass/func_82D3AC88.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/HeightField/Plane/hkpPlaneShapeClass/func_82D3ACC8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D3ACD8.cpp": {
@@ -236186,52 +235550,16 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/Compound/Tree/Mopp/Modifiers/hkpRemoveTerminalsMoppModifierClass/func_82D3AD20.cpp": {
+      "Havok/Physics/Collide/Shape/Compound/Tree/Mopp/Modifiers/hkpRemoveTerminalsMoppModifierClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/Compound/Tree/Mopp/Modifiers/hkpRemoveTerminalsMoppModifierClass/func_82D3AD38.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Compound/Tree/Mopp/Modifiers/hkpRemoveTerminalsMoppModifierClass/func_82D3AD48.cpp": {
+      "Havok/Physics/Collide/Util/ShapeInfo/hkpShapeInfoClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Compound/Tree/Mopp/Modifiers/hkpRemoveTerminalsMoppModifierClass/func_82D3AD78.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Util/ShapeInfo/hkpShapeInfoClass/func_82D3AD88.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Util/ShapeInfo/hkpShapeInfoClass/func_82D3ADA0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Util/ShapeInfo/hkpShapeInfoClass/func_82D3ADB0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Util/ShapeInfo/hkpShapeInfoClass/func_82D3ADC8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D3ADD8.cpp": {
@@ -236330,28 +235658,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Collide/Shape/Convex/Sphere/hkpSphereShapeClass/func_82D3B218.cpp": {
+      "Havok/Physics/Collide/Shape/Convex/Sphere/hkpSphereShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Sphere/hkpSphereShapeClass/func_82D3B230.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Sphere/hkpSphereShapeClass/func_82D3B240.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Sphere/hkpSphereShapeClass/func_82D3B280.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D3B290.c": {
@@ -236498,28 +235808,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Collide/Shape/HeightField/StorageSampledHeightField/hkpStorageSampledHeightFieldShapeClass/func_82D3B520.cpp": {
+      "Havok/Physics/Collide/Shape/HeightField/StorageSampledHeightField/hkpStorageSampledHeightFieldShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/HeightField/StorageSampledHeightField/hkpStorageSampledHeightFieldShapeClass/func_82D3B538.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/HeightField/StorageSampledHeightField/hkpStorageSampledHeightFieldShapeClass/func_82D3B548.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/HeightField/StorageSampledHeightField/hkpStorageSampledHeightFieldShapeClass/func_82D3B5B0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D3B5C0.c": {
@@ -236534,28 +235826,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/Misc/Transform/hkpTransformShapeClass/func_82D3B680.cpp": {
+      "Havok/Physics/Collide/Shape/Misc/Transform/hkpTransformShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/Transform/hkpTransformShapeClass/func_82D3B698.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/Transform/hkpTransformShapeClass/func_82D3B6A8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Misc/Transform/hkpTransformShapeClass/func_82D3B6F0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D3B700.cpp": {
@@ -236564,22 +235838,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/HeightField/TriSampledHeightField/hkpTriSampledHeightFieldBvTreeShapeClass/func_82D3B798.cpp": {
+      "Havok/Physics/Collide/Shape/HeightField/TriSampledHeightField/hkpTriSampledHeightFieldBvTreeShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/HeightField/TriSampledHeightField/hkpTriSampledHeightFieldBvTreeShapeClass/func_82D3B7B0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/HeightField/TriSampledHeightField/hkpTriSampledHeightFieldBvTreeShapeClass/func_82D3B7C0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D3B7D0.cpp": {
@@ -236642,28 +235904,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Collide/Shape/Convex/Triangle/hkpTriangleShapeClass/func_82D3B9E8.cpp": {
+      "Havok/Physics/Collide/Shape/Convex/Triangle/hkpTriangleShapeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Triangle/hkpTriangleShapeClass/func_82D3BA00.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Triangle/hkpTriangleShapeClass/func_82D3BA10.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Collide/Shape/Convex/Triangle/hkpTriangleShapeClass/func_82D3BA50.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D3BA60.c": {
@@ -242873,34 +242117,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/BallAndSocket/hkpBallAndSocketConstraintDataClass/func_82D7E4F8.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Bilateral/BallAndSocket/hkpBallAndSocketConstraintDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/BallAndSocket/hkpBallAndSocketConstraintDataClass/func_82D7E510.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/BallAndSocket/hkpBallAndSocketConstraintDataClass/func_82D7E520.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/BallAndSocket/hkpBallAndSocketConstraintDataClass/func_82D7E528.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/BallAndSocket/hkpBallAndSocketConstraintDataClass/func_82D7E540.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7E550.c": {
@@ -242951,28 +242171,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpBoxMotionClass/func_82D7E5E8.cpp": {
+      "Havok/Physics/Dynamics/Motion/Rigid/hkpBoxMotionClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpBoxMotionClass/func_82D7E600.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpBoxMotionClass/func_82D7E610.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpBoxMotionClass/func_82D7E658.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "Havok/Physics/Dynamics/Constraint/Breakable/hkpBreakableConstraintDataClass/func_82D7E668.cpp": {
@@ -243035,52 +242237,16 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Motor/Callback/hkpCallbackConstraintMotorClass/func_82D7E808.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Motor/Callback/hkpCallbackConstraintMotorClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Motor/Callback/hkpCallbackConstraintMotorClass/func_82D7E820.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/Callback/hkpCallbackConstraintMotorClass/func_82D7E830.cpp": {
+      "Havok/Physics/Dynamics/Motion/Rigid/hkpCharacterMotionClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/Callback/hkpCallbackConstraintMotorClass/func_82D7E848.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpCharacterMotionClass/func_82D7E858.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpCharacterMotionClass/func_82D7E870.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpCharacterMotionClass/func_82D7E880.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpCharacterMotionClass/func_82D7E8C8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceClass/func_82D7E8D8.cpp": {
@@ -243197,28 +242363,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/World/Memory/Default/hkpDefaultWorldMemoryWatchDogClass/func_82D7ECA8.cpp": {
+      "Havok/Physics/Dynamics/World/Memory/Default/hkpDefaultWorldMemoryWatchDogClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/World/Memory/Default/hkpDefaultWorldMemoryWatchDogClass/func_82D7ECC0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/World/Memory/Default/hkpDefaultWorldMemoryWatchDogClass/func_82D7ECD0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/World/Memory/Default/hkpDefaultWorldMemoryWatchDogClass/func_82D7ECE8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7ECF8.c": {
@@ -243293,28 +242441,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpFixedRigidMotionClass/func_82D7EE30.cpp": {
+      "Havok/Physics/Dynamics/Motion/Rigid/hkpFixedRigidMotionClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpFixedRigidMotionClass/func_82D7EE48.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpFixedRigidMotionClass/func_82D7EE58.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpFixedRigidMotionClass/func_82D7EEA0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7EEB0.cpp": {
@@ -243359,34 +242489,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Hinge/hkpHingeConstraintDataClass/func_82D7EF98.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Bilateral/Hinge/hkpHingeConstraintDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Hinge/hkpHingeConstraintDataClass/func_82D7EFB0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Hinge/hkpHingeConstraintDataClass/func_82D7EFC0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Hinge/hkpHingeConstraintDataClass/func_82D7EFC8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Hinge/hkpHingeConstraintDataClass/func_82D7EFE0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7EFF0.c": {
@@ -243401,34 +242507,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Chain/HingeLimits/hkpHingeLimitsDataClass/func_82D7F008.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Chain/HingeLimits/hkpHingeLimitsDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Chain/HingeLimits/hkpHingeLimitsDataClass/func_82D7F020.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Chain/HingeLimits/hkpHingeLimitsDataClass/func_82D7F030.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Chain/HingeLimits/hkpHingeLimitsDataClass/func_82D7F038.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Chain/HingeLimits/hkpHingeLimitsDataClass/func_82D7F050.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "Havok/Physics/Dynamics/Motion/Rigid/hkpKeyframedRigidMotionClass/func_82D7F060.cpp": {
@@ -243491,34 +242573,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/LimitedHinge/hkpLimitedHingeConstraintDataClass/func_82D7F178.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Bilateral/LimitedHinge/hkpLimitedHingeConstraintDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/LimitedHinge/hkpLimitedHingeConstraintDataClass/func_82D7F190.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/LimitedHinge/hkpLimitedHingeConstraintDataClass/func_82D7F1A0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/LimitedHinge/hkpLimitedHingeConstraintDataClass/func_82D7F1A8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/LimitedHinge/hkpLimitedHingeConstraintDataClass/func_82D7F1C0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7F1D0.cpp": {
@@ -243527,28 +242585,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpLinearParametricCurveClass/func_82D7F238.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpLinearParametricCurveClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpLinearParametricCurveClass/func_82D7F250.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpLinearParametricCurveClass/func_82D7F260.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpLinearParametricCurveClass/func_82D7F278.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7F288.cpp": {
@@ -243659,58 +242699,16 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPlane/hkpPointToPlaneConstraintDataClass/func_82D7F5E8.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPlane/hkpPointToPlaneConstraintDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPlane/hkpPointToPlaneConstraintDataClass/func_82D7F600.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPlane/hkpPointToPlaneConstraintDataClass/func_82D7F610.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPlane/hkpPointToPlaneConstraintDataClass/func_82D7F618.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Motor/Position/hkpPositionConstraintMotorClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPlane/hkpPointToPlaneConstraintDataClass/func_82D7F630.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/Position/hkpPositionConstraintMotorClass/func_82D7F640.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/Position/hkpPositionConstraintMotorClass/func_82D7F658.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/Position/hkpPositionConstraintMotorClass/func_82D7F668.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/Position/hkpPositionConstraintMotorClass/func_82D7F680.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7F690.c": {
@@ -243761,34 +242759,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Prismatic/hkpPrismaticConstraintDataClass/func_82D7F728.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Bilateral/Prismatic/hkpPrismaticConstraintDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Prismatic/hkpPrismaticConstraintDataClass/func_82D7F740.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Prismatic/hkpPrismaticConstraintDataClass/func_82D7F750.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Prismatic/hkpPrismaticConstraintDataClass/func_82D7F758.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Prismatic/hkpPrismaticConstraintDataClass/func_82D7F770.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7F780.cpp": {
@@ -243809,34 +242783,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Pulley/hkpPulleyConstraintDataClass/func_82D7F800.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Pulley/hkpPulleyConstraintDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Pulley/hkpPulleyConstraintDataClass/func_82D7F818.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Pulley/hkpPulleyConstraintDataClass/func_82D7F828.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Pulley/hkpPulleyConstraintDataClass/func_82D7F830.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Pulley/hkpPulleyConstraintDataClass/func_82D7F848.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7F858.c": {
@@ -243851,34 +242801,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Ragdoll/hkpRagdollConstraintDataClass/func_82D7F870.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Bilateral/Ragdoll/hkpRagdollConstraintDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Ragdoll/hkpRagdollConstraintDataClass/func_82D7F888.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Ragdoll/hkpRagdollConstraintDataClass/func_82D7F898.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Ragdoll/hkpRagdollConstraintDataClass/func_82D7F8A0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Ragdoll/hkpRagdollConstraintDataClass/func_82D7F8F8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7F908.cpp": {
@@ -243899,34 +242825,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Chain/RagdollLimits/hkpRagdollLimitsDataClass/func_82D7F988.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Chain/RagdollLimits/hkpRagdollLimitsDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Chain/RagdollLimits/hkpRagdollLimitsDataClass/func_82D7F9A0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Chain/RagdollLimits/hkpRagdollLimitsDataClass/func_82D7F9B0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Chain/RagdollLimits/hkpRagdollLimitsDataClass/func_82D7F9B8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Chain/RagdollLimits/hkpRagdollLimitsDataClass/func_82D7FA10.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "Havok/Physics/Dynamics/Entity/hkpRigidBodyClass/func_82D7FA20.cpp": {
@@ -243971,34 +242873,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/rotational/hkpRotationalConstraintDataClass/func_82D7FB38.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Bilateral/rotational/hkpRotationalConstraintDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/rotational/hkpRotationalConstraintDataClass/func_82D7FB50.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/rotational/hkpRotationalConstraintDataClass/func_82D7FB60.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/rotational/hkpRotationalConstraintDataClass/func_82D7FB68.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/rotational/hkpRotationalConstraintDataClass/func_82D7FB80.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7FB90.c": {
@@ -244049,28 +242927,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/World/Simulation/hkpSimulationClass/func_82D7FCE0.cpp": {
+      "Havok/Physics/Dynamics/World/Simulation/hkpSimulationClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/World/Simulation/hkpSimulationClass/func_82D7FCF8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/World/Simulation/hkpSimulationClass/func_82D7FD08.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/World/Simulation/hkpSimulationClass/func_82D7FD20.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7FD30.cpp": {
@@ -244079,52 +242939,16 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpSphereMotionClass/func_82D7FD98.cpp": {
+      "Havok/Physics/Dynamics/Motion/Rigid/hkpSphereMotionClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpSphereMotionClass/func_82D7FDB0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpSphereMotionClass/func_82D7FDC0.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Motor/SpringDamper/hkpSpringDamperConstraintMotorClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/hkpSphereMotionClass/func_82D7FE08.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/SpringDamper/hkpSpringDamperConstraintMotorClass/func_82D7FE18.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/SpringDamper/hkpSpringDamperConstraintMotorClass/func_82D7FE30.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/SpringDamper/hkpSpringDamperConstraintMotorClass/func_82D7FE40.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/SpringDamper/hkpSpringDamperConstraintMotorClass/func_82D7FE58.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7FE68.c": {
@@ -244175,82 +242999,22 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/StiffSpring/hkpStiffSpringConstraintDataClass/func_82D7FF00.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Bilateral/StiffSpring/hkpStiffSpringConstraintDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/StiffSpring/hkpStiffSpringConstraintDataClass/func_82D7FF18.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/StiffSpring/hkpStiffSpringConstraintDataClass/func_82D7FF28.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/StiffSpring/hkpStiffSpringConstraintDataClass/func_82D7FF30.cpp": {
+      "Havok/Physics/Dynamics/Motion/Rigid/ThinBoxMotion/hkpThinBoxMotionClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/StiffSpring/hkpStiffSpringConstraintDataClass/func_82D7FF48.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/ThinBoxMotion/hkpThinBoxMotionClass/func_82D7FF58.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Motor/Velocity/hkpVelocityConstraintMotorClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/ThinBoxMotion/hkpThinBoxMotionClass/func_82D7FF70.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/ThinBoxMotion/hkpThinBoxMotionClass/func_82D7FF80.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Motion/Rigid/ThinBoxMotion/hkpThinBoxMotionClass/func_82D7FFC8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/Velocity/hkpVelocityConstraintMotorClass/func_82D7FFD8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/Velocity/hkpVelocityConstraintMotorClass/func_82D7FFF0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/Velocity/hkpVelocityConstraintMotorClass/func_82D80000.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Motor/Velocity/hkpVelocityConstraintMotorClass/func_82D80018.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D80028.c": {
@@ -244265,34 +243029,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Wheel/hkpWheelConstraintDataClass/func_82D80040.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Bilateral/Wheel/hkpWheelConstraintDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Wheel/hkpWheelConstraintDataClass/func_82D80058.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Wheel/hkpWheelConstraintDataClass/func_82D80068.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Wheel/hkpWheelConstraintDataClass/func_82D80070.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/Wheel/hkpWheelConstraintDataClass/func_82D80088.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D80098.cpp": {
@@ -252501,28 +251241,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Internal/Collide/ConvexPieceMesh/hkpConvexPieceStreamDataClass/func_82DC9FD8.cpp": {
+      "Havok/Physics/Internal/Collide/ConvexPieceMesh/hkpConvexPieceStreamDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Internal/Collide/ConvexPieceMesh/hkpConvexPieceStreamDataClass/func_82DC9FF0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Internal/Collide/ConvexPieceMesh/hkpConvexPieceStreamDataClass/func_82DCA000.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Internal/Collide/ConvexPieceMesh/hkpConvexPieceStreamDataClass/func_82DCA018.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DCA028.cpp": {
@@ -252561,28 +251283,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Internal/Collide/Mopp/Code/hkpMoppCodeClass/func_82DCA1B8.cpp": {
+      "Havok/Physics/Internal/Collide/Mopp/Code/hkpMoppCodeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Internal/Collide/Mopp/Code/hkpMoppCodeClass/func_82DCA1D0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Internal/Collide/Mopp/Code/hkpMoppCodeClass/func_82DCA1E0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Internal/Collide/Mopp/Code/hkpMoppCodeClass/func_82DCA1F8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DCA208.cpp": {
@@ -253294,25 +251998,7 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Utilities/Collide/Filter/ConstrainedSystem/hkpConstrainedSystemFilterClass/func_82DE3BF0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Collide/Filter/ConstrainedSystem/hkpConstrainedSystemFilterClass/func_82DE3C08.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Collide/Filter/ConstrainedSystem/hkpConstrainedSystemFilterClass/func_82DE3C18.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Collide/Filter/ConstrainedSystem/hkpConstrainedSystemFilterClass/func_82DE3CA8.cpp": {
+      "Havok/Physics/Utilities/Collide/Filter/ConstrainedSystem/hkpConstrainedSystemFilterClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
@@ -253384,25 +252070,7 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Utilities/Deprecated/DisableEntity/hkpDisableEntityCollisionFilterClass/func_82DE3E10.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Deprecated/DisableEntity/hkpDisableEntityCollisionFilterClass/func_82DE3E28.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Deprecated/DisableEntity/hkpDisableEntityCollisionFilterClass/func_82DE3E38.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Deprecated/DisableEntity/hkpDisableEntityCollisionFilterClass/func_82DE3EC8.cpp": {
+      "Havok/Physics/Utilities/Deprecated/DisableEntity/hkpDisableEntityCollisionFilterClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
@@ -253468,52 +252136,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass/func_82DE3FB8.cpp": {
+      "Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass/func_82DE3FD0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass/func_82DE3FE0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass/func_82DE3FF8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass/func_82DE4008.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass/func_82DE4020.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass/func_82DE4030.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass/func_82DE4048.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DE4058.cpp": {
@@ -253594,28 +252220,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Utilities/Deprecated/H1Group/hkpGroupCollisionFilterClass/func_82DE4458.cpp": {
+      "Havok/Physics/Utilities/Deprecated/H1Group/hkpGroupCollisionFilterClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Deprecated/H1Group/hkpGroupCollisionFilterClass/func_82DE4470.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Deprecated/H1Group/hkpGroupCollisionFilterClass/func_82DE4480.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Deprecated/H1Group/hkpGroupCollisionFilterClass/func_82DE44F8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DE4508.cpp": {
@@ -253720,28 +252328,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Utilities/Serialize/hkpPhysicsDataClass/func_82DE4848.cpp": {
+      "Havok/Physics/Utilities/Serialize/hkpPhysicsDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/hkpPhysicsDataClass/func_82DE4860.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/hkpPhysicsDataClass/func_82DE4870.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/hkpPhysicsDataClass/func_82DE4888.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DE4898.cpp": {
@@ -253804,28 +252394,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Utilities/Constraint/Chain/hkpPoweredChainMapperClass/func_82DE4A50.cpp": {
+      "Havok/Physics/Utilities/Constraint/Chain/hkpPoweredChainMapperClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Constraint/Chain/hkpPoweredChainMapperClass/func_82DE4A68.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Constraint/Chain/hkpPoweredChainMapperClass/func_82DE4A78.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Constraint/Chain/hkpPoweredChainMapperClass/func_82DE4A90.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DE4AA0.cpp": {
@@ -253954,52 +252526,16 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerClass/func_82DE4DC0.cpp": {
+      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerClass/func_82DE4DD8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerClass/func_82DE4DE8.cpp": {
+      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerListClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerClass/func_82DE4E00.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerListClass/func_82DE4E10.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerListClass/func_82DE4E28.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerListClass/func_82DE4E38.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerListClass/func_82DE4E50.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DE4E60.cpp": {
@@ -254026,28 +252562,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayRbTransformsClass/func_82DE4F90.cpp": {
+      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayRbTransformsClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayRbTransformsClass/func_82DE4FA8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayRbTransformsClass/func_82DE4FB8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayRbTransformsClass/func_82DE4FD0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DE4FE0.cpp": {
@@ -255539,28 +254057,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Vehicle/WheelCollide/RejectChassisListener/hkpRejectChassisListenerClass/func_82DF90D8.cpp": {
+      "Havok/Physics/Vehicle/WheelCollide/RejectChassisListener/hkpRejectChassisListenerClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/WheelCollide/RejectChassisListener/hkpRejectChassisListenerClass/func_82DF90F0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/WheelCollide/RejectChassisListener/hkpRejectChassisListenerClass/func_82DF9100.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/WheelCollide/RejectChassisListener/hkpRejectChassisListenerClass/func_82DF9130.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF9140.c": {
@@ -255599,46 +254099,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Vehicle/TyreMarks/hkpTyremarksInfoClass/func_82DF91F0.cpp": {
+      "Havok/Physics/Vehicle/TyreMarks/hkpTyremarksInfoClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/TyreMarks/hkpTyremarksInfoClass/func_82DF9208.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/TyreMarks/hkpTyremarksInfoClass/func_82DF9218.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/TyreMarks/hkpTyremarksInfoClass/func_82DF9220.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/TyreMarks/hkpTyremarksInfoClass/func_82DF9238.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/TyreMarks/hkpTyremarksInfoClass/func_82DF9248.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/TyreMarks/hkpTyremarksInfoClass/func_82DF9260.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF9270.cpp": {
@@ -255671,28 +254135,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Vehicle/hkpVehicleDataClass/func_82DF93D8.cpp": {
+      "Havok/Physics/Vehicle/hkpVehicleDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/hkpVehicleDataClass/func_82DF93F0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/hkpVehicleDataClass/func_82DF9400.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/hkpVehicleDataClass/func_82DF9418.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF9428.cpp": {
@@ -255707,28 +254153,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Vehicle/AeroDynamics/Default/hkpVehicleDefaultAerodynamicsClass/func_82DF9548.cpp": {
+      "Havok/Physics/Vehicle/AeroDynamics/Default/hkpVehicleDefaultAerodynamicsClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/AeroDynamics/Default/hkpVehicleDefaultAerodynamicsClass/func_82DF9560.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/AeroDynamics/Default/hkpVehicleDefaultAerodynamicsClass/func_82DF9570.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/AeroDynamics/Default/hkpVehicleDefaultAerodynamicsClass/func_82DF9588.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF9598.cpp": {
@@ -255743,40 +254171,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Vehicle/DriverInput/Default/hkpVehicleDefaultAnalogDriverInputClass/func_82DF95C0.cpp": {
+      "Havok/Physics/Vehicle/DriverInput/Default/hkpVehicleDefaultAnalogDriverInputClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/DriverInput/Default/hkpVehicleDefaultAnalogDriverInputClass/func_82DF95D8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/DriverInput/Default/hkpVehicleDefaultAnalogDriverInputClass/func_82DF95E8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/DriverInput/Default/hkpVehicleDefaultAnalogDriverInputClass/func_82DF9600.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/DriverInput/Default/hkpVehicleDefaultAnalogDriverInputClass/func_82DF9610.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/DriverInput/Default/hkpVehicleDefaultAnalogDriverInputClass/func_82DF9628.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF9638.c": {
@@ -255791,28 +254189,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Vehicle/Brake/Default/hkpVehicleDefaultBrakeClass/func_82DF9650.cpp": {
+      "Havok/Physics/Vehicle/Brake/Default/hkpVehicleDefaultBrakeClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Brake/Default/hkpVehicleDefaultBrakeClass/func_82DF9668.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/Brake/Default/hkpVehicleDefaultBrakeClass/func_82DF9678.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Brake/Default/hkpVehicleDefaultBrakeClass/func_82DF9690.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF96A0.cpp": {
@@ -255827,52 +254207,16 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Vehicle/Engine/Default/hkpVehicleDefaultEngineClass/func_82DF9778.cpp": {
+      "Havok/Physics/Vehicle/Engine/Default/hkpVehicleDefaultEngineClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Physics/Vehicle/Engine/Default/hkpVehicleDefaultEngineClass/func_82DF9790.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/Engine/Default/hkpVehicleDefaultEngineClass/func_82DF97A0.cpp": {
+      "Havok/Physics/Vehicle/Steering/Default/hkpVehicleDefaultSteeringClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Engine/Default/hkpVehicleDefaultEngineClass/func_82DF97B8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/Steering/Default/hkpVehicleDefaultSteeringClass/func_82DF97C8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Steering/Default/hkpVehicleDefaultSteeringClass/func_82DF97E0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/Steering/Default/hkpVehicleDefaultSteeringClass/func_82DF97F0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Steering/Default/hkpVehicleDefaultSteeringClass/func_82DF9808.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF9818.cpp": {
@@ -255899,28 +254243,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Vehicle/Suspension/Default/hkpVehicleDefaultSuspensionClass/func_82DF9908.cpp": {
+      "Havok/Physics/Vehicle/Suspension/Default/hkpVehicleDefaultSuspensionClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Suspension/Default/hkpVehicleDefaultSuspensionClass/func_82DF9920.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/Suspension/Default/hkpVehicleDefaultSuspensionClass/func_82DF9930.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Suspension/Default/hkpVehicleDefaultSuspensionClass/func_82DF9948.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF9958.cpp": {
@@ -255935,28 +254261,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Vehicle/Transmission/Default/hkpVehicleDefaultTransmissionClass/func_82DF9A68.cpp": {
+      "Havok/Physics/Vehicle/Transmission/Default/hkpVehicleDefaultTransmissionClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Transmission/Default/hkpVehicleDefaultTransmissionClass/func_82DF9A80.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/Transmission/Default/hkpVehicleDefaultTransmissionClass/func_82DF9A90.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Transmission/Default/hkpVehicleDefaultTransmissionClass/func_82DF9AA8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF9AB8.cpp": {
@@ -255971,28 +254279,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Vehicle/VelocityDamper/Default/hkpVehicleDefaultVelocityDamperClass/func_82DF9BD8.cpp": {
+      "Havok/Physics/Vehicle/VelocityDamper/Default/hkpVehicleDefaultVelocityDamperClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/VelocityDamper/Default/hkpVehicleDefaultVelocityDamperClass/func_82DF9BF0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/VelocityDamper/Default/hkpVehicleDefaultVelocityDamperClass/func_82DF9C00.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/VelocityDamper/Default/hkpVehicleDefaultVelocityDamperClass/func_82DF9C18.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF9C28.c": {
@@ -256037,28 +254327,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Vehicle/Manager/LinearCastBatchingManager/hkpVehicleLinearCastBatchingManagerClass/func_82DF9D60.cpp": {
+      "Havok/Physics/Vehicle/Manager/LinearCastBatchingManager/hkpVehicleLinearCastBatchingManagerClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Manager/LinearCastBatchingManager/hkpVehicleLinearCastBatchingManagerClass/func_82DF9D78.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/Manager/LinearCastBatchingManager/hkpVehicleLinearCastBatchingManagerClass/func_82DF9D88.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Manager/LinearCastBatchingManager/hkpVehicleLinearCastBatchingManagerClass/func_82DF9DA0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF9DB0.cpp": {
@@ -256079,22 +254351,10 @@
           "/O1"
         ]
       },
-      "Havok/Physics/Vehicle/WheelCollide/LinearCast/hkpVehicleLinearCastWheelCollideClass/func_82DF9E30.cpp": {
+      "Havok/Physics/Vehicle/WheelCollide/LinearCast/hkpVehicleLinearCastWheelCollideClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/WheelCollide/LinearCast/hkpVehicleLinearCastWheelCollideClass/func_82DF9E48.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/WheelCollide/LinearCast/hkpVehicleLinearCastWheelCollideClass/func_82DF9E58.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DF9E68.c": {
@@ -256115,70 +254375,22 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Vehicle/Manager/hkpVehicleManagerClass/func_82DF9F68.cpp": {
+      "Havok/Physics/Vehicle/Manager/hkpVehicleManagerClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Physics/Vehicle/Manager/hkpVehicleManagerClass/func_82DF9F80.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/Manager/hkpVehicleManagerClass/func_82DF9F90.cpp": {
+      "Havok/Physics/Vehicle/Manager/RayCastBatchingManager/hkpVehicleRayCastBatchingManagerClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Physics/Vehicle/Manager/hkpVehicleManagerClass/func_82DF9FA8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/Manager/RayCastBatchingManager/hkpVehicleRayCastBatchingManagerClass/func_82DF9FB8.cpp": {
+      "Havok/Physics/Vehicle/WheelCollide/RayCast/hkpVehicleRaycastWheelCollideClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Manager/RayCastBatchingManager/hkpVehicleRayCastBatchingManagerClass/func_82DF9FD0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/Manager/RayCastBatchingManager/hkpVehicleRayCastBatchingManagerClass/func_82DF9FE0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/Manager/RayCastBatchingManager/hkpVehicleRayCastBatchingManagerClass/func_82DF9FF8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/WheelCollide/RayCast/hkpVehicleRaycastWheelCollideClass/func_82DFA008.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Vehicle/WheelCollide/RayCast/hkpVehicleRaycastWheelCollideClass/func_82DFA020.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Physics/Vehicle/WheelCollide/RayCast/hkpVehicleRaycastWheelCollideClass/func_82DFA030.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82DFA040.c": {
@@ -257130,52 +255342,16 @@
           "/O1"
         ]
       },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedFloatClass/func_82E02018.cpp": {
+      "Havok/Common/SceneData/Attributes/hkxAnimatedFloatClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedFloatClass/func_82E02030.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedFloatClass/func_82E02040.cpp": {
+      "Havok/Common/SceneData/Attributes/hkxAnimatedMatrixClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedFloatClass/func_82E02058.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedMatrixClass/func_82E02068.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedMatrixClass/func_82E02080.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedMatrixClass/func_82E02090.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedMatrixClass/func_82E020A8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E020B8.cpp": {
@@ -257190,52 +255366,16 @@
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedQuaternionClass/func_82E02190.cpp": {
+      "Havok/Common/SceneData/Attributes/hkxAnimatedQuaternionClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedQuaternionClass/func_82E021A8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedQuaternionClass/func_82E021B8.cpp": {
+      "Havok/Common/SceneData/Attributes/hkxAnimatedVectorClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedQuaternionClass/func_82E021D0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedVectorClass/func_82E021E0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedVectorClass/func_82E021F8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedVectorClass/func_82E02208.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAnimatedVectorClass/func_82E02220.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E02230.cpp": {
@@ -257250,28 +255390,10 @@
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Attributes/hkxAttributeHolderClass/func_82E02308.cpp": {
+      "Havok/Common/SceneData/Attributes/hkxAttributeHolderClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAttributeHolderClass/func_82E02320.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAttributeHolderClass/func_82E02330.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxAttributeHolderClass/func_82E02348.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E02358.cpp": {
@@ -257286,52 +255408,16 @@
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Camera/hkxCameraClass/func_82E02470.cpp": {
+      "Havok/Common/SceneData/Camera/hkxCameraClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Camera/hkxCameraClass/func_82E02488.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Camera/hkxCameraClass/func_82E02498.cpp": {
+      "Havok/Common/SceneData/Mesh/Channels/hkxEdgeSelectionChannelClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Camera/hkxCameraClass/func_82E024B0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxEdgeSelectionChannelClass/func_82E024C0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxEdgeSelectionChannelClass/func_82E024D8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxEdgeSelectionChannelClass/func_82E024E8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxEdgeSelectionChannelClass/func_82E02500.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E02510.c": {
@@ -257358,34 +255444,10 @@
           "/O1"
         ]
       },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedEnumClass/func_82E02560.cpp": {
+      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedEnumClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedEnumClass/func_82E02578.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedEnumClass/func_82E02588.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedEnumClass/func_82E02590.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedEnumClass/func_82E025A8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E025B8.cpp": {
@@ -257472,28 +255534,10 @@
           "/O1"
         ]
       },
-      "Havok/Common/SceneData/Mesh/hkxIndexBufferClass/func_82E02990.cpp": {
+      "Havok/Common/SceneData/Mesh/hkxIndexBufferClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/hkxIndexBufferClass/func_82E029A8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/hkxIndexBufferClass/func_82E029B8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/hkxIndexBufferClass/func_82E029D0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E029E0.cpp": {
@@ -257508,28 +255552,10 @@
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Light/hkxLightClass/func_82E02B00.cpp": {
+      "Havok/Common/SceneData/Light/hkxLightClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Light/hkxLightClass/func_82E02B18.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Light/hkxLightClass/func_82E02B28.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Light/hkxLightClass/func_82E02B40.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E02B50.c": {
@@ -257736,28 +255762,10 @@
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Mesh/hkxMeshSectionClass/func_82E031F8.cpp": {
+      "Havok/Common/SceneData/Mesh/hkxMeshSectionClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/hkxMeshSectionClass/func_82E03210.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/hkxMeshSectionClass/func_82E03220.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/hkxMeshSectionClass/func_82E03238.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E03248.cpp": {
@@ -257889,28 +255897,10 @@
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Skin/hkxSkinBindingClass/func_82E03840.cpp": {
+      "Havok/Common/SceneData/Skin/hkxSkinBindingClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Skin/hkxSkinBindingClass/func_82E03858.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Skin/hkxSkinBindingClass/func_82E03868.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Skin/hkxSkinBindingClass/func_82E03880.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E03890.cpp": {
@@ -257925,28 +255915,10 @@
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedBoolClass/func_82E039C0.cpp": {
+      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedBoolClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedBoolClass/func_82E039D8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedBoolClass/func_82E039E8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedBoolClass/func_82E03A00.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E03A10.cpp": {
@@ -257961,52 +255933,16 @@
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedIntClass/func_82E03B30.cpp": {
+      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedIntClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedIntClass/func_82E03B48.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedIntClass/func_82E03B58.cpp": {
+      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedStringClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedIntClass/func_82E03B70.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedStringClass/func_82E03B80.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedStringClass/func_82E03B98.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedStringClass/func_82E03BA8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Attributes/hkxSparselyAnimatedStringClass/func_82E03BC0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E03BD0.cpp": {
@@ -258093,28 +256029,10 @@
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Mesh/Channels/hkxTriangleSelectionChannelClass/func_82E04030.cpp": {
+      "Havok/Common/SceneData/Mesh/Channels/hkxTriangleSelectionChannelClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxTriangleSelectionChannelClass/func_82E04048.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxTriangleSelectionChannelClass/func_82E04058.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxTriangleSelectionChannelClass/func_82E04070.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E04080.cpp": {
@@ -258177,100 +256095,28 @@
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexFloatDataChannelClass/func_82E04350.cpp": {
+      "Havok/Common/SceneData/Mesh/Channels/hkxVertexFloatDataChannelClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexFloatDataChannelClass/func_82E04368.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexFloatDataChannelClass/func_82E04378.cpp": {
+      "Havok/Common/SceneData/Mesh/Channels/hkxVertexIntDataChannelClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexFloatDataChannelClass/func_82E04390.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexIntDataChannelClass/func_82E043A0.cpp": {
+      "Havok/Common/SceneData/Mesh/Channels/hkxVertexSelectionChannelClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexIntDataChannelClass/func_82E043B8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexIntDataChannelClass/func_82E043C8.cpp": {
+      "Havok/Common/SceneData/Mesh/Channels/hkxVertexVectorDataChannelClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexIntDataChannelClass/func_82E043E0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexSelectionChannelClass/func_82E043F0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexSelectionChannelClass/func_82E04408.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexSelectionChannelClass/func_82E04418.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexSelectionChannelClass/func_82E04430.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexVectorDataChannelClass/func_82E04440.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexVectorDataChannelClass/func_82E04458.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexVectorDataChannelClass/func_82E04468.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/SceneData/Mesh/Channels/hkxVertexVectorDataChannelClass/func_82E04480.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82E04490.c": {
