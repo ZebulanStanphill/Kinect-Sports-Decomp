@@ -1,134 +1,171 @@
-extern unsigned int *auStack_80;
-extern int fn_8267B890();
-extern int fn_8267C498();
-extern int fn_826A6A38();
-extern int fn_826C8C70();
-extern int fn_826DF4E8();
-extern int fn_826E7990();
-extern int fn_826E8AF0();
-extern int fn_826E8E18();
-extern int fn_826E92E8();
-extern int fn_826E9330();
-extern int fn_8278E9B0();
-extern int fn_8278EA40();
-extern unsigned int lbl_8200DBF8;
-extern unsigned int lbl_831E7E64;
+typedef struct Stream_82715918 {
+    unsigned char pad0[0x15];
+    unsigned char unused;
+    unsigned char pad16[0x16];
+    int pos;
+    int dataSize;
+    unsigned char pad34[8];
+    unsigned char *buffer;
+} Stream_82715918;
 
+typedef struct Loader_82715918 {
+    unsigned char pad0[0x28];
+    Stream_82715918 stream;
+    unsigned char pad[0x314 - 0x28 - sizeof(Stream_82715918)];
+    Stream_82715918 *altStream;
+} Loader_82715918;
 
-unsigned __int64 fn_82715918(int *param_1,int param_2,int param_3)
+typedef struct FilterSet_82715918 {
+    void *vtbl;
+    int refCount;
+    unsigned char b8;
+    unsigned char b9;
+    unsigned char bA;
+    unsigned char bB;
+    unsigned char bC;
+    unsigned char bD;
+    unsigned char bE;
+    unsigned char bF;
+    unsigned short h10;
+    unsigned short h12;
+    unsigned short h14;
+    unsigned short h16;
+    void *filters;
+} FilterSet_82715918;
 
+typedef struct Filter_82715918 {
+    unsigned char data[12];
+} Filter_82715918;
+
+typedef struct Record_82715918 {
+    FilterSet_82715918 *filters;
+    unsigned char matrix[0x18];
+    unsigned char cxform[0x20];
+    unsigned int characterId;
+    unsigned short buttonLayer;
+    unsigned short pad42;
+    unsigned int blendMode;
+    unsigned char state;
+} Record_82715918;
+
+extern void *lbl_831E7E64;
+extern char lbl_8200DBF8[];
+
+extern void *fn_8267B890(void *heap, unsigned int size, int flags);
+extern void fn_8267C498(FilterSet_82715918 *object);
+extern unsigned int fn_826A6A38(Loader_82715918 *loader);
+extern void fn_826C8C70(Stream_82715918 *stream, const char *format, ...);
+extern unsigned char fn_826DF4E8(Loader_82715918 *loader);
+extern void fn_826E7990(Stream_82715918 *stream);
+extern void fn_826E8AF0(Stream_82715918 *stream, void *matrix);
+extern void fn_826E8E18(Stream_82715918 *stream, void *cxform);
+extern void fn_826E92E8(Stream_82715918 *stream, void *cxform);
+extern void fn_826E9330(Stream_82715918 *stream, void *matrix);
+extern void fn_8278E9B0(FilterSet_82715918 *set, Filter_82715918 *filter);
+extern unsigned int fn_8278EA40(Stream_82715918 *stream, Filter_82715918 *filters, unsigned int max);
+
+int fn_82715918(Record_82715918 *record, Loader_82715918 *loader, int tagType)
 {
-  unsigned char bVar6;
-  unsigned __int64 uVar1;
-  unsigned int uVar3;
-  unsigned short uVar5;
-  unsigned __int64 uVar2;
-  unsigned int *puVar4;
-  unsigned char *puVar7;
-  int iVar8;
-  unsigned char auStack_80 [128];
-  
-  bVar6 = fn_826DF4E8(param_2);
-  if (bVar6 == 0) {
-    uVar1 = 0;
-  }
-  else {
-    iVar8 = *(int *)(param_2 + 0x314);
-    if (iVar8 == 0) {
-      iVar8 = param_2 + 0x28;
-    }
-    fn_826C8C70(iVar8,0xffffffff8200f6b4);
-    *(unsigned char *)(param_1 + 0x12) = 0;
-    if ((bVar6 & 8) != 0) {
-      *(unsigned char *)(param_1 + 0x12) = 1;
-      fn_826C8C70(iVar8,0xffffffff8200f6a8);
-    }
-    if ((bVar6 & 4) != 0) {
-      *(unsigned char *)(param_1 + 0x12) = *(unsigned char *)(param_1 + 0x12) | 2;
-      fn_826C8C70(iVar8,0xffffffff8200f6a0);
-    }
-    if ((bVar6 & 2) != 0) {
-      *(unsigned char *)(param_1 + 0x12) = *(unsigned char *)(param_1 + 0x12) | 4;
-      fn_826C8C70(iVar8,0xffffffff8200f698);
-    }
-    if ((bVar6 & 1) != 0) {
-      *(unsigned char *)(param_1 + 0x12) = *(unsigned char *)(param_1 + 0x12) | 8;
-      fn_826C8C70(iVar8,0xffffffff8200f694);
-    }
-    fn_826C8C70(iVar8,0xffffffff821cc86c);
-    uVar3 = fn_826A6A38(param_2);
-    param_1[0xf] = uVar3 & 0xffff;
-    uVar5 = fn_826A6A38(param_2);
-    *(unsigned short *)(param_1 + 0x10) = uVar5;
-    fn_826E8AF0(iVar8,param_1 + 1);
-    fn_826C8C70(iVar8,0xffffffff8200f670,uVar3 & 0xffff,*(unsigned short *)(param_1 + 0x10));
-    fn_826C8C70(iVar8,0xffffffff8200f664);
-    fn_826E9330(iVar8,param_1 + 1);
-    if (param_3 == 0x22) {
-      fn_826E8E18(iVar8,param_1 + 7);
-      fn_826C8C70(iVar8,0xffffffff8200f658);
-      fn_826E92E8(iVar8,param_1 + 7);
-    }
-    if ((bVar6 & 0x10) != 0) {
-      fn_826C8C70(iVar8,0xffffffff8200f648);
-      uVar2 = fn_8278EA40(iVar8,auStack_80,4);
-      if (uVar2 != 0) {
-        if (*param_1 == 0) {
-          puVar4 = (unsigned int *)fn_8267B890(lbl_831E7E64,0x1c,0);
-          if (puVar4 == (unsigned int *)0x0) {
-            puVar4 = (unsigned int *)0x0;
-          }
-          else {
-            puVar4[1] = 1;
-            *(unsigned char *)(puVar4 + 2) = 0;
-            *(unsigned char *)((int)puVar4 + 9) = 0;
-            *(unsigned char *)(puVar4 + 3) = 0x40;
-            *(unsigned char *)((int)puVar4 + 0xd) = 0x40;
-            *puVar4 = &lbl_8200DBF8;
-            *(unsigned char *)((int)puVar4 + 0xb) = 0x80;
-            *(unsigned char *)((int)puVar4 + 10) = 0x10;
-            *(unsigned char *)((int)puVar4 + 0xe) = 0x10;
-            *(unsigned char *)((int)puVar4 + 0xf) = 0xff;
-            *(unsigned short *)(puVar4 + 4) = 0x1c2;
-            *(unsigned short *)((int)puVar4 + 0x12) = 0x50;
-            *(unsigned short *)(puVar4 + 5) = 0x39;
-            *(unsigned short *)((int)puVar4 + 0x16) = 0x39;
-            puVar4[6] = 0;
-          }
-          if (*param_1 != 0) {
-            fn_8267C498();
-          }
-          *param_1 = (int)puVar4;
-        }
-        if ((uVar2 & 0xffffffff) != 0) {
-          puVar7 = auStack_80;
-          do {
-            fn_8278E9B0(*param_1,puVar7);
-            uVar2 = uVar2 - 1;
-            puVar7 = puVar7 + 0xc;
-          } while (uVar2 != 0);
-        }
-      }
-    }
-    if ((bVar6 & 0x20) == 0) {
-      param_1[0x11] = 0;
-    }
-    else {
-      *(unsigned char *)(iVar8 + 0x15) = 0;
-      if (*(int *)(iVar8 + 0x30) - *(int *)(iVar8 + 0x2c) < 1) {
-        fn_826E7990(iVar8);
-      }
-      bVar6 = *(unsigned char *)(*(int *)(iVar8 + 0x3c) + *(int *)(iVar8 + 0x2c));
-      uVar3 = (unsigned int)bVar6;
-      *(int *)(iVar8 + 0x2c) = *(int *)(iVar8 + 0x2c) + 1;
-      if ((bVar6 == 0) || (0xe < bVar6)) {
-        uVar3 = 1;
-      }
-      param_1[0x11] = uVar3;
-      fn_826C8C70(iVar8,0xffffffff8200f634);
-    }
-    uVar1 = 1;
-  }
-  return uVar1;
-}
+    unsigned char flags;
+    Stream_82715918 *stream;
+    unsigned int characterId;
 
+    flags = fn_826DF4E8(loader);
+    if (flags == 0) {
+        return 0;
+    }
+    stream = loader->altStream;
+    if (stream == 0) {
+        stream = &loader->stream;
+    }
+    fn_826C8C70(stream, "-- action record:  ");
+    record->state = 0;
+    if (flags & 8) {
+        record->state = 1;
+        fn_826C8C70(stream, "HitTest ");
+    }
+    if (flags & 4) {
+        record->state |= 2;
+        fn_826C8C70(stream, "Down ");
+    }
+    if (flags & 2) {
+        record->state |= 4;
+        fn_826C8C70(stream, "Over ");
+    }
+    if (flags & 1) {
+        record->state |= 8;
+        fn_826C8C70(stream, "Up ");
+    }
+    fn_826C8C70(stream, "\n");
+    characterId = (unsigned short)fn_826A6A38(loader);
+    record->characterId = characterId;
+    record->buttonLayer = fn_826A6A38(loader);
+    fn_826E8AF0(stream, record->matrix);
+    fn_826C8C70(stream, "   CharId = %d, ButtonLayer = %d\n", characterId, record->buttonLayer);
+    fn_826C8C70(stream, "   mat:\n");
+    fn_826E9330(stream, record->matrix);
+    if (tagType == 0x22) {
+        fn_826E8E18(stream, record->cxform);
+        fn_826C8C70(stream, "   cxform:\n");
+        fn_826E92E8(stream, record->cxform);
+    }
+    if (flags & 0x10) {
+        Filter_82715918 filters[4];
+        unsigned int count;
+        fn_826C8C70(stream, "   HasFilters\n");
+        count = fn_8278EA40(stream, filters, 4);
+        if (count != 0) {
+            /* the original tests the pointer with a signed cmpwi */
+            if ((int)record->filters == 0) {
+                FilterSet_82715918 *mem = fn_8267B890(lbl_831E7E64, 0x1c, 0);
+                FilterSet_82715918 *set;
+                if (mem != 0) {
+                    mem->refCount = 1;
+                    mem->b8 = 0;
+                    mem->bA = 0x10;
+                    mem->bC = 0x40;
+                    mem->b9 = 0;
+                    mem->vtbl = lbl_8200DBF8;
+                    mem->bB = 0x80;
+                    mem->bD = 0x40;
+                    mem->bE = 0x10;
+                    mem->bF = 0xff;
+                    mem->h10 = 0x1c2;
+                    mem->h12 = 0x50;
+                    mem->h14 = 0x39;
+                    mem->h16 = 0x39;
+                    mem->filters = 0;
+                    set = mem;
+                } else {
+                    set = 0;
+                }
+                if (record->filters != 0) {
+                    fn_8267C498(record->filters);
+                }
+                record->filters = set;
+            }
+            {
+                unsigned int i;
+                for (i = 0; i < count; i++) {
+                    fn_8278E9B0(record->filters, &filters[i]);
+                }
+            }
+        }
+    }
+    if (flags & 0x20) {
+        unsigned char blend;
+        stream->unused = 0;
+        if (stream->dataSize - stream->pos < 1) {
+            fn_826E7990(stream);
+        }
+        blend = stream->buffer[stream->pos++];
+        if (blend < 1 || 14 < blend) {
+            blend = 1;
+        }
+        record->blendMode = blend;
+        fn_826C8C70(stream, "   HasBlending, %d\n", record->blendMode);
+    } else {
+        record->blendMode = 0;
+    }
+    return 1;
+}
