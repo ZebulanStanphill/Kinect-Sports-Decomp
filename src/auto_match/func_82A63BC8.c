@@ -1,246 +1,180 @@
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT21(h,l) ((unsigned int)((((unsigned short)(h)) << 8) | ((unsigned char)(l))))
-extern int fn_82A63B70();
-extern int fn_82A63B98();
-extern int fn_82A67290();
-extern int fn_82F6A548();
-extern int fn_82F6A594();
-extern unsigned int lbl_8201467C;
-extern unsigned int lbl_8201DFEC;
-extern unsigned int lbl_82057518;
-extern unsigned int lbl_8208E080;
-extern unsigned int lbl_8208E084;
-extern unsigned int lbl_8208E088;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_82A672C0;
-extern unsigned int lbl_82A67308;
-extern unsigned int lbl_82A67350;
-extern unsigned int lbl_82A67380;
+typedef struct MixParams_82A63BC8 {
+    const unsigned char *source; /* 0x0 */
+    float *destination;          /* 0x4 */
+    const float *volumes;        /* 0x8 */
+    const float *volumeDeltas;   /* 0xC */
+    int format;                  /* 0x10 */
+    unsigned int sampleCount;    /* 0x14 */
+    unsigned int inChannels;     /* 0x18 */
+    unsigned int outChannels;    /* 0x1C */
+    int accumulate;              /* 0x20 */
+    int singleVolume;            /* 0x24 */
+} MixParams_82A63BC8;
 
+typedef float (*SampleConvertFn_82A63BC8)(const void *);
 
-void fn_82A63BC8(void)
+extern float fn_82A67290(const void *);
+extern float fn_82A63B70(const void *);
+extern float fn_82A672C0(const void *);
+extern float fn_82A63B98(const void *);
+extern float fn_82A67308(const void *);
+extern float fn_82A67350(const void *);
+extern float fn_82A67380(const void *);
 
+/* Exhaustive 7-arm format switches (0..6, no out-of-range branch in binary). */
+void fn_82A63BC8(const MixParams_82A63BC8 *params)
 {
-  int iVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  unsigned int *puVar10;
-  unsigned int uVar11;
-  int *piVar12;
-  unsigned int uVar13;
-  int *piVar14;
-  int iVar15;
-  int iVar16;
-  unsigned int uVar17;
-  float *pfVar18;
-  int iVar19;
-  int iVar20;
-  unsigned int uVar21;
-  unsigned int uVar22;
-  unsigned int uVar23;
-  float *pfVar24;
-  int (**pcVar25)();
-  int *piVar26;
-  float *pfVar27;
-  float *pfVar28;
-  int iVar29;
-  double dVar30;
-  double dVar31;
-  double dVar32;
-  double dVar33;
-  double dVar34;
-  
-  puVar10 = (unsigned int *)fn_82F6A548();
-  fVar9 = lbl_821AAD20;
-  fVar8 = lbl_8208E088;
-  fVar7 = lbl_8208E084;
-  fVar6 = lbl_8208E080;
-  fVar5 = lbl_82057518;
-  fVar4 = lbl_8201DFEC;
-  fVar3 = lbl_8201467C;
-  piVar26 = (int *)*puVar10;
-  pfVar18 = (float *)puVar10[1];
-  uVar21 = puVar10[6];
-  uVar17 = puVar10[7];
-  iVar1 = puVar10[8];
-  if (puVar10[9] != 0) {
-    uVar17 = 1;
-    uVar21 = 1;
-  }
-  iVar29 = puVar10[4];
-  if (iVar29 == 1) {
-    iVar19 = 2;
-    iVar20 = 2;
-    pcVar25 = fn_82A63B70;
-  }
-  else if (iVar29 == 2) {
-    iVar19 = 3;
-    iVar20 = 3;
-    pcVar25 = (int (**)())&lbl_82A672C0;
-  }
-  else {
-    if (iVar29 == 3) {
-      pcVar25 = fn_82A63B98;
-    }
-    else {
-      if (iVar29 == 4) {
-        iVar19 = 3;
-        iVar20 = 3;
-        pcVar25 = (int (**)())&lbl_82A67308;
-        goto LAB_82a63c94;
-      }
-      if (iVar29 == 5) {
-        pcVar25 = (int (**)())&lbl_82A67350;
-      }
-      else {
-        if (iVar29 == 0) {
-          iVar19 = 1;
-          iVar20 = 1;
-          pcVar25 = fn_82A67290;
-          goto LAB_82a63c94;
-        }
-        pcVar25 = (int (**)())&lbl_82A67380;
-      }
-    }
-    iVar19 = 4;
-    iVar20 = 4;
-  }
-LAB_82a63c94:
-  if (puVar10[3] == 0) {
-    uVar11 = (unsigned int)puVar10[5] / uVar21;
-    uVar22 = 0;
-    if (uVar11 != 0) {
-      iVar20 = puVar10[2];
-      do {
-        uVar23 = 0;
-        if (uVar17 != 0) {
-          iVar16 = iVar20 + -4;
-          pfVar28 = pfVar18;
-          do {
-            uVar13 = 0;
-            fVar2 = fVar9;
-            if (uVar21 != 0) {
-              iVar15 = 0;
-              piVar14 = piVar26;
-              piVar12 = piVar26;
-              do {
-                if (iVar29 == 1) {
-                  fVar2 = (float)(__int64)*(short *)piVar12 * *(float *)(iVar16 + 4) * fVar3 +
-                          fVar2;
-                }
-                else if (iVar29 == 2) {
-                  fVar2 = (float)(__int64)
-                                 ((int)((unsigned int)CONCAT21(CONCAT11(*(unsigned char *)
-                                                                 ((int)piVar26 + iVar15 + 2),
-                                                                *(unsigned char *)
-                                                                 ((int)piVar26 + iVar15 + 1)),
-                                                       *(unsigned char *)(iVar15 + (int)piVar26)) << 8)
-                                 >> 0xc) * *(float *)(iVar16 + 4) * fVar7 + fVar2;
-                }
-                else if (iVar29 == 3) {
-                  fVar2 = (float)(__int64)(*piVar14 >> 0xc) * *(float *)(iVar16 + 4) * fVar7 +
-                          fVar2;
-                }
-                else if (iVar29 == 4) {
-                  fVar2 = (float)(__int64)
-                                 ((int)((unsigned int)CONCAT21(CONCAT11(*(unsigned char *)
-                                                                 ((int)piVar26 + iVar15 + 2),
-                                                                *(unsigned char *)
-                                                                 ((int)piVar26 + iVar15 + 1)),
-                                                       *(unsigned char *)(iVar15 + (int)piVar26)) << 8)
-                                 >> 8) * *(float *)(iVar16 + 4) * fVar5 + fVar2;
-                }
-                else if (iVar29 == 5) {
-                  fVar2 = (float)(__int64)(*piVar14 >> 8) * *(float *)(iVar16 + 4) * fVar5 + fVar2;
-                }
-                else if (iVar29 == 0) {
-                  fVar2 = ((float)*(unsigned char *)(uVar13 + (int)piVar26) - fVar4) * *(float *)(iVar16 + 4)
-                          * fVar6 + fVar2;
-                }
-                else {
-                  fVar2 = (float)(__int64)*piVar14 * *(float *)(iVar16 + 4) * fVar8 + fVar2;
-                }
-                iVar16 = iVar16 + 4;
-                uVar13 = uVar13 + 1;
-                piVar12 = (int *)((int)piVar12 + 2);
-                iVar15 = iVar15 + 3;
-                piVar14 = piVar14 + 1;
-              } while (uVar13 < uVar21);
-            }
-            if (iVar1 == 0) {
-              *pfVar28 = fVar2;
-            }
-            else {
-              *pfVar28 = *pfVar28 + fVar2;
-            }
-            uVar23 = uVar23 + 1;
-            pfVar28 = pfVar28 + 1;
-          } while (uVar23 < uVar17);
-        }
-        uVar22 = uVar22 + 1;
-        piVar26 = (int *)(iVar19 * uVar21 + (int)piVar26);
-        pfVar18 = pfVar18 + uVar17;
-      } while (uVar22 < uVar11);
-    }
-  }
-  else {
-    uVar11 = (unsigned int)puVar10[5] / uVar21;
-    uVar22 = 0;
-    if (uVar11 != 0) {
-      do {
-        if (uVar17 != 0) {
-          pfVar28 = (float *)(puVar10[3] + -4);
-          pfVar27 = (float *)(puVar10[2] + -4);
-          dVar31 = (double)uVar22;
-          pfVar24 = pfVar18;
-          uVar23 = uVar17;
-          do {
-            dVar34 = (double)pfVar28[1];
-            dVar32 = (double)pfVar27[1];
-            dVar30 = (double)(*pcVar25)(piVar26);
-            pfVar28 = pfVar28 + 1;
-            pfVar27 = pfVar27 + 1;
-            dVar30 = (double)(float)(dVar30 * (double)(float)(dVar34 * dVar31 + dVar32));
-            if (1 < uVar21) {
-              iVar29 = uVar21 - 1;
-              piVar14 = piVar26;
-              do {
-                piVar14 = (int *)(iVar20 + (int)piVar14);
-                pfVar28 = pfVar28 + 1;
-                dVar33 = (double)*pfVar28;
-                pfVar27 = pfVar27 + 1;
-                dVar34 = (double)*pfVar27;
-                dVar32 = (double)(*pcVar25)(piVar14);
-                iVar29 = iVar29 + -1;
-                dVar30 = (double)(float)(dVar32 * (double)(float)(dVar33 * dVar31 + dVar34) + dVar30
-                                        );
-              } while (iVar29 != 0);
-            }
-            if (iVar1 == 0) {
-              *pfVar24 = (float)dVar30;
-            }
-            else {
-              *pfVar24 = (float)((double)*pfVar24 + dVar30);
-            }
-            uVar23 = uVar23 - 1;
-            pfVar24 = pfVar24 + 1;
-          } while (uVar23 != 0);
-        }
-        uVar22 = uVar22 + 1;
-        piVar26 = (int *)(iVar19 * uVar21 + (int)piVar26);
-        pfVar18 = pfVar18 + uVar17;
-      } while (uVar22 < uVar11);
-      fn_82F6A594();
-      return;
-    }
-  }
-  fn_82F6A594();
-  return;
-}
+    int singleVolume = params->singleVolume;
+    const unsigned char *source = params->source;
+    float *destination = params->destination;
+    unsigned int sampleCount = params->sampleCount;
+    unsigned int inChannels = params->inChannels;
+    unsigned int outChannels = params->outChannels;
+    int accumulate = params->accumulate;
+    int format;
+    unsigned int sampleSize;
+    SampleConvertFn_82A63BC8 convert;
+    unsigned int frames;
+    unsigned int frame;
 
+    if (singleVolume != 0) {
+        outChannels = 1;
+        inChannels = 1;
+    }
+
+    format = params->format;
+    switch (format) {
+    case 0:
+        convert = fn_82A67290;
+        sampleSize = 1;
+        break;
+    case 1:
+        convert = fn_82A63B70;
+        sampleSize = 2;
+        break;
+    case 2:
+        convert = fn_82A672C0;
+        sampleSize = 3;
+        break;
+    case 4:
+        convert = fn_82A67308;
+        sampleSize = 3;
+        break;
+    case 3:
+        convert = fn_82A63B98;
+        sampleSize = 4;
+        break;
+    case 5:
+        convert = fn_82A67350;
+        sampleSize = 4;
+        break;
+    case 6:
+        convert = fn_82A67380;
+        sampleSize = 4;
+        break;
+    default:
+        __assume(0);
+    }
+
+    if (params->volumeDeltas == 0) {
+        frames = sampleCount / inChannels;
+        frame = 0;
+        if (frames != 0) {
+            const float *volumes = params->volumes;
+            do {
+                unsigned int outCh;
+                const float *vol = volumes;
+                for (outCh = 0; outCh < outChannels; outCh++) {
+                    float sum = 0.0f;
+                    unsigned int inCh = 0;
+                    if (inChannels != 0) {
+                        unsigned int off3 = 0;
+                        const int *s32 = (const int *)source;
+                        const short *s16 = (const short *)source;
+                        do {
+                            switch (format) {
+                            case 0:
+                                sum += (((float)source[inCh] - 128.0f) * (*vol++)) * (1.0f / 128.0f);
+                                break;
+                            case 1:
+                                sum += ((float)*s16 * (*vol++)) * (1.0f / 32768.0f);
+                                break;
+                            case 2: {
+                                int raw = (((((int)source[off3 + 2] << 8) | (int)source[off3 + 1]) << 8) |
+                                           (int)source[off3])
+                                          << 8;
+                                sum += ((float)(raw >> 12) * (*vol++)) * (1.0f / 524288.0f);
+                                break;
+                            }
+                            case 4: {
+                                int raw = (((((int)source[off3 + 2] << 8) | (int)source[off3 + 1]) << 8) |
+                                           (int)source[off3])
+                                          << 8;
+                                sum += ((float)(raw >> 8) * (*vol++)) * (1.0f / 8388608.0f);
+                                break;
+                            }
+                            case 3: {
+                                int raw = *s32;
+                                sum += ((float)(raw >> 12) * (*vol++)) * (1.0f / 524288.0f);
+                                break;
+                            }
+                            case 5: {
+                                int raw = *s32;
+                                sum += ((float)(raw >> 8) * (*vol++)) * (1.0f / 8388608.0f);
+                                break;
+                            }
+                            case 6: {
+                                int raw = *s32;
+                                sum += ((float)raw * (*vol++)) * (1.0f / 2147483648.0f);
+                                break;
+                            }
+                            default:
+                                __assume(0);
+                            }
+                            s16++;
+                            off3 += 3;
+                            s32++;
+                        } while (++inCh < inChannels);
+                    }
+                    if (accumulate != 0) {
+                        destination[outCh] += sum;
+                    } else {
+                        destination[outCh] = sum;
+                    }
+                }
+                source += sampleSize * inChannels;
+                destination += outChannels;
+            } while (++frame < frames);
+        }
+    } else {
+        frames = sampleCount / inChannels;
+        for (frame = 0; frame < frames; frame++) {
+            const float *vol = params->volumes;
+            const float *delta = params->volumeDeltas;
+            if (outChannels != 0) {
+                float elapsed = (float)frame;
+                float *output = destination;
+                unsigned int outCh = outChannels;
+                do {
+                    float sum = convert(source) * (*vol++ + *delta++ * elapsed);
+                    if (inChannels > 1) {
+                        const unsigned char *src = source + sampleSize;
+                        unsigned int inCh = inChannels - 1;
+                        do {
+                            sum += convert(src) * (*delta++ * elapsed + *vol++);
+                            src += sampleSize;
+                        } while (--inCh != 0);
+                    }
+                    if (accumulate != 0) {
+                        *output += sum;
+                    } else {
+                        *output = sum;
+                    }
+                    output++;
+                } while (--outCh != 0);
+            }
+            source += sampleSize * inChannels;
+            destination += outChannels;
+        }
+    }
+}

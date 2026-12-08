@@ -1,362 +1,195 @@
-extern int fn_826944C8();
-extern int fn_82696D38();
-extern int fn_826BCE08();
-extern int fn_8278B1D8();
-extern int fn_8278B208();
-extern int fn_8278D038();
-extern int fn_8278D2E0();
-extern int fn_8278D368();
-extern int fn_82F65390();
-extern int fn_82F6A3E8();
-extern unsigned int lbl_8200571C;
-extern unsigned int lbl_82011710;
-extern unsigned int uStack_28;
-extern unsigned int uStack_30;
+#include <string.h>
 
+typedef struct StringNode_827AC600 {
+    const char *text; /* 0x00 */
+    char pad04[0x08 - 0x04];
+    int refs; /* 0x08 */
+    char pad0c[0x10 - 0x0c];
+    unsigned int length; /* 0x10 */
+} StringNode_827AC600;
 
-void fn_827AC600(int param_1,unsigned int *param_2,unsigned __int64 param_3)
+typedef struct TextFormat_827AC600 {
+    char pad00[0x20];
+    unsigned int color;      /* 0x20 */
+    short letterSpacing;     /* 0x24 */
+    unsigned short fontSize; /* 0x26 */
+    char pad28[0x2a - 0x28];
+    unsigned short flags; /* 0x2a */
+} TextFormat_827AC600;
 
+typedef struct ParaFormat_827AC600 {
+    char pad00[0x0e];
+    short indent; /* 0x0e */
+    char pad10[0x12 - 0x10];
+    unsigned short leftMargin;  /* 0x12 */
+    unsigned short rightMargin; /* 0x14 */
+    unsigned short flags;       /* 0x16 */
+} ParaFormat_827AC600;
+
+typedef struct StyleTarget_827AC600 {
+    char pad00[0x30];
+    TextFormat_827AC600 text; /* 0x30 */
+    ParaFormat_827AC600 para; /* 0x5c */
+} StyleTarget_827AC600;
+
+typedef struct StyleReader_827AC600 {
+    int unk0;
+    void *env;                    /* 0x04 */
+    StyleTarget_827AC600 *target; /* 0x08 */
+} StyleReader_827AC600;
+
+extern const char lbl_821CDAE4[]; /* "color" */
+extern const char lbl_82015CE4[];
+extern const char lbl_82015E84[]; /* "fontFamily" */
+extern const char lbl_820073F0[]; /* "fontSize" */
+extern const char lbl_82015E78[]; /* "fontStyle" */
+extern const char lbl_82015E6C[]; /* "fontWeight" */
+extern const char lbl_82011720[];
+extern const char lbl_82011728[]; /* "letterSpacing" */
+extern const char lbl_82015E60[]; /* "marginLeft" */
+extern const char lbl_82015E54[]; /* "marginRight" */
+extern const char lbl_82015E48[]; /* "textAlign" */
+extern const char lbl_82015E38[]; /* "textDecoration" */
+extern const char lbl_82015E2C[]; /* "textIndent" */
+extern const char lbl_821AE24C[];
+extern const char lbl_82011774[]; /* "italic" */
+extern const char lbl_8201178C[];
+extern const char lbl_82196F18[];
+extern const char lbl_82196F10[];
+extern const char lbl_821ADAE0[];
+extern const char lbl_820116C4[]; /* "center" */
+extern const char lbl_821ADAE8[]; /* "right" */
+extern const char lbl_820117A0[]; /* "justify" */
+extern const char lbl_821C53CC[];
+extern const char lbl_8201173C[]; /* "underline" */
+extern const double lbl_82011710;
+
+extern void fn_82696D38(StringNode_827AC600 **out, const void *value, void *env, int length, int flags);
+extern void fn_826944C8(StringNode_827AC600 *node);
+extern unsigned int fn_82F6A3E8(const char *text, char **end, int base);
+extern double fn_826BCE08(const char *text, char **end);
+extern void fn_8278D038(TextFormat_827AC600 *format, const char *text, unsigned int length);
+extern void fn_8278D368(TextFormat_827AC600 *format, int italic);
+extern void fn_8278D2E0(TextFormat_827AC600 *format, int bold);
+extern void fn_8278B208(TextFormat_827AC600 *format, int kerning);
+extern void fn_8278B1D8(TextFormat_827AC600 *format, int underline);
+
+static __forceinline unsigned int MinLength(unsigned int length, unsigned int limit)
 {
-  char cVar1;
-  char cVar2;
-  int iVar3;
-  float fVar4;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  char *pcVar9;
-  unsigned short uVar10;
-  unsigned short uVar11;
-  char *pcVar12;
-  char *pcVar13;
-  unsigned __int64 uVar14;
-  double dVar15;
-  unsigned int uStack_30;
-  unsigned int *puStack_2c;
-  unsigned __int64 uStack_28;
-  
-  fn_82696D38(&puStack_2c,param_3,*(unsigned int *)(param_1 + 4),0xffffffffffffffff,0);
-  pcVar9 = "color";
-  uVar14 = (unsigned __int64)*puStack_2c;
-  uStack_30 = 0;
-  uVar5 = puStack_2c[4];
-  pcVar13 = *(char **)*param_2;
-  pcVar12 = pcVar13;
-  do {
-    cVar1 = *pcVar12;
-    cVar2 = *pcVar9;
-    if (cVar1 == '\0') break;
-    pcVar12 = pcVar12 + 1;
-    pcVar9 = pcVar9 + 1;
-  } while (cVar1 == cVar2);
-  if (cVar1 == cVar2) {
-    uVar5 = fn_82F6A3E8(uVar14 + 1,&uStack_30,0x10);
-    iVar6 = *(int *)(param_1 + 8);
-    *(unsigned int *)(iVar6 + 0x50) = *(unsigned int *)(iVar6 + 0x50) & 0xff000000 | uVar5 & 0xffffff;
-    *(unsigned short *)(iVar6 + 0x5a) = *(unsigned short *)(iVar6 + 0x5a) | 1;
-  }
-  else {
-    pcVar9 = "display";
-    pcVar12 = pcVar13;
-    do {
-      cVar1 = *pcVar12;
-      cVar2 = *pcVar9;
-      if (cVar1 == '\0') break;
-      pcVar12 = pcVar12 + 1;
-      pcVar9 = pcVar9 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 != cVar2) {
-      pcVar9 = "fontFamily";
-      pcVar12 = pcVar13;
-      do {
-        cVar1 = *pcVar12;
-        cVar2 = *pcVar9;
-        if (cVar1 == '\0') break;
-        pcVar12 = pcVar12 + 1;
-        pcVar9 = pcVar9 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        fn_8278D038((unsigned __int64)*(unsigned int *)(param_1 + 8) + 0x30,uVar14,uVar5);
-      }
-      else {
-        pcVar9 = "fontSize";
-        pcVar12 = pcVar13;
-        do {
-          cVar1 = *pcVar12;
-          cVar2 = *pcVar9;
-          if (cVar1 == '\0') break;
-          pcVar12 = pcVar12 + 1;
-          pcVar9 = pcVar9 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          dVar15 = (double)fn_826BCE08(uVar14,&uStack_30);
-          iVar6 = *(int *)(param_1 + 8);
-          if (lbl_82011710 <= (double)(float)dVar15) {
-            uVar10 = 0xffff;
-          }
-          else {
-            uStack_28 = (__int64)((double)(float)dVar15 * (double)lbl_8200571C);
-            uVar10 = (((unsigned __int64)(uStack_28) >> 48) & 0xFFFF);
-          }
-          *(unsigned short *)(iVar6 + 0x56) = uVar10;
-          *(unsigned short *)(iVar6 + 0x5a) = *(unsigned short *)(iVar6 + 0x5a) | 8;
-        }
-        else {
-          pcVar9 = "fontStyle";
-          pcVar12 = pcVar13;
-          do {
-            cVar1 = *pcVar12;
-            cVar2 = *pcVar9;
-            if (cVar1 == '\0') break;
-            pcVar12 = pcVar12 + 1;
-            pcVar9 = pcVar9 + 1;
-          } while (cVar1 == cVar2);
-          if (cVar1 == cVar2) {
-            uVar8 = uVar5;
-            if (3 < uVar5) {
-              uVar8 = 4;
-            }
-            iVar6 = fn_82F65390(0xffffffff821ae24c,uVar14,uVar8);
-            if (iVar6 == 0) {
-              uVar7 = 0;
-            }
-            else {
-              if (8 < uVar5) {
-                uVar5 = 9;
-              }
-              iVar6 = fn_82F65390(0xffffffff82011774,uVar14,uVar5);
-              if (iVar6 != 0) goto LAB_827acd58;
-              uVar7 = 1;
-            }
-            fn_8278D368((unsigned __int64)*(unsigned int *)(param_1 + 8) + 0x30,uVar7);
-          }
-          else {
-            pcVar9 = "fontWeight";
-            pcVar12 = pcVar13;
-            do {
-              cVar1 = *pcVar12;
-              cVar2 = *pcVar9;
-              if (cVar1 == '\0') break;
-              pcVar12 = pcVar12 + 1;
-              pcVar9 = pcVar9 + 1;
-            } while (cVar1 == cVar2);
-            if (cVar1 == cVar2) {
-              uVar8 = uVar5;
-              if (5 < uVar5) {
-                uVar8 = 6;
-              }
-              iVar6 = fn_82F65390(0xffffffff821ae24c,uVar14,uVar8);
-              if (iVar6 == 0) {
-                uVar7 = 0;
-              }
-              else {
-                if (3 < uVar5) {
-                  uVar5 = 4;
-                }
-                iVar6 = fn_82F65390(0xffffffff8201178c,uVar14,uVar5);
-                if (iVar6 != 0) goto LAB_827acd58;
-                uVar7 = 1;
-              }
-              fn_8278D2E0((unsigned __int64)*(unsigned int *)(param_1 + 8) + 0x30,uVar7);
-            }
-            else {
-              pcVar9 = "kerning";
-              pcVar12 = pcVar13;
-              do {
-                cVar1 = *pcVar12;
-                cVar2 = *pcVar9;
-                if (cVar1 == '\0') break;
-                pcVar12 = pcVar12 + 1;
-                pcVar9 = pcVar9 + 1;
-              } while (cVar1 == cVar2);
-              if (cVar1 == cVar2) {
-                uVar8 = uVar5;
-                if (3 < uVar5) {
-                  uVar8 = 4;
-                }
-                iVar6 = fn_82F65390(0xffffffff82196f18,uVar14,uVar8);
-                if (iVar6 == 0) {
-                  uVar7 = 0;
-                }
-                else {
-                  if (4 < uVar5) {
-                    uVar5 = 5;
-                  }
-                  iVar6 = fn_82F65390(0xffffffff82196f10,uVar14,uVar5);
-                  if (iVar6 != 0) goto LAB_827acd58;
-                  uVar7 = 1;
-                }
-                fn_8278B208((unsigned __int64)*(unsigned int *)(param_1 + 8) + 0x30,uVar7);
-              }
-              else {
-                pcVar9 = "letterSpacing";
-                pcVar12 = pcVar13;
-                do {
-                  cVar1 = *pcVar12;
-                  cVar2 = *pcVar9;
-                  if (cVar1 == '\0') break;
-                  pcVar12 = pcVar12 + 1;
-                  pcVar9 = pcVar9 + 1;
-                } while (cVar1 == cVar2);
-                if (cVar1 == cVar2) {
-                  dVar15 = (double)fn_826BCE08(uVar14,&uStack_30);
-                  iVar6 = *(int *)(param_1 + 8);
-                  fVar4 = (float)dVar15 * lbl_8200571C;
-                  *(unsigned short *)(iVar6 + 0x5a) = *(unsigned short *)(iVar6 + 0x5a) | 2;
-                  uStack_28 = ((((unsigned __int64)(uStack_28)) & (~(((unsigned __int64)0xFFFF) << 48))) | ((((unsigned __int64)((unsigned short)(int)fVar4)) & ((unsigned __int64)0xFFFF)) << 48));
-                  *(unsigned short *)(iVar6 + 0x54) = (((unsigned __int64)(uStack_28) >> 48) & 0xFFFF);
-                  uStack_28 = (__int64)(int)fVar4;
-                }
-                else {
-                  pcVar9 = "marginLeft";
-                  pcVar12 = pcVar13;
-                  do {
-                    cVar1 = *pcVar12;
-                    cVar2 = *pcVar9;
-                    if (cVar1 == '\0') break;
-                    pcVar12 = pcVar12 + 1;
-                    pcVar9 = pcVar9 + 1;
-                  } while (cVar1 == cVar2);
-                  if (cVar1 == cVar2) {
-                    dVar15 = (double)fn_826BCE08(uVar14,&uStack_30);
-                    iVar3 = *(int *)(param_1 + 8);
-                    iVar6 = iVar3 + 0x5c;
-                    uStack_28 = (__int64)dVar15;
-                    uVar11 = *(unsigned short *)(iVar3 + 0x72) | 0x10;
-                    *(short *)(iVar3 + 0x6e) = (short)uStack_28;
-                  }
-                  else {
-                    pcVar9 = "marginRight";
-                    pcVar12 = pcVar13;
-                    do {
-                      cVar1 = *pcVar12;
-                      cVar2 = *pcVar9;
-                      if (cVar1 == '\0') break;
-                      pcVar12 = pcVar12 + 1;
-                      pcVar9 = pcVar9 + 1;
-                    } while (cVar1 == cVar2);
-                    if (cVar1 == cVar2) {
-                      dVar15 = (double)fn_826BCE08(uVar14,&uStack_30);
-                      iVar6 = *(int *)(param_1 + 8);
-                      uStack_28 = (__int64)dVar15;
-                      *(unsigned short *)(iVar6 + 0x72) = *(unsigned short *)(iVar6 + 0x72) | 0x20;
-                      *(short *)(iVar6 + 0x70) = (short)uStack_28;
-                      goto LAB_827acd58;
-                    }
-                    pcVar9 = "textAlign";
-                    pcVar12 = pcVar13;
-                    do {
-                      cVar1 = *pcVar12;
-                      cVar2 = *pcVar9;
-                      if (cVar1 == '\0') break;
-                      pcVar12 = pcVar12 + 1;
-                      pcVar9 = pcVar9 + 1;
-                    } while (cVar1 == cVar2);
-                    if (cVar1 != cVar2) {
-                      pcVar9 = "textDecoration";
-                      pcVar12 = pcVar13;
-                      do {
-                        cVar1 = *pcVar12;
-                        cVar2 = *pcVar9;
-                        if (cVar1 == '\0') break;
-                        pcVar12 = pcVar12 + 1;
-                        pcVar9 = pcVar9 + 1;
-                      } while (cVar1 == cVar2);
-                      if (cVar1 == cVar2) {
-                        uVar8 = uVar5;
-                        if (3 < uVar5) {
-                          uVar8 = 4;
-                        }
-                        iVar6 = fn_82F65390(0xffffffff821c53cc,uVar14,uVar8);
-                        if (iVar6 == 0) {
-                          uVar7 = 0;
-                        }
-                        else {
-                          if (8 < uVar5) {
-                            uVar5 = 9;
-                          }
-                          iVar6 = fn_82F65390(0xffffffff8201173c,uVar14,uVar5);
-                          if (iVar6 != 0) goto LAB_827acd58;
-                          uVar7 = 1;
-                        }
-                        fn_8278B1D8((unsigned __int64)*(unsigned int *)(param_1 + 8) + 0x30,uVar7);
-                      }
-                      else {
-                        pcVar12 = "textIndent";
-                        do {
-                          cVar1 = *pcVar13;
-                          cVar2 = *pcVar12;
-                          if (cVar1 == '\0') break;
-                          pcVar13 = pcVar13 + 1;
-                          pcVar12 = pcVar12 + 1;
-                        } while (cVar1 == cVar2);
-                        if (cVar1 == cVar2) {
-                          dVar15 = (double)fn_826BCE08(uVar14,&uStack_30);
-                          iVar6 = *(int *)(param_1 + 8);
-                          uStack_28 = (__int64)(int)dVar15;
-                          *(unsigned short *)(iVar6 + 0x72) = *(unsigned short *)(iVar6 + 0x72) | 4;
-                          *(short *)(iVar6 + 0x6a) = (short)(int)dVar15;
-                        }
-                      }
-                      goto LAB_827acd58;
-                    }
-                    uVar8 = uVar5;
-                    if (3 < uVar5) {
-                      uVar8 = 4;
-                    }
-                    iVar6 = fn_82F65390(0xffffffff821adae0,uVar14,uVar8);
-                    if (iVar6 == 0) {
-                      iVar6 = *(int *)(param_1 + 8) + 0x5c;
-                      uVar11 = *(unsigned short *)(*(int *)(param_1 + 8) + 0x72) & 0xf9fe | 1;
-                    }
-                    else {
-                      uVar8 = uVar5;
-                      if (5 < uVar5) {
-                        uVar8 = 6;
-                      }
-                      iVar6 = fn_82F65390(0xffffffff820116c4,uVar14,uVar8);
-                      if (iVar6 == 0) {
-                        iVar6 = *(int *)(param_1 + 8) + 0x5c;
-                        uVar11 = *(unsigned short *)(*(int *)(param_1 + 8) + 0x72) | 0x601;
-                      }
-                      else {
-                        uVar8 = uVar5;
-                        if (4 < uVar5) {
-                          uVar8 = 5;
-                        }
-                        iVar6 = fn_82F65390(0xffffffff821adae8,uVar14,uVar8);
-                        if (iVar6 == 0) {
-                          iVar6 = *(int *)(param_1 + 8) + 0x5c;
-                          uVar11 = *(unsigned short *)(*(int *)(param_1 + 8) + 0x72) & 0xf9fe | 0x201;
-                        }
-                        else {
-                          if (6 < uVar5) {
-                            uVar5 = 7;
-                          }
-                          iVar6 = fn_82F65390(0xffffffff820117a0,uVar14,uVar5);
-                          if (iVar6 != 0) goto LAB_827acd58;
-                          iVar6 = *(int *)(param_1 + 8) + 0x5c;
-                          uVar11 = *(unsigned short *)(*(int *)(param_1 + 8) + 0x72) & 0xf9fe | 0x401;
-                        }
-                      }
-                    }
-                  }
-                  *(unsigned short *)(iVar6 + 0x16) = uVar11;
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-LAB_827acd58:
-  uVar5 = puStack_2c[2];
-  puStack_2c[2] = (unsigned int)((unsigned __int64)uVar5 - 1);
-  if ((unsigned __int64)uVar5 - 1 == 0) {
-    fn_826944C8();
-  }
-  return;
+    return length < limit ? length : limit;
 }
 
+void fn_827AC600(StyleReader_827AC600 *reader, StringNode_827AC600 **name, const void *value)
+{
+    const char *s;
+    StringNode_827AC600 *node;
+    StringNode_827AC600 *released;
+    const char *text;
+    unsigned int length;
+    char *end;
+    float number;
+
+    fn_82696D38(&node, value, reader->env, -1, 0);
+    text = node->text;
+    end = 0;
+    length = node->length;
+    s = (*name)->text;
+    if (strcmp(s, lbl_821CDAE4) == 0) {
+        unsigned int rgb = fn_82F6A3E8(text + 1, &end, 16);
+        TextFormat_827AC600 *format = &reader->target->text;
+
+        format->color = (format->color & 0xff000000) | (rgb & 0xffffff);
+        format->flags |= 1;
+    } else if (strcmp(s, lbl_82015CE4) == 0) {
+        /* recognised, but this reader ignores it */
+    } else if (strcmp(s, lbl_82015E84) == 0) {
+        fn_8278D038(&reader->target->text, text, length);
+    } else if (strcmp(s, lbl_820073F0) == 0) {
+        StyleTarget_827AC600 *target;
+        unsigned short size;
+
+        number = (float)fn_826BCE08(text, &end);
+        target = reader->target;
+        if (number < lbl_82011710) {
+            size = (unsigned short)(number * 20.0f);
+        } else {
+            size = 0xffff;
+        }
+        target->text.fontSize = size;
+        target->text.flags |= 8;
+    } else if (strcmp(s, lbl_82015E78) == 0) {
+        if (strncmp(lbl_821AE24C, text, MinLength(length, 4)) == 0) {
+            fn_8278D368(&reader->target->text, 0);
+        } else if (strncmp(lbl_82011774, text, MinLength(length, 9)) == 0) {
+            fn_8278D368(&reader->target->text, 1);
+        }
+    } else if (strcmp(s, lbl_82015E6C) == 0) {
+        if (strncmp(lbl_821AE24C, text, MinLength(length, 6)) == 0) {
+            fn_8278D2E0(&reader->target->text, 0);
+        } else if (strncmp(lbl_8201178C, text, MinLength(length, 4)) == 0) {
+            fn_8278D2E0(&reader->target->text, 1);
+        }
+    } else if (strcmp(s, lbl_82011720) == 0) {
+        if (strncmp(lbl_82196F18, text, MinLength(length, 4)) == 0) {
+            fn_8278B208(&reader->target->text, 0);
+        } else if (strncmp(lbl_82196F10, text, MinLength(length, 5)) == 0) {
+            fn_8278B208(&reader->target->text, 1);
+        }
+    } else if (strcmp(s, lbl_82011728) == 0) {
+        TextFormat_827AC600 *format;
+
+        number = (float)fn_826BCE08(text, &end);
+        format = &reader->target->text;
+        format->letterSpacing = (short)(number * 20.0f);
+        format->flags |= 2;
+    } else if (strcmp(s, lbl_82015E60) == 0) {
+        ParaFormat_827AC600 *para;
+
+        number = (float)fn_826BCE08(text, &end);
+        para = &reader->target->para;
+        para->leftMargin = (unsigned int)number;
+        para->flags |= 0x10;
+    } else if (strcmp(s, lbl_82015E54) == 0) {
+        ParaFormat_827AC600 *para;
+
+        number = (float)fn_826BCE08(text, &end);
+        para = &reader->target->para;
+        para->rightMargin = (unsigned int)number;
+        para->flags |= 0x20;
+    } else if (strcmp(s, lbl_82015E48) == 0) {
+        if (strncmp(lbl_821ADAE0, text, MinLength(length, 4)) == 0) {
+            ParaFormat_827AC600 *para = &reader->target->para;
+
+            para->flags = (para->flags & ~0x600) | 1;
+        } else if (strncmp(lbl_820116C4, text, MinLength(length, 6)) == 0) {
+            ParaFormat_827AC600 *para = &reader->target->para;
+
+            para->flags = (para->flags & ~0x600) | 0x601;
+        } else if (strncmp(lbl_821ADAE8, text, MinLength(length, 5)) == 0) {
+            ParaFormat_827AC600 *para = &reader->target->para;
+
+            para->flags = (para->flags & ~0x600) | 0x201;
+        } else if (strncmp(lbl_820117A0, text, MinLength(length, 7)) == 0) {
+            ParaFormat_827AC600 *para = &reader->target->para;
+
+            para->flags = (para->flags & ~0x600) | 0x401;
+        }
+    } else if (strcmp(s, lbl_82015E38) == 0) {
+        if (strncmp(lbl_821C53CC, text, MinLength(length, 4)) == 0) {
+            fn_8278B1D8(&reader->target->text, 0);
+        } else if (strncmp(lbl_8201173C, text, MinLength(length, 9)) == 0) {
+            fn_8278B1D8(&reader->target->text, 1);
+        }
+    } else if (strcmp(s, lbl_82015E2C) == 0) {
+        ParaFormat_827AC600 *para;
+
+        number = (float)fn_826BCE08(text, &end);
+        para = &reader->target->para;
+        para->flags |= 4;
+        para->indent = (int)number;
+    }
+    released = node;
+    if (--released->refs == 0) {
+        fn_826944C8(released);
+    }
+}

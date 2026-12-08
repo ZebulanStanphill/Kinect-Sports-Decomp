@@ -1,262 +1,135 @@
-typedef unsigned char bool;
-extern unsigned int fStack_3c;
-extern unsigned int fStack_40;
-extern unsigned int fStack_5c;
-extern unsigned int fStack_60;
+typedef struct MixParams_82A60738 {
+    const float *source;       /* 0x0 */
+    float *destination;        /* 0x4 */
+    const float *volumes;      /* 0x8 */
+    const float *volumeDeltas; /* 0xC */
+    int reserved10;            /* 0x10 */
+    unsigned int sampleCount;  /* 0x14 */
+    unsigned int channels;     /* 0x18 */
+    unsigned int destChannels; /* 0x1C */
+    int accumulate;            /* 0x20 */
+    int singleVolume;          /* 0x24 */
+} MixParams_82A60738;
 
-
-void fn_82A60738(int *param_1)
-
+void fn_82A60738(MixParams_82A60738 *params)
 {
-  bool bVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  __int64 lVar6;
-  float fVar7;
-  int iVar8;
-  unsigned int uVar9;
-  unsigned __int64 uVar10;
-  float *pfVar11;
-  int iVar12;
-  float *pfVar14;
-  unsigned __int64 uVar13;
-  float afStack_70 [4];
-  float fStack_60;
-  float fStack_5c;
-  float afStack_50 [4];
-  float fStack_40;
-  float fStack_3c;
-  
-  iVar2 = *param_1;
-  iVar3 = param_1[1];
-  uVar4 = param_1[5];
-  uVar10 = (unsigned __int64)(unsigned int)param_1[6];
-  iVar5 = param_1[8];
-  if (param_1[9] != 0) {
-    uVar10 = 1;
-  }
-  if (5 < (uVar10 - 1 & 0xffffffff)) goto LAB_82a60900;
-  bVar1 = (int)(uVar10 - 1) != 0;
-  if (uVar10 == 2 && bVar1) {
-    pfVar14 = (float *)param_1[3];
-    afStack_70[0] = *(float *)param_1[2];
-    afStack_70[1] = ((float *)param_1[2])[3];
-    if (pfVar14 == (float *)0x0) goto LAB_82a60900;
-    afStack_50[1] = pfVar14[3];
-LAB_82a608f4:;}
-  else {
-    if (uVar10 == 3 && bVar1) {
-      pfVar11 = (float *)param_1[2];
-      pfVar14 = (float *)param_1[3];
-      afStack_70[0] = *pfVar11;
-      afStack_70[1] = pfVar11[4];
-      afStack_70[2] = pfVar11[8];
-      if (pfVar14 == (float *)0x0) goto LAB_82a60900;
-      afStack_50[1] = pfVar14[4];
-      afStack_50[2] = pfVar14[8];
-LAB_82a608f0:
-      goto LAB_82a608f4;
-    }
-    if (uVar10 == 4 && bVar1) {
-      pfVar11 = (float *)param_1[2];
-      pfVar14 = (float *)param_1[3];
-      afStack_70[0] = *pfVar11;
-      afStack_70[1] = pfVar11[5];
-      afStack_70[2] = pfVar11[10];
-      afStack_70[3] = pfVar11[0xf];
-      if (pfVar14 == (float *)0x0) goto LAB_82a60900;
-      afStack_50[1] = pfVar14[5];
-      afStack_50[2] = pfVar14[10];
-      afStack_50[3] = pfVar14[0xf];
-LAB_82a608ec:
-      goto LAB_82a608f0;
-    }
-    if (uVar10 == 5 && bVar1) {
-      pfVar11 = (float *)param_1[2];
-      pfVar14 = (float *)param_1[3];
-      afStack_70[0] = *pfVar11;
-      afStack_70[1] = pfVar11[6];
-      afStack_70[2] = pfVar11[0xc];
-      afStack_70[3] = pfVar11[0x12];
-      fStack_60 = pfVar11[0x18];
-      if (pfVar14 == (float *)0x0) goto LAB_82a60900;
-      afStack_50[1] = pfVar14[6];
-      afStack_50[2] = pfVar14[0xc];
-      afStack_50[3] = pfVar14[0x12];
-      fStack_40 = pfVar14[0x18];
-LAB_82a608e8:
-      goto LAB_82a608ec;
-    }
-    if (bVar1) {
-      pfVar11 = (float *)param_1[2];
-      pfVar14 = (float *)param_1[3];
-      afStack_70[0] = *pfVar11;
-      afStack_70[1] = pfVar11[7];
-      afStack_70[2] = pfVar11[0xe];
-      afStack_70[3] = pfVar11[0x15];
-      fStack_60 = pfVar11[0x1c];
-      fStack_5c = pfVar11[0x23];
-      if (pfVar14 == (float *)0x0) goto LAB_82a60900;
-      afStack_50[1] = pfVar14[7];
-      afStack_50[2] = pfVar14[0xe];
-      afStack_50[3] = pfVar14[0x15];
-      fStack_40 = pfVar14[0x1c];
-      fStack_3c = pfVar14[0x23];
-      goto LAB_82a608e8;
-    }
-    pfVar14 = (float *)param_1[3];
-    afStack_70[0] = *(float *)param_1[2];
-    if (pfVar14 == (float *)0x0) goto LAB_82a60900;
-  }
-  afStack_50[0] = *pfVar14;
-LAB_82a60900:
-  uVar13 = 0;
-  uVar9 = 0;
-  if (param_1[3] == 0) {
-    if (3 < (int)uVar4) {
-      pfVar14 = (float *)(iVar2 + 0xc);
-      pfVar11 = (float *)(iVar3 + 4);
-      lVar6 = 0;
-      do {
-        fVar7 = *(float *)((int)afStack_70 + (int)lVar6) * pfVar14[-3];
-        if (iVar5 == 0) {
-          pfVar11[-1] = fVar7;
-        }
-        else {
-          pfVar11[-1] = pfVar11[-1] + fVar7;
-        }
-        uVar13 = -(unsigned __int64)(uVar13 + 1 < uVar10) & uVar13 + 1;
-        fVar7 = *(float *)((int)afStack_70 + (int)((uVar13 & 0xffffffff) << 2)) *
-                *(float *)((iVar2 - iVar3) + (int)pfVar11);
-        if (iVar5 == 0) {
-          *pfVar11 = fVar7;
-        }
-        else {
-          *pfVar11 = *pfVar11 + fVar7;
-        }
-        uVar13 = uVar13 + 1;
-        uVar13 = -(unsigned __int64)(uVar13 < uVar10) & uVar13;
-        fVar7 = *(float *)((int)afStack_70 + (int)((uVar13 & 0xffffffff) << 2)) * pfVar14[-1];
-        if (iVar5 == 0) {
-          pfVar11[1] = fVar7;
-        }
-        else {
-          pfVar11[1] = pfVar11[1] + fVar7;
-        }
-        uVar13 = uVar13 + 1;
-        uVar13 = -(unsigned __int64)(uVar13 < uVar10) & uVar13;
-        fVar7 = *(float *)((int)afStack_70 + (int)((uVar13 & 0xffffffff) << 2)) * *pfVar14;
-        if (iVar5 == 0) {
-          pfVar11[2] = fVar7;
-        }
-        else {
-          pfVar11[2] = pfVar11[2] + fVar7;
-        }
-        uVar13 = uVar13 + 1;
-        uVar9 = uVar9 + 4;
-        pfVar11 = pfVar11 + 4;
-        pfVar14 = pfVar14 + 4;
-        uVar13 = -(unsigned __int64)(uVar13 < uVar10) & uVar13;
-        lVar6 = (uVar13 & 0xffffffff) << 2;
-      } while (uVar9 < uVar4 - 3);
-    }
-    if (uVar9 < uVar4) {
-      iVar12 = uVar4 - uVar9;
-      pfVar14 = (float *)(uVar9 * 4 + iVar3);
-      do {
-        fVar7 = *(float *)((int)afStack_70 + (int)((uVar13 & 0xffffffff) << 2)) *
-                *(float *)((int)pfVar14 + (iVar2 - iVar3));
-        if (iVar5 == 0) {
-          *pfVar14 = fVar7;
-        }
-        else {
-          *pfVar14 = *pfVar14 + fVar7;
-        }
-        pfVar14 = pfVar14 + 1;
-        uVar13 = -(unsigned __int64)(uVar13 + 1 < uVar10) & uVar13 + 1;
-        iVar12 = iVar12 + -1;
-      } while (iVar12 != 0);
-    }
-  }
-  else {
-    if (3 < (int)uVar4) {
-      pfVar11 = (float *)(iVar2 + 0xc);
-      pfVar14 = (float *)(iVar3 + 4);
-      do {
-        iVar12 = (int)((uVar13 & 0x3fffffff) << 2);
-        fVar7 = pfVar11[-3] * *(float *)((int)afStack_70 + iVar12);
-        *(float *)((int)afStack_70 + iVar12) =
-             *(float *)((int)afStack_50 + iVar12) + *(float *)((int)afStack_70 + iVar12);
-        if (iVar5 == 0) {
-          pfVar14[-1] = fVar7;
-        }
-        else {
-          pfVar14[-1] = pfVar14[-1] + fVar7;
-        }
-        uVar13 = -(unsigned __int64)(uVar13 + 1 < uVar10) & uVar13 + 1;
-        iVar12 = (int)((uVar13 & 0x3fffffff) << 2);
-        fVar7 = *(float *)((int)pfVar14 + (iVar2 - iVar3)) * *(float *)((int)afStack_70 + iVar12);
-        *(float *)((int)afStack_70 + iVar12) =
-             *(float *)((int)afStack_50 + iVar12) + *(float *)((int)afStack_70 + iVar12);
-        if (iVar5 == 0) {
-          *pfVar14 = fVar7;
-        }
-        else {
-          *pfVar14 = *pfVar14 + fVar7;
-        }
-        uVar13 = uVar13 + 1;
-        uVar13 = -(unsigned __int64)(uVar13 < uVar10) & uVar13;
-        iVar12 = (int)((uVar13 & 0x3fffffff) << 2);
-        fVar7 = pfVar11[-1] * *(float *)((int)afStack_70 + iVar12);
-        *(float *)((int)afStack_70 + iVar12) =
-             *(float *)((int)afStack_50 + iVar12) + *(float *)((int)afStack_70 + iVar12);
-        if (iVar5 == 0) {
-          pfVar14[1] = fVar7;
-        }
-        else {
-          pfVar14[1] = pfVar14[1] + fVar7;
-        }
-        uVar13 = uVar13 + 1;
-        uVar13 = -(unsigned __int64)(uVar13 < uVar10) & uVar13;
-        iVar12 = (int)((uVar13 & 0x3fffffff) << 2);
-        fVar7 = *pfVar11 * *(float *)((int)afStack_70 + iVar12);
-        *(float *)((int)afStack_70 + iVar12) =
-             *(float *)((int)afStack_50 + iVar12) + *(float *)((int)afStack_70 + iVar12);
-        if (iVar5 == 0) {
-          pfVar14[2] = fVar7;
-        }
-        else {
-          pfVar14[2] = pfVar14[2] + fVar7;
-        }
-        uVar13 = uVar13 + 1;
-        uVar9 = uVar9 + 4;
-        pfVar14 = pfVar14 + 4;
-        pfVar11 = pfVar11 + 4;
-        uVar13 = -(unsigned __int64)(uVar13 < uVar10) & uVar13;
-      } while (uVar9 < uVar4 - 3);
-    }
-    if (uVar9 < uVar4) {
-      iVar12 = uVar4 - uVar9;
-      pfVar14 = (float *)(uVar9 * 4 + iVar3);
-      do {
-        iVar8 = (int)((uVar13 & 0x3fffffff) << 2);
-        fVar7 = *(float *)((int)pfVar14 + (iVar2 - iVar3)) * *(float *)((int)afStack_70 + iVar8);
-        *(float *)((int)afStack_70 + iVar8) =
-             *(float *)((int)afStack_50 + iVar8) + *(float *)((int)afStack_70 + iVar8);
-        if (iVar5 == 0) {
-          *pfVar14 = fVar7;
-        }
-        else {
-          *pfVar14 = *pfVar14 + fVar7;
-        }
-        pfVar14 = pfVar14 + 1;
-        uVar13 = -(unsigned __int64)(uVar13 + 1 < uVar10) & uVar13 + 1;
-        iVar12 = iVar12 + -1;
-      } while (iVar12 != 0);
-    }
-  }
-  return;
-}
+    MixParams_82A60738 *self = params;
+    const float *source = self->source;
+    float *destination = self->destination;
+    unsigned int samples = self->sampleCount;
+    unsigned int channels = self->channels;
+    int accumulate = params->accumulate;
+    float v[6];
+    float d[6];
+    unsigned int ch;
+    unsigned int i;
 
+    if (self->singleVolume != 0) {
+        channels = 1;
+    }
+
+    switch (channels) {
+    case 1:
+        v[0] = self->volumes[0];
+        if (self->volumeDeltas != 0) {
+            d[0] = self->volumeDeltas[0];
+        }
+        break;
+    case 2:
+        v[0] = self->volumes[0];
+        v[1] = self->volumes[3];
+        if (self->volumeDeltas != 0) {
+            const float *volumeDeltas = self->volumeDeltas;
+            d[0] = volumeDeltas[0];
+            d[1] = volumeDeltas[3];
+        }
+        break;
+    case 3:
+        v[0] = self->volumes[0];
+        v[1] = self->volumes[4];
+        v[2] = self->volumes[8];
+        if (self->volumeDeltas != 0) {
+            const float *volumeDeltas4 = self->volumeDeltas;
+            d[0] = volumeDeltas4[0];
+            d[1] = volumeDeltas4[4];
+            d[2] = volumeDeltas4[8];
+        }
+        break;
+    case 4:
+        v[0] = self->volumes[0];
+        v[1] = self->volumes[5];
+        v[2] = self->volumes[10];
+        v[3] = self->volumes[15];
+        if (self->volumeDeltas != 0) {
+            const float *volumeDeltas3 = self->volumeDeltas;
+            d[0] = volumeDeltas3[0];
+            d[1] = volumeDeltas3[5];
+            d[2] = volumeDeltas3[10];
+            d[3] = volumeDeltas3[15];
+        }
+        break;
+    case 5:
+        v[0] = self->volumes[0];
+        v[1] = self->volumes[6];
+        v[2] = self->volumes[12];
+        v[3] = self->volumes[18];
+        v[4] = self->volumes[24];
+        if (self->volumeDeltas != 0) {
+            const float *volumeDeltas2 = self->volumeDeltas;
+            d[0] = volumeDeltas2[0];
+            d[1] = volumeDeltas2[6];
+            d[2] = volumeDeltas2[12];
+            d[3] = volumeDeltas2[18];
+            d[4] = volumeDeltas2[24];
+        }
+        break;
+    case 6:
+        v[0] = self->volumes[0];
+        v[1] = self->volumes[7];
+        v[2] = self->volumes[14];
+        v[3] = self->volumes[21];
+        v[4] = self->volumes[28];
+        v[5] = self->volumes[35];
+        if (self->volumeDeltas != 0) {
+            const float *volumeDeltas5 = self->volumeDeltas;
+            d[0] = volumeDeltas5[0];
+            d[1] = volumeDeltas5[7];
+            d[2] = volumeDeltas5[14];
+            d[3] = volumeDeltas5[21];
+            d[4] = volumeDeltas5[28];
+            d[5] = volumeDeltas5[35];
+        }
+        break;
+    }
+
+    ch = 0;
+    if (self->volumeDeltas == 0) {
+        for (i = 0; i < samples; i++) {
+            float sample = source[i] * v[ch];
+            if (accumulate != 0) {
+                destination[i] += sample;
+            } else {
+                destination[i] = sample;
+            }
+            if (++ch >= channels) {
+                ch = 0;
+            }
+        }
+    } else {
+        for (i = 0; i < samples; i++) {
+            float sample = source[i] * v[ch];
+            v[ch] += d[ch];
+            if (accumulate != 0) {
+                destination[i] += sample;
+            } else {
+                {
+                    float *pDestinationElem = &destination[i];
+                    *pDestinationElem = sample;
+                }
+            }
+            if (++ch >= channels) {
+                ch = 0;
+            }
+        }
+    }
+}
