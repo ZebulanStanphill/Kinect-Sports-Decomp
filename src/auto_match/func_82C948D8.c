@@ -1,137 +1,114 @@
-extern unsigned int lbl_820FDD78;
+typedef struct MB_82C948D8 {
+    unsigned int flags;
+    unsigned char quant;
+    unsigned char pad05[0x13];
+} MB_82C948D8; /* size 0x18 */
 
+typedef struct QuantInfo_82C948D8 {
+    unsigned char pad00[0x10];
+    int scale;
+} QuantInfo_82C948D8; /* size 0x14 */
 
-unsigned __int64
-fn_82C948D8(int param_1,unsigned int *param_2,int param_3,__int64 param_4,int param_5,int *param_6,
-             unsigned int *param_7,short *param_8)
+typedef struct Dec_82C948D8 {
+    unsigned char pad0[0x88];
+    int mbWidth; /* 0x88 */
+    unsigned char pad8C[0x94];
+    int frameType; /* 0x120 */
+    unsigned char pad124[0x5d4];
+    unsigned short *mbModes; /* 0x6f8 */
+    unsigned char pad6FC[0x84];
+    int leftIndex; /* 0x780 */
+    int topIndex;  /* 0x784 */
+    int dirLeft;   /* 0x788 */
+    int dirTop;    /* 0x78c */
+    unsigned char pad790[0x1240];
+    QuantInfo_82C948D8 *quantInfo; /* 0x19d0 */
+    unsigned char pad19D4[0x3bfc];
+    int *sliceStart; /* 0x55d0 */
+} Dec_82C948D8;
 
+extern int lbl_820FDD78[64];
+
+#define SCALE_DC(q, v)                                                                                       \
+    ((d->quantInfo[q].scale * (v) * lbl_820FDD78[d->quantInfo[mb->quant].scale & 63] + 0x20000) >> 18)
+
+static __forceinline void ScaleLeft_82C948D8(Dec_82C948D8 *d, short *pred, short *out, MB_82C948D8 *mb)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  short *psVar6;
-  unsigned int uVar7;
-  short *psVar8;
-  int iVar9;
-  int iVar10;
-  unsigned int uVar11;
-  __int64 lVar12;
-  
-  uVar5 = 0;
-  psVar8 = (short *)0x0;
-  iVar9 = 0;
-  if (((param_5 != 0) && (*(int *)(*(int *)(param_1 + 0x55d0) + param_5 * 4) == 0)) &&
-     ((*(short *)((int)(((__int64)(param_5 + -1) * (__int64)(int)*(unsigned int *)(param_1 + 0x88) +
-                         param_4 & 0xffffffffU) << 1) + *(int *)(param_1 + 0x6f8)) == 0x4000 ||
-      ((*(int *)(param_1 + 0x120) == 0 || (*(int *)(param_1 + 0x120) == 4)))))) {
-    iVar9 = *(int *)(param_1 + 0x78c);
-    psVar8 = (short *)(param_3 + (*(unsigned int *)(param_1 + 0x88) & 0x7ffffff) * -0x20);
-  }
-  psVar6 = psVar8;
-  if ((int)param_4 != 0) {
-    if (((*(short *)((int)(((__int64)*(int *)(param_1 + 0x88) * (__int64)param_5 + param_4 &
-                           0xffffffffU) << 1) + *(int *)(param_1 + 0x6f8) + -2) == 0x4000) ||
-        (*(int *)(param_1 + 0x120) == 0)) || (*(int *)(param_1 + 0x120) == 4)) {
-      iVar9 = *(int *)(param_1 + 0x788);
-      psVar6 = (short *)(param_3 + -0x20);
-      if (psVar6 == (short *)0x0) goto LAB_82c94e44;
-      if (psVar8 != (short *)0x0) {
-        iVar10 = 0;
-        if (((*(short *)((int)(((__int64)(param_5 + -1) * (__int64)*(int *)(param_1 + 0x88) +
-                                param_4 & 0xffffffffU) << 1) + *(int *)(param_1 + 0x6f8) + -2) ==
-              0x4000) || (*(int *)(param_1 + 0x120) == 0)) || (*(int *)(param_1 + 0x120) == 4)) {
-          iVar10 = (int)psVar8[*(int *)(param_1 + 0x784) + -0x10];
-        }
-        iVar1 = *(int *)(param_1 + 0x19d0);
-        iVar2 = *(int *)(&lbl_820FDD78 +
-                        (*(unsigned int *)((unsigned int)*(unsigned char *)(param_2 + 1) * 0x14 + iVar1 + 0x10) & 0x3f) * 4);
-        iVar10 = *(int *)((unsigned int)*(unsigned char *)(param_2 + *(int *)(param_1 + 0x88) * -6 + -5) * 0x14 +
-                          iVar1 + 0x10) * iVar2 * iVar10 + 0x20000 >> 0x12;
-        uVar11 = iVar10 - (*(int *)((unsigned int)*(unsigned char *)(param_2 + *(int *)(param_1 + 0x88) * -6 + 1) *
-                                    0x14 + iVar1 + 0x10) * (int)psVar8[*(int *)(param_1 + 0x784)] *
-                           iVar2 + 0x20000 >> 0x12);
-        uVar3 = (int)uVar11 >> 0x1f;
-        uVar7 = iVar10 - (*(int *)((unsigned int)*(unsigned char *)(param_2 + -5) * 0x14 + iVar1 + 0x10) *
-                          (int)psVar6[*(int *)(param_1 + 0x780)] * iVar2 + 0x20000 >> 0x12);
-        uVar4 = (int)uVar7 >> 0x1f;
-        if ((int)((uVar7 ^ uVar4) - uVar4) < (int)((uVar11 ^ uVar3) - uVar3)) {
-          iVar9 = *(int *)(param_1 + 0x78c);
-          psVar6 = psVar8;
-        }
-      }
+    int i;
+    out[0] = (lbl_820FDD78[d->quantInfo[mb->quant].scale & 63] * d->quantInfo[mb[-1].quant].scale * pred[0] +
+              0x20000) >>
+             18;
+    for (i = 1; i < 16; i++) {
+        out[i] = (lbl_820FDD78[mb->quant & 63] * mb[-1].quant * pred[i] + 0x20000) >> 18;
     }
-  }
-  if (psVar6 != (short *)0x0) {
-    uVar3 = *param_2;
-    uVar5 = 1;
-    lVar12 = 3;
-    psVar8 = param_8 + 2;
-    if (iVar9 == *(int *)(param_1 + 0x788)) {
-      iVar10 = (int)psVar6 - (int)param_8;
-      *param_8 = (short)(*(int *)(&lbl_820FDD78 +
-                                 (*(unsigned int *)((unsigned int)*(unsigned char *)(param_2 + 1) * 0x14 +
-                                            *(int *)(param_1 + 0x19d0) + 0x10) & 0x3f) * 4) *
-                         *(int *)((unsigned int)*(unsigned char *)(param_2 + -5) * 0x14 + *(int *)(param_1 + 0x19d0)
-                                 + 0x10) * (int)*psVar6 + 0x20000 >> 0x12);
-      do {
-        psVar8[-1] = (short)((int)(*(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_2 + 1) & 0x3f) * 4) *
-                                   (unsigned int)*(unsigned char *)(param_2 + -5) * (int)psVar6[1] + 0x20000) >> 0x12
-                            );
-        *psVar8 = (short)((int)(*(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_2 + 1) & 0x3f) * 4) *
-                                (int)*(short *)(iVar10 + (int)psVar8) *
-                                (unsigned int)*(unsigned char *)(param_2 + -5) + 0x20000) >> 0x12);
-        psVar8[1] = (short)((int)(*(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_2 + 1) & 0x3f) * 4) *
-                                  (unsigned int)*(unsigned char *)(param_2 + -5) * (int)psVar6[3] + 0x20000) >> 0x12)
-        ;
-        psVar8[2] = (short)((int)(*(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_2 + 1) & 0x3f) * 4) *
-                                  (unsigned int)*(unsigned char *)(param_2 + -5) * (int)psVar6[4] + 0x20000) >> 0x12)
-        ;
-        psVar6 = psVar6 + 5;
-        psVar8[3] = (short)((int)(*(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_2 + 1) & 0x3f) * 4) *
-                                  (unsigned int)*(unsigned char *)(param_2 + -5) * (int)*psVar6 + 0x20000) >> 0x12);
-        psVar8 = psVar8 + 5;
-        lVar12 = lVar12 + -1;
-      } while (lVar12 != 0);
-    }
-    else {
-      iVar10 = (int)psVar6 - (int)param_8;
-      *param_8 = (short)(*(int *)((unsigned int)*(unsigned char *)(param_2 + *(int *)(param_1 + 0x88) * -6 + 1) *
-                                  0x14 + *(int *)(param_1 + 0x19d0) + 0x10) *
-                         *(int *)(&lbl_820FDD78 +
-                                 (*(unsigned int *)((unsigned int)*(unsigned char *)(param_2 + 1) * 0x14 +
-                                            *(int *)(param_1 + 0x19d0) + 0x10) & 0x3f) * 4) *
-                         (int)*psVar6 + 0x20000 >> 0x12);
-      do {
-        psVar8[-1] = (short)((int)((unsigned int)*(unsigned char *)(param_2 + *(int *)(param_1 + 0x88) * -6 + 1) *
-                                   *(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_2 + 1) & 0x3f) * 4) *
-                                   (int)psVar6[1] + 0x20000) >> 0x12);
-        *psVar8 = (short)((int)((unsigned int)*(unsigned char *)(param_2 + *(int *)(param_1 + 0x88) * -6 + 1) *
-                                *(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_2 + 1) & 0x3f) * 4) *
-                                (int)*(short *)(iVar10 + (int)psVar8) + 0x20000) >> 0x12);
-        psVar8[1] = (short)((int)((unsigned int)*(unsigned char *)(param_2 + *(int *)(param_1 + 0x88) * -6 + 1) *
-                                  *(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_2 + 1) & 0x3f) * 4) *
-                                  (int)psVar6[3] + 0x20000) >> 0x12);
-        psVar8[2] = (short)((int)((unsigned int)*(unsigned char *)(param_2 + *(int *)(param_1 + 0x88) * -6 + 1) *
-                                  *(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_2 + 1) & 0x3f) * 4) *
-                                  (int)psVar6[4] + 0x20000) >> 0x12);
-        psVar6 = psVar6 + 5;
-        psVar8[3] = (short)((int)((unsigned int)*(unsigned char *)(param_2 + *(int *)(param_1 + 0x88) * -6 + 1) *
-                                  *(int *)(&lbl_820FDD78 + (*(unsigned char *)(param_2 + 1) & 0x3f) * 4) *
-                                  (int)*psVar6 + 0x20000) >> 0x12);
-        psVar8 = psVar8 + 5;
-        lVar12 = lVar12 + -1;
-      } while (lVar12 != 0);
-    }
-    param_8[8] = *param_8;
-    if ((uVar3 & 0x18) == 0) {
-      iVar9 = -1;
-    }
-  }
-LAB_82c94e44:
-  *param_7 = (unsigned int)LZCOUNT(*(int *)(param_1 + 0x78c) - iVar9) >> 5;
-  *param_6 = iVar9;
-  return uVar5;
 }
 
+static __forceinline void ScaleTop_82C948D8(Dec_82C948D8 *d, short *pred, short *out, MB_82C948D8 *mb)
+{
+    int i;
+    out[0] = (d->quantInfo[(mb - d->mbWidth)->quant].scale *
+                  lbl_820FDD78[d->quantInfo[mb->quant].scale & 63] * pred[0] +
+              0x20000) >>
+             18;
+    for (i = 1; i < 16; i++) {
+        out[i] = ((mb - d->mbWidth)->quant * lbl_820FDD78[mb->quant & 63] * pred[i] + 0x20000) >> 18;
+    }
+}
+
+int fn_82C948D8(Dec_82C948D8 *d, MB_82C948D8 *mb, short *blk, int x, int y, int *outDir, int *outSame,
+                short *out)
+{
+    int ac = 1;
+    int result = 0;
+    short *top = 0;
+    short *left = 0;
+    short *pred = 0;
+    int dir = 0;
+
+    if (y != 0 && d->sliceStart[y] == 0 &&
+        (d->mbModes[(y - 1) * d->mbWidth + x] == 0x4000 || d->frameType == 0 || d->frameType == 4)) {
+        top = blk - d->mbWidth * 16;
+        dir = d->dirTop;
+        pred = top;
+    }
+    if (x != 0 && (d->mbModes[d->mbWidth * y + x - 1] == 0x4000 || d->frameType == 0 || d->frameType == 4)) {
+        dir = d->dirLeft;
+        left = blk - 16;
+        pred = left;
+        if (left != 0 && top != 0) {
+            int topLeft = 0;
+            int b;
+            int c;
+
+            if (d->mbModes[(y - 1) * d->mbWidth + x - 1] == 0x4000 || d->frameType == 0 ||
+                d->frameType == 4) {
+                topLeft = top[d->topIndex - 16];
+            }
+            b = SCALE_DC((mb - d->mbWidth)[-1].quant, topLeft) -
+                SCALE_DC((mb - d->mbWidth)->quant, top[d->topIndex]);
+            c = SCALE_DC((mb - d->mbWidth)[-1].quant, topLeft) - SCALE_DC(mb[-1].quant, left[d->leftIndex]);
+            if ((c < 0 ? -c : c) < (b < 0 ? -b : b)) {
+                dir = d->dirTop;
+                pred = top;
+            }
+        }
+    }
+    if (pred != 0) {
+        result = 1;
+        if ((mb->flags & 0x18) == 0) {
+            ac = 0;
+        }
+        if (dir == d->dirLeft) {
+            ScaleLeft_82C948D8(d, pred, out, mb);
+        } else {
+            ScaleTop_82C948D8(d, pred, out, mb);
+        }
+        out[8] = out[0];
+        if (!ac) {
+            dir = -1;
+        }
+    }
+    *outSame = dir == d->dirTop;
+    *outDir = dir;
+    return result;
+}

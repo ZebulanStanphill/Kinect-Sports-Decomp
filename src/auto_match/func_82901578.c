@@ -1,390 +1,446 @@
-extern unsigned int *auStack_c40;
-extern unsigned int *auStack_c58;
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82897B18();
-extern int fn_828F0170();
-extern int fn_828F48A8();
-extern int fn_828F48D8();
-extern int fn_828F5D48();
-extern int fn_828F8E78();
-extern int fn_828FA8D8();
-extern int fn_828FAB00();
-extern int fn_828FC7D8();
-extern int fn_828FCEB8();
-extern int fn_828FCF88();
-extern int fn_828FDF18();
-extern int fn_828FE958();
-extern int fn_828FED80();
-extern int fn_828FF198();
-extern int fn_828FFA80();
-extern int fn_82900D80();
-extern int fn_8293F7D8();
-extern int fn_82F691F0();
-extern unsigned int iStack_c54;
-extern unsigned int iStack_c5c;
-extern unsigned int uStack_c60;
+#include <string.h>
 
+#pragma intrinsic(strcmp)
 
-__int64 fn_82901578(int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,int param_4,
-                      unsigned int *param_5,unsigned __int64 param_6)
+typedef struct UnkCom_82901578 UnkCom_82901578;
 
+typedef struct {
+    void *pad00;
+    void (*Release)(UnkCom_82901578 *);
+    void *pad08[2];
+    int (*End)(UnkCom_82901578 *);
+} UnkComVtable_82901578;
+
+struct UnkCom_82901578 {
+    UnkComVtable_82901578 *vtable;
+};
+
+typedef struct {
+    unsigned short kind;
+    unsigned char major;
+    unsigned char minor;
+} ShaderVer_82901578;
+
+typedef union {
+    unsigned int val;
+    ShaderVer_82901578 ver;
+} TokenVal_82901578;
+
+typedef struct {
+    int type;
+    unsigned int pad04;
+    TokenVal_82901578 u;
+} Token_82901578;
+
+typedef struct {
+    void *errLog;           /* 0x00 */
+    unsigned char *preproc; /* 0x04 */
+    UnkCom_82901578 *com;   /* 0x08 */
+    unsigned int pad0c;     /* 0x0c */
+    Token_82901578 tok;     /* 0x10 */
+    unsigned char pad1c[0x14];
+    unsigned int f30;   /* 0x30 */
+    unsigned int f34;   /* 0x34 */
+    int targetIdx;      /* 0x38 */
+    unsigned int flags; /* 0x3c */
+    unsigned char pad40[0x0c];
+    int hasError;        /* 0x4c */
+    unsigned int f50;    /* 0x50 */
+    unsigned int pad54;  /* 0x54 */
+    unsigned int f58;    /* 0x58 */
+    void *buf5c;         /* 0x5c */
+    unsigned int f60;    /* 0x60 */
+    unsigned int f64;    /* 0x64 */
+    unsigned int f68;    /* 0x68 */
+    unsigned int f6c;    /* 0x6c */
+    const char *srcPtr;  /* 0x70 */
+    unsigned int srcLen; /* 0x74 */
+    unsigned int f78;    /* 0x78 */
+    void *frag;          /* 0x7c */
+    void *fragArg;       /* 0x80 */
+} Assembler_82901578;
+
+typedef struct {
+    const char *name;
+    unsigned int val;
+    unsigned int flags;
+} TokInfo_82901578;
+
+typedef struct {
+    unsigned char data[0xbd8];
+    Assembler_82901578 *owner;
+} Parser_82901578;
+
+extern const char lbl_8202D59C[];
+extern const char lbl_8202D594[];
+
+extern void fn_8265C990(void *, unsigned int);
+extern void fn_828FCF88(void *);
+extern void fn_828F48A8(void *, unsigned int *, int);
+extern void fn_828F48D8(void *, const char **, unsigned int *);
+extern int fn_828F5D48(void *, int);
+extern void fn_82900D80(Assembler_82901578 *);
+extern int fn_828F0170(unsigned int, int, TokInfo_82901578 *);
+extern void fn_828FFA80(Assembler_82901578 *, const char *, ...);
+extern int fn_8293F7D8(void *, Token_82901578 *, unsigned int, void *, unsigned int *, void *);
+extern void fn_828FAB00(void *, Token_82901578 *, int, const char *, ...);
+extern void fn_828FA8D8(void *, Token_82901578 *, int, const char *, ...);
+extern void *fn_8265C940(unsigned int, unsigned int);
+extern void *fn_828FCEB8(void *, int);
+extern int fn_828FDF18(Assembler_82901578 *, unsigned int);
+extern int fn_828FC7D8(Assembler_82901578 *, Token_82901578 *);
+extern int fn_82900F20(Parser_82901578 *);
+extern int fn_828FE958(Assembler_82901578 *);
+extern int fn_828FED80(Assembler_82901578 *);
+extern unsigned int fn_82897B18(void *);
+extern int fn_828FF198(Assembler_82901578 *, unsigned int *, void *);
+extern void fn_828F8E78(void *);
+
+int fn_82901578(Assembler_82901578 *self, unsigned char *preproc, unsigned int flags, void *fragArg,
+                unsigned int *outShader, void *outConst)
 {
-  char cVar1;
-  char cVar2;
-  __int64 lVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  char *pcVar8;
-  char *pcVar10;
-  char *pcVar11;
-  unsigned __int64 uVar9;
-  unsigned int uVar12;
-  int *piVar13;
-  unsigned int *puVar14;
-  int *piVar15;
-  unsigned int uStack_c60;
-  int iStack_c5c;
-  unsigned char auStack_c58 [4];
-  int iStack_c54;
-  unsigned char auStack_c40 [3136];
-  
-  if (((param_3 & 0xffffffffffe5ff3c) != 0) || (param_5 == (unsigned int *)0x0)) {
-    return -0x7789f794;
-  }
-  *param_5 = 0;
-  fn_8265C990(param_1[0x17],0x24810000);
-  iVar4 = param_1[0x1f];
-  if (iVar4 != 0) {
-    fn_828FCF88(iVar4);
-    fn_8265C990(iVar4,0x24810000);
-  }
-  param_1[1] = (int)param_2;
-  param_1[0xf] = (int)param_3;
-  param_1[2] = 0;
-  param_1[0xc] = 0;
-  *param_1 = (int)param_2 + 0x18;
-  param_1[0xd] = 0;
-  puVar14 = (unsigned int *)(param_1 + 0x1c);
-  param_1[0x17] = 0;
-  piVar13 = param_1 + 0x1d;
-  param_1[0x18] = 0;
-  param_1[0x19] = 0;
-  param_1[0x1a] = 0;
-  param_1[0x1b] = 0;
-  param_1[0x13] = 0;
-  param_1[0x14] = 0;
-  param_1[0x16] = 0;
-  param_1[0x1c] = 0;
-  param_1[0x1d] = 0;
-  param_1[0xe] = -1;
-  param_1[0x1e] = 0;
-  fn_828F48A8(param_2,&iStack_c5c,0);
-  if (iStack_c5c == 0) {
-    fn_828F48D8(param_1[1],puVar14,piVar13);
-  }
-  lVar3 = fn_828F5D48(param_1[1],2);
-  if ((int)lVar3 < 0) {
-    return lVar3;
-  }
-  fn_82900D80(param_1);
-  piVar15 = param_1 + 4;
-  if ((param_1[4] == 9) && (iVar4 = fn_828F0170(param_1[6],1,auStack_c58), -1 < iVar4)) {
-    *piVar15 = 0;
-    param_1[6] = iStack_c54;
-  }
-  if (*piVar15 == 9) {
-    pcVar11 = (char *)param_1[6];
-    pcVar8 = "xvs_3_0";
-    pcVar10 = pcVar11;
-    do {
-      cVar1 = *pcVar10;
-      cVar2 = *pcVar8;
-      if (cVar1 == '\0') break;
-      pcVar10 = pcVar10 + 1;
-      pcVar8 = pcVar8 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 != cVar2) {
-      pcVar10 = "xps_3_0";
-      do {
-        cVar1 = *pcVar11;
-        cVar2 = *pcVar10;
-        if (cVar1 == '\0') break;
-        pcVar11 = pcVar11 + 1;
-        pcVar10 = pcVar10 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 != cVar2) goto LAB_82901798;
-    }
-    if ((param_3 & 0x100000) == 0) {
-      lVar3 = fn_8293F7D8(param_1[1],piVar15,param_3,*param_1,param_5,param_6);
-      if (-1 < lVar3) goto LAB_82901d9c;
-    }
-    else {
-      fn_828FFA80(param_1,0xffffffff8202d540);
-      lVar3 = -0x7fffbffb;
-    }
-  }
-  else {
-LAB_82901798:
-    if (*piVar15 == 0) {
-      if (param_1[6] == -0x1ff00) {
-        fn_828FAB00(*param_1,piVar15,0x7df,0xffffffff8202d4f8);
-        param_1[6] = -0x1feff;
-      }
-      if (param_1[6] == -0xff00) {
-        fn_828FAB00(*param_1,piVar15,0x7df,0xffffffff8202d4cc);
-        param_1[6] = -0xfeff;
-      }
-      if (param_1[6] == -0xfdfe) {
-        param_1[6] = -0xfdff;
-      }
-      if ((((param_3 & 0x40) != 0) && ((param_1[6] & 0xffff0000U) == 0xfffe0000)) ||
-         (((param_3 & 0x80) != 0 && ((param_1[6] & 0xffff0000U) == 0xffff0000)))) {
-        param_1[0xf] = param_1[0xf] | 1;
-      }
-      uVar9 = (unsigned __int64)(unsigned int)param_1[6];
-      if (uVar9 < 0xffff0104) {
-        if (uVar9 == 0xffff0103) {
-          iVar4 = 8;
-          goto LAB_829019c8;
-        }
-        if (0xfffe0300 < uVar9) {
-          uVar9 = uVar9 + 0x1fc01;
-          if (uVar9 == 0) {
-            iVar4 = 5;
-          }
-          else if ((uVar9 & 0xffffffff) == 0xfd02) {
-            iVar4 = 6;
-          }
-          else {
-            if ((uVar9 & 0xffffffff) != 0xfd03) {
-LAB_82901978:
-              uVar5 = 0x7d2;
-              uVar7 = 0xffffffff8202d4b0;
-              goto LAB_82901984;
-            }
-            iVar4 = 7;
-          }
-          goto LAB_829019c8;
-        }
-        if (uVar9 == 0xfffe0300) {
-          iVar4 = 4;
-          goto LAB_829019c8;
-        }
-        uVar9 = uVar9 + 0x1feff;
-        if (uVar9 == 0) {
-          param_1[0xe] = 0;
-        }
-        else {
-          if ((uVar9 & 0xffffffff) != 0xff) {
-            if ((uVar9 & 0xffffffff) == 0x100) {
-              iVar4 = 2;
-            }
-            else {
-              if ((uVar9 & 0xffffffff) != 0x1fe) goto LAB_82901978;
-              iVar4 = 3;
-            }
-            goto LAB_829019c8;
-          }
-          param_1[0xe] = 1;
-        }
-      }
-      else {
-        uVar9 = uVar9 + 0xfefc;
-        if (uVar9 == 0) {
-          iVar4 = 9;
-        }
-        else if ((uVar9 & 0xffffffff) == 0xfc) {
-          iVar4 = 10;
-        }
-        else if ((uVar9 & 0xffffffff) == 0xfd) {
-          iVar4 = 0xc;
-        }
-        else if ((uVar9 & 0xffffffff) == 0x160) {
-          iVar4 = 0xb;
-        }
-        else if ((uVar9 & 0xffffffff) == 0x1fb) {
-          iVar4 = 0xd;
-        }
-        else if ((uVar9 & 0xffffffff) == 0x1fc) {
-          iVar4 = 0xe;
-        }
-        else {
-          if ((uVar9 & 0xffffffff) != 0x2fb) goto LAB_82901978;
-          iVar4 = 0xf;
-        }
-LAB_829019c8:
-        param_1[0xe] = iVar4;
-      }
-      if (param_4 != 0) {
-        param_1[0x20] = param_4;
-        param_1[0xf] = param_1[0xf] | 2;
-        uVar9 = fn_8265C940(0xb8,0x24810000);
-        if ((uVar9 & 0xffffffff) == 0) {
-          iVar4 = 0;
-        }
-        else {
-          iVar4 = fn_828FCEB8(uVar9,param_1[0xe]);
-        }
-        param_1[0x1f] = iVar4;
-        if (iVar4 == 0) {
-          return -0x7ff8fff2;
-        }
-        iVar4 = param_1[0xe];
-        if ((iVar4 < 0) || (5 < iVar4)) {
-          if ((iVar4 < 10) || (0xf < iVar4)) {
-            fn_828FA8D8(*param_1,piVar15,0x7d1,0xffffffff8202d448);
-            goto LAB_82901a88;
-          }
-          uVar12 = (unsigned int)*(unsigned char *)((int)param_1 + 0x1a) << 8 | 0x7fff0000;
-        }
-        else {
-          uVar12 = (unsigned int)*(unsigned char *)((int)param_1 + 0x1a) << 8 | 0x7ffe0000;
-        }
-        param_1[6] = uVar12 | *(unsigned char *)((int)param_1 + 0x1b);
-      }
-LAB_82901a88:
-      if ((param_1[0xf] & 2U) == 0) {
-        param_1[2] = 0;
-      }
-      lVar3 = fn_828FDF18(param_1,param_1[6]);
-      if ((-1 < lVar3) && (lVar3 = fn_828FC7D8(param_1,piVar15), -1 < lVar3)) {
-        if (param_1[0x13] == 0) {
-                    /* WARNING: Subroutine does not return */
-          fn_82F691F0(auStack_c40,0,0xbdc);
-        }
-        if (param_1[0x13] != 0) goto LAB_82901bdc;
-        if (*puVar14 != 0) {
-          fn_828F48D8(param_1[1],&uStack_c60,0);
-          uVar12 = *puVar14;
-          if ((uVar12 < uStack_c60) && (uStack_c60 < uVar12 + *piVar13)) {
-            *piVar13 = uStack_c60 - uVar12;
-          }
-        }
-        if (((((param_1[0x1f] == 0) || (lVar3 = fn_828FE958(param_1), -1 < lVar3)) &&
-             (((param_1[0xf] & 1U) == 0 || (lVar3 = fn_828FED80(param_1), -1 < lVar3)))) &&
-            ((lVar3 = fn_828FDF18(param_1,0xffff), -1 < lVar3 &&
-             (lVar3 = fn_828FC7D8(param_1,piVar15), -1 < lVar3)))) &&
-           (((int *)param_1[2] == (int *)0x0 ||
-            (lVar3 = (**(int (***)())(*(int *)param_1[2] + 0x10))(), -1 < lVar3)))) {
-          iVar4 = fn_82897B18(*param_1);
-          if (iVar4 != 0) goto LAB_82901bdc;
-          lVar3 = fn_828FF198(param_1,param_5,param_6);
-          if (-1 < lVar3) {
-            lVar3 = 0;
-            goto LAB_82901d9c;
-          }
-          switch((int)lVar3 + 0x7789f498) {
-          case 0:
-            lVar6 = 0x1b5b;
-            uVar5 = 0xffffffff8202d3ec;
-            break;
-          case 1:
-            lVar6 = 0x1b59;
-            uVar5 = 0xffffffff8202d428;
-            break;
-          case 2:
-            lVar6 = 0x1b5a;
-            uVar5 = 0xffffffff8202d3a8;
-            break;
-          case 3:
-            lVar6 = 7000;
-            uVar5 = 0xffffffff8202d380;
-            break;
-          case 4:
-            lVar6 = 0x1b5c;
-            uVar5 = 0xffffffff8202d320;
-            break;
-          case 5:
-            lVar6 = 0x1b5d;
-            uVar5 = 0xffffffff8202d2f0;
-            break;
-          case 6:
-            lVar6 = 0x1b5e;
-            uVar5 = 0xffffffff8202d2c0;
-            break;
-          case 7:
-            lVar6 = 0x1b5f;
-            uVar5 = 0xffffffff8202d28c;
-            break;
-          case 8:
-            lVar6 = 0x1b60;
-            uVar5 = 0xffffffff8202d250;
-            break;
-          case 9:
-            lVar6 = 0x1b61;
-            uVar5 = 0xffffffff8202d218;
-            break;
-          case 10:
-            lVar6 = 0x1b62;
-            uVar5 = 0xffffffff8202d1e4;
-            break;
-          case 0xb:
-            lVar6 = 0x1b63;
-            uVar5 = 0xffffffff8202d1ac;
-            break;
-          default:
-            uVar5 = 0xffffffff8202cfac;
-            lVar6 = lVar3;
-            break;
-          case 0xd:
-            lVar6 = 0x1b64;
-            uVar5 = 0xffffffff8202d170;
-            break;
-          case 0xe:
-          case 0x11:
-          case 0x14:
-            lVar6 = 0x1b65;
-            uVar5 = 0xffffffff8202d134;
-            break;
-          case 0xf:
-          case 0x15:
-            lVar6 = 0x1b66;
-            uVar5 = 0xffffffff8202d0f0;
-            break;
-          case 0x10:
-          case 0x13:
-            lVar6 = 0x1b64;
-            uVar5 = 0xffffffff8202d0b0;
-            break;
-          case 0x12:
-            lVar6 = 0x1b66;
-            uVar5 = 0xffffffff8202d070;
-            break;
-          case 0x16:
-            lVar6 = 0x1b67;
-            uVar5 = 0xffffffff8202d040;
-            break;
-          case 0x17:
-            lVar6 = 0x1b68;
-            uVar5 = 0xffffffff8202d010;
-            break;
-          case 0x18:
-            lVar6 = 0x1b69;
-            uVar5 = 0xffffffff8202cfd8;
-          }
-          fn_828FA8D8(*param_1,piVar15,lVar6,uVar5);
-        }
-      }
-    }
-    else {
-      uVar5 = 0x7d1;
-      uVar7 = 0xffffffff8202d524;
-LAB_82901984:
-      fn_828FA8D8(*param_1,piVar15,uVar5,uVar7);
-LAB_82901bdc:
-      lVar3 = -0x7789f4a7;
-    }
-  }
-  param_1[0x13] = 1;
-LAB_82901d9c:
-  if ((int *)param_1[2] != (int *)0x0) {
-    (**(int (***)())(*(int *)param_1[2] + 4))();
-    param_1[2] = 0;
-  }
-  fn_828F8E78(param_1[1]);
-  return lVar3;
-}
+    int hr;
+    unsigned int tmp84;
+    TokInfo_82901578 tokInfo;
+    int errCode;
+    const char *errMsg;
 
+    if ((flags & 0xffe5ff3cU) != 0) {
+        return (int)0x8876086cU;
+    }
+    if (outShader == 0) {
+        return (int)0x8876086cU;
+    }
+
+    *outShader = 0;
+    fn_8265C990(self->buf5c, 0x24810000U);
+    if (self->frag != 0) {
+        void *f = self->frag;
+        fn_828FCF88(f);
+        fn_8265C990(f, 0x24810000U);
+    }
+
+    self->preproc = preproc;
+    self->flags = flags;
+    self->com = 0;
+    self->f30 = 0;
+    self->errLog = preproc + 0x18;
+    self->f34 = 0;
+    self->buf5c = 0;
+    self->f60 = 0;
+    self->f64 = 0;
+    self->f68 = 0;
+    self->f6c = 0;
+    self->hasError = 0;
+    self->f50 = 0;
+    self->f58 = 0;
+    self->srcPtr = 0;
+    self->srcLen = 0;
+    self->targetIdx = -1;
+    self->f78 = 0;
+
+    fn_828F48A8(preproc, &tmp84, 0);
+    if (tmp84 == 0) {
+        fn_828F48D8(self->preproc, &self->srcPtr, &self->srcLen);
+    }
+
+    hr = fn_828F5D48(self->preproc, 2);
+    if (hr < 0) {
+        return hr;
+    }
+
+    fn_82900D80(self);
+    if (self->tok.type == 9 && fn_828F0170(self->tok.u.val, 1, &tokInfo) >= 0) {
+        self->tok.type = 0;
+        self->tok.u.val = tokInfo.val;
+    }
+
+    if (self->tok.type == 9 && (strcmp((const char *)self->tok.u.val, lbl_8202D59C) == 0 ||
+                                strcmp((const char *)self->tok.u.val, lbl_8202D594) == 0)) {
+        if ((flags & 0x100000U) != 0) {
+            fn_828FFA80(self,
+                        "You can only specify the microcode target \"%s\" when assembling for the Final GPU.",
+                        (const char *)self->tok.u.val);
+            hr = (int)0x80004005U;
+            goto fail;
+        }
+        hr = fn_8293F7D8(self->preproc, &self->tok, flags, self->errLog, outShader, outConst);
+        if (hr < 0) {
+            goto fail;
+        }
+        goto cleanup;
+    }
+
+    if (self->tok.type != 0) {
+        errCode = 0x7d1;
+        errMsg = "shader version expected";
+        goto log_err;
+    }
+
+    if (self->tok.u.val == 0xfffe0100U) {
+        fn_828FAB00(self->errLog, &self->tok, 0x7df, "vs_1_0 is no longer supported; using vs_1_1");
+        self->tok.u.val = 0xfffe0101U;
+    }
+    if (self->tok.u.val == 0xffff0100U) {
+        fn_828FAB00(self->errLog, &self->tok, 0x7df, "ps_1_0 is no longer supported; using ps_1_1");
+        self->tok.u.val = 0xffff0101U;
+    }
+    if (self->tok.u.val == 0xffff0202U) {
+        self->tok.u.val = 0xffff0201U;
+    }
+
+    if (((flags & 0x40U) != 0 && (self->tok.u.val & 0xffff0000U) == 0xfffe0000U) ||
+        ((flags & 0x80U) != 0 && (self->tok.u.val & 0xffff0000U) == 0xffff0000U)) {
+        self->flags |= 1U;
+    }
+
+    switch (self->tok.u.val) {
+    case 0xfffe0101U:
+        self->targetIdx = 0;
+        break;
+    case 0xfffe0200U:
+        self->targetIdx = 1;
+        break;
+    case 0xfffe0201U:
+        self->targetIdx = 2;
+        break;
+    case 0xfffe02ffU:
+        self->targetIdx = 3;
+        break;
+    case 0xfffe0300U:
+        self->targetIdx = 4;
+        break;
+    case 0xfffe03ffU:
+        self->targetIdx = 5;
+        break;
+    case 0xffff0101U:
+        self->targetIdx = 6;
+        break;
+    case 0xffff0102U:
+        self->targetIdx = 7;
+        break;
+    case 0xffff0103U:
+        self->targetIdx = 8;
+        break;
+    case 0xffff0104U:
+        self->targetIdx = 9;
+        break;
+    case 0xffff0200U:
+        self->targetIdx = 10;
+        break;
+    case 0xffff0264U:
+        self->targetIdx = 11;
+        break;
+    case 0xffff0201U:
+        self->targetIdx = 12;
+        break;
+    case 0xffff02ffU:
+        self->targetIdx = 13;
+        break;
+    case 0xffff0300U:
+        self->targetIdx = 14;
+        break;
+    case 0xffff03ffU:
+        self->targetIdx = 15;
+        break;
+    default:
+        errCode = 0x7d2;
+        errMsg = "unrecognized shader version";
+    log_err:
+        fn_828FA8D8(self->errLog, &self->tok, errCode, errMsg);
+        goto err_invalid;
+    }
+
+    if (fragArg != 0) {
+        void *mem;
+        self->fragArg = fragArg;
+        self->flags |= 2U;
+        mem = fn_8265C940(0xb8, 0x24810000U);
+        self->frag = (mem != 0) ? fn_828FCEB8(mem, self->targetIdx) : 0;
+        if (self->frag == 0) {
+            return (int)0x8007000eU;
+        }
+        if (self->targetIdx >= 0 && self->targetIdx <= 5) {
+            self->tok.u.val =
+                0x7ffe0000U | ((unsigned int)self->tok.u.ver.major << 8) | self->tok.u.ver.minor;
+        } else if (self->targetIdx >= 10 && self->targetIdx <= 15) {
+            self->tok.u.val =
+                0x7fff0000U | ((unsigned int)self->tok.u.ver.major << 8) | self->tok.u.ver.minor;
+        } else {
+            fn_828FA8D8(self->errLog, &self->tok, 0x7d1,
+                        "only vs_1_1, vs_2_0, vs_2_x, vs_2_sw, ps_2_0, ps_2_x, "
+                        "and ps_2_sw are supported for assembly fragments");
+        }
+    }
+
+    if ((self->flags & 2U) == 0) {
+        self->com = 0;
+    }
+
+    hr = fn_828FDF18(self, self->tok.u.val);
+    if (hr < 0) {
+        goto fail;
+    }
+    hr = fn_828FC7D8(self, &self->tok);
+    if (hr < 0) {
+        goto fail;
+    }
+
+    if (self->hasError == 0) {
+        Parser_82901578 parser;
+        memset(&parser, 0, sizeof(parser));
+        parser.owner = self;
+        if (fn_82900F20(&parser) != 0) {
+            self->hasError = 1;
+        }
+    }
+    if (self->hasError != 0) {
+        goto err_invalid;
+    }
+
+    if (self->srcPtr != 0) {
+        const char *endPtr;
+        const char **pp = &self->srcPtr;
+        unsigned int *pl = &self->srcLen;
+        fn_828F48D8(self->preproc, &endPtr, 0);
+        if (*pp < endPtr && *pp + *pl > endPtr) {
+            *pl = (unsigned int)(endPtr - *pp);
+        }
+    }
+
+    if (self->frag != 0) {
+        hr = fn_828FE958(self);
+        if (hr < 0) {
+            goto fail;
+        }
+    }
+    if ((self->flags & 1U) != 0) {
+        hr = fn_828FED80(self);
+        if (hr < 0) {
+            goto fail;
+        }
+    }
+
+    hr = fn_828FDF18(self, 0xffffU);
+    if (hr < 0) {
+        goto fail;
+    }
+    hr = fn_828FC7D8(self, &self->tok);
+    if (hr < 0) {
+        goto fail;
+    }
+
+    if (self->com != 0) {
+        hr = self->com->vtable->End(self->com);
+        if (hr < 0) {
+            goto fail;
+        }
+    }
+
+    if (fn_82897B18(self->errLog) != 0) {
+    err_invalid:
+        hr = (int)0x88760b59U;
+        goto fail;
+    }
+
+    hr = fn_828FF198(self, outShader, outConst);
+    if (hr < 0) {
+        switch (hr) {
+        case (int)0x88760b69U:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b59, "too many microcode instructions");
+            break;
+        case (int)0x88760b68U:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b5b,
+                        "empty shader program. No microcode instructions generated.");
+            break;
+        case (int)0x88760b6aU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b5a,
+                        "microcode assembler does not support this shader language target");
+            break;
+        case (int)0x88760b6bU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b58, "shader optimizer internal error.");
+            break;
+        case (int)0x88760b6cU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b5c,
+                        "microcode assembler required too many levels of "
+                        "texture indirection to assemble this shader.");
+            break;
+        case (int)0x88760b6dU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b5d, "Alpha GPU shader requires too many registers.");
+            break;
+        case (int)0x88760b6eU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b5e, "Alpha GPU shader requires too many constants.");
+            break;
+        case (int)0x88760b6fU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b5f,
+                        "Alpha GPU shader requires too many RS instructions.");
+            break;
+        case (int)0x88760b70U:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b60,
+                        "Alpha GPU shader requires too many Texture instructions.");
+            break;
+        case (int)0x88760b71U:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b61,
+                        "Alpha GPU shader requires too many ALU instructions.");
+            break;
+        case (int)0x88760b72U:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b62,
+                        "Alpha GPU shader requires too many CF instructions.");
+            break;
+        case (int)0x88760b73U:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b63,
+                        "Alpha GPU shader requires too many total instructions.");
+            break;
+        case (int)0x88760b75U:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b64,
+                        "a boolean constant was defined out of the range b0..b127.");
+            break;
+        case (int)0x88760b76U:
+        case (int)0x88760b79U:
+        case (int)0x88760b7cU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b65,
+                        "an integer constant was defined out of the range i0..i15.");
+            break;
+        case (int)0x88760b77U:
+        case (int)0x88760b7dU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b66,
+                        "a floating-point constant was defined out of the range c0..c255.");
+            break;
+        case (int)0x88760b78U:
+        case (int)0x88760b7bU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b64,
+                        "a boolean constant was defined out of the range b0..b15.");
+            break;
+        case (int)0x88760b7aU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b66,
+                        "a floating-point constant was defined out of the range c0..c31.");
+            break;
+        case (int)0x88760b7eU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b67, "a boolean constant was defined more than once.");
+            break;
+        case (int)0x88760b7fU:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b68, "an integer constant was defined more than once.");
+            break;
+        case (int)0x88760b80U:
+            fn_828FA8D8(self->errLog, &self->tok, 0x1b69,
+                        "a floating-point constant was defined more than once.");
+            break;
+        default:
+            fn_828FA8D8(self->errLog, &self->tok, hr, "Internal error while assembling microcode");
+            break;
+        }
+        goto fail;
+    }
+    hr = 0;
+    goto cleanup;
+
+fail:
+    self->hasError = 1;
+cleanup:
+    if (self->com != 0) {
+        self->com->vtable->Release(self->com);
+        self->com = 0;
+    }
+    fn_828F8E78(self->preproc);
+    return hr;
+}

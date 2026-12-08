@@ -108989,8 +108989,8 @@
           "/O1"
         ]
       },
-      "auto_match/func_82705BD8.c": {
-        "status": "NonMatching",
+      "auto_match/func_82705BD8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -171536,9 +171536,13 @@
         ]
       },
       "auto_match/func_82901578.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
+        ],
+        "vc_include": true,
+        "ltcg_units": [
+          "auto_match/func_828FA8D8.c"
         ]
       },
       "auto_match/func_82901DD0.c": {
@@ -204472,9 +204476,10 @@
         ]
       },
       "auto_match/func_82B5E170.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O1",
+          "/Oi"
         ]
       },
       "auto_match/func_82B5EA40.c": {
@@ -221868,10 +221873,13 @@
         }
       },
       "auto_match/func_82C46C48.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "pool_aliases": {
+          "__real@0000000000000000": "lbl_82005710"
+        }
       },
       "auto_match/func_82C47498.c": {
         "status": "NonMatching",
@@ -222713,13 +222721,13 @@
         ]
       },
       "auto_match/func_82C66628.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
       "auto_match/func_82C66FC0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -223643,7 +223651,7 @@
         ]
       },
       "auto_match/func_82C948D8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -249797,8 +249805,8 @@
           "/O2"
         ]
       },
-      "auto_match/func_82DA9B48.c": {
-        "status": "NonMatching",
+      "auto_match/func_82DA9B48.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
