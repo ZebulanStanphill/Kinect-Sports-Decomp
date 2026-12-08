@@ -1,85 +1,88 @@
-extern unsigned int *auStack_88;
-extern int fn_824DCB30();
-extern int fn_829CFE50();
-extern unsigned int lbl_82015BE0;
-extern unsigned int lbl_8202236C;
-extern float lbl_82028880;
-extern unsigned int lbl_82167C70;
-extern unsigned int lbl_82186E6C;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_90;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
+extern void fn_824DCB30();
+extern long fn_829CFE50();
 
-unsigned __int64
-fn_82F5D668(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,int *param_4,int *param_5,
-             unsigned int *param_6)
+/* WARNING: Inlined function: __savegprlr_24 */
+
+undefined8
+fn_82F5D668(undefined8 param_1,undefined8 param_2,void *param_3,int *param_4,int *param_5,
+           uint *param_6)
 
 {
-  float fVar1;
+  int *piVar1;
   int *piVar2;
   int *piVar3;
-  int *piVar4;
-  unsigned int uStack_90;
-  unsigned int uStack_8c;
-  unsigned short auStack_88;
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
-  struct { unsigned int first; unsigned int second; } stack_pair_78;
-
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
-  unsigned int uStack_64;
+  undefined1 in_stack_ffffff28 [16];
+  int iStack_90;
+  int iStack_8c;
+  ushort auStack_88 [4];
+  int iStack_80;
+  int iStack_7c;
+  undefined4 uStack_78;
+  undefined4 uStack_74;
+  undefined4 uStack_70;
+  undefined4 uStack_6c;
+  undefined4 uStack_68;
+  undefined4 uStack_64;
   
-  uStack_80 = lbl_8202236C;
-  uStack_7c = lbl_82167C70;
-  stack_pair_78.first = lbl_821AAD20;
-  stack_pair_78.second = 0;
-  uStack_70 = lbl_82167C70;
-  uStack_6c = lbl_82186E6C;
-  uStack_68 = lbl_821AAD20;
+  iStack_80 = 0x3da3d70a;
+  iStack_7c = -0x425c28f6;
+  uStack_78 = 0;
+  uStack_74 = 0;
+  uStack_70 = 0xbda3d70a;
+  uStack_6c = 0x3dcccccd;
+  uStack_68 = 0;
   uStack_64 = 0;
-  fn_824DCB30(&uStack_90,&uStack_8c,&auStack_88);
-  fn_824DCB30(&uStack_80,&uStack_7c,&stack_pair_78.first);
-  piVar3 = param_4 + 1;
-  fn_829CFE50(2,param_3,uStack_90,uStack_8c,auStack_88,param_4,piVar3);
-  piVar4 = param_4 + 3;
-  piVar2 = param_4 + 2;
-  fn_829CFE50(2,param_3,uStack_80,uStack_7c,(((unsigned __int64)(stack_pair_78.first) >> 0) & 0xFFFF),piVar2,piVar4);
-  fVar1 = lbl_82015BE0;
-  if ((*param_4 < param_4[2]) && (*piVar3 < *piVar4)) {
-    *param_5 = (int)((float)(__int64)(param_4[2] - *param_4) * lbl_82028880);
-    param_5[1] = (int)((float)(__int64)(*piVar4 - *piVar3) * fVar1);
+  fn_824DCB30(in_stack_ffffff28,&iStack_90,&iStack_8c,auStack_88);
+  fn_824DCB30(in_stack_ffffff28,&iStack_80,&iStack_7c,&uStack_78);
+  piVar2 = param_4 + 1;
+  fn_829CFE50(2,param_3,iStack_90,iStack_8c,auStack_88[0],param_4,piVar2);
+  piVar3 = param_4 + 3;
+  piVar1 = param_4 + 2;
+  fn_829CFE50(2,param_3,iStack_80,iStack_7c,(*((unsigned short *)(&(uStack_78)) + 0)),piVar1,piVar3);
+  if ((*param_4 < param_4[2]) && (*piVar2 < *piVar3)) {
+    *param_5 = (int)((float)(longlong)(param_4[2] - *param_4) * 0.375);
+    param_5[1] = (int)((float)(longlong)(*piVar3 - *piVar2) * 0.33333334);
     if (*param_4 < 0) {
       *param_6 = *param_6 | 0x80;
       *param_4 = 0;
     }
-    if (*piVar3 < 0) {
-      *piVar3 = 0;
+    if (*piVar2 < 0) {
+      *piVar2 = 0;
     }
-    if (0x280 < *piVar2) {
+    if (0x280 < *piVar1) {
       *param_6 = *param_6 | 0x100;
-      *piVar2 = 0x280;
+      *piVar1 = 0x280;
     }
-    if (0x1df < *piVar4) {
-      *piVar4 = 0x1e0;
+    if (0x1df < *piVar3) {
+      *piVar3 = 0x1e0;
     }
-    if (*piVar4 < param_5[1] << 1) {
+    if (*piVar3 < param_5[1] << 1) {
       *param_6 = *param_6 | 0x200;
     }
-    if ((*param_5 <= *piVar2 - *param_4) && (param_5[1] <= *piVar4 - *piVar3)) {
+    if ((*param_5 <= *piVar1 - *param_4) && (param_5[1] <= *piVar3 - *piVar2)) {
       return 0;
     }
   }
   return 0xffffffff80004005;
 }
-

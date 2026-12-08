@@ -1,74 +1,63 @@
-typedef unsigned char bool;
-#define false 0
-typedef struct { unsigned __int64 lo, hi; } V16;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_825BBEF0();
-extern V16 vectorSubtractFloatingPoint();
 
-
-bool fn_825BBDF8(int param_1,float *param_2,int param_3)
-
+__vector4 fn_825BBDF8(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-  unsigned __int64 uVar1;
-  float fVar2;
-  unsigned int uVar3;
-  float *pfVar4;
-  int in_r0;
-  int iVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  double dVar11;
-  double extraout_f1;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs45 [16];
-  float fVar12;
-  float fVar13;
-  float afStack_20 [1];
-  
-  if (param_3 != 0) {
-    uVar3 = in_r0 + (int)param_2 & 0xfffffff0;
-    fVar12 = *(float *)(uVar3 + 4);
-    fVar13 = *(float *)(uVar3 + 8);
-    fVar2 = *(float *)(param_1 + 0x4c);
-    vectorSubtractFloatingPoint(in_vs32,in_vs45);
-    fVar12 = fVar12 * fVar12 + 0.0 + fVar13 * fVar13;
-    pfVar4 = (float *)((int)afStack_20 + in_r0 & 0xfffffff0);
-    *pfVar4 = fVar12;
-    pfVar4[1] = fVar12;
-    pfVar4[2] = fVar12;
-    pfVar4[3] = fVar12;
-    if (fVar2 * fVar2 < afStack_20[0]) {
-      return false;
-    }
-  }
-  uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0x30);
-  uVar10 = (unsigned __int64)*(unsigned int *)(param_1 + 0x34);
-  uVar6 = 0;
-  uVar9 = 0;
-  dVar11 = (double)(*(float *)(param_1 + 0x4c) - (*param_2 - *(float *)(param_1 + 0x20)));
-  uVar8 = uVar7;
-  if (uVar7 < uVar10) {
-    do {
-      uVar1 = uVar6 & 0xffffffff;
-      uVar6 = uVar7;
-      if (uVar1 != 0) {
-        param_1 = fn_825BBEF0(dVar11);
-        uVar6 = uVar7;
-        dVar11 = extraout_f1;
-        if (param_1 != 0) {
-          uVar9 = uVar9 + 1;
-        }
-      }
-      uVar7 = uVar6 + 0x14;
-    } while ((uVar7 & 0xffffffff) < (uVar10 & 0xffffffff));
-    if (((uVar6 & 0xffffffff) != 0) &&
-       (iVar5 = fn_825BBEF0(dVar11,param_1,uVar6,uVar8), iVar5 != 0)) {
-      uVar9 = uVar9 + 1;
-    }
-  }
-  return uVar9 != ((__int64)((int)uVar9 >> 1) + (unsigned __int64)((int)uVar9 < 0 && (uVar9 & 1) != 0) &
-                  0x7fffffff) << 1;
-}
+    __declspec(align(16)) unsigned char stack_buf[368];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    double f0 = 0.0, f1 = 0.0, f13 = 0.0;
+    __vector4 v0, v1, v13;
 
+    r9 = r4;
+    if (((r5) == (0))) goto L_825BBE48;
+    r11 = 32;
+    v0 = *(const __vector4 *)(r4);
+    f0 = (double)(*(const float *)(((char *)(r3) + (76))));
+    r10 = ((unsigned int)stack) + (80);
+    f0 = (double)(float)(f0 * f0);
+    v13 = *(const __vector4 *)(((const char *)(r3) + (32)));
+    v0 = __vsubfp(v0, v13);
+    v0 = __vmsum3fp(v0, v0);
+    *(__vector4 *)(r10) = v0;
+    f13 = (double)(*(const float *)((stack + (80))));
+    if (((f13) <= (f0))) goto L_825BBE48;
+    r3 = 0;
+    goto L_825BBEDC;
+L_825BBE48:
+    f13 = (double)(*(const float *)(((char *)(r3) + (32))));
+    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (48))));
+    f0 = (double)(*(const float *)((r9)));
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (52))));
+    f0 = (double)(float)(f0 - f13);
+    f13 = (double)(*(const float *)(((char *)(r3) + (76))));
+    r4 = 0;
+    r8 = 0;
+    r7 = r5;
+    f1 = (double)(float)(f13 - f0);
+    if (((r5) >= (r10))) goto L_825BBEC4;
+L_825BBE78:
+    if (((r4) == (0))) goto L_825BBE94;
+    v1 = *(const __vector4 *)(r9);
+    r3 = (unsigned int)fn_825BBEF0(r3, r4, r5);
+    if (((r3) == (0))) goto L_825BBE94;
+    r8 = r8 + (1);
+L_825BBE94:
+    r4 = r5;
+    r5 = r5 + (20);
+    if (((r5) < (r10))) goto L_825BBE78;
+    if (((r4) == (0))) goto L_825BBEC4;
+    r5 = r7;
+    v1 = *(const __vector4 *)(r9);
+    r3 = (unsigned int)fn_825BBEF0(r3, r4, r5);
+    if (((r3) == (0))) goto L_825BBEC4;
+    r8 = r8 + (1);
+L_825BBEC4:
+    r11 = (unsigned int)((int)r8 >> 1);
+    r11 = (r11 << 1);
+    r11 = r8 - r11;
+    r10 = r11 + (-1);
+L_825BBEDC:
+    return v1;
+}

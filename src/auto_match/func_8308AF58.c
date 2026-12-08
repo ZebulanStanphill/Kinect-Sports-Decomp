@@ -1,36 +1,82 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern V16 vectorSubtractFloatingPoint();
+#include "xdk/vectorintrinsics.h"
 
-
-void fn_8308AF58(unsigned __int64 param_1,unsigned __int64 param_2,int param_3)
-
+void fn_8308AF58(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
 {
-  unsigned int *puVar1;
-  int in_r0;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs43 [16];
-  unsigned char in_vs45 [16];
-  unsigned int in_register_000100a0;
-  unsigned int in_register_000100a4;
-  unsigned int in_register_000100a8;
-  unsigned int in_vr10;
-  unsigned int in_register_000100c0;
-  unsigned int in_register_000100c4;
-  unsigned int in_register_000100c8;
-  unsigned int in_vr12;
-  
-  vectorSubtractFloatingPoint(in_vs45,in_vs32);
-  puVar1 = (unsigned int *)(param_3 + 0x10U & 0xfffffff0);
-  *puVar1 = in_register_000100c0;
-  puVar1[1] = in_register_000100c4;
-  puVar1[2] = in_register_000100c8;
-  puVar1[3] = in_vr12;
-  vectorSubtractFloatingPoint(in_vs43,in_vs32);
-  puVar1 = (unsigned int *)(in_r0 + param_3 & 0xfffffff0);
-  *puVar1 = in_register_000100a0;
-  puVar1[1] = in_register_000100a4;
-  puVar1[2] = in_register_000100a8;
-  puVar1[3] = in_vr10;
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[256];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0;
+    __vector4 v0, v10, v11, v12, v13;
 
+    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (10))));
+    r9 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (4))));
+    r11 = (unsigned int)(*(const unsigned short *)((r4)));
+    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (172))));
+    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (8))));
+    r31 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (2))));
+    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (184))));
+    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (6))));
+    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (196))));
+    r6 = (unsigned int)(*(const unsigned short *)(((const char *)(r6) + (int)(r30))));
+    f12 = (double)(*(const float *)(((char *)(r3) + (96))));
+    r8 = 64;
+    r10 = (unsigned int)(*(const unsigned short *)(((const char *)(r9) + (int)(r29))));
+    r6 = r6;
+    r9 = (unsigned int)(*(const unsigned short *)(((const char *)(r11) + (int)(r29))));
+    f6 = (double)(float)(f0 / f12);
+    r11 = (unsigned int)(*(const unsigned short *)(((const char *)(r7) + (int)(r30))));
+    r10 = r10;
+    r7 = (unsigned int)(*(const unsigned short *)(((const char *)(r31) + (int)(r28))));
+    r9 = r9;
+    *(unsigned __int64 *)((stack + (-96))) = (unsigned __int64)(r6);
+    f11 = (double)(*(const double *)((stack + (-96))));
+    r6 = (unsigned int)(*(const unsigned short *)(((const char *)(r4) + (int)(r28))));
+    r7 = r7;
+    r11 = r11;
+    *(unsigned __int64 *)((stack + (-88))) = (unsigned __int64)(r10);
+    r4 = r6;
+    *(unsigned __int64 *)((stack + (-80))) = (unsigned __int64)(r7);
+    f7 = (double)(*(const double *)((stack + (-80))));
+    *(unsigned __int64 *)((stack + (-96))) = (unsigned __int64)(r9);
+    *(unsigned __int64 *)((stack + (-80))) = (unsigned __int64)(r4);
+    f2 = (double)(*(const double *)((stack + (-80))));
+    f10 = (double)(*(const double *)((stack + (-88))));
+    *(unsigned __int64 *)((stack + (-88))) = (unsigned __int64)(r11);
+    f9 = (double)(*(const double *)((stack + (-88))));
+    f8 = (double)(*(const double *)((stack + (-96))));
+    *(float *)((stack + (-52))) = (float)(f13);
+    f5 = (double)(*(const float *)(((char *)(r3) + (100))));
+    f4 = (double)(*(const float *)(((char *)(r3) + (104))));
+    *(float *)((stack + (-68))) = (float)(f13);
+    f3 = (double)(float)(f0 / f5);
+    r11 = ((unsigned int)stack) + (-64);
+    f7 = (double)(float)(f0 / f4);
+    v0 = *(const __vector4 *)(((const char *)(r3) + (64)));
+    f5 = ((double)(float)(f1));
+    r10 = 16;
+    f4 = ((double)(float)(f12));
+    f2 = ((double)(float)(f11));
+    f1 = ((double)(float)(f10));
+    f0 = ((double)(float)(f9));
+    f13 = ((double)(float)(f8));
+    f12 = (double)(float)(f5 * f7);
+    *(float *)((stack + (-56))) = (float)(f12);
+    f11 = (double)(float)(f4 * f3);
+    *(float *)((stack + (-60))) = (float)(f11);
+    f10 = (double)(float)(f2 * f6);
+    *(float *)((stack + (-64))) = (float)(f10);
+    v13 = *(const __vector4 *)(r11);
+    f9 = (double)(float)(f1 * f6);
+    f8 = (double)(float)(f0 * f3);
+    *(float *)((stack + (-80))) = (float)(f9);
+    *(float *)((stack + (-76))) = (float)(f8);
+    v12 = __vsubfp(v13, v0);
+    f7 = (double)(float)(f13 * f7);
+    *(float *)((stack + (-72))) = (float)(f7);
+    r9 = ((unsigned int)stack) + (-80);
+    *(__vector4 *)(((const char *)(r5) + (16))) = v12;
+    v11 = *(const __vector4 *)(r9);
+    v10 = __vsubfp(v11, v0);
+    *(__vector4 *)(r5) = v10;
+    return;
+}

@@ -1,71 +1,100 @@
-extern int fn_82F68CC0();
-extern int fn_82FA5060();
+#include "xdk/vectorintrinsics.h"
+
+extern unsigned int fn_82FA5060();
 extern int fn_82FB95B0();
 extern int fn_8300D168();
-extern unsigned int lbl_8217C330;
-extern unsigned int lbl_831BC768;
+extern int memcpy();
+extern unsigned int lbl_8217C330[];
+extern unsigned int lbl_831BC768[];
 
-
-int * fn_8300CFF8(int param_1,unsigned short param_2)
-
+void fn_8300CFF8(unsigned int r3, unsigned int r4)
 {
-  unsigned short uVar1;
-  int iVar2;
-  int *piVar4;
-  unsigned __int64 uVar3;
-  unsigned short *puVar5;
-  int iVar6;
-  unsigned short *puVar7;
-  
-  if (param_2 == 0) {
-LAB_8300d0d8:
-    piVar4 = (int *)0x0;
-  }
-  else {
-    piVar4 = (int *)fn_82FA5060(lbl_831BC768,0x2c);
-    if (piVar4 == (int *)0x0) {
-      return (int *)0x0;
-    }
-    *(unsigned short *)(piVar4 + 5) = param_2;
-    iVar6 = (unsigned int)param_2 * 0x32;
-    *(unsigned short *)((int)piVar4 + 0x16) = param_2;
-    piVar4[3] = iVar6;
-    piVar4[4] = iVar6;
-    *piVar4 = (int)&lbl_8217C330;
-    piVar4[6] = 0;
-    piVar4[7] = 0;
-    piVar4[8] = 0;
-    piVar4[9] = 0;
-    piVar4[10] = 0;
-    piVar4[3] = *(int *)(param_1 + 0xc);
-    piVar4[4] = *(int *)(param_1 + 0x10);
-    *(unsigned short *)(piVar4 + 5) = *(unsigned short *)(param_1 + 0x14);
-    *(unsigned short *)((int)piVar4 + 0x16) = *(unsigned short *)(param_1 + 0x16);
-    if (*(int *)(param_1 + 0x24) != 0) {
-      iVar6 = (int)(param_2 + 7) >> 3;
-      iVar2 = iVar6 << 1;
-      uVar3 = fn_82FA5060(lbl_831BC768,iVar2);
-      piVar4[9] = (int)uVar3;
-      if ((uVar3 & 0xffffffff) == 0) {
-LAB_8300d0c4:
-        (**(int (***)())(*piVar4 + 4))(piVar4);
-        goto LAB_8300d0d8;
-      }
-      piVar4[10] = (int)uVar3 + iVar6;
-      fn_82F68CC0(uVar3,*(unsigned int *)(param_1 + 0x24),iVar2);
-    }
-    fn_8300D168(piVar4 + 6,*(int *)(param_1 + 0x1c) - *(int *)(param_1 + 0x18) >> 1);
-    puVar7 = *(unsigned short **)(param_1 + 0x18);
-    if (puVar7 != *(unsigned short **)(param_1 + 0x1c)) {
-      do {
-        uVar1 = *puVar7;
-        puVar5 = (unsigned short *)fn_82FB95B0(piVar4 + 6);
-        if (puVar5 == (unsigned short *)0x0) goto LAB_8300d0c4;
-        puVar7 = puVar7 + 1;
-        *puVar5 = uVar1;
-      } while (puVar7 != *(unsigned short **)(param_1 + 0x1c));
-    }
-  }
-  return piVar4;
-}
+    __declspec(align(16)) unsigned char stack_buf[400];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int ctr = 0;
 
+    r29 = (r4 & 0xFFFFu);
+    r28 = r3;
+    r30 = r4;
+    if (((r29) == (0))) goto L_8300D0D8;
+    r26 = (unsigned int)&lbl_831BC768;
+    r4 = 44;
+    r3 = (unsigned int)(*(const unsigned int *)((&lbl_831BC768)));
+    r3 = (unsigned int)fn_82FA5060(r3, r4);
+    r31 = r3;
+    if (((r3) == (0))) goto L_8300D0E4;
+    r11 = (unsigned int)&lbl_8217C330;
+    *(unsigned short *)(((char *)(r3) + (20))) = (unsigned short)(r30);
+    r10 = (unsigned int)((int)r29 * (50));
+    *(unsigned short *)(((char *)(r3) + (22))) = (unsigned short)(r30);
+    *(unsigned int *)(((char *)(r3) + (12))) = (unsigned int)(r10);
+    *(unsigned int *)(((char *)(r3) + (16))) = (unsigned int)(r10);
+    r9 = (unsigned int)&lbl_8217C330;
+    r11 = 0;
+    *(unsigned int *)((r3)) = (unsigned int)(r9);
+    r27 = r3 + (24);
+    *(unsigned int *)(((char *)(r3) + (24))) = (unsigned int)(r11);
+    *(unsigned int *)(((char *)(r3) + (28))) = (unsigned int)(r11);
+    *(unsigned int *)(((char *)(r3) + (32))) = (unsigned int)(r11);
+    *(unsigned int *)(((char *)(r3) + (36))) = (unsigned int)(r11);
+    *(unsigned int *)(((char *)(r3) + (40))) = (unsigned int)(r11);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (12))));
+    *(unsigned int *)(((char *)(r3) + (12))) = (unsigned int)(r11);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
+    *(unsigned int *)(((char *)(r3) + (16))) = (unsigned int)(r10);
+    r9 = (unsigned int)(*(const unsigned short *)(((char *)(r28) + (20))));
+    *(unsigned short *)(((char *)(r3) + (20))) = (unsigned short)(r9);
+    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r28) + (22))));
+    *(unsigned short *)(((char *)(r3) + (22))) = (unsigned short)(r8);
+    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (36))));
+    if (((r7) == (0))) goto L_8300D108;
+    r11 = r29 + (7);
+    r10 = (unsigned int)((int)r11 >> 3);
+    r29 = (r30 << 1);
+    r4 = r29;
+    r3 = (unsigned int)fn_82FA5060(r3, r4);
+    *(unsigned int *)(((char *)(r31) + (36))) = (unsigned int)(r3);
+    if (((r3) != (0))) goto L_8300D0F4;
+L_8300D0C4:
+    r11 = (unsigned int)(*(const unsigned int *)((r31)));
+    r3 = r31;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
+    ctr = r10;
+    r3 = ((unsigned int (*)())ctr)();
+L_8300D0D8:
+    r3 = 0;
+    return;
+L_8300D0E4:
+    r31 = 0;
+    r3 = r31;
+    return;
+L_8300D0F4:
+    r11 = r3 + r30;
+    r5 = r29;
+    *(unsigned int *)(((char *)(r31) + (40))) = (unsigned int)(r11);
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (36))));
+    r3 = (unsigned int)memcpy(r3, r4, r5);
+L_8300D108:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (28))));
+    r3 = r27;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (24))));
+    r9 = r11 - r10;
+    r4 = (unsigned int)((int)r9 >> 1);
+    r3 = (unsigned int)fn_8300D168(r3, r4);
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (28))));
+    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (24))));
+    if (((r30) == (r8))) goto L_8300D158;
+L_8300D130:
+    r3 = r27;
+    r29 = (unsigned int)(*(const unsigned short *)((r30)));
+    r3 = (unsigned int)fn_82FB95B0(r3);
+    if (((r3) == (0))) goto L_8300D0C4;
+    r30 = r30 + (2);
+    *(unsigned short *)((r3)) = (unsigned short)(r29);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (28))));
+    if (((r30) != (r11))) goto L_8300D130;
+L_8300D158:
+    r3 = r31;
+    return;
+}

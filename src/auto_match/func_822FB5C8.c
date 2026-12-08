@@ -1,41 +1,37 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern int fn_822C6938();
-extern int fn_825613E0();
-extern V16 loadVectorLeftIndexed128();
+#include "xdk/vectorintrinsics.h"
 
+extern void fn_822C6938(unsigned int, __vector4);
+extern __vector4 fn_825613E0(__vector4, double, double);
 
-void fn_822FB5C8(int param_1,int param_2)
-
+__vector4 fn_822FB5C8(unsigned int r3, unsigned int r4)
 {
-  unsigned int uVar1;
-  float *pfVar2;
-  unsigned __int64 in_r0;
-  unsigned __int64 uVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float in_register_000100d0;
-  float in_register_000100d4;
-  float in_register_000100d8;
-  float in_vr13;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x24);
-  uVar3 = (unsigned __int64)uVar1;
-  pfVar2 = (float *)((int)in_r0 + param_2 & 0xfffffff0);
-  loadVectorLeftIndexed128(in_r0,uVar3 + 0x40);
-  fVar4 = *pfVar2 * in_register_000100d0;
-  fVar5 = pfVar2[1] * in_register_000100d4;
-  fVar6 = pfVar2[2] * in_register_000100d8;
-  fVar7 = pfVar2[3] * in_vr13;
-  fn_825613E0(-(double)*(float *)(uVar1 + 0x40),(double)*(float *)(uVar1 + 0x40));
-  pfVar2 = (float *)(uVar1 + 0x10 & 0xfffffff0);
-  *pfVar2 = fVar4;
-  pfVar2[1] = fVar5;
-  pfVar2[2] = fVar6;
-  pfVar2[3] = fVar7;
-  loadVectorLeftIndexed128(uVar3,0x48);
-  fn_822C6938(uVar3);
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[368];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r10 = 0, r11 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0, f1 = 0.0, f2 = 0.0;
+    __vector4 v0, v1, v13;
 
+    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
+    v0 = *(const __vector4 *)(r4);
+    r30 = r4;
+    r11 = r31 + (64);
+    f0 = (double)(*(const float *)(((char *)(r31) + (64))));
+    f2 = f0;
+    v13 = __lvlx((const void *)(r11), (int)(0));
+    f1 = (-f0);
+    v13 = __vspltw(v13, 0x0);
+    v1 = __vmulfp(v0, v13);
+    v1 = fn_825613E0(v1, f1, f2);
+    r11 = 16;
+    r10 = 72;
+    r3 = r31;
+    *(__vector4 *)(((const char *)(r31) + (16))) = v1;
+    v0 = __lvlx((const void *)(r31), (int)(72));
+    v13 = *(const __vector4 *)(((const char *)(r30) + (16)));
+    v0 = __vspltw(v0, 0x0);
+    v1 = __vmulfp(v13, v0);
+    fn_822C6938(r3, v1);
+    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
+    return v1;
+}

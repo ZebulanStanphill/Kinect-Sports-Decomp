@@ -1,29 +1,44 @@
-extern unsigned int lbl_8215F708;
-
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
 void fn_82E93220(int param_1,int param_2,int param_3)
 
 {
-  unsigned __int64 uVar1;
-  int iVar2;
+  int iVar1;
   
   *(int *)(param_1 + 0x77b8) = param_2;
   *(int *)(param_1 + 0x77bc) = param_3;
-  iVar2 = param_2 * param_3;
+  iVar1 = param_2 * param_3;
   *(int *)(param_1 + 0x77c4) = param_2;
   *(int *)(param_1 + 0x77c8) = param_3;
-  *(int *)(param_1 + 0x77c0) = iVar2;
-  uVar1 = lbl_8215F708;
-  *(int *)(param_1 + 0x77cc) = iVar2;
-  *(unsigned __int64 *)(param_1 + 0x77e0) = uVar1;
+  *(int *)(param_1 + 0x77c0) = iVar1;
+  *(int *)(param_1 + 0x77cc) = iVar1;
+  *(double *)(param_1 + 0x77e0) = 0.6;
   *(int *)(param_1 + 0x77d0) = param_2;
   *(int *)(param_1 + 0x77d4) = param_3;
-  *(int *)(param_1 + 0x77d8) = iVar2;
-  *(unsigned int *)(param_1 + 0x77e8) = 0;
-  *(unsigned int *)(param_1 + 0x77ec) = 0;
-  *(unsigned int *)(param_1 + 0x77f0) = 0;
-  *(unsigned int *)(param_1 + 0x77f4) = 0;
-  *(unsigned int *)(param_1 + 0x77f8) = 0;
+  *(int *)(param_1 + 0x77d8) = iVar1;
+  *(undefined4 *)(param_1 + 0x77e8) = 0;
+  *(undefined4 *)(param_1 + 0x77ec) = 0;
+  *(undefined4 *)(param_1 + 0x77f0) = 0;
+  *(undefined4 *)(param_1 + 0x77f4) = 0;
+  *(undefined4 *)(param_1 + 0x77f8) = 0;
   return;
 }
-

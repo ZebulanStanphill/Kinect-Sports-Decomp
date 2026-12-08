@@ -1,33 +1,53 @@
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_82587C30();
-extern unsigned int lbl_821954B0;
-extern unsigned int lbl_82195590;
-extern unsigned int lbl_821955AC;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+extern double lbl_821954B0;
+extern unsigned int lbl_821CA45C[];
+extern float ltcg_pool_0_0f;
 
-
-double fn_82621870(double param_1,double param_2,double param_3,double param_4)
-
+unsigned int fn_82621870(double f1, double f2, double f3, double f4)
 {
-  unsigned __int64 *puVar1;
-  double dVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  
-  if (param_3 != (double)ltcg_pool_0_0f) {
-    puVar1 = &lbl_821954B0;
-    dVar5 = (double)lbl_821CA460;
-    dVar4 = (double)lbl_82195590;
-    dVar3 = (double)(float)((double)(float)(param_2 - param_1) * dVar4);
-    dVar2 = (double)fn_82587C30((double)(float)(dVar5 - param_3),
-                                 (double)(float)(param_4 * (double)lbl_821955AC),dVar3);
-    dVar4 = (double)(float)((double)(float)(dVar5 - dVar2) *
-                            (double)(float)((dVar3 - (double)(__int64)dVar3) * (double)puVar1[0x1e]
-                                           ) + param_1) * dVar4;
-    param_1 = (double)(float)(((double)(float)dVar4 - (double)(__int64)dVar4) *
-                             (double)puVar1[0x1e]);
-  }
-  return param_1;
-}
+    __declspec(align(16)) unsigned char stack_buf[368];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r3 = 0, r6 = 0, r10 = 0, r11 = 0;
+    double f0 = 0.0, f12 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
 
+    *(double *)((stack + (-32))) = (double)(f29);
+    *(double *)((stack + (-24))) = (double)(f30);
+    *(double *)((stack + (-16))) = (double)(f31);
+    r11 = (unsigned int)&ltcg_pool_0_0f;
+    f29 = f1;
+    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    if (((f3) != (f0))) goto L_826218A0;
+    goto L_82621910;
+L_826218A0:
+    r11 = (unsigned int)&lbl_821954B0;
+    f13 = (double)(float)(f2 - f29);
+    r10 = (unsigned int)&lbl_821CA45C;
+    r6 = (unsigned int)&lbl_821954B0;
+    r11 = (unsigned int)&lbl_821CA45C;
+    f0 = (double)(*(const float *)(((char *)(r6) + (252))));
+    f31 = (double)(*(const float *)(((char *)(r11) + (4))));
+    f2 = (double)(float)(f4 * f0);
+    f30 = (double)(*(const float *)(((char *)(r6) + (224))));
+    f1 = (double)(float)(f31 - f3);
+    f3 = (double)(float)(f13 * f30);
+    r3 = (unsigned int)fn_82587C30();
+    f0 = (double)(*(const double *)(((char *)(r6) + (240))));
+    f12 = (double)(float)(f31 - f1);
+    f13 = ((double)(float)(f13));
+    f13 = (f3 - f13);
+    f13 = (f13 * f0);
+    f13 = ((double)(float)(f13));
+    f13 = (double)(float)(f12 * f13 + f29);
+    f13 = (double)(float)(f13 * f30);
+    f12 = ((double)(float)(f12));
+    f13 = (f13 - f12);
+    f0 = (f13 * f0);
+    f1 = ((double)(float)(f0));
+L_82621910:
+    f29 = (double)(*(const double *)((stack + (-32))));
+    f30 = (double)(*(const double *)((stack + (-24))));
+    f31 = (double)(*(const double *)((stack + (-16))));
+    return r3;
+}

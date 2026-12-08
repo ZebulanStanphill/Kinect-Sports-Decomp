@@ -1,69 +1,50 @@
-/* WARNING: Removing unreachable block (ram,0x82e854ec) */
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-void fn_82F0F900(int param_1)
+extern void fn_82E854B8();
+
+void fn_82F0F900(void *param_1)
 
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  int iVar9;
+  int iVar1;
   
-  if (*(int *)(param_1 + 0x7b38) != 0) {
-    iVar7 = (*(int *)(param_1 + 0x568) >> 1) * *(int *)(param_1 + 0x6de4) -
-            *(int *)(param_1 + 0x578);
-    *(int *)(param_1 + 0x4edc) = *(int *)(param_1 + 0x4a98) + iVar7;
-    *(int *)(param_1 + 0x4ed8) =
-         ((*(int *)(param_1 + 0x564) >> 1) * *(int *)(param_1 + 0x6de4) - *(int *)(param_1 + 0x574))
-         + *(int *)(param_1 + 0x4a94);
-    *(int *)(param_1 + 0x4ee0) = *(int *)(param_1 + 0x4a9c) + iVar7;
+  if (*(int *)((int)param_1 + 0x7b38) != 0) {
+    iVar1 = (*(int *)((int)param_1 + 0x568) >> 1) * *(int *)((int)param_1 + 0x6de4) -
+            *(int *)((int)param_1 + 0x578);
+    *(int *)((int)param_1 + 0x4edc) = *(int *)((int)param_1 + 0x4a98) + iVar1;
+    *(int *)((int)param_1 + 0x4ed8) =
+         ((*(int *)((int)param_1 + 0x564) >> 1) * *(int *)((int)param_1 + 0x6de4) -
+         *(int *)((int)param_1 + 0x574)) + *(int *)((int)param_1 + 0x4a94);
+    *(int *)((int)param_1 + 0x4ee0) = *(int *)((int)param_1 + 0x4a9c) + iVar1;
     return;
   }
-  *(int *)(param_1 + 0x4edc) = *(int *)(param_1 + 0x4a98) - *(int *)(param_1 + 0x578);
-  *(int *)(param_1 + 0x4ed8) = *(int *)(param_1 + 0x4a94) - *(int *)(param_1 + 0x574);
-  *(int *)(param_1 + 0x4ee0) = *(int *)(param_1 + 0x4a9c) - *(int *)(param_1 + 0x578);
-  if (*(int *)(param_1 + 0x6d54) == 0) {
+  *(int *)((int)param_1 + 0x4edc) = *(int *)((int)param_1 + 0x4a98) - *(int *)((int)param_1 + 0x578)
+  ;
+  *(int *)((int)param_1 + 0x4ed8) = *(int *)((int)param_1 + 0x4a94) - *(int *)((int)param_1 + 0x574)
+  ;
+  *(int *)((int)param_1 + 0x4ee0) = *(int *)((int)param_1 + 0x4a9c) - *(int *)((int)param_1 + 0x578)
+  ;
+  if (*(int *)((int)param_1 + 0x6d54) == 0) {
     return;
   }
-  uVar1 = *(int *)(param_1 + 0x550) >> 1;
-  *(int *)(param_1 + 0x564) = *(int *)(param_1 + 0x564) << 1;
-  uVar2 = *(int *)(param_1 + 0x55c) >> 1;
-  *(int *)(param_1 + 0x568) = *(int *)(param_1 + 0x568) << 1;
-  uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x658);
-  uVar8 = uVar1 / uVar5;
-  uVar6 = uVar2 / uVar5;
-  trapWord(6,uVar5,0);
-  iVar9 = (int)uVar8;
-  *(int *)(param_1 + 0xbd4) = iVar9;
-  trapWord(6,uVar5,0);
-  iVar7 = (int)uVar6;
-  *(int *)(param_1 + 0xbdc) = iVar7;
-  if (uVar5 < 2) {
-    return;
-  }
-  uVar3 = (unsigned int)(uVar8 << 1);
-  *(int *)(param_1 + 0xf98) = iVar9;
-  uVar4 = (unsigned int)(uVar6 << 1);
-  *(int *)(param_1 + 4000) = iVar7;
-  *(unsigned int *)(param_1 + 0xf9c) = uVar3;
-  *(unsigned int *)(param_1 + 0xfa4) = uVar4;
-  if (uVar5 == 4) {
-    *(unsigned int *)(param_1 + 0x1360) = uVar3;
-    *(unsigned int *)(param_1 + 0x1368) = uVar4;
-    iVar9 = iVar9 + (int)(uVar8 << 1);
-    *(unsigned int *)(param_1 + 0x172c) = uVar1;
-    iVar7 = iVar7 + (int)(uVar6 << 1);
-    *(unsigned int *)(param_1 + 0x1734) = uVar2;
-    *(int *)(param_1 + 0x1364) = iVar9;
-    *(int *)(param_1 + 0x136c) = iVar7;
-    *(int *)(param_1 + 0x1728) = iVar9;
-    *(int *)(param_1 + 0x1730) = iVar7;
-    return;
-  }
+  fn_82E854B8(param_1,1);
   return;
 }
-

@@ -1,43 +1,91 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_82475A58();
 extern int fn_82475C28();
 extern int fn_8249ABC0();
 extern int fn_8249B8C0();
 extern int fn_8249D1C0();
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_831C6678;
-extern unsigned int stack0x00000000;
-extern V16 loadVectorLeftIndexed128();
+extern float lbl_8218E8E8;
+extern unsigned int lbl_831C6664[];
+extern float ltcg_pool_0_0f;
 
-
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
-
-void fn_82474EA8(int param_1)
-
+__vector4 fn_82474EA8(unsigned int r3)
 {
-  float *pfVar1;
-  unsigned __int64 in_r0;
-  int iVar2;
-  unsigned int uVar3;
-  
-  iVar2 = fn_8249ABC0();
-  pfVar1 = *(float **)(iVar2 + 0xec);
-  uVar3 = fn_8249D1C0(pfVar1,CONCAT44(*pfVar1 - lbl_831C6678,pfVar1[1] - lbl_831C6678),
-                            CONCAT44(lbl_831C6678 + pfVar1[2],lbl_831C6678 + pfVar1[3]));
-  *(unsigned int *)(param_1 + 0x9c) = uVar3;
-  if (*(int *)(param_1 + 0x94) == 0) {
-    fn_8249ABC0();
-    loadVectorLeftIndexed128(in_r0,ZEXT48(&stack0x00000000) - 0x40);
-    fn_82475C28(ZEXT48(&stack0x00000000) - 0x30,param_1);
-    fn_82475A58(param_1,param_1 + 0x94,param_1 + 8);
-  }
-  iVar2 = fn_8249ABC0();
-  fn_8249B8C0();
-  uVar3 = ltcg_pool_0_0f;
-  *(unsigned int *)(*(int *)(iVar2 + 0x110) + 0x28) = 1;
-  *(unsigned int *)(param_1 + 0xa8) = uVar3;
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[400];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __vector4 v0, v1, v68;
 
+    r31 = r3;
+    r3 = (unsigned int)fn_8249ABC0();
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (236))));
+    r11 = ((unsigned int)stack) + (96);
+    r10 = (unsigned int)&lbl_831C6664;
+    r10 = (unsigned int)&lbl_831C6664;
+    r9 = (unsigned int)(*(const unsigned int *)((r3)));
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
+    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
+    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
+    f0 = (double)(*(const float *)(((char *)(r10) + (20))));
+    *(unsigned int *)((r11)) = (unsigned int)(r9);
+    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
+    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r7);
+    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r6);
+    f12 = (double)(*(const float *)((stack + (104))));
+    f10 = (double)(*(const float *)((stack + (96))));
+    f11 = (double)(*(const float *)((stack + (108))));
+    f13 = (double)(*(const float *)((stack + (100))));
+    f13 = (double)(float)(f13 - f0);
+    f10 = (double)(float)(f10 - f0);
+    *(float *)((stack + (96))) = (float)(f10);
+    f12 = (double)(float)(f0 + f12);
+    *(float *)((stack + (100))) = (float)(f13);
+    f0 = (double)(float)(f0 + f11);
+    *(float *)((stack + (104))) = (float)(f12);
+    *(float *)((stack + (108))) = (float)(f0);
+    r4 = (unsigned int)(*(const unsigned __int64 *)((stack + (96))));
+    r5 = (unsigned int)(*(const unsigned __int64 *)((stack + (104))));
+    r3 = (unsigned int)fn_8249D1C0(r3, r4);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (148))));
+    r30 = r31 + (148);
+    *(unsigned int *)(((char *)(r31) + (156))) = (unsigned int)(r3);
+    if (((r11) != (0))) goto L_82474FA8;
+    r3 = (unsigned int)fn_8249ABC0(r3, r4, r5);
+    r11 = r3;
+    r10 = (unsigned int)&lbl_8218E8E8;
+    r9 = ((unsigned int)stack) + (80);
+    r4 = r31;
+    r3 = ((unsigned int)stack) + (96);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (236))));
+    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
+    f13 = (double)(*(const float *)(((char *)(r11) + (12))));
+    f12 = (double)(*(const float *)(((char *)(r11) + (4))));
+    f12 = (double)(float)(f12 - f13);
+    f0 = (double)(float)(f12 * f0 + f13);
+    f0 = (f0 < 0.0 ? -f0 : f0);
+    *(float *)((stack + (80))) = (float)(f0);
+    v0 = __lvlx((const void *)(r9), (int)(0));
+    v0 = __vspltw(v0, 0x0);
+    v1 = __vmulfp(v68, v0);
+    r3 = (unsigned int)fn_82475C28(r3, r4, r5);
+    r11 = ((unsigned int)stack) + (96);
+    r5 = r31 + (8);
+    r4 = r30;
+    r3 = r31;
+    v1 = *(const __vector4 *)(r11);
+    r3 = (unsigned int)fn_82475A58(r3, r4, r5);
+L_82474FA8:
+    r3 = (unsigned int)fn_8249ABC0(r3, r4, r5);
+    r30 = r3;
+    r3 = (unsigned int)fn_8249B8C0(r3, r4, r5);
+    r11 = (unsigned int)&ltcg_pool_0_0f;
+    r10 = 1;
+    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (272))));
+    *(unsigned int *)(((char *)(r11) + (40))) = (unsigned int)(r10);
+    *(float *)(((char *)(r31) + (168))) = (float)(f0);
+    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
+    return v1;
+}

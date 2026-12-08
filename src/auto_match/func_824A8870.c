@@ -1,58 +1,75 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int iStack_58;
-extern unsigned int stack0x00000000;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern V16 loadVectorLeftIndexed128();
+#include "xdk/vectorintrinsics.h"
 
+extern unsigned int lbl_821CA45C[];
+extern float ltcg_pool_0_0f;
 
-unsigned __int64 fn_824A8870(unsigned __int64 param_1,int param_2,int *param_3,int param_4)
-
+void fn_824A8870(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-  float *pfVar1;
-  unsigned __int64 in_r0;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  float in_register_00010000;
-  float in_ACC;
-  float in_register_00010008;
-  float in_vr0;
-  float in_register_000104d0;
-  float in_register_000104d4;
-  float in_register_000104d8;
-  float in_vr77;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  int iStack_58;
-  
-  uVar2 = ZEXT48(&stack0x00000000);
-  (**(int (***)())*param_3)(param_3,uVar2 - 0x5c,uVar2 - 0x60);
-  uVar3 = (unsigned __int64)uStack_5c;
-  if ((int)*(unsigned int *)(param_2 + 0x4c) <= (int)(uStack_60 - uStack_5c)) {
-    uVar3 = (unsigned __int64)uStack_60 - (unsigned __int64)*(unsigned int *)(param_2 + 0x4c);
-  }
-  if ((uVar3 & 0xffffffff) < ((unsigned __int64)uStack_60 + 1 & 0xffffffff)) {
-    do {
-      (**(int (***)())(*param_3 + 4))(param_3,uVar3,uVar2 - 0x58);
-      uVar3 = uVar3 + 1;
-      pfVar1 = (float *)(*(int *)(iStack_58 + 0x40) + param_4 * 0x40 + 0x10U & 0xfffffff0);
-      in_register_00010000 = *pfVar1;
-      in_ACC = pfVar1[1];
-      in_register_00010008 = pfVar1[2];
-      in_vr0 = pfVar1[3];
-      in_register_000104d0 = in_register_000104d0 + in_register_00010000;
-      in_register_000104d4 = in_register_000104d4 + in_ACC;
-      in_register_000104d8 = in_register_000104d8 + in_register_00010008;
-      in_vr77 = in_vr77 + in_vr0;
-    } while ((uVar3 & 0xffffffff) < ((unsigned __int64)uStack_60 + 1 & 0xffffffff));
-  }
-  loadVectorLeftIndexed128(in_r0,uVar2 - 0x58);
-  pfVar1 = (float *)((int)in_r0 + (int)param_1 & 0xfffffff0);
-  *pfVar1 = in_register_000104d0 * in_register_00010000;
-  pfVar1[1] = in_register_000104d4 * in_ACC;
-  pfVar1[2] = in_register_000104d8 * in_register_00010008;
-  pfVar1[3] = in_vr77 * in_vr0;
-  return param_1;
-}
+    __declspec(align(16)) unsigned char stack_buf[432];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0, f30 = 0.0, f31 = 0.0;
+    __vector4 v0, v77, v127;
+    unsigned int ctr = 0;
 
+    *(double *)((stack + (-56))) = (double)(f30);
+    *(double *)((stack + (-48))) = (double)(f31);
+    r11 = (unsigned int)(*(const unsigned int *)((r5)));
+    r30 = r5;
+    r28 = r3;
+    r31 = r4;
+    r5 = ((unsigned int)stack) + (80);
+    r4 = ((unsigned int)stack) + (84);
+    r11 = (unsigned int)(*(const unsigned int *)((r11)));
+    r3 = r30;
+    r29 = r6;
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r9 = (unsigned int)&ltcg_pool_0_0f;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (76))));
+    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    v127 = v77;
+    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    r31 = (unsigned int)(*(const unsigned int *)((stack + (84))));
+    r9 = r10 - r31;
+    if (((int)(r9) < (int)(r11))) goto L_824A88E0;
+    r31 = r10 - r11;
+L_824A88E0:
+    r11 = (unsigned int)&lbl_821CA45C;
+    r10 = r10 + (1);
+    r11 = (unsigned int)&lbl_821CA45C;
+    f30 = (double)(*(const float *)(((char *)(r11) + (4))));
+    if (((r31) >= (r10))) goto L_824A8948;
+    r29 = (r29 << 6);
+L_824A88FC:
+    r11 = (unsigned int)(*(const unsigned int *)((r30)));
+    r5 = ((unsigned int)stack) + (88);
+    r4 = r31;
+    r3 = r30;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
+    r10 = 16;
+    r9 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r31 = r31 + (1);
+    f31 = (double)(float)(f31 + f30);
+    r9 = r9 + (1);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
+    r11 = r11 + r29;
+    v0 = *(const __vector4 *)(((const char *)(r11) + (16)));
+    v127 = __vaddfp(v127, v0);
+    if (((r31) < (r9))) goto L_824A88FC;
+L_824A8948:
+    r11 = ((unsigned int)stack) + (88);
+    f0 = (double)(float)(f30 / f31);
+    *(float *)((stack + (88))) = (float)(f0);
+    r3 = r28;
+    v0 = __lvlx((const void *)(r11), (int)(0));
+    v0 = __vspltw(v0, 0x0);
+    v0 = __vmulfp(v127, v0);
+    *(__vector4 *)(r28) = v0;
+    f30 = (double)(*(const double *)((stack + (-56))));
+    f31 = (double)(*(const double *)((stack + (-48))));
+    return;
+}

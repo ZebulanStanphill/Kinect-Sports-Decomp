@@ -1,142 +1,203 @@
-typedef unsigned char bool;
-#define TBLr 0
-extern unsigned int lbl_83215000;
-extern unsigned int lbl_83215058;
-extern unsigned int lbl_83217128;
-extern unsigned int uRam832172d4;
-extern unsigned int uRam832172d8;
-extern unsigned int uRam832172dc;
-extern unsigned int uRam832172e0;
-extern unsigned int uRam832172e4;
+#include "xdk/vectorintrinsics.h"
 
+extern int KeResetEvent();
+extern int KeWaitForSingleObject();
+extern int ObDereferenceObject();
+extern int ObReferenceObjectByHandle();
+extern int RtlEnterCriticalSection();
+extern int RtlLeaveCriticalSection();
+extern int RtlNtStatusToDosError();
+extern unsigned int lbl_8315C408[];
+extern unsigned int lbl_8315C428[];
+extern unsigned int lbl_83215000[];
 
-unsigned __int64 fn_829CFFE0(unsigned __int64 param_1,unsigned int param_2,unsigned int *param_3)
-
+void fn_829CFFE0(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-  bool bVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  int iVar10;
-  __int64 *plVar11;
-  unsigned __int64 uVar12;
-  int *piVar13;
-  int aiStack_40 [2];
-  __int64 alStack_38 [7];
-  
-  if (((param_1 & 0xffffffff) == 0) || (param_3 == (unsigned int *)0x0)) {
-    uVar9 = 0xffffffff80070057;
-  }
-  else {
-    uVar9 = 0;
-    *param_3 = 0;
-    aiStack_40[0] = 0;
-    iVar10 = ObReferenceObjectByHandle(param_1,0xffffffff8315c408,aiStack_40);
-    if (iVar10 < 0) {
-      uVar9 = RtlNtStatusToDosError();
-      if (0 < (int)uVar9) {
-        uVar9 = uVar9 & 0xffff | 0x80070000;
-      }
-    }
-    else if (lbl_83215058 == 0) {
-      uVar9 = 0xffffffff8007048f;
-      ObDereferenceObject(aiStack_40[0]);
-    }
-    else {
-      if (((*(unsigned int *)(aiStack_40[0] + 0x14) & 0x10000) != 0x10000) &&
-         ((param_2 == 0xffffffff || (8000 < param_2)))) {
-        if ((lbl_83215000 & 0x8000000) == 0) {
-          param_2 = 8000;
-        }
-        else {
-          param_2 = 60000;
-        }
-      }
-      plVar11 = (__int64 *)0x0;
-      if (param_2 != 0xffffffff) {
-        plVar11 = alStack_38;
-        alStack_38[0] = (unsigned __int64)param_2 * -10000;
-      }
-      iVar10 = KeWaitForSingleObject(aiStack_40[0],3,0,0,plVar11);
-      if (iVar10 == 0x102) {
-        ObDereferenceObject(aiStack_40[0]);
-        uVar9 = 0xffffffff8000000a;
-      }
-      else {
-        RtlEnterCriticalSection(0xffffffff8315c428);
-        if (*(int *)(aiStack_40[0] + 0x78) == 1) {
-          uVar9 = 0xffffffff8301000b;
-        }
-        else if (*(int *)(aiStack_40[0] + 0x20) == 0) {
-          if (lbl_83215058 == 0) {
-            uVar9 = 0xffffffff8007048f;
-          }
-          else if ((*(unsigned int *)(aiStack_40[0] + 0x14) & 0x10000) == 0) {
-            uVar9 = 0xffffffff83010001;
-          }
-          else {
-            uVar9 = 0xffffffff8007048f;
-          }
-        }
-        else {
-          if (*(int *)(aiStack_40[0] + 0x2c) == *(int *)(aiStack_40[0] + 0x18) + -2) {
-            RtlLeaveCriticalSection(0xffffffff8315c428);
-            ObDereferenceObject(aiStack_40[0]);
-            return 0xffffffff83010004;
-          }
-          piVar2 = *(int **)(aiStack_40[0] + 0x20);
-          *(unsigned int *)(aiStack_40[0] + 0x20) = 0;
-          uVar12 = 0;
-          piVar13 = &lbl_83217128;
-          piVar2[0x1b] = 1;
-          do {
-            if (*piVar13 == aiStack_40[0]) break;
-            piVar13 = piVar13 + 1;
-            uVar12 = uVar12 + 1;
-          } while ((int)piVar13 < -0x7cde8ec0);
-          uVar3 = TBLr;
-          uVar4 = (unsigned int)
-                  ((((uVar3 & 0xffffffff) - (unsigned __int64)(unsigned int)piVar2[0x1c] & 0xffffffff) * 1000000) /
-                  50000000);
-          uVar5 = uRam832172d4;
-          uVar6 = uRam832172dc;
-          uVar7 = uRam832172e0;
-          uVar8 = uRam832172e4;
-          if (((((uVar12 & 0xffffffff) < 5) &&
-               (bVar1 = (int)uVar12 == 0, uVar8 = uVar4, uVar12 != 1 || bVar1)) &&
-              (uVar5 = uVar4, uVar8 = uRam832172e4, uVar12 != 2 || bVar1)) &&
-             ((uVar5 = uRam832172d4, uVar7 = uVar4, uVar12 != 3 || bVar1 &&
-              (uVar6 = uVar4, uVar7 = uRam832172e0, bVar1)))) {
-            uRam832172d8 = uVar4;
-            uVar6 = uRam832172dc;
-          }
-          uRam832172e4 = uVar8;
-          uRam832172e0 = uVar7;
-          uRam832172dc = uVar6;
-          uRam832172d4 = uVar5;
-          piVar2[0xe] = 0;
-          iVar10 = *(int *)(aiStack_40[0] + 0x30);
-          *piVar2 = iVar10;
-          piVar2[1] = aiStack_40[0] + 0x30;
-          *(int **)(iVar10 + 4) = piVar2;
-          *(int **)(aiStack_40[0] + 0x30) = piVar2;
-          *(int *)(aiStack_40[0] + 0x2c) = *(int *)(aiStack_40[0] + 0x2c) + 1;
-          *param_3 = piVar2 + 2;
-        }
-        KeResetEvent(aiStack_40[0]);
-        if (*(int *)(aiStack_40[0] + 0x10) != 0) {
-          KeResetEvent(*(int *)(aiStack_40[0] + 0x10));
-        }
-        RtlLeaveCriticalSection(0xffffffff8315c428);
-        ObDereferenceObject(aiStack_40[0]);
-      }
-    }
-  }
-  return uVar9;
-}
+    __declspec(align(16)) unsigned char stack_buf[400];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int ctr = 0;
 
+    r30 = r4;
+    r28 = r5;
+    if (((r3) != (0))) goto L_829D000C;
+L_829CFFFC:
+    r3 = 0x80070000u;
+    r3 = r3 | 0x57u;
+    return;
+L_829D000C:
+    if (((r28) == (0))) goto L_829CFFFC;
+    r29 = 0;
+    r11 = (unsigned int)&lbl_8315C408;
+    *(unsigned int *)((r28)) = (unsigned int)(r29);
+    r5 = ((unsigned int)stack) + (80);
+    *(unsigned int *)((stack + (80))) = (unsigned int)(r29);
+    r4 = (unsigned int)&lbl_8315C408;
+    r3 = (unsigned int)ObReferenceObjectByHandle(r3, r4, r5);
+    if (((int)(r3) >= (int)(0))) goto L_829D0054;
+    r3 = (unsigned int)RtlNtStatusToDosError(r3, r4, r5);
+    if (((int)(r3) <= (int)(0))) goto L_829D02E8;
+    r11 = (r3 & 0xFFFFu);
+    r3 = r11 | 0x80070000u;
+    return;
+L_829D0054:
+    r11 = (unsigned int)&lbl_83215000;
+    r31 = (unsigned int)&lbl_83215000;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (88))));
+    if (((r11) == (0))) goto L_829D02D4;
+    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r11 = 0x00010000u;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
+    r9 = (r10 & 0x00010000u);
+    if (((r9) == (r11))) goto L_829D00B0;
+    if (((r30) == (-1))) goto L_829D0090;
+    if (((r30) <= (8000))) goto L_829D00B0;
+L_829D0090:
+    r11 = (unsigned int)(*(const unsigned int *)((r31)));
+    r11 = (r11 & 0x08000000u);
+    if (((r11) == (0))) goto L_829D00AC;
+    r30 = 0x00000000u;
+    r30 = r30 | 0xEA60u;
+    goto L_829D00B0;
+L_829D00AC:
+    r30 = 8000;
+L_829D00B0:
+    r7 = r29;
+    if (((r30) == (-1))) goto L_829D00CC;
+    r7 = ((unsigned int)stack) + (88);
+    r10 = (unsigned int)((int)r11 * (-10000));
+    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r10);
+L_829D00CC:
+    r6 = 0;
+    r5 = 0;
+    r4 = 3;
+    r3 = (unsigned int)KeWaitForSingleObject(r3, r4, r5);
+    if (((r3) == (258))) goto L_829D02B8;
+    r11 = (unsigned int)&lbl_8315C428;
+    r30 = (unsigned int)&lbl_8315C428;
+    r3 = r30;
+    r3 = (unsigned int)RtlEnterCriticalSection(r3, r4, r5);
+    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (120))));
+    if (((r11) != (1))) goto L_829D0110;
+    r29 = 0x83010000u;
+    r29 = r29 | 0xBu;
+    goto L_829D0280;
+L_829D0110:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (32))));
+    if (((r11) == (0))) goto L_829D0244;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (44))));
+    r9 = r11 + (-2);
+    if (((r10) != (r9))) goto L_829D0154;
+    r29 = 0x83010000u;
+    r3 = r30;
+    r29 = r29 | 0x4u;
+    r3 = (unsigned int)RtlLeaveCriticalSection(r3, r4, r5);
+    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r3 = (unsigned int)ObDereferenceObject(r3, r4, r5);
+    r3 = r29;
+    return;
+L_829D0154:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (32))));
+    r8 = 1;
+    *(unsigned int *)(((char *)(r3) + (32))) = (unsigned int)(r29);
+    r9 = r29;
+    r10 = r31 + (8488);
+    *(unsigned int *)(((char *)(r11) + (108))) = (unsigned int)(r8);
+    r8 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+L_829D0170:
+    r7 = (unsigned int)(*(const unsigned int *)((r10)));
+    if (((r7) == (r8))) goto L_829D0190;
+    r10 = r10 + (4);
+    r7 = r31 + (8512);
+    r9 = r9 + (1);
+    if (((int)(r10) < (int)(r7))) goto L_829D0170;
+L_829D0190:
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (112))));
+    r7 = (r10 & 0xFFFFFFFFu);
+    r6 = 0x000F0000u;
+    r5 = r7 - r8;
+    r4 = r6 | 0x4240u;
+    r3 = 0x02FA0000u;
+    r8 = r3 | 0xF080u;
+    r10 = (r6 & 0xFFFFFFFFu);
+    if (((r9) > (4))) goto L_829D0204;
+    ctr = r9;
+    if (((r9) != (0))) goto L_829D01F0;
+    *(unsigned int *)(((char *)(r31) + (8920))) = (unsigned int)(r10);
+    goto L_829D0204;
+L_829D01E8:
+    *(unsigned int *)(((char *)(r31) + (8916))) = (unsigned int)(r10);
+    goto L_829D0204;
+L_829D01F0:
+    *(unsigned int *)(((char *)(r31) + (8924))) = (unsigned int)(r10);
+    goto L_829D0204;
+L_829D01F8:
+    *(unsigned int *)(((char *)(r31) + (8932))) = (unsigned int)(r10);
+    goto L_829D0204;
+L_829D0200:
+    *(unsigned int *)(((char *)(r31) + (8928))) = (unsigned int)(r10);
+L_829D0204:
+    *(unsigned int *)(((char *)(r11) + (56))) = (unsigned int)(r29);
+    r9 = r11 + (8);
+    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (48))));
+    r10 = r10 + (48);
+    *(unsigned int *)((r11)) = (unsigned int)(r8);
+    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
+    *(unsigned int *)(((char *)(r8) + (4))) = (unsigned int)(r11);
+    *(unsigned int *)((r10)) = (unsigned int)(r11);
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
+    r7 = r10 + (1);
+    *(unsigned int *)(((char *)(r11) + (44))) = (unsigned int)(r7);
+    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    *(unsigned int *)((r28)) = (unsigned int)(r9);
+    goto L_829D0280;
+L_829D0244:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (88))));
+    if (((r11) != (0))) goto L_829D025C;
+    r29 = 0x80070000u;
+    r29 = r29 | 0x48Fu;
+    goto L_829D0280;
+L_829D025C:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
+    r10 = (r11 & 0x00010000u);
+    if (((r10) == (0))) goto L_829D0278;
+    r29 = 0x80070000u;
+    r29 = r29 | 0x48Fu;
+    goto L_829D0280;
+L_829D0278:
+    r29 = 0x83010000u;
+    r29 = r29 | 0x1u;
+L_829D0280:
+    r3 = (unsigned int)KeResetEvent(r3, r4, r5);
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
+    if (((r10) == (0))) goto L_829D029C;
+    r3 = (r10 & 0xFFFFFFFFu);
+    r3 = (unsigned int)KeResetEvent(r3, r4, r5);
+L_829D029C:
+    r3 = r30;
+    r3 = (unsigned int)RtlLeaveCriticalSection(r3, r4, r5);
+    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r3 = (unsigned int)ObDereferenceObject(r3, r4, r5);
+    r3 = r29;
+    return;
+L_829D02B8:
+    r29 = 0x80000000u;
+    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r29 = r29 | 0xAu;
+    r3 = (unsigned int)ObDereferenceObject(r3, r4, r5);
+    r3 = r29;
+    return;
+L_829D02D4:
+    r29 = 0x80070000u;
+    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r29 = r29 | 0x48Fu;
+    r3 = (unsigned int)ObDereferenceObject(r3, r4, r5);
+    r3 = r29;
+L_829D02E8:
+    return;
+}

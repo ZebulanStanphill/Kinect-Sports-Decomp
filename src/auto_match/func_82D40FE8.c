@@ -1,62 +1,47 @@
-extern int fn_82D40880();
-extern int fn_82D408C8();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_820579A8;
-extern unsigned int lbl_8213856C;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_831819C8;
+#include "xdk/vectorintrinsics.h"
 
+extern float fn_82D40880();
+extern void fn_82D408C8();
+extern float lbl_831819C8;
 
-void fn_82D40FE8(double param_1,double param_2,unsigned int *param_3,int param_4,int param_5)
-
+void fn_82D40FE8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
 {
-  float fVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  int in_r0;
-  int iVar4;
-  double extraout_f1;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  
-  param_3[4] = (float)param_2;
-  iVar4 = -0x7ce80000;
-  *param_3 = &lbl_8213856C;
-  fVar1 = lbl_821AAD20;
-  *(unsigned short *)((int)param_3 + 6) = 1;
-  param_3[2] = 0;
-  param_3[3] = 2;
-  if (lbl_831819C8 < fVar1) {
-    param_3 = (unsigned int *)fn_82D40880();
-    *(float *)(iVar4 + 0x19c8) = (float)((double)lbl_82002AE0 - extraout_f1);
-  }
-  puVar2 = (unsigned int *)(in_r0 + param_4 & 0xfffffff0);
-  uVar5 = puVar2[1];
-  uVar6 = puVar2[2];
-  uVar7 = puVar2[3];
-  fVar1 = (float)param_3[4];
-  puVar3 = (unsigned int *)((unsigned int)(param_3 + 8) & 0xfffffff0);
-  *puVar3 = *puVar2;
-  puVar3[1] = uVar5;
-  puVar3[2] = uVar6;
-  puVar3[3] = uVar7;
-  puVar2 = (unsigned int *)(in_r0 + param_5 & 0xfffffff0);
-  uVar5 = *puVar2;
-  uVar6 = puVar2[1];
-  uVar7 = puVar2[2];
-  uVar8 = puVar2[3];
-  param_3[5] = (float)param_1;
-  puVar2 = (unsigned int *)((unsigned int)(param_3 + 0xc) & 0xfffffff0);
-  *puVar2 = uVar5;
-  puVar2[1] = uVar6;
-  puVar2[2] = uVar7;
-  puVar2[3] = uVar8;
-  param_3[0xb] = (float)((double)fVar1 + param_1);
-  param_3[0xf] = (float)((double)(float)param_3[4] + param_1);
-  iVar4 = fn_82D408C8();
-  *(unsigned int *)(iVar4 + 0x18) = lbl_820579A8;
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[352];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r9 = 0, r10 = 0, r11 = 0;
+    double f0 = 0.0;
+    __vector4 v0, v13;
 
+    *(float *)(((char *)(r3) + (16))) = (float)(f2);
+    f11 = f1;
+    r9 = (unsigned int)&lbl_831819C8;
+    r7 = 1;
+    r6 = 0;
+    *(unsigned int *)((r3)) = (unsigned int)(r8);
+    r11 = 2;
+    *(unsigned short *)(((char *)(r3) + (6))) = (unsigned short)(r7);
+    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r6);
+    *(unsigned int *)(((char *)(r3) + (12))) = (unsigned int)(r11);
+    f0 = (double)(*(const float *)((&lbl_831819C8)));
+    if (((f0) >= (f13))) goto L_82D4104C;
+    f1 = fn_82D40880();
+    f0 = (double)(float)(f0 - f1);
+    *(float *)(((char *)(r9) + (6600))) = (float)(f0);
+L_82D4104C:
+    r11 = 32;
+    v0 = *(const __vector4 *)(r4);
+    r10 = 48;
+    f0 = (double)(*(const float *)(((char *)(r3) + (16))));
+    f13 = (double)(float)(f0 + f11);
+    *(__vector4 *)(((const char *)(r3) + (32))) = v0;
+    v13 = *(const __vector4 *)(r5);
+    *(float *)(((char *)(r3) + (20))) = (float)(f11);
+    *(__vector4 *)(((const char *)(r3) + (48))) = v13;
+    *(float *)(((char *)(r3) + (44))) = (float)(f13);
+    f12 = (double)(*(const float *)(((char *)(r3) + (16))));
+    f11 = (double)(float)(f12 + f11);
+    *(float *)(((char *)(r3) + (60))) = (float)(f11);
+    fn_82D408C8(r3);
+    *(float *)(((char *)(r3) + (24))) = (float)(f0);
+    return;
+}

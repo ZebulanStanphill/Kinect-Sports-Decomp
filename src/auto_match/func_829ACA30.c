@@ -1,150 +1,175 @@
-extern int fn_829B6D60();
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern void fn_829B6D60();
 extern unsigned int lbl_820548B8;
 
+/* WARNING: Inlined function: __savegprlr_19 */
 
-unsigned __int64 fn_829ACA30(int *param_1)
+undefined8 fn_829ACA30(undefined8 param_1)
 
 {
-  unsigned char bVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  int iVar5;
-  unsigned __int64 uVar4;
-  int iVar6;
-  unsigned __int64 uVar7;
-  unsigned char *pbVar8;
-  int iVar9;
-  unsigned short uVar10;
-  __int64 lVar11;
-  __int64 lVar12;
-  unsigned char *pbVar13;
-  int *piVar14;
-  unsigned short *puVar15;
+  byte bVar1;
+  undefined4 *puVar2;
+  dword dVar3;
+  int *piVar4;
+  uint uVar5;
+  int iVar7;
+  undefined8 uVar6;
+  int iVar8;
+  ulonglong uVar9;
+  byte *pbVar10;
+  int iVar11;
+  ushort uVar12;
+  longlong lVar13;
+  longlong lVar14;
+  byte *pbVar15;
+  dword *pdVar16;
+  ushort *puVar17;
   
-  puVar2 = (unsigned int *)param_1[6];
-  uVar7 = (unsigned __int64)(unsigned int)puVar2[1];
-  pbVar8 = (unsigned char *)*puVar2;
-  if (uVar7 == 0) {
-    iVar5 = (*(int (**)())puVar2[3])();
-    if (iVar5 != 0) {
-      pbVar8 = (unsigned char *)*puVar2;
-      uVar7 = (unsigned __int64)(unsigned int)puVar2[1];
+  piVar4 = (int *)param_1;
+  puVar2 = (undefined4 *)piVar4[6];
+  uVar9 = (ulonglong)(uint)puVar2[1];
+  pbVar10 = (byte *)*puVar2;
+  if (uVar9 == 0) {
+    iVar7 = (*(code *)puVar2[3])();
+    if (iVar7 != 0) {
+      pbVar10 = (byte *)*puVar2;
+      uVar9 = (ulonglong)(uint)puVar2[1];
       goto LAB_829aca7c;
     }
 LAB_829aca68:
-    uVar4 = 0;
+    uVar6 = 0;
   }
   else {
 LAB_829aca7c:
-    bVar1 = *pbVar8;
-    uVar7 = uVar7 - 1;
-    pbVar8 = pbVar8 + 1;
-    if (uVar7 == 0) {
-      iVar5 = (*(int (**)())puVar2[3])(param_1);
-      if (iVar5 == 0) goto LAB_829aca68;
-      pbVar8 = (unsigned char *)*puVar2;
-      uVar7 = (unsigned __int64)(unsigned int)puVar2[1];
+    bVar1 = *pbVar10;
+    uVar9 = uVar9 - 1;
+    pbVar10 = pbVar10 + 1;
+    if (uVar9 == 0) {
+      iVar7 = (*(code *)puVar2[3])(param_1);
+      if (iVar7 == 0) goto LAB_829aca68;
+      pbVar10 = (byte *)*puVar2;
+      uVar9 = (ulonglong)(uint)puVar2[1];
     }
-    pbVar13 = pbVar8 + 1;
-    uVar7 = uVar7 - 1;
-    lVar11 = (unsigned __int64)*pbVar8 + (unsigned __int64)bVar1 * 0x100 + -2;
-    if (0 < lVar11) {
-      lVar12 = lVar11;
+    pbVar15 = pbVar10 + 1;
+    uVar9 = uVar9 - 1;
+    lVar13 = (ulonglong)*pbVar10 + (ulonglong)bVar1 * 0x100 + -2;
+    if (0 < lVar13) {
+      lVar14 = lVar13;
       do {
-        if ((uVar7 & 0xffffffff) == 0) {
-          iVar5 = (*(int (**)())puVar2[3])(param_1);
-          if (iVar5 == 0) goto LAB_829aca68;
-          pbVar13 = (unsigned char *)*puVar2;
-          uVar7 = (unsigned __int64)(unsigned int)puVar2[1];
+        if ((uVar9 & 0xffffffff) == 0) {
+          iVar7 = (*(code *)puVar2[3])(param_1);
+          if (iVar7 == 0) goto LAB_829aca68;
+          pbVar15 = (byte *)*puVar2;
+          uVar9 = (ulonglong)(uint)puVar2[1];
         }
-        uVar7 = uVar7 - 1;
-        uVar3 = *pbVar13 & 0xf;
-        iVar5 = (int)(unsigned int)*pbVar13 >> 4;
-        *(unsigned int *)(*param_1 + 0x14) = 0x51;
-        pbVar13 = pbVar13 + 1;
-        *(unsigned int *)(*param_1 + 0x18) = uVar3;
-        *(int *)(*param_1 + 0x1c) = iVar5;
-        (**(int (***)())(*param_1 + 4))(param_1,1);
-        if (3 < uVar3) {
-          *(unsigned int *)(*param_1 + 0x14) = 0x1f;
-          *(unsigned int *)(*param_1 + 0x18) = uVar3;
-          (**(int (***)())*param_1)(param_1);
+        uVar9 = uVar9 - 1;
+        uVar5 = *pbVar15 & 0xf;
+        iVar7 = (int)(uint)*pbVar15 >> 4;
+        *(undefined4 *)(*piVar4 + 0x14) = 0x51;
+        pbVar15 = pbVar15 + 1;
+        *(uint *)(*piVar4 + 0x18) = uVar5;
+        *(int *)(*piVar4 + 0x1c) = iVar7;
+        (**(code **)(*piVar4 + 4))(param_1,1);
+        if (3 < uVar5) {
+          *(undefined4 *)(*piVar4 + 0x14) = 0x1f;
+          *(uint *)(*piVar4 + 0x18) = uVar5;
+          (**(code **)*piVar4)(param_1);
         }
-        iVar9 = uVar3 + 0x2a;
-        if (param_1[iVar9] == 0) {
-          iVar6 = fn_829B6D60(param_1);
-          param_1[iVar9] = iVar6;
+        iVar11 = uVar5 + 0x2a;
+        if (piVar4[iVar11] == 0) {
+          uVar6 = param_1;
+          fn_829B6D60(piVar4);
+          piVar4[iVar11] = (int)uVar6;
         }
-        iVar9 = param_1[iVar9];
-        piVar14 = (int *)&lbl_820548B8;
+        iVar11 = piVar4[iVar11];
+        pdVar16 = &lbl_820548B8;
         do {
-          if (iVar5 == 0) {
-            if ((uVar7 & 0xffffffff) == 0) {
-              iVar6 = (*(int (**)())puVar2[3])(param_1);
-              if (iVar6 == 0) goto LAB_829aca68;
-              pbVar13 = (unsigned char *)*puVar2;
-              uVar7 = (unsigned __int64)(unsigned int)puVar2[1];
+          if (iVar7 == 0) {
+            if ((uVar9 & 0xffffffff) == 0) {
+              iVar8 = (*(code *)puVar2[3])(param_1);
+              if (iVar8 == 0) goto LAB_829aca68;
+              pbVar15 = (byte *)*puVar2;
+              uVar9 = (ulonglong)(uint)puVar2[1];
             }
-            uVar10 = (unsigned short)*pbVar13;
+            uVar12 = (ushort)*pbVar15;
           }
           else {
-            if ((uVar7 & 0xffffffff) == 0) {
-              iVar6 = (*(int (**)())puVar2[3])(param_1);
-              if (iVar6 == 0) goto LAB_829aca68;
-              pbVar13 = (unsigned char *)*puVar2;
-              uVar7 = (unsigned __int64)(unsigned int)puVar2[1];
+            if ((uVar9 & 0xffffffff) == 0) {
+              iVar8 = (*(code *)puVar2[3])(param_1);
+              if (iVar8 == 0) goto LAB_829aca68;
+              pbVar15 = (byte *)*puVar2;
+              uVar9 = (ulonglong)(uint)puVar2[1];
             }
-            bVar1 = *pbVar13;
-            uVar7 = uVar7 - 1;
-            pbVar13 = pbVar13 + 1;
-            if (uVar7 == 0) {
-              iVar6 = (*(int (**)())puVar2[3])(param_1);
-              if (iVar6 == 0) goto LAB_829aca68;
-              pbVar13 = (unsigned char *)*puVar2;
-              uVar7 = (unsigned __int64)(unsigned int)puVar2[1];
+            bVar1 = *pbVar15;
+            uVar9 = uVar9 - 1;
+            pbVar15 = pbVar15 + 1;
+            if (uVar9 == 0) {
+              iVar8 = (*(code *)puVar2[3])(param_1);
+              if (iVar8 == 0) goto LAB_829aca68;
+              pbVar15 = (byte *)*puVar2;
+              uVar9 = (ulonglong)(uint)puVar2[1];
             }
-            uVar10 = (unsigned short)*pbVar13 + (unsigned short)bVar1 * 0x100;
+            uVar12 = (ushort)*pbVar15 + (ushort)bVar1 * 0x100;
           }
-          pbVar13 = pbVar13 + 1;
-          uVar7 = uVar7 - 1;
-          iVar6 = *piVar14;
-          piVar14 = piVar14 + 1;
-          *(unsigned short *)(iVar6 * 2 + iVar9) = uVar10;
-        } while ((int)piVar14 < -0x7dfab648);
-        if (1 < *(int *)(*param_1 + 0x68)) {
-          puVar15 = (unsigned short *)(iVar9 + -2);
-          lVar11 = 8;
+          pbVar15 = pbVar15 + 1;
+          uVar9 = uVar9 - 1;
+          dVar3 = *pdVar16;
+          pdVar16 = pdVar16 + 1;
+          *(ushort *)(dVar3 * 2 + iVar11) = uVar12;
+        } while ((int)pdVar16 < -0x7dfab648);
+        if (1 < *(int *)(*piVar4 + 0x68)) {
+          puVar17 = (ushort *)(iVar11 + -2);
+          lVar13 = 8;
           do {
-            iVar9 = *param_1;
-            *(unsigned int *)(iVar9 + 0x18) = (unsigned int)puVar15[1];
-            *(unsigned int *)(iVar9 + 0x1c) = (unsigned int)puVar15[2];
-            *(unsigned int *)(iVar9 + 0x20) = (unsigned int)puVar15[3];
-            *(unsigned int *)(iVar9 + 0x24) = (unsigned int)puVar15[4];
-            *(unsigned int *)(iVar9 + 0x28) = (unsigned int)puVar15[5];
-            *(unsigned int *)(iVar9 + 0x2c) = (unsigned int)puVar15[6];
-            *(unsigned int *)(iVar9 + 0x30) = (unsigned int)puVar15[7];
-            puVar15 = puVar15 + 8;
-            *(unsigned int *)(iVar9 + 0x34) = (unsigned int)*puVar15;
-            *(unsigned int *)(*param_1 + 0x14) = 0x5d;
-            (**(int (***)())(*param_1 + 4))(param_1,2);
-            lVar11 = lVar11 + -1;
-          } while (lVar11 != 0);
+            iVar11 = *piVar4;
+            *(uint *)(iVar11 + 0x18) = (uint)puVar17[1];
+            *(uint *)(iVar11 + 0x1c) = (uint)puVar17[2];
+            *(uint *)(iVar11 + 0x20) = (uint)puVar17[3];
+            *(uint *)(iVar11 + 0x24) = (uint)puVar17[4];
+            *(uint *)(iVar11 + 0x28) = (uint)puVar17[5];
+            *(uint *)(iVar11 + 0x2c) = (uint)puVar17[6];
+            *(uint *)(iVar11 + 0x30) = (uint)puVar17[7];
+            puVar17 = puVar17 + 8;
+            *(uint *)(iVar11 + 0x34) = (uint)*puVar17;
+            *(undefined4 *)(*piVar4 + 0x14) = 0x5d;
+            (**(code **)(*piVar4 + 4))(param_1,2);
+            lVar13 = lVar13 + -1;
+          } while (lVar13 != 0);
         }
-        lVar11 = lVar12 + -0x41;
-        if (iVar5 != 0) {
-          lVar11 = lVar12 + -0x81;
+        lVar13 = lVar14 + -0x41;
+        if (iVar7 != 0) {
+          lVar13 = lVar14 + -0x81;
         }
-        lVar12 = lVar11;
-      } while (0 < (int)lVar11);
+        lVar14 = lVar13;
+      } while (0 < (int)lVar13);
     }
-    if ((int)lVar11 != 0) {
-      *(unsigned int *)(*param_1 + 0x14) = 0xb;
-      (**(int (***)())*param_1)(param_1);
+    if ((int)lVar13 != 0) {
+      *(undefined4 *)(*piVar4 + 0x14) = 0xb;
+      (**(code **)*piVar4)(param_1);
     }
-    *puVar2 = pbVar13;
-    uVar4 = 1;
-    puVar2[1] = (int)uVar7;
+    *puVar2 = pbVar15;
+    uVar6 = 1;
+    puVar2[1] = (int)uVar9;
   }
-  return uVar4;
+  return uVar6;
 }
-

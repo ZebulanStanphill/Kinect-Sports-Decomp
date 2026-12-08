@@ -1,83 +1,83 @@
-#define true 1
-extern double sqrt(double);
-#define SQRT(x) sqrt(x)
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_82F55D50();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int stack0x00000020;
 
-
-double fn_82F55DD0(int param_1)
-
+void fn_82F55DD0(unsigned int r3, double f1, __vector4 v1)
 {
-  float fVar1;
-  float *pfVar2;
-  float *pfVar3;
-  unsigned int *puVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  int in_r0;
-  int iVar8;
-  unsigned __int64 uVar9;
-  double dVar10;
-  unsigned int in_register_00010010;
-  unsigned int in_register_00010014;
-  unsigned int in_register_00010018;
-  unsigned int in_vr1;
-  float in_stack_00000020;
-  float in_stack_00000024;
-  float in_stack_00000028;
-  
-  puVar4 = (unsigned int *)((int)&stack0x00000020 + in_r0 & 0xfffffff0);
-  *puVar4 = in_register_00010010;
-  puVar4[1] = in_register_00010014;
-  puVar4[2] = in_register_00010018;
-  puVar4[3] = in_vr1;
-  iVar8 = fn_82F55D50();
-  dVar10 = (double)lbl_821AAD20;
-  if (((iVar8 != 0) && (pfVar2 = *(float **)(param_1 + 0xb8), (double)pfVar2[3] != dVar10)) &&
-     (((double)*pfVar2 != dVar10 || (((double)pfVar2[1] != dVar10 || ((double)pfVar2[2] != dVar10)))
-      ))) {
-    pfVar3 = *(float **)(param_1 + 0xb8);
-    uVar9 = 2;
-    fVar1 = *pfVar3;
-    in_stack_00000020 = fVar1 * in_stack_00000020;
-    fVar5 = lbl_82002AE0;
-    while( true ) {
-      if ((uVar9 & 1) != 0) {
-        fVar5 = fVar5 * fVar1;
-      }
-      uVar9 = uVar9 >> 1;
-      if (uVar9 == 0) break;
-      fVar1 = fVar1 * fVar1;
-    }
-    fVar1 = pfVar2[1];
-    uVar9 = 2;
-    fVar7 = lbl_82002AE0;
-    while( true ) {
-      if ((uVar9 & 1) != 0) {
-        fVar7 = fVar7 * fVar1;
-      }
-      uVar9 = uVar9 >> 1;
-      if (uVar9 == 0) break;
-      fVar1 = fVar1 * fVar1;
-    }
-    fVar1 = pfVar2[2];
-    uVar9 = 2;
-    fVar6 = lbl_82002AE0;
-    while( true ) {
-      if ((uVar9 & 1) != 0) {
-        fVar6 = fVar6 * fVar1;
-      }
-      uVar9 = uVar9 >> 1;
-      if (uVar9 == 0) break;
-      fVar1 = fVar1 * fVar1;
-    }
-    dVar10 = (double)((pfVar3[2] * in_stack_00000028 +
-                       in_stack_00000020 + pfVar3[1] * in_stack_00000024 + pfVar3[3]) /
-                     SQRT(fVar6 + fVar7 + fVar5));
-  }
-  return dVar10;
-}
+    __declspec(align(16)) unsigned char stack_buf[352];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r9 = 0, r10 = 0, r11 = 0, r31 = 0;
+    double f0 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
 
+    r11 = ((unsigned int)stack) + (128);
+    r31 = r3;
+    *(__vector4 *)(r11) = v1;
+    r3 = (unsigned int)fn_82F55D50();
+    if (((r3) == (0))) goto L_82F55EF0;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (184))));
+    f0 = (double)(*(const float *)(((char *)(r10) + (12))));
+    if (((f0) == (f1))) goto L_82F55EF0;
+    f0 = (double)(*(const float *)((r10)));
+    if (((f0) != (f1))) goto L_82F55E34;
+    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
+    if (((f0) != (f1))) goto L_82F55E34;
+    f0 = (double)(*(const float *)(((char *)(r10) + (8))));
+    if (((f0) == (f1))) goto L_82F55EF0;
+L_82F55E34:
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (184))));
+    f13 = (double)(*(const float *)((stack + (132))));
+    f12 = (double)(*(const float *)((stack + (128))));
+    f11 = (double)(*(const float *)((stack + (136))));
+    r11 = 2;
+    f10 = (double)(*(const float *)(((char *)(r9) + (4))));
+    f9 = (double)(float)(f10 * f13);
+    f0 = (double)(*(const float *)((r9)));
+    f8 = (double)(*(const float *)(((char *)(r9) + (8))));
+    f7 = (double)(*(const float *)(((char *)(r9) + (12))));
+    f10 = f13;
+    f12 = (double)(float)(f0 * f12 + f9);
+    f12 = (double)(float)(f8 * f11 + f12);
+    f9 = (double)(float)(f12 + f7);
+L_82F55E74:
+    r9 = (r11 & 0x1u);
+    if (((r9) == (0))) goto L_82F55E80;
+    f10 = (double)(float)(f10 * f0);
+L_82F55E80:
+    r11 = (r11 >> 1);
+    if (((r11) == (0))) goto L_82F55E90;
+    f0 = (double)(float)(f0 * f0);
+    goto L_82F55E74;
+L_82F55E90:
+    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
+    r11 = 2;
+    f11 = f13;
+L_82F55E9C:
+    r9 = (r11 & 0x1u);
+    if (((r9) == (0))) goto L_82F55EA8;
+    f11 = (double)(float)(f11 * f0);
+L_82F55EA8:
+    r11 = (r11 >> 1);
+    if (((r11) == (0))) goto L_82F55EB8;
+    f0 = (double)(float)(f0 * f0);
+    goto L_82F55E9C;
+L_82F55EB8:
+    f12 = (double)(*(const float *)(((char *)(r10) + (8))));
+    r11 = 2;
+    f0 = f13;
+L_82F55EC4:
+    r10 = (r11 & 0x1u);
+    if (((r10) == (0))) goto L_82F55ED0;
+    f0 = (double)(float)(f0 * f12);
+L_82F55ED0:
+    r11 = (r11 >> 1);
+    if (((r11) == (0))) goto L_82F55EE0;
+    f12 = (double)(float)(f12 * f12);
+    goto L_82F55EC4;
+L_82F55EE0:
+    f0 = (double)(float)(f0 + f11);
+    f0 = (double)(float)(f0 + f10);
+    f1 = (double)(float)(f9 / f0);
+L_82F55EF0:
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
+    return;
+}

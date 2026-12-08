@@ -1,73 +1,62 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int lbl_821959A4;
-extern unsigned int lbl_8329EA20;
-extern V16 vectorConditionalSelect();
-extern V16 vectorSubtractFloatingPoint();
-extern void *memcpy(void *, const void *, unsigned int);
+#include "xdk/vectorintrinsics.h"
 
+extern double lbl_821954B0;
+extern unsigned int lbl_8329EA20[];
 
-void fn_823D6E60(double param_1,int param_2,int param_3,unsigned __int64 param_4,unsigned int param_5)
-
+void fn_823D6E60(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, __vector4 v1)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  float *pfVar4;
-  float fVar5;
-  int in_r0;
-  int iVar6;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs33 [16];
-  unsigned char in_vs42 [16];
-  unsigned char in_vs43 [16];
-  unsigned char auVar7 [16];
-  unsigned char in_vs44 [16];
-  float fVar8;
-  float fVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int in_register_000100d0;
-  unsigned int in_register_000100d4;
-  unsigned int in_register_000100d8;
-  unsigned int in_vr13;
-  float afStack_20 [6];
-  
-  iVar6 = (*(int *)(param_3 + 0x2c) * 7 + *(int *)(param_3 + 0x28)) * 0x40 + param_2;
-  *(float *)(iVar6 + 0x38) = (float)param_1;
-  *(unsigned int *)(iVar6 + 0x30) = 2;
-  puVar1 = (unsigned int *)((unsigned int)(&lbl_8329EA20 + in_r0) & 0xfffffff0);
-  uVar10 = puVar1[1];
-  uVar11 = puVar1[2];
-  uVar12 = puVar1[3];
-  vectorConditionalSelect(in_vs44,in_vs43,in_vs42);
-  puVar2 = (unsigned int *)(in_r0 + iVar6 & 0xfffffff0);
-  *puVar2 = *puVar1;
-  puVar2[1] = uVar10;
-  puVar2[2] = uVar11;
-  puVar2[3] = uVar12;
-  *(unsigned int *)(iVar6 + 0x20) = 1;
-  *(unsigned int *)(iVar6 + 0x34) = param_5;
-  fVar5 = lbl_821959A4;{ V16 _vt0 = vectorConditionalSelect(in_vs33,in_vs32,in_vs44); memcpy(auVar7, &_vt0, 16); }
-  param_2 = (*(int *)(param_3 + 0x2c) * 7 + *(int *)(param_3 + 0x28)) * 0x40 + param_2;
-  uVar3 = in_r0 + param_2 & 0xfffffff0;
-  fVar8 = *(float *)(uVar3 + 4);
-  fVar9 = *(float *)(uVar3 + 8);{ V16 _vt1 = vectorSubtractFloatingPoint(in_vs32,auVar7); memcpy(auVar7, &_vt1, 16); }
-  fVar8 = fVar8 * fVar8 + 0.0 + fVar9 * fVar9;
-  pfVar4 = (float *)((int)afStack_20 + in_r0 & 0xfffffff0);
-  *pfVar4 = fVar8;
-  pfVar4[1] = fVar8;
-  pfVar4[2] = fVar8;
-  pfVar4[3] = fVar8;
-  if (fVar5 < afStack_20[0]) {
-    *(unsigned int *)(param_2 + 0x20) = 2;
-    vectorConditionalSelect(in_vs33,auVar7,in_vs44);
-    puVar1 = (unsigned int *)(param_2 + 0x10U & 0xfffffff0);
-    *puVar1 = in_register_000100d0;
-    puVar1[1] = in_register_000100d4;
-    puVar1[2] = in_register_000100d8;
-    puVar1[3] = in_vr13;
-  }
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[256];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
+    double f0 = 0.0, f13 = 0.0;
+    __vector4 v0, v10, v11, v12, v13, v77;
 
+    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (44))));
+    r9 = (unsigned int)&lbl_8329EA20;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (40))));
+    r8 = 128;
+    r10 = (unsigned int)((int)r10 * (7));
+    v11 = v77;
+    v0 = v77;
+    r11 = r10 + r11;
+    r10 = (unsigned int)&lbl_8329EA20;
+    r11 = (r11 << 6);
+    r9 = 2;
+    r11 = r11 + r3;
+    r7 = 1;
+    r5 = (unsigned int)&lbl_821954B0;
+    r31 = ((unsigned int)stack) + (-32);
+    r5 = (unsigned int)&lbl_821954B0;
+    *(float *)(((char *)(r11) + (56))) = (float)(f1);
+    *(unsigned int *)(((char *)(r11) + (48))) = (unsigned int)(r9);
+    v10 = *(const __vector4 *)(r10);
+    v12 = *(const __vector4 *)(((const char *)(r4) + (128)));
+    v10 = __vsel(v12, v11, v10);
+    *(__vector4 *)(r11) = v10;
+    *(unsigned int *)(((char *)(r11) + (32))) = (unsigned int)(r7);
+    *(unsigned int *)(((char *)(r11) + (52))) = (unsigned int)(r6);
+    v12 = *(const __vector4 *)(r10);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (40))));
+    v11 = __vsel(v1, v0, v12);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (44))));
+    r10 = (unsigned int)((int)r10 * (7));
+    r11 = r10 + r11;
+    f0 = (double)(*(const float *)(((char *)(r5) + (1268))));
+    r11 = (r11 << 6);
+    r11 = r11 + r3;
+    v0 = *(const __vector4 *)(r11);
+    v0 = __vsubfp(v0, v11);
+    v0 = __vmsum3fp(v0, v0);
+    *(__vector4 *)(r31) = v0;
+    f13 = (double)(*(const float *)((stack + (-32))));
+    if (((f13) <= (f0))) goto L_823D6F18;
+    v0 = v77;
+    r10 = 16;
+    *(unsigned int *)(((char *)(r11) + (32))) = (unsigned int)(r9);
+    v13 = __vsel(v1, v0, v12);
+    *(__vector4 *)(((const char *)(r11) + (16))) = v13;
+L_823D6F18:
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
+    return;
+}

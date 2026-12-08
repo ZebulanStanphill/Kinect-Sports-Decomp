@@ -1,53 +1,70 @@
-typedef unsigned char bool;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
 #define true 1
 #define false 0
-#define CONCAT22(h,l) ((unsigned int)((((unsigned short)(h)) << 16) | ((unsigned short)(l))))
-extern int fn_827BA3C8();
-extern int fn_827BA7C0();
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
+extern void fn_827BA3C8();
+extern void fn_827BA7C0();
+extern int trapWord();
 
-void fn_827BA938(int param_1,int param_2,unsigned __int64 param_3,int param_4,__int64 param_5,
-                  __int64 param_6)
+/* WARNING: Inlined function: __savegprlr_19 */
+
+void fn_827BA938(int param_1,int param_2,ulonglong param_3,int param_4,longlong param_5,
+                longlong param_6)
 
 {
-  unsigned char bVar1;
+  byte bVar1;
   int iVar2;
   short sVar3;
   bool bVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  unsigned int uVar12;
-  __int64 lVar13;
-  unsigned short uVar15;
+  uint uVar5;
+  undefined4 uVar6;
+  uint uVar7;
+  undefined4 uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  longlong lVar11;
+  uint uVar12;
+  longlong lVar13;
+  undefined2 uVar15;
   int iVar14;
-  unsigned __int64 uVar16;
+  ulonglong uVar16;
   short sVar17;
-  __int64 lVar18;
-  unsigned int uVar19;
-  __int64 lVar20;
-  __int64 lVar21;
+  longlong lVar18;
+  uint uVar19;
+  longlong lVar20;
+  longlong lVar21;
   int iVar22;
-  __int64 lVar23;
+  longlong lVar23;
   int iVar24;
-  unsigned int *puVar25;
+  uint *puVar25;
   int iVar26;
   int *piVar27;
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
+  undefined4 uStack_80;
+  undefined4 uStack_7c;
   
-  puVar25 = (unsigned int *)(param_1 + 0x30);
-  *(unsigned int *)(param_1 + 0x30) = 0;
-  uVar15 = (unsigned short)((-(unsigned __int64)*(unsigned int *)(param_1 + 0x6c) & 0xffffffff) << 2);
+  puVar25 = (uint *)(param_1 + 0x30);
+  *(undefined4 *)(param_1 + 0x30) = 0;
+  uVar15 = (undefined2)((-(ulonglong)*(uint *)(param_1 + 0x6c) & 0xffffffff) << 2);
   uStack_80 = CONCAT22(uVar15,uVar15);
   fn_827BA7C0(puVar25,&uStack_80);
-  uVar16 = (unsigned __int64)*(unsigned int *)(param_1 + 0x6c);
+  uVar16 = (ulonglong)*(uint *)(param_1 + 0x6c);
   lVar11 = -0x7fff;
   uVar10 = uVar16 + param_3 + param_5;
   uVar9 = uVar16 + param_3 + param_6;
@@ -55,23 +72,23 @@ void fn_827BA938(int param_1,int param_2,unsigned __int64 param_3,int param_4,__
   trapWord(6,param_3,0);
   trapWord(6,param_3,0);
   trapWord(5,param_3 & ~(((uVar10 & 0x7fffffff) << 1 | (uVar10 & 0xffffffff) >> 0x1f) - 1),0xffff);
-  lVar21 = (__int64)((int)uVar10 / iVar26) * (__int64)iVar26 - uVar16;
+  lVar21 = (longlong)((int)uVar10 / iVar26) * (longlong)iVar26 - uVar16;
   trapWord(5,param_3 & ~(((uVar9 & 0x7fffffff) << 1 | (uVar9 & 0xffffffff) >> 0x1f) - 1),0xffff);
-  lVar20 = (__int64)((int)uVar9 / iVar26) * (__int64)iVar26 - uVar16;
+  lVar20 = (longlong)((int)uVar9 / iVar26) * (longlong)iVar26 - uVar16;
   if (param_2 == 1) {
     sVar17 = *(short *)(param_1 + 0x58);
   }
   else {
     sVar17 = *(short *)(param_1 + 0x5a);
   }
-  lVar18 = (__int64)sVar17;
+  lVar18 = (longlong)sVar17;
   iVar14 = iVar26 + 1;
   uVar19 = 0;
   lVar23 = lVar18;
   if (*(int *)(param_1 + 0x28) != 0) {
     do {
       iVar24 = (int)lVar23;
-      bVar1 = *(unsigned char *)(*(int *)(param_1 + 0x24) + uVar19);
+      bVar1 = *(byte *)(*(int *)(param_1 + 0x24) + uVar19);
       iVar2 = (int)lVar11;
       if ((param_4 < iVar24) && (param_2 != 1)) {
         if ((bVar1 & 2) != 0) {
@@ -86,7 +103,7 @@ void fn_827BA938(int param_1,int param_2,unsigned __int64 param_3,int param_4,__
                               ((*puVar25 - 1) * 4 & 0xfc) + 2) + iVar26)) && (*puVar25 != 0)) {
                 *puVar25 = *puVar25 - 1;
               }
-              uVar15 = (unsigned short)lVar21;
+              uVar15 = (undefined2)lVar21;
             }
             else {
               if (((iVar24 <= iVar14 + iVar2) ||
@@ -95,7 +112,7 @@ void fn_827BA938(int param_1,int param_2,unsigned __int64 param_3,int param_4,__
                               ((*puVar25 - 1) * 4 & 0xfc) + 2) + iVar26)) && (*puVar25 != 0)) {
                 *puVar25 = *puVar25 - 1;
               }
-              uVar15 = (unsigned short)lVar20;
+              uVar15 = (undefined2)lVar20;
             }
             uStack_80 = CONCAT22((short)lVar23,uVar15);
             fn_827BA7C0(puVar25,&uStack_80);
@@ -105,9 +122,9 @@ void fn_827BA938(int param_1,int param_2,unsigned __int64 param_3,int param_4,__
 LAB_827bab24:
           if (!bVar4) {
             trapWord(6,param_3,0);
-            uVar9 = (unsigned __int64)*(unsigned int *)(param_1 + 0x6c) + lVar23 + param_3;
-            lVar13 = (__int64)((int)uVar9 / iVar26) * (__int64)iVar26 -
-                     (unsigned __int64)*(unsigned int *)(param_1 + 0x6c);
+            uVar9 = (ulonglong)*(uint *)(param_1 + 0x6c) + lVar23 + param_3;
+            lVar13 = (longlong)((int)uVar9 / iVar26) * (longlong)iVar26 -
+                     (ulonglong)*(uint *)(param_1 + 0x6c);
             trapWord(5,param_3 & ~(((uVar9 & 0x7fffffff) << 1 | (uVar9 & 0xffffffff) >> 0x1f) - 1),
                      0xffff);
             if (((iVar24 <= iVar14 + (int)lVar11) ||
@@ -116,7 +133,7 @@ LAB_827bab24:
                             ((*puVar25 - 1) * 4 & 0xfc) + 2) + iVar26)) && (*puVar25 != 0)) {
               *puVar25 = *puVar25 - 1;
             }
-            uVar15 = (unsigned short)lVar13;
+            uVar15 = (undefined2)lVar13;
 LAB_827bac24:
             uStack_80 = CONCAT22((short)lVar23,uVar15);
             fn_827BA7C0(puVar25,&uStack_80);
@@ -126,24 +143,24 @@ LAB_827bac24:
       }
       else if (((bVar1 & 1) != 0) && (iVar14 + iVar2 < iVar24)) {
         trapWord(6,param_3,0);
-        uVar9 = (__int64)(iVar26 >> 1) + (unsigned __int64)(iVar26 < 0 && (param_3 & 1) != 0) +
-                (unsigned __int64)*(unsigned int *)(param_1 + 0x6c) + lVar23 + 1;
-        lVar13 = (__int64)((int)uVar9 / iVar26) * (__int64)iVar26 -
-                 (unsigned __int64)*(unsigned int *)(param_1 + 0x6c);
+        uVar9 = (longlong)(iVar26 >> 1) + (ulonglong)(iVar26 < 0 && (param_3 & 1) != 0) +
+                (ulonglong)*(uint *)(param_1 + 0x6c) + lVar23 + 1;
+        lVar13 = (longlong)((int)uVar9 / iVar26) * (longlong)iVar26 -
+                 (ulonglong)*(uint *)(param_1 + 0x6c);
         trapWord(5,param_3 & ~(((uVar9 & 0x7fffffff) << 1 | (uVar9 & 0xffffffff) >> 0x1f) - 1),
                  0xffff);
         lVar11 = lVar23;
         if ((int)*(short *)(*(int *)((*puVar25 - 1 >> 4 & 0xffffffc) + *(int *)(param_1 + 0x3c)) +
                             ((*puVar25 - 1) * 4 & 0xfc) + 2) != (int)lVar13) {
-          uVar15 = (unsigned short)lVar13;
+          uVar15 = (undefined2)lVar13;
           goto LAB_827bac24;
         }
       }
       uVar19 = uVar19 + 1;
       lVar23 = lVar23 + 1;
-    } while (uVar19 < *(unsigned int *)(param_1 + 0x28));
+    } while (uVar19 < *(uint *)(param_1 + 0x28));
   }
-  sVar3 = (short)*(unsigned int *)(param_1 + 0x6c) << 2;
+  sVar3 = (short)*(undefined4 *)(param_1 + 0x6c) << 2;
   uStack_80 = CONCAT22(sVar3,sVar3);
   fn_827BA7C0(puVar25,&uStack_80);
   piVar27 = (int *)(param_1 + 0x40);
@@ -155,19 +172,19 @@ LAB_827bac24:
   piVar27[1] = iVar26;
   uVar19 = 2;
   uVar12 = 0;
-  uVar8 = ((unsigned int *)**(int **)(param_1 + 0x3c))[1];
-  uStack_7c = *(unsigned int *)**(int **)(param_1 + 0x3c);
+  uVar8 = ((undefined4 *)**(int **)(param_1 + 0x3c))[1];
+  uStack_7c = *(undefined4 *)**(int **)(param_1 + 0x3c);
   if (*(int *)(param_1 + 0x28) != 0) {
     iVar26 = 0;
     uStack_80 = uVar8;
     do {
       iVar14 = (int)lVar18;
       uVar6 = uVar8;
-      if (((((unsigned __int64)(uStack_80) >> 0) & 0xFFFF) <= iVar14) && (uVar19 < *puVar25)) {
+      if (((*((unsigned short *)(&(uStack_80)) + 0)) <= iVar14) && (uVar19 < *puVar25)) {
         uVar7 = uVar19 >> 4;
         uVar5 = uVar19 & 0x3f;
         uVar19 = uVar19 + 1;
-        uStack_80 = *(unsigned int *)
+        uStack_80 = *(undefined4 *)
                      (*(int *)((uVar7 & 0xffffffc) + *(int *)(param_1 + 0x3c)) + uVar5 * 4);
         uVar6 = uStack_80;
         uStack_7c = uVar8;
@@ -175,15 +192,14 @@ LAB_827bac24:
       uVar8 = uVar6;
       uVar12 = uVar12 + 1;
       lVar18 = lVar18 + 1;
-      uVar7 = ((int)(((unsigned __int64)(uStack_80) >> 16) & 0xFFFF) - (int)(((unsigned __int64)(uStack_7c) >> 16) & 0xFFFF)) * (iVar14 - (((unsigned __int64)(uStack_7c) >> 0) & 0xFFFF));
-      uVar9 = (__int64)(((unsigned __int64)(uStack_80) >> 0) & 0xFFFF) - (__int64)(((unsigned __int64)(uStack_7c) >> 0) & 0xFFFF);
+      uVar7 = ((int)(*((unsigned short *)(&(uStack_80)) + 1)) - (int)(*((unsigned short *)(&(uStack_7c)) + 1))) * (iVar14 - (*((unsigned short *)(&(uStack_7c)) + 0)));
+      uVar9 = (longlong)(*((unsigned short *)(&(uStack_80)) + 0)) - (longlong)(*((unsigned short *)(&(uStack_7c)) + 0));
       trapWord(6,uVar9,0);
-      *(short *)(iVar26 + *piVar27) = ((short)((int)uVar7 / (int)uVar9) - sVar17) + (((unsigned __int64)(uStack_7c) >> 16) & 0xFFFF);
-      trapWord(5,uVar9 & ~((((unsigned __int64)uVar7 & 0x7fffffff) << 1 | (unsigned __int64)(uVar7 >> 0x1f)) - 1),
+      *(short *)(iVar26 + *piVar27) = ((short)((int)uVar7 / (int)uVar9) - sVar17) + (*((unsigned short *)(&(uStack_7c)) + 1));
+      trapWord(5,uVar9 & ~((((ulonglong)uVar7 & 0x7fffffff) << 1 | (ulonglong)(uVar7 >> 0x1f)) - 1),
                0xffff);
       iVar26 = iVar26 + 2;
-    } while (uVar12 < *(unsigned int *)(param_1 + 0x28));
+    } while (uVar12 < *(uint *)(param_1 + 0x28));
   }
   return;
 }
-

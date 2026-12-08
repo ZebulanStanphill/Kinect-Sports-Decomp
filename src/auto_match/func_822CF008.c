@@ -1,35 +1,33 @@
-typedef unsigned char bool;
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int *auStack_20;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_822CDCF8();
-extern V16 vectorSubtractFloatingPoint();
 
-
-bool fn_822CF008(unsigned __int64 param_1)
-
+void fn_822CF008(unsigned int r3, double f1)
 {
-  unsigned int uVar1;
-  float *pfVar2;
-  int in_r0;
-  double dVar3;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs45 [16];
-  float fVar4;
-  float fVar5;
-  float afStack_30 [4];
-  unsigned char auStack_20 [16];
-  
-  dVar3 = (double)fn_822CDCF8(param_1,afStack_30,auStack_20);
-  uVar1 = (int)param_1 + 0x80U & 0xfffffff0;
-  fVar4 = *(float *)(uVar1 + 4);
-  fVar5 = *(float *)(uVar1 + 8);
-  vectorSubtractFloatingPoint(in_vs45,in_vs32);
-  fVar4 = fVar4 * fVar4 + 0.0 + fVar5 * fVar5;
-  pfVar2 = (float *)((int)afStack_30 + in_r0 & 0xfffffff0);
-  *pfVar2 = fVar4;
-  pfVar2[1] = fVar4;
-  pfVar2[2] = fVar4;
-  pfVar2[3] = fVar4;
-  return afStack_30[0] <= (float)(dVar3 * dVar3);
-}
+    __declspec(align(16)) unsigned char stack_buf[384];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r5 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
+    double f0 = 0.0, f13 = 0.0;
+    __vector4 v0, v13;
 
+    r5 = ((unsigned int)stack) + (96);
+    r4 = ((unsigned int)stack) + (80);
+    r31 = r3;
+    r3 = (unsigned int)fn_822CDCF8(r4, r5);
+    r11 = ((unsigned int)stack) + (80);
+    r10 = 128;
+    f0 = (double)(float)(f1 * f1);
+    r9 = ((unsigned int)stack) + (80);
+    r3 = 1;
+    v13 = *(const __vector4 *)(r11);
+    v0 = *(const __vector4 *)(((const char *)(r31) + (128)));
+    v0 = __vsubfp(v13, v0);
+    v0 = __vmsum3fp(v0, v0);
+    *(__vector4 *)(r9) = v0;
+    f13 = (double)(*(const float *)((stack + (80))));
+    if (((f13) <= (f0))) goto L_822CF060;
+    r3 = 0;
+L_822CF060:
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
+    return;
+}

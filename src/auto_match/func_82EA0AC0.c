@@ -1,563 +1,996 @@
-extern unsigned int lbl_831898B8;
+#include "xdk/vectorintrinsics.h"
 
+extern unsigned int lbl_831898B8[];
 
-void fn_82EA0AC0(int param_1,unsigned __int64 param_2,__int64 param_3,__int64 param_4,
-                  unsigned __int64 param_5,int param_6,int param_7,int param_8)
-
+void fn_82EA0AC0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-  int (**pcVar1)();
-  unsigned int uVar2;
-  __int64 lVar3;
-  int iVar4;
-  int iVar5;
-  __int64 lVar6;
-  __int64 lVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  unsigned int uVar12;
-  __int64 lVar13;
-  unsigned int uVar14;
-  unsigned __int64 uVar15;
-  __int64 lVar16;
-  int iVar17;
-  unsigned int in_stack_00000054;
-  unsigned int in_stack_0000005c;
-  int in_stack_00000064;
-  unsigned int in_stack_0000006c;
-  unsigned int in_stack_00000084;
-  unsigned int in_stack_0000008c;
-  int in_stack_00000094;
-  int in_stack_0000009c;
-  unsigned int *in_stack_000000a4;
-  unsigned int *in_stack_000000ac;
-  int *in_stack_000000b4;
-  
-  uVar15 = (unsigned __int64)in_stack_00000054;
-  pcVar1 = *(int (***)())(in_stack_0000009c + 0xc);
-  lVar16 = 0;
-  iVar4 = 0xfffffff;
-  iVar5 = 0;
-  lVar13 = 0;
-  lVar11 = 0;
-  lVar3 = -uVar15;
-  if ((param_7 != 0) && ((int)lVar3 <= (int)in_stack_0000005c)) {
-    lVar7 = in_stack_0000005c + uVar15 + 1;
-    lVar6 = lVar3;
-    do {
-      iVar17 = *(int *)((int)((((param_5 & 0x1fffffff) * 8 - param_5) + param_4 + -7 + lVar6 &
-                              0xffffffff) << 2) + in_stack_00000064);
-      if (iVar17 < iVar4) {
-        iVar5 = -1;
-        lVar16 = lVar6;
-        iVar4 = iVar17;
-      }
-      lVar6 = lVar6 + 1;
-      lVar7 = lVar7 + -1;
-    } while (lVar7 != 0);
-  }
-  if ((in_stack_00000054 != 0) &&
-     (iVar17 = *(int *)((int)((((param_5 & 0x1fffffff) * 8 - param_5) + param_4 & 0xffffffff) << 2)
-                        + in_stack_00000064 + -4), iVar17 < iVar4)) {
-    lVar16 = -1;
-    iVar5 = 0;
-    iVar4 = iVar17;
-  }
-  if ((in_stack_0000005c != 0) &&
-     (iVar17 = *(int *)((int)((((param_5 & 0x1fffffff) * 8 - param_5) + param_4 + 1 & 0xffffffff) <<
-                             2) + in_stack_00000064), iVar17 < iVar4)) {
-    lVar16 = 1;
-    iVar5 = 0;
-    iVar4 = iVar17;
-  }
-  iVar17 = (int)lVar16;
-  if ((param_8 != 0) && ((int)lVar3 <= (int)in_stack_0000005c)) {
-    lVar6 = in_stack_0000005c + uVar15 + 1;
-    do {
-      iVar17 = *(int *)((int)((((param_5 + 1 & 0x1fffffff) * 8 - (param_5 + 1)) + param_4 + lVar3 &
-                              0xffffffff) << 2) + in_stack_00000064);
-      if (iVar17 < iVar4) {
-        iVar5 = 1;
-        lVar16 = lVar3;
-        iVar4 = iVar17;
-      }
-      iVar17 = (int)lVar16;
-      lVar3 = lVar3 + 1;
-      lVar6 = lVar6 + -1;
-    } while (lVar6 != 0);
-  }
-  if (iVar17 == 0) {
-    iVar4 = (int)in_stack_00000084 >> 0x1f;
-    if (iVar5 == -1) {
-      uVar9 = (unsigned __int64)in_stack_0000008c;
-      uVar15 = (unsigned __int64)in_stack_00000084;
-      if (in_stack_00000054 != 0) {
-        (**(int (***)())(param_1 + 0x9b8))
-                  ((param_3 - (unsigned __int64)*(unsigned int *)(param_1 + 0x564)) + -1,
-                   (unsigned __int64)*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,0xffffffffffffffff,
-                   0xfffffffffffffffe,*(unsigned int *)(param_1 + 0x904),
-                   *(unsigned int *)(param_1 + 0x618));
-        iVar5 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-        uVar8 = (unsigned __int64)((int)(uVar15 - 1) >> 0x1f);
-        uVar10 = (unsigned __int64)((int)(uVar9 - 2) >> 0x1f);
-        uVar8 = (uVar15 - 1 ^ uVar8) - uVar8;
-        uVar10 = (uVar9 - 2 ^ uVar10) - uVar10;
-        if (((int)uVar8 < 0x9f) && ((int)uVar10 < 0x9f)) {
-          iVar17 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                           in_stack_00000094) +
-                   *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                           in_stack_00000094);
-        }
-        else {
-          iVar17 = *(int *)(in_stack_00000094 + 0x14) << 1;
-        }
-        if (iVar17 + iVar5 < param_6) {
-          lVar13 = -1;
-          lVar11 = -2;
-          param_6 = iVar17 + iVar5;
-        }
-      }
-      lVar16 = -2;
-      param_3 = param_3 - (unsigned __int64)*(unsigned int *)(param_1 + 0x564);
-      uVar10 = (uVar15 ^ (__int64)iVar4) - (__int64)iVar4;
-      do {
-        (**(int (***)())(param_1 + 0x9b8))
-                  (param_3,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,0,lVar16,
-                   *(unsigned int *)(param_1 + 0x904),*(unsigned int *)(param_1 + 0x618));
-        iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-        uVar8 = (unsigned __int64)((int)(lVar16 + uVar9) >> 0x1f);
-        uVar8 = (lVar16 + uVar9 ^ uVar8) - uVar8;
-        if (((int)uVar10 < 0x9f) && ((int)uVar8 < 0x9f)) {
-          iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094) +
-                  *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094);
-        }
-        else {
-          iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-        }
-        if (iVar5 + iVar4 < param_6) {
-          lVar13 = 0;
-          lVar11 = lVar16;
-          param_6 = iVar5 + iVar4;
-        }
-        uVar12 = (unsigned int)lVar11;
-        uVar14 = (unsigned int)lVar13;
-        lVar16 = lVar16 + 1;
-      } while (lVar16 < 0);
-      (**(int (***)())(param_1 + 0x9b8))
-                (param_3,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,1,
-                 0xfffffffffffffffe,*(unsigned int *)(param_1 + 0x904),
-                 *(unsigned int *)(param_1 + 0x618));
-      iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-      uVar8 = (unsigned __int64)((int)(uVar15 + 1) >> 0x1f);
-      uVar10 = (unsigned __int64)((int)(uVar9 - 2) >> 0x1f);
-      uVar8 = (uVar15 + 1 ^ uVar8) - uVar8;
-      uVar10 = (uVar9 - 2 ^ uVar10) - uVar10;
-      if (((int)uVar8 < 0x9f) && ((int)uVar10 < 0x9f)) {
-        iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094) +
-                *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094);
-      }
-      else {
-        iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-      }
-      if (param_6 <= iVar5 + iVar4) goto LAB_82ea1a1c;
-      uVar12 = 0xfffffffe;
-      param_6 = iVar5 + iVar4;
-    }
-    else {
-      uVar9 = (unsigned __int64)in_stack_0000008c;
-      uVar15 = (unsigned __int64)in_stack_00000084;
-      if (in_stack_00000054 != 0) {
-        (**(int (***)())(param_1 + 0x9b8))
-                  (param_3 + -1,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,
-                   0xffffffffffffffff,2,*(unsigned int *)(param_1 + 0x904),
-                   *(unsigned int *)(param_1 + 0x618));
-        iVar5 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-        uVar8 = (unsigned __int64)((int)(uVar15 - 1) >> 0x1f);
-        uVar10 = (unsigned __int64)((int)(uVar9 + 2) >> 0x1f);
-        uVar8 = (uVar15 - 1 ^ uVar8) - uVar8;
-        uVar10 = (uVar9 + 2 ^ uVar10) - uVar10;
-        if (((int)uVar8 < 0x9f) && ((int)uVar10 < 0x9f)) {
-          iVar17 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                           in_stack_00000094) +
-                   *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                           in_stack_00000094);
-        }
-        else {
-          iVar17 = *(int *)(in_stack_00000094 + 0x14) << 1;
-        }
-        if (iVar17 + iVar5 < param_6) {
-          lVar13 = -1;
-          lVar11 = 2;
-          param_6 = iVar17 + iVar5;
-        }
-      }
-      lVar16 = 1;
-      uVar10 = (uVar15 ^ (__int64)iVar4) - (__int64)iVar4;
-      do {
-        (**(int (***)())(param_1 + 0x9b8))
-                  (param_3,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,0,lVar16,
-                   *(unsigned int *)(param_1 + 0x904),*(unsigned int *)(param_1 + 0x618));
-        iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-        uVar8 = (unsigned __int64)((int)(lVar16 + uVar9) >> 0x1f);
-        uVar8 = (lVar16 + uVar9 ^ uVar8) - uVar8;
-        if (((int)uVar10 < 0x9f) && ((int)uVar8 < 0x9f)) {
-          iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094) +
-                  *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094);
-        }
-        else {
-          iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-        }
-        if (iVar5 + iVar4 < param_6) {
-          lVar13 = 0;
-          lVar11 = lVar16;
-          param_6 = iVar5 + iVar4;
-        }
-        uVar12 = (unsigned int)lVar11;
-        uVar14 = (unsigned int)lVar13;
-        lVar16 = lVar16 + 1;
-      } while ((int)lVar16 < 3);
-      (**(int (***)())(param_1 + 0x9b8))
-                (param_3,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,1,2,
-                 *(unsigned int *)(param_1 + 0x904),*(unsigned int *)(param_1 + 0x618));
-      iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-      uVar8 = (unsigned __int64)((int)(uVar15 + 1) >> 0x1f);
-      uVar10 = (unsigned __int64)((int)(uVar9 + 2) >> 0x1f);
-      uVar8 = (uVar15 + 1 ^ uVar8) - uVar8;
-      uVar10 = (uVar9 + 2 ^ uVar10) - uVar10;
-      if (((int)uVar8 < 0x9f) && ((int)uVar10 < 0x9f)) {
-        iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094) +
-                *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094);
-      }
-      else {
-        iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-      }
-      if (param_6 <= iVar5 + iVar4) goto LAB_82ea1a1c;
-      uVar12 = 2;
-      param_6 = iVar5 + iVar4;
-    }
-    uVar14 = 1;
-  }
-  else if (iVar5 == 0) {
-    iVar4 = (int)in_stack_0000008c >> 0x1f;
-    if (iVar17 == -1) {
-      uVar15 = (unsigned __int64)in_stack_0000008c;
-      uVar9 = (unsigned __int64)in_stack_00000084;
-      if (param_7 != 0) {
-        (**(int (***)())(param_1 + 0x9b8))
-                  ((param_3 - (unsigned __int64)*(unsigned int *)(param_1 + 0x564)) + -1,
-                   (unsigned __int64)*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,0xfffffffffffffffe,
-                   0xffffffffffffffff,*(unsigned int *)(param_1 + 0x904),
-                   *(unsigned int *)(param_1 + 0x618));
-        iVar5 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-        uVar8 = (unsigned __int64)((int)(uVar9 - 2) >> 0x1f);
-        uVar10 = (unsigned __int64)((int)(uVar15 - 1) >> 0x1f);
-        uVar8 = (uVar9 - 2 ^ uVar8) - uVar8;
-        uVar10 = (uVar15 - 1 ^ uVar10) - uVar10;
-        if (((int)uVar8 < 0x9f) && ((int)uVar10 < 0x9f)) {
-          iVar17 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                           in_stack_00000094) +
-                   *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                           in_stack_00000094);
-        }
-        else {
-          iVar17 = *(int *)(in_stack_00000094 + 0x14) << 1;
-        }
-        if (iVar17 + iVar5 < param_6) {
-          lVar13 = -2;
-          lVar11 = -1;
-          param_6 = iVar17 + iVar5;
-        }
-      }
-      lVar16 = -2;
-      uVar10 = (uVar15 ^ (__int64)iVar4) - (__int64)iVar4;
-      do {
-        (**(int (***)())(param_1 + 0x9b8))
-                  (param_3 + -1,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,lVar16,0,
-                   *(unsigned int *)(param_1 + 0x904),*(unsigned int *)(param_1 + 0x618));
-        iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-        uVar8 = (unsigned __int64)((int)(lVar16 + uVar9) >> 0x1f);
-        uVar8 = (lVar16 + uVar9 ^ uVar8) - uVar8;
-        if (((int)uVar8 < 0x9f) && ((int)uVar10 < 0x9f)) {
-          iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094) +
-                  *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094);
-        }
-        else {
-          iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-        }
-        if (iVar5 + iVar4 < param_6) {
-          lVar11 = 0;
-          lVar13 = lVar16;
-          param_6 = iVar5 + iVar4;
-        }
-        uVar12 = (unsigned int)lVar11;
-        uVar14 = (unsigned int)lVar13;
-        lVar16 = lVar16 + 1;
-      } while (lVar16 < 0);
-      (**(int (***)())(param_1 + 0x9b8))
-                (param_3 + -1,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,
-                 0xfffffffffffffffe,1,*(unsigned int *)(param_1 + 0x904),
-                 *(unsigned int *)(param_1 + 0x618));
-      iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-      uVar8 = (unsigned __int64)((int)(uVar9 - 2) >> 0x1f);
-      uVar10 = (unsigned __int64)((int)(uVar15 + 1) >> 0x1f);
-      uVar8 = (uVar9 - 2 ^ uVar8) - uVar8;
-      uVar10 = (uVar15 + 1 ^ uVar10) - uVar10;
-      if (((int)uVar8 < 0x9f) && ((int)uVar10 < 0x9f)) {
-        iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094) +
-                *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094);
-      }
-      else {
-        iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-      }
-      if (iVar5 + iVar4 < param_6) {
-        uVar14 = 0xfffffffe;
-        uVar12 = 1;
-        param_6 = iVar5 + iVar4;
-      }
-    }
-    else {
-      uVar15 = (unsigned __int64)in_stack_0000008c;
-      uVar9 = (unsigned __int64)in_stack_00000084;
-      if (param_7 != 0) {
-        (**(int (***)())(param_1 + 0x9b8))
-                  (param_3 - (unsigned __int64)*(unsigned int *)(param_1 + 0x564),
-                   (unsigned __int64)*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,2,0xffffffffffffffff
-                   ,*(unsigned int *)(param_1 + 0x904),*(unsigned int *)(param_1 + 0x618));
-        iVar5 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-        uVar8 = (unsigned __int64)((int)(uVar9 + 2) >> 0x1f);
-        uVar10 = (unsigned __int64)((int)(uVar15 - 1) >> 0x1f);
-        uVar8 = (uVar9 + 2 ^ uVar8) - uVar8;
-        uVar10 = (uVar15 - 1 ^ uVar10) - uVar10;
-        if (((int)uVar8 < 0x9f) && ((int)uVar10 < 0x9f)) {
-          iVar17 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                           in_stack_00000094) +
-                   *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                           in_stack_00000094);
-        }
-        else {
-          iVar17 = *(int *)(in_stack_00000094 + 0x14) << 1;
-        }
-        if (iVar17 + iVar5 < param_6) {
-          lVar13 = 2;
-          lVar11 = -1;
-          param_6 = iVar17 + iVar5;
-        }
-      }
-      lVar16 = 1;
-      uVar10 = (uVar15 ^ (__int64)iVar4) - (__int64)iVar4;
-      do {
-        (**(int (***)())(param_1 + 0x9b8))
-                  (param_3,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,lVar16,0,
-                   *(unsigned int *)(param_1 + 0x904),*(unsigned int *)(param_1 + 0x618));
-        iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-        uVar8 = (unsigned __int64)((int)(lVar16 + uVar9) >> 0x1f);
-        uVar8 = (lVar16 + uVar9 ^ uVar8) - uVar8;
-        if (((int)uVar8 < 0x9f) && ((int)uVar10 < 0x9f)) {
-          iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094) +
-                  *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094);
-        }
-        else {
-          iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-        }
-        if (iVar5 + iVar4 < param_6) {
-          lVar11 = 0;
-          lVar13 = lVar16;
-          param_6 = iVar5 + iVar4;
-        }
-        uVar12 = (unsigned int)lVar11;
-        uVar14 = (unsigned int)lVar13;
-        lVar16 = lVar16 + 1;
-      } while ((int)lVar16 < 3);
-      (**(int (***)())(param_1 + 0x9b8))
-                (param_3,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,2,1,
-                 *(unsigned int *)(param_1 + 0x904),*(unsigned int *)(param_1 + 0x618));
-      iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-      uVar8 = (unsigned __int64)((int)(uVar9 + 2) >> 0x1f);
-      uVar10 = (unsigned __int64)((int)(uVar15 + 1) >> 0x1f);
-      uVar8 = (uVar9 + 2 ^ uVar8) - uVar8;
-      uVar10 = (uVar15 + 1 ^ uVar10) - uVar10;
-      if (((int)uVar8 < 0x9f) && ((int)uVar10 < 0x9f)) {
-        iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094) +
-                *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar8 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094);
-      }
-      else {
-        iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-      }
-      if (iVar5 + iVar4 < param_6) {
-        uVar14 = 2;
-        uVar12 = 1;
-        param_6 = iVar5 + iVar4;
-      }
-    }
-  }
-  else {
-    uVar15 = (unsigned __int64)in_stack_00000084;
-    if (iVar17 == -1) {
-      if (iVar5 == -1) {
-        uVar2 = *(unsigned int *)(param_1 + 0x564);
-        lVar16 = -2;
-        do {
-          uVar10 = lVar16 + (unsigned __int64)in_stack_0000008c;
-          lVar3 = -2;
-          uVar9 = (unsigned __int64)((int)uVar10 >> 0x1f);
-          uVar9 = (uVar10 ^ uVar9) - uVar9;
-          do {
-            (**(int (***)())(param_1 + 0x9b8))
-                      ((param_3 - (unsigned __int64)uVar2) + -1,*(unsigned int *)(param_1 + 0x564),
-                       in_stack_0000006c,0x10,lVar3,lVar16,*(unsigned int *)(param_1 + 0x904),
-                       *(unsigned int *)(param_1 + 0x618));
-            iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-            uVar10 = (unsigned __int64)((int)(lVar3 + uVar15) >> 0x1f);
-            uVar10 = (lVar3 + uVar15 ^ uVar10) - uVar10;
-            if (((int)uVar10 < 0x9f) && ((int)uVar9 < 0x9f)) {
-              iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar9 & 0xffffffff) << 2)) * 4 +
-                              in_stack_00000094) +
-                      *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                              in_stack_00000094);
-            }
-            else {
-              iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-            }
-            if (iVar5 + iVar4 < param_6) {
-              lVar11 = lVar16;
-              lVar13 = lVar3;
-              param_6 = iVar5 + iVar4;
-            }
-            uVar12 = (unsigned int)lVar11;
-            uVar14 = (unsigned int)lVar13;
-            lVar3 = lVar3 + 1;
-          } while (lVar3 < 0);
-          lVar16 = lVar16 + 1;
-        } while (lVar16 < 0);
-      }
-      else {
-        lVar16 = 1;
-        do {
-          uVar10 = lVar16 + (unsigned __int64)in_stack_0000008c;
-          lVar3 = -2;
-          uVar9 = (unsigned __int64)((int)uVar10 >> 0x1f);
-          uVar9 = (uVar10 ^ uVar9) - uVar9;
-          do {
-            (**(int (***)())(param_1 + 0x9b8))
-                      (param_3 + -1,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,lVar3,
-                       lVar16,*(unsigned int *)(param_1 + 0x904),*(unsigned int *)(param_1 + 0x618));
-            iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-            uVar10 = (unsigned __int64)((int)(lVar3 + uVar15) >> 0x1f);
-            uVar10 = (lVar3 + uVar15 ^ uVar10) - uVar10;
-            if (((int)uVar10 < 0x9f) && ((int)uVar9 < 0x9f)) {
-              iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar9 & 0xffffffff) << 2)) * 4 +
-                              in_stack_00000094) +
-                      *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                              in_stack_00000094);
-            }
-            else {
-              iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-            }
-            if (iVar5 + iVar4 < param_6) {
-              lVar11 = lVar16;
-              lVar13 = lVar3;
-              param_6 = iVar5 + iVar4;
-            }
-            uVar12 = (unsigned int)lVar11;
-            uVar14 = (unsigned int)lVar13;
-            lVar3 = lVar3 + 1;
-          } while (lVar3 < 0);
-          lVar16 = lVar16 + 1;
-        } while ((int)lVar16 < 3);
-      }
-    }
-    else if (iVar5 == -1) {
-      uVar2 = *(unsigned int *)(param_1 + 0x564);
-      lVar16 = -2;
-      do {
-        lVar3 = 1;
-        uVar9 = (unsigned __int64)((int)(lVar16 + (unsigned __int64)in_stack_0000008c) >> 0x1f);
-        uVar9 = (lVar16 + (unsigned __int64)in_stack_0000008c ^ uVar9) - uVar9;
-        do {
-          (**(int (***)())(param_1 + 0x9b8))
-                    (param_3 - (unsigned __int64)uVar2,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,
-                     0x10,lVar3,lVar16,*(unsigned int *)(param_1 + 0x904),
-                     *(unsigned int *)(param_1 + 0x618));
-          iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-          uVar10 = (unsigned __int64)((int)(lVar3 + uVar15) >> 0x1f);
-          uVar10 = (lVar3 + uVar15 ^ uVar10) - uVar10;
-          if (((int)uVar10 < 0x9f) && ((int)uVar9 < 0x9f)) {
-            iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar9 & 0xffffffff) << 2)) * 4 +
-                            in_stack_00000094) +
-                    *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                            in_stack_00000094);
-          }
-          else {
-            iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-          }
-          if (iVar5 + iVar4 < param_6) {
-            lVar11 = lVar16;
-            lVar13 = lVar3;
-            param_6 = iVar5 + iVar4;
-          }
-          uVar12 = (unsigned int)lVar11;
-          uVar14 = (unsigned int)lVar13;
-          lVar3 = lVar3 + 1;
-        } while ((int)lVar3 < 3);
-        lVar16 = lVar16 + 1;
-      } while (lVar16 < 0);
-    }
-    else {
-      lVar16 = 1;
-      do {
-        lVar3 = 1;
-        uVar9 = (unsigned __int64)((int)(lVar16 + (unsigned __int64)in_stack_0000008c) >> 0x1f);
-        uVar9 = (lVar16 + (unsigned __int64)in_stack_0000008c ^ uVar9) - uVar9;
-        do {
-          (**(int (***)())(param_1 + 0x9b8))
-                    (param_3,*(unsigned int *)(param_1 + 0x564),in_stack_0000006c,0x10,lVar3,lVar16,
-                     *(unsigned int *)(param_1 + 0x904),*(unsigned int *)(param_1 + 0x618));
-          iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10,0x10);
-          uVar10 = (unsigned __int64)((int)(lVar3 + uVar15) >> 0x1f);
-          uVar10 = (lVar3 + uVar15 ^ uVar10) - uVar10;
-          if (((int)uVar10 < 0x9f) && ((int)uVar9 < 0x9f)) {
-            iVar5 = *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar9 & 0xffffffff) << 2)) * 4 +
-                            in_stack_00000094) +
-                    *(int *)(*(int *)(&lbl_831898B8 + (int)((uVar10 & 0xffffffff) << 2)) * 4 +
-                            in_stack_00000094);
-          }
-          else {
-            iVar5 = *(int *)(in_stack_00000094 + 0x14) << 1;
-          }
-          if (iVar5 + iVar4 < param_6) {
-            lVar11 = lVar16;
-            lVar13 = lVar3;
-            param_6 = iVar5 + iVar4;
-          }
-          uVar12 = (unsigned int)lVar11;
-          uVar14 = (unsigned int)lVar13;
-          lVar3 = lVar3 + 1;
-        } while ((int)lVar3 < 3);
-        lVar16 = lVar16 + 1;
-      } while ((int)lVar16 < 3);
-    }
-  }
-LAB_82ea1a1c:
-  *in_stack_000000a4 = uVar14;
-  *in_stack_000000ac = uVar12;
-  *in_stack_000000b4 = param_6;
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[496];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r11 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int ctr = 0;
 
+    r17 = r8;
+    r8 = (unsigned int)(*(const unsigned int *)((stack + (396))));
+    r22 = (unsigned int)(*(const unsigned int *)((stack + (324))));
+    r11 = 0x0FFF0000u;
+    r31 = r3;
+    r27 = (unsigned int)(*(const unsigned int *)((stack + (340))));
+    r28 = (unsigned int)(*(const unsigned int *)((stack + (332))));
+    r19 = r4;
+    r21 = r5;
+    r18 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (12))));
+    r30 = 0;
+    r11 = r11 | 0xFFFFu;
+    r29 = 0;
+    r16 = 0;
+    r15 = 0;
+    r3 = (unsigned int)(-(int)r22);
+    if (((r9) == (0))) goto L_82EA0B64;
+    r5 = r3;
+    if (((int)(r3) > (int)(r28))) goto L_82EA0B64;
+    r4 = (r7 << 3);
+    r8 = r28 - r3;
+    r4 = r4 - r7;
+    r8 = r8 + (1);
+    r4 = r4 + r6;
+    r4 = r4 + (-7);
+    ctr = r8;
+L_82EA0B3C:
+    r8 = r4 + r5;
+    r8 = (r8 << 2);
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r27))));
+    if (((int)(r8) >= (int)(r11))) goto L_82EA0B5C;
+    r11 = r8;
+    r30 = r5;
+    r29 = -1;
+L_82EA0B5C:
+    r5 = r5 + (1);
+    if (--ctr != 0) goto L_82EA0B3C;
+L_82EA0B64:
+    if (((r22) == (0))) goto L_82EA0B98;
+    r8 = (r7 << 3);
+    r8 = r8 - r7;
+    r5 = r8 + r6;
+    r8 = (r5 << 2);
+    r4 = r8 + r27;
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (-4))));
+    if (((int)(r8) >= (int)(r11))) goto L_82EA0B98;
+    r11 = r8;
+    r30 = -1;
+    r29 = 0;
+L_82EA0B98:
+    if (((r28) == (0))) goto L_82EA0BCC;
+    r8 = (r7 << 3);
+    r8 = r8 - r7;
+    r8 = r8 + r6;
+    r5 = r8 + (1);
+    r4 = (r5 << 2);
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r4) + (int)(r27))));
+    if (((int)(r8) >= (int)(r11))) goto L_82EA0BCC;
+    r11 = r8;
+    r30 = 1;
+    r29 = 0;
+L_82EA0BCC:
+    if (((r10) == (0))) goto L_82EA0C24;
+    r8 = r3;
+    if (((int)(r3) > (int)(r28))) goto L_82EA0C24;
+    r10 = r7 + (1);
+    r7 = r28 - r3;
+    r5 = (r10 << 3);
+    r7 = r7 + (1);
+    r10 = r5 - r10;
+    r6 = r10 + r6;
+    ctr = r7;
+L_82EA0BFC:
+    r10 = r6 + r8;
+    r7 = (r10 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r27))));
+    if (((int)(r10) >= (int)(r11))) goto L_82EA0C1C;
+    r11 = r10;
+    r30 = r8;
+    r29 = 1;
+L_82EA0C1C:
+    r8 = r8 + (1);
+    if (--ctr != 0) goto L_82EA0BFC;
+L_82EA0C24:
+    r20 = 16;
+    if (((r30) == (0))) goto L_82EA1528;
+    if (((r29) == (0))) goto L_82EA1030;
+    r27 = (unsigned int)(*(const unsigned int *)((stack + (388))));
+    r25 = (unsigned int)(*(const unsigned int *)((stack + (372))));
+    r28 = (unsigned int)(*(const unsigned int *)((stack + (348))));
+    if (((r30) != (-1))) goto L_82EA0E3C;
+    r22 = (unsigned int)(*(const unsigned int *)((stack + (380))));
+    if (((r29) != (-1))) goto L_82EA0D4C;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r29 = -2;
+    r11 = r21 - r11;
+    r24 = r11 + (-1);
+    r11 = (unsigned int)&lbl_831898B8;
+    r26 = (unsigned int)&lbl_831898B8;
+L_82EA0C70:
+    r11 = r29 + r22;
+    r30 = -2;
+    r10 = (unsigned int)((int)r11 >> 31);
+    r9 = (r11 ^ r10);
+    r23 = r9 - r10;
+L_82EA0C84:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r8 = r29;
+    r7 = r30;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r6 = 16;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r5 = r28;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r3 = r24;
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r28;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r30 + r25;
+    r9 = (unsigned int)((int)r10 >> 31);
+    r8 = (r10 ^ r9);
+    r11 = r8 - r9;
+    if (((int)(r11) > (int)(158))) goto L_82EA0D18;
+    if (((int)(r23) > (int)(158))) goto L_82EA0D18;
+    r11 = (r11 << 2);
+    r10 = (r23 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r26))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r26))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r27))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r27))));
+    r11 = r11 + r10;
+    goto L_82EA0D20;
+L_82EA0D18:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
+    r11 = (r11 << 1);
+L_82EA0D20:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA0D38;
+    r17 = r11;
+    r16 = r30;
+    r15 = r29;
+L_82EA0D38:
+    r30 = r30 + (1);
+    if (((int)(r30) < (int)(0))) goto L_82EA0C84;
+    r29 = r29 + (1);
+    if (((int)(r29) < (int)(0))) goto L_82EA0C70;
+    goto L_82EA1A1C;
+L_82EA0D4C:
+    r11 = (unsigned int)&lbl_831898B8;
+    r23 = r21 + (-1);
+    r29 = 1;
+    r26 = (unsigned int)&lbl_831898B8;
+L_82EA0D5C:
+    r11 = r29 + r22;
+    r30 = -2;
+    r10 = (unsigned int)((int)r11 >> 31);
+    r9 = (r11 ^ r10);
+    r24 = r9 - r10;
+L_82EA0D70:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r8 = r29;
+    r7 = r30;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r6 = 16;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r5 = r28;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r3 = r23;
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r28;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r30 + r25;
+    r9 = (unsigned int)((int)r10 >> 31);
+    r8 = (r10 ^ r9);
+    r11 = r8 - r9;
+    if (((int)(r11) > (int)(158))) goto L_82EA0E04;
+    if (((int)(r24) > (int)(158))) goto L_82EA0E04;
+    r11 = (r11 << 2);
+    r10 = (r24 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r26))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r26))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r27))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r27))));
+    r11 = r11 + r10;
+    goto L_82EA0E0C;
+L_82EA0E04:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
+    r11 = (r11 << 1);
+L_82EA0E0C:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA0E24;
+    r17 = r11;
+    r16 = r30;
+    r15 = r29;
+L_82EA0E24:
+    r30 = r30 + (1);
+    if (((int)(r30) < (int)(0))) goto L_82EA0D70;
+    r29 = r29 + (1);
+    if (((int)(r29) <= (int)(2))) goto L_82EA0D5C;
+    goto L_82EA1A1C;
+L_82EA0E3C:
+    if (((r29) != (-1))) goto L_82EA0F3C;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r29 = -2;
+    r22 = (unsigned int)(*(const unsigned int *)((stack + (380))));
+    r23 = r21 - r11;
+    r11 = (unsigned int)&lbl_831898B8;
+    r26 = (unsigned int)&lbl_831898B8;
+L_82EA0E5C:
+    r11 = r29 + r22;
+    r30 = 1;
+    r10 = (unsigned int)((int)r11 >> 31);
+    r9 = (r11 ^ r10);
+    r24 = r9 - r10;
+L_82EA0E70:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r8 = r29;
+    r7 = r30;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r6 = 16;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r5 = r28;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r3 = r23;
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r28;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r30 + r25;
+    r9 = (unsigned int)((int)r10 >> 31);
+    r8 = (r10 ^ r9);
+    r11 = r8 - r9;
+    if (((int)(r11) > (int)(158))) goto L_82EA0F04;
+    if (((int)(r24) > (int)(158))) goto L_82EA0F04;
+    r11 = (r11 << 2);
+    r10 = (r24 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r26))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r26))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r27))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r27))));
+    r11 = r11 + r10;
+    goto L_82EA0F0C;
+L_82EA0F04:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
+    r11 = (r11 << 1);
+L_82EA0F0C:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA0F24;
+    r17 = r11;
+    r16 = r30;
+    r15 = r29;
+L_82EA0F24:
+    r30 = r30 + (1);
+    if (((int)(r30) <= (int)(2))) goto L_82EA0E70;
+    r29 = r29 + (1);
+    if (((int)(r29) < (int)(0))) goto L_82EA0E5C;
+    goto L_82EA1A1C;
+L_82EA0F3C:
+    r11 = (unsigned int)&lbl_831898B8;
+    r23 = (unsigned int)(*(const unsigned int *)((stack + (380))));
+    r29 = 1;
+    r26 = (unsigned int)&lbl_831898B8;
+L_82EA0F4C:
+    r11 = r29 + r23;
+    r30 = 1;
+    r10 = (unsigned int)((int)r11 >> 31);
+    r9 = (r11 ^ r10);
+    r24 = r9 - r10;
+L_82EA0F60:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r8 = r29;
+    r7 = r30;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r6 = 16;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r5 = r28;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r3 = r21;
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r28;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r30 + r25;
+    r9 = (unsigned int)((int)r10 >> 31);
+    r8 = (r10 ^ r9);
+    r11 = r8 - r9;
+    if (((int)(r11) > (int)(158))) goto L_82EA0FF4;
+    if (((int)(r24) > (int)(158))) goto L_82EA0FF4;
+    r11 = (r11 << 2);
+    r10 = (r24 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r26))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r26))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r27))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r27))));
+    r11 = r11 + r10;
+    goto L_82EA0FFC;
+L_82EA0FF4:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
+    r11 = (r11 << 1);
+L_82EA0FFC:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA1014;
+    r17 = r11;
+    r16 = r30;
+    r15 = r29;
+L_82EA1014:
+    r30 = r30 + (1);
+    if (((int)(r30) <= (int)(2))) goto L_82EA0F60;
+    r29 = r29 + (1);
+    if (((int)(r29) <= (int)(2))) goto L_82EA0F4C;
+    goto L_82EA1A1C;
+L_82EA1030:
+    r29 = (unsigned int)(*(const unsigned int *)((stack + (348))));
+    r11 = (unsigned int)&lbl_831898B8;
+    if (((r30) != (-1))) goto L_82EA12B4;
+    r27 = (unsigned int)(*(const unsigned int *)((stack + (388))));
+    r23 = (unsigned int)(*(const unsigned int *)((stack + (380))));
+    r24 = (unsigned int)&lbl_831898B8;
+    r25 = (unsigned int)(*(const unsigned int *)((stack + (372))));
+    if (((r9) == (0))) goto L_82EA1120;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r8 = -1;
+    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r7 = -2;
+    r11 = r21 - r4;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r6 = 16;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r5 = r29;
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    r3 = r11 + (-1);
+    ctr = r30;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r11 = r25 + (-2);
+    r10 = r23 + (-1);
+    r9 = (unsigned int)((int)r11 >> 31);
+    r8 = (unsigned int)((int)r10 >> 31);
+    r7 = (r11 ^ r9);
+    r6 = (r10 ^ r8);
+    r11 = r7 - r9;
+    r10 = r6 - r8;
+    if (((int)(r11) > (int)(158))) goto L_82EA1100;
+    if (((int)(r10) > (int)(158))) goto L_82EA1100;
+    r11 = (r11 << 2);
+    r10 = (r10 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r24))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r24))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r27))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r27))));
+    r11 = r11 + r10;
+    goto L_82EA1108;
+L_82EA1100:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
+    r11 = (r11 << 1);
+L_82EA1108:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA1120;
+    r17 = r11;
+    r16 = -2;
+    r15 = -1;
+L_82EA1120:
+    r11 = (unsigned int)((int)r23 >> 31);
+    r28 = r21 + (-1);
+    r10 = (r23 ^ r11);
+    r30 = -2;
+    r26 = r10 - r11;
+L_82EA1134:
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    r8 = 0;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r7 = r30;
+    r6 = 16;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r5 = r29;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r3 = r28;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r30 + r25;
+    r9 = (unsigned int)((int)r10 >> 31);
+    r8 = (r10 ^ r9);
+    r11 = r8 - r9;
+    if (((int)(r11) > (int)(158))) goto L_82EA11C8;
+    if (((int)(r26) > (int)(158))) goto L_82EA11C8;
+    r11 = (r11 << 2);
+    r10 = (r26 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r24))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r24))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r27))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r27))));
+    r11 = r11 + r10;
+    goto L_82EA11D0;
+L_82EA11C8:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
+    r11 = (r11 << 1);
+L_82EA11D0:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA11E8;
+    r17 = r11;
+    r16 = r30;
+    r15 = 0;
+L_82EA11E8:
+    r30 = r30 + (1);
+    if (((int)(r30) < (int)(0))) goto L_82EA1134;
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    r8 = 1;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r7 = -2;
+    r6 = 16;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r5 = r29;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r3 = r28;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r25 + (-2);
+    r9 = r23 + (1);
+    r8 = (unsigned int)((int)r10 >> 31);
+    r7 = (unsigned int)((int)r9 >> 31);
+    r6 = (r10 ^ r8);
+    r5 = (r9 ^ r7);
+    r11 = r6 - r8;
+    r10 = r5 - r7;
+    if (((int)(r11) > (int)(158))) goto L_82EA1294;
+    if (((int)(r10) > (int)(158))) goto L_82EA1294;
+    r11 = (r11 << 2);
+    r10 = (r10 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r24))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r24))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r27))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r27))));
+    r11 = r11 + r10;
+    goto L_82EA129C;
+L_82EA1294:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
+    r11 = (r11 << 1);
+L_82EA129C:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA1A1C;
+    r16 = -2;
+    r15 = 1;
+    goto L_82EA1A18;
+L_82EA12B4:
+    r28 = (unsigned int)(*(const unsigned int *)((stack + (388))));
+    r24 = (unsigned int)(*(const unsigned int *)((stack + (380))));
+    r26 = (unsigned int)(*(const unsigned int *)((stack + (372))));
+    if (((r9) == (0))) goto L_82EA1394;
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r8 = -1;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r7 = 2;
+    r4 = r3;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r6 = 16;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r5 = r29;
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    r3 = r21 - r3;
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r11 = r26 + (2);
+    r10 = r24 + (-1);
+    r9 = (unsigned int)((int)r11 >> 31);
+    r8 = (unsigned int)((int)r10 >> 31);
+    r7 = (r11 ^ r9);
+    r6 = (r10 ^ r8);
+    r11 = r7 - r9;
+    r10 = r6 - r8;
+    if (((int)(r11) > (int)(158))) goto L_82EA1374;
+    if (((int)(r10) > (int)(158))) goto L_82EA1374;
+    r11 = (r11 << 2);
+    r10 = (r10 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r27))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r27))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r28))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r28))));
+    r11 = r11 + r10;
+    goto L_82EA137C;
+L_82EA1374:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (20))));
+    r11 = (r11 << 1);
+L_82EA137C:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA1394;
+    r17 = r11;
+    r16 = 2;
+    r15 = -1;
+L_82EA1394:
+    r11 = (unsigned int)((int)r24 >> 31);
+    r30 = 1;
+    r10 = (r24 ^ r11);
+    r25 = r10 - r11;
+L_82EA13A4:
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    r8 = 0;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r7 = r30;
+    r6 = 16;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r5 = r29;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r3 = r21;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r30 + r26;
+    r9 = (unsigned int)((int)r10 >> 31);
+    r8 = (r10 ^ r9);
+    r11 = r8 - r9;
+    if (((int)(r11) > (int)(158))) goto L_82EA1438;
+    if (((int)(r25) > (int)(158))) goto L_82EA1438;
+    r11 = (r11 << 2);
+    r10 = (r25 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r27))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r27))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r28))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r28))));
+    r11 = r11 + r10;
+    goto L_82EA1440;
+L_82EA1438:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (20))));
+    r11 = (r11 << 1);
+L_82EA1440:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA1458;
+    r17 = r11;
+    r16 = r30;
+    r15 = 0;
+L_82EA1458:
+    r30 = r30 + (1);
+    if (((int)(r30) <= (int)(2))) goto L_82EA13A4;
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    r8 = 1;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r7 = 2;
+    r6 = 16;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r5 = r29;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r3 = r21;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r26 + (2);
+    r9 = r24 + (1);
+    r8 = (unsigned int)((int)r10 >> 31);
+    r7 = (unsigned int)((int)r9 >> 31);
+    r6 = (r10 ^ r8);
+    r5 = (r9 ^ r7);
+    r11 = r6 - r8;
+    r10 = r5 - r7;
+    if (((int)(r11) > (int)(158))) goto L_82EA1508;
+    if (((int)(r10) > (int)(158))) goto L_82EA1508;
+    r11 = (r11 << 2);
+    r10 = (r10 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r27))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r27))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r28))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r28))));
+    r11 = r11 + r10;
+    goto L_82EA1510;
+L_82EA1508:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (20))));
+    r11 = (r11 << 1);
+L_82EA1510:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA1A1C;
+    r16 = 2;
+    r15 = 1;
+    goto L_82EA1A18;
+L_82EA1528:
+    r29 = (unsigned int)(*(const unsigned int *)((stack + (348))));
+    r11 = (unsigned int)&lbl_831898B8;
+    if (((r29) != (-1))) goto L_82EA17AC;
+    r26 = (unsigned int)(*(const unsigned int *)((stack + (388))));
+    r25 = (unsigned int)(*(const unsigned int *)((stack + (380))));
+    r24 = (unsigned int)&lbl_831898B8;
+    r23 = (unsigned int)(*(const unsigned int *)((stack + (372))));
+    if (((r22) == (0))) goto L_82EA1618;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r8 = -2;
+    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r7 = -1;
+    r11 = r21 - r4;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r6 = 16;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r5 = r29;
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    r3 = r11 + (-1);
+    ctr = r30;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r11 = r23 + (-1);
+    r10 = r25 + (-2);
+    r9 = (unsigned int)((int)r11 >> 31);
+    r8 = (unsigned int)((int)r10 >> 31);
+    r7 = (r11 ^ r9);
+    r6 = (r10 ^ r8);
+    r11 = r7 - r9;
+    r10 = r6 - r8;
+    if (((int)(r11) > (int)(158))) goto L_82EA15F8;
+    if (((int)(r10) > (int)(158))) goto L_82EA15F8;
+    r11 = (r11 << 2);
+    r10 = (r10 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r24))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r24))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r26))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r26))));
+    r11 = r11 + r10;
+    goto L_82EA1600;
+L_82EA15F8:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (20))));
+    r11 = (r11 << 1);
+L_82EA1600:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA1618;
+    r17 = r11;
+    r16 = -1;
+    r15 = -2;
+L_82EA1618:
+    r11 = (unsigned int)((int)r23 >> 31);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r30 = -2;
+    r9 = (r23 ^ r11);
+    r27 = r21 - r10;
+    r28 = r9 - r11;
+L_82EA1630:
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    r8 = r30;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r7 = 0;
+    r6 = 16;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r5 = r29;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r3 = r27;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r30 + r25;
+    r9 = (unsigned int)((int)r10 >> 31);
+    r8 = (r10 ^ r9);
+    r11 = r8 - r9;
+    if (((int)(r28) > (int)(158))) goto L_82EA16C4;
+    if (((int)(r11) > (int)(158))) goto L_82EA16C4;
+    r11 = (r11 << 2);
+    r10 = (r28 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r24))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r24))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r26))));
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r26))));
+    r11 = r11 + r10;
+    goto L_82EA16CC;
+L_82EA16C4:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (20))));
+    r11 = (r11 << 1);
+L_82EA16CC:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA16E4;
+    r17 = r11;
+    r16 = 0;
+    r15 = r30;
+L_82EA16E4:
+    r30 = r30 + (1);
+    if (((int)(r30) < (int)(0))) goto L_82EA1630;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r8 = -2;
+    r7 = 1;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r6 = 16;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r5 = r29;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r3 = r27;
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r23 + (1);
+    r9 = r25 + (-2);
+    r8 = (unsigned int)((int)r10 >> 31);
+    r7 = (unsigned int)((int)r9 >> 31);
+    r6 = (r10 ^ r8);
+    r5 = (r9 ^ r7);
+    r11 = r6 - r8;
+    r10 = r5 - r7;
+    if (((int)(r11) > (int)(158))) goto L_82EA1790;
+    if (((int)(r10) > (int)(158))) goto L_82EA1790;
+    r11 = (r11 << 2);
+    r10 = (r10 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r24))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r24))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r26))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r26))));
+    r11 = r11 + r10;
+    goto L_82EA1798;
+L_82EA1790:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (20))));
+    r11 = (r11 << 1);
+L_82EA1798:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA1A1C;
+    r15 = -2;
+    goto L_82EA1A14;
+L_82EA17AC:
+    r27 = (unsigned int)(*(const unsigned int *)((stack + (388))));
+    r26 = (unsigned int)(*(const unsigned int *)((stack + (380))));
+    r24 = (unsigned int)(*(const unsigned int *)((stack + (372))));
+    if (((r22) == (0))) goto L_82EA1888;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r8 = 2;
+    r7 = -1;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r6 = 16;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r5 = r29;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    r3 = r21 + (-1);
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r24 + (-1);
+    r9 = r26 + (2);
+    r8 = (unsigned int)((int)r10 >> 31);
+    r7 = (unsigned int)((int)r9 >> 31);
+    r6 = (r10 ^ r8);
+    r5 = (r9 ^ r7);
+    r11 = r6 - r8;
+    r10 = r5 - r7;
+    if (((int)(r11) > (int)(158))) goto L_82EA1868;
+    if (((int)(r10) > (int)(158))) goto L_82EA1868;
+    r11 = (r11 << 2);
+    r10 = (r10 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r25))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r25))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r27))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r27))));
+    r11 = r11 + r10;
+    goto L_82EA1870;
+L_82EA1868:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
+    r11 = (r11 << 1);
+L_82EA1870:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA1888;
+    r17 = r11;
+    r16 = -1;
+    r15 = 2;
+L_82EA1888:
+    r11 = (unsigned int)((int)r24 >> 31);
+    r30 = 1;
+    r10 = (r24 ^ r11);
+    r28 = r10 - r11;
+L_82EA1898:
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    r8 = r30;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r7 = 0;
+    r6 = 16;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r5 = r29;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r3 = r21;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r30 + r26;
+    r9 = (unsigned int)((int)r10 >> 31);
+    r8 = (r10 ^ r9);
+    r11 = r8 - r9;
+    if (((int)(r28) > (int)(158))) goto L_82EA192C;
+    if (((int)(r11) > (int)(158))) goto L_82EA192C;
+    r11 = (r11 << 2);
+    r10 = (r28 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r25))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r25))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r27))));
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r27))));
+    r11 = r11 + r10;
+    goto L_82EA1934;
+L_82EA192C:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
+    r11 = (r11 << 1);
+L_82EA1934:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA194C;
+    r17 = r11;
+    r16 = 0;
+    r15 = r30;
+L_82EA194C:
+    r30 = r30 + (1);
+    if (((int)(r30) <= (int)(2))) goto L_82EA1898;
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
+    r8 = 2;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2488))));
+    r7 = 1;
+    r6 = 16;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1560))));
+    r5 = r29;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2308))));
+    r3 = r21;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r7 = 16;
+    r6 = 16;
+    ctr = r18;
+    r5 = r29;
+    r4 = 16;
+    r3 = r19;
+    r3 = ((unsigned int (*)())ctr)();
+    r10 = r24 + (1);
+    r9 = r26 + (2);
+    r8 = (unsigned int)((int)r10 >> 31);
+    r7 = (unsigned int)((int)r9 >> 31);
+    r6 = (r10 ^ r8);
+    r5 = (r9 ^ r7);
+    r11 = r6 - r8;
+    r10 = r5 - r7;
+    if (((int)(r11) > (int)(158))) goto L_82EA19FC;
+    if (((int)(r10) > (int)(158))) goto L_82EA19FC;
+    r11 = (r11 << 2);
+    r10 = (r10 << 2);
+    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r25))));
+    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r25))));
+    r7 = (r9 << 2);
+    r6 = (r8 << 2);
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r27))));
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r27))));
+    r11 = r11 + r10;
+    goto L_82EA1A04;
+L_82EA19FC:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
+    r11 = (r11 << 1);
+L_82EA1A04:
+    r11 = r11 + r3;
+    if (((int)(r11) >= (int)(r17))) goto L_82EA1A1C;
+    r15 = 2;
+L_82EA1A14:
+    r16 = 1;
+L_82EA1A18:
+    r17 = r11;
+L_82EA1A1C:
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (404))));
+    r10 = (unsigned int)(*(const unsigned int *)((stack + (412))));
+    r9 = (unsigned int)(*(const unsigned int *)((stack + (420))));
+    *(unsigned int *)((r11)) = (unsigned int)(r16);
+    *(unsigned int *)((r10)) = (unsigned int)(r15);
+    *(unsigned int *)((r9)) = (unsigned int)(r17);
+    return;
+}

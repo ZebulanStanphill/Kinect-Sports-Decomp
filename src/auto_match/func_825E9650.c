@@ -1,126 +1,103 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_70;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_825665B0();
 extern int fn_82588BB8();
-extern V16 vectorMergeHighWord();
-extern V16 vectorMergeLowWord();
-extern void *memcpy(void *, const void *, unsigned int);
 
-
-void fn_825E9650(int *param_1)
-
+__vector4 fn_825E9650(unsigned int r3)
 {
-  int iVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float *pfVar5;
-  int in_r0;
-  float *pfVar6;
-  __int64 lVar7;
-  unsigned char in_vs32 [16];
-  unsigned char auVar8 [16];
-  unsigned char in_vs33 [16];
-  unsigned char in_vs34 [16];
-  unsigned char in_vs35 [16];
-  unsigned char in_vs36 [16];
-  unsigned char auVar9 [16];
-  unsigned char in_vs39 [16];
-  unsigned char in_vs40 [16];
-  unsigned char auVar10 [16];
-  unsigned char auVar11 [16];
-  unsigned char auVar12 [16];
-  unsigned char in_vs43 [16];
-  unsigned char in_vs44 [16];
-  unsigned char auVar13 [16];
-  unsigned char in_vs45 [16];
-  unsigned char auVar14 [16];
-  unsigned char in_vs61 [16];
-  unsigned char in_vs62 [16];
-  unsigned char in_vs63 [16];
-  float fVar15;
-  float fVar16;
-  float fVar17;
-  float fVar18;
-  float in_register_00010060;
-  float in_register_00010064;
-  float in_register_00010068;
-  float in_vr6;
-  float fVar19;
-  float fVar20;
-  float fVar21;
-  float fVar22;
-  float in_register_000100a0;
-  float in_register_000100a4;
-  float in_register_000100a8;
-  float in_vr10;
-  unsigned char auStack_70 [16];
-  unsigned char auStack_60 [16];
-  unsigned char auStack_50 [16];
-  unsigned char auStack_40 [64];
-  
-  iVar1 = *param_1;
-  param_1[0x329] = (unsigned int)(*(int *)(*(int *)(iVar1 + 0x844) + 0x358) != 0);
-  param_1[0x328] = *(int *)(iVar1 + 0x4c0);
-  fn_825665B0(iVar1,iVar1 + 0x4c0,param_1 + 0x32c,param_1 + 0x33c);
-  pfVar6 = (float *)((unsigned int)(param_1 + 0x344) & 0xfffffff0);
-  fVar15 = *pfVar6;
-  fVar16 = pfVar6[1];
-  fVar17 = pfVar6[2];
-  fVar18 = pfVar6[3];{ V16 _vt0 = vectorMergeHighWord(in_vs43,in_vs44); memcpy(auVar10, &_vt0, 16); }{ V16 _vt1 = vectorMergeHighWord(in_vs45,in_vs32); memcpy(auVar11, &_vt1, 16); }
-  pfVar6 = (float *)((unsigned int)(param_1 + 0x338) & 0xfffffff0);
-  fVar19 = *pfVar6;
-  fVar20 = pfVar6[1];
-  fVar21 = pfVar6[2];
-  fVar22 = pfVar6[3];{ V16 _vt2 = vectorMergeLowWord(in_vs45,in_vs32); memcpy(auVar8, &_vt2, 16); }{ V16 _vt3 = vectorMergeLowWord(in_vs43,in_vs44); memcpy(auVar13, &_vt3, 16); }{ V16 _vt4 = vectorMergeHighWord(auVar11,auVar10); memcpy(auVar9, &_vt4, 16); }{ V16 _vt5 = vectorMergeLowWord(auVar11,auVar10); memcpy(auVar12, &_vt5, 16); }
-  vectorMergeHighWord(auVar8,auVar13);{ V16 _vt6 = vectorMergeLowWord(auVar8,auVar13); memcpy(auVar8, &_vt6, 16); }
-  pfVar6 = (float *)(in_r0 + (int)(param_1 + 0x32c) & 0xfffffff0);
-  pfVar5 = (float *)((unsigned int)(param_1 + 0x334) & 0xfffffff0);
-  fVar2 = *pfVar6 * fVar15 + pfVar6[1] * fVar16 + pfVar6[2] * fVar17 + pfVar6[3] * fVar18;
-  fVar3 = *pfVar5 * in_register_00010060 + pfVar5[1] * in_register_00010064 +
-          pfVar5[2] * in_register_00010068 + pfVar5[3] * in_vr6;
-  param_1[0x34c] = *(int *)(iVar1 + 0x6c4);
-  fVar4 = fVar19 * in_register_000100a0 + fVar20 * in_register_000100a4 +
-          fVar21 * in_register_000100a8 + fVar22 * in_vr10;
-  param_1[0x34d] = *(int *)(iVar1 + 0x6c8);
-  fVar15 = fVar19 * fVar15 + fVar20 * fVar16 + fVar21 * fVar17 + fVar22 * fVar18;{ V16 _vt7 = vectorMergeHighWord(auVar10,in_vs33); memcpy(auVar11, &_vt7, 16); }{ V16 _vt8 = vectorMergeHighWord(in_vs35,in_vs45); memcpy(auVar14, &_vt8, 16); }{ V16 _vt9 = vectorMergeHighWord(auVar13,in_vs43); memcpy(auVar13, &_vt9, 16); }{ V16 _vt10 = vectorMergeHighWord(in_vs34,in_vs63); memcpy(auVar10, &_vt10, 16); }
-  vectorMergeHighWord(auVar11,auVar14);
-  param_1[0x34e] = *(int *)(iVar1 + 0x6cc);{ V16 _vt11 = vectorMergeHighWord(auVar12,auVar8); memcpy(auVar8, &_vt11, 16); }
-  pfVar6 = (float *)((unsigned int)(auStack_70 + in_r0) & 0xfffffff0);
-  *pfVar6 = fVar2;
-  pfVar6[1] = fVar2;
-  pfVar6[2] = fVar2;
-  pfVar6[3] = fVar2;{ V16 _vt12 = vectorMergeHighWord(in_vs36,in_vs40); memcpy(auVar11, &_vt12, 16); }{ V16 _vt13 = vectorMergeHighWord(in_vs62,in_vs61); memcpy(auVar12, &_vt13, 16); }{ V16 _vt14 = vectorMergeHighWord(auVar9,in_vs39); memcpy(auVar9, &_vt14, 16); }
-  vectorMergeHighWord(auVar11,auVar10);
-  vectorMergeHighWord(auVar13,auVar12);
-  vectorMergeHighWord(auVar9,auVar8);
-  pfVar6 = (float *)((unsigned int)(auStack_60 + in_r0) & 0xfffffff0);
-  *pfVar6 = fVar4;
-  pfVar6[1] = fVar4;
-  pfVar6[2] = fVar4;
-  pfVar6[3] = fVar4;
-  pfVar6 = (float *)((unsigned int)(auStack_50 + in_r0) & 0xfffffff0);
-  *pfVar6 = fVar3;
-  pfVar6[1] = fVar3;
-  pfVar6[2] = fVar3;
-  pfVar6[3] = fVar3;
-  pfVar6 = (float *)((unsigned int)(auStack_40 + in_r0) & 0xfffffff0);
-  *pfVar6 = fVar15;
-  pfVar6[1] = fVar15;
-  pfVar6[2] = fVar15;
-  pfVar6[3] = fVar15;
-  fn_82588BB8(auStack_70,param_1 + 0x34f);
-  pfVar6 = (float *)(param_1 + 0x360);
-  lVar7 = 6;
-  do {
-    pfVar5 = pfVar6 + 4;
-    pfVar6 = pfVar6 + 4;
-    *pfVar6 = -*pfVar5;
-    lVar7 = lVar7 + -1;
-  } while (lVar7 != 0);
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[448];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0;
+    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31;
+    unsigned int ctr = 0;
 
+    r30 = (unsigned int)(*(const unsigned int *)((r3)));
+    r31 = r3;
+    r29 = r3 + (3312);
+    r28 = r3 + (3248);
+    r4 = r30 + (1216);
+    r6 = r29;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (2116))));
+    r5 = r28;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (856))));
+    r10 = r11 + (-1);
+    *(unsigned int *)(((char *)(r3) + (3236))) = (unsigned int)(r11);
+    r3 = r30;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1216))));
+    *(unsigned int *)(((char *)(r31) + (3232))) = (unsigned int)(r11);
+    r3 = (unsigned int)fn_825665B0(r3, r4, r5);
+    r10 = 48;
+    r11 = 16;
+    v13 = *(const __vector4 *)(r29);
+    r9 = 32;
+    r8 = ((unsigned int)stack) + (80);
+    r7 = ((unsigned int)stack) + (96);
+    v12 = *(const __vector4 *)(((const char *)(r29) + (48)));
+    r6 = ((unsigned int)stack) + (112);
+    v11 = *(const __vector4 *)(((const char *)(r29) + (16)));
+    r5 = ((unsigned int)stack) + (128);
+    v0 = *(const __vector4 *)(((const char *)(r29) + (32)));
+    r4 = r31 + (3388);
+    v9 = __vmrghw(v11, v12);
+    v8 = *(const __vector4 *)(((const char *)(r28) + (16)));
+    v10 = __vmrghw(v13, v0);
+    v7 = *(const __vector4 *)(((const char *)(r28) + (48)));
+    v0 = __vmrglw(v13, v0);
+    r3 = ((unsigned int)stack) + (80);
+    v12 = __vmrglw(v11, v12);
+    v6 = __vmrghw(v10, v9);
+    v10 = __vmrglw(v10, v9);
+    v5 = __vmrghw(v0, v12);
+    v0 = __vmrglw(v0, v12);
+    v4 = __vmsum4fp(v8, v6);
+    v2 = __vmsum4fp(v8, v10);
+    v13 = *(const __vector4 *)(r28);
+    v31 = __vmsum4fp(v8, v0);
+    v9 = __vmsum4fp(v13, v6);
+    v11 = *(const __vector4 *)(((const char *)(r28) + (32)));
+    v3 = __vmsum4fp(v13, v10);
+    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1732))));
+    v1 = __vmsum4fp(v13, v5);
+    v13 = __vmsum4fp(v13, v0);
+    v29 = __vmsum4fp(v11, v0);
+    v30 = __vmsum4fp(v11, v10);
+    v12 = __vmsum4fp(v11, v6);
+    *(unsigned int *)(((char *)(r31) + (3376))) = (unsigned int)(r27);
+    v10 = __vmsum4fp(v7, v10);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1736))));
+    v11 = __vmsum4fp(v11, v5);
+    *(unsigned int *)(((char *)(r31) + (3380))) = (unsigned int)(r11);
+    v0 = __vmsum4fp(v7, v0);
+    v9 = __vmrghw(v9, v1);
+    v6 = __vmsum4fp(v7, v6);
+    v13 = __vmrghw(v3, v13);
+    v8 = __vmsum4fp(v8, v5);
+    v12 = __vmrghw(v12, v11);
+    v7 = __vmsum4fp(v7, v5);
+    v5 = __vmrghw(v2, v31);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1740))));
+    v13 = __vmrghw(v9, v13);
+    *(unsigned int *)(((char *)(r31) + (3384))) = (unsigned int)(r11);
+    v0 = __vmrghw(v10, v0);
+    *(__vector4 *)(r8) = v13;
+    v8 = __vmrghw(v4, v8);
+    v9 = __vmrghw(v30, v29);
+    v11 = __vmrghw(v6, v7);
+    v10 = __vmrghw(v8, v5);
+    v12 = __vmrghw(v12, v9);
+    v0 = __vmrghw(v11, v0);
+    *(__vector4 *)(r7) = v10;
+    *(__vector4 *)(r6) = v12;
+    *(__vector4 *)(r5) = v0;
+    r3 = (unsigned int)fn_82588BB8(r3, r4, r5);
+    r11 = 6;
+    r10 = r31 + (3456);
+    ctr = r11;
+L_825E97A8:
+    f0 = (double)(*(const float *)(((char *)(r10) + (16))));
+    f0 = (-f0);
+    *(float *)(((char *)(r10) + (16))) = (float)(f0);
+    if (--ctr != 0) goto L_825E97A8;
+    return v1;
+}

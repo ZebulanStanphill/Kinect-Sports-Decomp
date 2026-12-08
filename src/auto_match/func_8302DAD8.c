@@ -1,8 +1,26 @@
-typedef unsigned char bool;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
 #define true 1
 #define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
 extern int fn_82FAB9C0();
-extern int fn_8302C7A8();
+extern unsigned char fn_8302C7A8();
 extern int fn_8302CB50();
 extern int fn_8302CE08();
 extern int fn_8302CF58();
@@ -10,91 +28,95 @@ extern int fn_8302D480();
 extern int fn_8302D5C8();
 extern unsigned int lbl_832642E0;
 
+/* WARNING: Inlined function: __savegprlr_18 */
 
-unsigned __int64 fn_8302DAD8(int param_1,unsigned __int64 param_2,unsigned short *param_3,unsigned int *param_4)
+ulonglong fn_8302DAD8(void *param_1,undefined8 param_2,undefined2 *param_3,uint *param_4)
 
 {
   bool bVar1;
-  unsigned __int64 uVar2;
-  unsigned char bVar5;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  unsigned char abStack_80 [128];
+  ulonglong uVar2;
+  uchar uVar6;
+  uint uVar4;
+  int iVar5;
+  ulonglong uVar3;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  uchar auStack_80 [8];
   
-  uVar10 = 0;
+  uVar11 = 0;
   *param_3 = 0;
   *param_4 = 0;
-  uVar8 = 0;
-  uVar2 = (**(int (***)())(**(int **)(param_1 + 0x88) + 0xc))();
-  uVar4 = uVar8;
+  uVar9 = 0;
+  uVar2 = (**(code **)(**(int **)((int)param_1 + 0x88) + 0xc))();
+  uVar3 = uVar9;
   if ((uVar2 & 0xffffffff) != 0) {
     if ((uVar2 & 0xffffffff) == 1) {
-      uVar3 = (**(int (***)())(**(int **)(param_1 + 0x88) + 0x10))(*(int **)(param_1 + 0x88),0);
-      *param_4 = (int)uVar3;
-      uVar4 = fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,uVar3);
+      uVar4 = (**(code **)(**(int **)((int)param_1 + 0x88) + 0x10))
+                        (*(int **)((int)param_1 + 0x88),0);
+      *param_4 = uVar4;
+      iVar5 = fn_82FAB9C0(lbl_832642E0 + 4,uVar4);
+      uVar3 = (ulonglong)iVar5;
     }
     else {
-      uVar6 = 0;
-      bVar1 = false;
       uVar7 = 0;
-      uVar9 = 0;
-      if ((*(unsigned char *)(param_1 + 0x11f) & 0xe0) == 0x20) {
-        uVar7 = fn_8302CE08(param_1,param_2);
-        uVar4 = uVar7;
+      bVar1 = false;
+      uVar8 = 0;
+      uVar10 = 0;
+      if ((*(byte *)((int)param_1 + 0x11f) & 0xe0) == 0x20) {
+        uVar8 = fn_8302CE08(param_1,param_2);
+        uVar3 = uVar8;
       }
       else {
-        uVar9 = fn_8302CF58(param_1,uVar2 & 0xffff,param_2);
-        uVar4 = uVar9;
+        uVar10 = fn_8302CF58(param_1,uVar2 & 0xffff,param_2);
+        uVar3 = uVar10;
       }
-      if ((uVar4 & 0xffffffff) != 0) {
+      if ((uVar3 & 0xffffffff) != 0) {
         do {
-          abStack_80[0] = 1;
+          auStack_80[0] = '\x01';
           if (bVar1) {
-            uVar10 = (uVar10 & 0xffff) + 1 & 0xffff;
-            uVar10 = -(unsigned __int64)(uVar10 < uVar2) & uVar10;
-            bVar5 = fn_8302C7A8(param_1,uVar9,uVar10);
-            if (bVar5 != 0) {
-              fn_8302D480(param_1,uVar9,uVar10);
+            uVar11 = (uVar11 & 0xffff) + 1 & 0xffff;
+            uVar11 = -(ulonglong)(uVar11 < uVar2) & uVar11;
+            uVar6 = fn_8302C7A8(param_1,(int)uVar10,(int)uVar11);
+            if (uVar6 != '\0') {
+              fn_8302D480(param_1,uVar10,uVar11);
             }
           }
-          else if ((*(unsigned char *)(param_1 + 0x11f) & 0xe0) == 0x20) {
-            uVar10 = fn_8302CB50(param_1,uVar7);
-            bVar5 = abStack_80[0];
+          else if ((*(byte *)((int)param_1 + 0x11f) & 0xe0) == 0x20) {
+            uVar11 = fn_8302CB50(param_1,uVar8);
+            uVar6 = auStack_80[0];
           }
           else {
-            uVar10 = fn_8302D5C8(param_1,uVar9,abStack_80,0);
-            bVar5 = abStack_80[0];
+            uVar11 = fn_8302D5C8(param_1,uVar10,auStack_80,0);
+            uVar6 = auStack_80[0];
           }
-          if (bVar5 == 0) {
+          if (uVar6 == '\0') {
             if (!bVar1) {
-              return uVar8;
+              return uVar9;
             }
           }
           else {
-            uVar3 = (**(int (***)())(**(int **)(param_1 + 0x88) + 0x10))
-                              (*(int **)(param_1 + 0x88),uVar10);
-            *param_4 = (int)uVar3;
-            uVar8 = fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4,uVar3);
-            if ((uVar8 & 0xffffffff) != 0) {
-              *param_3 = (short)uVar10;
-              return uVar8;
+            uVar4 = (**(code **)(**(int **)((int)param_1 + 0x88) + 0x10))
+                              (*(int **)((int)param_1 + 0x88),uVar11);
+            *param_4 = uVar4;
+            iVar5 = fn_82FAB9C0(lbl_832642E0 + 4,uVar4);
+            uVar9 = (ulonglong)iVar5;
+            if (iVar5 != 0) {
+              *param_3 = (short)uVar11;
+              return uVar9;
             }
           }
-          if ((((uVar6 & 0xffffffff) == 0) && ((*(unsigned char *)(param_1 + 0x11f) & 0xe0) == 0)) &&
-             ((*(unsigned char *)(param_1 + 0x11e) & 0xc) != 4)) {
+          if ((((uVar7 & 0xffffffff) == 0) && ((*(byte *)((int)param_1 + 0x11f) & 0xe0) == 0)) &&
+             ((*(byte *)((int)param_1 + 0x11e) & 0xc) != 4)) {
             bVar1 = true;
           }
-          uVar6 = uVar6 + 1;
-          uVar4 = uVar8;
-        } while ((uVar6 & 0xffffffff) < (uVar2 & 0xffffffff));
+          uVar7 = uVar7 + 1;
+          uVar3 = uVar9;
+        } while ((uVar7 & 0xffffffff) < (uVar2 & 0xffffffff));
       }
     }
   }
-  return uVar4;
+  return uVar3;
 }
-

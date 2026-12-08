@@ -1,0 +1,101 @@
+#include "xdk/vectorintrinsics.h"
+
+extern int fn_824B43C0();
+extern int fn_824B44C8();
+extern float fn_824B5CF0();
+extern float fn_82539560();
+extern double lbl_821954B0;
+extern unsigned int lbl_821C04B4[];
+extern unsigned int lbl_821CA45C[];
+extern float lbl_831C4558;
+extern float ltcg_pool_0_0f;
+
+double fn_824B5B88(unsigned int r3, unsigned int r4)
+{
+    __declspec(align(16)) unsigned char stack_buf[416];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r5 = 0, r6 = 0, r7 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __vector4 v0;
+
+    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (60))));
+    r11 = (unsigned int)&lbl_831C4558;
+    r30 = r3;
+    r10 = (unsigned int)(0 - (int)r27);
+    r31 = (unsigned int)&lbl_831C4558;
+    r10 = (unsigned int)(0 - (int)r27);
+    r11 = (r11 & 0xFFFFFFFCu);
+    r28 = r11 + (9);
+    f2 = (double)(*(const float *)(((char *)(r31) + (8))));
+    r11 = (r10 & 0xFFFFFFFCu);
+    f1 = (double)(*(const float *)(((char *)(r31) + (4))));
+    r29 = r4;
+    r3 = r4;
+    r4 = r28;
+    r5 = r11 + (8);
+    f1 = fn_824B5CF0(r3, r4, r5, f1, f2);
+    *(float *)(((char *)(r30) + (80))) = (float)(f1);
+    r11 = (unsigned int)(0 - (int)r27);
+    f1 = (double)(*(const float *)(((char *)(r31) + (16))));
+    r5 = r28;
+    f2 = (double)(*(const float *)(((char *)(r31) + (20))));
+    r3 = r29;
+    r11 = (r11 & 0xFFFFFFFCu);
+    r4 = r11 + (10);
+    f1 = fn_824B5CF0(r3, r4, r5, f1, f2);
+    *(float *)(((char *)(r30) + (76))) = (float)(f1);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
+    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
+    r4 = r29;
+    r3 = ((unsigned int)stack) + (96);
+    if (((r11) == (0))) goto L_824B5C3C;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (60))));
+    r11 = (unsigned int)(0 - (int)r11);
+    r11 = (r11 & 0xFFFFFFFCu);
+    r6 = r11 + (10);
+    r3 = (unsigned int)fn_824B44C8(r3, r4, r5);
+    goto L_824B5C64;
+L_824B5C3C:
+    r11 = (unsigned int)&lbl_821C04B4;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (60))));
+    r6 = ((unsigned int)stack) + (80);
+    r11 = (unsigned int)&lbl_821C04B4;
+    r10 = (unsigned int)(0 - (int)r10);
+    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
+    r11 = (r11 & 0xFFFFFFFCu);
+    r7 = r11 + (10);
+    r3 = (unsigned int)fn_824B43C0(r3, r4, r5, r6);
+L_824B5C64:
+    r11 = ((unsigned int)stack) + (96);
+    f3 = (double)(*(const float *)(((char *)(r31) + (36))));
+    r10 = ((unsigned int)stack) + (96);
+    f2 = (double)(*(const float *)(((char *)(r31) + (32))));
+    v0 = *(const __vector4 *)(r11);
+    r11 = (unsigned int)&lbl_821CA45C;
+    *(__vector4 *)(r10) = v0;
+    r10 = (unsigned int)&ltcg_pool_0_0f;
+    r11 = (unsigned int)&lbl_821CA45C;
+    f1 = (double)(*(const float *)((stack + (100))));
+    f4 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    f5 = (double)(*(const float *)(((char *)(r11) + (4))));
+    f1 = fn_82539560(f1, f2, f3, f4, f5);
+    *(float *)(((char *)(r30) + (72))) = (float)(f1);
+    r11 = (unsigned int)&lbl_821954B0;
+    f13 = (double)(*(const float *)((r31)));
+    f12 = (double)(*(const float *)(((char *)(r31) + (12))));
+    r11 = (unsigned int)&lbl_821954B0;
+    f0 = (double)(*(const float *)(((char *)(r31) + (24))));
+    f0 = (double)(float)(f1 * f0);
+    f11 = (double)(*(const float *)(((char *)(r30) + (80))));
+    r11 = r11 + (40);
+    f0 = (double)(float)(f11 * f13 + f0);
+    f10 = (double)(*(const float *)(((char *)(r30) + (76))));
+    f0 = (double)(float)(f12 * f10 + f0);
+    f13 = (double)(float)(f0 - f5);
+    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
+    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r10 = (r9 | r10);
+    f13 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
+    f1 = (f13 >= 0.0) ? f5 : f0;
+    return f1;
+}

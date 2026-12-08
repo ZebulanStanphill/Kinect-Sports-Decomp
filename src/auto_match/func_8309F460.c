@@ -1,70 +1,51 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_70;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_830A5D78();
-extern unsigned int lbl_82187DE1;
+extern unsigned int lbl_82187DE0[];
 
-
-void fn_8309F460(int param_1,unsigned __int64 param_2,int param_3,int param_4,unsigned __int64 param_5)
-
+void fn_8309F460(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned char *pbVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  int iVar6;
-  unsigned __int64 in_r0;
-  unsigned int uVar7;
-  unsigned char *pbVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned char auStack_70 [16];
-  unsigned char auStack_60 [16];
-  unsigned char auStack_50 [80];
-  
-  bVar1 = *(unsigned char *)(param_1 + 2);
-  uVar7 = (unsigned int)bVar1;
-  if ((unsigned int)bVar1 < (unsigned int)*(unsigned char *)(param_1 + 3) + (unsigned int)bVar1) {
-    pbVar8 = &lbl_82187DE1 + uVar7;
-    do {
-      pbVar3 = pbVar8 + -1;
-      bVar1 = *pbVar8;
-      pbVar8 = pbVar8 + 1;
-      bVar2 = *pbVar8;
-      puVar4 = (unsigned int *)((unsigned int)*pbVar3 + param_3 & 0xfffffff0);
-      uVar9 = puVar4[1];
-      uVar10 = puVar4[2];
-      uVar11 = puVar4[3];
-      iVar6 = (int)in_r0;
-      puVar5 = (unsigned int *)((unsigned int)(auStack_60 + iVar6) & 0xfffffff0);
-      *puVar5 = *puVar4;
-      puVar5[1] = uVar9;
-      puVar5[2] = uVar10;
-      puVar5[3] = uVar11;
-      puVar4 = (unsigned int *)((unsigned int)bVar1 + param_3 & 0xfffffff0);
-      uVar9 = puVar4[1];
-      uVar10 = puVar4[2];
-      uVar11 = puVar4[3];
-      puVar5 = (unsigned int *)((unsigned int)(auStack_70 + iVar6) & 0xfffffff0);
-      *puVar5 = *puVar4;
-      puVar5[1] = uVar9;
-      puVar5[2] = uVar10;
-      puVar5[3] = uVar11;
-      puVar4 = (unsigned int *)((unsigned int)bVar2 + param_4 & 0xfffffff0);
-      uVar9 = puVar4[1];
-      uVar10 = puVar4[2];
-      uVar11 = puVar4[3];
-      puVar5 = (unsigned int *)((unsigned int)(auStack_50 + iVar6) & 0xfffffff0);
-      *puVar5 = *puVar4;
-      puVar5[1] = uVar9;
-      puVar5[2] = uVar10;
-      puVar5[3] = uVar11;
-      fn_830A5D78(auStack_70,param_2,param_5);
-      uVar7 = uVar7 + 1;
-    } while ((int)uVar7 < (int)((unsigned int)*(unsigned char *)(param_1 + 3) + (unsigned int)*(unsigned char *)(param_1 + 2)));
-  }
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[448];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __vector4 v0, v12, v13;
 
+    r30 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (2))));
+    r29 = r3;
+    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (3))));
+    r27 = r4;
+    r28 = r5;
+    r11 = r11 + r30;
+    r26 = r6;
+    r25 = r7;
+    if (((int)(r30) >= (int)(r11))) goto L_8309F4FC;
+    r11 = (unsigned int)&lbl_82187DE0;
+    r11 = (unsigned int)&lbl_82187DE0;
+    r11 = r11 + (1);
+    r31 = r30 + r11;
+L_8309F4A4:
+    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (-1))));
+    r10 = ((unsigned int)stack) + (96);
+    r6 = (unsigned int)(*(const unsigned char *)((r31)));
+    r8 = ((unsigned int)stack) + (80);
+    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1))));
+    r31 = (unsigned int)(((char *)(r31) + (1)));
+    r9 = ((unsigned int)stack) + (112);
+    r5 = r25;
+    r4 = r27;
+    v0 = *(const __vector4 *)(((const char *)(r7) + (int)(r28)));
+    r3 = ((unsigned int)stack) + (80);
+    *(__vector4 *)(r10) = v0;
+    v13 = *(const __vector4 *)(((const char *)(r6) + (int)(r28)));
+    *(__vector4 *)(r8) = v13;
+    v12 = *(const __vector4 *)(((const char *)(r11) + (int)(r26)));
+    *(__vector4 *)(r9) = v12;
+    r3 = (unsigned int)fn_830A5D78(r3, r4, r5);
+    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (3))));
+    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (2))));
+    r30 = r30 + (1);
+    r8 = r11 + r10;
+    if (((int)(r30) < (int)(r8))) goto L_8309F4A4;
+L_8309F4FC:
+    return;
+}

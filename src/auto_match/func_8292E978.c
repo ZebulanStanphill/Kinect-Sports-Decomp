@@ -1,21 +1,43 @@
-extern unsigned int fn_829B2110;
-extern unsigned int fn_829B2710;
-extern unsigned int fn_829B3080;
-extern unsigned int fn_829B30E0;
-extern unsigned int fn_829B3140;
-extern unsigned int fn_829B3158;
-extern unsigned int lbl_8202F09C;
-#define CONCAT44(a, b) ((unsigned __int64)(((unsigned __int64)(a) << 32) | (unsigned __int64)(unsigned int)(b)))
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-unsigned int * fn_8292E978(unsigned int *param_1,int param_2)
+extern int fn_82924CD8();
+extern int fn_829B2110();
+extern int fn_829B2710();
+extern int fn_829B3080();
+extern int fn_829B30E0();
+extern int fn_829B3140();
+extern int fn_829B3158();
+extern unsigned int lbl_8202F09C;
+extern int memcpy();
+
+undefined4 * fn_8292E978(undefined4 *param_1,int param_2)
 
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int (**pcVar4)();
-  unsigned __int64 uVar5;
-  int (**pcVar6)();
+  uint uVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  code *pcVar4;
+  ulonglong uVar5;
+  code *pcVar6;
   
   fn_82924CD8(param_1,param_2,0,1);
   *param_1 = &lbl_8202F09C;
@@ -63,6 +85,6 @@ LAB_8292ea20:
   param_1[0x2f] = param_1[0x29];
   param_1[0x2e] = param_1[0x28] + 3 & 0xfffffffc;
   param_1[0x30] = param_1[0x2a];
-  param_1[0x3f] = *(unsigned int *)(param_2 + 0x40);
+  param_1[0x3f] = *(undefined4 *)(param_2 + 0x40);
   return param_1;
 }

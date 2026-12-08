@@ -1,48 +1,57 @@
-extern int fn_826214A8();
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern int ABS();
+extern void fn_826214A8();
 extern int fn_82621500();
-extern int XMemCpy();
-extern unsigned int lbl_821916FC;
-extern float lbl_82195590;
-extern float lbl_821955A0;
-extern float lbl_82195800;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+extern int fn_82A1DD38();
 
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-unsigned __int64 fn_825DC128(unsigned __int64 param_1,int param_2,__int64 param_3)
+undefined8 fn_825DC128(undefined8 param_1,int param_2,longlong param_3)
 
 {
   float fVar1;
   float fVar2;
-  float fVar3;
   
-  XMemCpy(param_2 + 0x130,param_2 + 0x378,0x124);
-  XMemCpy(param_2 + 0x254,param_3 + 0x9c,0x124);
-  fVar3 = ltcg_pool_0_0f;
-  fVar2 = lbl_821916FC;
+  fn_82A1DD38(param_2 + 0x130,param_2 + 0x378,0x124);
+  param_3 = param_3 + 0x9c;
+  fn_82A1DD38(param_2 + 0x254,param_3,0x124);
   fVar1 = *(float *)(param_2 + 0x6e4);
-  *(float *)(param_2 + 0xfbc) = ltcg_pool_0_0f;
-  if (fVar2 < fVar1 - *(float *)(param_2 + 0x104)) {
-    *(float *)(param_2 + 0x290) = fVar3;
+  *(undefined4 *)(param_2 + 0xfbc) = 0;
+  if (2.0 < fVar1 - *(float *)(param_2 + 0x104)) {
+    *(undefined4 *)(param_2 + 0x290) = 0;
   }
   fVar2 = *(float *)(param_2 + 0x290);
-  *(float *)(param_2 + 0xf78) = fVar3;
-  if ((fVar3 < fVar2) && ((float)(__int64)*(int *)(param_2 + 0xf4c) == fVar3)) {
+  *(undefined4 *)(param_2 + 0xf78) = 0;
+  if ((0.0 < fVar2) && ((float)(longlong)*(int *)(param_2 + 0xf4c) == 0.0)) {
     *(float *)(param_2 + 0xf48) = fVar1;
   }
-  if (fVar3 < fVar2) {
-    if ((float)(__int64)*(int *)(param_2 + 0xf4c) == fVar3) {
-      *(float *)(param_2 + 0xf48) = fVar1;
-      fn_826214A8((double)(lbl_821CA460 - fVar2),param_2 + 0xe78);
-    }
+  if ((0.0 < fVar2) && ((float)(longlong)*(int *)(param_2 + 0xf4c) == 0.0)) {
+    *(float *)(param_2 + 0xf48) = fVar1;
+    fn_826214A8((void *)(param_2 + 0xe78),1.0 - fVar2,(int)param_3);
   }
   *(int *)(param_2 + 0xf4c) = (int)*(float *)(param_2 + 0x290);
   if ((*(int *)(param_2 + 0x35c) != 0) ||
      (*(float *)(param_2 + 0xf88) < *(float *)(param_2 + 0x358))) {
-    fVar1 = (*(float *)(param_2 + 0x114) - *(float *)(param_2 + 0x734)) * lbl_82195590;
-    fVar1 = ABS((float)(((double)fVar1 - (double)(__int64)fVar1) * lbl_821955A0) * lbl_82195800) *
+    fVar1 = (*(float *)(param_2 + 0x114) - *(float *)(param_2 + 0x734)) * 0.15915494;
+    fVar1 = ABS((fVar1 - (float)(longlong)fVar1) * 6.2831855 * 0.31830987) *
             *(float *)(param_2 + 0x358);
     *(float *)(param_2 + 0xf8c) = fVar1;
     *(float *)(param_2 + 0xf88) = fVar1;
@@ -51,4 +60,3 @@ unsigned __int64 fn_825DC128(unsigned __int64 param_1,int param_2,__int64 param_
   fn_82621500((double)*(float *)(param_2 + 700),param_2 + 0xd60);
   return 1;
 }
-

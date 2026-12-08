@@ -1,6 +1,24 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_b0;
-extern unsigned int *auStack_b8;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
 extern int fn_82AC4188();
 extern int fn_82AC42D8();
 extern int fn_82AC4408();
@@ -8,142 +26,135 @@ extern int fn_82AC4558();
 extern int fn_82AC4650();
 extern int fn_82AC4708();
 extern int fn_82AC4830();
-extern unsigned int lbl_820D7A90;
-extern unsigned int uStack_9c;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_a4;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_c0;
+extern unsigned int jumptable_820D7A90;
 
+/* WARNING: Inlined function: __savegprlr_15 */
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
-
-unsigned __int64 fn_82AC4950(int param_1,int *param_2,unsigned int *param_3,int param_4)
+int fn_82AC4950(int param_1,int *param_2,uint *param_3,void *param_4)
 
 {
-  unsigned char bVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  unsigned int uVar13;
-  unsigned char *pbVar14;
-  unsigned char *pbVar15;
-  unsigned int *puVar16;
-  unsigned __int64 *puVar18;
-  unsigned int uVar19;
-  __int64 lVar17;
-  unsigned char bVar20;
-  unsigned int uVar21;
-  unsigned int *puVar22;
-  unsigned char abStack_d0 [8];
-  unsigned char abStack_c8 [8];
-  unsigned __int64 uStack_c0;
-  unsigned int auStack_b8 [2];
-  unsigned int auStack_b0 [2];
-  struct { unsigned int first; unsigned int second; } stack_pair_a8;
-
-  unsigned int uStack_a0;
-  unsigned int uStack_9c;
+  byte bVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  int iVar10;
+  int iVar11;
+  uint uVar12;
+  byte *pbVar13;
+  ulonglong *puVar14;
+  uint *puVar16;
+  uint uVar17;
+  longlong lVar15;
+  byte bVar18;
+  uint uVar19;
+  uint *puVar20;
+  uint *puVar21;
+  ulonglong uStack_d0;
+  ulonglong uStack_c8;
+  undefined8 uStack_c0;
+  ulonglong uStack_b8;
+  ulonglong uStack_b0;
+  uint uStack_a8;
+  uint uStack_a4;
+  uint uStack_a0;
+  uint uStack_9c;
   
-  iVar2 = *param_2;
-  puVar22 = (unsigned int *)(param_2 + iVar2 * 4 + 3);
-  uVar21 = param_2[iVar2 * 4 + 3];
-  uVar10 = uVar21 >> 0xd & 7;
-  uVar8 = uVar21 >> 0x13;
-  uVar21 = uVar21 >> 0x10 & 7;
-  if (((4 < uVar10) || (4 < uVar21)) || (puVar16 = param_3 + uVar8 + 1, *param_3 <= uVar8))
-  goto LAB_82ac4db8;
-  puVar18 = (unsigned __int64 *)(((int)uVar8 >> 1) * 0xc + param_1);
-  uStack_a0 = *(unsigned int *)puVar18;
-  stack_pair_a8.second = *(unsigned int *)(puVar18 + 1) >> 0x10;
-  stack_pair_a8.first = *(unsigned int *)(puVar18 + 1) << 0x10 | (unsigned int)*puVar18 >> 0x10;
-  uStack_9c = (unsigned int)*puVar18 & 0xffff;
-  uVar11 = CONCAT44(stack_pair_a8.first,stack_pair_a8.second);
-  if ((uVar8 & 1) == 0) {
-    uVar11 = *puVar18 & 0xffffffff0000ffff;
+  iVar11 = *param_2;
+  puVar20 = (uint *)(param_2 + iVar11 * 4 + 3);
+  uVar19 = param_2[iVar11 * 4 + 3];
+  uVar9 = uVar19 >> 0xd & 7;
+  uVar7 = uVar19 >> 0x13;
+  uVar19 = uVar19 >> 0x10 & 7;
+  if (((4 < uVar9) || (4 < uVar19)) || (puVar21 = param_3 + uVar7 + 1, *param_3 <= uVar7))
+  goto switchD_82ac4d68_default;
+  puVar16 = (uint *)(((int)uVar7 >> 1) * 0xc + param_1);
+  uStack_a4 = puVar16[2] >> 0x10;
+  uStack_a8 = puVar16[2] << 0x10 | puVar16[1] >> 0x10;
+  uStack_9c = puVar16[1] & 0xffff;
+  uStack_a0 = *puVar16;
+  (*((unsigned int *)(&(uStack_c0)) + 1)) = uStack_a4;
+  (*((unsigned int *)(&(uStack_c0)) + 0)) = uStack_a8;
+  if ((uVar7 & 1) == 0) {
+    (*((unsigned int *)(&(uStack_c0)) + 1)) = uStack_9c;
+    (*((unsigned int *)(&(uStack_c0)) + 0)) = *puVar16;
   }
-  uVar13 = *puVar16;
-  if (uVar13 >> 0x1e == 1) {
-    pbVar15 = (unsigned char *)(param_2 + iVar2 * 4 + 4);
-    if (pbVar15 == (unsigned char *)0x0) {
+  uVar12 = *puVar21;
+  if (uVar12 >> 0x1e == 1) {
+    pbVar13 = (byte *)(param_2 + iVar11 * 4 + 4);
+    if (pbVar13 == (byte *)0x0) {
 LAB_82ac4a4c:
-      uVar19 = 0;
+      uVar17 = 0;
     }
     else {
-      bVar20 = *pbVar15;
-      uVar19 = (unsigned int)bVar20;
-      if ((0x22 < bVar20) || (bVar20 == 0)) goto LAB_82ac4a4c;
+      bVar18 = *pbVar13;
+      uVar17 = (uint)bVar18;
+      if ((0x22 < bVar18) || (bVar18 == 0)) goto LAB_82ac4a4c;
     }
-    if ((uVar13 & 0x3f) == uVar19) {
+    if ((uVar12 & 0x3f) == uVar17) {
 LAB_82ac4a94:
-      uVar13 = *puVar16;
-      if (((((((uVar13 >> 0x19 & 1 << uVar10 & 0x1f) != 0) &&
-             ((uVar13 >> 0x14 & 1 << uVar21 & 0x1f) != 0)) &&
-            (uVar19 = *puVar22, (1 << (uVar19 >> 0xc & 1) & uVar13 >> 0x12 & 3) != 0)) &&
-           (((1 << (uVar19 >> 0xb & 1) & uVar13 >> 0x10 & 3) != 0 &&
-            ((1 << (uVar19 >> 10 & 1) & uVar13 >> 0xe & 3) != 0)))) &&
-          (((1 << (uVar19 >> 9 & 1) & uVar13 >> 0xc & 3) != 0 &&
-           (((1 << (uVar19 >> 8 & 1) & uVar13 >> 10 & 3) != 0 &&
-            ((1 << (uVar19 >> 7 & 1) & uVar13 >> 8 & 3) != 0)))))) &&
-         ((1 << (uVar19 >> 6 & 1) & uVar13 >> 6 & 3) != 0)) {
+      uVar12 = *puVar21;
+      if (((((((uVar12 >> 0x19 & 1 << uVar9 & 0x1f) != 0) &&
+             ((uVar12 >> 0x14 & 1 << uVar19 & 0x1f) != 0)) &&
+            (uVar17 = *puVar20, (1 << (uVar17 >> 0xc & 1) & uVar12 >> 0x12 & 3) != 0)) &&
+           (((1 << (uVar17 >> 0xb & 1) & uVar12 >> 0x10 & 3) != 0 &&
+            ((1 << (uVar17 >> 10 & 1) & uVar12 >> 0xe & 3) != 0)))) &&
+          (((1 << (uVar17 >> 9 & 1) & uVar12 >> 0xc & 3) != 0 &&
+           (((1 << (uVar17 >> 8 & 1) & uVar12 >> 10 & 3) != 0 &&
+            ((1 << (uVar17 >> 7 & 1) & uVar12 >> 8 & 3) != 0)))))) &&
+         ((1 << (uVar17 >> 6 & 1) & uVar12 >> 6 & 3) != 0)) {
         return 0;
       }
       goto LAB_82ac4ba4;
     }
-    if (pbVar15 != (unsigned char *)0x0) {
-      bVar20 = *pbVar15;
-      if (((bVar20 < 0x23) && (bVar20 != 0)) && ((uVar13 & 0x3f) == 0)) {
-        *puVar16 = bVar20 & 0x3f | uVar13 & 0xffffffc0;
+    if (pbVar13 != (byte *)0x0) {
+      bVar18 = *pbVar13;
+      if (((bVar18 < 0x23) && (bVar18 != 0)) && ((uVar12 & 0x3f) == 0)) {
+        *puVar21 = bVar18 & 0x3f | uVar12 & 0xffffffc0;
         goto LAB_82ac4a94;
       }
     }
-    goto LAB_82ac4db8;
+    goto switchD_82ac4d68_default;
   }
-  if (uVar13 >> 0x1e == 0) {
-    if ((unsigned char *)(param_2 + iVar2 * 4 + 4) == (unsigned char *)0x0) {
+  if (uVar12 >> 0x1e == 0) {
+    if ((byte *)(param_2 + iVar11 * 4 + 4) == (byte *)0x0) {
 LAB_82ac4b98:
-      uVar19 = 0;
+      uVar17 = 0;
     }
     else {
-      bVar20 = *(unsigned char *)(param_2 + iVar2 * 4 + 4);
-      uVar19 = (unsigned int)bVar20;
-      if ((0x22 < bVar20) || (bVar20 == 0)) goto LAB_82ac4b98;
+      bVar18 = *(byte *)(param_2 + iVar11 * 4 + 4);
+      uVar17 = (uint)bVar18;
+      if ((0x22 < bVar18) || (bVar18 == 0)) goto LAB_82ac4b98;
     }
-    *puVar16 = uVar19 & 0x3f | uVar13 & 0xffffffc0;
+    *puVar21 = uVar17 & 0x3f | uVar12 & 0xffffffc0;
   }
 LAB_82ac4ba4:
-  uVar13 = *puVar16;
-  if ((uVar13 >> 0x1e == 2) || (uVar13 >> 0x1e == 3)) goto LAB_82ac4db8;
-  uStack_c0 = ((((unsigned __int64)(uStack_c0)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)((unsigned int)uVar11)) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-  uVar9 = ((1 << uVar10 & 0x1fU) << 5 | 0x400 | 1 << uVar21 & 0x1fU) << 0x14;
-  uVar19 = uVar9 | uVar13 & 0x3fffffff;
-  *puVar16 = uVar19;
-  uVar19 = ((1 << (*puVar22 >> 0xc & 1)) << 0x12 | uVar19) & 0xc0000;
-  *puVar16 = uVar9 | uVar13 & 0x3ff3ffff | uVar19;
-  uVar3 = ((1 << (*puVar22 >> 0xb & 1)) << 0x10 | uVar13 & 0x3ff3ffff) & 0x30000;
-  *puVar16 = uVar9 | uVar13 & 0x3ff0ffff | uVar19 | uVar3;
-  uVar4 = ((1 << (*puVar22 >> 10 & 1)) << 0xe | uVar13 & 0x3ff0ffff) & 0xc000;
-  *puVar16 = uVar9 | uVar13 & 0x3ff03fff | uVar19 | uVar3 | uVar4;
-  uVar5 = ((1 << (*puVar22 >> 9 & 1)) << 0xc | uVar13 & 0x3ff03fff) & 0x3000;
-  *puVar16 = uVar9 | uVar13 & 0x3ff00fff | uVar19 | uVar3 | uVar4 | uVar5;
-  uVar6 = ((1 << (*puVar22 >> 8 & 1)) << 10 | uVar13 & 0x3ff00fff) & 0xc00;
-  *puVar16 = uVar9 | uVar13 & 0x3ff003ff | uVar19 | uVar3 | uVar4 | uVar5 | uVar6;
-  uVar7 = ((1 << (*puVar22 >> 7 & 1)) << 8 | uVar13 & 0x3ff003ff) & 0x300;
-  *puVar16 = uVar9 | uVar13 & 0x3ff000ff | uVar19 | uVar3 | uVar4 | uVar5 | uVar6 | uVar7;
-  *puVar16 = uVar9 | uVar13 & 0x3ff0003f | uVar19 | uVar3 | uVar4 | uVar5 | uVar6 | uVar7 |
-             ((1 << (*puVar22 >> 6 & 1)) << 6 | uVar13 & 0x3ff000ff) & 0xc0;
-  if ((uVar11 & 0x800) != 0) goto LAB_82ac4db8;
-  uStack_c0 = ((((unsigned __int64)(uStack_c0)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((unsigned int)(uVar11 >> 0x20))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-  if ((*puVar22 & 0x100) != 0) {
-    switch((((unsigned __int64)(uStack_c0) >> 32) & 0xFFFFFFFF) >> 0xc) {
+  uVar12 = *puVar21;
+  if ((uVar12 >> 0x1e == 2) || (uVar12 >> 0x1e == 3)) goto switchD_82ac4d68_default;
+  uVar8 = ((1 << uVar9 & 0x1fU) << 5 | 0x400 | 1 << uVar19 & 0x1fU) << 0x14;
+  uVar17 = uVar8 | uVar12 & 0x3fffffff;
+  *puVar21 = uVar17;
+  uVar17 = ((1 << (*puVar20 >> 0xc & 1)) << 0x12 | uVar17) & 0xc0000;
+  *puVar21 = uVar8 | uVar12 & 0x3ff3ffff | uVar17;
+  uVar2 = ((1 << (*puVar20 >> 0xb & 1)) << 0x10 | uVar12 & 0x3ff3ffff) & 0x30000;
+  *puVar21 = uVar8 | uVar12 & 0x3ff0ffff | uVar17 | uVar2;
+  uVar3 = ((1 << (*puVar20 >> 10 & 1)) << 0xe | uVar12 & 0x3ff0ffff) & 0xc000;
+  *puVar21 = uVar8 | uVar12 & 0x3ff03fff | uVar17 | uVar2 | uVar3;
+  uVar4 = ((1 << (*puVar20 >> 9 & 1)) << 0xc | uVar12 & 0x3ff03fff) & 0x3000;
+  *puVar21 = uVar8 | uVar12 & 0x3ff00fff | uVar17 | uVar2 | uVar3 | uVar4;
+  uVar5 = ((1 << (*puVar20 >> 8 & 1)) << 10 | uVar12 & 0x3ff00fff) & 0xc00;
+  *puVar21 = uVar8 | uVar12 & 0x3ff003ff | uVar17 | uVar2 | uVar3 | uVar4 | uVar5;
+  uVar6 = ((1 << (*puVar20 >> 7 & 1)) << 8 | uVar12 & 0x3ff003ff) & 0x300;
+  *puVar21 = uVar8 | uVar12 & 0x3ff000ff | uVar17 | uVar2 | uVar3 | uVar4 | uVar5 | uVar6;
+  *puVar21 = uVar8 | uVar12 & 0x3ff0003f | uVar17 | uVar2 | uVar3 | uVar4 | uVar5 | uVar6 |
+             ((1 << (*puVar20 >> 6 & 1)) << 6 | uVar12 & 0x3ff000ff) & 0xc0;
+  if (((*((unsigned int *)(&(uStack_c0)) + 1)) & 0x800) != 0) goto switchD_82ac4d68_default;
+  if ((*puVar20 & 0x100) != 0) {
+    switch((*((unsigned int *)(&(uStack_c0)) + 1)) >> 0xc) {
     case 0:
     case 1:
     case 2:
@@ -155,136 +166,138 @@ LAB_82ac4ba4:
     case 0xd:
     case 0xe:
     case 0xf:
-      goto LAB_82ac4d38;
+      goto switchD_82ac4d0c_caseD_0;
     case 5:
     case 6:
-      goto code_r0x82ac4d2c;
+      goto switchD_82ac4d0c_caseD_5;
     case 8:
-      uVar13 = (((unsigned __int64)(uStack_c0) >> 0) & 0xFFFFFFFF) >> 0x15 & 1;
+      uVar12 = (*((unsigned int *)(&(uStack_c0)) + 0)) >> 0x15 & 1;
       break;
     case 9:
     case 0xb:
-      uVar13 = (((unsigned __int64)(uStack_c0) >> 0) & 0xFFFFFFFF) >> 0xe & 1;
+      uVar12 = (*((unsigned int *)(&(uStack_c0)) + 0)) >> 0xe & 1;
       break;
     default:
-      uVar13 = 1;
+      uVar12 = 1;
     }
-    if (uVar13 != 0) {
-code_r0x82ac4d2c:
-      *puVar22 = *puVar22 & 0xffffeeff;
+    if (uVar12 != 0) {
+switchD_82ac4d0c_caseD_5:
+      *puVar20 = *puVar20 & 0xffffeeff;
     }
   }
-LAB_82ac4d38:
-  uVar13 = (((unsigned __int64)(uStack_c0) >> 32) & 0xFFFFFFFF) >> 0xc;
-  uStack_c0 = uVar11;
-  switch(uVar13) {
+switchD_82ac4d0c_caseD_0:
+  uVar12 = (*((unsigned int *)(&(uStack_c0)) + 1)) >> 0xc;
+  switch(uVar12) {
   case 0:
-    puVar16 = auStack_b8;
-    pbVar15 = (unsigned char *)&uStack_c0;
+    puVar14 = &uStack_b8;
+    pbVar13 = (byte *)&uStack_c0;
+    uStack_b8 = (ulonglong)(*((unsigned int *)(&(uStack_c0)) + 1)) & 0xffffffff0000f800;
     do {
-      bVar20 = *(unsigned char *)puVar16;
-      bVar1 = *pbVar15;
-      if ((unsigned __int64)bVar20 - (unsigned __int64)bVar1 != 0) break;
-      puVar16 = (unsigned int *)((int)puVar16 + 1);
-      pbVar15 = pbVar15 + 1;
-    } while (puVar16 != auStack_b0);
-    if ((int)((unsigned __int64)bVar20 - (unsigned __int64)bVar1) != 0) goto LAB_82ac4db8;
-    goto code_r0x82ac4fb8;
+      bVar18 = *(byte *)puVar14;
+      bVar1 = *pbVar13;
+      if ((ulonglong)bVar18 - (ulonglong)bVar1 != 0) break;
+      puVar14 = (ulonglong *)((int)puVar14 + 1);
+      pbVar13 = pbVar13 + 1;
+    } while (puVar14 != &uStack_b0);
+    if ((int)((ulonglong)bVar18 - (ulonglong)bVar1) != 0) goto switchD_82ac4d68_default;
+    goto LAB_82ac4fb8;
   case 1:
   case 2:
-    pbVar14 = abStack_d0;
-    pbVar15 = (unsigned char *)&uStack_c0;
+    puVar14 = &uStack_d0;
+    pbVar13 = (byte *)&uStack_c0;
+    uStack_d0 = CONCAT44((*((unsigned int *)(&(uStack_c0)) + 0)),(*((unsigned int *)(&(uStack_c0)) + 1))) & 0xffffffff0000fa03;
     do {
-      lVar17 = (unsigned __int64)*pbVar14 - (unsigned __int64)*pbVar15;
-      if (lVar17 != 0) break;
-      pbVar14 = pbVar14 + 1;
-      pbVar15 = pbVar15 + 1;
-    } while (pbVar14 != abStack_c8);
-    goto code_r0x82ac4e40;
+      lVar15 = (ulonglong)*(byte *)puVar14 - (ulonglong)*pbVar13;
+      if (lVar15 != 0) break;
+      puVar14 = (ulonglong *)((int)puVar14 + 1);
+      pbVar13 = pbVar13 + 1;
+    } while (puVar14 != &uStack_c8);
+    goto LAB_82ac4e40;
   case 3:
   case 4:
   case 0xd:
   case 0xe:
-    goto code_r0x82ac4e48;
+    goto switchD_82ac4d68_caseD_3;
   case 5:
   case 6:
-    pbVar14 = abStack_c8;
-    pbVar15 = (unsigned char *)&uStack_c0;
+    puVar14 = &uStack_c8;
+    pbVar13 = (byte *)&uStack_c0;
+    uStack_c8 = CONCAT44((*((unsigned int *)(&(uStack_c0)) + 0)),(*((unsigned int *)(&(uStack_c0)) + 1))) & 0xffffffff0000fe03;
     do {
-      lVar17 = (unsigned __int64)*pbVar14 - (unsigned __int64)*pbVar15;
-      if (lVar17 != 0) break;
-      pbVar14 = pbVar14 + 1;
-      pbVar15 = pbVar15 + 1;
-    } while (pbVar14 != (unsigned char *)&uStack_c0);
-code_r0x82ac4e40:
-    if ((int)lVar17 == 0) {
-code_r0x82ac4e48:
-      uVar12 = fn_82AC4188(uVar11,param_2,param_3,param_1,param_4);
+      lVar15 = (ulonglong)*(byte *)puVar14 - (ulonglong)*pbVar13;
+      if (lVar15 != 0) break;
+      puVar14 = (ulonglong *)((int)puVar14 + 1);
+      pbVar13 = pbVar13 + 1;
+    } while (puVar14 != &uStack_c0);
+LAB_82ac4e40:
+    if ((int)lVar15 == 0) {
+switchD_82ac4d68_caseD_3:
+      iVar10 = fn_82AC4188((*((unsigned int *)(&(uStack_c0)) + 1)),param_2,param_3,param_1,(int)param_4);
       break;
     }
-    goto LAB_82ac4db8;
+    goto switchD_82ac4d68_default;
   case 7:
-    uVar12 = fn_82AC42D8(uVar11,param_2,param_3,uVar8);
+    iVar10 = fn_82AC42D8((*((unsigned int *)(&(uStack_c0)) + 1)),param_2,param_3,uVar7);
     break;
   case 8:
-    uVar12 = fn_82AC4408(uVar11,param_2,param_3,uVar8);
+    iVar10 = fn_82AC4408((*((unsigned int *)(&(uStack_c0)) + 1)),param_2,param_3,uVar7);
     break;
   case 9:
-    uVar12 = fn_82AC4558(uVar11,param_2,param_3);
+    iVar10 = fn_82AC4558((*((unsigned int *)(&(uStack_c0)) + 1)),param_2,param_3);
     break;
   case 10:
-    uVar12 = fn_82AC4650(uVar11,param_2);
+    iVar10 = fn_82AC4650((*((unsigned int *)(&(uStack_c0)) + 1)),param_2);
     break;
   case 0xb:
-    uVar12 = fn_82AC4708(uVar11,param_2,param_3,uVar8);
+    iVar10 = fn_82AC4708((*((unsigned int *)(&(uStack_c0)) + 1)),param_2,param_3,uVar7);
     break;
   case 0xc:
-    uVar12 = fn_82AC4830(uVar11,param_2,param_4);
+    iVar10 = fn_82AC4830((*((unsigned int *)(&(uStack_c0)) + 1)),param_2,param_4);
     break;
   case 0xf:
-    puVar16 = auStack_b0;
-    pbVar15 = (unsigned char *)&uStack_c0;
+    puVar14 = &uStack_b0;
+    pbVar13 = (byte *)&uStack_c0;
+    uStack_b0 = (ulonglong)(*((unsigned int *)(&(uStack_c0)) + 1)) & 0xffffffff0000f000;
     do {
-      bVar20 = *(unsigned char *)puVar16;
-      bVar1 = *pbVar15;
-      if ((unsigned __int64)bVar20 - (unsigned __int64)bVar1 != 0) break;
-      puVar16 = (unsigned int *)((int)puVar16 + 1);
-      pbVar15 = pbVar15 + 1;
-    } while (puVar16 != &stack_pair_a8.first);
-    if (((int)((unsigned __int64)bVar20 - (unsigned __int64)bVar1) == 0) && (*(char *)(param_4 + 0x28) == '\0')) {
-      uVar12 = 0;
+      bVar18 = *(byte *)puVar14;
+      bVar1 = *pbVar13;
+      if ((ulonglong)bVar18 - (ulonglong)bVar1 != 0) break;
+      puVar14 = (ulonglong *)((int)puVar14 + 1);
+      pbVar13 = pbVar13 + 1;
+    } while (puVar14 != (ulonglong *)&uStack_a8);
+    if (((int)((ulonglong)bVar18 - (ulonglong)bVar1) == 0) &&
+       (*(char *)((int)param_4 + 0x28) == '\0')) {
+      iVar10 = 0;
       break;
     }
   default:
-    goto LAB_82ac4db8;
+    goto switchD_82ac4d68_default;
   }
-  if (-1 < (int)uVar12) {
-code_r0x82ac4fb8:
-    if ((((uVar13 != 2) && (uVar13 != 4)) && (uVar13 != 6)) && (uVar13 != 0xe))
-    goto code_r0x82ac5050;
+  if (-1 < iVar10) {
+LAB_82ac4fb8:
+    if ((((uVar12 != 2) && (uVar12 != 4)) && (uVar12 != 6)) && (uVar12 != 0xe)) goto LAB_82ac5050;
     param_2[2] = 1;
-    if (((uVar10 == 0) && (uVar21 == 0)) && ((unsigned char *)(param_2 + iVar2 * 4 + 4) != (unsigned char *)0x0)) {
-      bVar20 = *(unsigned char *)(param_2 + iVar2 * 4 + 4);
-      if ((0x22 < bVar20) || (bVar20 == 0)) {
-        bVar20 = 0;
+    if (((uVar9 == 0) && (uVar19 == 0)) && ((byte *)(param_2 + iVar11 * 4 + 4) != (byte *)0x0)) {
+      bVar18 = *(byte *)(param_2 + iVar11 * 4 + 4);
+      if ((0x22 < bVar18) || (bVar18 == 0)) {
+        bVar18 = 0;
       }
-      if (bVar20 == 0x22) {
-        uVar21 = *puVar22;
-        if (*(char *)(param_4 + 0x28) == '\0') {
-          if (((uVar21 & 0x400) != 0) && (((uVar21 & 0x800) != 0 && ((uVar21 & 0x80) != 0)))) {
-code_r0x82ac5050:
+      if (bVar18 == 0x22) {
+        uVar19 = *puVar20;
+        if (*(char *)((int)param_4 + 0x28) == '\0') {
+          if (((uVar19 & 0x400) != 0) && (((uVar19 & 0x800) != 0 && ((uVar19 & 0x80) != 0)))) {
+LAB_82ac5050:
                     /* WARNING: Could not recover jumptable at 0x82ac5074. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-            uVar12 = (*(int (**)())(*(unsigned short *)(&lbl_820D7A90 + uVar13 * 2) + 0x82ac4b6c))();
-            return uVar12;
+            iVar11 = (*(code *)(*(ushort *)(&jumptable_820D7A90 + uVar12 * 2) + 0x82ac4b6c))();
+            return iVar11;
           }
         }
-        else if (((uVar21 & 0x400) != 0) && ((uVar21 & 0x40) == 0)) goto code_r0x82ac5050;
+        else if (((uVar19 & 0x400) != 0) && ((uVar19 & 0x40) == 0)) goto LAB_82ac5050;
       }
     }
-LAB_82ac4db8:
-    uVar12 = 0xffffffff80004005;
+switchD_82ac4d68_default:
+    iVar10 = -0x7fffbffb;
   }
-  return uVar12;
+  return iVar10;
 }
-

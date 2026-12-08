@@ -1,46 +1,57 @@
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_b0;
-extern unsigned int fStack_b8;
-extern unsigned int fStack_bc;
-extern int fn_8280D8B0();
-extern int fn_8280D8E0();
-extern int fn_8280DB50();
-extern int fn_8280DD50();
-extern int fn_8280E318();
-extern int fn_8280E418();
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_b4;
-extern unsigned int uStack_c0;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
+extern void fn_8280D8B0();
+extern void fn_8280D8E0();
+extern void fn_8280DB50();
+extern void fn_8280DD50();
+extern double fn_8280E318();
+extern void fn_8280E418();
 
-void fn_827FF130(unsigned char *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int *param_4,
-                  unsigned __int64 param_5,char param_6,unsigned char *param_7)
+/* WARNING: Inlined function: __savegprlr_25 */
+
+void fn_827FF130(undefined1 *param_1,void *param_2,void *param_3,undefined4 *param_4,
+                ulonglong param_5,char param_6,undefined1 *param_7)
 
 {
-  unsigned char *puVar1;
+  undefined1 *puVar1;
   int iVar2;
-  __int64 lVar3;
+  longlong lVar3;
   int iVar4;
   double dVar5;
   double dVar6;
-  unsigned int uStack_c0;
+  undefined4 uStack_c0;
   float fStack_bc;
   float fStack_b8;
-  unsigned int uStack_b4;
-  unsigned char auStack_b0 [16];
-  unsigned char auStack_a0 [16];
-  unsigned char auStack_90 [16];
-  unsigned char auStack_80 [16];
-  unsigned char auStack_70 [16];
-  unsigned char auStack_60 [96];
+  undefined4 uStack_b4;
+  undefined1 auStack_b0 [16];
+  undefined1 auStack_a0 [16];
+  undefined1 auStack_90 [16];
+  undefined1 auStack_80 [16];
+  undefined1 auStack_70 [16];
+  undefined1 auStack_60 [32];
   
-  dVar5 = (double)fn_8280E318(param_3);
-  dVar6 = (double)lbl_821AAD20;
-  if (dVar5 <= dVar6) {
+  dVar5 = fn_8280E318(param_3);
+  dVar6 = 0.0;
+  if (dVar5 <= 0.0) {
     fn_8280DD50(auStack_90);
   }
   else {
@@ -63,7 +74,7 @@ void fn_827FF130(unsigned char *param_1,unsigned __int64 param_2,unsigned __int6
       fStack_bc = -fStack_bc;
       fStack_b8 = -fStack_b8;
     }
-    dVar5 = (double)fn_8280E318(&uStack_c0);
+    dVar5 = fn_8280E318(&uStack_c0);
     if (dVar5 <= dVar6) {
       fn_8280DD50(&uStack_c0);
     }
@@ -76,7 +87,7 @@ void fn_827FF130(unsigned char *param_1,unsigned __int64 param_2,unsigned __int6
     fn_8280DB50(param_7,auStack_60);
     fn_8280D8B0(param_7,auStack_70);
     iVar4 = 0;
-    lVar3 = (param_5 ^ (__int64)(iVar2 >> 0x1f)) - (__int64)(iVar2 >> 0x1f);
+    lVar3 = (param_5 ^ (longlong)(iVar2 >> 0x1f)) - (longlong)(iVar2 >> 0x1f);
     if (0 < lVar3) {
       do {
         fn_8280D8E0(&uStack_c0,param_7,param_7);
@@ -93,7 +104,7 @@ void fn_827FF130(unsigned char *param_1,unsigned __int64 param_2,unsigned __int6
     puVar1 = auStack_b0;
   }
   fn_8280D8E0(param_7,puVar1,param_1);
-  dVar5 = (double)fn_8280E318(param_1);
+  dVar5 = fn_8280E318(param_1);
   if (dVar5 <= dVar6) {
     fn_8280DD50(param_1);
   }
@@ -102,4 +113,3 @@ void fn_827FF130(unsigned char *param_1,unsigned __int64 param_2,unsigned __int6
   }
   return;
 }
-

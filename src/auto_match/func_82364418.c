@@ -1,104 +1,131 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int *auStack_50;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
 extern int fn_82321D30();
-extern int fn_82364DF0();
-extern int fn_824556F0();
-extern int fn_82455B60();
+extern unsigned int fn_82364DF0();
+extern void fn_824556F0();
+extern void fn_82455B60();
 extern int fn_82456BC0();
 extern int fn_824BD858();
 extern int fn_824C97F0();
 extern int fn_82508078();
 extern int fn_8254EDB0();
-extern int fn_8288B760();
-extern unsigned int lbl_821BA6F4;
-extern unsigned int lbl_821CA460;
-extern V16 vectorConditionalSelect();
+extern unsigned char fn_8288B760();
+extern int vectorConditionalSelect();
 
+/* WARNING: Inlined function: __savegprlr_26 */
 
-void fn_82364418(int param_1,unsigned __int64 param_2)
+void fn_82364418(void *param_1,undefined8 param_2,undefined8 param_3,int param_4)
 
 {
-  unsigned int uVar1;
-  int *piVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
+  int iVar1;
+  undefined4 uVar2;
+  int *piVar3;
+  undefined4 *puVar4;
+  undefined4 *puVar5;
   int in_r0;
-  int iVar6;
+  uint uVar6;
   int iVar7;
-  unsigned __int64 uVar5;
-  unsigned int uVar8;
-  int *piVar9;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs44 [16];
-  unsigned char in_vs45 [16];
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned char auStack_50 [80];
+  void *pvVar8;
+  byte bVar9;
+  undefined8 uVar10;
+  uint uVar12;
+  char *pcVar13;
+  int *piVar14;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs44 [16];
+  undefined1 in_vs45 [16];
+  undefined4 uVar15;
+  undefined4 uVar16;
+  undefined4 uVar17;
+  undefined1 auStack_50 [24];
+  void *pvVar11;
   
-  uVar5 = param_2;
-  iVar6 = fn_82364DF0();
+  pvVar11 = (void *)param_2;
+  uVar10 = param_2;
+  uVar6 = fn_82364DF0(param_1,(uint)pvVar11);
   vectorConditionalSelect(in_vs32,in_vs45,in_vs44);
-  iVar6 = *(int *)(iVar6 * 0x44 + param_1 + 0x18c);
-  iVar7 = fn_82321D30(auStack_50,*(unsigned int *)((int)uVar5 + 0x5b0),param_2);
-  puVar3 = (unsigned int *)(in_r0 + iVar7 & 0xfffffff0);
-  uVar10 = puVar3[1];
-  uVar11 = puVar3[2];
-  uVar12 = puVar3[3];
-  iVar7 = (int)param_2;
-  uVar1 = *(unsigned int *)(iVar7 + 0x2c);
-  puVar4 = (unsigned int *)(iVar7 + 0x730U & 0xfffffff0);
-  *puVar4 = *puVar3;
-  puVar4[1] = uVar10;
-  puVar4[2] = uVar11;
-  puVar4[3] = uVar12;
-  uVar5 = (**(int (***)())(**(int **)(param_1 + 0x3ec) + 0xc))();
-  fn_82455B60(uVar5,param_2);
-  if (*(int *)(iVar6 + 0x24) != 0) {
-    if (*(int *)(iVar6 + 0x168) == 0) {
-      uVar8 = *(unsigned int *)(iVar6 + 0x16c);
+  iVar1 = *(int *)((int)param_1 + uVar6 * 0x44 + 0x18c);
+  iVar7 = fn_82321D30(auStack_50,*(undefined4 *)((int)uVar10 + 0x5b0),param_2);
+  puVar4 = (undefined4 *)(in_r0 + iVar7 & 0xfffffff0);
+  uVar15 = puVar4[1];
+  uVar16 = puVar4[2];
+  uVar17 = puVar4[3];
+  uVar2 = *(undefined4 *)((int)pvVar11 + 0x2c);
+  puVar5 = (undefined4 *)((int)pvVar11 + 0x730U & 0xfffffff0);
+  *puVar5 = *puVar4;
+  puVar5[1] = uVar15;
+  puVar5[2] = uVar16;
+  puVar5[3] = uVar17;
+  pvVar8 = (void *)(**(code **)(**(int **)((int)param_1 + 0x3ec) + 0xc))();
+  uVar10 = param_2;
+  fn_82455B60(pvVar8,pvVar11);
+  uVar6 = (uint)uVar10;
+  if (*(int *)(iVar1 + 0x24) != 0) {
+    if (*(int *)(iVar1 + 0x168) == 0) {
+      uVar12 = *(uint *)(iVar1 + 0x16c);
     }
     else {
-      uVar8 = fn_8288B760();
-      uVar8 = uVar8 & 0xff;
+      bVar9 = fn_8288B760(*(int *)(iVar1 + 0x168));
+      uVar12 = (uint)bVar9;
     }
-    if (uVar8 != 0) {
-      fn_824BD858((double)*(float *)(param_1 + 0x2b0),(double)*(float *)(param_1 + 0x2b4));
-      fn_824556F0(param_1 + 0x45c,param_1 + 0x470);
-      uVar10 = *(unsigned int *)(param_1 + 0x494);
+    if (uVar12 != 0) {
+      fn_824BD858(*(void **)((int)param_1 + 0x308),*(float *)((int)param_1 + 0x2b0),uVar6,
+                  *(float *)((int)param_1 + 0x2b4),
+                  *(int *)((int)*(void **)((int)param_1 + 0x308) + 0xb0),param_4);
+      fn_824556F0((int)param_1 + 0x45c,(void *)((int)param_1 + 0x470));
+      uVar15 = *(undefined4 *)((int)param_1 + 0x494);
       goto LAB_82364510;
     }
   }
-  fn_824556F0(param_1 + 0x45c,param_1 + 0x470);
-  uVar10 = *(unsigned int *)(param_1 + 0x498);
+  fn_824556F0((int)param_1 + 0x45c,(void *)((int)param_1 + 0x470));
+  uVar15 = *(undefined4 *)((int)param_1 + 0x498);
 LAB_82364510:
-  fn_8254EDB0((double)*(float *)(param_1 + 0x4bc),(double)*(float *)(param_1 + 0x4c0),
-                    *(unsigned int *)(param_1 + 0x4d8),uVar10);
-  iVar6 = *(int *)(param_1 + 0x4d8);
-  uVar10 = *(unsigned int *)(param_1 + 0x4b4);
-  uVar12 = *(unsigned int *)(param_1 + 0x4b0);
-  uVar11 = *(unsigned int *)(param_1 + 0x4b8);
-  if (*(int *)(iVar6 + 4) != 0) {
-    *(unsigned int *)(iVar6 + 0x1dc) = *(unsigned int *)(param_1 + 0x4c8);
-    *(unsigned int *)(iVar6 + 0x1e0) = lbl_821CA460;
-    *(unsigned int *)(iVar6 + 0x1d4) = 1;
-    *(unsigned int *)(iVar6 + 0x1cc) = uVar12;
-    *(unsigned int *)(iVar6 + 0x1d8) = uVar11;
-    *(unsigned int *)(iVar6 + 0x1d0) = uVar10;
+  fn_8254EDB0((double)*(float *)((int)param_1 + 0x4bc),(double)*(float *)((int)param_1 + 0x4c0),
+              *(undefined4 *)((int)param_1 + 0x4d8),uVar15);
+  iVar1 = *(int *)((int)param_1 + 0x4d8);
+  uVar15 = *(undefined4 *)((int)param_1 + 0x4b4);
+  uVar17 = *(undefined4 *)((int)param_1 + 0x4b0);
+  uVar16 = *(undefined4 *)((int)param_1 + 0x4b8);
+  if (*(int *)(iVar1 + 4) != 0) {
+    *(undefined4 *)(iVar1 + 0x1dc) = *(undefined4 *)((int)param_1 + 0x4c8);
+    *(undefined4 *)(iVar1 + 0x1e0) = 0x3f800000;
+    *(undefined4 *)(iVar1 + 0x1d4) = 1;
+    *(undefined4 *)(iVar1 + 0x1cc) = uVar17;
+    *(undefined4 *)(iVar1 + 0x1d8) = uVar16;
+    *(undefined4 *)(iVar1 + 0x1d0) = uVar15;
   }
-  if (*(int *)(iVar7 + 0x2c) == 0) {
-    uVar5 = 0xffffffff821b2a78;
+  if (*(int *)((int)pvVar11 + 0x2c) == 0) {
+    pcVar13 = "Player1Stunned";
   }
   else {
-    uVar5 = 0xffffffff821b2a88;
+    pcVar13 = "Player2Stunned";
   }
-  piVar2 = (int *)(*(unsigned int **)(param_1 + 0xa8))[1];
-  for (piVar9 = (int *)**(unsigned int **)(param_1 + 0xa8); piVar9 != piVar2; piVar9 = piVar9 + 2) {
-    fn_824C97F0(*(unsigned int *)(*piVar9 + 0x28),uVar5);
+  piVar3 = (int *)(*(undefined4 **)((int)param_1 + 0xa8))[1];
+  for (piVar14 = (int *)**(undefined4 **)((int)param_1 + 0xa8); piVar14 != piVar3;
+      piVar14 = piVar14 + 2) {
+    fn_824C97F0(*(void **)(*piVar14 + 0x28),pcVar13);
   }
-  fn_82508078(*(unsigned int *)(param_1 + 0x3f4),lbl_821BA6F4,0);
-  (**(int (***)())(**(int **)(param_1 + 0x3ec) + 0x14))(*(int **)(param_1 + 0x3ec),param_2);
-  fn_82456BC0(param_1 + 0x718,1,uVar1);
+  fn_82508078(*(void **)((int)param_1 + 0x3f4),-0x7de45a14,0);
+  (**(code **)(**(int **)((int)param_1 + 0x3ec) + 0x14))(*(int **)((int)param_1 + 0x3ec),param_2);
+  fn_82456BC0((int)param_1 + 0x718,1,uVar2);
   return;
 }
-

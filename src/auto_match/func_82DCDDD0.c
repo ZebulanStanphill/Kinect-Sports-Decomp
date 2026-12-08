@@ -1,53 +1,34 @@
-void fn_82DCDDD0(int param_1,int param_2)
+#include "xdk/vectorintrinsics.h"
 
+void fn_82DCDDD0(unsigned int r3, unsigned int r4)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int in_r0;
-  int iVar3;
-  int iVar4;
-  __int64 lVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  
-  iVar3 = param_1 + 0x20;
-  iVar4 = param_2 + 0x20;
-  lVar5 = 2;
-  do {
-    puVar1 = (unsigned int *)(iVar4 - 0x20U & 0xfffffff0);
-    uVar6 = puVar1[1];
-    uVar7 = puVar1[2];
-    uVar8 = puVar1[3];
-    puVar2 = (unsigned int *)(iVar3 - 0x20U & 0xfffffff0);
-    *puVar2 = *puVar1;
-    puVar2[1] = uVar6;
-    puVar2[2] = uVar7;
-    puVar2[3] = uVar8;
-    puVar1 = (unsigned int *)(iVar4 - 0x10U & 0xfffffff0);
-    uVar6 = puVar1[1];
-    uVar7 = puVar1[2];
-    uVar8 = puVar1[3];
-    puVar2 = (unsigned int *)(iVar3 - 0x10U & 0xfffffff0);
-    *puVar2 = *puVar1;
-    puVar2[1] = uVar6;
-    puVar2[2] = uVar7;
-    puVar2[3] = uVar8;
-    puVar1 = (unsigned int *)(in_r0 + iVar4 & 0xfffffff0);
-    uVar6 = puVar1[1];
-    uVar7 = puVar1[2];
-    uVar8 = puVar1[3];
-    iVar4 = iVar4 + 0x30;
-    puVar2 = (unsigned int *)(in_r0 + iVar3 & 0xfffffff0);
-    *puVar2 = *puVar1;
-    puVar2[1] = uVar6;
-    puVar2[2] = uVar7;
-    puVar2[3] = uVar8;
-    iVar3 = iVar3 + 0x30;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
-  *(unsigned __int64 *)(param_1 + 0x60) = *(unsigned __int64 *)(param_2 + 0x60);
-  *(unsigned __int64 *)(param_1 + 0x68) = *(unsigned __int64 *)(param_2 + 0x68);
-  return;
-}
+    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    __vector4 v0, v12, v13;
+    unsigned int ctr = 0;
 
+    r7 = 2;
+    r10 = r3 + (32);
+    r11 = r4 + (32);
+    r9 = -32;
+    r8 = -32;
+    ctr = r7;
+    r7 = -16;
+    r6 = -16;
+L_82DCDDF0:
+    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r9)));
+    *(__vector4 *)(((const char *)(r10) + (int)(r8))) = v0;
+    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r7)));
+    *(__vector4 *)(((const char *)(r10) + (int)(r6))) = v13;
+    v12 = *(const __vector4 *)(r11);
+    r11 = r11 + (48);
+    *(__vector4 *)(r10) = v12;
+    r10 = r10 + (48);
+    if (--ctr != 0) goto L_82DCDDF0;
+    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r4) + (96))));
+    r11 = r3 + (96);
+    r9 = r4 + (96);
+    *(unsigned __int64 *)(((char *)(r3) + (96))) = (unsigned __int64)(r10);
+    r8 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r4) + (104))));
+    *(unsigned __int64 *)(((char *)(r3) + (104))) = (unsigned __int64)(r8);
+    return;
+}

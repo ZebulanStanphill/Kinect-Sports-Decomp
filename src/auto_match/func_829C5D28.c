@@ -1,41 +1,35 @@
-extern int fn_829C5C78();
-extern unsigned int lbl_820570A8;
-extern unsigned int lbl_821AAD20;
+#include "xdk/vectorintrinsics.h"
 
+extern __vector4 fn_829C5C78();
+extern float lbl_820570A8;
+extern unsigned int lbl_83214DB0[];
 
-unsigned __int64 fn_829C5D28(int param_1)
-
+__vector4 fn_829C5D28(unsigned int r3)
 {
-  float fVar1;
-  float *pfVar2;
-  float fVar3;
-  int in_r0;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs36 [16];
-  float in_register_00010010;
-  float in_register_00010014;
-  float in_register_00010018;
-  float in_register_000103f0;
-  float in_register_000103f4;
-  float in_register_000103f8;
-  float afStack_20 [8];
-  
-  if (*(float *)(param_1 + 0xc) != lbl_821AAD20) {
-    fn_829C5C78(0xffffffff83214f20,param_1);
-    fVar3 = lbl_820570A8;
-    altv207_13(in_vs32,in_vs36);
-    fVar1 = in_register_000103f0 * in_register_00010010 +
-            in_register_000103f4 * in_register_00010014 +
-            in_register_000103f8 * in_register_00010018;
-    pfVar2 = (float *)((int)afStack_20 + in_r0 & 0xfffffff0);
-    *pfVar2 = fVar1;
-    pfVar2[1] = fVar1;
-    pfVar2[2] = fVar1;
-    pfVar2[3] = fVar1;
-    if (fVar3 <= afStack_20[0]) {
-      return 1;
-    }
-  }
-  return 0;
-}
+    __declspec(align(16)) unsigned char stack_buf[368];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r9 = 0, r10 = 0, r11 = 0;
+    double f0 = 0.0, f13 = 0.0;
+    __vector4 v1, v62, v63;
 
+    f13 = (double)(*(const float *)(((char *)(r3) + (12))));
+    r4 = r3;
+    if (((f13) == (f0))) goto L_829C5D84;
+    r11 = (unsigned int)&lbl_83214DB0;
+    r11 = (unsigned int)&lbl_83214DB0;
+    r3 = r11 + (368);
+    v1 = fn_829C5C78(r3);
+    v63 = *(const __vector4 *)(r4);
+    v62 = __vmsum3fp(v63, v1);
+    r10 = ((unsigned int)stack) + (80);
+    r9 = (unsigned int)&lbl_820570A8;
+    r3 = 1;
+    f0 = (double)(*(const float *)((&lbl_820570A8)));
+    *(__vector4 *)(r10) = v62;
+    f13 = (double)(*(const float *)((stack + (80))));
+    if (((f13) >= (f0))) goto L_829C5D88;
+L_829C5D84:
+    r3 = 0;
+L_829C5D88:
+    return v1;
+}

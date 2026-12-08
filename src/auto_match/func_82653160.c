@@ -1,42 +1,59 @@
-extern unsigned int *auStack_660;
-extern unsigned int fStack_67c;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern int VdQueryVideoMode();
 extern int fn_8263A1B8();
 extern int fn_8263A508();
-extern int fn_8263A8C8();
-extern int fn_8263A998();
+extern void fn_8263A8C8();
+extern void fn_8263A998();
 extern int fn_8263C7F0();
 extern int fn_8263C910();
-extern int fn_82655F40();
+extern void fn_82655F40();
 extern int memcpy();
-extern int VdQueryVideoMode();
-extern unsigned int lbl_8218E8E8;
-extern unsigned int uStack_68c;
-extern unsigned int uStack_690;
 
+/* WARNING: Inlined function: __savegprlr_22 */
 
-unsigned __int64 fn_82653160(int param_1,unsigned int *param_2)
+undefined8 fn_82653160(void *param_1,undefined4 *param_2)
 
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
+  ulonglong uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  uint uVar7;
   short sVar8;
   int iVar11;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  unsigned __int64 uVar12;
+  undefined8 uVar9;
+  longlong lVar10;
+  ulonglong uVar12;
   short *psVar13;
-  unsigned int uVar14;
-  unsigned int uVar15;
-  unsigned int uStack_690;
-  unsigned int uStack_68c;
+  uint uVar14;
+  uint uVar15;
+  undefined4 uStack_690;
+  undefined4 uStack_68c;
   float fStack_67c;
-  unsigned char auStack_660 [1022];
-  short asStack_262 [265];
+  undefined1 auStack_660 [1022];
+  short asStack_262 [261];
   
   uVar15 = param_2[0x10];
   uVar2 = *param_2;
@@ -75,15 +92,14 @@ LAB_826531fc:
     }
   }
   VdQueryVideoMode(&uStack_690);
-  fStack_67c = fStack_67c + lbl_8218E8E8;
-  *(unsigned int *)(param_1 + 0x5500) = uStack_690;
-  *(unsigned int *)(param_1 + 0x5508) = uStack_690;
-  *(int *)(param_1 + 0x550c) = (int)(__int64)fStack_67c;
-  *(unsigned int *)(param_1 + 0x5504) = uStack_68c;
+  *(undefined4 *)((int)param_1 + 0x5500) = uStack_690;
+  *(undefined4 *)((int)param_1 + 0x5508) = uStack_690;
+  *(int *)((int)param_1 + 0x550c) = (int)(longlong)(fStack_67c + 0.5);
+  *(undefined4 *)((int)param_1 + 0x5504) = uStack_68c;
   if (param_2[0xf] == 0) {
     iVar11 = fn_8263C7F0(uVar2,uVar3,1,1,0,uVar15,0,3);
     if (iVar11 != 0) {
-      *(int *)(param_1 + 0x3ac0) = iVar11;
+      *(int *)((int)param_1 + 0x3ac0) = iVar11;
       goto LAB_826532a0;
     }
 LAB_82653294:
@@ -94,18 +110,18 @@ LAB_826532a0:
     if (param_2[0xe] == 0) {
       lVar10 = fn_8263C910(uVar2,uVar3,uVar6,uVar4,0);
       if (lVar10 == 0) goto LAB_82653294;
-      *(int *)(param_1 + 0x3ac4) = (int)lVar10;
+      *(int *)((int)param_1 + 0x3ac4) = (int)lVar10;
       fn_8263A1B8(param_1,0);
     }
     if (param_2[9] != 0) {
       lVar10 = fn_8263C910(uVar2,uVar3,uVar5,uVar4,0);
       if (lVar10 == 0) goto LAB_82653294;
-      *(int *)(param_1 + 0x3abc) = (int)lVar10;
+      *(int *)((int)param_1 + 0x3abc) = (int)lVar10;
       fn_8263A508(param_1);
     }
-    memcpy(param_1 + 0x35bc,param_2,0x7c);
+    memcpy((int)param_1 + 0x35bc,param_2,0x7c);
     if ((uVar15 & 0x3ffc0000) != 0x24900000) {
-      *(unsigned int *)(param_1 + 0x35fc) = uVar7 | 0x28280100;
+      *(uint *)((int)param_1 + 0x35fc) = uVar7 | 0x28280100;
     }
     fn_82655F40(param_1,param_2 + 0x18);
     if ((uVar14 == 7) || (uVar14 == 0x36)) {
@@ -125,7 +141,7 @@ LAB_826532a0:
         *psVar13 = sVar8;
         lVar10 = lVar10 + -1;
       } while (lVar10 != 0);
-      fn_8263A998(param_1,auStack_660);
+      fn_8263A998((int)param_1,(int)auStack_660);
     }
     else {
       uVar12 = 0;
@@ -141,11 +157,10 @@ LAB_826532a0:
         *psVar13 = sVar8;
         lVar10 = lVar10 + -1;
       } while (lVar10 != 0);
-      fn_8263A8C8(param_1,auStack_660);
+      fn_8263A8C8((int)param_1,(int)auStack_660);
     }
     uVar9 = 1;
-    *(unsigned int *)(param_1 + 0x421c) = 0xffffffff;
+    *(undefined4 *)((int)param_1 + 0x421c) = 0xffffffff;
   }
   return uVar9;
 }
-

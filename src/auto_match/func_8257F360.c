@@ -1,119 +1,124 @@
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
 #define true 1
-extern unsigned int *auStack_bf;
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern unsigned int ___7hkpVelocityConstraintMotor__6B_;
 extern int fn_8251E370();
-extern int fn_8251E400();
+extern void fn_8251E400();
 extern int fn_8251E4D0();
 extern int fn_8265BF48();
-extern int fn_82CE4118();
-extern int fn_82CE5410();
+extern void fn_82CE4118();
+extern void fn_82CE5410();
 extern int fn_82D88EF8();
 extern int fn_82D890C8();
-extern int fn_82D89D70();
-extern int fn_82D89E30();
-extern int fn_82D89E40();
-extern int fn_82D93880();
-extern int fn_82D93B08();
-extern int fn_82F6A540();
-extern int fn_82F6A58C();
-extern unsigned int lbl_8213CE14;
-extern unsigned int lbl_82191FCC;
-extern unsigned int lbl_821954E4;
-extern unsigned int lbl_82195574;
-extern unsigned int lbl_82195578;
-extern unsigned int uStack_c0;
+extern void fn_82D89D70();
+extern unsigned int fn_82D89E30();
+extern unsigned int fn_82D89E40();
+extern void fn_82D93880();
+extern void fn_82D93B08();
 
+/* WARNING: Inlined function: __savegprlr_20 */
+/* WARNING: Inlined function: __savefpr_26 */
+/* WARNING: Inlined function: __restfpr_26 */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void fn_8257F360(unsigned __int64 param_1,double param_2,unsigned __int64 param_3,unsigned __int64 param_4)
+void fn_8257F360(double param_1,double param_2,int param_3,undefined8 param_4)
 
 {
-  int iVar1;
-  int *piVar2;
+  uint uVar1;
+  void *pvVar2;
+  int *piVar3;
   int iVar4;
-  int iVar5;
-  __int64 lVar3;
-  int iVar6;
-  unsigned int *puVar7;
-  int *piVar8;
-  __int64 lVar9;
-  unsigned int uVar10;
-  double extraout_f1;
+  uint *puVar5;
+  uint uVar6;
+  void *pvVar7;
+  undefined4 *puVar8;
+  int *piVar9;
+  int iVar10;
   double dVar11;
   double dVar12;
   double dVar13;
   double dVar14;
-  double dVar15;
-  unsigned char uStack_c0;
-  unsigned char auStack_bf [15];
+  char cStack_c0;
+  undefined1 auStack_bf [15];
   int *piStack_b0;
   int *piStack_ac;
   
-  iVar4 = fn_82F6A540();
-  dVar11 = extraout_f1;
   fn_8251E370(&piStack_b0,4,0);
-  iVar1 = *(int *)(iVar4 + 0x3e4);
-  iVar5 = fn_8265BF48(param_4,0);
-  uVar10 = *(unsigned int *)(iVar1 + 0x758);
-  while( true ) {
-    if (*(unsigned int *)(iVar1 + 0x75c) <= uVar10) {
-      if (piStack_b0 < piStack_ac) {
-        dVar15 = (double)lbl_82191FCC;
-        dVar14 = (double)lbl_82195578;
-        dVar13 = (double)lbl_82195574;
-        dVar12 = (double)lbl_821954E4;
-        piVar8 = piStack_b0;
-        do {
-          iVar1 = *(int *)(*piVar8 + 0xd4);
-          lVar3 = fn_82D89E30(iVar1);
-          if (0 < lVar3) {
-            lVar9 = 0;
-            if (0 < (int)lVar3) {
-              do {
-                iVar5 = fn_82D89E40(iVar1,lVar9);
-                piVar2 = *(int **)(iVar5 + 0xc);
-                iVar6 = (**(int (***)())(*piVar2 + 0x20))(piVar2);
-                if (iVar6 == 2) {
-                  if (*(int *)(iVar1 + 8) != 0) {
-                    fn_82D890C8(auStack_bf,*(unsigned int *)(iVar4 + 0x1f8),iVar5);
-                  }
-                  iVar6 = fn_82CE5410();
-                  puVar7 = (unsigned int *)
-                           (**(int (***)())(**(int **)(iVar6 + 0x10) + 4))(*(int **)(iVar6 + 0x10),0x20)
-                  ;
-                  *(unsigned short *)(puVar7 + 1) = 0x20;
-                  *(unsigned short *)((int)puVar7 + 6) = 1;
-                  *(unsigned char *)(puVar7 + 2) = 0;
-                  puVar7[4] = (float)(param_2 * dVar12);
-                  puVar7[6] = (float)dVar11;
-                  *puVar7 = &lbl_8213CE14;
-                  puVar7[5] = (float)dVar15;
-                  *(unsigned char *)(puVar7 + 2) = 2;
-                  puVar7[3] = -(float)(param_2 * dVar12);
-                  *(unsigned char *)(puVar7 + 7) = 0;
-                  piVar2[0x31] = (int)(float)dVar13;
-                  piVar2[0x32] = (int)(float)dVar14;
-                  fn_82D93880(piVar2,puVar7);
-                  fn_82CE4118(puVar7);
-                  fn_82D88EF8(*(unsigned int *)(iVar4 + 0x1f8),iVar5);
-                  fn_82D93B08(piVar2,iVar5,uStack_c0);
-                  fn_82D89D70(iVar1);
-                }
-                lVar9 = lVar9 + 1;
-              } while ((int)lVar9 < (int)lVar3);
-            }
-          }
-          piVar8 = piVar8 + 1;
-        } while (piVar8 < piStack_ac);
-      }
-      fn_8251E400(&piStack_b0);
-      fn_82F6A58C();
-      return;
+  iVar10 = *(int *)(param_3 + 0x3e4);
+  iVar4 = fn_8265BF48(param_4,0);
+  uVar1 = *(uint *)(iVar10 + 0x75c);
+  for (uVar6 = *(uint *)(iVar10 + 0x758); uVar6 < uVar1; uVar6 = uVar6 + 0x3f0) {
+    if (*(int *)(uVar6 + 0xe8) == iVar4) {
+      puVar5 = (uint *)fn_8251E4D0(&piStack_b0);
+      *puVar5 = uVar6;
     }
-    if (*(int *)(uVar10 + 0xe8) == iVar5) break;
-    uVar10 = uVar10 + 0x3f0;
   }
-                    /* WARNING: Subroutine does not return */
-  fn_8251E4D0(&piStack_b0);
+  if (piStack_b0 < piStack_ac) {
+    dVar14 = 0.800000011920929;
+    dVar13 = 100000000376832.0;
+    dVar12 = -100000000376832.0;
+    dVar11 = 1000000.0;
+    piVar9 = piStack_b0;
+    do {
+      pvVar2 = *(void **)(*piVar9 + 0xd4);
+      uVar6 = fn_82D89E30((int)pvVar2);
+      if (0 < (int)uVar6) {
+        iVar10 = 0;
+        if (0 < (int)uVar6) {
+          do {
+            pvVar7 = (void *)fn_82D89E40((int)pvVar2,iVar10);
+            piVar3 = *(int **)((int)pvVar7 + 0xc);
+            iVar4 = (**(code **)(*piVar3 + 0x20))(piVar3);
+            if (iVar4 == 2) {
+              iVar4 = 2;
+              if (*(int *)((int)pvVar2 + 8) != 0) {
+                iVar4 = fn_82D890C8(auStack_bf,*(void **)(param_3 + 0x1f8));
+              }
+              fn_82CE5410();
+              puVar8 = (undefined4 *)
+                       (**(code **)(**(int **)(iVar4 + 0x10) + 4))(*(int **)(iVar4 + 0x10),0x20);
+              *(undefined2 *)(puVar8 + 1) = 0x20;
+              *(undefined2 *)((int)puVar8 + 6) = 1;
+              *(undefined1 *)(puVar8 + 2) = 0;
+              puVar8[4] = (float)(param_2 * dVar11);
+              puVar8[6] = (float)param_1;
+              *puVar8 = &___7hkpVelocityConstraintMotor__6B_;
+              puVar8[5] = (float)dVar14;
+              *(undefined1 *)(puVar8 + 2) = 2;
+              puVar8[3] = -(float)(param_2 * dVar11);
+              *(undefined1 *)(puVar8 + 7) = 0;
+              piVar3[0x31] = (int)(float)dVar12;
+              piVar3[0x32] = (int)(float)dVar13;
+              fn_82D93880(piVar3,puVar8);
+              fn_82CE4118(puVar8);
+              fn_82D88EF8(*(undefined4 *)(param_3 + 0x1f8),pvVar7);
+              fn_82D93B08(piVar3,pvVar7,cStack_c0);
+              fn_82D89D70(pvVar2);
+            }
+            iVar10 = iVar10 + 1;
+          } while (iVar10 < (int)uVar6);
+        }
+      }
+      piVar9 = piVar9 + 1;
+    } while (piVar9 < piStack_ac);
+  }
+  fn_8251E400(&piStack_b0);
+  return;
 }
-

@@ -1,19 +1,31 @@
-typedef unsigned char bool;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
 #define true 1
 #define false 0
-extern unsigned int *auStack_30;
-extern float fRam831cccf8;
-extern float fRam831cccfc;
-extern int fn_822315A0();
-extern int fn_822E5FA8();
-extern unsigned int iStack_2c;
-extern unsigned int iStack_34;
-extern unsigned int iStack_38;
-extern unsigned int lbl_82192734;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern unsigned int DAT_831cccfc;
+extern void fn_822315A0();
+extern unsigned int * fn_822E5FA8();
+extern float lbl_831CCCF8;
 extern unsigned int lbl_83265A28;
 
+/* WARNING: Inlined function: __savegprlr_29 */
 
 double fn_822F9450(int param_1)
 
@@ -21,53 +33,51 @@ double fn_822F9450(int param_1)
   float fVar1;
   float fVar2;
   int iVar3;
-  float fVar4;
-  bool bVar5;
+  int iVar4;
+  float fVar5;
   bool bVar6;
-  int *piVar7;
-  unsigned __int64 uVar8;
+  bool bVar7;
+  int *piVar8;
   double dVar9;
-  struct { int first; int second; } stack_pair_38;
-
-  unsigned char auStack_30 [4];
-  int iStack_2c;
+  int iStack_38;
+  void *pvStack_34;
+  undefined1 auStack_30 [4];
+  void *pvStack_2c;
   
-  bVar5 = false;
-  fn_822E5FA8(&stack_pair_38.first,*(unsigned int *)(param_1 + 8));
-  if (stack_pair_38.first != 0) {
-    bVar5 = true;
-    piVar7 = (int *)fn_822E5FA8(auStack_30,*(unsigned int *)(param_1 + 8));
-    bVar6 = false;
-    if (*(float *)(*piVar7 + 0x24) <= ltcg_pool_0_0f) goto LAB_822f94b4;
+  bVar6 = false;
+  fn_822E5FA8(&iStack_38,*(int *)(param_1 + 8));
+  if (iStack_38 != 0) {
+    bVar6 = true;
+    piVar8 = fn_822E5FA8(auStack_30,*(int *)(param_1 + 8));
+    bVar7 = false;
+    if (*(float *)(*piVar8 + 0x24) <= 0.0) goto LAB_822f94b4;
   }
-  bVar6 = true;
+  bVar7 = true;
 LAB_822f94b4:
-  if ((bVar5) && (iStack_2c != 0)) {
-    fn_822315A0();
+  if ((bVar6) && (pvStack_2c != (void *)0x0)) {
+    fn_822315A0(pvStack_2c);
   }
-  uVar8 = (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 4) + 0x844);
-  iVar3 = *(int *)(*(int *)(param_1 + 4) + 0x83c);
-  fVar1 = *(float *)((int)((uVar8 + 0x23 & 0xffffffff) << 2) + iVar3);
-  fVar2 = *(float *)((int)((uVar8 + 0x28 & 0xffffffff) << 2) + iVar3);
+  iVar3 = *(int *)(*(int *)(param_1 + 4) + 0x844);
+  iVar4 = *(int *)(*(int *)(param_1 + 4) + 0x83c);
+  fVar1 = *(float *)((iVar3 + 0x23) * 4 + iVar4);
+  fVar2 = *(float *)((iVar3 + 0x28) * 4 + iVar4);
   lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  fVar4 = fRam831cccf8;
-  if (fRam831cccf8 - fVar1 < 0.0) {
-    fVar4 = fVar1;
+  fVar5 = lbl_831CCCF8;
+  if (lbl_831CCCF8 - fVar1 < 0.0) {
+    fVar5 = fVar1;
   }
-  fVar1 = fRam831cccfc;
-  if (fRam831cccfc - fVar2 < 0.0) {
+  fVar1 = DAT_831cccfc;
+  if (DAT_831cccfc - fVar2 < 0.0) {
     fVar1 = fVar2;
   }
-  fVar2 = lbl_821CA460;
-  if (bVar6) {
-    fVar2 = lbl_82192734;
+  fVar2 = 1.0;
+  if (bVar7) {
+    fVar2 = -1.0;
   }
-  dVar9 = (double)(fVar2 * ((fVar1 - fVar4) *
-                            ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - lbl_821CA460) + fVar4))
-  ;
-  if (stack_pair_38.second != 0) {
-    fn_822315A0();
+  dVar9 = (double)(fVar2 * ((fVar1 - fVar5) * ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0)
+                           + fVar5));
+  if (pvStack_34 != (void *)0x0) {
+    fn_822315A0(pvStack_34);
   }
   return dVar9;
 }
-

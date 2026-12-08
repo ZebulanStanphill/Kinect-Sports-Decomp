@@ -1,18 +1,31 @@
-extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern unsigned int *auStack_70;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
 extern int fn_82D085B0();
 extern int fn_82D08868();
-extern unsigned int lbl_8200132C;
-extern unsigned int lbl_8200133C;
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_8200BF40;
-extern unsigned int lbl_8200D8C4;
-extern unsigned int lbl_821AAD20;
 
+/* WARNING: Inlined function: __savegprlr_25 */
 
-double fn_82D089E0(double param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                    unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,__int64 param_8)
+double fn_82D089E0(double param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6,undefined8 param_7,longlong param_8)
 
 {
   int iVar1;
@@ -25,16 +38,16 @@ double fn_82D089E0(double param_1,unsigned __int64 param_2,unsigned __int64 para
   double dVar8;
   double dVar9;
   double dVar10;
-  unsigned char auStack_70 [112];
+  undefined1 auStack_70 [48];
   
-  dVar9 = (double)lbl_821AAD20;
+  dVar9 = 0.0;
   dVar5 = dVar9;
   dVar6 = dVar9;
   dVar3 = (double)fn_82D085B0();
   fn_82D08868(param_1,param_5,param_7);
   dVar4 = (double)fn_82D085B0(param_2,param_3,param_4,auStack_70);
   iVar1 = 0;
-  dVar8 = (double)lbl_82002C5C;
+  dVar8 = 0.5;
   iVar2 = (int)param_8;
   dVar7 = param_1;
   if (dVar3 <= dVar4) {
@@ -53,7 +66,7 @@ double fn_82D089E0(double param_1,unsigned __int64 param_2,unsigned __int64 para
   else {
     dVar6 = dVar4;
     if (0 < iVar2) {
-      dVar10 = (double)lbl_8200132C;
+      dVar10 = 1.2000000476837158;
       do {
         param_1 = (double)(float)(dVar7 * dVar10);
         fn_82D08868(param_1,param_5,param_7);
@@ -72,10 +85,10 @@ double fn_82D089E0(double param_1,unsigned __int64 param_2,unsigned __int64 para
   }
   if ((((dVar7 < dVar9) || (param_1 < dVar7)) || (dVar3 < dVar6)) || (dVar5 < dVar6)) {
 LAB_82d08c34:
-    dVar7 = (double)lbl_8200133C;
+    dVar7 = -1.0;
   }
   else {
-    dVar5 = (double)(float)((double)(lbl_8200BF40 - SQRT(lbl_8200D8C4)) * dVar8);
+    dVar5 = (double)(float)(dVar8 * 0.7639319896697998);
     if (0 < iVar2) {
       do {
         if ((double)(float)(dVar7 - dVar9) <= (double)(float)(param_1 - dVar7)) {
@@ -112,4 +125,3 @@ LAB_82d08c34:
   }
   return dVar7;
 }
-

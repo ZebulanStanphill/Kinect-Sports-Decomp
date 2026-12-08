@@ -1,106 +1,131 @@
-extern int fn_829EB3F8();
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern void fn_829EB3F8();
 extern int fn_829EB7E8();
 
+/* WARNING: Inlined function: __savegprlr_14 */
+/* WARNING: Inlined function: __restgprlr_14 */
 
-__int64 fn_829EBB98(int param_1,int param_2,int param_3)
+longlong fn_829EBB98(void *param_1,int param_2,void *param_3)
 
 {
   int iVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
+  int iVar2;
+  longlong lVar3;
   int iVar5;
-  __int64 lVar4;
-  unsigned int uVar6;
+  longlong lVar4;
+  uint uVar6;
   int iVar7;
-  __int64 lVar8;
-  __int64 lVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
+  int iVar8;
+  longlong lVar9;
+  uint in_stack_ffffff08;
+  uint in_stack_ffffff0c;
   
-  if ((((*(int *)(param_3 + 0x10) == 0) || (*(int *)(param_3 + 0x14) == 0)) ||
+  if ((((*(int *)((int)param_3 + 0x10) == 0) || (*(int *)((int)param_3 + 0x14) == 0)) ||
       (*(int *)(param_2 + 0x10) == 0)) || (*(int *)(param_2 + 0x14) == 0)) {
-    lVar2 = -0x7ff8ffa9;
+    lVar3 = -0x7ff8ffa9;
   }
   else {
-    lVar2 = fn_829EB7E8(param_1,param_3,param_2);
-    if (-1 < lVar2) {
-      lVar11 = 0;
-      lVar9 = (__int64)((*(int *)(param_1 + 0xec) - *(int *)(param_1 + 0xe8)) / 0xc);
-      lVar8 = (unsigned __int64)*(unsigned int *)(param_1 + 0x1c) -
-              (__int64)((*(int *)(param_1 + 0x124) - *(int *)(param_1 + 0x120)) / 0xc);
-      if (0 < *(int *)(param_1 + 0x18)) {
+    lVar3 = fn_829EB7E8(param_1,param_3,param_2);
+    if (-1 < lVar3) {
+      lVar9 = 0;
+      iVar1 = (*(int *)((int)param_1 + 0xec) - *(int *)((int)param_1 + 0xe8)) / 0xc;
+      iVar7 = *(int *)((int)param_1 + 0x1c) -
+              (*(int *)((int)param_1 + 0x124) - *(int *)((int)param_1 + 0x120)) / 0xc;
+      if (0 < *(int *)((int)param_1 + 0x18)) {
         do {
-          uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x18) - lVar11;
-          uVar6 = *(unsigned int *)(*(int *)(param_1 + 0x14c) + 0x10);
-          uVar10 = (unsigned __int64)uVar6;
-          if ((int)uVar3 <= (int)uVar6) {
-            uVar10 = uVar3;
+          iVar2 = (int)lVar9;
+          iVar5 = *(int *)((int)param_1 + 0x18) - iVar2;
+          iVar8 = *(int *)(*(int *)((int)param_1 + 0x14c) + 0x10);
+          if (iVar5 <= iVar8) {
+            iVar8 = iVar5;
           }
-          *(unsigned int *)(param_1 + 0x148) = 0;
-          iVar7 = (int)uVar10;
-          iVar1 = (int)lVar11;
-          *(unsigned int *)(param_1 + 0x13c) = 0;
-          *(unsigned int *)(param_1 + 0x134) = 0;
-          if (iVar1 < (*(int *)(param_1 + 0x68) - *(int *)(param_1 + 100)) / 0xc) {
-            *(int *)(param_1 + 0x130) = iVar1;
-            iVar5 = (*(int *)(param_1 + 0x68) - *(int *)(param_1 + 100)) / 0xc - iVar1;
-            if (iVar7 <= iVar5) {
-              iVar5 = iVar7;
+          *(undefined4 *)((int)param_1 + 0x148) = 0;
+          *(undefined4 *)((int)param_1 + 0x13c) = 0;
+          *(undefined4 *)((int)param_1 + 0x134) = 0;
+          if (iVar2 < (*(int *)((int)param_1 + 0x68) - *(int *)((int)param_1 + 100)) / 0xc) {
+            *(int *)((int)param_1 + 0x130) = iVar2;
+            iVar5 = (*(int *)((int)param_1 + 0x68) - *(int *)((int)param_1 + 100)) / 0xc - iVar2;
+            if (iVar8 <= iVar5) {
+              iVar5 = iVar8;
             }
-            *(int *)(param_1 + 0x134) = iVar5;
+            *(int *)((int)param_1 + 0x134) = iVar5;
           }
-          if (((*(int *)(param_1 + 0x68) - *(int *)(param_1 + 100)) / 0xc < iVar7 + iVar1) &&
-             (iVar1 < (int)(*(unsigned int *)(param_1 + 0x18) -
-                           (*(int *)(param_1 + 0xa0) - *(int *)(param_1 + 0x9c)) / 0xc))) {
-            *(unsigned int *)(param_1 + 0x138) = *(unsigned int *)(param_1 + 0x74);
-            *(unsigned int *)(param_1 + 0x140) = *(unsigned int *)(param_1 + 0x78);
-            iVar5 = (*(int *)(param_1 + 0x68) - *(int *)(param_1 + 100)) / 0xc;
-            if (iVar5 < iVar1) {
-              lVar4 = lVar11 - iVar5;
+          if (((*(int *)((int)param_1 + 0x68) - *(int *)((int)param_1 + 100)) / 0xc < iVar8 + iVar2)
+             && (iVar2 < *(int *)((int)param_1 + 0x18) -
+                         (*(int *)((int)param_1 + 0xa0) - *(int *)((int)param_1 + 0x9c)) / 0xc)) {
+            *(undefined4 *)((int)param_1 + 0x138) = *(undefined4 *)((int)param_1 + 0x74);
+            *(undefined4 *)((int)param_1 + 0x140) = *(undefined4 *)((int)param_1 + 0x78);
+            iVar5 = (*(int *)((int)param_1 + 0x68) - *(int *)((int)param_1 + 100)) / 0xc;
+            if (iVar5 < iVar2) {
+              lVar4 = lVar9 - iVar5;
               do {
-                uVar6 = *(int *)(param_1 + 0x140) + 1;
-                *(unsigned int *)(param_1 + 0x140) = uVar6;
-                if ((unsigned int)((*(int *)(param_1 + 0x88) - *(int *)(param_1 + 0x84)) / 0xc) <= uVar6) {
-                  *(unsigned int *)(param_1 + 0x140) = 0;
-                  *(int *)(param_1 + 0x138) = *(int *)(param_1 + 0x138) + *(int *)(param_1 + 0x7c);
+                uVar6 = *(int *)((int)param_1 + 0x140) + 1;
+                *(uint *)((int)param_1 + 0x140) = uVar6;
+                if ((uint)((*(int *)((int)param_1 + 0x88) - *(int *)((int)param_1 + 0x84)) / 0xc) <=
+                    uVar6) {
+                  *(undefined4 *)((int)param_1 + 0x140) = 0;
+                  *(int *)((int)param_1 + 0x138) =
+                       *(int *)((int)param_1 + 0x138) + *(int *)((int)param_1 + 0x7c);
                 }
                 lVar4 = lVar4 + -1;
               } while (lVar4 != 0);
             }
           }
-          iVar5 = *(int *)(param_1 + 0x18) -
-                  (*(int *)(param_1 + 0xa0) - *(int *)(param_1 + 0x9c)) / 0xc;
-          if (iVar5 <= iVar7 + iVar1) {
-            if (iVar5 < iVar1) {
-              *(int *)(param_1 + 0x148) = iVar7;
-              *(int *)(param_1 + 0x144) = iVar1 - iVar5;
+          iVar5 = *(int *)((int)param_1 + 0x18) -
+                  (*(int *)((int)param_1 + 0xa0) - *(int *)((int)param_1 + 0x9c)) / 0xc;
+          if (iVar5 <= iVar8 + iVar2) {
+            if (iVar5 < iVar2) {
+              *(int *)((int)param_1 + 0x148) = iVar8;
+              *(int *)((int)param_1 + 0x144) = iVar2 - iVar5;
             }
             else {
-              *(unsigned int *)(param_1 + 0x144) = 0;
-              *(int *)(param_1 + 0x148) = (iVar7 - iVar5) + iVar1;
+              *(undefined4 *)((int)param_1 + 0x144) = 0;
+              *(int *)((int)param_1 + 0x148) = (iVar8 - iVar5) + iVar2;
             }
           }
           uVar6 = 0;
-          *(int *)(param_1 + 0x13c) =
-               (iVar7 - *(int *)(param_1 + 0x148)) - *(int *)(param_1 + 0x134);
-          if (*(int *)(param_1 + 0x158) - *(int *)(param_1 + 0x154) >> 2 != 0) {
-            iVar7 = 0;
+          *(int *)((int)param_1 + 0x13c) =
+               (iVar8 - *(int *)((int)param_1 + 0x148)) - *(int *)((int)param_1 + 0x134);
+          if (*(int *)((int)param_1 + 0x158) - *(int *)((int)param_1 + 0x154) >> 2 != 0) {
+            iVar5 = 0;
             do {
               uVar6 = uVar6 + 1;
-              *(unsigned int *)(iVar7 + *(int *)(param_1 + 0x154)) = 0xffffffff;
-              *(unsigned int *)(iVar7 + *(int *)(param_1 + 0x174)) = 0;
-              iVar7 = iVar7 + 4;
-            } while (uVar6 < (unsigned int)(*(int *)(param_1 + 0x158) - *(int *)(param_1 + 0x154) >> 2));
+              *(undefined4 *)(iVar5 + *(int *)((int)param_1 + 0x154)) = 0xffffffff;
+              *(undefined4 *)(iVar5 + *(int *)((int)param_1 + 0x174)) = 0;
+              iVar5 = iVar5 + 4;
+            } while (uVar6 < (uint)(*(int *)((int)param_1 + 0x158) - *(int *)((int)param_1 + 0x154)
+                                   >> 2));
           }
-          fn_829EB3F8(param_1,param_3,lVar11,uVar10,0,lVar9,param_2,param_1 + 0xe0);
-          fn_829EB3F8(param_1,param_3,lVar11,uVar10,lVar9,lVar8 - lVar9,param_2,param_1 + 0x100);
-          fn_829EB3F8(param_1,param_3,lVar11,uVar10,lVar8,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x1c) - lVar8,param_2,param_1 + 0x118);
-          lVar11 = (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x14c) + 0x10) + lVar11;
-        } while ((int)lVar11 < *(int *)(param_1 + 0x18));
+          fn_829EB3F8(param_1,param_3,iVar2,iVar8,0,iVar1,param_2,(void *)((int)param_1 + 0xe0),
+                      in_stack_ffffff08,in_stack_ffffff0c);
+          fn_829EB3F8(param_1,param_3,iVar2,iVar8,iVar1,iVar7 - iVar1,param_2,
+                      (void *)((int)param_1 + 0x100),in_stack_ffffff08,in_stack_ffffff0c);
+          fn_829EB3F8(param_1,param_3,iVar2,iVar8,iVar7,*(int *)((int)param_1 + 0x1c) - iVar7,
+                      param_2,(void *)((int)param_1 + 0x118),in_stack_ffffff08,in_stack_ffffff0c);
+          lVar9 = (ulonglong)*(uint *)(*(int *)((int)param_1 + 0x14c) + 0x10) + lVar9;
+        } while ((int)lVar9 < *(int *)((int)param_1 + 0x18));
       }
     }
   }
-  return lVar2;
+  return lVar3;
 }
-

@@ -1,38 +1,36 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int *auStack_30;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_830DCDB0();
-extern int fn_830DD058();
-extern V16 vectorAddSignedHalfWordSaturate();
-extern V16 vectorRotateLeftIntegerHalfWord();
-extern V16 vectorSplatImmediateSignedHalfWord();
-extern V16 vectorSubtractSignedHalfWordSaturate();
-extern void *memcpy(void *, const void *, unsigned int);
+extern int fn_830DD058(__vector4, unsigned int, unsigned int, __vector4, __vector4);
 
-
-void fn_830DDB80(__int64 param_1,__int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
-
+__vector4 fn_830DDB80(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-  unsigned int *puVar1;
-  int in_r0;
-  unsigned char auVar2 [16];
-  unsigned char auVar3 [16];
-  unsigned char in_vs45 [16];
-  unsigned int in_register_00010000;
-  unsigned int in_ACC;
-  unsigned int in_register_00010008;
-  unsigned int in_vr0;
-  unsigned char auStack_30 [48];{ V16 _vt0 = vectorSplatImmediateSignedHalfWord(4); memcpy(auVar2, &_vt0, 16); }{ V16 _vt1 = vectorSplatImmediateSignedHalfWord(3); memcpy(auVar3, &_vt1, 16); }{ V16 _vt2 = vectorRotateLeftIntegerHalfWord(auVar2,auVar2); memcpy(auVar2, &_vt2, 16); }
-  vectorAddSignedHalfWordSaturate(auVar3,in_vs45);
-  vectorSubtractSignedHalfWordSaturate(auVar2,in_vs45);
-  puVar1 = (unsigned int *)((unsigned int)(auStack_30 + in_r0) & 0xfffffff0);
-  *puVar1 = in_register_00010000;
-  puVar1[1] = in_ACC;
-  puVar1[2] = in_register_00010008;
-  puVar1[3] = in_vr0;
-  fn_830DCDB0((param_1 - param_2) + -1,param_2,param_3,(param_5 & 0x7fffffff) * 2 + 3,param_5,0);
-  vectorSplatImmediateSignedHalfWord(7);
-  fn_830DD058(param_3,param_5,0);
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[416];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __vector4 v0, v1, v2, v3, v13;
 
+    v0 = __vspltish(0x4);
+    r9 = 1120;
+    v1 = __vspltish(0x3);
+    r29 = ((unsigned int)stack) + (112);
+    r10 = r3 - r4;
+    r11 = (r7 << 1);
+    r8 = 0;
+    v13 = *(const __vector4 *)(((const char *)(r6) + (1120)));
+    r6 = r11 + (3);
+    v2 = __vaddshs(v1, v13);
+    r3 = r10 + (-1);
+    r31 = r5;
+    v0 = __vsubshs(v0, v13);
+    r30 = r7;
+    *(__vector4 *)(r29) = v0;
+    r3 = (unsigned int)fn_830DCDB0(r3);
+    r5 = 0;
+    v2 = *(const __vector4 *)(r29);
+    r4 = r30;
+    v1 = __vspltish(0x7);
+    r3 = r31;
+    r3 = (unsigned int)fn_830DD058(v1, r3, r4, v2, v3);
+    return v1;
+}

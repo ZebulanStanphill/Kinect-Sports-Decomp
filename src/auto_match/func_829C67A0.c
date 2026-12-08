@@ -1,40 +1,39 @@
-extern int fn_829C5C78();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_83214F00;
-extern unsigned int lbl_83214F04;
+#include "xdk/vectorintrinsics.h"
 
+extern int XamNuiCameraTiltGetStatus();
+extern __vector4 fn_829C5C78();
+extern unsigned int lbl_83214DB0[];
 
-unsigned __int64 fn_829C67A0(unsigned int *param_1)
-
+__vector4 fn_829C67A0(unsigned int r3, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int in_r0;
-  unsigned __int64 uVar4;
-  unsigned int in_register_00010010;
-  unsigned int in_register_00010014;
-  unsigned int in_register_00010018;
-  unsigned int in_vr1;
-  
-  uVar3 = lbl_821AAD20;
-  uVar2 = lbl_82002AE0;
-  *param_1 = lbl_821AAD20;
-  param_1[1] = uVar2;
-  param_1[2] = uVar3;
-  param_1[3] = uVar3;
-  lbl_83214F04 = 0x58745373;
-  lbl_83214F00 = 0x50;
-  uVar4 = XamNuiCameraTiltGetStatus(0xffffffff83214f00);
-  if (-1 < (int)uVar4) {
-    fn_829C5C78(0xffffffff83214f20);
-    puVar1 = (unsigned int *)(in_r0 + (int)param_1 & 0xfffffff0);
-    *puVar1 = in_register_00010010;
-    puVar1[1] = in_register_00010014;
-    puVar1[2] = in_register_00010018;
-    puVar1[3] = in_vr1;
-  }
-  return uVar4;
-}
+    __declspec(align(16)) unsigned char stack_buf[368];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0;
+    __vector4 v1;
 
+    r11 = (unsigned int)&lbl_83214DB0;
+    r31 = r3;
+    r30 = (unsigned int)&lbl_83214DB0;
+    r11 = 0x58740000u;
+    r10 = 80;
+    r11 = r11 | 0x5373u;
+    *(float *)((r31)) = (float)(f0);
+    r3 = r30 + (336);
+    *(float *)(((char *)(r31) + (4))) = (float)(f13);
+    *(float *)(((char *)(r31) + (8))) = (float)(f0);
+    *(float *)(((char *)(r31) + (12))) = (float)(f0);
+    *(unsigned int *)(((char *)(r30) + (340))) = (unsigned int)(r11);
+    *(unsigned int *)(((char *)(r30) + (336))) = (unsigned int)(r10);
+    r3 = (unsigned int)XamNuiCameraTiltGetStatus(r3);
+    r4 = r3;
+    if (((int)(r3) < (int)(0))) goto L_829C6814;
+    r3 = r30 + (368);
+    v1 = fn_829C5C78(r3);
+    *(__vector4 *)(r31) = v1;
+L_829C6814:
+    r3 = r4;
+    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
+    return v1;
+}

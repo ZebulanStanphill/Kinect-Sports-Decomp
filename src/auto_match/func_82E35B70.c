@@ -1,185 +1,188 @@
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_8200571C;
-extern unsigned int lbl_8200D898;
-extern unsigned int lbl_82015B38;
-extern unsigned int lbl_82021540;
-extern unsigned int lbl_82028800;
-extern unsigned int lbl_820885C8;
-extern unsigned int lbl_8208DD74;
-extern unsigned int lbl_8208DDB0;
-extern unsigned int lbl_8214F260;
-extern unsigned int lbl_8214F270;
-extern unsigned int lbl_8214F280;
-extern unsigned int lbl_8214F294;
-extern unsigned int lbl_8214F2A8;
-extern unsigned int lbl_8214F2B8;
-extern unsigned int lbl_8214F2C8;
-extern unsigned int lbl_8214F2E4;
-extern unsigned int lbl_8214F310;
-extern unsigned int lbl_8214F320;
-extern unsigned int lbl_8214F330;
-extern unsigned int lbl_8214F344;
-extern unsigned int lbl_8214F358;
-extern unsigned int lbl_8214F368;
-extern unsigned int lbl_8214F378;
-extern unsigned int lbl_8214F394;
-extern unsigned int lbl_8214F3C0;
-extern unsigned int lbl_8214F3D0;
-extern unsigned int lbl_8214F3E0;
-extern unsigned int lbl_8214F3F4;
-extern unsigned int lbl_8214F408;
-extern unsigned int lbl_8214F418;
-extern unsigned int lbl_8214F428;
-extern unsigned int lbl_8214F444;
-extern unsigned int lbl_8214F470;
-extern unsigned int lbl_8214F480;
-extern unsigned int lbl_8214F490;
-extern unsigned int lbl_8214F4A4;
-extern unsigned int lbl_8214F4B8;
-extern unsigned int lbl_8214F4C8;
-extern unsigned int lbl_8214F4D8;
-extern unsigned int lbl_8214F4F4;
-extern unsigned int lbl_8214F520;
-extern unsigned int lbl_8214F530;
-extern unsigned int lbl_8214F540;
-extern unsigned int lbl_8214F554;
-extern unsigned int lbl_8214F568;
-extern unsigned int lbl_8214F578;
-extern unsigned int lbl_8214F588;
-extern unsigned int lbl_8214F5A4;
-extern unsigned int lbl_8214F5D0;
-extern unsigned int lbl_8214F5E0;
-extern unsigned int lbl_8214F5F0;
-extern unsigned int lbl_8214F60C;
-extern unsigned int lbl_8214F628;
-extern unsigned int lbl_8214F638;
-extern unsigned int lbl_8214F648;
-extern unsigned int lbl_8214F664;
-extern unsigned int lbl_8214F690;
-extern unsigned int lbl_8214F6A0;
-extern unsigned int lbl_8214F6B0;
-extern unsigned int lbl_8214F6C4;
-extern unsigned int lbl_8214F6D8;
-extern unsigned int lbl_8214F6E8;
-extern unsigned int lbl_8214F6F8;
-extern unsigned int lbl_8214F714;
-extern unsigned int lbl_8214F740;
-extern unsigned int lbl_8214F750;
-extern unsigned int lbl_8214F760;
-extern unsigned int lbl_8214F774;
-extern unsigned int lbl_8214F788;
-extern unsigned int lbl_8214F798;
-extern unsigned int lbl_8214F7A8;
-extern unsigned int lbl_8214F7C4;
-extern unsigned int lbl_8214F7F0;
-extern unsigned int lbl_8214F800;
-extern unsigned int lbl_8214F810;
-extern unsigned int lbl_8214F824;
-extern unsigned int lbl_8214F838;
-extern unsigned int lbl_8214F848;
-extern unsigned int lbl_8214F858;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern unsigned int DAT_8214f260;
+extern unsigned int DAT_8214f270;
+extern unsigned int DAT_8214f280;
+extern unsigned int DAT_8214f294;
+extern unsigned int DAT_8214f2a8;
+extern unsigned int DAT_8214f2b8;
+extern unsigned int DAT_8214f2c8;
+extern unsigned int DAT_8214f2e4;
+extern unsigned int DAT_8214f310;
+extern unsigned int DAT_8214f320;
+extern unsigned int DAT_8214f330;
+extern unsigned int DAT_8214f344;
+extern unsigned int DAT_8214f358;
+extern unsigned int DAT_8214f368;
+extern unsigned int DAT_8214f378;
+extern unsigned int DAT_8214f394;
+extern unsigned int DAT_8214f3c0;
+extern unsigned int DAT_8214f3d0;
+extern unsigned int DAT_8214f3e0;
+extern unsigned int DAT_8214f3f4;
+extern unsigned int DAT_8214f408;
+extern unsigned int DAT_8214f418;
+extern unsigned int DAT_8214f428;
+extern unsigned int DAT_8214f444;
+extern unsigned int DAT_8214f470;
+extern unsigned int DAT_8214f480;
+extern unsigned int DAT_8214f490;
+extern unsigned int DAT_8214f4a4;
+extern unsigned int DAT_8214f4b8;
+extern unsigned int DAT_8214f4c8;
+extern unsigned int DAT_8214f4d8;
+extern unsigned int DAT_8214f4f4;
+extern unsigned int DAT_8214f520;
+extern unsigned int DAT_8214f530;
+extern unsigned int DAT_8214f540;
+extern unsigned int DAT_8214f554;
+extern unsigned int DAT_8214f568;
+extern unsigned int DAT_8214f578;
+extern unsigned int DAT_8214f588;
+extern unsigned int DAT_8214f5a4;
+extern unsigned int DAT_8214f5d0;
+extern unsigned int DAT_8214f5e0;
+extern unsigned int DAT_8214f5f0;
+extern unsigned int DAT_8214f60c;
+extern unsigned int DAT_8214f628;
+extern unsigned int DAT_8214f638;
+extern unsigned int DAT_8214f648;
+extern unsigned int DAT_8214f664;
+extern unsigned int DAT_8214f690;
+extern unsigned int DAT_8214f6a0;
+extern unsigned int DAT_8214f6b0;
+extern unsigned int DAT_8214f6c4;
+extern unsigned int DAT_8214f6d8;
+extern unsigned int DAT_8214f6e8;
+extern unsigned int DAT_8214f6f8;
+extern unsigned int DAT_8214f714;
+extern unsigned int DAT_8214f740;
+extern unsigned int DAT_8214f750;
+extern unsigned int DAT_8214f760;
+extern unsigned int DAT_8214f774;
+extern unsigned int DAT_8214f788;
+extern unsigned int DAT_8214f798;
+extern unsigned int DAT_8214f7a8;
+extern unsigned int DAT_8214f7c4;
+extern unsigned int DAT_8214f7f0;
+extern unsigned int DAT_8214f800;
+extern unsigned int DAT_8214f810;
+extern unsigned int DAT_8214f824;
+extern unsigned int DAT_8214f838;
+extern unsigned int DAT_8214f848;
+extern unsigned int DAT_8214f858;
 extern unsigned int lbl_8214F874;
+extern int trapWord();
 
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-unsigned __int64 fn_82E35B70(int *param_1)
+undefined8 fn_82E35B70(int *param_1)
 
 {
   float fVar1;
-  unsigned short uVar2;
+  ushort uVar2;
   int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  float fVar6;
-  float fVar7;
-  unsigned char *puVar8;
-  unsigned __int64 uVar9;
-  int iVar10;
-  unsigned char *puVar11;
-  unsigned char *puVar12;
-  unsigned char *puVar13;
-  int iVar14;
+  uint uVar4;
+  int iVar5;
+  undefined *puVar6;
+  ulonglong uVar7;
+  int iVar8;
+  undefined *puVar9;
+  undefined *puVar10;
+  undefined *puVar11;
+  int iVar12;
   
-  iVar10 = lbl_82021540;
-  iVar14 = lbl_8200571C;
   iVar3 = *param_1;
   if (*(int *)(iVar3 + 0x50) < 16000) {
     return 0;
   }
-  param_1[0x1d9f] = lbl_820885C8;
-  param_1[0x1da0] = iVar14;
-  param_1[0x1da1] = iVar14;
-  param_1[0x1da2] = iVar10;
-  fVar7 = lbl_82028800;
-  fVar6 = lbl_8200D898;
-  iVar4 = *(int *)(iVar3 + 0x50);
-  if (iVar4 < 0xac44) {
-    if (31999 < iVar4) {
-      iVar14 = 0x10;
+  param_1[0x1d9f] = 0x42200000;
+  param_1[0x1da0] = 0x41a00000;
+  param_1[0x1da1] = 0x41a00000;
+  param_1[0x1da2] = 0x40800000;
+  iVar12 = *(int *)(iVar3 + 0x50);
+  if (iVar12 < 0xac44) {
+    if (31999 < iVar12) {
+      iVar12 = 0x10;
       if (*(int *)(iVar3 + 0xec) != 0x100) {
-        iVar14 = 0x20;
+        iVar12 = 0x20;
       }
-      param_1[0x1de7] = iVar14;
-      if (*(float *)(iVar3 + 0x30) <= lbl_8208DD74) {
-        param_1[0x1da1] = (int)fVar6;
+      param_1[0x1de7] = iVar12;
+      if (*(float *)(iVar3 + 0x30) <= 1.7) {
+        param_1[0x1da1] = 0x41200000;
       }
       else {
-        param_1[0x1da1] = (int)fVar7;
+        param_1[0x1da1] = 0x40c00000;
       }
-      goto code_r0x82e35c48;
+      goto LAB_82e35c48;
     }
-    if (0x5621 < iVar4) {
-      param_1[0x1da0] = iVar14;
-      param_1[0x1da1] = (int)fVar6;
+    if (0x5621 < iVar12) {
+      param_1[0x1da0] = 0x41a00000;
+      param_1[0x1da1] = 0x41200000;
       param_1[0x1de7] = 0x20;
-      param_1[0x1d9f] = lbl_82015B38;
-      goto code_r0x82e35c48;
+      param_1[0x1d9f] = 0x41f00000;
+      goto LAB_82e35c48;
     }
-    iVar14 = 8;
+    iVar12 = 8;
   }
   else {
-    iVar14 = 0x20;
+    iVar12 = 0x20;
   }
-  param_1[0x1de7] = iVar14;
-code_r0x82e35c48:
-  if ((*(int *)(iVar3 + 0x310) == 1) && (lbl_8208DDB0 <= *(float *)(iVar3 + 0x30))) {
+  param_1[0x1de7] = iVar12;
+LAB_82e35c48:
+  if ((*(int *)(iVar3 + 0x310) == 1) && (0.68 <= *(float *)(iVar3 + 0x30))) {
     fVar1 = (float)param_1[0x1da1];
     if (*(int *)(iVar3 + 0x50) < 32000) {
-      if (fVar6 <= fVar1) {
-        fVar1 = fVar6;
+      if (10.0 <= fVar1) {
+        fVar1 = 10.0;
       }
     }
-    else if (fVar7 <= fVar1) {
-      fVar1 = fVar7;
+    else if (6.0 <= fVar1) {
+      fVar1 = 6.0;
     }
     param_1[0x1da1] = (int)fVar1;
-    param_1[0x1da2] = iVar10;
+    param_1[0x1da2] = 0x40800000;
   }
-  uVar5 = param_1[0x1de7];
-  uVar9 = (__int64)((int)uVar5 >> 2) + (unsigned __int64)((int)uVar5 < 0 && (uVar5 & 3) != 0);
-  iVar10 = (int)uVar9;
-  param_1[0x1de8] = iVar10;
-  iVar14 = (int)uVar5 / iVar10;
-  param_1[0x1de9] = iVar14;
-  trapWord(6,uVar9,0);
-  trapWord(5,uVar9 & ~((((unsigned __int64)uVar5 & 0x7fffffff) << 1 | (unsigned __int64)(uVar5 >> 0x1f)) - 1),
+  uVar4 = param_1[0x1de7];
+  uVar7 = (longlong)((int)uVar4 >> 2) + (ulonglong)((int)uVar4 < 0 && (uVar4 & 3) != 0);
+  iVar8 = (int)uVar7;
+  param_1[0x1de8] = iVar8;
+  iVar12 = (int)uVar4 / iVar8;
+  param_1[0x1de9] = iVar12;
+  trapWord(6,uVar7,0);
+  trapWord(5,uVar7 & ~((((ulonglong)uVar4 & 0x7fffffff) << 1 | (ulonglong)(uVar4 >> 0x1f)) - 1),
            0xffff);
   if (*(int *)(iVar3 + 0x50) < 0x5623) {
-    iVar4 = iVar14 << 4;
+    iVar5 = iVar12 << 4;
   }
   else {
-    iVar4 = iVar14 << 3;
+    iVar5 = iVar12 << 3;
   }
-  param_1[0x1dea] = iVar4 + iVar14;
-  uVar2 = *(unsigned short *)(iVar3 + 0x6e);
+  param_1[0x1dea] = iVar5 + iVar12;
+  uVar2 = *(ushort *)(iVar3 + 0x6e);
   param_1[0x1da7] = 4;
-  iVar4 = 5 << (uVar2 - 0x10 & 0x3f);
+  iVar5 = 5 << (uVar2 - 0x10 & 0x3f);
   param_1[0x1da5] = 4;
-  fVar7 = lbl_82002AE0;
-  fVar6 = (float)(__int64)((param_1[0x1dea] - iVar14) * iVar10 * iVar4 * iVar4);
-  param_1[0x1deb] = (int)fVar6;
-  param_1[0x1dec] = (int)(fVar7 / fVar6);
+  fVar1 = (float)(longlong)((param_1[0x1dea] - iVar12) * iVar8 * iVar5 * iVar5);
+  param_1[0x1deb] = (int)fVar1;
+  param_1[0x1dec] = (int)(1.0 / fVar1);
   if (*(int *)(iVar3 + 0x50) == 0xac44) {
     param_1[0x1da6] = 7;
   }
@@ -197,109 +200,108 @@ code_r0x82e35c48:
               if (iVar3 < 32000) {
                 if (iVar3 < 0x5622) {
                   param_1[0x1d94] = (int)&lbl_8214F874;
-                  puVar13 = &lbl_8214F810;
-                  param_1[0x1d8d] = (int)&lbl_8214F7F0;
-                  puVar12 = &lbl_8214F824;
-                  param_1[0x1d8e] = (int)&lbl_8214F800;
-                  puVar11 = &lbl_8214F838;
-                  puVar8 = &lbl_8214F848;
-                  param_1[0x1d93] = (int)&lbl_8214F858;
+                  puVar11 = &DAT_8214f810;
+                  param_1[0x1d8d] = (int)&DAT_8214f7f0;
+                  puVar10 = &DAT_8214f824;
+                  param_1[0x1d8e] = (int)&DAT_8214f800;
+                  puVar9 = &DAT_8214f838;
+                  puVar6 = &DAT_8214f848;
+                  param_1[0x1d93] = (int)&DAT_8214f858;
                 }
                 else {
-                  param_1[0x1d8d] = (int)&lbl_8214F740;
-                  param_1[0x1d8e] = (int)&lbl_8214F750;
-                  puVar13 = &lbl_8214F760;
-                  param_1[0x1d93] = (int)&lbl_8214F7A8;
-                  puVar12 = &lbl_8214F774;
-                  param_1[0x1d94] = (int)&lbl_8214F7C4;
-                  puVar11 = &lbl_8214F788;
-                  puVar8 = &lbl_8214F798;
+                  param_1[0x1d8d] = (int)&DAT_8214f740;
+                  param_1[0x1d8e] = (int)&DAT_8214f750;
+                  puVar11 = &DAT_8214f760;
+                  param_1[0x1d93] = (int)&DAT_8214f7a8;
+                  puVar10 = &DAT_8214f774;
+                  param_1[0x1d94] = (int)&DAT_8214f7c4;
+                  puVar9 = &DAT_8214f788;
+                  puVar6 = &DAT_8214f798;
                 }
               }
               else {
-                param_1[0x1d8d] = (int)&lbl_8214F690;
-                param_1[0x1d8e] = (int)&lbl_8214F6A0;
-                puVar13 = &lbl_8214F6B0;
-                param_1[0x1d93] = (int)&lbl_8214F6F8;
-                puVar12 = &lbl_8214F6C4;
-                param_1[0x1d94] = (int)&lbl_8214F714;
-                puVar11 = &lbl_8214F6D8;
-                puVar8 = &lbl_8214F6E8;
+                param_1[0x1d8d] = (int)&DAT_8214f690;
+                param_1[0x1d8e] = (int)&DAT_8214f6a0;
+                puVar11 = &DAT_8214f6b0;
+                param_1[0x1d93] = (int)&DAT_8214f6f8;
+                puVar10 = &DAT_8214f6c4;
+                param_1[0x1d94] = (int)&DAT_8214f714;
+                puVar9 = &DAT_8214f6d8;
+                puVar6 = &DAT_8214f6e8;
               }
             }
             else {
-              param_1[0x1d8d] = (int)&lbl_8214F5D0;
-              param_1[0x1d8e] = (int)&lbl_8214F5E0;
-              puVar13 = &lbl_8214F5F0;
-              param_1[0x1d93] = (int)&lbl_8214F648;
-              puVar12 = &lbl_8214F60C;
-              param_1[0x1d94] = (int)&lbl_8214F664;
-              puVar11 = &lbl_8214F628;
-              puVar8 = &lbl_8214F638;
+              param_1[0x1d8d] = (int)&DAT_8214f5d0;
+              param_1[0x1d8e] = (int)&DAT_8214f5e0;
+              puVar11 = &DAT_8214f5f0;
+              param_1[0x1d93] = (int)&DAT_8214f648;
+              puVar10 = &DAT_8214f60c;
+              param_1[0x1d94] = (int)&DAT_8214f664;
+              puVar9 = &DAT_8214f628;
+              puVar6 = &DAT_8214f638;
             }
           }
           else {
-            param_1[0x1d8d] = (int)&lbl_8214F520;
-            param_1[0x1d8e] = (int)&lbl_8214F530;
-            puVar13 = &lbl_8214F540;
-            param_1[0x1d93] = (int)&lbl_8214F588;
-            puVar12 = &lbl_8214F554;
-            param_1[0x1d94] = (int)&lbl_8214F5A4;
-            puVar11 = &lbl_8214F568;
-            puVar8 = &lbl_8214F578;
+            param_1[0x1d8d] = (int)&DAT_8214f520;
+            param_1[0x1d8e] = (int)&DAT_8214f530;
+            puVar11 = &DAT_8214f540;
+            param_1[0x1d93] = (int)&DAT_8214f588;
+            puVar10 = &DAT_8214f554;
+            param_1[0x1d94] = (int)&DAT_8214f5a4;
+            puVar9 = &DAT_8214f568;
+            puVar6 = &DAT_8214f578;
           }
         }
         else {
-          param_1[0x1d8d] = (int)&lbl_8214F470;
-          param_1[0x1d8e] = (int)&lbl_8214F480;
-          puVar13 = &lbl_8214F490;
-          param_1[0x1d93] = (int)&lbl_8214F4D8;
-          puVar12 = &lbl_8214F4A4;
-          param_1[0x1d94] = (int)&lbl_8214F4F4;
-          puVar11 = &lbl_8214F4B8;
-          puVar8 = &lbl_8214F4C8;
+          param_1[0x1d8d] = (int)&DAT_8214f470;
+          param_1[0x1d8e] = (int)&DAT_8214f480;
+          puVar11 = &DAT_8214f490;
+          param_1[0x1d93] = (int)&DAT_8214f4d8;
+          puVar10 = &DAT_8214f4a4;
+          param_1[0x1d94] = (int)&DAT_8214f4f4;
+          puVar9 = &DAT_8214f4b8;
+          puVar6 = &DAT_8214f4c8;
         }
       }
       else {
-        param_1[0x1d8d] = (int)&lbl_8214F3C0;
-        param_1[0x1d8e] = (int)&lbl_8214F3D0;
-        puVar13 = &lbl_8214F3E0;
-        param_1[0x1d93] = (int)&lbl_8214F428;
-        puVar12 = &lbl_8214F3F4;
-        param_1[0x1d94] = (int)&lbl_8214F444;
-        puVar11 = &lbl_8214F408;
-        puVar8 = &lbl_8214F418;
+        param_1[0x1d8d] = (int)&DAT_8214f3c0;
+        param_1[0x1d8e] = (int)&DAT_8214f3d0;
+        puVar11 = &DAT_8214f3e0;
+        param_1[0x1d93] = (int)&DAT_8214f428;
+        puVar10 = &DAT_8214f3f4;
+        param_1[0x1d94] = (int)&DAT_8214f444;
+        puVar9 = &DAT_8214f408;
+        puVar6 = &DAT_8214f418;
       }
     }
     else {
-      param_1[0x1d8d] = (int)&lbl_8214F310;
-      param_1[0x1d8e] = (int)&lbl_8214F320;
-      puVar13 = &lbl_8214F330;
-      param_1[0x1d93] = (int)&lbl_8214F378;
-      puVar12 = &lbl_8214F344;
-      param_1[0x1d94] = (int)&lbl_8214F394;
-      puVar11 = &lbl_8214F358;
-      puVar8 = &lbl_8214F368;
+      param_1[0x1d8d] = (int)&DAT_8214f310;
+      param_1[0x1d8e] = (int)&DAT_8214f320;
+      puVar11 = &DAT_8214f330;
+      param_1[0x1d93] = (int)&DAT_8214f378;
+      puVar10 = &DAT_8214f344;
+      param_1[0x1d94] = (int)&DAT_8214f394;
+      puVar9 = &DAT_8214f358;
+      puVar6 = &DAT_8214f368;
     }
   }
   else {
-    param_1[0x1d8d] = (int)&lbl_8214F260;
-    param_1[0x1d8e] = (int)&lbl_8214F270;
-    puVar13 = &lbl_8214F280;
-    param_1[0x1d93] = (int)&lbl_8214F2C8;
-    puVar12 = &lbl_8214F294;
-    param_1[0x1d94] = (int)&lbl_8214F2E4;
-    puVar11 = &lbl_8214F2A8;
-    puVar8 = &lbl_8214F2B8;
+    param_1[0x1d8d] = (int)&DAT_8214f260;
+    param_1[0x1d8e] = (int)&DAT_8214f270;
+    puVar11 = &DAT_8214f280;
+    param_1[0x1d93] = (int)&DAT_8214f2c8;
+    puVar10 = &DAT_8214f294;
+    param_1[0x1d94] = (int)&DAT_8214f2e4;
+    puVar9 = &DAT_8214f2a8;
+    puVar6 = &DAT_8214f2b8;
   }
-  param_1[0x1d8f] = (int)puVar13;
-  param_1[0x1d90] = (int)puVar12;
-  param_1[0x1d91] = (int)puVar11;
-  param_1[0x1d92] = (int)puVar8;
+  param_1[0x1d8f] = (int)puVar11;
+  param_1[0x1d90] = (int)puVar10;
+  param_1[0x1d91] = (int)puVar9;
+  param_1[0x1d92] = (int)puVar6;
   param_1[0x1d8c] = 1;
-  if (iVar10 < 4) {
+  if (iVar8 < 4) {
     param_1[0x1d8c] = 1;
   }
   return 0;
 }
-

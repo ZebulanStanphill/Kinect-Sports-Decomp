@@ -1,66 +1,59 @@
-extern unsigned int *auStack_20;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_82517D50();
 extern int fn_825AC4A0();
 extern int fn_825ACAC8();
-extern unsigned int lbl_82196750;
-extern unsigned int lbl_821C80A0;
-extern unsigned int lbl_821C8110;
+extern unsigned int lbl_82196750[];
+extern unsigned int lbl_821C80A0[];
+extern unsigned int lbl_821C8110[];
 
-
-unsigned int * fn_825AA6B0(unsigned int *param_1,unsigned __int64 param_2)
-
+void fn_825AA6B0(unsigned int r3)
 {
-  unsigned int *puVar1;
-  int in_r0;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  unsigned char auStack_20 [8];
-  
-  fn_82517D50(param_1,param_2,4);
-  *param_1 = &lbl_821C80A0;
-  param_1[0x1a] = &lbl_821C8110;
-  param_1[0x20] = 0;
-  puVar1 = (unsigned int *)((int)param_1 + in_r0 + 0x90 & 0xfffffff0);
-  *puVar1 = in_register_000104d0;
-  puVar1[1] = in_register_000104d4;
-  puVar1[2] = in_register_000104d8;
-  puVar1[3] = in_vr77;
-  puVar1 = (unsigned int *)((unsigned int)(&lbl_82196750 + in_r0) & 0xfffffff0);
-  uVar2 = *puVar1;
-  uVar3 = puVar1[1];
-  uVar4 = puVar1[2];
-  uVar5 = puVar1[3];
-  *(unsigned __int64 *)(param_1 + 0x34) = 0;
-  puVar1 = (unsigned int *)((unsigned int)(param_1 + 0x28) & 0xfffffff0);
-  *puVar1 = uVar2;
-  puVar1[1] = uVar3;
-  puVar1[2] = uVar4;
-  puVar1[3] = uVar5;
-  puVar1 = (unsigned int *)((unsigned int)(param_1 + 0x2c) & 0xfffffff0);
-  *puVar1 = in_register_000104d0;
-  puVar1[1] = in_register_000104d4;
-  puVar1[2] = in_register_000104d8;
-  puVar1[3] = in_vr77;
-  puVar1 = (unsigned int *)((unsigned int)(param_1 + 0x30) & 0xfffffff0);
-  *puVar1 = in_register_000104d0;
-  puVar1[1] = in_register_000104d4;
-  puVar1[2] = in_register_000104d8;
-  puVar1[3] = in_vr77;
-  fn_825ACAC8(param_1 + 0x39);
-  fn_825ACAC8(param_1 + 0x3f,auStack_20);
-  *(unsigned char *)(param_1 + 0x38) = 0;
-  *(unsigned char *)(param_1 + 0x45) = 1;
-  param_1[0x46] = 0;
-  *(unsigned char *)(param_1 + 0x47) = 0;
-  *(unsigned char *)(param_1 + 0x49) = 0;
-  *(unsigned __int64 *)(param_1 + 0x4a) = 0;
-  fn_825AC4A0(param_1);
-  return param_1;
-}
+    __declspec(align(16)) unsigned char stack_buf[368];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
+    __vector4 v0, v13, v77;
 
+    r5 = 4;
+    r31 = r3;
+    r3 = (unsigned int)fn_82517D50(r5);
+    r10 = (unsigned int)&lbl_821C80A0;
+    r9 = (unsigned int)&lbl_821C8110;
+    v13 = v77;
+    r10 = (unsigned int)&lbl_821C80A0;
+    r9 = (unsigned int)&lbl_821C8110;
+    r8 = (unsigned int)&lbl_82196750;
+    *(unsigned int *)((r31)) = (unsigned int)(r10);
+    r11 = r31 + (144);
+    *(unsigned int *)(((char *)(r31) + (104))) = (unsigned int)(r9);
+    r10 = (unsigned int)&lbl_82196750;
+    r30 = 0;
+    r9 = 16;
+    r8 = 32;
+    *(unsigned int *)(((char *)(r31) + (128))) = (unsigned int)(r30);
+    r7 = 48;
+    *(__vector4 *)(r11) = v77;
+    v0 = *(const __vector4 *)(r10);
+    *(unsigned __int64 *)(((char *)(r31) + (208))) = (unsigned __int64)(r30);
+    r3 = r31 + (228);
+    *(__vector4 *)(((const char *)(r11) + (16))) = v0;
+    *(__vector4 *)(((const char *)(r11) + (32))) = v13;
+    *(__vector4 *)(((const char *)(r11) + (48))) = v77;
+    r3 = (unsigned int)fn_825ACAC8(r3, r5);
+    r3 = r31 + (252);
+    r4 = ((unsigned int)stack) + (80);
+    r3 = (unsigned int)fn_825ACAC8(r3, r4, r5);
+    r11 = 1;
+    *(unsigned char *)(((char *)(r31) + (224))) = (unsigned char)(r30);
+    r3 = r31;
+    *(unsigned char *)(((char *)(r31) + (276))) = (unsigned char)(r11);
+    *(unsigned int *)(((char *)(r31) + (280))) = (unsigned int)(r30);
+    *(unsigned char *)(((char *)(r31) + (284))) = (unsigned char)(r30);
+    *(unsigned char *)(((char *)(r31) + (292))) = (unsigned char)(r30);
+    *(unsigned __int64 *)(((char *)(r31) + (296))) = (unsigned __int64)(r30);
+    r3 = (unsigned int)fn_825AC4A0(r3, r4, r5);
+    r3 = r31;
+    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
+    return;
+}

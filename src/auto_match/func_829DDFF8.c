@@ -1,83 +1,101 @@
-void fn_829DDFF8(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
+#include "xdk/vectorintrinsics.h"
 
+void fn_829DDFF8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  __int64 lVar10;
-  int iVar11;
-  
-  uVar3 = param_3 & 0xff;
-  uVar4 = param_4 & 0xff;
-  uVar5 = param_2 & 0xff;
-  uVar7 = param_3;
-  if (uVar3 <= uVar4) {
-    uVar7 = param_4;
-  }
-  uVar8 = param_2;
-  if ((uVar5 <= (uVar7 & 0xff)) && (uVar8 = param_3, uVar3 <= uVar4)) {
-    uVar8 = param_4;
-  }
-  uVar7 = param_3;
-  if (uVar4 <= uVar3) {
-    uVar7 = param_4;
-  }
-  if (((uVar7 & 0xff) <= uVar5) && (param_2 = param_3, uVar4 <= uVar3)) {
-    param_2 = param_4;
-  }
-  iVar1 = (int)(uVar8 & 0xff);
-  lVar9 = (uVar8 & 0xff) - (param_2 & 0xff);
-  iVar2 = (int)lVar9;
-  if (lVar9 != 0) {
-    iVar6 = (int)uVar5;
-    iVar11 = (int)uVar3;
-    if (iVar6 == iVar1) {
-      lVar10 = (__int64)(((iVar11 - (int)uVar4) * 0x3c) / iVar2);
-      lVar9 = lVar10 + 0x2d;
-      if (lVar9 < 0) {
-        lVar9 = lVar10 + 0x195;
-      }
-    }
-    else if (iVar11 == iVar1) {
-      lVar9 = (__int64)((((int)uVar4 - iVar6) * 0x3c) / iVar2) + 0xa5;
-    }
-    else {
-      lVar9 = (__int64)(((iVar6 - iVar11) * 0x3c) / iVar2) + 0x11d;
-    }
-    iVar11 = (int)lVar9;
-    if ((iVar11 < 0x13c) && (0x13 < iVar11)) {
-      if (iVar11 < 0x32) {
-        iVar11 = 1;
-      }
-      else if (iVar11 < 0x4b) {
-        iVar11 = 2;
-      }
-      else if (iVar11 < 0x9b) {
-        iVar11 = 3;
-      }
-      else if (iVar11 < 0xc3) {
-        iVar11 = 4;
-      }
-      else if (iVar11 < 0x113) {
-        iVar11 = 5;
-      }
-      else {
-        iVar11 = 6;
-      }
-      goto LAB_829de148;
-    }
-  }
-  iVar11 = 0;
-LAB_829de148:
-  *(__int64 *)(param_1 + 0x578) = *(__int64 *)(param_1 + 0x578) + 1;
-  iVar1 = ((iVar11 * 5 + (iVar2 * 5) / (iVar1 + 1)) * 5 + (iVar1 * 5 >> 8)) * 8;
-  *(__int64 *)(iVar1 + param_1) = *(__int64 *)(iVar1 + param_1) + 1;
-  return;
-}
+    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
 
+    r8 = (r5 & 0xFFu);
+    r7 = (r6 & 0xFFu);
+    r11 = r4;
+    r4 = (r4 & 0xFFu);
+    r10 = r5;
+    if (((r8) > (r7))) goto L_829DE018;
+    r10 = r6;
+L_829DE018:
+    r10 = (r10 & 0xFFu);
+    if (((r4) <= (r10))) goto L_829DE02C;
+    r10 = r11;
+    goto L_829DE03C;
+L_829DE02C:
+    r10 = r5;
+    if (((r8) > (r7))) goto L_829DE03C;
+    r10 = r6;
+L_829DE03C:
+    r10 = (r10 & 0xFFu);
+    r9 = r5;
+    if (((r8) < (r7))) goto L_829DE050;
+    r9 = r6;
+L_829DE050:
+    r9 = (r9 & 0xFFu);
+    if (((r4) < (r9))) goto L_829DE06C;
+    r11 = r5;
+    if (((r8) < (r7))) goto L_829DE06C;
+    r11 = r6;
+L_829DE06C:
+    r11 = (r11 & 0xFFu);
+    r9 = (unsigned int)((int)r10 * (5));
+    r11 = r10 - r11;
+    r6 = r10 + (1);
+    r5 = (unsigned int)((int)r11 * (5));
+    r9 = (unsigned int)((int)r9 >> 8);
+    r6 = (unsigned int)((int)r5 / (int)r6);
+    if (((r11) == (0))) goto L_829DE144;
+    if (((r4) != (r10))) goto L_829DE0B0;
+    r10 = r8 - r7;
+    r10 = (unsigned int)((int)r10 * (60));
+    r11 = (unsigned int)((int)r10 / (int)r11);
+    r11 = r11 + (45);
+    if (((int)(r11) >= (int)(0))) goto L_829DE0DC;
+    r11 = r11 + (360);
+    goto L_829DE0DC;
+L_829DE0B0:
+    if (((r8) != (r10))) goto L_829DE0CC;
+    r10 = r7 - r4;
+    r10 = (unsigned int)((int)r10 * (60));
+    r11 = (unsigned int)((int)r10 / (int)r11);
+    r11 = r11 + (165);
+    goto L_829DE0DC;
+L_829DE0CC:
+    r10 = r4 - r8;
+    r10 = (unsigned int)((int)r10 * (60));
+    r11 = (unsigned int)((int)r10 / (int)r11);
+    r11 = r11 + (285);
+L_829DE0DC:
+    if (((int)(r11) > (int)(315))) goto L_829DE144;
+    if (((int)(r11) < (int)(20))) goto L_829DE144;
+    if (((int)(r11) >= (int)(50))) goto L_829DE0FC;
+    r11 = 1;
+    goto L_829DE148;
+L_829DE0FC:
+    if (((int)(r11) >= (int)(75))) goto L_829DE10C;
+    r11 = 2;
+    goto L_829DE148;
+L_829DE10C:
+    if (((int)(r11) >= (int)(155))) goto L_829DE11C;
+    r11 = 3;
+    goto L_829DE148;
+L_829DE11C:
+    if (((int)(r11) >= (int)(195))) goto L_829DE12C;
+    r11 = 4;
+    goto L_829DE148;
+L_829DE12C:
+    if (((int)(r11) >= (int)(275))) goto L_829DE13C;
+    r11 = 5;
+    goto L_829DE148;
+L_829DE13C:
+    r11 = 6;
+    goto L_829DE148;
+L_829DE144:
+    r11 = 0;
+L_829DE148:
+    r10 = (unsigned int)((int)r11 * (5));
+    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r3) + (1400))));
+    r10 = r10 + r6;
+    r8 = r11 + (1);
+    r11 = (unsigned int)((int)r10 * (5));
+    *(unsigned __int64 *)(((char *)(r3) + (1400))) = (unsigned __int64)(r8);
+    r11 = r11 + r9;
+    r11 = (r11 << 3);
+    r10 = r10 + (1);
+    return;
+}

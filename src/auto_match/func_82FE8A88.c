@@ -1,36 +1,50 @@
-extern unsigned int *auStack_50;
-extern unsigned int fStack_48;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
 extern int fn_82FE8948();
-extern int fn_8300F0F8();
+extern unsigned __int64 fn_8300F0F8();
 extern int fn_8300F208();
-extern unsigned int iStack_4c;
 extern unsigned int lbl_832642E4;
-extern unsigned int uStack_44;
-extern unsigned int uStack_4e;
 
-
-unsigned __int64 fn_82FE8A88(double param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int param_4)
+int fn_82FE8A88(double param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  unsigned __int64 uVar1;
-  unsigned short uVar2;
-  unsigned char auStack_50 [2];
-  unsigned short uStack_4e;
+  ulonglong uVar1;
+  int iVar2;
+  undefined1 auStack_50 [2];
+  undefined2 uStack_4e;
   int iStack_4c;
   float fStack_48;
-  unsigned int uStack_44;
+  undefined4 uStack_44;
   
   iStack_4c = fn_82FE8948();
   if (iStack_4c == 0) {
-    uVar1 = 0xf;
+    iVar2 = 0xf;
   }
   else {
     fStack_48 = (float)param_1;
     uStack_4e = 2;
     uStack_44 = param_4;
-    uVar2 = fn_8300F0F8();
-    uVar1 = fn_8300F208(lbl_832642E4,auStack_50,uVar2);
+    uVar1 = fn_8300F0F8();
+    iVar2 = fn_8300F208(lbl_832642E4,auStack_50,(uint)uVar1 & 0xffff);
   }
-  return uVar1;
+  return iVar2;
 }
-

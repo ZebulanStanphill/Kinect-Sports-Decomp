@@ -1,61 +1,49 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern int fn_830A5FF8();
-extern unsigned int iStack_2c;
-extern unsigned int uStack_30;
-extern V16 vectorSubtractFloatingPoint();
+#include "xdk/vectorintrinsics.h"
 
+extern void fn_830A5FF8();
 
-void fn_82D9D858(unsigned __int64 param_1,int *param_2,unsigned int *param_3,unsigned __int64 param_4,
-                  int param_5,int param_6,unsigned __int64 param_7)
-
+unsigned int fn_82D9D858(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  int in_r0;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs45 [16];
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int in_register_000100c0;
-  unsigned int in_register_000100c4;
-  unsigned int in_register_000100c8;
-  unsigned int in_vr12;
-  unsigned char auStack_50 [16];
-  unsigned char auStack_40 [16];
-  unsigned int uStack_30;
-  int iStack_2c;
-  
-  iVar1 = *param_2;
-  iStack_2c = *(int *)(param_6 + 0x4c);
-  *param_2 = iVar1 + 4;
-  puVar2 = (unsigned int *)*param_3;
-  puVar3 = (unsigned int *)((*(int *)(iVar1 + 4) + 2) * 0x10 + param_5 & 0xfffffff0);
-  uVar4 = *puVar3;
-  uVar5 = puVar3[1];
-  uVar6 = puVar3[2];
-  uVar7 = puVar3[3];
-  *param_3 = puVar2 + 4;
-  iVar1 = *(int *)(param_5 + 0xb8);
-  puVar3 = (unsigned int *)((unsigned int)(auStack_40 + in_r0) & 0xfffffff0);
-  *puVar3 = uVar4;
-  puVar3[1] = uVar5;
-  puVar3[2] = uVar6;
-  puVar3[3] = uVar7;
-  vectorSubtractFloatingPoint(in_vs32,in_vs45);
-  iStack_2c = iVar1 * 8 + iStack_2c;
-  puVar3 = (unsigned int *)((unsigned int)(auStack_50 + in_r0) & 0xfffffff0);
-  *puVar3 = in_register_000100c0;
-  puVar3[1] = in_register_000100c4;
-  puVar3[2] = in_register_000100c8;
-  puVar3[3] = in_vr12;
-  uStack_30 = *puVar2;
-  fn_830A5FF8(auStack_50,param_6,param_7);
-  *(int *)(param_5 + 0xb8) = *(int *)(param_5 + 0xb8) + 1;
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[416];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0;
+    __vector4 v0, v11, v12, v13;
 
+    r11 = (unsigned int)(*(const unsigned int *)((r4)));
+    r31 = r7;
+    r3 = r8;
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (76))));
+    r11 = r11 + (4);
+    r7 = 16;
+    *(unsigned int *)((r4)) = (unsigned int)(r11);
+    r6 = r5;
+    v0 = *(const __vector4 *)(r31);
+    r10 = (unsigned int)(*(const unsigned int *)((r5)));
+    r5 = r9;
+    r11 = (unsigned int)(*(const unsigned int *)((r11)));
+    r4 = r11 + (2);
+    v13 = *(const __vector4 *)(((const char *)(r31) + (16)));
+    r11 = (r4 << 4);
+    r9 = r10 + (16);
+    r30 = ((unsigned int)stack) + (96);
+    r29 = ((unsigned int)stack) + (80);
+    r4 = r3;
+    v11 = *(const __vector4 *)(((const char *)(r11) + (int)(r31)));
+    *(unsigned int *)((r6)) = (unsigned int)(r9);
+    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (184))));
+    r3 = ((unsigned int)stack) + (80);
+    *(__vector4 *)(r30) = v11;
+    v12 = __vsubfp(v0, v13);
+    r11 = (r7 << 3);
+    r6 = r11 + r8;
+    *(__vector4 *)(r29) = v12;
+    f0 = (double)(*(const float *)((r10)));
+    *(unsigned int *)((stack + (116))) = (unsigned int)(r6);
+    *(float *)((stack + (112))) = (float)(f0);
+    fn_830A5FF8(r3, r4, r5);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (184))));
+    r5 = r11 + (1);
+    *(unsigned int *)(((char *)(r31) + (184))) = (unsigned int)(r5);
+    return r3;
+}

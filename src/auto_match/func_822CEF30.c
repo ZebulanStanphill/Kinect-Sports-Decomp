@@ -1,43 +1,35 @@
-extern unsigned int *auStack_20;
-extern unsigned int fStack_18;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_822CEEC8();
 
-
-unsigned __int64 fn_822CEF30(unsigned __int64 param_1)
-
+void fn_822CEF30(unsigned int r3, double f1)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int in_r0;
-  int iVar4;
-  unsigned __int64 uVar3;
-  double extraout_f1;
-  double extraout_f1_00;
-  double dVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned char auStack_20 [8];
-  float fStack_18;
-  
-  puVar1 = (unsigned int *)((int)param_1 + 0x80U & 0xfffffff0);
-  uVar6 = puVar1[1];
-  uVar7 = puVar1[2];
-  uVar8 = puVar1[3];
-  puVar2 = (unsigned int *)((unsigned int)(auStack_20 + in_r0) & 0xfffffff0);
-  *puVar2 = *puVar1;
-  puVar2[1] = uVar6;
-  puVar2[2] = uVar7;
-  puVar2[3] = uVar8;
-  iVar4 = fn_822CEEC8();
-  dVar5 = (double)fStack_18;
-  if (((iVar4 != 0) && (-extraout_f1 < dVar5)) ||
-     ((iVar4 = fn_822CEEC8(param_1), iVar4 == 0 && (dVar5 < extraout_f1_00)))) {
-    uVar3 = 1;
-  }
-  else {
-    uVar3 = 0;
-  }
-  return uVar3;
-}
+    __declspec(align(16)) unsigned char stack_buf[368];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r7 = 0, r10 = 0, r11 = 0;
+    double f0 = 0.0, f9 = 0.0;
+    __vector4 v0;
 
+    r11 = 128;
+    r10 = ((unsigned int)stack) + (80);
+    r7 = r3;
+    v0 = *(const __vector4 *)(((const char *)(r3) + (128)));
+    *(__vector4 *)(r10) = v0;
+    r3 = (unsigned int)fn_822CEEC8(r3);
+    f9 = (double)(*(const float *)((stack + (88))));
+    if (((r3) == (0))) goto L_822CEF6C;
+    f0 = (-f1);
+    if (((f9) > (f0))) goto L_822CEF84;
+L_822CEF6C:
+    r3 = r7;
+    r3 = (unsigned int)fn_822CEEC8(r3);
+    if (((r3) != (0))) goto L_822CEF8C;
+    if (((f9) >= (f1))) goto L_822CEF8C;
+L_822CEF84:
+    r3 = 1;
+    goto L_822CEF90;
+L_822CEF8C:
+    r3 = 0;
+L_822CEF90:
+    return;
+}

@@ -1,87 +1,52 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern V16 vectorAddFloatingPoint();
+#include "xdk/vectorintrinsics.h"
 
-
-int fn_82D52568(int param_1,int param_2)
-
+void fn_82D52568(unsigned int r3, unsigned int r4)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int in_r0;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs39 [16];
-  unsigned char in_vs40 [16];
-  unsigned char in_vs42 [16];
-  unsigned char in_vs43 [16];
-  unsigned char in_vs45 [16];
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int in_register_00010060;
-  unsigned int in_register_00010064;
-  unsigned int in_register_00010068;
-  unsigned int in_vr6;
-  unsigned int in_register_00010090;
-  unsigned int in_register_00010094;
-  unsigned int in_register_00010098;
-  unsigned int in_vr9;
-  unsigned int uVar6;
-  
-  puVar1 = (unsigned int *)(in_r0 + param_1 + 0x20 & 0xfffffff0);
-  uVar3 = puVar1[1];
-  uVar4 = puVar1[2];
-  uVar5 = puVar1[3];
-  puVar2 = (unsigned int *)(in_r0 + param_2 & 0xfffffff0);
-  *puVar2 = *puVar1;
-  puVar2[1] = uVar3;
-  puVar2[2] = uVar4;
-  puVar2[3] = uVar5;
-  *(unsigned int *)(param_2 + 0xc) = *(unsigned int *)(param_1 + 0x10);
-  puVar1 = (unsigned int *)(in_r0 + param_1 + 0x30 & 0xfffffff0);
-  uVar3 = puVar1[1];
-  uVar4 = puVar1[2];
-  uVar5 = puVar1[3];
-  puVar2 = (unsigned int *)(in_r0 + param_2 + 0x10 & 0xfffffff0);
-  *puVar2 = *puVar1;
-  puVar2[1] = uVar3;
-  puVar2[2] = uVar4;
-  puVar2[3] = uVar5;
-  *(unsigned int *)(param_2 + 0x1c) = *(unsigned int *)(param_1 + 0x10);
-  puVar1 = (unsigned int *)(in_r0 + param_1 + 0x40 & 0xfffffff0);
-  uVar3 = *puVar1;
-  uVar4 = puVar1[1];
-  uVar5 = puVar1[2];
-  uVar6 = puVar1[3];
-  puVar1 = (unsigned int *)(in_r0 + param_2 + 0x20 & 0xfffffff0);
-  *puVar1 = uVar3;
-  puVar1[1] = uVar4;
-  puVar1[2] = uVar5;
-  puVar1[3] = uVar6;
-  *(unsigned int *)(param_2 + 0x2c) = *(unsigned int *)(param_1 + 0x10);
-  if (*(char *)(param_1 + 0x17) == '\0') {
-    return param_2;
-  }
-  vectorAddFloatingPoint(in_vs32,in_vs45);
-  puVar1 = (unsigned int *)(in_r0 + param_2 + 0x30 & 0xfffffff0);
-  *puVar1 = uVar3;
-  puVar1[1] = uVar4;
-  puVar1[2] = uVar5;
-  puVar1[3] = uVar6;
-  *(unsigned int *)(param_2 + 0x3c) = *(unsigned int *)(param_1 + 0x10);
-  vectorAddFloatingPoint(in_vs42,in_vs43);
-  puVar1 = (unsigned int *)(in_r0 + param_2 + 0x40 & 0xfffffff0);
-  *puVar1 = in_register_00010090;
-  puVar1[1] = in_register_00010094;
-  puVar1[2] = in_register_00010098;
-  puVar1[3] = in_vr9;
-  *(unsigned int *)(param_2 + 0x4c) = *(unsigned int *)(param_1 + 0x10);
-  vectorAddFloatingPoint(in_vs39,in_vs40);
-  puVar1 = (unsigned int *)(in_r0 + param_2 + 0x50 & 0xfffffff0);
-  *puVar1 = in_register_00010060;
-  puVar1[1] = in_register_00010064;
-  puVar1[2] = in_register_00010068;
-  puVar1[3] = in_vr6;
-  *(unsigned int *)(param_2 + 0x5c) = *(unsigned int *)(param_1 + 0x10);
-  return param_2;
-}
+    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
+    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13;
 
+    r11 = r3;
+    r10 = r4 + (16);
+    r8 = r11 + (32);
+    r7 = r11 + (48);
+    r6 = r11 + (64);
+    r3 = r4;
+    v0 = *(const __vector4 *)(r8);
+    *(__vector4 *)(r4) = v0;
+    f0 = (double)(*(const float *)(((char *)(r11) + (16))));
+    *(float *)(((char *)(r4) + (12))) = (float)(f0);
+    v13 = *(const __vector4 *)(r7);
+    *(__vector4 *)(r10) = v13;
+    r10 = r10 + (16);
+    f13 = (double)(*(const float *)(((char *)(r11) + (16))));
+    *(float *)(((char *)(r4) + (28))) = (float)(f13);
+    v12 = *(const __vector4 *)(r6);
+    *(__vector4 *)(r10) = v12;
+    f12 = (double)(*(const float *)(((char *)(r11) + (16))));
+    *(float *)(((char *)(r10) + (12))) = (float)(f12);
+    r10 = r10 + (16);
+    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (23))));
+    r9 = r11 + (80);
+    v0 = *(const __vector4 *)(r8);
+    v13 = *(const __vector4 *)(r9);
+    v12 = __vaddfp(v0, v13);
+    *(__vector4 *)(r10) = v12;
+    f0 = (double)(*(const float *)(((char *)(r11) + (16))));
+    *(float *)(((char *)(r10) + (12))) = (float)(f0);
+    r10 = r10 + (16);
+    v11 = *(const __vector4 *)(r9);
+    r8 = r10 + (16);
+    v10 = *(const __vector4 *)(r7);
+    v9 = __vaddfp(v10, v11);
+    *(__vector4 *)(r10) = v9;
+    f13 = (double)(*(const float *)(((char *)(r11) + (16))));
+    *(float *)(((char *)(r10) + (12))) = (float)(f13);
+    v8 = *(const __vector4 *)(r9);
+    v7 = *(const __vector4 *)(r6);
+    v6 = __vaddfp(v7, v8);
+    *(__vector4 *)(r8) = v6;
+    f12 = (double)(*(const float *)(((char *)(r11) + (16))));
+    *(float *)(((char *)(r10) + (28))) = (float)(f12);
+    return;
+}

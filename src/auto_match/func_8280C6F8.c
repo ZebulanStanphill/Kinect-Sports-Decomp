@@ -1,67 +1,78 @@
-extern unsigned int fStack_38;
-extern unsigned int fStack_48;
-extern int fn_82809CB0();
-extern int fn_82810240();
-extern int fn_82810280();
-extern int fn_82810B78();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_8201DFF4;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
+extern float fn_82809CB0();
+extern void fn_82810240();
+extern float fn_82810280();
+extern void fn_82810B78();
+extern unsigned int lbl_82196084;
+extern unsigned int lbl_82196090;
+extern unsigned int lbl_8219609C;
 
-void fn_8280C6F8(unsigned int *param_1,unsigned int *param_2)
+/* WARNING: Inlined function: __savegprlr_29 */
+
+void fn_8280C6F8(undefined4 *param_1,undefined4 *param_2)
 
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  double dVar4;
-  double dVar5;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
+  undefined *puVar1;
+  double dVar2;
+  float fVar3;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
   float fStack_48;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
   float fStack_38;
   
-  uVar3 = 0xffffffff82196090;
-  fn_82810280(param_2,0xffffffff82196090);
-  dVar4 = (double)fn_82809CB0();
-  dVar5 = (double)lbl_8201DFF4;
-  if (dVar5 <= dVar4) {
-    uVar3 = 0xffffffff82196084;
-    fn_82810280(param_2,0xffffffff82196084);
-    dVar4 = (double)fn_82809CB0();
-    if (dVar5 <= dVar4) {
-      uVar3 = 0xffffffff8219609c;
+  puVar1 = &lbl_82196090;
+  fVar3 = fn_82810280(param_2,&lbl_82196090);
+  fVar3 = fn_82809CB0(fVar3);
+  dVar2 = 0.8999999761581421;
+  if (0.9 <= fVar3) {
+    puVar1 = &lbl_82196084;
+    fVar3 = fn_82810280(param_2,&lbl_82196084);
+    fVar3 = fn_82809CB0(fVar3);
+    if (dVar2 <= (double)fVar3) {
+      puVar1 = &lbl_8219609C;
     }
   }
-  fn_82810240(param_2,uVar3,&uStack_50);
+  fn_82810240(param_2,puVar1,&uStack_50);
   fn_82810B78(&uStack_50,&uStack_50);
   fn_82810240(&uStack_50,param_2,&uStack_40);
   fn_82810B78(&uStack_40,&uStack_40);
-  uVar2 = lbl_821AAD20;
   param_1[8] = -fStack_48;
   param_1[9] = -fStack_38;
   *param_1 = uStack_50;
   param_1[4] = uStack_4c;
-  param_1[0xc] = uVar2;
+  param_1[0xc] = 0;
   param_1[1] = uStack_40;
   param_1[5] = uStack_3c;
-  param_1[0xd] = uVar2;
+  param_1[0xd] = 0;
   param_1[2] = *param_2;
   param_1[6] = param_2[1];
-  uVar1 = lbl_82002AE0;
   param_1[10] = -(float)param_2[2];
-  param_1[0xe] = uVar2;
-  param_1[3] = uVar2;
-  param_1[7] = uVar2;
-  param_1[0xb] = uVar2;
-  param_1[0xf] = uVar1;
+  param_1[0xe] = 0;
+  param_1[3] = 0;
+  param_1[7] = 0;
+  param_1[0xb] = 0;
+  param_1[0xf] = 0x3f800000;
   return;
 }
-

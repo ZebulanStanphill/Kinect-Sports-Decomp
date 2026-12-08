@@ -1,81 +1,126 @@
-extern unsigned int lbl_8200533C;
-extern unsigned int lbl_8217BA98;
+#include "xdk/vectorintrinsics.h"
 
+extern float lbl_8217BA98;
 
-void fn_82FE4F50(unsigned int *param_1,int param_2,int param_3,unsigned __int64 param_4)
-
+double fn_82FE4F50(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  float fVar9;
-  float *pfVar10;
-  float fVar11;
-  float *pfVar12;
-  float *pfVar13;
-  unsigned int uVar14;
-  unsigned int uVar15;
-  unsigned int uVar16;
-  unsigned int uVar17;
-  
-  fVar11 = lbl_8200533C;
-  uVar17 = param_1[2];
-  fVar1 = (float)param_1[0xc];
-  uVar16 = param_1[5];
-  fVar2 = (float)param_1[0xf];
-  uVar15 = param_1[8];
-  fVar3 = (float)param_1[0x12];
-  uVar14 = param_1[0xb];
-  fVar4 = (float)param_1[0x15];
-  if ((param_4 & 0xffffffff) != 0) {
-    pfVar13 = (float *)(param_3 + -4);
-    pfVar12 = (float *)(param_2 + -4);
-    do {
-      uVar6 = param_1[1];
-      pfVar12 = pfVar12 + 1;
-      fVar5 = *pfVar12;
-      fVar3 = (float)param_1[0x13] * *(float *)(uVar15 * 4 + param_1[7]) -
-              (float)param_1[0x14] * fVar3;
-      fVar4 = *(float *)(param_1[10] + uVar14 * 4) * (float)param_1[0x16] -
-              (float)param_1[0x17] * fVar4;
-      fVar2 = (float)param_1[0x10] * *(float *)(uVar16 * 4 + param_1[4]) -
-              (float)param_1[0x11] * fVar2;
-      pfVar10 = pfVar13 + 1;
-      fVar1 = (float)param_1[0xd] * *(float *)(uVar17 * 4 + uVar6) - fVar1 * (float)param_1[0xe];
-      fVar9 = (fVar4 + fVar3 + fVar2 + fVar1) * fVar11;
-      pfVar13 = pfVar13 + 1;
-      *pfVar13 = (((fVar1 - fVar2) + fVar3) - fVar4) + *pfVar10;
-      *(float *)(uVar17 * 4 + uVar6) = fVar2 + fVar9 + fVar5;
-      uVar6 = *param_1;
-      *(float *)(param_1[4] + uVar16 * 4) = fVar3 + fVar9 + fVar5;
-      uVar7 = param_1[3];
-      *(float *)(param_1[7] + uVar15 * 4) = fVar4 + fVar9 + fVar5;
-      uVar8 = param_1[6];
-      *(float *)(uVar14 * 4 + param_1[10]) = fVar1 + fVar9 + fVar5;
-      uVar17 = -(unsigned int)(uVar6 != uVar17 + 1) & uVar17 + 1;
-      uVar16 = -(unsigned int)(uVar7 != uVar16 + 1) & uVar16 + 1;
-      uVar15 = -(unsigned int)(uVar8 != uVar15 + 1) & uVar15 + 1;
-      uVar14 = -(unsigned int)(param_1[9] != uVar14 + 1) & uVar14 + 1;
-      param_4 = param_4 - 1;
-    } while (param_4 != 0);
-  }
-  param_1[2] = uVar17;
-  param_1[5] = uVar16;
-  param_1[8] = uVar15;
-  param_1[0xb] = uVar14;
-  fVar11 = lbl_8217BA98;
-  fVar3 = fVar3 + lbl_8217BA98;
-  fVar4 = fVar4 + lbl_8217BA98;
-  fVar1 = fVar1 + lbl_8217BA98;
-  param_1[0xf] = (unsigned int)((fVar2 + lbl_8217BA98) - lbl_8217BA98);
-  param_1[0x12] = (unsigned int)(fVar3 - fVar11);
-  param_1[0x15] = (unsigned int)(fVar4 - fVar11);
-  param_1[0xc] = (unsigned int)(fVar1 - fVar11);
-  return;
-}
+    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int ctr = 0;
 
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
+    f10 = (double)(*(const float *)(((char *)(r3) + (48))));
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
+    f11 = (double)(*(const float *)(((char *)(r3) + (60))));
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (32))));
+    f13 = (double)(*(const float *)(((char *)(r3) + (72))));
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (44))));
+    f12 = (double)(*(const float *)(((char *)(r3) + (84))));
+    r31 = r3 + (48);
+    r30 = r3 + (60);
+    r29 = r3 + (72);
+    r28 = r3 + (84);
+    if (((r6) == (0))) goto L_82FE50EC;
+    ctr = r6;
+    r27 = r3 + (12);
+    r26 = r3 + (24);
+    r25 = r3 + (36);
+    r7 = r5 + (-4);
+    r4 = r4 + (-4);
+L_82FE4FB0:
+    f0 = (double)(*(const float *)(((char *)(r29) + (8))));
+    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
+    f13 = (double)(float)(f0 * f13);
+    f7 = (double)(*(const float *)(((char *)(r28) + (8))));
+    r24 = (r9 << 2);
+    f4 = (double)(float)(f7 * f12);
+    r21 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
+    r20 = (r8 << 2);
+    f8 = (double)(*(const float *)(((char *)(r30) + (8))));
+    r23 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
+    f5 = (double)(*(const float *)(((char *)(r29) + (4))));
+    f6 = (double)(float)(f8 * f11);
+    f8 = (double)(*(const float *)(((char *)(r28) + (4))));
+    r22 = (r10 << 2);
+    f3 = (double)(*(const float *)(((const char *)(r24) + (int)(r6))));
+    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
+    f2 = (double)(*(const float *)(((char *)(r31) + (8))));
+    r5 = (r11 << 2);
+    f1 = (double)(*(const float *)(((char *)(r30) + (4))));
+    f10 = (double)(float)(f10 * f2);
+    f0 = (double)(*(const float *)(((char *)(r4) + (4))));
+    r11 = r11 + (1);
+    f13 = (double)(float)(f5 * f3 - f13);
+    f5 = (double)(*(const float *)(((const char *)(r21) + (int)(r20))));
+    f12 = (double)(float)(f5 * f8 - f4);
+    f7 = (double)(*(const float *)(((const char *)(r22) + (int)(r23))));
+    f2 = (double)(*(const float *)(((const char *)(r5) + (int)(r6))));
+    r10 = r10 + (1);
+    f3 = (double)(*(const float *)(((char *)(r31) + (4))));
+    r9 = r9 + (1);
+    f11 = (double)(float)(f1 * f7 - f6);
+    f1 = (double)(*(const float *)(((char *)(r7) + (4))));
+    r8 = r8 + (1);
+    f10 = (double)(float)(f3 * f2 - f10);
+    f8 = (double)(float)(f12 + f13);
+    f7 = (double)(float)(f10 - f11);
+    f6 = (double)(float)(f8 + f11);
+    f5 = (double)(float)(f7 + f13);
+    f4 = (double)(float)(f6 + f10);
+    f3 = (double)(float)(f5 - f12);
+    f2 = (double)(float)(f4 * f9);
+    f1 = (double)(float)(f3 + f1);
+    *(float *)(((char *)(r7) + (4))) = (float)(f1);
+    f8 = (double)(float)(f11 + f2);
+    f7 = (double)(float)(f13 + f2);
+    f6 = (double)(float)(f12 + f2);
+    f5 = (double)(float)(f10 + f2);
+    f4 = (double)(float)(f8 + f0);
+    *(float *)(((const char *)(r5) + (int)(r6))) = (float)(f4);
+    r5 = (unsigned int)(*(const unsigned int *)((r3)));
+    f3 = (double)(float)(f7 + f0);
+    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
+    *(float *)(((const char *)(r6) + (int)(r22))) = (float)(f3);
+    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
+    f2 = (double)(float)(f6 + f0);
+    r23 = (unsigned int)(*(const unsigned int *)((r27)));
+    r5 = r5 - r11;
+    r23 = r23 - r10;
+    f1 = (double)(float)(f5 + f0);
+    *(float *)(((const char *)(r6) + (int)(r24))) = (float)(f2);
+    r24 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (4))));
+    r5 = (unsigned int)(0 - (int)r5);
+    r6 = (unsigned int)(*(const unsigned int *)((r26)));
+    r6 = r6 - r9;
+    *(float *)(((const char *)(r20) + (int)(r24))) = (float)(f1);
+    r23 = (unsigned int)(0 - (int)r23);
+    r11 = (r5 & r11);
+    r23 = (unsigned int)(*(const unsigned int *)((r25)));
+    r6 = (unsigned int)(0 - (int)r6);
+    r10 = (r24 & r10);
+    r6 = r23 - r8;
+    r9 = (r5 & r9);
+    r5 = (unsigned int)(0 - (int)r6);
+    r8 = (r5 & r8);
+    if (--ctr != 0) goto L_82FE4FB0;
+L_82FE50EC:
+    r7 = (unsigned int)&lbl_8217BA98;
+    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r11);
+    *(unsigned int *)(((char *)(r3) + (20))) = (unsigned int)(r10);
+    *(unsigned int *)(((char *)(r3) + (32))) = (unsigned int)(r9);
+    *(unsigned int *)(((char *)(r3) + (44))) = (unsigned int)(r8);
+    f0 = (double)(*(const float *)((&lbl_8217BA98)));
+    f11 = (double)(float)(f11 + f0);
+    f9 = (double)(float)(f13 + f0);
+    f8 = (double)(float)(f12 + f0);
+    f7 = (double)(float)(f10 + f0);
+    f6 = (double)(float)(f11 - f0);
+    *(float *)((r30)) = (float)(f6);
+    f5 = (double)(float)(f9 - f0);
+    *(float *)((r29)) = (float)(f5);
+    f4 = (double)(float)(f8 - f0);
+    *(float *)((r28)) = (float)(f4);
+    f3 = (double)(float)(f7 - f0);
+    *(float *)((r31)) = (float)(f3);
+    return f1;
+}

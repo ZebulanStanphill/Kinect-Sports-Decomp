@@ -1,0 +1,101 @@
+#include "xdk/vectorintrinsics.h"
+
+extern float lbl_8218E8E8;
+extern float lbl_821916FC;
+extern unsigned int lbl_8329EA20[];
+extern float ltcg_pool_0_0f;
+
+void fn_824DA1C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, double f3, __vector4 v1, __vector4 v2)
+{
+    __declspec(align(16)) unsigned char stack_buf[256];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r9 = 0, r10 = 0, r11 = 0;
+    double f0 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13, v64, v77;
+
+    r9 = (unsigned int)&lbl_8329EA20;
+    v0 = v1;
+    r11 = ((unsigned int)stack) + (16);
+    v12 = v77;
+    r9 = (unsigned int)&lbl_8329EA20;
+    v11 = v2;
+    v10 = v77;
+    r10 = ((unsigned int)stack) + (32);
+    v13 = __vspltisw(0x1);
+    f0 = f3;
+    v8 = __vspltisw(0x0);
+    *(__vector4 *)(r11) = v0;
+    r11 = ((unsigned int)stack) + (-16);
+    v7 = *(const __vector4 *)(r9);
+    v9 = __vsel(v0, v12, v7);
+    *(__vector4 *)(r10) = v11;
+    v0 = __vsel(v11, v10, v7);
+    v13 = __vcfsx(v13, 0x1);
+    f13 = (double)(*(const float *)((stack + (20))));
+    v11 = __vsubfp(v0, v9);
+    v0 = __vmsum3fp(v11, v11);
+    v12 = __vrsqrtefp(v0);
+    v6 = __vcmpeqfp(v0, v8);
+    v9 = __vmulfp(v0, v13);
+    v8 = __vmulfp(v12, v12);
+    v5 = __vnmsubfp(v9, v8, v13);
+    v12 = __vmaddfp(v12, v5, v12);
+    v12 = __vmulfp(v0, v12);
+    v9 = __vsel(v12, v0, v6);
+    *(__vector4 *)(r11) = v9;
+    if (((f3) > (f13))) goto L_824DA24C;
+    f0 = f13;
+L_824DA24C:
+    f13 = (double)(float)(f0 - f13);
+    r11 = (unsigned int)&ltcg_pool_0_0f;
+    f12 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    if (((f13) > (f12))) goto L_824DA264;
+    f13 = f12;
+L_824DA264:
+    f12 = (double)(*(const float *)((stack + (36))));
+    f11 = (f1 < 0.0 ? -f1 : f1);
+    f12 = (double)(float)(f0 - f12);
+    r11 = (unsigned int)&lbl_821916FC;
+    f10 = (f1 < 0.0 ? -f1 : f1);
+    v12 = __vrsqrtefp(v0);
+    f9 = (f1 < 0.0 ? -f1 : f1);
+    v9 = __vmulfp(v0, v13);
+    f8 = (f1 < 0.0 ? -f1 : f1);
+    v0 = __vspltisw(-0x1);
+    f7 = (double)(*(const float *)((stack + (-16))));
+    r10 = (unsigned int)&lbl_8218E8E8;
+    f0 = (double)(*(const float *)((&lbl_821916FC)));
+    r9 = ((unsigned int)stack) + (-32);
+    r11 = ((unsigned int)stack) + (-32);
+    v10 = v77;
+    v0 = __vslw(v0, v0);
+    f11 = (double)(float)(f11 * f13);
+    f13 = (double)(*(const float *)((&lbl_8218E8E8)));
+    f12 = (double)(float)(f10 * f12);
+    v8 = __vandc(v11, v0);
+    v0 = __vmulfp(v12, v12);
+    v8 = __vcmpgtfp(v64, v8);
+    f11 = (double)(float)(f11 * f0);
+    f12 = (double)(float)(f12 * f0);
+    v13 = __vnmsubfp(v9, v0, v13);
+    *(float *)((stack + (-32))) = (float)(f0);
+    v13 = __vmaddfp(v12, v13, v12);
+    v0 = __lvlx((const void *)(r9), (int)(0));
+    v0 = __vspltw(v0, 0x0);
+    f0 = (double)(float)(f0 / f8);
+    f12 = (double)(float)(f12 / f9);
+    f0 = (double)(float)(f12 + f0);
+    *(float *)((r7)) = (float)(f0);
+    f12 = (double)(float)(f0 * f2);
+    f0 = (double)(float)(f7 / f0);
+    f0 = (double)(float)(-(f12 * f13 - f0));
+    *(float *)((stack + (-32))) = (float)(f0);
+    v12 = __lvlx((const void *)(r11), (int)(0));
+    v12 = __vspltw(v12, 0x0);
+    v13 = __vmulfp(v12, v13);
+    v12 = __vmulfp(v11, v13);
+    v13 = __vsel(v12, v10, v8);
+    v12 = __vsel(v13, v0, v7);
+    *(__vector4 *)(r6) = v12;
+    return;
+}

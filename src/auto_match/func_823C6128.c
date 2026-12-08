@@ -1,0 +1,95 @@
+#include "xdk/vectorintrinsics.h"
+
+extern float fn_82539560();
+extern int fn_82559EF0(__vector4, unsigned int, unsigned int);
+extern __vector4 fn_8255AE78(__vector4, double);
+extern float lbl_82193E50;
+extern unsigned int lbl_831D2D90[];
+extern float ltcg_pool_0_0f;
+
+__vector4 fn_823C6128(unsigned int r3)
+{
+    __declspec(align(16)) unsigned char stack_buf[400];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f31 = 0.0;
+    __vector4 v0, v1, v10, v11, v12, v13, v127;
+
+    *(double *)((stack + (-32))) = (double)(f31);
+    r10 = (unsigned int)&ltcg_pool_0_0f;
+    f1 = (double)(*(const float *)(((char *)(r3) + (668))));
+    r11 = (unsigned int)&lbl_831D2D90;
+    r10 = (unsigned int)&ltcg_pool_0_0f;
+    r31 = (unsigned int)&lbl_831D2D90;
+    r30 = r3;
+    f31 = (double)(*(const float *)((r10)));
+    f5 = (double)(*(const float *)(((char *)(r31) + (892))));
+    f2 = f31;
+    f4 = (double)(*(const float *)(((char *)(r31) + (888))));
+    f3 = (double)(*(const float *)(((char *)(r31) + (896))));
+    f1 = fn_82539560(f1, f2, f3, f4, f5);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (576))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1212))));
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (144))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
+    if (((r9) <= (r11))) goto L_823C619C;
+    r11 = (unsigned int)&lbl_82193E50;
+    f0 = (double)(*(const float *)((&lbl_82193E50)));
+    f1 = (double)(float)(f1 + f0);
+L_823C619C:
+    v127 = __lvlx((const void *)(r10), (int)(0));
+    r11 = 884;
+    v0 = v127;
+    v0 = __vrlimi(v0, v127, 0x4, 3);
+    v13 = __lvlx((const void *)(r31), (int)(884));
+    v13 = __vrlimi(v13, v127, 0x4, 3);
+    v1 = v0;
+    v1 = __vrlimi(v1, v13, 0x3, 2);
+    v1 = fn_8255AE78(v1, f1);
+    *(float *)((stack + (80))) = (float)(f31);
+    *(float *)((stack + (84))) = (float)(f31);
+    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r6 = (unsigned int)(*(const unsigned int *)((stack + (84))));
+    r9 = 876;
+    r8 = 872;
+    *(float *)((stack + (88))) = (float)(f31);
+    r7 = 880;
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
+    r5 = 904;
+    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
+    v0 = __lvlx((const void *)(r31), (int)(876));
+    r9 = 900;
+    v13 = __lvlx((const void *)(r31), (int)(872));
+    r8 = 908;
+    v13 = __vrlimi(v13, v0, 0x4, 3);
+    v0 = __lvlx((const void *)(r31), (int)(880));
+    v0 = __vrlimi(v0, v127, 0x4, 3);
+    v12 = __lvlx((const void *)(r31), (int)(904));
+    r4 = ((unsigned int)stack) + (84);
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r6);
+    v11 = __lvlx((const void *)(r31), (int)(900));
+    r3 = ((unsigned int)stack) + (80);
+    v10 = __lvlx((const void *)(r31), (int)(908));
+    v11 = __vrlimi(v11, v12, 0x4, 3);
+    v13 = __vrlimi(v13, v0, 0x3, 2);
+    *(unsigned int *)((stack + (80))) = (unsigned int)(r10);
+    v10 = __vrlimi(v10, v127, 0x4, 3);
+    v127 = __vaddfp(v13, v1);
+    v11 = __vrlimi(v11, v10, 0x3, 2);
+    v1 = __vsubfp(v127, v11);
+    r3 = (unsigned int)fn_82559EF0(v1, r3, r4);
+    r11 = 416;
+    f0 = (double)(*(const float *)(((char *)(r31) + (912))));
+    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
+    *(float *)(((char *)(r30) + (552))) = (float)(f0);
+    r9 = (unsigned int)(*(const unsigned int *)((stack + (88))));
+    *(__vector4 *)(((const char *)(r30) + (416))) = v127;
+    *(unsigned int *)(((char *)(r30) + (536))) = (unsigned int)(r10);
+    *(unsigned int *)(((char *)(r30) + (540))) = (unsigned int)(r9);
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    *(unsigned int *)(((char *)(r30) + (532))) = (unsigned int)(r11);
+    f31 = (double)(*(const double *)((stack + (-32))));
+    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
+    return v1;
+}

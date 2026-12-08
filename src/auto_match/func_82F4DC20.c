@@ -1,44 +1,52 @@
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_820145BC;
-extern unsigned int lbl_82015D08;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_8326183C;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
+extern unsigned int lbl_8326183C;
 
 void fn_82F4DC20(void)
 
 {
-  unsigned int uVar1;
-  float fVar2;
-  float fVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  __int64 lVar8;
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  longlong lVar5;
   
-  iVar7 = lbl_8326183C;
-  uVar4 = lbl_821AAD20;
-  iVar5 = 1;
-  puVar6 = (unsigned int *)(lbl_8326183C + 0x2cc0);
-  lVar8 = 5;
-  uVar1 = *(unsigned int *)(lbl_8326183C + 0x2d7c);
-  *(unsigned int *)(lbl_8326183C + 0x2ca4) = 6;
-  *(unsigned int *)(iVar7 + 0x2cb0) = uVar4;
-  *(unsigned int *)(iVar7 + 0x2cc0) = 0x40000000;
-  *(unsigned int *)(iVar7 + 0x2cb8) = uVar1;
-  fVar3 = lbl_82015D08;
-  uVar1 = lbl_820145BC;
-  fVar2 = lbl_82002C5C;
+  iVar4 = lbl_8326183C;
+  iVar2 = 1;
+  puVar3 = (undefined4 *)(lbl_8326183C + 0x2cc0);
+  lVar5 = 5;
+  uVar1 = *(undefined4 *)(lbl_8326183C + 0x2d7c);
+  *(undefined4 *)(lbl_8326183C + 0x2ca4) = 6;
+  *(undefined4 *)(iVar4 + 0x2cb0) = 0;
+  *(undefined4 *)(iVar4 + 0x2cc0) = 0x40000000;
+  *(undefined4 *)(iVar4 + 0x2cb8) = uVar1;
   do {
-    iVar7 = iVar5 + -1;
-    puVar6[6] = uVar1;
-    iVar5 = iVar5 + 1;
-    puVar6[4] = (float)(__int64)iVar7 * fVar2 - fVar3;
-    puVar6 = puVar6 + 8;
-    *puVar6 = 0x80000000;
-    lVar8 = lVar8 + -1;
-  } while (lVar8 != 0);
+    iVar4 = iVar2 + -1;
+    puVar3[6] = 0x3fc00000;
+    iVar2 = iVar2 + 1;
+    puVar3[4] = (float)(longlong)iVar4 * 0.5 - 1.25;
+    puVar3 = puVar3 + 8;
+    *puVar3 = 0x80000000;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
   return;
 }
-

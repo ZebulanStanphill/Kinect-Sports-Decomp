@@ -1,51 +1,37 @@
-extern unsigned int lbl_82192604;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+#include "xdk/vectorintrinsics.h"
 
+extern float lbl_82192604;
+extern unsigned int lbl_821CA45C[];
+extern float ltcg_pool_0_0f;
 
-void fn_82304DF8(int param_1)
-
+void fn_82304DF8(unsigned int r3)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  
-  iVar1 = *(int *)(param_1 + 0xc);
-  puVar2 = (unsigned int *)(param_1 + 0x20U & 0xfffffff0);
-  *puVar2 = in_register_000104d0;
-  puVar2[1] = in_register_000104d4;
-  puVar2[2] = in_register_000104d8;
-  puVar2[3] = in_vr77;
-  uVar5 = ltcg_pool_0_0f;
-  uVar4 = lbl_821CA460;
-  puVar2 = (unsigned int *)(iVar1 + 0x90U & 0xfffffff0);
-  uVar6 = *puVar2;
-  uVar7 = puVar2[1];
-  uVar8 = puVar2[2];
-  uVar9 = puVar2[3];
-  *(unsigned int *)(param_1 + 0x44) = 0;
-  uVar3 = lbl_82192604;
-  *(unsigned int *)(param_1 + 0x60) = 0xffffffff;
-  *(unsigned int *)(param_1 + 0x40) = uVar5;
-  *(unsigned int *)(param_1 + 100) = 0;
-  *(unsigned int *)(param_1 + 0x54) = uVar4;
-  *(unsigned int *)(param_1 + 0x58) = uVar5;
-  *(unsigned int *)(param_1 + 0x5c) = uVar3;
-  puVar2 = (unsigned int *)(param_1 + 0x30U & 0xfffffff0);
-  *puVar2 = uVar6;
-  puVar2[1] = uVar7;
-  puVar2[2] = uVar8;
-  puVar2[3] = uVar9;
-  return;
-}
+    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
+    __vector4 v0, v77;
 
+    r9 = 32;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
+    r11 = (unsigned int)&lbl_821CA45C;
+    r8 = 144;
+    r6 = (unsigned int)&lbl_821CA45C;
+    r7 = (unsigned int)&ltcg_pool_0_0f;
+    r5 = (unsigned int)&lbl_82192604;
+    *(__vector4 *)(((const char *)(r3) + (32))) = v77;
+    r4 = 48;
+    v0 = *(const __vector4 *)(((const char *)(r10) + (144)));
+    r11 = 0;
+    r10 = -1;
+    f13 = (double)(*(const float *)(((char *)(r6) + (4))));
+    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    *(unsigned int *)(((char *)(r3) + (68))) = (unsigned int)(r11);
+    f12 = (double)(*(const float *)((&lbl_82192604)));
+    *(unsigned int *)(((char *)(r3) + (96))) = (unsigned int)(r10);
+    *(float *)(((char *)(r3) + (64))) = (float)(f0);
+    *(unsigned int *)(((char *)(r3) + (100))) = (unsigned int)(r11);
+    *(float *)(((char *)(r3) + (84))) = (float)(f13);
+    *(float *)(((char *)(r3) + (88))) = (float)(f0);
+    *(float *)(((char *)(r3) + (92))) = (float)(f12);
+    *(__vector4 *)(((const char *)(r3) + (48))) = v0;
+    return;
+}

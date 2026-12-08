@@ -1,41 +1,49 @@
-extern unsigned int ltcg_pool_0_0f;
+#include "xdk/vectorintrinsics.h"
 
+extern float ltcg_pool_0_0f;
 
-void fn_82250D78(unsigned int *param_1)
-
+void fn_82250D78(unsigned int r3)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  
-  uVar1 = ltcg_pool_0_0f;
-  param_1[10] = ltcg_pool_0_0f;
-  param_1[0xc] = uVar1;
-  *param_1 = 0xffffffff;
-  puVar2 = (unsigned int *)((unsigned int)(param_1 + 4) & 0xfffffff0);
-  *puVar2 = in_register_000104d0;
-  puVar2[1] = in_register_000104d4;
-  puVar2[2] = in_register_000104d8;
-  puVar2[3] = in_vr77;
-  *(unsigned char *)(param_1 + 8) = 0;
-  param_1[9] = 0xffffffff;
-  puVar2 = (unsigned int *)((unsigned int)(param_1 + 0x10) & 0xfffffff0);
-  *puVar2 = in_register_000104d0;
-  puVar2[1] = in_register_000104d4;
-  puVar2[2] = in_register_000104d8;
-  puVar2[3] = in_vr77;
-  param_1[0xb] = 0xffffffff;
-  param_1[0x14] = 0;
-  for (puVar2 = param_1 + 0x15; puVar2 != param_1 + 0x1c; puVar2 = puVar2 + 1) {
-    *puVar2 = 0xffffffff;
-  }
-  param_1[0x1c] = 0;
-  for (puVar2 = param_1 + 0x1d; puVar2 != param_1 + 0x24; puVar2 = puVar2 + 1) {
-    *puVar2 = 0xffffffff;
-  }
-  return;
-}
+    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    double f0 = 0.0;
+    __vector4 v0, v77;
 
+    r9 = (unsigned int)&ltcg_pool_0_0f;
+    v0 = v77;
+    r6 = 16;
+    r5 = 64;
+    r10 = r3 + (80);
+    r7 = 0;
+    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    r11 = -1;
+    r4 = -1;
+    *(float *)(((char *)(r3) + (40))) = (float)(f0);
+    r9 = r10 + (4);
+    *(float *)(((char *)(r3) + (48))) = (float)(f0);
+    r8 = r10 + (32);
+    *(unsigned int *)((r3)) = (unsigned int)(r4);
+    *(__vector4 *)(((const char *)(r3) + (16))) = v0;
+    *(unsigned char *)(((char *)(r3) + (32))) = (unsigned char)(r7);
+    *(unsigned int *)(((char *)(r3) + (36))) = (unsigned int)(r11);
+    *(__vector4 *)(((const char *)(r3) + (64))) = v77;
+    *(unsigned int *)(((char *)(r3) + (44))) = (unsigned int)(r11);
+    r10 = r9;
+    *(unsigned int *)(((char *)(r3) + (80))) = (unsigned int)(r7);
+    if (((r9) == (r8))) goto L_82250DE4;
+L_82250DD4:
+    *(unsigned int *)((r10)) = (unsigned int)(r11);
+    r10 = r10 + (4);
+    if (((r10) != (r8))) goto L_82250DD4;
+L_82250DE4:
+    r9 = r3 + (112);
+    *(unsigned int *)(((char *)(r3) + (112))) = (unsigned int)(r7);
+    r10 = r9 + (4);
+    r9 = r9 + (32);
+    goto L_82250E00;
+L_82250DF8:
+    *(unsigned int *)((r10)) = (unsigned int)(r11);
+    r10 = r10 + (4);
+L_82250E00:
+    if (((r10) != (r9))) goto L_82250DF8;
+    return;
+}

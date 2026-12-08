@@ -1,59 +1,56 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned __int64 storeVectorElementByteIndexed();
-extern V16 vectorAddSignedHalfWordSaturate();
-extern V16 vectorPackSignedHalfWordUnsignedSaturate();
-extern void *memcpy(void *, const void *, unsigned int);
+#include "xdk/vectorintrinsics.h"
 
+extern unsigned int lbl_820D5CE0[];
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void fn_82AAC0E0(int *param_1,__int64 param_2,__int64 param_3,__int64 param_4,__int64 param_5)
-
+void fn_82AAC0E0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-  int iVar2;
-  unsigned char uVar3;
-  __int64 lVar1;
-  int iVar4;
-  __int64 lVar5;
-  unsigned char in_vs32 [16];
-  unsigned char auVar6 [16];
-  unsigned char in_vs43 [16];
-  unsigned char in_vs45 [16];
-  unsigned char in_vs62 [16];
-  
-  if (0 < (int)param_5) {
-    do {
-      if (0 < (int)param_4) {
-        iVar4 = 0;
-        lVar1 = param_2;
-        lVar5 = param_4;
-        do {
-          altv300_21(in_vs62,in_vs43);{ V16 _vt0 = vectorAddSignedHalfWordSaturate(in_vs32,in_vs45); memcpy(auVar6, &_vt0, 16); }{ V16 _vt1 = vectorPackSignedHalfWordUnsignedSaturate(auVar6,auVar6); memcpy(in_vs32, &_vt1, 16); }
-          uVar3 = storeVectorElementByteIndexed(in_vs32,0,lVar1);
-          *(unsigned char *)lVar1 = uVar3;
-          iVar2 = *(short *)(*param_1 + iVar4) + 0x80;
-          if (iVar2 < 0x100) {
-            if (iVar2 < 0) {
-              uVar3 = 0;
-            }
-            else {
-              uVar3 = (unsigned char)iVar2;
-            }
-          }
-          else {
-            uVar3 = 0xff;
-          }
-          ((unsigned char *)lVar1)[1] = uVar3;
-          lVar1 = lVar1 + 2;
-          iVar4 = iVar4 + 2;
-          lVar5 = lVar5 + -1;
-        } while (lVar5 != 0);
-      }
-      param_5 = param_5 + -1;
-      param_2 = param_2 + param_3;
-      *param_1 = *param_1 + (int)param_4 * 2;
-    } while (param_5 != 0);
-  }
-  return;
-}
+    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __vector4 v0, v13, v63;
+    unsigned int ctr = 0;
 
+    if (((int)(r7) <= (int)(0))) goto L_82AAC190;
+    r11 = (unsigned int)&lbl_820D5CE0;
+    r31 = (r6 << 1);
+    r8 = (unsigned int)&lbl_820D5CE0;
+L_82AAC0FC:
+    r10 = r4;
+    if (((int)(r6) <= (int)(0))) goto L_82AAC178;
+    r11 = 0;
+    ctr = r6;
+L_82AAC110:
+    r30 = (unsigned int)(*(const unsigned int *)((r3)));
+    v0 = *(const __vector4 *)(r8);
+    r29 = 80;
+    r9 = r10 + (1);
+    v63 = __lvlx((const void *)(r30), (int)(r11));
+    v13 = *(const __vector4 *)(((const char *)(r8) + (80)));
+    v0 = __vperm(v63, v63, v0);
+    v0 = __vaddshs(v0, v13);
+    v0 = __vpkshus(v0, v0);
+    r10 = (unsigned int)(*(const unsigned int *)((r3)));
+    r10 = (unsigned int)(*(const short *)(((const char *)(r10) + (int)(r11))));
+    r10 = r10 + (128);
+    if (((int)(r10) <= (int)(255))) goto L_82AAC154;
+    r10 = 255;
+    goto L_82AAC168;
+L_82AAC154:
+    if (((int)(r10) >= (int)(0))) goto L_82AAC164;
+    r10 = 0;
+    goto L_82AAC168;
+L_82AAC164:
+    r10 = (r10 & 0xFFu);
+L_82AAC168:
+    *(unsigned char *)((r9)) = (unsigned char)(r10);
+    r10 = r9 + (1);
+    r11 = r11 + (2);
+    if (--ctr != 0) goto L_82AAC110;
+L_82AAC178:
+    r11 = (unsigned int)(*(const unsigned int *)((r3)));
+    r7 = r7 + (-1);
+    r4 = r4 + r5;
+    r11 = r11 + r31;
+    *(unsigned int *)((r3)) = (unsigned int)(r11);
+    if (((r7) != (0))) goto L_82AAC0FC;
+L_82AAC190:
+    return;
+}

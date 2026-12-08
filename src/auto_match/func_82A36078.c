@@ -1,118 +1,165 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_80;
+#include "xdk/vectorintrinsics.h"
+
+extern int RtlTimeFieldsToTime();
+extern int RtlTimeToTimeFields();
 extern int fn_82A2AAA8();
 extern int fn_82A2B418();
-extern unsigned int uStack_8a;
-extern unsigned int uStack_8e;
-extern unsigned int uStack_92;
 
-
-unsigned __int64 fn_82A36078(short *param_1,__int64 *param_2,__int64 *param_3,char param_4)
-
+void fn_82A36078(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-  short sVar1;
-  short sVar2;
-  short sVar3;
-  bool bVar4;
-  int iVar5;
-  char cVar6;
-  short sVar7;
-  short sVar8;
-  short sVar9;
-  __int64 alStack_b0 [2];
-  short sStack_a0;
-  short sStack_9e;
-  short sStack_9c;
-  short sStack_9a;
-  short sStack_98;
-  short sStack_96;
-  short sStack_94;
-  unsigned short uStack_92;
-  short sStack_90;
-  unsigned short uStack_8e;
-  unsigned short uStack_8a;
-  unsigned char auStack_80 [4];
-  short sStack_7c;
-  short sStack_72;
-  
-  fn_82A2AAA8(param_3,&sStack_90);
-  if (*param_1 == 0) {
-    sVar1 = param_1[3];
-    if ((sVar1 < 6) && (sVar1 != 0)) {
-      sVar2 = param_1[1];
-      sVar3 = param_1[2];
-      bVar4 = false;
-      sVar8 = sStack_90;
-      if (param_4 == '\0') {
-        if ((int)sVar2 < (int)(unsigned int)uStack_8e) {
-          sVar8 = sStack_90 + 1;
-        }
-        else if ((int)sVar2 <= (int)(unsigned int)uStack_8e) {
-          bVar4 = true;
-        }
-      }
-      sStack_9a = param_1[4];
-      sStack_98 = param_1[5];
-      sStack_96 = param_1[6];
-      sStack_94 = param_1[7];
-      sStack_9c = 1;
-      uStack_92 = 0;
-      sStack_a0 = sVar8;
-      sStack_9e = sVar2;
-      cVar6 = RtlTimeFieldsToTime(&sStack_a0,alStack_b0);
-      while (cVar6 != '\0') {
-        RtlTimeToTimeFields(alStack_b0,auStack_80);
-        if (sVar3 < sStack_72) {
-          sStack_9c = (sVar3 - sStack_72) + sStack_9c + 7;
-        }
-        else if (sStack_72 < sVar3) {
-          sStack_9c = (sVar3 - sStack_72) + sStack_9c;
-        }
-        sVar7 = 1;
-        sVar9 = sStack_9c;
-        if (1 < sVar1) {
-          do {
-            sStack_9c = sStack_9c + 7;
-            cVar6 = RtlTimeFieldsToTime(&sStack_a0,alStack_b0);
-            if (cVar6 == '\0') break;
-            RtlTimeToTimeFields(alStack_b0,auStack_80);
-            sVar7 = sVar7 + 1;
-            sVar9 = sStack_7c;
-          } while (sVar7 < sVar1);
-        }
-        sStack_9c = sVar9;
-        cVar6 = RtlTimeFieldsToTime(&sStack_a0,alStack_b0);
-        if (cVar6 == '\0') {
-          return 0;
-        }
-        if ((!bVar4) ||
-           (((int)(unsigned int)uStack_8a <= (int)sStack_9c &&
-            (((int)sStack_9c != (unsigned int)uStack_8a || (*param_3 <= alStack_b0[0])))))) {
-          *param_2 = alStack_b0[0];
-          return 1;
-        }
-        sVar8 = sVar8 + 1;
-        sStack_98 = param_1[5];
-        sStack_96 = param_1[6];
-        sStack_9a = param_1[4];
-        sStack_94 = param_1[7];
-        bVar4 = false;
-        sStack_9c = 1;
-        uStack_92 = 0;
-        sStack_a0 = sVar8;
-        sStack_9e = sVar2;
-        cVar6 = RtlTimeFieldsToTime(&sStack_a0,alStack_b0);
-      }
-    }
-  }
-  else {
-    iVar5 = fn_82A2B418(param_1,param_2);
-    if ((iVar5 != 0) && (*param_3 <= *param_2)) {
-      return 1;
-    }
-  }
-  return 0;
-}
+    __declspec(align(16)) unsigned char stack_buf[512];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
 
+    r29 = r3;
+    r20 = r4;
+    r4 = ((unsigned int)stack) + (112);
+    r3 = r5;
+    r21 = r5;
+    r31 = r6;
+    r3 = (unsigned int)fn_82A2AAA8(r3, r4);
+    r11 = (unsigned int)(*(const unsigned short *)((r29)));
+    if (((r11) == (0))) goto L_82A360D8;
+    r4 = r20;
+    r3 = r29;
+    r3 = (unsigned int)fn_82A2B418(r3, r4);
+    if (((r3) == (0))) goto L_82A362B8;
+    r11 = (unsigned int)(*(const unsigned __int64 *)((r20)));
+    r10 = (unsigned int)(*(const unsigned __int64 *)((r21)));
+    if (0) goto L_82A362B8;
+L_82A360D0:
+    r3 = 1;
+    goto L_82A362BC;
+L_82A360D8:
+    r22 = (unsigned int)(*(const short *)(((char *)(r29) + (6))));
+    if (((int)(r22) > (int)(5))) goto L_82A362B8;
+    if (((r22) == (0))) goto L_82A362B8;
+    r23 = 0;
+    r25 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (2))));
+    r11 = (r31 & 0xFFu);
+    r31 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (4))));
+    r24 = 1;
+    r26 = r23;
+    if (((r11) != (0))) goto L_82A36138;
+    r11 = (unsigned int)(*(const unsigned short *)((stack + (114))));
+    r10 = (unsigned int)(short)r25;
+    if (((int)(r10) >= (int)(r11))) goto L_82A36128;
+    r11 = (unsigned int)(*(const unsigned short *)((stack + (112))));
+    r11 = r11 + (1);
+    r28 = (unsigned int)(short)r11;
+    goto L_82A3613C;
+L_82A36128:
+    r28 = (unsigned int)(*(const unsigned short *)((stack + (112))));
+    if (((int)(r10) > (int)(r11))) goto L_82A3613C;
+    r26 = r24;
+    goto L_82A3613C;
+L_82A36138:
+    r28 = (unsigned int)(*(const unsigned short *)((stack + (112))));
+L_82A3613C:
+    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (8))));
+    r4 = ((unsigned int)stack) + (80);
+    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (10))));
+    r3 = ((unsigned int)stack) + (96);
+    r9 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (12))));
+    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (14))));
+    *(unsigned short *)((stack + (96))) = (unsigned short)(r28);
+    *(unsigned short *)((stack + (98))) = (unsigned short)(r25);
+    *(unsigned short *)((stack + (100))) = (unsigned short)(r24);
+    *(unsigned short *)((stack + (102))) = (unsigned short)(r11);
+    *(unsigned short *)((stack + (104))) = (unsigned short)(r10);
+    *(unsigned short *)((stack + (106))) = (unsigned short)(r9);
+    *(unsigned short *)((stack + (110))) = (unsigned short)(r23);
+    *(unsigned short *)((stack + (108))) = (unsigned short)(r8);
+    r3 = (unsigned int)RtlTimeFieldsToTime(r3, r4);
+    r11 = (r3 & 0xFFu);
+    if (((r11) == (0))) goto L_82A362B8;
+    r27 = (unsigned int)(short)r31;
+L_82A36184:
+    r4 = ((unsigned int)stack) + (128);
+    r3 = ((unsigned int)stack) + (80);
+    r3 = (unsigned int)RtlTimeToTimeFields(r3, r4);
+    r11 = (unsigned int)(*(const short *)((stack + (142))));
+    if (((int)(r11) <= (int)(r27))) goto L_82A361B4;
+    r10 = (unsigned int)(*(const short *)((stack + (100))));
+    r11 = r27 - r11;
+    r11 = r11 + r10;
+    r11 = r11 + (7);
+L_82A361AC:
+    r11 = (unsigned int)(short)r11;
+    goto L_82A361CC;
+L_82A361B4:
+    if (((int)(r11) >= (int)(r27))) goto L_82A361C8;
+    r10 = (unsigned int)(*(const unsigned short *)((stack + (100))));
+    r11 = r27 - r11;
+    r11 = r11 + r10;
+    goto L_82A361AC;
+L_82A361C8:
+    r11 = (unsigned int)(*(const unsigned short *)((stack + (100))));
+L_82A361CC:
+    r30 = r11;
+    r31 = r24;
+    if (((int)(r22) <= (int)(1))) goto L_82A36224;
+    goto L_82A361E4;
+L_82A361E0:
+    r11 = (unsigned int)(*(const unsigned short *)((stack + (100))));
+L_82A361E4:
+    r11 = r11 + (7);
+    r4 = ((unsigned int)stack) + (80);
+    *(unsigned short *)((stack + (100))) = (unsigned short)(r11);
+    r3 = ((unsigned int)stack) + (96);
+    r3 = (unsigned int)RtlTimeFieldsToTime(r3, r4);
+    r11 = (r3 & 0xFFu);
+    if (((r11) == (0))) goto L_82A36224;
+    r4 = ((unsigned int)stack) + (128);
+    r3 = ((unsigned int)stack) + (80);
+    r3 = (unsigned int)RtlTimeToTimeFields(r3, r4);
+    r11 = r31 + (1);
+    r31 = (unsigned int)(short)r11;
+    r11 = r31;
+    r30 = (unsigned int)(*(const unsigned short *)((stack + (132))));
+    if (((int)(r31) < (int)(r22))) goto L_82A361E0;
+L_82A36224:
+    *(unsigned short *)((stack + (100))) = (unsigned short)(r30);
+    r4 = ((unsigned int)stack) + (80);
+    r3 = ((unsigned int)stack) + (96);
+    r3 = (unsigned int)RtlTimeFieldsToTime(r3, r4);
+    r11 = (r3 & 0xFFu);
+    if (((r11) == (0))) goto L_82A362B8;
+    r9 = (unsigned int)(*(const unsigned __int64 *)((stack + (80))));
+    r11 = (r26 & 0xFFu);
+    if (((r11) == (0))) goto L_82A362C4;
+    r11 = (unsigned int)(*(const unsigned short *)((stack + (118))));
+    r10 = (unsigned int)(*(const short *)((stack + (100))));
+    if (((int)(r10) < (int)(r11))) goto L_82A36268;
+    if (((r10) != (r11))) goto L_82A362C4;
+    r11 = (unsigned int)(*(const unsigned __int64 *)((r21)));
+    if (((int)(r10) >= (int)(r11))) goto L_82A362C4;
+L_82A36268:
+    r11 = r28 + (1);
+    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (10))));
+    r9 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (12))));
+    r4 = ((unsigned int)stack) + (80);
+    r28 = (unsigned int)(short)r11;
+    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (8))));
+    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (14))));
+    r3 = ((unsigned int)stack) + (96);
+    *(unsigned short *)((stack + (96))) = (unsigned short)(r28);
+    r26 = r23;
+    *(unsigned short *)((stack + (104))) = (unsigned short)(r10);
+    *(unsigned short *)((stack + (98))) = (unsigned short)(r25);
+    *(unsigned short *)((stack + (102))) = (unsigned short)(r11);
+    *(unsigned short *)((stack + (106))) = (unsigned short)(r9);
+    *(unsigned short *)((stack + (100))) = (unsigned short)(r24);
+    *(unsigned short *)((stack + (108))) = (unsigned short)(r8);
+    *(unsigned short *)((stack + (110))) = (unsigned short)(r23);
+    r3 = (unsigned int)RtlTimeFieldsToTime(r3, r4);
+    r11 = (r3 & 0xFFu);
+    if (((r11) != (0))) goto L_82A36184;
+L_82A362B8:
+    r3 = 0;
+L_82A362BC:
+    return;
+L_82A362C4:
+    *(unsigned __int64 *)((r20)) = (unsigned __int64)(r9);
+    goto L_82A360D0;
+}

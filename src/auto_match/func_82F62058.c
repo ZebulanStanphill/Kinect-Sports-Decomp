@@ -1,77 +1,74 @@
-typedef unsigned char bool;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_82A1BB18();
-extern unsigned __int64 storeWordConditionalIndexed();
 
-
-unsigned __int64 fn_82F62058(__int64 param_1,int *param_2,int *param_3)
-
+void fn_82F62058(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  unsigned int uVar8;
-  char in_RESERVE;
-  unsigned char in_cr0;
-  
-  if (param_2 == (int *)0x0) {
-    uVar3 = 0xffffffff82240403;
-  }
-  else {
-    uVar3 = 0;
-    uVar4 = fn_82A1BB18();
-    lVar5 = param_1 + 4;
-    do {
-      puVar6 = (unsigned int *)lVar5;
-      uVar1 = *puVar6;
-      if (uVar1 != 0) {
-        if (in_RESERVE != '\0') {
-          uVar8 = storeWordConditionalIndexed((unsigned __int64)uVar1,0,lVar5);
-          *puVar6 = uVar8;
-        }
-        break;
-      }
-      if (in_RESERVE != '\0') {
-        uVar8 = storeWordConditionalIndexed(uVar4,0,lVar5);
-        *puVar6 = uVar8;
-        in_cr0 = 2;
-      }
-    } while (!(bool)(in_cr0 >> 1 & 1));
-    sync(1);
-    if (uVar1 == 0) {
-      iVar2 = (int)param_1;
-      uVar1 = *(unsigned int *)(iVar2 + 0x24);
-      if ((unsigned __int64)*(unsigned int *)(iVar2 + 0x14) < ((unsigned __int64)uVar1 - 1 & 0xffffffff)) {
-        iVar7 = *(unsigned int *)(iVar2 + 0x14) + 1;
-      }
-      else {
-        iVar7 = *(int *)(iVar2 + 0x20);
-      }
-      trapWord(6,(unsigned __int64)uVar1,0);
-      *(int *)(iVar2 + 0x14) = iVar7;
-      uVar8 = *(int *)(iVar2 + 0x10) + 1;
-      *(unsigned int *)(iVar2 + 0x10) = uVar8;
-      iVar7 = (uVar8 - (uVar8 / uVar1) * uVar1) * *(int *)(iVar2 + 0x28) + *(int *)(iVar2 + 0x50);
-      *(int *)(iVar2 + 0x4c) = iVar7;
-      *param_2 = iVar7;
-      if (param_3 != (int *)0x0) {
-        *param_3 = 0;
-        if (1 < *(unsigned int *)(iVar2 + 0x10)) {
-          uVar1 = *(unsigned int *)(iVar2 + 0x24);
-          uVar8 = *(unsigned int *)(iVar2 + 0x10) - 1;
-          trapWord(6,(unsigned __int64)uVar1,0);
-          *param_3 = (uVar8 - (uVar8 / uVar1) * uVar1) * *(int *)(iVar2 + 0x28) +
-                     *(int *)(iVar2 + 0x50);
-        }
-      }
-    }
-    else {
-      uVar3 = 0xffffffff82240401;
-    }
-  }
-  return uVar3;
-}
+    __declspec(align(16)) unsigned char stack_buf[384];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
 
+    r31 = r3;
+    r29 = r4;
+    r30 = r5;
+    if (((r4) != (0))) goto L_82F62084;
+    r3 = 0x82240000u;
+    r3 = r3 | 0x403u;
+    goto L_82F62178;
+L_82F62084:
+    r28 = 0;
+    r3 = (unsigned int)fn_82A1BB18();
+    r9 = r31 + (4);
+L_82F62090:
+    if (((r11) != (r28))) goto L_82F620B4;
+    if (0) goto L_82F62090;
+    goto L_82F620BC;
+L_82F620B4:
+L_82F620BC:
+    r11 = r11;
+    if (((r11) != (0))) goto L_82F6216C;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
+    r9 = r10 + (-1);
+    if (((r11) < (r9))) goto L_82F620E8;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
+    goto L_82F620EC;
+L_82F620E8:
+    r9 = r11 + (1);
+L_82F620EC:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
+    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r9);
+    r11 = r11 + (1);
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
+    r9 = (r11 / r10);
+    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r11);
+    r9 = (unsigned int)((int)r9 * (int)r10);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
+    r11 = r11 - r9;
+    r11 = (unsigned int)((int)r11 * (int)r8);
+    r11 = r11 + r10;
+    *(unsigned int *)(((char *)(r31) + (76))) = (unsigned int)(r11);
+    *(unsigned int *)((r29)) = (unsigned int)(r11);
+    if (((r30) == (0))) goto L_82F62174;
+    *(unsigned int *)((r30)) = (unsigned int)(r28);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
+    if (((r11) <= (1))) goto L_82F62174;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
+    r11 = r11 + (-1);
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
+    r7 = (r11 / r9);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
+    r9 = (unsigned int)((int)r7 * (int)r9);
+    r11 = r11 - r9;
+    r11 = (unsigned int)((int)r11 * (int)r8);
+    r11 = r11 + r10;
+    *(unsigned int *)((r30)) = (unsigned int)(r11);
+    goto L_82F62174;
+L_82F6216C:
+    r28 = 0x82240000u;
+    r28 = r28 | 0x401u;
+L_82F62174:
+    r3 = r28;
+L_82F62178:
+    return;
+}

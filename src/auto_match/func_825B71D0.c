@@ -1,37 +1,56 @@
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_825B7128();
-extern int fn_8263A8C8();
-extern unsigned int lbl_8320A898;
+extern void fn_8263A8C8();
+extern unsigned int lbl_8320A898[];
+extern float lbl_8326FA08;
 
-
-void fn_825B71D0(void)
-
+double fn_825B71D0(void)
 {
-  float *pfVar1;
-  int iVar2;
-  unsigned short uVar3;
-  __int64 lVar4;
-  __int64 lVar5;
-  __int64 lVar6;
-  
-  lVar6 = 0;
-  lVar5 = -0x7cd905f8;
-  lVar4 = -0x7cd903e0;
-  do {
-    pfVar1 = (float *)lVar5;
-    uVar3 = fn_825B7128((double)(pfVar1[3] * *pfVar1),(double)pfVar1[4],(double)pfVar1[5],lVar6);
-    *(unsigned short *)((int)lVar4 + -0x200) = uVar3;
-    iVar2 = (int)lVar5;
-    uVar3 = fn_825B7128((double)(*(float *)(iVar2 + 4) * *(float *)(iVar2 + 0xc)),
-                          (double)*(float *)(iVar2 + 0x10),(double)*(float *)(iVar2 + 0x14),lVar6);
-    *(unsigned short *)lVar4 = uVar3;
-    iVar2 = (int)lVar5;
-    uVar3 = fn_825B7128((double)(*(float *)(iVar2 + 8) * *(float *)(iVar2 + 0xc)),
-                          (double)*(float *)(iVar2 + 0x10),(double)*(float *)(iVar2 + 0x14),lVar6);
-    *(unsigned short *)((int)lVar4 + 0x200) = uVar3;
-    lVar4 = lVar4 + 2;
-    lVar6 = lVar6 + 1;
-  } while ((int)lVar4 < (int)lVar5 + 0x418);
-  fn_8263A8C8(lbl_8320A898,lVar5 + 0x18);
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[352];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r3 = 0, r4 = 0, r5 = 0, r10 = 0, r11 = 0, r31 = 0;
+    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f13 = 0.0;
 
+    r11 = (unsigned int)&lbl_8326FA08;
+    r31 = 0;
+    r5 = (unsigned int)&lbl_8326FA08;
+    r4 = r5 + (536);
+L_825B71F0:
+    f0 = (double)(*(const float *)(((char *)(r5) + (12))));
+    r3 = r31;
+    f13 = (double)(*(const float *)((r5)));
+    f3 = (double)(*(const float *)(((char *)(r5) + (20))));
+    f1 = (double)(float)(f0 * f13);
+    f2 = (double)(*(const float *)(((char *)(r5) + (16))));
+    r3 = (unsigned int)fn_825B7128(r3, r4, r5);
+    r11 = r3;
+    r3 = r31;
+    *(unsigned short *)(((char *)(r4) + (-512))) = (unsigned short)(r11);
+    f2 = (double)(*(const float *)(((char *)(r5) + (16))));
+    f3 = (double)(*(const float *)(((char *)(r5) + (20))));
+    f0 = (double)(*(const float *)(((char *)(r5) + (4))));
+    f13 = (double)(*(const float *)(((char *)(r5) + (12))));
+    f1 = (double)(float)(f0 * f13);
+    r3 = (unsigned int)fn_825B7128(r3, r4, r5);
+    r11 = r3;
+    r3 = r31;
+    *(unsigned short *)((r4)) = (unsigned short)(r11);
+    f2 = (double)(*(const float *)(((char *)(r5) + (16))));
+    f3 = (double)(*(const float *)(((char *)(r5) + (20))));
+    f0 = (double)(*(const float *)(((char *)(r5) + (8))));
+    f13 = (double)(*(const float *)(((char *)(r5) + (12))));
+    f1 = (double)(float)(f0 * f13);
+    r3 = (unsigned int)fn_825B7128(r3, r4, r5);
+    *(unsigned short *)(((char *)(r4) + (512))) = (unsigned short)(r3);
+    r10 = r5 + (1048);
+    r4 = r4 + (2);
+    r31 = r31 + (1);
+    if (((int)(r4) < (int)(r10))) goto L_825B71F0;
+    r11 = (unsigned int)&lbl_8320A898;
+    r4 = r5 + (24);
+    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8320A898)));
+    fn_8263A8C8(r3, r4);
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
+    return f1;
+}

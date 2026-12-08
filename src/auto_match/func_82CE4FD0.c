@@ -1,33 +1,33 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82CE4F10();
-extern unsigned int lbl_82002AE0;
-extern unsigned int stack0x00000000;
-extern unsigned int uStack_c;
-extern unsigned __int64 storeVectorElementWordIndexed();
+#include "xdk/vectorintrinsics.h"
 
+extern void fn_82CE4F10();
 
-unsigned __int64 fn_82CE4FD0(unsigned __int64 param_1)
-
+void fn_82CE4FD0(unsigned int r3, unsigned int r4, double f1)
 {
-  unsigned int uVar1;
-  char *pcVar2;
-  __int64 lVar3;
-  unsigned char uVar4;
-  double extraout_f1;
-  unsigned char in_vs45 [16];
-  unsigned int uStack_c;
-  
-  pcVar2 = (char *)fn_82CE4F10(ZEXT48(&stack0x00000000) - 0x10);
-  if (*pcVar2 != '\0') {
-    lVar3 = ZEXT48(&stack0x00000000) - 0xc;
-    uVar1 = storeVectorElementWordIndexed(in_vs45,0,lVar3);
-    *(unsigned int *)lVar3 = uVar1;
-    uVar4 = 1;
-    if (ABS((double)(uStack_c - lbl_82002AE0)) < extraout_f1) goto LAB_82ce5028;
-  }
-  uVar4 = 0;
-LAB_82ce5028:
-  *(unsigned char *)param_1 = uVar4;
-  return param_1;
-}
+    __declspec(align(16)) unsigned char stack_buf[352];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r6 = 0, r11 = 0;
+    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __vector4 v0, v13;
 
+    r6 = r3;
+    r3 = ((unsigned int)stack) + (80);
+    fn_82CE4F10(r3, r4);
+    r11 = (unsigned int)(*(const unsigned char *)((r3)));
+    if (((r11) == (0))) goto L_82CE5024;
+    v0 = *(const __vector4 *)(r4);
+    r11 = ((unsigned int)stack) + (84);
+    v13 = __vmsum4fp(v0, v0);
+    __stvewx(v13, (void *)(r11), (int)(0));
+    r11 = 1;
+    f13 = (double)(*(const float *)((stack + (84))));
+    f12 = (double)(float)(f13 - f0);
+    f11 = (f12 < 0.0 ? -f12 : f12);
+    if (((f11) < (f1))) goto L_82CE5028;
+L_82CE5024:
+    r11 = 0;
+L_82CE5028:
+    *(unsigned char *)((r6)) = (unsigned char)(r11);
+    r3 = r6;
+    return;
+}

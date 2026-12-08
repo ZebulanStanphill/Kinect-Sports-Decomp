@@ -1,87 +1,71 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int *auStack_44;
-extern unsigned int *auStack_48;
-extern unsigned int *auStack_4c;
-extern unsigned int *auStack_50;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_82546A70();
 extern int fn_8262FEC8();
 extern int fn_8263C550();
-extern int fn_8263CA78();
-extern unsigned int iStack_24;
-extern unsigned int iStack_28;
-extern unsigned int lbl_821CE9E0;
-extern unsigned int lbl_8326B430;
-extern unsigned int lbl_8326B434;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
-extern V16 vectorConvertFromSignedFixedPointWord();
-extern V16 vectorConvertToSignedFixedPointWordSaturate();
-extern V16 vectorMultiplyAddFloatingPoint();
-extern void *memcpy(void *, const void *, unsigned int);
+extern void fn_8263CA78();
+extern unsigned int lbl_8326B370[];
 
-
-void fn_825473C0(unsigned __int64 param_1,int *param_2,unsigned __int64 param_3)
-
+unsigned int fn_825473C0(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-  float *pfVar1;
-  float *pfVar2;
-  int in_r0;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int iVar5;
-  unsigned char in_vs32 [16];
-  unsigned char auVar6 [16];
-  unsigned char in_vs44 [16];
-  unsigned char in_vs45 [16];
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float in_register_000100b0;
-  float in_register_000100b4;
-  float in_register_000100b8;
-  float in_vr11;
-  unsigned char auStack_50 [4];
-  unsigned char auStack_4c [4];
-  unsigned char auStack_48 [4];
-  unsigned char auStack_44 [4];
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  int iStack_28;
-  int iStack_24;
-  
-  fn_82546A70(param_1,auStack_50,auStack_48,auStack_4c,auStack_44);
-  pfVar1 = (float *)((unsigned int)(&lbl_821CE9E0 + in_r0) & 0xfffffff0);
-  fVar7 = pfVar1[1];
-  fVar8 = pfVar1[2];
-  fVar9 = pfVar1[3];
-  uStack_38 = lbl_8326B430;
-  uStack_40 = lbl_8326B430;
-  uStack_34 = lbl_8326B434;
-  uStack_3c = lbl_8326B434;
-  vectorConvertFromSignedFixedPointWord(in_vs44,0);{ V16 _vt0 = vectorMultiplyAddFloatingPoint(in_vs44,in_vs32,in_vs45); memcpy(auVar6, &_vt0, 16); }
-  vectorConvertToSignedFixedPointWordSaturate(auVar6,0);
-  pfVar2 = (float *)(in_r0 + (int)param_2 & 0xfffffff0);
-  *pfVar2 = *pfVar1 * in_register_000100b0;
-  pfVar2[1] = fVar7 * in_register_000100b4;
-  pfVar2[2] = fVar8 * in_register_000100b8;
-  pfVar2[3] = fVar9 * in_vr11;
-  uVar3 = fn_8263C550(param_3,0);
-  fn_8263CA78(uVar3,&uStack_40);
-  fn_8262FEC8(uVar3);
-  iVar4 = param_2[2] - *param_2;
-  if (iStack_28 <= iVar4) {
-    iVar4 = iStack_28;
-  }
-  iVar5 = param_2[3] - param_2[1];
-  param_2[2] = *param_2 + iVar4;
-  if (iStack_24 <= iVar5) {
-    iVar5 = iStack_24;
-  }
-  param_2[3] = param_2[1] + iVar5;
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[416];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
+    __vector4 v0, v11, v12, v13;
 
+    r31 = r4;
+    r30 = r5;
+    r7 = ((unsigned int)stack) + (92);
+    r6 = ((unsigned int)stack) + (84);
+    r5 = ((unsigned int)stack) + (88);
+    r4 = ((unsigned int)stack) + (80);
+    r3 = (unsigned int)fn_82546A70(r4, r5);
+    r11 = (unsigned int)&lbl_8326B370;
+    r9 = (unsigned int)&lbl_8326B370;
+    r5 = ((unsigned int)stack) + (96);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (192))));
+    r8 = ((unsigned int)stack) + (80);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (196))));
+    r4 = 0;
+    v0 = *(const __vector4 *)(r7);
+    r3 = r30;
+    v13 = *(const __vector4 *)(r6);
+    *(unsigned int *)((stack + (104))) = (unsigned int)(r11);
+    *(unsigned int *)((stack + (96))) = (unsigned int)(r11);
+    *(unsigned int *)((stack + (108))) = (unsigned int)(r10);
+    *(unsigned int *)((stack + (100))) = (unsigned int)(r10);
+    v12 = *(const __vector4 *)(r5);
+    v11 = __vcfsx(v12, 0x0);
+    v12 = *(const __vector4 *)(r8);
+    v0 = __vmaddfp(v12, v0, v13);
+    v0 = __vmulfp(v0, v11);
+    v0 = __vctsxs(v0, 0x0);
+    *(__vector4 *)(r31) = v0;
+    r3 = (unsigned int)fn_8263C550(r3, r4, r5);
+    r4 = ((unsigned int)stack) + (96);
+    r30 = r3;
+    fn_8263CA78(r3, r4);
+    r3 = r30;
+    r3 = (unsigned int)fn_8262FEC8(r3);
+    r11 = (unsigned int)(*(const unsigned int *)((r31)));
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
+    r9 = (unsigned int)(*(const unsigned int *)((stack + (120))));
+    r10 = r10 - r11;
+    if (((int)(r10) < (int)(r9))) goto L_82547488;
+    r10 = r9;
+L_82547488:
+    r10 = r11 + r10;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
+    r8 = (unsigned int)(*(const unsigned int *)((stack + (124))));
+    r11 = r11 - r9;
+    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r10);
+    if (((int)(r11) < (int)(r8))) goto L_825474AC;
+    r11 = r8;
+L_825474AC:
+    r11 = r9 + r11;
+    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
+    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
+    return r3;
+}

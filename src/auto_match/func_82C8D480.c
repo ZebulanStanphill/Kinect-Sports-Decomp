@@ -1,0 +1,75 @@
+#include "xdk/vectorintrinsics.h"
+
+__vector4 fn_82C8D480(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+{
+    __declspec(align(16)) unsigned char stack_buf[256];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
+    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31, v56, v57, v58, v59, v60, v61, v62, v63;
+
+    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
+    v0 = __vspltish(0xf);
+    r8 = r5;
+    r7 = 16;
+    r5 = 32;
+    r4 = 48;
+    v0 = __vslb(v0, v0);
+    r11 = 64;
+    v13 = *(const __vector4 *)(r8);
+    r9 = 80;
+    v12 = *(const __vector4 *)(((const char *)(r8) + (16)));
+    r7 = 96;
+    v11 = *(const __vector4 *)(((const char *)(r8) + (32)));
+    r31 = 112;
+    v9 = __vadduhm(v0, v13);
+    v10 = *(const __vector4 *)(((const char *)(r8) + (48)));
+    v7 = __vadduhm(v0, v12);
+    v8 = *(const __vector4 *)(((const char *)(r8) + (64)));
+    v5 = __vadduhm(v0, v11);
+    v6 = *(const __vector4 *)(((const char *)(r8) + (80)));
+    v3 = __vadduhm(v0, v10);
+    r10 = (r6 << 1);
+    r11 = 4;
+    r9 = (r6 << 1);
+    v2 = __vadduhm(v0, v8);
+    v4 = *(const __vector4 *)(((const char *)(r8) + (96)));
+    r4 = r6 + r10;
+    r7 = r3 + r6;
+    v1 = __vadduhm(v0, v6);
+    v30 = *(const __vector4 *)(((const char *)(r8) + (112)));
+    r10 = r9 + r3;
+    r5 = (r6 << 1);
+    r8 = (r6 << 2);
+    v31 = __vadduhm(v0, v4);
+    __stvewx(v63, (void *)(r3), (int)(0));
+    r9 = r4 + r3;
+    r31 = (r6 << 2);
+    __stvewx(v63, (void *)(r3), (int)(4));
+    r4 = r6 + r5;
+    __stvewx(v62, (void *)(r3), (int)(r6));
+    r5 = r6 + r8;
+    __stvewx(v62, (void *)(r7), (int)(4));
+    r8 = r31 + r3;
+    __stvewx(v61, (void *)(r10), (int)(0));
+    r4 = (r4 << 1);
+    __stvewx(v61, (void *)(r10), (int)(4));
+    r7 = r5 + r3;
+    __stvewx(v60, (void *)(r9), (int)(0));
+    r10 = r4 + r3;
+    __stvewx(v60, (void *)(r9), (int)(4));
+    v29 = __vadduhm(v0, v30);
+    __stvewx(v59, (void *)(r31), (int)(r3));
+    r9 = (r6 << 3);
+    __stvewx(v59, (void *)(r8), (int)(4));
+    r31 = r11;
+    __stvewx(v58, (void *)(r5), (int)(r3));
+    __stvewx(v58, (void *)(r7), (int)(4));
+    __stvewx(v57, (void *)(r4), (int)(r3));
+    __stvewx(v57, (void *)(r10), (int)(4));
+    r11 = r9 - r6;
+    r11 = r11 + r3;
+    __stvewx(v56, (void *)(r11), (int)(0));
+    __stvewx(v56, (void *)(r11), (int)(r31));
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
+    return v1;
+}

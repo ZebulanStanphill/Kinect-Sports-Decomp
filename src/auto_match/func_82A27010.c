@@ -1,77 +1,84 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
+#include "xdk/vectorintrinsics.h"
 
-
-void fn_82A27010(__int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+void fn_82A27010(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  int iVar5;
-  unsigned short *puVar6;
-  unsigned __int64 uVar7;
-  int iVar8;
-  unsigned __int64 uVar9;
-  unsigned short uVar10;
-  unsigned __int64 uVar11;
-  unsigned int *puVar12;
-  
-  iVar4 = (int)param_2;
-  bVar1 = *(unsigned char *)(iVar4 + 4);
-  iVar5 = (int)param_1;
-  uVar9 = (unsigned __int64)*(unsigned short *)(iVar4 + 2);
-  bVar2 = *(unsigned char *)(iVar4 + 5);
-  iVar4 = *(int *)((bVar1 + 0x18) * 4 + iVar5);
-  *(int *)(iVar5 + 0x30) = *(int *)(iVar5 + 0x30) + (int)param_3;
-  do {
-    uVar10 = (unsigned short)uVar9;
-    puVar6 = (unsigned short *)param_2;
-    if ((param_3 & 0xffffffff) == 0) {
-      if ((bVar2 & 0x10) != 0) {
-        return;
-      }
-      puVar6[1] = uVar10;
-      return;
-    }
-    if ((param_3 & 0xffffffff) < 0xf001) {
-      uVar9 = param_3 & 0xffff;
-      *(unsigned char *)((int)puVar6 + 5) = bVar2;
-    }
-    else {
-      uVar9 = 0xfffffffffffff000;
-      if ((param_3 & 0xffffffff) == 0xf001) {
-        uVar9 = 0xffffffffffffeff0;
-      }
-      *(unsigned char *)((int)puVar6 + 5) = 0;
-    }
-    uVar7 = uVar9 & 0xffff;
-    puVar6[1] = uVar10;
-    *(unsigned char *)(puVar6 + 2) = bVar1;
-    *puVar6 = (short)uVar9;
-    *(unsigned char *)((int)puVar6 + 5) = *(unsigned char *)((int)puVar6 + 5) & 0xf8;
-    if (uVar7 < 0x80) {
-      uVar11 = (uVar7 + 0x30) * 8 + param_1;
-      puVar12 = (unsigned int *)uVar11;
-      if ((unsigned __int64)*puVar12 == (uVar11 & 0xffffffff)) {
-        iVar8 = ((int)(uVar7 >> 5) + 0x58) * 4;
-        *(unsigned int *)(iVar8 + iVar5) = 1 << ((unsigned int)uVar7 & 0x1f) | *(unsigned int *)(iVar8 + iVar5);
-      }
-    }
-    else {
-      for (puVar12 = *(unsigned int **)(iVar5 + 0x180);
-          ((param_1 + 0x180U & 0xffffffff) != ZEXT48(puVar12) && (*(unsigned short *)(puVar12 + -2) < uVar7)
-          ); puVar12 = (unsigned int *)*puVar12) {
-      }
-    }
-    puVar3 = (unsigned int *)puVar12[1];
-    *(unsigned int **)(puVar6 + 4) = puVar12;
-    param_3 = param_3 - uVar7;
-    *(unsigned int **)(puVar6 + 6) = puVar3;
-    param_2 = (uVar9 & 0xffff) * 0x10 + param_2;
-    *puVar3 = (unsigned int)(puVar6 + 4);
-    puVar12[1] = (unsigned int)(puVar6 + 4);
-  } while ((param_2 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar4 + 0x2c));
-  return;
-}
+    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
 
+    r31 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (4))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (48))));
+    r10 = r31;
+    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (2))));
+    r11 = r11 + r5;
+    r29 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (5))));
+    r10 = r10 + (24);
+    r10 = (r10 << 2);
+    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r3))));
+    *(unsigned int *)(((char *)(r3) + (48))) = (unsigned int)(r11);
+    goto L_82A2712C;
+L_82A27044:
+    if (((r5) <= (61440))) goto L_82A27068;
+    r6 = -4096;
+    if (((r5) != (61441))) goto L_82A2705C;
+    r6 = -4112;
+L_82A2705C:
+    r11 = 0;
+    *(unsigned char *)(((char *)(r4) + (5))) = (unsigned char)(r11);
+    goto L_82A27070;
+L_82A27068:
+    r6 = (r5 & 0xFFFFu);
+    *(unsigned char *)(((char *)(r4) + (5))) = (unsigned char)(r29);
+L_82A27070:
+    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (5))));
+    r10 = (r6 & 0xFFFFu);
+    *(unsigned short *)(((char *)(r4) + (2))) = (unsigned short)(r7);
+    r11 = (r11 & 0xFFFFFFF8u);
+    *(unsigned char *)(((char *)(r4) + (4))) = (unsigned char)(r31);
+    *(unsigned short *)((r4)) = (unsigned short)(r6);
+    *(unsigned char *)(((char *)(r4) + (5))) = (unsigned char)(r11);
+    if (((r10) >= (128))) goto L_82A270D4;
+    r11 = r10 + (48);
+    r11 = (r11 << 3);
+    r11 = r11 + r3;
+    r9 = (unsigned int)(*(const unsigned int *)((r11)));
+    if (((r9) != (r11))) goto L_82A270F8;
+    r9 = (r10 >> 5);
+    r7 = 1;
+    r9 = r9 + (88);
+    r8 = (r10 & 0x1Fu);
+    r9 = (r9 << 2);
+    r8 = (r7 << (r8 & 31));
+    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r3))));
+    r8 = (r8 | r7);
+    *(unsigned int *)(((const char *)(r9) + (int)(r3))) = (unsigned int)(r8);
+    goto L_82A270F8;
+L_82A270D4:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (384))));
+    r9 = r3 + (384);
+    goto L_82A270F0;
+L_82A270E0:
+    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (-8))));
+    if (((r10) <= (r8))) goto L_82A270F8;
+    r11 = (unsigned int)(*(const unsigned int *)((r11)));
+L_82A270F0:
+    if (((r9) != (r11))) goto L_82A270E0;
+L_82A270F8:
+    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
+    r9 = r4 + (8);
+    r8 = (r10 << 4);
+    *(unsigned int *)(((char *)(r4) + (8))) = (unsigned int)(r11);
+    r7 = r6;
+    r5 = r5 - r10;
+    *(unsigned int *)(((char *)(r4) + (12))) = (unsigned int)(r28);
+    r4 = r8 + r4;
+    *(unsigned int *)((r28)) = (unsigned int)(r9);
+    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r9);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
+    if (((r4) >= (r11))) goto L_82A27140;
+L_82A2712C:
+    if (((r5) != (0))) goto L_82A27044;
+    r11 = (r29 & 0x00000010u);
+    if (((r11) != (0))) goto L_82A27140;
+    *(unsigned short *)(((char *)(r4) + (2))) = (unsigned short)(r7);
+L_82A27140:
+    return;
+}

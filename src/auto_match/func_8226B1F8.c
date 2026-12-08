@@ -1,134 +1,132 @@
-typedef unsigned char bool;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
 #define true 1
 #define false 0
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int fStack_68;
-extern int fn_82809950();
-extern int fn_82F6A544();
-extern int fn_82F6A590();
-extern unsigned int lbl_82193E2C;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int uStack_70;
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
+extern float fn_82809950();
 
-void fn_8226B1F8(unsigned __int64 param_1,float *param_2,float *param_3,float *param_4,
-                  unsigned char *param_5)
+/* WARNING: Inlined function: __savegprlr_27 */
+/* WARNING: Inlined function: __savefpr_27 */
+/* WARNING: Inlined function: __restfpr_27 */
+
+undefined8 fn_8226B1F8(int param_1,float *param_2,float *param_3,float *param_4,undefined1 *param_5)
 
 {
   int iVar1;
   float fVar2;
-  float fVar3;
-  int iVar4;
-  float fVar5;
-  unsigned int *puVar6;
+  int iVar3;
+  float fVar4;
+  undefined4 *puVar5;
+  bool bVar6;
   bool bVar7;
   int in_r0;
   int iVar8;
-  int iVar9;
-  bool bVar11;
-  float *pfVar10;
+  float *pfVar9;
+  double dVar10;
+  double dVar11;
   double dVar12;
   double dVar13;
   double dVar14;
-  double dVar15;
-  double dVar16;
-  double dVar17;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  unsigned __int64 uStack_70;
+  undefined4 in_register_000104d0;
+  undefined4 in_register_000104d4;
+  undefined4 in_register_000104d8;
+  undefined4 in_vr77;
+  float fVar15;
+  undefined8 uStack_70;
   float fStack_68;
   
-  iVar8 = fn_82F6A544();
-  iVar4 = *(int *)(iVar8 + 0x30);
-  iVar9 = (int)*param_2;
+  iVar3 = *(int *)(param_1 + 0x30);
+  iVar8 = (int)*param_2;
   iVar1 = (int)param_2[1];
-  uStack_70 = (__int64)iVar1;
-  fVar2 = *(float *)(iVar8 + 0x94);
-  if ((iVar1 < 0) || (bVar11 = true, *(int *)(iVar8 + 0x34) <= iVar1)) {
-    bVar11 = false;
-  }
-  if ((iVar9 < 0) || (bVar7 = true, iVar4 <= iVar9)) {
+  uStack_70 = (longlong)iVar1;
+  fVar15 = *(float *)(param_1 + 0x94);
+  if ((iVar1 < 0) || (bVar7 = true, *(int *)(param_1 + 0x34) <= iVar1)) {
     bVar7 = false;
   }
+  if ((iVar8 < 0) || (bVar6 = true, iVar3 <= iVar8)) {
+    bVar6 = false;
+  }
   *param_5 = 0;
-  if ((bVar11) && (bVar7)) {
-    fVar3 = *(float *)(iVar8 + 0xa8) - *param_2;
-    fVar5 = *(float *)(iVar8 + 0xac) - param_2[1];
-    dVar14 = (double)ltcg_pool_0_0f;
-    if ((fVar5 * fVar5 + fVar3 * fVar3 < fVar2 * fVar2) || (*(char *)(iVar8 + 0xb0) != '\0')) {
-      dVar13 = (double)*(float *)(iVar8 + 0x98);
-      dVar15 = (double)*(float *)(iVar8 + 0x9c);
-      dVar17 = (double)*(float *)(iVar8 + 0xa0);
-      param_3[2] = *(float *)(iVar8 + 0xa4);
+  if ((bVar7) && (bVar6)) {
+    fVar2 = *(float *)(param_1 + 0xa8) - *param_2;
+    fVar4 = *(float *)(param_1 + 0xac) - param_2[1];
+    dVar10 = 0.0;
+    if ((fVar4 * fVar4 + fVar2 * fVar2 < fVar15 * fVar15) || (*(char *)(param_1 + 0xb0) != '\0')) {
+      dVar14 = (double)*(float *)(param_1 + 0x98);
+      dVar11 = (double)*(float *)(param_1 + 0x9c);
+      dVar13 = (double)*(float *)(param_1 + 0xa0);
+      param_3[2] = *(float *)(param_1 + 0xa4);
     }
     else {
-      param_3[2] = ltcg_pool_0_0f;
-      dVar17 = (double)lbl_821CA460;
-      dVar15 = dVar17;
-      dVar13 = dVar17;
+      param_3[2] = 0.0;
+      dVar13 = 1.0;
+      dVar11 = dVar13;
+      dVar14 = dVar13;
     }
-    dVar16 = (double)lbl_82193E2C;
-    dVar12 = (double)fn_82809950((double)(float)((double)((float)((double)((*(float *)(iVar8 +
-                                                                                            0x44) *
-                                                                                  param_2[1] +
-                                                                                 *param_2 *
-                                                                                 *(float *)(iVar8 + 
-                                                  0x40)) / *(float *)(iVar8 + 0x4c)) * dVar16 +
-                                                  (double)*(float *)(iVar8 + 0x54)) +
-                                                  *(float *)(iVar8 + 0x1c)) * dVar13));
-    param_3[2] = (float)((double)*(float *)(iVar8 + 0x50) * dVar12 + (double)param_3[2]);
-    uStack_70 = ((((unsigned __int64)(uStack_70)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((float)dVar12)) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-    dVar12 = (double)fn_82809950((double)(float)((double)((float)((double)((*(float *)(iVar8 +
-                                                                                            0x5c) *
-                                                                                  param_2[1] +
-                                                                                 *param_2 *
-                                                                                 *(float *)(iVar8 + 
-                                                  0x58)) / *(float *)(iVar8 + 100)) * dVar16 +
-                                                  (double)*(float *)(iVar8 + 0x6c)) +
-                                                  *(float *)(iVar8 + 0x20)) * dVar13));
-    param_3[2] = (float)((double)*(float *)(iVar8 + 0x68) * dVar12 + (double)param_3[2]);
-    uStack_70 = CONCAT44((((unsigned __int64)(uStack_70) >> 0) & 0xFFFFFFFF),(float)dVar12);
-    dVar13 = (double)fn_82809950((double)(float)((double)((float)((double)((*(float *)(iVar8 +
-                                                                                            0x74) *
-                                                                                  param_2[1] +
-                                                                                 *param_2 *
-                                                                                 *(float *)(iVar8 + 
-                                                  0x70)) / *(float *)(iVar8 + 0x7c)) * dVar16 +
-                                                  (double)*(float *)(iVar8 + 0x84)) +
-                                                  *(float *)(iVar8 + 0x24)) * dVar13));
-    iVar9 = (iVar4 * iVar1 + iVar9) * 0x18;
-    param_3[2] = (float)((double)*(float *)(iVar8 + 0x80) * dVar13 + (double)param_3[2]);
-    fStack_68 = (float)dVar13;
-    pfVar10 = (float *)(*(int *)(iVar8 + 0x2c) + iVar9);
-    fVar3 = pfVar10[2];
-    fVar2 = (float)((double)(*(float *)((int)&uStack_70 + (int)pfVar10[3] * 4) *
-                             *(float *)(iVar8 + 0x88) * *pfVar10) * dVar15);
-    *param_3 = pfVar10[1] * fVar2;
-    param_3[1] = fVar3 * fVar2;
-    *param_4 = (float)dVar14;
-    pfVar10 = (float *)(*(int *)(iVar8 + 0x2c) + iVar9);
-    param_4[1] = (float)((double)(*(float *)((int)&uStack_70 + (int)pfVar10[4] * 4) *
-                                  *(float *)(iVar8 + 0x8c) * *pfVar10) * dVar17);
-    pfVar10 = (float *)(*(int *)(iVar8 + 0x2c) + iVar9);
-    param_4[2] = *(float *)((int)&uStack_70 + (int)pfVar10[5] * 4) * *(float *)(iVar8 + 0x90) *
-                 *pfVar10;
+    dVar12 = 6.2831854820251465;
+    fVar15 = fn_82809950((float)((double)(((*(float *)(param_1 + 0x44) * param_2[1] +
+                                           *param_2 * *(float *)(param_1 + 0x40)) /
+                                          *(float *)(param_1 + 0x4c)) * 6.2831855 +
+                                          *(float *)(param_1 + 0x54) + *(float *)(param_1 + 0x1c)) *
+                                dVar14));
+    param_3[2] = *(float *)(param_1 + 0x50) * fVar15 + param_3[2];
+    (*((unsigned int *)(&(uStack_70)) + 0)) = fVar15;
+    fVar15 = fn_82809950((float)((double)((float)((double)((*(float *)(param_1 + 0x5c) * param_2[1]
+                                                           + *param_2 * *(float *)(param_1 + 0x58))
+                                                          / *(float *)(param_1 + 100)) * dVar12 +
+                                                 (double)*(float *)(param_1 + 0x6c)) +
+                                         *(float *)(param_1 + 0x20)) * dVar14));
+    param_3[2] = *(float *)(param_1 + 0x68) * fVar15 + param_3[2];
+    uStack_70 = CONCAT44((*((unsigned int *)(&(uStack_70)) + 0)),fVar15);
+    fStack_68 = fn_82809950((float)((double)((float)((double)((*(float *)(param_1 + 0x74) *
+                                                               param_2[1] +
+                                                              *param_2 * *(float *)(param_1 + 0x70))
+                                                             / *(float *)(param_1 + 0x7c)) * dVar12
+                                                    + (double)*(float *)(param_1 + 0x84)) +
+                                            *(float *)(param_1 + 0x24)) * dVar14));
+    iVar8 = (iVar3 * iVar1 + iVar8) * 0x18;
+    param_3[2] = *(float *)(param_1 + 0x80) * fStack_68 + param_3[2];
+    pfVar9 = (float *)(*(int *)(param_1 + 0x2c) + iVar8);
+    fVar2 = pfVar9[2];
+    fVar15 = (float)((double)(*(float *)((int)&uStack_70 + (int)pfVar9[3] * 4) *
+                              *(float *)(param_1 + 0x88) * *pfVar9) * dVar11);
+    *param_3 = pfVar9[1] * fVar15;
+    param_3[1] = fVar2 * fVar15;
+    *param_4 = (float)dVar10;
+    pfVar9 = (float *)(*(int *)(param_1 + 0x2c) + iVar8);
+    param_4[1] = (float)((double)(*(float *)((int)&uStack_70 + (int)pfVar9[4] * 4) *
+                                  *(float *)(param_1 + 0x8c) * *pfVar9) * dVar13);
+    pfVar9 = (float *)(*(int *)(param_1 + 0x2c) + iVar8);
+    param_4[2] = *(float *)((int)&uStack_70 + (int)pfVar9[5] * 4) * *(float *)(param_1 + 0x90) *
+                 *pfVar9;
   }
   else {
-    puVar6 = (unsigned int *)(in_r0 + (int)param_3 & 0xfffffff0);
-    *puVar6 = in_register_000104d0;
-    puVar6[1] = in_register_000104d4;
-    puVar6[2] = in_register_000104d8;
-    puVar6[3] = in_vr77;
-    puVar6 = (unsigned int *)(in_r0 + (int)param_4 & 0xfffffff0);
-    *puVar6 = in_register_000104d0;
-    puVar6[1] = in_register_000104d4;
-    puVar6[2] = in_register_000104d8;
-    puVar6[3] = in_vr77;
+    puVar5 = (undefined4 *)(in_r0 + (int)param_3 & 0xfffffff0);
+    *puVar5 = in_register_000104d0;
+    puVar5[1] = in_register_000104d4;
+    puVar5[2] = in_register_000104d8;
+    puVar5[3] = in_vr77;
+    puVar5 = (undefined4 *)(in_r0 + (int)param_4 & 0xfffffff0);
+    *puVar5 = in_register_000104d0;
+    puVar5[1] = in_register_000104d4;
+    puVar5[2] = in_register_000104d8;
+    puVar5[3] = in_vr77;
   }
-  fn_82F6A590(0);
-  return;
+  return 0;
 }
-

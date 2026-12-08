@@ -1,51 +1,45 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_10;
-extern unsigned int stack0x00000000;
-extern unsigned __int64 storeVectorElementWordIndexed();
+#include "xdk/vectorintrinsics.h"
 
-
-/* WARNING: Removing unreachable block (ram,0x82d1e9e8) */
-
-void fn_82D1E998(int param_1,int param_2)
-
+void fn_82D1E998(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  int in_r0;
-  __int64 lVar4;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs43 [16];
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned char auStack_10 [16];
-  
-  puVar1 = *(unsigned int **)(param_2 + 0x14);
-  lVar4 = ZEXT48(&stack0x00000000) - 0x20;
-  puVar3 = (unsigned int *)((unsigned int)(puVar1 + 4) & 0xfffffff0);
-  uVar5 = *puVar3;
-  uVar6 = puVar3[1];
-  uVar7 = puVar3[2];
-  uVar8 = puVar3[3];
-  puVar3 = (unsigned int *)((unsigned int)(auStack_10 + in_r0) & 0xfffffff0);
-  *puVar3 = uVar5;
-  puVar3[1] = uVar6;
-  puVar3[2] = uVar7;
-  puVar3[3] = uVar8;
-  uVar2 = storeVectorElementWordIndexed(in_vs32,0,lVar4);
-  *(unsigned int *)lVar4 = uVar2;
-  for (; puVar1 != (unsigned int *)0x0; puVar1 = (unsigned int *)*puVar1) {
-    lVar4 = ZEXT48(&stack0x00000000) - 0x20;
-    uVar2 = storeVectorElementWordIndexed(in_vs43,0,lVar4);
-    *(unsigned int *)lVar4 = uVar2;
-  }
-  puVar1 = (unsigned int *)(in_r0 + param_1 & 0xfffffff0);
-  *puVar1 = uVar5;
-  puVar1[1] = uVar6;
-  puVar1[2] = uVar7;
-  puVar1[3] = uVar8;
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[256];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    double f0 = 0.0, f13 = 0.0;
+    __vector4 v0, v11, v12, v13;
 
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (20))));
+    r10 = 16;
+    v13 = *(const __vector4 *)(r5);
+    r9 = ((unsigned int)stack) + (-16);
+    r7 = ((unsigned int)stack) + (-32);
+    r8 = 0;
+    v12 = *(const __vector4 *)(((const char *)(r11) + (16)));
+    v0 = __vmsum3fp(v13, v12);
+    *(__vector4 *)(r9) = v12;
+    __stvewx(v0, (void *)(r7), (int)(0));
+    f0 = (double)(*(const float *)((stack + (-32))));
+    if (((r11) == (0))) goto L_82D1EA18;
+    r9 = ((unsigned int)stack) + (-32);
+L_82D1E9D0:
+    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r10)));
+    v11 = __vmsum3fp(v13, v0);
+    __stvewx(v11, (void *)(r9), (int)(0));
+    f13 = (double)(*(const float *)((stack + (-32))));
+    if (((f13) <= (f0))) goto L_82D1EA04;
+    r9 = ((unsigned int)stack) + (-16);
+    f0 = f13;
+    r7 = ((unsigned int)stack) + (-16);
+    r6 = r8 | 0x3F000000u;
+    *(__vector4 *)(r9) = v0;
+    *(unsigned int *)((stack + (-4))) = (unsigned int)(r6);
+    v12 = *(const __vector4 *)(r7);
+L_82D1EA04:
+    r11 = (unsigned int)(*(const unsigned int *)((r11)));
+    r8 = r8 + (1);
+    r9 = ((unsigned int)stack) + (-32);
+    if (((r11) != (0))) goto L_82D1E9D0;
+L_82D1EA18:
+    *(__vector4 *)(r3) = v12;
+    return;
+}

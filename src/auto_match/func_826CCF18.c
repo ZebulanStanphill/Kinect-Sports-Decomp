@@ -1,12 +1,32 @@
-extern int fn_826CBFF0();
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
+extern void fn_826CBFF0();
 
 void fn_826CCF18(int *param_1,char param_2)
 
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
   
   if (param_2 == '\0') {
     uVar2 = param_1[0x23] & 0xfffffffe;
@@ -17,7 +37,7 @@ void fn_826CCF18(int *param_1,char param_2)
   param_1[0x23] = uVar2;
   if (param_2 == '\0') {
     uVar2 = 1;
-    if ((*(unsigned int *)(param_1[0x28] + 0xb00) >> 0xb & 1) != 0) goto LAB_826ccf68;
+    if ((*(uint *)(param_1[0x28] + 0xb00) >> 0xb & 1) != 0) goto LAB_826ccf68;
   }
   uVar2 = 0;
 LAB_826ccf68:
@@ -28,12 +48,11 @@ LAB_826ccf68:
       uVar3 = uVar1 & 0xfffffff7;
     }
     param_1[0x23] = uVar3;
-    fn_826CBFF0(param_1,param_1[0x28]);
-    if ((param_1[8] != 0) && ((*(unsigned int *)(param_1[8] + 0x8c) >> 3 & 1) == 0)) {
-      (**(int (***)())(*param_1 + 0x108))(param_1);
+    fn_826CBFF0(param_1,(void *)param_1[0x28]);
+    if ((param_1[8] != 0) && ((*(uint *)(param_1[8] + 0x8c) >> 3 & 1) == 0)) {
+      (**(code **)(*param_1 + 0x108))(param_1);
     }
   }
-  *(unsigned int *)(param_1[0x28] + 0xb00) = *(unsigned int *)(param_1[0x28] + 0xb00) | 0x400;
+  *(uint *)(param_1[0x28] + 0xb00) = *(uint *)(param_1[0x28] + 0xb00) | 0x400;
   return;
 }
-

@@ -1,53 +1,68 @@
-extern unsigned int *auStack_30;
-extern int fn_822BFBD0();
+#include "xdk/vectorintrinsics.h"
+
+extern void fn_822BFBD0();
 extern int fn_82321D30();
 extern int fn_82409F90();
-extern int fn_8240A638();
+extern void fn_8240A638();
 
-
-void fn_82409E10(int param_1)
-
+__vector4 fn_82409E10(unsigned int r3)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int in_r0;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned char auStack_30 [48];
-  
-  fn_8240A638();
-  (**(int (***)())(**(int **)(param_1 + 0x14) + 4))();
-  fn_822BFBD0();
-  (**(int (***)())(**(int **)(param_1 + 0x14) + 8))();
-  fn_822BFBD0();
-  iVar3 = (**(int (***)())(**(int **)(param_1 + 0x14) + 4))();
-  *(unsigned int *)(*(int *)(iVar3 + 0x5b0) + 4) = 1;
-  fn_82321D30(auStack_30);
-  puVar1 = (unsigned int *)((unsigned int)(auStack_30 + in_r0) & 0xfffffff0);
-  uVar4 = puVar1[1];
-  uVar5 = puVar1[2];
-  uVar6 = puVar1[3];
-  puVar2 = (unsigned int *)(in_r0 + iVar3 + 0x80 & 0xfffffff0);
-  *puVar2 = *puVar1;
-  puVar2[1] = uVar4;
-  puVar2[2] = uVar5;
-  puVar2[3] = uVar6;
-  iVar3 = (**(int (***)())(**(int **)(param_1 + 0x14) + 8))();
-  *(unsigned int *)(*(int *)(iVar3 + 0x5b0) + 4) = 1;
-  fn_82321D30(auStack_30);
-  puVar1 = (unsigned int *)((unsigned int)(auStack_30 + in_r0) & 0xfffffff0);
-  uVar4 = puVar1[1];
-  uVar5 = puVar1[2];
-  uVar6 = puVar1[3];
-  puVar2 = (unsigned int *)(in_r0 + iVar3 + 0x80 & 0xfffffff0);
-  *puVar2 = *puVar1;
-  puVar2[1] = uVar4;
-  puVar2[2] = uVar5;
-  puVar2[3] = uVar6;
-  *(unsigned int *)(**(int **)(param_1 + 0x54) + 0x1d0) = 1;
-  fn_82409F90(param_1,0);
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[384];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r5 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __vector4 v0, v1;
+    unsigned int ctr = 0;
 
+    r29 = r3;
+    fn_8240A638(r3);
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
+    r11 = (unsigned int)(*(const unsigned int *)((r3)));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    fn_822BFBD0(r3);
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
+    r11 = (unsigned int)(*(const unsigned int *)((r3)));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    fn_822BFBD0(r3);
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
+    r11 = (unsigned int)(*(const unsigned int *)((r3)));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r5 = r3;
+    r30 = 1;
+    r31 = r3 + (128);
+    r3 = ((unsigned int)stack) + (80);
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (1456))));
+    *(unsigned int *)(((char *)(r4) + (4))) = (unsigned int)(r30);
+    v1 = *(const __vector4 *)(r31);
+    r3 = (unsigned int)fn_82321D30(r3, r4, r5);
+    r11 = ((unsigned int)stack) + (80);
+    v0 = *(const __vector4 *)(r11);
+    *(__vector4 *)(r31) = v0;
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
+    r11 = (unsigned int)(*(const unsigned int *)((r3)));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
+    ctr = r11;
+    r3 = ((unsigned int (*)())ctr)();
+    r5 = r3;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (1456))));
+    r31 = r5 + (128);
+    r3 = ((unsigned int)stack) + (80);
+    *(unsigned int *)(((char *)(r4) + (4))) = (unsigned int)(r30);
+    v1 = *(const __vector4 *)(r31);
+    r3 = (unsigned int)fn_82321D30(r3, r4, r5);
+    r11 = ((unsigned int)stack) + (80);
+    v0 = *(const __vector4 *)(r11);
+    r4 = 0;
+    *(__vector4 *)(r31) = v0;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (84))));
+    r11 = (unsigned int)(*(const unsigned int *)((r11)));
+    r3 = r29;
+    *(unsigned int *)(((char *)(r11) + (464))) = (unsigned int)(r30);
+    r3 = (unsigned int)fn_82409F90(r3, r4, r5);
+    return v1;
+}

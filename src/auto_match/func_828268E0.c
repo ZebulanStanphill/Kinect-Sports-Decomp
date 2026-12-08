@@ -1,37 +1,47 @@
-extern int fn_828223C8();
+#include "xdk/vectorintrinsics.h"
+
+extern void fn_828223C8();
 extern int fn_82827980();
-extern int fn_828295E8();
+extern unsigned int fn_828295E8();
 
-
-unsigned __int64 fn_828268E0(int param_1,unsigned __int64 param_2)
-
+void fn_828268E0(unsigned int r3)
 {
-  unsigned int uVar1;
-  char cVar4;
-  __int64 lVar2;
-  int iVar3;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  int aiStack_30 [12];
-  
-  uVar6 = 0;
-  cVar4 = fn_82827980(param_1,param_2,0);
-  if (cVar4 != '\0') {
-    iVar3 = param_1 + 0x2fc;
-    while (fn_828223C8(iVar3,aiStack_30), aiStack_30[0] != 0) {
-      iVar3 = aiStack_30[0];
-      if (*(char *)(aiStack_30[0] + 0x28) == cVar4) {
-        uVar1 = *(unsigned int *)(aiStack_30[0] + 0x2c);
-        uVar5 = (unsigned __int64)uVar1 -
-                (uVar6 - (__int64)(int)((uVar6 & 0xffffffff) / (unsigned __int64)uVar1) *
-                         (__int64)(int)uVar1);
-        lVar2 = fn_828295E8(aiStack_30[0]);
-        uVar6 = lVar2 + (uVar5 - (__int64)(int)((uVar5 & 0xffffffff) / (unsigned __int64)uVar1) *
-                                 (__int64)(int)uVar1) + uVar6;
-        iVar3 = aiStack_30[0];
-      }
-    }
-  }
-  return uVar6;
-}
+    __declspec(align(16)) unsigned char stack_buf[384];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r5 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
 
+    r5 = 0;
+    r30 = r3;
+    r31 = 0;
+    r3 = (unsigned int)fn_82827980(r3, r4, r5);
+    r29 = (r3 & 0xFFu);
+    if (((r29) == (0))) goto L_82826964;
+    r3 = r30 + (764);
+    goto L_82826950;
+L_8282690C:
+    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (40))));
+    if (((r10) != (r29))) goto L_8282694C;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
+    r3 = r11;
+    r11 = (r31 / r10);
+    r11 = (unsigned int)((int)r11 * (int)r10);
+    r11 = r31 - r11;
+    r11 = r10 - r11;
+    r9 = (r11 / r10);
+    r10 = (unsigned int)((int)r9 * (int)r10);
+    r30 = r11 - r10;
+    r3 = (unsigned int)fn_828295E8(r3);
+    r10 = r3 + r30;
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r31 = r10 + r31;
+L_8282694C:
+    r3 = r11;
+L_82826950:
+    r4 = ((unsigned int)stack) + (80);
+    fn_828223C8(r3, r4);
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    if (((r11) != (0))) goto L_8282690C;
+L_82826964:
+    r3 = r31;
+    return;
+}

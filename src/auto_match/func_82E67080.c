@@ -1,51 +1,53 @@
-void fn_82E67080(int *param_1)
+#include "xdk/vectorintrinsics.h"
 
+void fn_82E67080(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  
-  uVar1 = param_1[0xb];
-  uVar2 = param_1[0xf];
-  iVar3 = param_1[1];
-  iVar4 = *param_1;
-  iVar5 = param_1[2];
-  param_1[7] = iVar3;
-  param_1[0x1e] = iVar3;
-  param_1[6] = iVar4;
-  param_1[8] = iVar5;
-  param_1[0x1d] = iVar4;
-  param_1[0x1f] = iVar5;
-  param_1[9] = iVar4;
-  param_1[0x11] = 0;
-  param_1[0x12] = 0;
-  *(unsigned __int64 *)(param_1 + 0x18) = (unsigned __int64)(unsigned int)param_1[0x1a] * (unsigned __int64)(unsigned int)param_1[0x14];
-  *(unsigned __int64 *)(param_1 + 0x16) = (unsigned __int64)(unsigned int)param_1[0x1a] * (unsigned __int64)(unsigned int)param_1[0x14];
-  *(unsigned char *)(param_1 + 0x20) = 0;
-  *(unsigned char *)((int)param_1 + 0x81) = 0;
-  param_1[0x21] = 0;
-  param_1[0x22] = 0;
-  param_1[0x23] = 0;
-  param_1[0x24] = 0;
-  param_1[0x26] = 0;
-  param_1[0x27] = 0;
-  param_1[0x2a] = 0;
-  param_1[0x2b] = 0;
-  param_1[3] = (int)uVar1 / (int)uVar2 + iVar4 + uVar1;
-  trapWord(6,(unsigned __int64)uVar2,0);
-  param_1[4] = iVar3 + uVar2 * 4 + 4;
-  trapWord(5,(unsigned __int64)uVar2 &
-             ~((((unsigned __int64)uVar1 & 0x7fffffff) << 1 | (unsigned __int64)(uVar1 >> 0x1f)) - 1),0xffff);
-  param_1[5] = iVar5 + uVar2 * 4 + 4;
-  param_1[0x2c] = 0;
-  param_1[0x2d] = 0;
-  param_1[0x2e] = 0;
-  param_1[0x2f] = 0;
-  param_1[0x30] = 0;
-  param_1[0x31] = 0;
-  param_1[0x32] = 0;
-  return;
-}
+    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
 
+    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (44))));
+    r11 = 0;
+    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (60))));
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
+    r10 = (unsigned int)(*(const unsigned int *)((r3)));
+    r6 = (r31 << 2);
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
+    r4 = (unsigned int)((int)r7 / (int)r31);
+    r30 = r5 + (-1);
+    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (104))));
+    r5 = r9 + r6;
+    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (80))));
+    r4 = r4 + r10;
+    *(unsigned int *)(((char *)(r3) + (28))) = (unsigned int)(r9);
+    r6 = r8 + r6;
+    *(unsigned int *)(((char *)(r3) + (120))) = (unsigned int)(r9);
+    r9 = r4 + r7;
+    *(unsigned int *)(((char *)(r3) + (24))) = (unsigned int)(r10);
+    *(unsigned int *)(((char *)(r3) + (32))) = (unsigned int)(r8);
+    *(unsigned int *)(((char *)(r3) + (116))) = (unsigned int)(r10);
+    *(unsigned int *)(((char *)(r3) + (124))) = (unsigned int)(r8);
+    *(unsigned int *)(((char *)(r3) + (36))) = (unsigned int)(r10);
+    *(unsigned int *)(((char *)(r3) + (68))) = (unsigned int)(r11);
+    *(unsigned int *)(((char *)(r3) + (72))) = (unsigned int)(r11);
+    *(unsigned __int64 *)(((char *)(r3) + (96))) = (unsigned __int64)(r29);
+    *(unsigned __int64 *)(((char *)(r3) + (88))) = (unsigned __int64)(r29);
+    *(unsigned char *)(((char *)(r3) + (128))) = (unsigned char)(r11);
+    *(unsigned char *)(((char *)(r3) + (129))) = (unsigned char)(r11);
+    *(unsigned int *)(((char *)(r3) + (132))) = (unsigned int)(r11);
+    *(unsigned int *)(((char *)(r3) + (136))) = (unsigned int)(r11);
+    *(unsigned int *)(((char *)(r3) + (140))) = (unsigned int)(r11);
+    *(unsigned int *)(((char *)(r3) + (144))) = (unsigned int)(r11);
+    *(unsigned __int64 *)(((char *)(r3) + (152))) = (unsigned __int64)(r11);
+    r10 = (r31 & ~r30);
+    *(unsigned int *)(((char *)(r3) + (168))) = (unsigned int)(r11);
+    r8 = r5 + (4);
+    *(unsigned int *)(((char *)(r3) + (172))) = (unsigned int)(r11);
+    r7 = r6 + (4);
+    *(unsigned int *)(((char *)(r3) + (12))) = (unsigned int)(r9);
+    *(unsigned int *)(((char *)(r3) + (16))) = (unsigned int)(r8);
+    *(unsigned int *)(((char *)(r3) + (20))) = (unsigned int)(r7);
+    *(unsigned __int64 *)(((char *)(r3) + (176))) = (unsigned __int64)(r11);
+    *(unsigned __int64 *)(((char *)(r3) + (184))) = (unsigned __int64)(r11);
+    *(unsigned __int64 *)(((char *)(r3) + (192))) = (unsigned __int64)(r11);
+    *(unsigned int *)(((char *)(r3) + (200))) = (unsigned int)(r11);
+    return;
+}

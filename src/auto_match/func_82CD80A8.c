@@ -1,51 +1,54 @@
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_82CD74F8();
 
-
-void fn_82CD80A8(unsigned __int64 param_1, unsigned __int64 param_2, int param_3, int param_4, int param_5, int param_6, unsigned __int64 param_7, int param_8, unsigned __int64 unused_arg_9, unsigned __int64 unused_arg_10, unsigned __int64 unused_arg_11, unsigned int in_stack_0000006c, unsigned __int64 unused_arg_13, int in_stack_0000007c)
-
+unsigned int fn_82CD80A8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-  unsigned char uVar1;
-  unsigned char *puVar2;
-  __int64 lVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int uVar7;
-  int iVar8;
-  __int64 lVar9;
+    __declspec(align(16)) unsigned char stack_buf[448];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r11 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int ctr = 0;
 
-
-
-  uVar7 = in_stack_0000006c;
-  if ((in_stack_0000006c ^ (int)in_stack_0000006c >> 0x1f) - ((int)in_stack_0000006c >> 0x1f) != 1)
-  {
-    uVar7 = (int)in_stack_0000006c >> 1;
-  }
-  lVar3 = (__int64)(param_6 >> 1);
-  if (0 < lVar3) {
-    iVar5 = 0;
-    do {
-      iVar8 = 0;
-      iVar4 = 0;
-      if (0 < param_5 >> 1) {
-        lVar9 = (__int64)(param_5 >> 1);
-        iVar6 = iVar5;
-        do {
-          puVar2 = (unsigned char *)(iVar6 + param_3);
-          uVar1 = *(unsigned char *)(iVar5 + param_4 + iVar4);
-          iVar4 = iVar4 + 1;
-          iVar6 = iVar5 + iVar4;
-          *(unsigned char *)(in_stack_0000007c + iVar8) = *puVar2;
-          *(unsigned char *)(in_stack_0000007c + 1 + iVar8) = uVar1;
-          iVar8 = iVar8 + uVar7 * 2;
-          lVar9 = lVar9 + -1;
-        } while (lVar9 != 0);
-      }
-      lVar3 = lVar3 + -1;
-      iVar5 = iVar5 + param_8;
-      in_stack_0000007c = in_stack_0000007c + 2;
-    } while (lVar3 != 0);
-  }
-  fn_82CD74F8(param_1,param_2,param_7,in_stack_0000006c);
-  return;
+    r22 = (unsigned int)(*(const unsigned int *)((stack + (300))));
+    r11 = (unsigned int)((int)r22 >> 31);
+    r31 = (r22 ^ r11);
+    r11 = r31 - r11;
+    r31 = r22;
+    if (((r11) == (1))) goto L_82CD80D4;
+    r31 = (unsigned int)((int)r22 >> 1);
+L_82CD80D4:
+    r24 = (unsigned int)((int)r7 >> 1);
+    r11 = (unsigned int)((int)r8 >> 1);
+    r25 = (r31 << 1);
+    if (((int)(r11) <= (int)(0))) goto L_82CD8140;
+    r28 = (unsigned int)(*(const unsigned int *)((stack + (316))));
+    r29 = 0;
+    r23 = r11;
+L_82CD80F0:
+    r31 = 0;
+    r11 = 0;
+    if (((int)(r24) <= (int)(0))) goto L_82CD8130;
+    r27 = r29 + r6;
+    ctr = r24;
+    r26 = r28 + (1);
+    r30 = r29 + r11;
+L_82CD8110:
+    r21 = (unsigned int)(*(const unsigned char *)(((const char *)(r30) + (int)(r5))));
+    r20 = (unsigned int)(*(const unsigned char *)(((const char *)(r27) + (int)(r11))));
+    r11 = r11 + (1);
+    r30 = r29 + r11;
+    *(unsigned char *)(((const char *)(r28) + (int)(r31))) = (unsigned char)(r21);
+    *(unsigned char *)(((const char *)(r26) + (int)(r31))) = (unsigned char)(r20);
+    r31 = r31 + r25;
+    if (--ctr != 0) goto L_82CD8110;
+L_82CD8130:
+    r23 = r23 + (-1);
+    r29 = r29 + r10;
+    r28 = r28 + (2);
+    if (((r23) != (0))) goto L_82CD80F0;
+L_82CD8140:
+    r6 = r22;
+    r5 = r9;
+    r3 = (unsigned int)fn_82CD74F8(r5);
+    return r3;
 }

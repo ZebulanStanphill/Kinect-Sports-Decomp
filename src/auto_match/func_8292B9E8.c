@@ -1,16 +1,31 @@
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
 extern int fn_82924628();
 extern int fn_829252C0();
-extern int fn_82B90378();
-extern unsigned int lbl_8200D8DC;
-extern unsigned int lbl_8200DD28;
-extern unsigned int lbl_820145F8;
-extern unsigned int lbl_820288C8;
-extern unsigned int lbl_820288E0;
-extern unsigned int lbl_8202EE40;
-extern unsigned int lbl_821AAD20;
+extern void fn_82B90378();
 
+/* WARNING: Inlined function: __savegprlr_24 */
 
-void fn_8292B9E8(int param_1,unsigned int param_2,unsigned int param_3,int param_4)
+void fn_8292B9E8(void *param_1,uint param_2,uint param_3,void *param_4)
 
 {
   float fVar1;
@@ -21,146 +36,131 @@ void fn_8292B9E8(int param_1,unsigned int param_2,unsigned int param_3,int param
   int iVar6;
   int iVar7;
   int iVar8;
-  unsigned short *puVar9;
-  float fVar10;
-  float fVar11;
-  double dVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  __int64 lVar16;
-  __int64 lVar17;
-  __int64 lVar18;
-  int iVar19;
-  unsigned int uVar20;
-  __int64 lVar21;
-  unsigned __int64 uVar22;
-  unsigned __int64 uVar23;
-  __int64 lVar24;
-  double dVar25;
-  double dVar26;
-  double dVar27;
-  double dVar28;
-  double dVar29;
-  double dVar30;
-  double dVar31;
+  undefined2 *puVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  longlong lVar13;
+  longlong lVar14;
+  longlong lVar15;
+  int iVar16;
+  uint uVar17;
+  longlong lVar18;
+  ulonglong uVar19;
+  ulonglong uVar20;
+  longlong lVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
   
-  if (*(int *)(param_1 + 0x54) != 0) {
-    param_4 = fn_82924628(param_1,param_4);
+  if (*(int *)((int)param_1 + 0x54) != 0) {
+    param_4 = (void *)fn_82924628(param_1,param_4);
   }
-  if (*(int *)(param_1 + 0x10) != 0) {
-    param_4 = fn_829252C0(param_1,param_4);
+  if (*(int *)((int)param_1 + 0x10) != 0) {
+    param_4 = (void *)fn_829252C0(param_1,param_4);
   }
-  iVar2 = *(int *)(param_1 + 0x34);
-  dVar31 = (double)lbl_821AAD20;
-  lVar21 = (__int64)(int)(*(unsigned int *)(param_1 + 0x68) - 1) * (__int64)(int)(param_2 & 1) * 6 +
-           (__int64)*(int *)(param_1 + 0x60) * (__int64)(int)param_2 +
-           (__int64)*(int *)(param_1 + 100) * (__int64)(int)param_3 +
-           (unsigned __int64)*(unsigned int *)(param_1 + 0x20);
+  iVar2 = *(int *)((int)param_1 + 0x34);
+  dVar23 = 0.0;
+  lVar18 = (longlong)(int)(*(uint *)((int)param_1 + 0x68) - 1) * (longlong)(int)(param_2 & 1) * 6 +
+           (longlong)*(int *)((int)param_1 + 0x60) * (longlong)(int)param_2 +
+           (longlong)*(int *)((int)param_1 + 100) * (longlong)(int)param_3 +
+           (ulonglong)*(uint *)((int)param_1 + 0x20);
   if ((param_2 & 1) == 0) {
-    uVar22 = 0;
-    uVar23 = 1;
+    uVar19 = 0;
+    uVar20 = 1;
   }
   else {
-    uVar22 = (unsigned __int64)*(unsigned int *)(param_1 + 0x68) - 1;
-    uVar23 = 0xffffffffffffffff;
+    uVar19 = (ulonglong)*(uint *)((int)param_1 + 0x68) - 1;
+    uVar20 = 0xffffffffffffffff;
   }
-  dVar30 = dVar31;
-  dVar25 = dVar31;
-  if (*(int *)(param_1 + 0x5c) != 0) {
+  dVar22 = dVar23;
+  dVar24 = dVar23;
+  if (*(int *)((int)param_1 + 0x5c) != 0) {
     fn_82B90378(param_1,param_4);
   }
-  dVar12 = lbl_8202EE40;
-  fVar11 = lbl_820145F8;
-  fVar10 = lbl_8200DD28;
-  uVar20 = 0;
-  if (*(int *)(param_1 + 0x68) != 0) {
-    lVar16 = (uVar23 + uVar22 & 0xfffffff) << 4;
-    lVar18 = (uVar22 & 0xfffffff) << 4;
-    dVar27 = (double)lbl_8200D8DC;
-    dVar28 = (double)lbl_820288E0;
-    dVar29 = (double)lbl_820288C8;
-    lVar24 = (uVar23 & 0xfffffff) * 0x10;
-    lVar17 = (uVar22 - uVar23 & 0xfffffff) << 4;
+  uVar17 = 0;
+  if (*(int *)((int)param_1 + 0x68) != 0) {
+    lVar13 = (uVar20 + uVar19 & 0xfffffff) << 4;
+    lVar15 = (uVar19 & 0xfffffff) << 4;
+    lVar21 = (uVar20 & 0xfffffff) * 0x10;
+    lVar14 = (uVar19 - uVar20 & 0xfffffff) << 4;
     do {
-      iVar19 = (int)lVar18;
-      iVar15 = param_4 + 8 + iVar19;
-      fVar1 = *(float *)((uVar20 & 3) * 4 + ((param_2 & 3) * 8 + (param_3 & 3)) * 4 + iVar2);
-      fVar3 = (float)((double)*(float *)(param_4 + 8 + iVar19) + dVar31) * fVar11;
-      fVar4 = (float)((double)*(float *)(iVar15 + -8) + dVar25) * fVar11;
-      fVar5 = (float)((double)*(float *)(iVar15 + -4) + dVar30) * fVar11;
-      iVar15 = (int)(fVar3 + fVar1);
-      iVar13 = (int)(fVar4 + fVar1);
-      iVar14 = (int)(fVar5 + fVar1);
-      if (*(int *)(param_1 + 0x5c) != 0) {
-        iVar7 = (int)lVar17;
-        iVar6 = iVar7 + *(int *)(param_1 + 0x5c);
-        dVar25 = (double)((fVar4 - (float)(__int64)iVar13) * fVar10);
-        *(float *)(iVar6 + 0x10) = (float)(dVar25 * dVar29 + (double)*(float *)(iVar6 + 0x10));
-        dVar31 = (double)((fVar5 - (float)(__int64)iVar14) * fVar10);
-        iVar6 = iVar19 + *(int *)(param_1 + 0x5c);
-        dVar26 = (double)((fVar3 - (float)(__int64)iVar15) * fVar10);
-        dVar30 = (double)(float)(dVar31 * dVar12);
-        *(float *)(iVar6 + 0x10) = (float)(dVar25 * dVar28 + (double)*(float *)(iVar6 + 0x10));
-        iVar8 = (int)lVar16;
-        iVar6 = iVar8 + *(int *)(param_1 + 0x5c);
-        *(float *)(iVar6 + 0x10) = (float)(dVar25 * dVar27 + (double)*(float *)(iVar6 + 0x10));
-        iVar6 = iVar7 + *(int *)(param_1 + 0x5c);
-        *(float *)(iVar6 + 0x14) = (float)(dVar31 * dVar29 + (double)*(float *)(iVar6 + 0x14));
-        iVar6 = iVar19 + *(int *)(param_1 + 0x5c);
-        *(float *)(iVar6 + 0x14) = (float)(dVar31 * dVar28 + (double)*(float *)(iVar6 + 0x14));
-        iVar6 = iVar8 + *(int *)(param_1 + 0x5c);
-        *(float *)(iVar6 + 0x14) = (float)(dVar31 * dVar27 + (double)*(float *)(iVar6 + 0x14));
-        iVar7 = iVar7 + *(int *)(param_1 + 0x5c);
-        *(float *)(iVar7 + 0x18) = (float)(dVar26 * dVar29 + (double)*(float *)(iVar7 + 0x18));
-        iVar19 = iVar19 + *(int *)(param_1 + 0x5c);
-        dVar25 = (double)(float)(dVar25 * dVar12);
-        *(float *)(iVar19 + 0x18) = (float)(dVar26 * dVar28 + (double)*(float *)(iVar19 + 0x18));
-        iVar8 = iVar8 + *(int *)(param_1 + 0x5c);
-        *(float *)(iVar8 + 0x18) = (float)(dVar26 * dVar27 + (double)*(float *)(iVar8 + 0x18));
-        dVar31 = (double)(float)(dVar26 * dVar12);
+      iVar16 = (int)lVar15;
+      fVar1 = *(float *)((uVar17 & 3) * 4 + ((param_2 & 3) * 8 + (param_3 & 3)) * 4 + iVar2);
+      fVar4 = (float)((double)*(float *)((int)param_4 + iVar16 + 8) + dVar23) * 65535.0;
+      fVar3 = (float)((double)*(float *)((int)param_4 + iVar16) + dVar24) * 65535.0;
+      fVar5 = (float)((double)*(float *)((int)param_4 + iVar16 + 4) + dVar22) * 65535.0;
+      iVar12 = (int)(fVar4 + fVar1);
+      iVar10 = (int)(fVar3 + fVar1);
+      iVar11 = (int)(fVar5 + fVar1);
+      if (*(int *)((int)param_1 + 0x5c) != 0) {
+        iVar7 = (int)lVar14;
+        iVar6 = iVar7 + *(int *)((int)param_1 + 0x5c);
+        fVar1 = (fVar3 - (float)(longlong)iVar10) * 1.5259022e-05;
+        *(float *)(iVar6 + 0x10) = fVar1 * 0.1875 + *(float *)(iVar6 + 0x10);
+        fVar3 = (fVar5 - (float)(longlong)iVar11) * 1.5259022e-05;
+        iVar6 = iVar16 + *(int *)((int)param_1 + 0x5c);
+        fVar4 = (fVar4 - (float)(longlong)iVar12) * 1.5259022e-05;
+        dVar22 = (double)(fVar3 * 0.4375);
+        *(float *)(iVar6 + 0x10) = fVar1 * 0.3125 + *(float *)(iVar6 + 0x10);
+        iVar8 = (int)lVar13;
+        iVar6 = iVar8 + *(int *)((int)param_1 + 0x5c);
+        *(float *)(iVar6 + 0x10) = fVar1 * 0.0625 + *(float *)(iVar6 + 0x10);
+        iVar6 = iVar7 + *(int *)((int)param_1 + 0x5c);
+        *(float *)(iVar6 + 0x14) = fVar3 * 0.1875 + *(float *)(iVar6 + 0x14);
+        iVar6 = iVar16 + *(int *)((int)param_1 + 0x5c);
+        *(float *)(iVar6 + 0x14) = fVar3 * 0.3125 + *(float *)(iVar6 + 0x14);
+        iVar6 = iVar8 + *(int *)((int)param_1 + 0x5c);
+        *(float *)(iVar6 + 0x14) = fVar3 * 0.0625 + *(float *)(iVar6 + 0x14);
+        iVar7 = iVar7 + *(int *)((int)param_1 + 0x5c);
+        *(float *)(iVar7 + 0x18) = fVar4 * 0.1875 + *(float *)(iVar7 + 0x18);
+        iVar16 = iVar16 + *(int *)((int)param_1 + 0x5c);
+        dVar24 = (double)(fVar1 * 0.4375);
+        *(float *)(iVar16 + 0x18) = fVar4 * 0.3125 + *(float *)(iVar16 + 0x18);
+        iVar8 = iVar8 + *(int *)((int)param_1 + 0x5c);
+        *(float *)(iVar8 + 0x18) = fVar4 * 0.0625 + *(float *)(iVar8 + 0x18);
+        dVar23 = (double)(fVar4 * 0.4375);
       }
-      iVar19 = iVar13;
-      if (0xfffe < iVar13) {
-        iVar19 = 0xffff;
+      iVar16 = iVar10;
+      if (0xfffe < iVar10) {
+        iVar16 = 0xffff;
       }
-      if (iVar19 < 1) {
-        iVar13 = 0;
+      if (iVar16 < 1) {
+        iVar10 = 0;
       }
-      else if (0xfffe < iVar13) {
-        iVar13 = 0xffff;
+      else if (0xfffe < iVar10) {
+        iVar10 = 0xffff;
       }
-      iVar19 = iVar14;
-      if (0xfffe < iVar14) {
-        iVar19 = 0xffff;
+      iVar16 = iVar11;
+      if (0xfffe < iVar11) {
+        iVar16 = 0xffff;
       }
-      if (iVar19 < 1) {
-        iVar14 = 0;
+      if (iVar16 < 1) {
+        iVar11 = 0;
       }
-      else if (0xfffe < iVar14) {
-        iVar14 = 0xffff;
+      else if (0xfffe < iVar11) {
+        iVar11 = 0xffff;
       }
-      iVar19 = iVar15;
-      if (0xfffe < iVar15) {
-        iVar19 = 0xffff;
+      iVar16 = iVar12;
+      if (0xfffe < iVar12) {
+        iVar16 = 0xffff;
       }
-      if (iVar19 < 1) {
-        iVar15 = 0;
+      if (iVar16 < 1) {
+        iVar12 = 0;
       }
-      else if (0xfffe < iVar15) {
-        iVar15 = 0xffff;
+      else if (0xfffe < iVar12) {
+        iVar12 = 0xffff;
       }
-      puVar9 = (unsigned short *)lVar21;
-      puVar9[1] = (short)iVar14;
-      uVar20 = uVar20 + 1;
-      *puVar9 = (short)iVar15;
-      lVar18 = lVar24 + lVar18;
-      puVar9[2] = (short)iVar13;
-      lVar21 = uVar23 * 6 + lVar21;
-      lVar17 = lVar24 + lVar17;
-      lVar16 = lVar24 + lVar16;
-    } while (uVar20 < *(unsigned int *)(param_1 + 0x68));
+      puVar9 = (undefined2 *)lVar18;
+      puVar9[1] = (short)iVar11;
+      uVar17 = uVar17 + 1;
+      *puVar9 = (short)iVar12;
+      lVar15 = lVar21 + lVar15;
+      puVar9[2] = (short)iVar10;
+      lVar18 = uVar20 * 6 + lVar18;
+      lVar14 = lVar21 + lVar14;
+      lVar13 = lVar21 + lVar13;
+    } while (uVar17 < *(uint *)((int)param_1 + 0x68));
   }
   return;
 }
-

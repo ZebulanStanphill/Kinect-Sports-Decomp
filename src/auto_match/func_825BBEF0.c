@@ -1,49 +1,54 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int ltcg_pool_0_0f;
+#include "xdk/vectorintrinsics.h"
 
+extern float ltcg_pool_0_0f;
 
-unsigned __int64 fn_825BBEF0(double param_1,unsigned __int64 param_2,int param_3,int param_4)
-
+unsigned int fn_825BBEF0(unsigned int r3, unsigned int r4, unsigned int r5, double f1, __vector4 v1)
 {
-  float fVar1;
-  float fVar2;
-  bool bVar3;
-  double dVar4;
-  float fVar5;
-  unsigned __int64 uVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  float in_register_00010010;
-  float in_register_00010018;
-  
-  fVar1 = *(float *)(param_4 + 8);
-  fVar2 = *(float *)(param_3 + 8);
-  fVar5 = fVar2;
-  if (fVar2 <= fVar1) {
-    fVar5 = fVar1;
-    fVar1 = fVar2;
-  }
-  if ((in_register_00010018 < fVar1) || (bVar3 = true, fVar5 <= in_register_00010018)) {
-    bVar3 = false;
-  }
-  if ((bVar3) && (*(float *)(param_3 + 0xc) != ltcg_pool_0_0f)) {
-    dVar7 = (double)in_register_00010010;
-    dVar9 = (double)(float)(dVar7 + param_1);
-    dVar8 = (double)((in_register_00010018 - *(float *)(param_3 + 0x10)) / *(float *)(param_3 + 0xc)
-                    );
-    dVar4 = dVar7;
-    if (dVar7 <= dVar9) {
-      dVar4 = dVar9;
-      dVar9 = dVar7;
-    }
-    if ((dVar8 < dVar9) || (uVar6 = 1, dVar4 <= dVar8)) {
-      uVar6 = 0;
-    }
-    return uVar6;
-  }
-  return 0;
-}
+    __declspec(align(16)) unsigned char stack_buf[256];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r11 = 0, r12 = 0;
+    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
 
+    f0 = (double)(*(const float *)(((char *)(r5) + (8))));
+    f13 = (double)(*(const float *)(((char *)(r4) + (8))));
+    r12 = 16;
+    *(__vector4 *)(stack + (16)) = v1;
+    f12 = (double)(*(const float *)((stack + (24))));
+    if (((f13) > (f0))) goto L_825BBF1C;
+    if (((f12) < (f13))) goto L_825BBF30;
+    goto L_825BBF28;
+L_825BBF1C:
+    if (((f12) < (f0))) goto L_825BBF30;
+L_825BBF28:
+    r11 = 1;
+    if (((f12) < (f13))) goto L_825BBF34;
+L_825BBF30:
+    r11 = 0;
+L_825BBF34:
+    if (((r11) == (0))) goto L_825BBF9C;
+    r11 = (unsigned int)&ltcg_pool_0_0f;
+    f11 = (double)(*(const float *)(((char *)(r4) + (12))));
+    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    if (((f11) == (f0))) goto L_825BBF9C;
+    f0 = (double)(*(const float *)((stack + (16))));
+    f10 = (double)(*(const float *)(((char *)(r4) + (16))));
+    f13 = (double)(float)(f0 + f1);
+    f12 = (double)(float)(f12 - f10);
+    f12 = (double)(float)(f12 / f11);
+    if (((f0) > (f13))) goto L_825BBF7C;
+    if (((f12) < (f0))) goto L_825BBF90;
+    goto L_825BBF88;
+L_825BBF7C:
+    if (((f12) < (f13))) goto L_825BBF90;
+L_825BBF88:
+    r11 = 1;
+    if (((f12) < (f0))) goto L_825BBF94;
+L_825BBF90:
+    r11 = 0;
+L_825BBF94:
+    r3 = r11;
+    return r3;
+L_825BBF9C:
+    r3 = 0;
+    return r3;
+}

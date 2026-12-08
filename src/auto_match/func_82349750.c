@@ -1,89 +1,127 @@
-extern unsigned int *auStack_40;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_8242E688();
 extern int fn_8255E0B0();
-extern unsigned int lbl_821954C8;
-extern unsigned int ltcg_pool_0_0f;
+extern double lbl_821954B0;
+extern float ltcg_pool_0_0f;
 
-
-void fn_82349750(double param_1,int param_2)
-
+void fn_82349750(unsigned int r3, double f1)
 {
-  float fVar1;
-  float fVar2;
-  unsigned int *puVar3;
-  int in_r0;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  double dVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned char auStack_40 [1];
-  
-  iVar5 = **(int **)(param_2 + 0xc);
-  iVar6 = *(int *)(*(int *)(iVar5 + 0x1a0) + 0x180);
-  if ((iVar6 != 0) &&
-     (*(int *)(*(int *)(param_2 + 0x10) + 0xd4) = iVar6,
-     *(float *)(*(int *)(param_2 + 0x10) + 0xcc) < *(float *)(*(int *)(param_2 + 0x10) + 200))) {
-    *(unsigned int *)(*(int *)(param_2 + 0x10) + 200) = ltcg_pool_0_0f;
-  }
-  iVar6 = *(int *)(param_2 + 0x10);
-  if (*(int *)(iVar6 + 0xd4) != 0) {
-    if (*(float *)(iVar6 + 200) < *(float *)(iVar6 + 0xcc)) {
-      fn_8255E0B0(*(unsigned int *)(*(int *)(iVar6 + 0xd4) + 0x14),4,auStack_40);
-      iVar6 = *(int *)(iVar5 + 0x118);
-      puVar3 = (unsigned int *)((unsigned int)(auStack_40 + in_r0) & 0xfffffff0);
-      uVar8 = *puVar3;
-      uVar9 = puVar3[1];
-      uVar10 = puVar3[2];
-      uVar11 = puVar3[3];
-      *(unsigned int *)(iVar6 + 0xb0) = 1;
-      puVar3 = (unsigned int *)(iVar6 + 0xa0U & 0xfffffff0);
-      *puVar3 = uVar8;
-      puVar3[1] = uVar9;
-      puVar3[2] = uVar10;
-      puVar3[3] = uVar11;
-      iVar6 = *(int *)(param_2 + 0x10);
-      *(float *)(iVar6 + 200) = (float)((double)*(float *)(iVar6 + 200) + param_1);
-    }
-  }
-  iVar4 = *(int *)((int)(*(float **)(iVar5 + 0x1a0))[3] + 0x174);
-  if (*(int *)(*(int *)(iVar4 + 0x5c) + 0x1d4) == -1) {
-    iVar4 = 0;
-  }
-  else {
-    iVar4 = *(int *)(iVar4 + 0x5c);
-    iVar4 = *(int *)(*(int *)(iVar4 + 0x1d4) * 4 + *(int *)(iVar4 + 0x1c4));
-  }
-  if (*(int *)(iVar6 + 0xd4) == 0) {
-    dVar7 = (double)**(float **)(iVar5 + 0x1a0);
-    if ((double)(**(float **)(iVar4 + 0x44) - *(float *)(iVar6 + 0xd0)) < dVar7) {
-      iVar4 = fn_8242E688(*(unsigned int *)(*(int *)(iVar5 + 0x1a0) + 0xc),
-                                (unsigned __int64)*(unsigned char *)(*(int *)(iVar5 + 0x1a0) + 0x44) - 1);
-      iVar5 = fn_8242E688(*(unsigned int *)(*(int *)(iVar5 + 0x1a0) + 0xc),
-                                (unsigned __int64)*(unsigned char *)(*(int *)(iVar5 + 0x1a0) + 0x44) + 1);
-      fVar1 = lbl_821954C8;
-      if (iVar4 != 0) {
-        fVar1 = (float)(dVar7 - (double)**(float **)(iVar4 + 0x1a0));
-      }
-      fVar2 = lbl_821954C8;
-      if (iVar5 != 0) {
-        fVar2 = (float)(dVar7 - (double)**(float **)(iVar5 + 0x1a0));
-      }
-      if (ABS(fVar2) <= ABS(fVar1)) {
-        iVar4 = iVar5;
-      }
-      if (iVar4 != 0) {
-        fVar1 = (float)(dVar7 - (double)**(float **)(iVar4 + 0x1a0));
-        if ((-*(float *)(*(int *)(param_2 + 0x10) + 0xd8) <= fVar1) &&
-           (fVar1 < *(float *)(*(int *)(param_2 + 0x10) + 0xdc))) {
-          *(int *)(iVar6 + 0xd4) = iVar4;
-        }
-      }
-    }
-  }
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[400];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r5 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
+    __vector4 v0;
 
+    *(double *)((stack + (-40))) = (double)(f31);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
+    r29 = r3;
+    f31 = f1;
+    r31 = (unsigned int)(*(const unsigned int *)((r11)));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (384))));
+    if (((r11) == (0))) goto L_823497AC;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
+    *(unsigned int *)(((char *)(r10) + (212))) = (unsigned int)(r11);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
+    f0 = (double)(*(const float *)(((char *)(r11) + (200))));
+    f13 = (double)(*(const float *)(((char *)(r11) + (204))));
+    if (((f0) <= (f13))) goto L_823497AC;
+    r11 = (unsigned int)&ltcg_pool_0_0f;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
+    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    *(float *)(((char *)(r10) + (200))) = (float)(f0);
+L_823497AC:
+    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (212))));
+    if (((r11) == (0))) goto L_82349810;
+    r10 = (r30 & 0xFFFFFFFFu);
+    f0 = (double)(*(const float *)(((char *)(r10) + (200))));
+    f13 = (double)(*(const float *)(((char *)(r10) + (204))));
+    if (((f0) >= (f13))) goto L_82349810;
+    r5 = ((unsigned int)stack) + (80);
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
+    r4 = 4;
+    r3 = (unsigned int)fn_8255E0B0(r3, r4, r5);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (280))));
+    r10 = ((unsigned int)stack) + (80);
+    r11 = r11 + (112);
+    r9 = 48;
+    r8 = 1;
+    v0 = *(const __vector4 *)(r10);
+    *(unsigned int *)(((char *)(r11) + (64))) = (unsigned int)(r8);
+    *(__vector4 *)(((const char *)(r11) + (48))) = v0;
+    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
+    f0 = (double)(*(const float *)(((char *)(r30) + (200))));
+    f0 = (double)(float)(f0 + f31);
+    *(float *)(((char *)(r30) + (200))) = (float)(f0);
+L_82349810:
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (372))));
+    r11 = r11 + (28);
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (468))));
+    if (((r9) != (-1))) goto L_82349838;
+    r11 = 0;
+    goto L_8234984C;
+L_82349838:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (468))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (452))));
+    r9 = (r9 << 2);
+    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r11))));
+L_8234984C:
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (212))));
+    if (((r9) != (0))) goto L_82349924;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (68))));
+    f0 = (double)(*(const float *)(((char *)(r30) + (208))));
+    f12 = (double)(*(const float *)((r10)));
+    f13 = (double)(*(const float *)((r11)));
+    f0 = (double)(float)(f13 - f0);
+    if (((f12) <= (f0))) goto L_82349924;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
+    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (68))));
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
+    r4 = r11 + (-1);
+    r3 = (unsigned int)fn_8242E688(r3, r4, r5);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
+    r31 = r3;
+    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (68))));
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
+    r4 = r11 + (1);
+    r3 = (unsigned int)fn_8242E688(r3, r4, r5);
+    r11 = (unsigned int)&lbl_821954B0;
+    r11 = (unsigned int)&lbl_821954B0;
+    f0 = (double)(*(const float *)(((char *)(r11) + (24))));
+    f13 = f0;
+    if (((r31) == (0))) goto L_823498C4;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
+    f0 = (double)(*(const float *)((r11)));
+    f0 = (double)(float)(f12 - f0);
+L_823498C4:
+    if (((r3) == (0))) goto L_823498D8;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (416))));
+    f13 = (double)(*(const float *)((r11)));
+    f13 = (double)(float)(f12 - f13);
+L_823498D8:
+    f0 = (f0 < 0.0 ? -f0 : f0);
+    f13 = (f13 < 0.0 ? -f13 : f13);
+    if (((f0) < (f13))) goto L_823498EC;
+    r31 = r3;
+L_823498EC:
+    if (((r31) == (0))) goto L_82349924;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
+    f0 = (double)(*(const float *)((r10)));
+    f13 = (double)(*(const float *)(((char *)(r11) + (216))));
+    f0 = (double)(float)(f12 - f0);
+    f13 = (-f13);
+    if (((f0) < (f13))) goto L_82349924;
+    f13 = (double)(*(const float *)(((char *)(r11) + (220))));
+    if (((f0) >= (f13))) goto L_82349924;
+    *(unsigned int *)(((char *)(r30) + (212))) = (unsigned int)(r31);
+L_82349924:
+    f31 = (double)(*(const double *)((stack + (-40))));
+    return;
+}

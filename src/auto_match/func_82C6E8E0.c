@@ -1,0 +1,131 @@
+#include "xdk/vectorintrinsics.h"
+
+__vector4 fn_82C6E8E0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+{
+    __declspec(align(16)) unsigned char stack_buf[256];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    unsigned int ctr = 0;
+
+    r11 = 0x00800000u;
+    v13 = __vspltisw(0x0);
+    r9 = ((unsigned int)stack) + (-64);
+    v0 = __vspltisb(-0x1);
+    r10 = (unsigned int)((int)r6 >> 6);
+    r8 = r11 | 0x80u;
+    r7 = (r10 << 6);
+    *(unsigned int *)((stack + (-64))) = (unsigned int)(r8);
+    v0 = __vmrghb(v13, v0);
+    v63 = *(const __vector4 *)(r9);
+    r28 = r6 - r7;
+    v13 = __vspltw(v63, 0x0);
+    if (((int)(r10) <= (int)(0))) goto L_82C6EAB8;
+    r11 = 16;
+    ctr = r10;
+    r8 = r5 + (32);
+    r9 = r4 + (32);
+    r10 = r3 + (32);
+    r29 = r11;
+L_82C6E934:
+    v62 = __lvrx((const void *)(r11), (int)(r3));
+    r7 = r10 + (-16);
+    v61 = __lvlx((const void *)(r3), (int)(0));
+    r6 = r9 + (-16);
+    v60 = __lvrx((const void *)(r29), (int)(r4));
+    v59 = __vor(v61, v62);
+    v58 = __lvlx((const void *)(r4), (int)(0));
+    r31 = r10 + (16);
+    v57 = __vor(v58, v60);
+    r30 = r9 + (16);
+    v56 = __lvlx((const void *)(r7), (int)(0));
+    r3 = r3 + (64);
+    v54 = __lvlx((const void *)(r6), (int)(0));
+    v52 = __lvrx((const void *)(r11), (int)(r7));
+    v50 = __lvrx((const void *)(r11), (int)(r6));
+    v48 = __lvlx((const void *)(r10), (int)(0));
+    v47 = __lvrx((const void *)(r11), (int)(r10));
+    v46 = __vor(v56, v52);
+    v45 = __lvrx((const void *)(r11), (int)(r9));
+    v42 = __vor(v54, v50);
+    v43 = __lvlx((const void *)(r9), (int)(0));
+    v44 = __vor(v48, v47);
+    v41 = __vor(v43, v45);
+    v40 = __lvlx((const void *)(r31), (int)(0));
+    v12 = __vand(v55, v0);
+    v39 = __lvrx((const void *)(r11), (int)(r31));
+    v11 = __vand(v53, v0);
+    v38 = __lvrx((const void *)(r11), (int)(r30));
+    v10 = __vand(v51, v0);
+    v37 = __lvlx((const void *)(r30), (int)(0));
+    v9 = __vand(v49, v0);
+    v35 = __vor(v37, v38);
+    v33 = __vor(v40, v39);
+    v8 = __vaddshs(v12, v10);
+    v7 = __vaddshs(v11, v9);
+    v6 = __vand(v36, v0);
+    v5 = __vand(v34, v0);
+    v4 = __vand(v32, v0);
+    v3 = __vand(v63, v0);
+    v2 = __vand(v62, v0);
+    v1 = __vand(v61, v0);
+    v31 = __vand(v60, v0);
+    v30 = __vand(v59, v0);
+    r7 = r8 + (-16);
+    v29 = __vsubshs(v8, v13);
+    r6 = r8 + (16);
+    v28 = __vsubshs(v7, v13);
+    v27 = __vaddshs(v6, v2);
+    v26 = __vaddshs(v5, v1);
+    v25 = __vaddshs(v4, v31);
+    v24 = __vaddshs(v3, v30);
+    v23 = __vand(v58, v0);
+    v22 = __vand(v57, v0);
+    v21 = __vsubshs(v27, v13);
+    v20 = __vsubshs(v26, v13);
+    v19 = __vsubshs(v25, v13);
+    v18 = __vsubshs(v24, v13);
+    v17 = __vaddshs(v22, v23);
+    __stvlx(v54, (void *)(r5), (int)(0));
+    v16 = __vand(v56, v0);
+    v15 = __vand(v55, v0);
+    v14 = __vsubshs(v17, v13);
+    v12 = __vaddshs(v15, v16);
+    __stvrx(v54, (void *)(r5), (int)(r11));
+    __stvlx(v53, (void *)(r7), (int)(0));
+    r10 = r10 + (64);
+    __stvrx(v53, (void *)(r7), (int)(r11));
+    r4 = r4 + (64);
+    __stvlx(v52, (void *)(r8), (int)(0));
+    r9 = r9 + (64);
+    v11 = __vsubshs(v12, v13);
+    __stvrx(v52, (void *)(r8), (int)(r11));
+    r8 = r8 + (64);
+    r5 = r5 + (64);
+    __stvlx(v51, (void *)(r6), (int)(0));
+    __stvrx(v51, (void *)(r6), (int)(r11));
+    if (--ctr != 0) goto L_82C6E934;
+L_82C6EAB8:
+    if (((int)(r28) <= (int)(0))) goto L_82C6EB04;
+    r9 = r3 - r4;
+    ctr = r28;
+    r8 = r5 - r4;
+L_82C6EACC:
+    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r4))));
+    r11 = (unsigned int)(*(const unsigned char *)((r4)));
+    r11 = r10 + r11;
+    r11 = r11 + (-128);
+    if (((int)(r11) <= (int)(255))) goto L_82C6EAEC;
+    r11 = 255;
+    goto L_82C6EAF8;
+L_82C6EAEC:
+    r10 = (r11 >> 31);
+    r10 = r10 + (-1);
+    r11 = (r10 & r11);
+L_82C6EAF8:
+    *(unsigned char *)(((const char *)(r8) + (int)(r4))) = (unsigned char)(r11);
+    r4 = r4 + (1);
+    if (--ctr != 0) goto L_82C6EACC;
+L_82C6EB04:
+    return v1;
+}

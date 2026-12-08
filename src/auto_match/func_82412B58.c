@@ -1,19 +1,38 @@
-extern int fn_82418130();
-extern unsigned int ltcg_pool_0_0f;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
+extern int fn_82418130();
 
 void fn_82412B58(int param_1,int *param_2,int param_3)
 
 {
-  int iVar1;
+  bool bVar1;
   int iVar2;
-  unsigned int uVar3;
+  int iVar3;
   int iVar4;
-  int iVar5;
+  undefined4 uVar5;
   
-  iVar1 = param_2[0xc];
-  if ((*(int *)(param_3 + 0x1a0) != 0) || (iVar5 = 0, *(int *)(param_3 + 0x1e0) != 0)) {
-    iVar5 = 1;
+  iVar3 = param_2[0xc];
+  if ((*(int *)(param_3 + 0x1a0) != 0) || (bVar1 = false, *(int *)(param_3 + 0x1e0) != 0)) {
+    bVar1 = true;
   }
   iVar4 = *(int *)(param_1 + 0x200);
   *(float *)(param_1 + 0x20c) = *(float *)(param_1 + 0x2a8) + *(float *)(param_1 + 0x20c);
@@ -22,67 +41,68 @@ void fn_82412B58(int param_1,int *param_2,int param_3)
   if (iVar2 != 0) {
     if (iVar2 == 1) {
 LAB_82412c24:
-      uVar3 = 4;
+      uVar5 = 4;
     }
     else if (iVar2 == 2) {
-      uVar3 = 6;
+      uVar5 = 6;
     }
     else if (iVar2 == 3) {
-      uVar3 = 7;
+      uVar5 = 7;
     }
     else if (iVar2 == 4) {
-      uVar3 = 8;
+      uVar5 = 8;
     }
     else {
       if (iVar2 == 5) goto LAB_82412c24;
       if (iVar2 != 6) goto LAB_82412c64;
-      uVar3 = 9;
+      uVar5 = 9;
     }
-    *(unsigned int *)(param_1 + 0x200) = uVar3;
+    *(undefined4 *)(param_1 + 0x200) = uVar5;
 LAB_82412c64:
-    *(unsigned int *)(param_1 + 0x2a4) = 1;
+    *(undefined4 *)(param_1 + 0x2a4) = 1;
     goto LAB_82412cd8;
   }
   if (iVar4 == 1) {
-    if (iVar1 == 0) goto LAB_82412cd8;
-    if (iVar5 != 0) {
-      *(unsigned int *)(param_1 + 0x200) = 2;
+    if (iVar3 == 0) goto LAB_82412cd8;
+    if (bVar1) {
+      *(undefined4 *)(param_1 + 0x200) = 2;
       goto LAB_82412cd8;
     }
-    iVar5 = *(int *)(iVar1 + 0x3c);
+    bVar1 = *(int *)(iVar3 + 0x3c) == 0;
 LAB_82412cc4:
-    if (iVar5 == 0) {
-      *(unsigned int *)(param_1 + 0x200) = 3;
-      uVar3 = fn_82418130();
-      *(unsigned int *)(param_1 + 0x2d8) = uVar3;
+    if (bVar1) {
+      *(undefined4 *)(param_1 + 0x200) = 3;
+      iVar3 = fn_82418130(param_2);
+      *(int *)(param_1 + 0x2d8) = iVar3;
     }
   }
   else {
     if (iVar4 == 2) {
-      if ((iVar1 != 0) && (*(int *)(iVar1 + 0x3c) == 0)) goto LAB_82412cc4;
+      if ((iVar3 != 0) && (*(int *)(iVar3 + 0x3c) == 0)) {
+        bVar1 = !bVar1;
+        goto LAB_82412cc4;
+      }
     }
     else {
       if (iVar4 != 3) {
         if ((iVar4 != 4) && ((iVar4 < 6 || (9 < iVar4)))) goto LAB_82412cd8;
-        *(unsigned int *)(param_1 + 0x200) = 1;
+        *(undefined4 *)(param_1 + 0x200) = 1;
         goto LAB_82412c64;
       }
-      if ((iVar1 != 0) && (iVar5 == 0)) goto LAB_82412cd8;
+      if ((iVar3 != 0) && (!bVar1)) goto LAB_82412cd8;
     }
 LAB_82412c7c:
-    *(unsigned int *)(param_1 + 0x200) = 1;
+    *(undefined4 *)(param_1 + 0x200) = 1;
   }
 LAB_82412cd8:
-  uVar3 = ltcg_pool_0_0f;
   if (iVar4 != *(int *)(param_1 + 0x200)) {
     if (*(int *)(param_1 + 0x200) == 3) {
-      *(unsigned int *)(param_1 + 0x280) = ltcg_pool_0_0f;
-      *(unsigned int *)(param_1 + 0x284) = 1;
+      *(undefined4 *)(param_1 + 0x280) = 0;
+      *(undefined4 *)(param_1 + 0x284) = 1;
     }
-    *(unsigned int *)(param_1 + 0x20c) = uVar3;
-    *(unsigned char *)(param_1 + 0x2cc) = 0;
-    *(unsigned int *)(param_1 + 0x204) = 0;
+    *(undefined4 *)(param_1 + 0x20c) = 0;
+    *(undefined1 *)(param_1 + 0x2cc) = 0;
+    *(undefined4 *)(param_1 + 0x204) = 0;
   }
   return;
 }
-

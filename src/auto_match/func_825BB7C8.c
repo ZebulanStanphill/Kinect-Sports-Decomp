@@ -1,71 +1,62 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
+#include "xdk/vectorintrinsics.h"
+
+extern int __restfpr_28();
 extern int fn_8255CB48();
-extern int fn_82586B60();
-extern int fn_82F6A548();
-extern int fn_82F6A594();
-extern V16 loadVectorLeftIndexed128();
-extern V16 loadVectorRightIndexed128();
+extern unsigned int fn_82586B60();
 
-
-void fn_825BB7C8(unsigned __int64 param_1,__int64 param_2)
-
+void fn_825BB7C8(unsigned int r3, unsigned int r4)
 {
-  unsigned int *puVar1;
-  unsigned __int64 in_r0;
-  __int64 lVar2;
-  int iVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  unsigned int in_register_00010000;
-  unsigned int in_ACC;
-  unsigned int in_register_00010008;
-  unsigned int in_vr0;
-  unsigned int in_register_000100d0;
-  unsigned int in_register_000100d4;
-  unsigned int in_register_000100d8;
-  unsigned int in_vr13;
-  unsigned int in_register_00010430;
-  unsigned int in_register_00010434;
-  unsigned int in_register_00010438;
-  unsigned int in_vr67;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  
-  lVar2 = fn_82F6A548();
-  iVar3 = (int)lVar2;
-  if (*(int *)(iVar3 + 0xc) == 0) {
-    fn_82586B60(lVar2 + 0x44);
-    loadVectorLeftIndexed128(in_r0,lVar2 + 0x14);
-    loadVectorRightIndexed128(0xc,lVar2 + 0x14);
-    dVar7 = (double)*(float *)(iVar3 + 0x24);
-    dVar6 = (double)*(float *)(iVar3 + 0x40);
-    dVar5 = (double)*(float *)(iVar3 + 0x3c);
-    dVar4 = (double)*(float *)(iVar3 + 0x38);
-    in_vr0 = in_vr0 | in_vr13;
-    in_register_00010008 = in_register_00010008 | in_register_000100d8;
-    in_ACC = in_ACC | in_register_000100d4;
-    in_register_00010000 = in_register_00010000 | in_register_000100d0;
-    iVar3 = fn_8255CB48(param_2 + 0x774,1,*(unsigned char *)(iVar3 + 0x84),
-                              *(unsigned int *)(iVar3 + 0x34),*(unsigned short *)(iVar3 + 6),
-                              *(unsigned char *)(iVar3 + 0x85),*(unsigned char *)(iVar3 + 0x86),
-                              *(unsigned char *)(iVar3 + 0x87));
-    *(float *)(iVar3 + 0x30) = (float)dVar4;
-    *(float *)(iVar3 + 0x34) = (float)dVar5;
-    *(float *)(iVar3 + 0x38) = (float)dVar6;
-    *(float *)(iVar3 + 0x3c) = (float)dVar7;
-    puVar1 = (unsigned int *)(iVar3 + 0x20U & 0xfffffff0);
-    *puVar1 = in_register_00010000 & ~in_register_00010430 |
-              in_register_000104d0 & in_register_00010430;
-    puVar1[1] = in_ACC & ~in_register_00010434 | in_register_000104d4 & in_register_00010434;
-    puVar1[2] = in_register_00010008 & ~in_register_00010438 |
-                in_register_000104d8 & in_register_00010438;
-    puVar1[3] = in_vr0 & ~in_vr67 | in_vr77 & in_vr67;
-  }
-  fn_82F6A594();
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[512];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __vector4 v0, v13, v67, v77, v125, v126, v127;
 
+    r12 = ((unsigned int)stack) + (-56);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
+    r31 = r3;
+    r30 = r4;
+    if (((r11) != (0))) goto L_825BB8A4;
+    r3 = r3 + (68);
+    r3 = (unsigned int)fn_82586B60(r3);
+    r11 = r31 + (20);
+    r8 = 12;
+    r29 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (138))));
+    r28 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (137))));
+    r27 = r3;
+    r26 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (136))));
+    r4 = 1;
+    r3 = r30 + (1908);
+    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (135))));
+    v0 = __lvlx((const void *)(r11), (int)(0));
+    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (134))));
+    v13 = __lvrx((const void *)(r8), (int)(r11));
+    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (133))));
+    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (6))));
+    f31 = (double)(*(const float *)(((char *)(r31) + (36))));
+    v13 = __vsldoi(v13, v13, 4);
+    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
+    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (132))));
+    f30 = (double)(*(const float *)(((char *)(r31) + (64))));
+    f29 = (double)(*(const float *)(((char *)(r31) + (60))));
+    v125 = v67;
+    f28 = (double)(*(const float *)(((char *)(r31) + (56))));
+    v126 = v77;
+    v127 = __vor(v0, v13);
+    *(unsigned int *)((stack + (108))) = (unsigned int)(r29);
+    *(unsigned int *)((stack + (100))) = (unsigned int)(r28);
+    *(unsigned int *)((stack + (92))) = (unsigned int)(r27);
+    *(unsigned char *)((stack + (87))) = (unsigned char)(r26);
+    r3 = (unsigned int)fn_8255CB48(r3, r4, r5);
+    v0 = v125;
+    r11 = 32;
+    *(float *)(((char *)(r3) + (48))) = (float)(f28);
+    *(float *)(((char *)(r3) + (52))) = (float)(f29);
+    *(float *)(((char *)(r3) + (56))) = (float)(f30);
+    *(float *)(((char *)(r3) + (60))) = (float)(f31);
+    *(__vector4 *)(((const char *)(r3) + (32))) = v0;
+L_825BB8A4:
+    r12 = ((unsigned int)stack) + (-56);
+    r3 = (unsigned int)__restfpr_28(r3, r4, r5);
+    return;
+}

@@ -1,31 +1,143 @@
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_82EA37F0();
 
-
-void fn_82EC4F40(int param_1, int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7, __int64 param_8, int in_stack_00000054, unsigned int in_stack_0000005c, int in_stack_00000064, unsigned __int64 unused_arg_12, unsigned __int64 unused_arg_13, unsigned __int64 unused_arg_14, unsigned __int64 unused_arg_15, unsigned int in_stack_0000008c, unsigned __int64 unused_arg_17, unsigned __int64 unused_arg_18, unsigned __int64 unused_arg_19, unsigned int in_stack_000000ac)
-
+void fn_82EC4F40(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-  unsigned __int64 uVar1;
-  __int64 lVar2;
+    __declspec(align(16)) unsigned char stack_buf[736];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
 
-
-
-
-
-  int *in_stack_000000ec;
-  int *in_stack_000000f4;
-  unsigned int *in_stack_000000fc;
-  
-  in_stack_00000054 = in_stack_00000054 + in_stack_00000064;
-  uVar1 = (unsigned __int64)in_stack_0000005c;
-  lVar2 = (__int64)(in_stack_00000054 >> 1) * (__int64)*(int *)(param_1 + 0x568) +
-          (unsigned __int64)(unsigned int)((int)(param_8 + uVar1) >> 1);
-  fn_82EA37F0(param_1,param_2,param_3,param_4,
-                (unsigned __int64)(unsigned int)(*(int *)(param_1 + 0x564) * in_stack_00000054) +
-                (unsigned __int64)param_5 + param_8 + uVar1,lVar2 + (unsigned __int64)param_6,
-                lVar2 + (unsigned __int64)param_7,uVar1 - in_stack_0000008c);
-  *in_stack_000000ec = (int)((param_8 + uVar1 & 0xffffffff) << 2) + param_1;
-  *in_stack_000000f4 = in_stack_00000054 * 4 + param_2;
-  *in_stack_000000fc = in_stack_000000ac;
-  return;
+    *(unsigned int *)((stack + (284))) = (unsigned int)(r9);
+    r28 = r3;
+    *(unsigned int *)((stack + (272))) = (unsigned int)(r7);
+    r30 = r10;
+    r7 = (unsigned int)(*(const unsigned int *)((stack + (628))));
+    r27 = ((unsigned int)stack) + (652);
+    r9 = (unsigned int)(*(const unsigned int *)((stack + (644))));
+    r26 = ((unsigned int)stack) + (280);
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (564))));
+    r25 = ((unsigned int)stack) + (292);
+    r9 = r9 - r7;
+    r10 = (unsigned int)(*(const unsigned int *)((stack + (580))));
+    *(unsigned int *)((stack + (288))) = (unsigned int)(r8);
+    *(unsigned int *)((stack + (260))) = (unsigned int)(r9);
+    r11 = r11 + r10;
+    r29 = (unsigned int)(*(const unsigned int *)((stack + (620))));
+    r8 = (unsigned int)(*(const unsigned int *)((stack + (636))));
+    r31 = (unsigned int)((int)r11 >> 1);
+    r23 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (2608))));
+    r22 = ((r11 << 1) & 0x00000002u);
+    r9 = (unsigned int)(*(const unsigned int *)((stack + (684))));
+    r8 = r8 - r29;
+    r29 = (r11 << 2);
+    r3 = (unsigned int)(*(const unsigned int *)((stack + (572))));
+    r9 = r23 - r9;
+    r21 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (2616))));
+    r10 = r30 + r3;
+    *(unsigned int *)((stack + (276))) = (unsigned int)(r5);
+    r9 = r9 + r29;
+    *(unsigned int *)((stack + (264))) = (unsigned int)(r8);
+    r24 = (unsigned int)((int)r10 >> 1);
+    r8 = (unsigned int)(*(const unsigned int *)((stack + (676))));
+    r21 = (r9 & r21);
+    r9 = (unsigned int)(*(const unsigned int *)((stack + (612))));
+    *(unsigned int *)((stack + (256))) = (unsigned int)(r24);
+    r7 = (r10 << 2);
+    r24 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (2604))));
+    r10 = ((r10 << 1) & 0x00000002u);
+    r19 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (1380))));
+    r8 = r24 - r8;
+    r20 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (2612))));
+    r11 = (unsigned int)((int)r19 * (int)r11);
+    r18 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (1384))));
+    *(unsigned int *)((stack + (280))) = (unsigned int)(r4);
+    r17 = (unsigned int)(*(const unsigned int *)((stack + (740))));
+    r16 = (unsigned int)(*(const unsigned int *)((stack + (708))));
+    r19 = (unsigned int)(*(const unsigned int *)((stack + (660))));
+    r5 = (unsigned int)(*(const unsigned int *)((stack + (260))));
+    *(unsigned int *)((stack + (260))) = (unsigned int)(r9);
+    r15 = (unsigned int)(*(const unsigned int *)((stack + (692))));
+    r14 = (unsigned int)(*(const unsigned int *)((stack + (668))));
+    *(unsigned __int64 *)((stack + (320))) = (unsigned __int64)(r29);
+    r8 = r8 + r7;
+    *(unsigned int *)((stack + (292))) = (unsigned int)(r28);
+    r9 = (unsigned int)((int)r31 * (int)r18);
+    r31 = (unsigned int)(*(const unsigned int *)((stack + (628))));
+    *(unsigned __int64 *)((stack + (312))) = (unsigned __int64)(r30);
+    r18 = (unsigned int)(*(const unsigned int *)((stack + (264))));
+    *(unsigned __int64 *)((stack + (304))) = (unsigned __int64)(r3);
+    *(unsigned int *)((stack + (268))) = (unsigned int)(r6);
+    r4 = (unsigned int)(*(const unsigned int *)((stack + (256))));
+    *(unsigned int *)((stack + (256))) = (unsigned int)(r11);
+    *(unsigned int *)((stack + (296))) = (unsigned int)(r7);
+    r29 = (unsigned int)(*(const unsigned int *)((stack + (604))));
+    r28 = (unsigned int)(*(const unsigned int *)((stack + (596))));
+    r8 = (r8 & r20);
+    r20 = (unsigned int)(*(const unsigned int *)((stack + (700))));
+    r30 = (unsigned int)(*(const unsigned int *)((stack + (588))));
+    r7 = r21 - r23;
+    r11 = r8 - r24;
+    r3 = (unsigned int)(*(const unsigned int *)((stack + (652))));
+    r6 = (unsigned int)(*(const unsigned int *)((stack + (580))));
+    *(unsigned int *)((stack + (244))) = (unsigned int)(r17);
+    r8 = (unsigned int)(*(const unsigned int *)((stack + (260))));
+    *(unsigned int *)((stack + (212))) = (unsigned int)(r16);
+    *(unsigned int *)((stack + (204))) = (unsigned int)(r20);
+    *(unsigned int *)((stack + (196))) = (unsigned int)(r19);
+    *(unsigned int *)((stack + (140))) = (unsigned int)(r15);
+    *(unsigned int *)((stack + (132))) = (unsigned int)(r14);
+    *(unsigned int *)((stack + (124))) = (unsigned int)(r8);
+    *(unsigned int *)((stack + (264))) = (unsigned int)(r31);
+    *(unsigned int *)((stack + (172))) = (unsigned int)(r7);
+    r31 = r9 + r4;
+    *(unsigned int *)((stack + (164))) = (unsigned int)(r11);
+    r9 = r5 + (1);
+    *(unsigned int *)((stack + (108))) = (unsigned int)(r28);
+    r8 = r18 + (1);
+    *(unsigned int *)((stack + (92))) = (unsigned int)(r3);
+    *(unsigned int *)((stack + (180))) = (unsigned int)(r10);
+    *(unsigned int *)((stack + (100))) = (unsigned int)(r30);
+    r7 = (unsigned int)(*(const unsigned int *)((stack + (256))));
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (272))));
+    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (312))));
+    r11 = r7 + r11;
+    r7 = (unsigned int)(*(const unsigned int *)((stack + (284))));
+    r28 = (unsigned int)(*(const unsigned int *)((stack + (264))));
+    *(unsigned int *)((stack + (236))) = (unsigned int)(r27);
+    r11 = r11 + r30;
+    r3 = (unsigned int)(*(const unsigned __int64 *)((stack + (304))));
+    r28 = r6 - r28;
+    r10 = (unsigned int)(*(const unsigned int *)((stack + (620))));
+    r27 = (unsigned int)(*(const unsigned int *)((stack + (288))));
+    *(unsigned int *)((stack + (156))) = (unsigned int)(r9);
+    r9 = r31 + r7;
+    *(unsigned int *)((stack + (148))) = (unsigned int)(r8);
+    r10 = r3 - r10;
+    r7 = r11 + r3;
+    r6 = (unsigned int)(*(const unsigned int *)((stack + (268))));
+    r8 = r31 + r27;
+    r5 = (unsigned int)(*(const unsigned int *)((stack + (276))));
+    r4 = (unsigned int)(*(const unsigned int *)((stack + (280))));
+    r3 = (unsigned int)(*(const unsigned int *)((stack + (292))));
+    *(unsigned int *)((stack + (116))) = (unsigned int)(r29);
+    *(unsigned int *)((stack + (228))) = (unsigned int)(r26);
+    *(unsigned int *)((stack + (220))) = (unsigned int)(r25);
+    *(unsigned int *)((stack + (188))) = (unsigned int)(r22);
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r28);
+    r3 = (unsigned int)fn_82EA37F0(r3, r4, r5);
+    r10 = (unsigned int)(*(const unsigned int *)((stack + (292))));
+    r5 = (unsigned int)(*(const unsigned int *)((stack + (296))));
+    r6 = (unsigned int)(*(const unsigned int *)((stack + (716))));
+    r4 = (unsigned int)(*(const unsigned int *)((stack + (724))));
+    r3 = r5 + r10;
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (280))));
+    r29 = (unsigned int)(*(const unsigned __int64 *)((stack + (320))));
+    r10 = (unsigned int)(*(const unsigned int *)((stack + (732))));
+    r8 = (unsigned int)(*(const unsigned int *)((stack + (652))));
+    r9 = r29 + r11;
+    *(unsigned int *)((r6)) = (unsigned int)(r3);
+    *(unsigned int *)((r4)) = (unsigned int)(r9);
+    *(unsigned int *)((r10)) = (unsigned int)(r8);
+    return;
 }
-

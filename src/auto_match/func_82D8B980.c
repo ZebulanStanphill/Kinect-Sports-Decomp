@@ -1,63 +1,43 @@
-typedef unsigned char bool;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
 #define true 1
 #define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
+extern void fn_82D8B2F8();
 
 void fn_82D8B980(int param_1,char param_2)
 
 {
   int iVar1;
-  unsigned short uVar2;
-  unsigned short uVar3;
-  bool bVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
+  void *pvVar2;
   
+  pvVar2 = (void *)(param_1 + 0xe0);
   if (param_2 == '\0') {
-    uVar8 = 0;
-    uVar7 = 0;
-    uVar6 = 0;
-    uVar5 = 0;
-    bVar4 = false;
-  }
-  else {
-    iVar1 = *(int *)(param_1 + 8);
-    bVar4 = true;
-    uVar5 = *(unsigned int *)(param_1 + 0xd4);
-    if (iVar1 == 0) {
-      uVar8 = 0;
-      uVar7 = 0;
-      uVar6 = 0;
-    }
-    else {
-      uVar8 = (unsigned int)*(unsigned char *)(iVar1 + 0x307);
-      uVar7 = (unsigned __int64)*(unsigned char *)(iVar1 + 0x306);
-      uVar6 = (unsigned __int64)*(unsigned char *)(iVar1 + 0x305);
-    }
-  }
-  if (bVar4) {
-    *(char *)(param_1 + 0xe9) = (char)(uVar5 & 0xf);
-    if ((uVar8 & 3) < (uVar5 & 3)) {
-      uVar2 = (unsigned short)((~uVar6 & 0xffffffff) << 0xe);
-    }
-    else {
-      uVar2 = (unsigned short)(uVar6 << 0xe);
-    }
-    if (uVar8 < (uVar5 & 0xf)) {
-      uVar3 = (unsigned short)((~uVar7 & 0xffffffff) << 0xe);
-    }
-    else {
-      uVar3 = (unsigned short)(uVar7 << 0xe);
-    }
-    *(unsigned short *)(param_1 + 0xea) = *(unsigned short *)(param_1 + 0xea) & 0x3fff | uVar2;
-    *(unsigned short *)(param_1 + 0xec) = *(unsigned short *)(param_1 + 0xec) & 0x3fff | uVar3;
+    fn_82D8B2F8(pvVar2,'\0',0,0,0,0);
     return;
   }
-  *(unsigned short *)(param_1 + 0xea) = 0;
-  *(unsigned char *)(param_1 + 0xe9) = 0xff;
-  *(unsigned short *)(param_1 + 0xec) = 0;
+  iVar1 = *(int *)(param_1 + 8);
+  if (iVar1 != 0) {
+    fn_82D8B2F8(pvVar2,'\x01',*(uint *)(param_1 + 0xd4),(uint)*(byte *)(iVar1 + 0x305),
+                (uint)*(byte *)(iVar1 + 0x306),(uint)*(byte *)(iVar1 + 0x307));
+    return;
+  }
+  fn_82D8B2F8(pvVar2,'\x01',*(uint *)(param_1 + 0xd4),0,0,0);
   return;
 }
-

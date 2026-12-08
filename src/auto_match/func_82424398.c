@@ -1,166 +1,183 @@
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
 #define true 1
-extern unsigned int *auStack_270;
-extern unsigned int *auStack_2b0;
-extern int fn_823390A0();
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern int _push_back___vector_UElement_823390A0__V__allocator_UElement_823390A0___std___std__QAAXABUElement_823390A0___Z();
+extern int _push_back___vector_UElement_82424930__V__allocator_UElement_82424930___std___std__QAAXABUElement_82424930___Z();
 extern int fn_82422F08();
 extern int fn_82424798();
-extern int fn_82424930();
 extern int fn_8251F720();
 extern int fn_8251FA58();
 extern int fn_8251FBA8();
-extern int fn_825200A8();
-extern int fn_8257A9F0();
-extern int fn_8265C9E0();
-extern int fn_8265CA20();
-extern int fn_82F65350();
-extern unsigned int iStack_274;
-extern unsigned int iStack_280;
-extern unsigned int uStack_278;
-extern unsigned int uStack_27c;
-extern unsigned int uStack_288;
-extern unsigned int uStack_290;
-extern unsigned int uStack_298;
+extern unsigned char fn_825200A8();
+extern void fn_8257A9F0();
+extern void fn_8265C9E0();
+extern void fn_8265CA20();
+extern unsigned int fn_82F65350();
 
+/* WARNING: Inlined function: __savegprlr_17 */
 
-void fn_82424398(int param_1,int *param_2)
+int * fn_82424398(int param_1,int *param_2)
 
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
+  undefined4 uVar1;
+  undefined4 *puVar2;
   int iVar4;
-  unsigned __int64 uVar3;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  unsigned __int64 uVar11;
-  unsigned int *puVar12;
-  unsigned int *puVar13;
-  unsigned int *puVar14;
-  unsigned int uVar15;
-  unsigned int *puVar16;
-  unsigned int *puVar17;
-  unsigned int uVar18;
-  unsigned int auStack_2b0 [4];
-  unsigned int *puStack_2a0;
-  unsigned int *puStack_29c;
-  unsigned int uStack_298;
-  unsigned int uStack_290;
-  unsigned int *puStack_28c;
-  unsigned int uStack_288;
-  unsigned int *puStack_284;
-  struct { int first; unsigned int second; } stack_pair_280;
-
-  unsigned int uStack_278;
+  ulonglong uVar3;
+  uchar uVar7;
+  uint uVar5;
+  uint uVar6;
+  ulonglong uVar8;
+  undefined8 uVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  int iVar12;
+  uint *puVar13;
+  undefined4 *puVar14;
+  undefined4 *puVar15;
+  uint uVar16;
+  undefined4 *puVar17;
+  uint *puVar18;
+  uint uVar19;
+  uint auStack_2b0 [4];
+  undefined4 *puStack_2a0;
+  undefined4 *puStack_29c;
+  undefined4 uStack_298;
+  undefined4 uStack_290;
+  undefined4 *puStack_28c;
+  undefined4 uStack_288;
+  undefined4 *puStack_284;
+  int iStack_280;
+  undefined4 uStack_27c;
+  undefined4 uStack_278;
   int iStack_274;
-  unsigned char auStack_270 [512];
+  undefined1 auStack_270 [496];
   
   if (*param_2 != 0) {
     iVar4 = fn_8251F720(param_2,0);
     uVar3 = fn_8251FBA8();
     uVar3 = (uVar3 & 0xffffffff) >> 4;
     if (uVar3 != 0) {
-      puVar12 = (unsigned int *)(param_1 + 0x2c);
-      puVar13 = (unsigned int *)(iVar4 + 4);
+      puVar13 = (uint *)(param_1 + 0x2c);
+      puVar14 = (undefined4 *)(iVar4 + 4);
       do {
         lVar10 = 0;
-        stack_pair_280.second = puVar13[-1];
+        uStack_27c = puVar14[-1];
         uVar9 = 0;
-        uStack_278 = puVar13[1];
-        iStack_274 = puVar13[2] + -1;
-        uVar8 = (unsigned __int64)*puVar12;
-        uVar11 = (unsigned __int64)*(unsigned int *)(param_1 + 0x30);
+        uStack_278 = puVar14[1];
+        iStack_274 = puVar14[2] + -1;
+        uVar8 = (ulonglong)*puVar13;
+        uVar11 = (ulonglong)*(uint *)(param_1 + 0x30);
         if (uVar8 == uVar11) {
 LAB_82424448:
-          uStack_290 = *puVar13;
+          uStack_290 = *puVar14;
+          uVar8 = 0x10;
           uStack_288 = 0;
-          puStack_28c = (unsigned int *)fn_8265C9E0(0x10);
-          if (puStack_28c == (unsigned int *)0x0) {
-            puStack_28c = (unsigned int *)0x0;
+          fn_8265C9E0(0x10);
+          if ((uVar8 & 0xffffffff) == 0) {
+            puStack_28c = (undefined4 *)0x0;
           }
           else {
+            puStack_28c = (undefined4 *)uVar8;
             *puStack_28c = 0;
             puStack_28c[1] = 0;
             puStack_28c[2] = 0;
           }
           lVar10 = fn_8251F720(&uStack_290,0);
           uVar8 = fn_8251FBA8();
-          puVar14 = (unsigned int *)0x0;
-          puStack_29c = (unsigned int *)0x0;
+          puVar15 = (undefined4 *)0x0;
+          puStack_29c = (undefined4 *)0x0;
           uVar8 = (uVar8 & 0xffffffff) / 0x6b4;
           uStack_298 = 0;
-          puStack_2a0 = (unsigned int *)0x0;
+          puStack_2a0 = (undefined4 *)0x0;
           auStack_2b0[0] = 0;
           if ((int)uVar8 != 0) {
             do {
               fn_8257A9F0(&puStack_2a0,auStack_2b0);
               puVar2 = puStack_29c;
-              puVar14 = puStack_2a0;
+              puVar15 = puStack_2a0;
               auStack_2b0[0] = auStack_2b0[0] + 1;
             } while (auStack_2b0[0] < uVar8);
             if (puStack_2a0 != puStack_29c) {
-              uVar18 = 2;
-              puVar16 = puStack_2a0;
+              uVar19 = 2;
+              puVar17 = puStack_2a0;
               while( true ) {
-                puVar16 = puVar16 + 1;
-                if (puVar16 == puVar2) break;
-                uVar15 = 0x7fff;
-                uVar6 = fn_82F65350();
-                uVar11 = (unsigned __int64)uVar6 & 0x7fff;
-                uVar6 = uVar6 & 0x7fff;
-                if (0x7fff < uVar18) {
+                puVar17 = puVar17 + 1;
+                if (puVar17 == puVar2) break;
+                uVar16 = 0x7fff;
+                uVar5 = fn_82F65350();
+                uVar5 = uVar5 & 0x7fff;
+                if (0x7fff < uVar19) {
                   do {
-                    if (uVar15 == 0xffffffff) break;
-                    uVar7 = fn_82F65350();
-                    uVar11 = (uVar11 & 0x1ffff) << 0xf | (unsigned __int64)uVar7 & 0xffffffff00007fff;
-                    uVar6 = uVar6 << 0xf | uVar7 & 0x7fff;
-                    uVar15 = uVar15 << 0xf | 0x7fff;
-                  } while (uVar15 < uVar18);
+                    if (uVar16 == 0xffffffff) break;
+                    uVar6 = fn_82F65350();
+                    uVar5 = uVar5 << 0xf | uVar6 & 0x7fff;
+                    uVar16 = uVar16 << 0xf | 0x7fff;
+                  } while (uVar16 < uVar19);
                 }
-                uVar1 = *puVar16;
-                iVar5 = uVar6 - (int)(uVar11 / uVar18) * uVar18;
-                uVar18 = uVar18 + 1;
-                *puVar16 = puVar14[iVar5];
-                puVar14[iVar5] = uVar1;
+                uVar1 = *puVar17;
+                iVar12 = uVar5 - (uVar5 / uVar19) * uVar19;
+                uVar19 = uVar19 + 1;
+                *puVar17 = puVar15[iVar12];
+                puVar15[iVar12] = uVar1;
               }
             }
           }
-          puStack_284 = (unsigned int *)fn_8265C9E0(0x10);
-          if (puStack_284 == (unsigned int *)0x0) {
-            puStack_284 = (unsigned int *)0x0;
+          uVar11 = 0x10;
+          fn_8265C9E0(0x10);
+          puStack_284 = (undefined4 *)uVar11;
+          if ((uVar11 & 0xffffffff) == 0) {
+            puStack_284 = (undefined4 *)0x0;
           }
           else {
             *puStack_284 = 0;
             puStack_284[1] = 0;
             puStack_284[2] = 0;
           }
-          fn_82424798(puStack_284,&puStack_2a0);
+          fn_82424798();
           if (uVar8 != 0) {
-            puVar17 = puVar14 + -1;
+            puVar18 = puVar15 + -1;
             do {
-              puVar17 = puVar17 + 1;
-              fn_82422F08(param_1,(unsigned __int64)*puVar17 * 0x6b4 + lVar10,auStack_270);
-              fn_82424930(puStack_28c,auStack_270);
+              puVar18 = puVar18 + 1;
+              fn_82422F08(param_1,(ulonglong)*puVar18 * 0x6b4 + lVar10,auStack_270);
+              _push_back___vector_UElement_82424930__V__allocator_UElement_82424930___std___std__QAAXABUElement_82424930___Z
+                        (puStack_28c,auStack_270);
               uVar8 = uVar8 - 1;
             } while (uVar8 != 0);
           }
-          fn_8251FA58(lVar10);
-          fn_823390A0(puVar12,&uStack_290);
-          stack_pair_280.first = ((int)(*(int *)(param_1 + 0x30) - *puVar12) >> 4) + -1;
-          if (puVar14 != (unsigned int *)0x0) {
-            fn_8265CA20(puVar14);
+          fn_8251FA58((int)lVar10);
+          _push_back___vector_UElement_823390A0__V__allocator_UElement_823390A0___std___std__QAAXABUElement_823390A0___Z
+                    (puVar13,&uStack_290);
+          iStack_280 = ((int)(*(int *)(param_1 + 0x30) - *puVar13) >> 4) + -1;
+          if (puVar15 != (undefined4 *)0x0) {
+            fn_8265CA20((int)puVar15);
           }
-          puStack_2a0 = (unsigned int *)0x0;
-          puStack_29c = (unsigned int *)0x0;
+          puStack_2a0 = (undefined4 *)0x0;
+          puStack_29c = (undefined4 *)0x0;
           uStack_298 = 0;
         }
         else {
           do {
-            iVar5 = fn_825200A8(puVar13);
-            if (iVar5 != 0) {
-              stack_pair_280.first = (int)lVar10;
+            uVar7 = fn_825200A8(puVar14,(void *)uVar8);
+            if (uVar7 != '\0') {
+              iStack_280 = (int)lVar10;
               uVar9 = 1;
             }
             uVar8 = uVar8 + 0x10;
@@ -168,13 +185,13 @@ LAB_82424448:
           } while ((uVar8 & 0xffffffff) != (uVar11 & 0xffffffff));
           if ((int)uVar9 == 0) goto LAB_82424448;
         }
-        fn_823390A0(param_1 + 0x1c,&stack_pair_280.first);
+        _push_back___vector_UElement_823390A0__V__allocator_UElement_823390A0___std___std__QAAXABUElement_823390A0___Z
+                  (param_1 + 0x1c,&iStack_280);
         uVar3 = uVar3 - 1;
-        puVar13 = puVar13 + 4;
+        puVar14 = puVar14 + 4;
       } while (uVar3 != 0);
     }
-    fn_8251FA58(iVar4);
+    param_2 = (int *)fn_8251FA58(iVar4);
   }
-  return;
+  return param_2;
 }
-

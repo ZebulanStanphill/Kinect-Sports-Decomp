@@ -1,435 +1,444 @@
-extern unsigned int *auStack_9c;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern int dataCacheBlockTouch();
 extern int fn_82CC4918();
-extern int fn_830EF918();
-extern int fn_830EF9E8();
+extern void fn_830EF918();
+extern void fn_830EF9E8();
 extern unsigned int lbl_83232460;
 extern unsigned int lbl_83232464;
-extern unsigned int uStack0000002c;
-extern unsigned int uStack00000034;
-extern unsigned int uStack0000003c;
-extern unsigned int uStack0000004c;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_a4;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_ac;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_b4;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_bc;
-extern unsigned int uStack_c0;
 
+/* WARNING: Inlined function: __savegprlr_14 */
+/* WARNING: Inlined function: __restgprlr_14 */
 
-void fn_830F0790(int param_1,unsigned __int64 param_2,unsigned int param_3,unsigned int param_4,unsigned int param_5,unsigned int param_6
-                  ,__int64 param_7,unsigned int param_8)
+void fn_830F0790(int param_1,ulonglong param_2,uint param_3,uint param_4,uint param_5,uint param_6,
+                longlong param_7,uint param_8)
 
 {
-  unsigned short uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int iVar6;
+  ushort uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
   int iVar7;
-  short sVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  unsigned int uVar14;
-  unsigned int uVar15;
-  unsigned int uVar16;
-  unsigned __int64 uVar17;
-  unsigned __int64 uVar18;
-  __int64 lVar19;
-  __int64 lVar20;
-  unsigned __int64 uVar21;
-  __int64 lVar22;
-  __int64 lVar23;
-  unsigned __int64 uVar24;
-  unsigned int uStack0000002c;
-  unsigned int uStack00000034;
-  unsigned int uStack0000003c;
-  unsigned int uStack0000004c;
-  unsigned int in_stack_00000054;
-  unsigned int uStack_c0;
-  unsigned int uStack_bc;
-  unsigned int uStack_b8;
-  unsigned int uStack_b4;
-  unsigned int uStack_b0;
-  unsigned int uStack_ac;
-  unsigned int uStack_a8;
-  unsigned int uStack_a4;
-  unsigned int uStack_a0;
-  unsigned int auStack_9c [39];
+  int iVar8;
+  short sVar9;
+  ulonglong uVar10;
+  longlong lVar11;
+  uint uVar12;
+  uint uVar13;
+  uint uVar14;
+  uint uVar15;
+  uint uVar16;
+  uint uVar17;
+  ulonglong uVar18;
+  ulonglong uVar19;
+  longlong lVar20;
+  longlong lVar21;
+  ulonglong uVar22;
+  longlong lVar23;
+  longlong lVar24;
+  ulonglong uVar25;
+  uint uStack0000002c;
+  uint uStack00000034;
+  uint uStack0000003c;
+  uint uStack0000004c;
+  uint in_stack_00000054;
+  uint uStack_c0;
+  uint uStack_bc;
+  uint uStack_b8;
+  uint uStack_b4;
+  uint uStack_b0;
+  uint uStack_ac;
+  uint uStack_a8;
+  uint uStack_a4;
+  uint uStack_a0;
+  uint uStack_9c;
   
-  uVar1 = *(unsigned short *)(param_1 + 0x32);
-  iVar7 = *(int *)(param_1 + 0x15c);
-  uVar24 = (unsigned __int64)*(unsigned int *)(param_1 + 0x11c);
-  uVar17 = (unsigned __int64)*(unsigned int *)(param_1 + 0x124);
-  uVar9 = ((unsigned __int64)param_3 & 0xffff) << 0x10;
-  uVar21 = (__int64)(int)(unsigned int)uVar1 * (__int64)(int)param_3 + param_2 & 0x7fffffff;
-  iVar6 = (int)(uVar21 << 3);
-  uVar18 = (uVar9 | param_2 & 0xffffffff) & 0x3ffffff;
-  lVar19 = uVar18 * 0x40;
-  uVar2 = *(unsigned int *)(iVar6 + iVar7);
-  sVar8 = (short)uVar2;
-  uStack_b8 = (int)uVar2 >> 0x10;
-  uStack_b4 = (unsigned int)sVar8;
-  uStack_bc = ((int)(((int)sVar8 & 3U) + 1) >> 2) + (int)sVar8 >> 1;
+  uVar1 = *(ushort *)(param_1 + 0x32);
+  iVar8 = *(int *)(param_1 + 0x15c);
+  uVar2 = *(uint *)(param_1 + 0x11c);
+  uVar25 = (ulonglong)uVar2;
+  uVar3 = *(uint *)(param_1 + 0x124);
+  uVar18 = (ulonglong)uVar3;
+  uVar10 = ((ulonglong)param_3 & 0xffff) << 0x10;
+  uVar22 = (longlong)(int)(uint)uVar1 * (longlong)(int)param_3 + param_2 & 0x7fffffff;
+  iVar7 = (int)(uVar22 << 3);
+  uVar19 = (uVar10 | param_2 & 0xffffffff) & 0x3ffffff;
+  lVar20 = uVar19 * 0x40;
+  uVar4 = *(uint *)(iVar7 + iVar8);
+  sVar9 = (short)uVar4;
+  uStack_b8 = (int)uVar4 >> 0x10;
+  uStack_b4 = (uint)sVar9;
+  uStack_bc = ((int)(((int)sVar9 & 3U) + 1) >> 2) + (int)sVar9 >> 1;
   uStack_c0 = (int)(((int)((uStack_b8 & 3) + 1) >> 2) + uStack_b8) >> 1;
-  uVar15 = uStack_b8;
-  uVar16 = (int)sVar8;
+  uVar17 = (int)sVar9;
+  uVar16 = uStack_b8;
   uStack0000002c = param_4;
   uStack00000034 = param_5;
   uStack0000003c = param_6;
   uStack0000004c = param_8;
-  if ((((unsigned __int64)uVar2 + ((unsigned __int64)uVar2 & 0x8000) * -2 + lVar19 + 0x730073 |
-       (uVar24 - uVar2) + uVar18 * -0x40) & 0x80008000) != 0) {
-    fn_830EF918(&uStack_b4,&uStack_b8,lVar19,uVar24);
-    uVar15 = uStack_b8;
-    uVar16 = uStack_b4;
+  if ((((ulonglong)uVar4 + ((ulonglong)uVar4 & 0x8000) * -2 + lVar20 + 0x730073 |
+       (uVar25 - uVar4) + uVar19 * -0x40) & 0x80008000) != 0) {
+    fn_830EF918(&uStack_b4,&uStack_b8,(int)lVar20,uVar2);
+    uVar17 = uStack_b4;
+    uVar16 = uStack_b8;
   }
-  uVar2 = *(unsigned int *)(iVar6 + iVar7 + 4);
-  lVar20 = lVar19 + 0x20;
-  sVar8 = (short)uVar2;
-  uStack_ac = (int)uVar2 >> 0x10;
-  uStack_b0 = (unsigned int)sVar8;
-  uStack_b4 = ((int)(((int)sVar8 & 3U) + 1) >> 2) + (int)sVar8 >> 1;
+  uVar4 = *(uint *)(iVar7 + iVar8 + 4);
+  lVar21 = lVar20 + 0x20;
+  sVar9 = (short)uVar4;
+  uStack_ac = (int)uVar4 >> 0x10;
+  uStack_b0 = (uint)sVar9;
+  uStack_b4 = ((int)(((int)sVar9 & 3U) + 1) >> 2) + (int)sVar9 >> 1;
   uStack_b8 = (int)(((int)((uStack_ac & 3) + 1) >> 2) + uStack_ac) >> 1;
-  uVar14 = (int)sVar8;
-  uVar12 = uStack_ac;
-  if ((((unsigned __int64)uVar2 + ((unsigned __int64)uVar2 & 0x8000) * -2 + lVar20 + 0x730073 |
-       (uVar24 - uVar2) - lVar20) & 0x80008000) != 0) {
-    fn_830EF918(&uStack_b0,&uStack_ac,lVar20,uVar24);
-    uVar14 = uStack_b0;
-    uVar12 = uStack_ac;
-  }
-  iVar6 = (int)(((unsigned __int64)uVar1 + uVar21 * 2 & 0xffffffff) << 2);
-  lVar20 = lVar19 + 0x200000;
-  uVar2 = *(unsigned int *)(iVar6 + iVar7);
-  sVar8 = (short)uVar2;
-  uStack_b0 = (int)uVar2 >> 0x10;
-  uStack_ac = (unsigned int)sVar8;
-  uStack_a4 = ((int)(((int)sVar8 & 3U) + 1) >> 2) + (int)sVar8 >> 1;
-  uVar18 = (unsigned __int64)(int)uStack_a4;
-  uVar3 = (int)(((int)((uStack_b0 & 3) + 1) >> 2) + uStack_b0) >> 1;
-  uVar13 = (int)sVar8;
-  uVar11 = uStack_b0;
-  uStack_a8 = uVar3;
-  if ((((unsigned __int64)uVar2 + ((unsigned __int64)uVar2 & 0x8000) * -2 + lVar20 + 0x730073 |
-       (uVar24 - uVar2) - lVar20) & 0x80008000) != 0) {
-    fn_830EF918(&uStack_ac,&uStack_b0,lVar20,uVar24);
+  uVar15 = (int)sVar9;
+  uVar13 = uStack_ac;
+  if ((((ulonglong)uVar4 + ((ulonglong)uVar4 & 0x8000) * -2 + lVar21 + 0x730073 |
+       (uVar25 - uVar4) - lVar21) & 0x80008000) != 0) {
+    fn_830EF918(&uStack_b0,&uStack_ac,(int)lVar21,uVar2);
+    uVar15 = uStack_b0;
     uVar13 = uStack_ac;
-    uVar11 = uStack_b0;
   }
-  uVar2 = *(unsigned int *)(iVar6 + iVar7 + 4);
-  lVar19 = lVar19 + 0x200020;
-  sVar8 = (short)uVar2;
-  uStack_b0 = (int)uVar2 >> 0x10;
-  uStack_ac = (unsigned int)sVar8;
-  auStack_9c[0] = ((int)(((int)sVar8 & 3U) + 1) >> 2) + (int)sVar8 >> 1;
-  uVar21 = (unsigned __int64)(int)auStack_9c[0];
-  uVar4 = (int)(((int)((uStack_b0 & 3) + 1) >> 2) + uStack_b0) >> 1;
-  uStack_a0 = uVar4;
-  if ((((unsigned __int64)uVar2 + ((unsigned __int64)uVar2 & 0x8000) * -2 + lVar19 + 0x730073 |
-       (uVar24 - uVar2) - lVar19) & 0x80008000) != 0) {
-    fn_830EF918(&uStack_ac,&uStack_b0,lVar19,uVar24);
+  iVar7 = (int)(((ulonglong)uVar1 + uVar22 * 2 & 0xffffffff) << 2);
+  lVar21 = lVar20 + 0x200000;
+  uVar4 = *(uint *)(iVar7 + iVar8);
+  sVar9 = (short)uVar4;
+  uStack_b0 = (int)uVar4 >> 0x10;
+  uStack_ac = (uint)sVar9;
+  uStack_a4 = ((int)(((int)sVar9 & 3U) + 1) >> 2) + (int)sVar9 >> 1;
+  uVar19 = (ulonglong)(int)uStack_a4;
+  uVar5 = (int)(((int)((uStack_b0 & 3) + 1) >> 2) + uStack_b0) >> 1;
+  uVar14 = (int)sVar9;
+  uVar12 = uStack_b0;
+  uStack_a8 = uVar5;
+  if ((((ulonglong)uVar4 + ((ulonglong)uVar4 & 0x8000) * -2 + lVar21 + 0x730073 |
+       (uVar25 - uVar4) - lVar21) & 0x80008000) != 0) {
+    fn_830EF918(&uStack_ac,&uStack_b0,(int)lVar21,uVar2);
+    uVar14 = uStack_ac;
+    uVar12 = uStack_b0;
+  }
+  uVar4 = *(uint *)(iVar7 + iVar8 + 4);
+  lVar20 = lVar20 + 0x200020;
+  sVar9 = (short)uVar4;
+  uStack_b0 = (int)uVar4 >> 0x10;
+  uStack_ac = (uint)sVar9;
+  uStack_9c = ((int)(((int)sVar9 & 3U) + 1) >> 2) + (int)sVar9 >> 1;
+  uVar22 = (ulonglong)(int)uStack_9c;
+  uVar6 = (int)(((int)((uStack_b0 & 3) + 1) >> 2) + uStack_b0) >> 1;
+  uStack_a0 = uVar6;
+  if ((((ulonglong)uVar4 + ((ulonglong)uVar4 & 0x8000) * -2 + lVar20 + 0x730073 |
+       (uVar25 - uVar4) - lVar20) & 0x80008000) != 0) {
+    fn_830EF918(&uStack_ac,&uStack_b0,(int)lVar20,uVar2);
   }
   uVar2 = uStack_ac;
-  uVar9 = (uVar9 | param_2 & 0xffffffff) & 0x7ffffff;
-  lVar19 = uVar9 * 0x20;
-  uVar24 = ((unsigned __int64)uStack_c0 & 0xffff) << 0x10 | (unsigned __int64)uStack_bc & 0xffffffff0000ffff;
-  if (((uVar24 + ((unsigned __int64)uStack_bc & 0x8000) * -2 + lVar19 + 0x3b003b |
-       (uVar17 - uVar24) + uVar9 * -0x20) & 0x80008000) != 0) {
-    fn_830EF9E8(&uStack_bc,&uStack_c0,lVar19,uVar17);
+  uVar10 = (uVar10 | param_2 & 0xffffffff) & 0x7ffffff;
+  lVar20 = uVar10 * 0x20;
+  uVar25 = ((ulonglong)uStack_c0 & 0xffff) << 0x10 | (ulonglong)uStack_bc & 0xffffffff0000ffff;
+  if (((uVar25 + ((ulonglong)uStack_bc & 0x8000) * -2 + lVar20 + 0x3b003b |
+       (uVar18 - uVar25) + uVar10 * -0x20) & 0x80008000) != 0) {
+    fn_830EF9E8(&uStack_bc,&uStack_c0,(int)lVar20,uVar3);
   }
-  uVar5 = uStack_c0;
-  lVar20 = lVar19 + 0x10;
-  uVar9 = ((unsigned __int64)uStack_b8 & 0xffff) << 0x10 | (unsigned __int64)uStack_b4 & 0xffffffff0000ffff;
-  if (((uVar9 + ((unsigned __int64)uStack_b4 & 0x8000) * -2 + lVar20 + 0x3b003b | (uVar17 - uVar9) - lVar20
-       ) & 0x80008000) != 0) {
-    fn_830EF9E8(&uStack_b4,&uStack_b8,lVar20,uVar17);
+  uVar4 = uStack_c0;
+  lVar21 = lVar20 + 0x10;
+  uVar10 = ((ulonglong)uStack_b8 & 0xffff) << 0x10 | (ulonglong)uStack_b4 & 0xffffffff0000ffff;
+  if (((uVar10 + ((ulonglong)uStack_b4 & 0x8000) * -2 + lVar21 + 0x3b003b |
+       (uVar18 - uVar10) - lVar21) & 0x80008000) != 0) {
+    fn_830EF9E8(&uStack_b4,&uStack_b8,(int)lVar21,uVar3);
   }
-  uVar9 = ((unsigned __int64)uVar3 & 0xffff) << 0x10 | uVar18 & 0xffffffff0000ffff;
-  lVar20 = lVar19 + 0x100000;
-  if (((uVar9 + (uVar18 & 0x8000) * -2 + lVar20 + 0x3b003b | (uVar17 - uVar9) - lVar20) & 0x80008000
-      ) != 0) {
-    fn_830EF9E8(&uStack_a4,&uStack_a8,lVar20,uVar17);
-  }
-  uVar18 = ((unsigned __int64)uVar4 & 0xffff) << 0x10 | uVar21 & 0xffffffff0000ffff;
-  lVar19 = lVar19 + 0x100010;
-  if (((uVar18 + (uVar21 & 0x8000) * -2 + lVar19 + 0x3b003b | (uVar17 - uVar18) - lVar19) &
+  uVar10 = ((ulonglong)uVar5 & 0xffff) << 0x10 | uVar19 & 0xffffffff0000ffff;
+  lVar21 = lVar20 + 0x100000;
+  if (((uVar10 + (uVar19 & 0x8000) * -2 + lVar21 + 0x3b003b | (uVar18 - uVar10) - lVar21) &
       0x80008000) != 0) {
-    fn_830EF9E8(auStack_9c,&uStack_a0,lVar19,uVar17);
+    fn_830EF9E8(&uStack_a4,&uStack_a8,(int)lVar21,uVar3);
   }
-  uVar21 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4a);
-  uVar18 = (unsigned __int64)uStack0000002c;
-  lVar19 = (__int64)((int)uVar15 >> 2) * (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x4a) +
-           (__int64)((int)uVar16 >> 2) + uVar18;
+  uVar19 = ((ulonglong)uVar6 & 0xffff) << 0x10 | uVar22 & 0xffffffff0000ffff;
+  lVar20 = lVar20 + 0x100010;
+  if (((uVar19 + (uVar22 & 0x8000) * -2 + lVar20 + 0x3b003b | (uVar18 - uVar19) - lVar20) &
+      0x80008000) != 0) {
+    fn_830EF9E8(&uStack_9c,&uStack_a0,(int)lVar20,uVar3);
+  }
+  uVar22 = (ulonglong)*(ushort *)(param_1 + 0x4a);
+  uVar19 = (ulonglong)uStack0000002c;
+  lVar20 = (longlong)((int)uVar16 >> 2) * (longlong)(int)(uint)*(ushort *)(param_1 + 0x4a) +
+           (longlong)((int)uVar17 >> 2) + uVar19;
   if (lbl_83232460 ==
-      (((int)lbl_83232460 >> 2) + (unsigned int)((int)lbl_83232460 < 0 && (lbl_83232460 & 3) != 0)) * 4) {
-    dataCacheBlockTouch(lVar19 + 0x80);
-    dataCacheBlockTouch(uVar21 + 0x80 + lVar19);
-    dataCacheBlockTouch((uVar21 + 0x40) * 2 + lVar19);
-    dataCacheBlockTouch(uVar21 * 3 + 0x80 + lVar19);
-    dataCacheBlockTouch((uVar21 + 0x20) * 4 + lVar19);
-    dataCacheBlockTouch(uVar21 * 5 + 0x80 + lVar19);
-    dataCacheBlockTouch(uVar21 * 6 + 0x80 + lVar19);
-    dataCacheBlockTouch(uVar21 * 7 + 0x80 + lVar19);
-    lbl_83232460 = 0;
-  }
-  uVar15 = uVar15 & 3;
-  lbl_83232460 = lbl_83232460 + 1;
-  iVar7 = (**(int (***)())(((uVar16 & 3) * 4 + uVar15 + 0xf1) * 4 + param_1))
-                    (lVar19,uVar21,param_7,uVar21,param_1,uVar16 & 3,uVar15,0);
-  if (iVar7 != 0) {
-    fn_82CC4918(lVar19,uVar21,param_7,uVar21,uVar16 & 3,uVar15,*(unsigned char *)(param_1 + 0x23)
-                      ,0);
-  }
-  uVar21 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4a);
-  lVar19 = (__int64)((int)uVar12 >> 2) * (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x4a) +
-           (__int64)((int)uVar14 >> 2) + uVar18;
-  lVar20 = lVar19 + 8;
-  if (lbl_83232460 ==
-      (((int)lbl_83232460 >> 2) + (unsigned int)((int)lbl_83232460 < 0 && (lbl_83232460 & 3) != 0)) * 4) {
-    dataCacheBlockTouch(lVar19 + 0x88);
-    dataCacheBlockTouch(uVar21 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar21 + 0x40) * 2 + lVar20);
-    dataCacheBlockTouch(uVar21 * 3 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar21 + 0x20) * 4 + lVar20);
-    dataCacheBlockTouch(uVar21 * 5 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar21 * 6 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar21 * 7 + 0x80 + lVar20);
-    lbl_83232460 = 0;
-  }
-  uVar12 = uVar12 & 3;
-  lbl_83232460 = lbl_83232460 + 1;
-  iVar7 = (**(int (***)())(((uVar14 & 3) * 4 + uVar12 + 0xf1) * 4 + param_1))
-                    (lVar20,uVar21,param_7 + 8,uVar21,param_1,uVar14 & 3,uVar12,0);
-  if (iVar7 != 0) {
-    fn_82CC4918(lVar20,uVar21,param_7 + 8,uVar21,uVar14 & 3,uVar12,
-                      *(unsigned char *)(param_1 + 0x23),0);
-  }
-  uVar21 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4a);
-  lVar20 = (__int64)(((int)uVar11 >> 2) + 8) * (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x4a) +
-           (__int64)((int)uVar13 >> 2) + uVar18;
-  lVar19 = uVar21 * 8 + param_7;
-  if (lbl_83232460 ==
-      (((int)lbl_83232460 >> 2) + (unsigned int)((int)lbl_83232460 < 0 && (lbl_83232460 & 3) != 0)) * 4) {
+      (((int)lbl_83232460 >> 2) + (uint)((int)lbl_83232460 < 0 && (lbl_83232460 & 3) != 0)) * 4) {
     dataCacheBlockTouch(lVar20 + 0x80);
-    dataCacheBlockTouch(uVar21 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar21 + 0x40) * 2 + lVar20);
-    dataCacheBlockTouch(uVar21 * 3 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar21 + 0x20) * 4 + lVar20);
-    dataCacheBlockTouch(uVar21 * 5 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar21 * 6 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar21 * 7 + 0x80 + lVar20);
+    dataCacheBlockTouch(uVar22 + 0x80 + lVar20);
+    dataCacheBlockTouch((uVar22 + 0x40) * 2 + lVar20);
+    dataCacheBlockTouch(uVar22 * 3 + 0x80 + lVar20);
+    dataCacheBlockTouch((uVar22 + 0x20) * 4 + lVar20);
+    dataCacheBlockTouch(uVar22 * 5 + 0x80 + lVar20);
+    dataCacheBlockTouch(uVar22 * 6 + 0x80 + lVar20);
+    dataCacheBlockTouch(uVar22 * 7 + 0x80 + lVar20);
     lbl_83232460 = 0;
   }
+  uVar16 = uVar16 & 3;
   lbl_83232460 = lbl_83232460 + 1;
-  uVar11 = uVar11 & 3;
-  iVar7 = (**(int (***)())(((uVar13 & 3) * 4 + uVar11 + 0xf1) * 4 + param_1))
-                    (lVar20,uVar21,lVar19,uVar21,param_1,uVar13 & 3,uVar11,0);
-  if (iVar7 != 0) {
-    fn_82CC4918(lVar20,uVar21,lVar19,uVar21,uVar13 & 3,uVar11,*(unsigned char *)(param_1 + 0x23),
-                      0);
+  iVar8 = (**(code **)(((uVar17 & 3) * 4 + uVar16 + 0xf1) * 4 + param_1))
+                    (lVar20,uVar22,param_7,uVar22,param_1,uVar17 & 3,uVar16,0);
+  if (iVar8 != 0) {
+    fn_82CC4918(lVar20,uVar22,param_7,uVar22,uVar17 & 3,uVar16,*(undefined1 *)(param_1 + 0x23),0);
   }
-  uVar21 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4a);
-  lVar19 = (__int64)(((int)uStack_b0 >> 2) + 8) * (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x4a)
-           + (__int64)((int)uVar2 >> 2) + uVar18;
-  lVar20 = lVar19 + 8;
-  param_7 = (uVar21 + 1) * 8 + param_7;
+  uVar22 = (ulonglong)*(ushort *)(param_1 + 0x4a);
+  lVar20 = (longlong)((int)uVar13 >> 2) * (longlong)(int)(uint)*(ushort *)(param_1 + 0x4a) +
+           (longlong)((int)uVar15 >> 2) + uVar19;
+  lVar21 = lVar20 + 8;
   if (lbl_83232460 ==
-      (((int)lbl_83232460 >> 2) + (unsigned int)((int)lbl_83232460 < 0 && (lbl_83232460 & 3) != 0)) * 4) {
-    dataCacheBlockTouch(lVar19 + 0x88);
-    dataCacheBlockTouch(uVar21 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar21 + 0x40) * 2 + lVar20);
-    dataCacheBlockTouch(uVar21 * 3 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar21 + 0x20) * 4 + lVar20);
-    dataCacheBlockTouch(uVar21 * 5 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar21 * 6 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar21 * 7 + 0x80 + lVar20);
+      (((int)lbl_83232460 >> 2) + (uint)((int)lbl_83232460 < 0 && (lbl_83232460 & 3) != 0)) * 4) {
+    dataCacheBlockTouch(lVar20 + 0x88);
+    dataCacheBlockTouch(uVar22 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar22 + 0x40) * 2 + lVar21);
+    dataCacheBlockTouch(uVar22 * 3 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar22 + 0x20) * 4 + lVar21);
+    dataCacheBlockTouch(uVar22 * 5 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar22 * 6 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar22 * 7 + 0x80 + lVar21);
+    lbl_83232460 = 0;
+  }
+  uVar13 = uVar13 & 3;
+  lbl_83232460 = lbl_83232460 + 1;
+  iVar8 = (**(code **)(((uVar15 & 3) * 4 + uVar13 + 0xf1) * 4 + param_1))
+                    (lVar21,uVar22,param_7 + 8,uVar22,param_1,uVar15 & 3,uVar13,0);
+  if (iVar8 != 0) {
+    fn_82CC4918(lVar21,uVar22,param_7 + 8,uVar22,uVar15 & 3,uVar13,*(undefined1 *)(param_1 + 0x23),0
+               );
+  }
+  uVar22 = (ulonglong)*(ushort *)(param_1 + 0x4a);
+  lVar21 = (longlong)(((int)uVar12 >> 2) + 8) * (longlong)(int)(uint)*(ushort *)(param_1 + 0x4a) +
+           (longlong)((int)uVar14 >> 2) + uVar19;
+  lVar20 = uVar22 * 8 + param_7;
+  if (lbl_83232460 ==
+      (((int)lbl_83232460 >> 2) + (uint)((int)lbl_83232460 < 0 && (lbl_83232460 & 3) != 0)) * 4) {
+    dataCacheBlockTouch(lVar21 + 0x80);
+    dataCacheBlockTouch(uVar22 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar22 + 0x40) * 2 + lVar21);
+    dataCacheBlockTouch(uVar22 * 3 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar22 + 0x20) * 4 + lVar21);
+    dataCacheBlockTouch(uVar22 * 5 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar22 * 6 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar22 * 7 + 0x80 + lVar21);
     lbl_83232460 = 0;
   }
   lbl_83232460 = lbl_83232460 + 1;
-  uVar15 = uStack_b0 & 3;
-  iVar7 = (**(int (***)())(((uVar2 & 3) * 4 + uVar15 + 0xf1) * 4 + param_1))
-                    (lVar20,uVar21,param_7,uVar21,param_1,uVar2 & 3,uVar15,0);
-  if (iVar7 != 0) {
-    fn_82CC4918(lVar20,uVar21,param_7,uVar21,uVar2 & 3,uVar15,*(unsigned char *)(param_1 + 0x23),
-                      0);
+  uVar12 = uVar12 & 3;
+  iVar8 = (**(code **)(((uVar14 & 3) * 4 + uVar12 + 0xf1) * 4 + param_1))
+                    (lVar21,uVar22,lVar20,uVar22,param_1,uVar14 & 3,uVar12,0);
+  if (iVar8 != 0) {
+    fn_82CC4918(lVar21,uVar22,lVar20,uVar22,uVar14 & 3,uVar12,*(undefined1 *)(param_1 + 0x23),0);
+  }
+  uVar22 = (ulonglong)*(ushort *)(param_1 + 0x4a);
+  lVar20 = (longlong)(((int)uStack_b0 >> 2) + 8) * (longlong)(int)(uint)*(ushort *)(param_1 + 0x4a)
+           + (longlong)((int)uVar2 >> 2) + uVar19;
+  lVar21 = lVar20 + 8;
+  param_7 = (uVar22 + 1) * 8 + param_7;
+  if (lbl_83232460 ==
+      (((int)lbl_83232460 >> 2) + (uint)((int)lbl_83232460 < 0 && (lbl_83232460 & 3) != 0)) * 4) {
+    dataCacheBlockTouch(lVar20 + 0x88);
+    dataCacheBlockTouch(uVar22 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar22 + 0x40) * 2 + lVar21);
+    dataCacheBlockTouch(uVar22 * 3 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar22 + 0x20) * 4 + lVar21);
+    dataCacheBlockTouch(uVar22 * 5 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar22 * 6 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar22 * 7 + 0x80 + lVar21);
+    lbl_83232460 = 0;
+  }
+  lbl_83232460 = lbl_83232460 + 1;
+  uVar3 = uStack_b0 & 3;
+  iVar8 = (**(code **)(((uVar2 & 3) * 4 + uVar3 + 0xf1) * 4 + param_1))
+                    (lVar21,uVar22,param_7,uVar22,param_1,uVar2 & 3,uVar3,0);
+  if (iVar8 != 0) {
+    fn_82CC4918(lVar21,uVar22,param_7,uVar22,uVar2 & 3,uVar3,*(undefined1 *)(param_1 + 0x23),0);
   }
   uVar2 = uStack_bc;
-  uVar18 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4c);
-  uVar9 = (unsigned __int64)uStack00000034;
-  uVar21 = (unsigned __int64)uStack0000003c;
-  lVar20 = (__int64)((int)uVar5 >> 2) * (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x4c) +
-           (__int64)((int)uStack_bc >> 2);
-  lVar19 = lVar20 + uVar9;
-  lVar20 = lVar20 + uVar21;
+  uVar19 = (ulonglong)*(ushort *)(param_1 + 0x4c);
+  uVar10 = (ulonglong)uStack00000034;
+  uVar22 = (ulonglong)uStack0000003c;
+  lVar21 = (longlong)((int)uVar4 >> 2) * (longlong)(int)(uint)*(ushort *)(param_1 + 0x4c) +
+           (longlong)((int)uStack_bc >> 2);
+  lVar20 = lVar21 + uVar10;
+  lVar21 = lVar21 + uVar22;
   if (lbl_83232464 ==
-      (((int)lbl_83232464 >> 3) + (unsigned int)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
-    dataCacheBlockTouch(lVar19 + 0x80);
-    dataCacheBlockTouch(uVar18 + 0x80 + lVar19);
-    dataCacheBlockTouch((uVar18 + 0x40) * 2 + lVar19);
-    dataCacheBlockTouch(uVar18 * 3 + 0x80 + lVar19);
-    dataCacheBlockTouch((uVar18 + 0x20) * 4 + lVar19);
-    dataCacheBlockTouch(uVar18 * 5 + 0x80 + lVar19);
-    dataCacheBlockTouch(uVar18 * 6 + 0x80 + lVar19);
-    dataCacheBlockTouch(uVar18 * 7 + 0x80 + lVar19);
-    lbl_83232464 = 0;
-  }
-  lbl_83232464 = lbl_83232464 + 1;
-  uVar5 = uVar5 & 3;
-  uVar17 = (unsigned __int64)uStack0000004c;
-  uVar15 = uStack_bc & 3;
-  (**(int (***)())(((uStack_bc & 3) * 4 + uVar5 + 0x101) * 4 + param_1))
-            (lVar19,uVar18,uVar17,uVar18,uVar15,uVar5,*(unsigned char *)(param_1 + 0x23),0);
-  uVar18 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4c);
-  if (lbl_83232464 ==
-      (((int)lbl_83232464 >> 3) + (unsigned int)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
+      (((int)lbl_83232464 >> 3) + (uint)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
     dataCacheBlockTouch(lVar20 + 0x80);
-    dataCacheBlockTouch(uVar18 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar18 + 0x40) * 2 + lVar20);
-    dataCacheBlockTouch(uVar18 * 3 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar18 + 0x20) * 4 + lVar20);
-    dataCacheBlockTouch(uVar18 * 5 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar18 * 6 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar18 * 7 + 0x80 + lVar20);
+    dataCacheBlockTouch(uVar19 + 0x80 + lVar20);
+    dataCacheBlockTouch((uVar19 + 0x40) * 2 + lVar20);
+    dataCacheBlockTouch(uVar19 * 3 + 0x80 + lVar20);
+    dataCacheBlockTouch((uVar19 + 0x20) * 4 + lVar20);
+    dataCacheBlockTouch(uVar19 * 5 + 0x80 + lVar20);
+    dataCacheBlockTouch(uVar19 * 6 + 0x80 + lVar20);
+    dataCacheBlockTouch(uVar19 * 7 + 0x80 + lVar20);
     lbl_83232464 = 0;
   }
   lbl_83232464 = lbl_83232464 + 1;
-  uVar24 = (unsigned __int64)in_stack_00000054;
-  (**(int (***)())(((uVar2 & 3) * 4 + uVar5 + 0x101) * 4 + param_1))
-            (lVar20,uVar18,uVar24,uVar18,uVar15,uVar5,*(unsigned char *)(param_1 + 0x23),0);
+  uVar4 = uVar4 & 3;
+  uVar18 = (ulonglong)uStack0000004c;
+  uVar3 = uStack_bc & 3;
+  (**(code **)(((uStack_bc & 3) * 4 + uVar4 + 0x101) * 4 + param_1))
+            (lVar20,uVar19,uVar18,uVar19,uVar3,uVar4,*(undefined1 *)(param_1 + 0x23),0);
+  uVar19 = (ulonglong)*(ushort *)(param_1 + 0x4c);
+  if (lbl_83232464 ==
+      (((int)lbl_83232464 >> 3) + (uint)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
+    dataCacheBlockTouch(lVar21 + 0x80);
+    dataCacheBlockTouch(uVar19 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar19 + 0x40) * 2 + lVar21);
+    dataCacheBlockTouch(uVar19 * 3 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar19 + 0x20) * 4 + lVar21);
+    dataCacheBlockTouch(uVar19 * 5 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar19 * 6 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar19 * 7 + 0x80 + lVar21);
+    lbl_83232464 = 0;
+  }
+  lbl_83232464 = lbl_83232464 + 1;
+  uVar25 = (ulonglong)in_stack_00000054;
+  (**(code **)(((uVar2 & 3) * 4 + uVar4 + 0x101) * 4 + param_1))
+            (lVar21,uVar19,uVar25,uVar19,uVar3,uVar4,*(undefined1 *)(param_1 + 0x23),0);
   uVar2 = uStack_b4;
-  uVar18 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4c);
-  lVar10 = (__int64)((int)uStack_b8 >> 2) * (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x4c) +
-           (__int64)((int)uStack_b4 >> 2);
-  lVar20 = lVar10 + uVar9;
-  lVar10 = lVar10 + uVar21;
-  lVar19 = lVar20 + 4;
-  lVar22 = lVar10 + 4;
+  uVar19 = (ulonglong)*(ushort *)(param_1 + 0x4c);
+  lVar11 = (longlong)((int)uStack_b8 >> 2) * (longlong)(int)(uint)*(ushort *)(param_1 + 0x4c) +
+           (longlong)((int)uStack_b4 >> 2);
+  lVar21 = lVar11 + uVar10;
+  lVar11 = lVar11 + uVar22;
+  lVar20 = lVar21 + 4;
+  lVar23 = lVar11 + 4;
   if (lbl_83232464 ==
-      (((int)lbl_83232464 >> 3) + (unsigned int)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
-    dataCacheBlockTouch(lVar20 + 0x84);
-    dataCacheBlockTouch(uVar18 + 0x80 + lVar19);
-    dataCacheBlockTouch((uVar18 + 0x40) * 2 + lVar19);
-    dataCacheBlockTouch(uVar18 * 3 + 0x80 + lVar19);
-    dataCacheBlockTouch((uVar18 + 0x20) * 4 + lVar19);
-    dataCacheBlockTouch(uVar18 * 5 + 0x80 + lVar19);
-    dataCacheBlockTouch(uVar18 * 6 + 0x80 + lVar19);
-    dataCacheBlockTouch(uVar18 * 7 + 0x80 + lVar19);
+      (((int)lbl_83232464 >> 3) + (uint)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
+    dataCacheBlockTouch(lVar21 + 0x84);
+    dataCacheBlockTouch(uVar19 + 0x80 + lVar20);
+    dataCacheBlockTouch((uVar19 + 0x40) * 2 + lVar20);
+    dataCacheBlockTouch(uVar19 * 3 + 0x80 + lVar20);
+    dataCacheBlockTouch((uVar19 + 0x20) * 4 + lVar20);
+    dataCacheBlockTouch(uVar19 * 5 + 0x80 + lVar20);
+    dataCacheBlockTouch(uVar19 * 6 + 0x80 + lVar20);
+    dataCacheBlockTouch(uVar19 * 7 + 0x80 + lVar20);
     lbl_83232464 = 0;
   }
   lbl_83232464 = lbl_83232464 + 1;
-  uVar15 = uStack_b8 & 3;
-  uVar16 = uStack_b4 & 3;
-  (**(int (***)())(((uStack_b4 & 3) * 4 + uVar15 + 0x101) * 4 + param_1))
-            (lVar19,uVar18,uVar17 + 4,uVar18,uVar16,uVar15,*(unsigned char *)(param_1 + 0x23),0);
-  uVar18 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4c);
+  uVar3 = uStack_b8 & 3;
+  uVar4 = uStack_b4 & 3;
+  (**(code **)(((uStack_b4 & 3) * 4 + uVar3 + 0x101) * 4 + param_1))
+            (lVar20,uVar19,uVar18 + 4,uVar19,uVar4,uVar3,*(undefined1 *)(param_1 + 0x23),0);
+  uVar19 = (ulonglong)*(ushort *)(param_1 + 0x4c);
   if (lbl_83232464 ==
-      (((int)lbl_83232464 >> 3) + (unsigned int)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
-    dataCacheBlockTouch(lVar10 + 0x84);
-    dataCacheBlockTouch(uVar18 + 0x80 + lVar22);
-    dataCacheBlockTouch((uVar18 + 0x40) * 2 + lVar22);
-    dataCacheBlockTouch(uVar18 * 3 + 0x80 + lVar22);
-    dataCacheBlockTouch((uVar18 + 0x20) * 4 + lVar22);
-    dataCacheBlockTouch(uVar18 * 5 + 0x80 + lVar22);
-    dataCacheBlockTouch(uVar18 * 6 + 0x80 + lVar22);
-    dataCacheBlockTouch(uVar18 * 7 + 0x80 + lVar22);
+      (((int)lbl_83232464 >> 3) + (uint)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
+    dataCacheBlockTouch(lVar11 + 0x84);
+    dataCacheBlockTouch(uVar19 + 0x80 + lVar23);
+    dataCacheBlockTouch((uVar19 + 0x40) * 2 + lVar23);
+    dataCacheBlockTouch(uVar19 * 3 + 0x80 + lVar23);
+    dataCacheBlockTouch((uVar19 + 0x20) * 4 + lVar23);
+    dataCacheBlockTouch(uVar19 * 5 + 0x80 + lVar23);
+    dataCacheBlockTouch(uVar19 * 6 + 0x80 + lVar23);
+    dataCacheBlockTouch(uVar19 * 7 + 0x80 + lVar23);
     lbl_83232464 = 0;
   }
   lbl_83232464 = lbl_83232464 + 1;
-  (**(int (***)())(((uVar2 & 3) * 4 + uVar15 + 0x101) * 4 + param_1))
-            (lVar22,uVar18,uVar24 + 4,uVar18,uVar16,uVar15,*(unsigned char *)(param_1 + 0x23),0);
+  (**(code **)(((uVar2 & 3) * 4 + uVar3 + 0x101) * 4 + param_1))
+            (lVar23,uVar19,uVar25 + 4,uVar19,uVar4,uVar3,*(undefined1 *)(param_1 + 0x23),0);
   uVar2 = uStack_a4;
-  uVar18 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4c);
-  lVar19 = uVar18 * 4;
-  lVar10 = lVar19 + (__int64)((int)uStack_a8 >> 2) *
-                    (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x4c) +
-                    (__int64)((int)uStack_a4 >> 2);
-  lVar20 = lVar10 + uVar9;
-  lVar10 = lVar10 + uVar21;
+  uVar19 = (ulonglong)*(ushort *)(param_1 + 0x4c);
+  lVar20 = uVar19 * 4;
+  lVar11 = lVar20 + (longlong)((int)uStack_a8 >> 2) *
+                    (longlong)(int)(uint)*(ushort *)(param_1 + 0x4c) +
+                    (longlong)((int)uStack_a4 >> 2);
+  lVar21 = lVar11 + uVar10;
+  lVar11 = lVar11 + uVar22;
   if (lbl_83232464 ==
-      (((int)lbl_83232464 >> 3) + (unsigned int)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
-    dataCacheBlockTouch(lVar20 + 0x80);
-    dataCacheBlockTouch(uVar18 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar18 + 0x40) * 2 + lVar20);
-    dataCacheBlockTouch(uVar18 * 3 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar18 + 0x20) * 4 + lVar20);
-    dataCacheBlockTouch(uVar18 * 5 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar18 * 6 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar18 * 7 + 0x80 + lVar20);
+      (((int)lbl_83232464 >> 3) + (uint)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
+    dataCacheBlockTouch(lVar21 + 0x80);
+    dataCacheBlockTouch(uVar19 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar19 + 0x40) * 2 + lVar21);
+    dataCacheBlockTouch(uVar19 * 3 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar19 + 0x20) * 4 + lVar21);
+    dataCacheBlockTouch(uVar19 * 5 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar19 * 6 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar19 * 7 + 0x80 + lVar21);
     lbl_83232464 = 0;
   }
   lbl_83232464 = lbl_83232464 + 1;
-  uVar15 = uStack_a8 & 3;
-  uVar16 = uStack_a4 & 3;
-  (**(int (***)())(((uStack_a4 & 3) * 4 + uVar15 + 0x101) * 4 + param_1))
-            (lVar20,uVar18,lVar19 + uVar17,uVar18,uVar16,uVar15,*(unsigned char *)(param_1 + 0x23),0);
-  uVar18 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4c);
+  uVar3 = uStack_a8 & 3;
+  uVar4 = uStack_a4 & 3;
+  (**(code **)(((uStack_a4 & 3) * 4 + uVar3 + 0x101) * 4 + param_1))
+            (lVar21,uVar19,lVar20 + uVar18,uVar19,uVar4,uVar3,*(undefined1 *)(param_1 + 0x23),0);
+  uVar19 = (ulonglong)*(ushort *)(param_1 + 0x4c);
   if (lbl_83232464 ==
-      (((int)lbl_83232464 >> 3) + (unsigned int)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
-    dataCacheBlockTouch(lVar10 + 0x80);
-    dataCacheBlockTouch(uVar18 + 0x80 + lVar10);
-    dataCacheBlockTouch((uVar18 + 0x40) * 2 + lVar10);
-    dataCacheBlockTouch(uVar18 * 3 + 0x80 + lVar10);
-    dataCacheBlockTouch((uVar18 + 0x20) * 4 + lVar10);
-    dataCacheBlockTouch(uVar18 * 5 + 0x80 + lVar10);
-    dataCacheBlockTouch(uVar18 * 6 + 0x80 + lVar10);
-    dataCacheBlockTouch(uVar18 * 7 + 0x80 + lVar10);
+      (((int)lbl_83232464 >> 3) + (uint)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
+    dataCacheBlockTouch(lVar11 + 0x80);
+    dataCacheBlockTouch(uVar19 + 0x80 + lVar11);
+    dataCacheBlockTouch((uVar19 + 0x40) * 2 + lVar11);
+    dataCacheBlockTouch(uVar19 * 3 + 0x80 + lVar11);
+    dataCacheBlockTouch((uVar19 + 0x20) * 4 + lVar11);
+    dataCacheBlockTouch(uVar19 * 5 + 0x80 + lVar11);
+    dataCacheBlockTouch(uVar19 * 6 + 0x80 + lVar11);
+    dataCacheBlockTouch(uVar19 * 7 + 0x80 + lVar11);
     lbl_83232464 = 0;
   }
   lbl_83232464 = lbl_83232464 + 1;
-  (**(int (***)())(((uVar2 & 3) * 4 + uVar15 + 0x101) * 4 + param_1))
-            (lVar10,uVar18,lVar19 + uVar24,uVar18,uVar16,uVar15,*(unsigned char *)(param_1 + 0x23),0);
-  uVar2 = auStack_9c[0];
-  uVar18 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4c);
-  lVar19 = uVar18 * 4;
-  lVar22 = lVar19 + (__int64)((int)uStack_a0 >> 2) *
-                    (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x4c) +
-                    (__int64)((int)auStack_9c[0] >> 2);
-  lVar10 = lVar22 + uVar9;
-  lVar22 = lVar22 + uVar21;
-  lVar20 = lVar10 + 4;
-  lVar23 = lVar22 + 4;
+  (**(code **)(((uVar2 & 3) * 4 + uVar3 + 0x101) * 4 + param_1))
+            (lVar11,uVar19,lVar20 + uVar25,uVar19,uVar4,uVar3,*(undefined1 *)(param_1 + 0x23),0);
+  uVar2 = uStack_9c;
+  uVar19 = (ulonglong)*(ushort *)(param_1 + 0x4c);
+  lVar20 = uVar19 * 4;
+  lVar23 = lVar20 + (longlong)((int)uStack_a0 >> 2) *
+                    (longlong)(int)(uint)*(ushort *)(param_1 + 0x4c) +
+                    (longlong)((int)uStack_9c >> 2);
+  lVar11 = lVar23 + uVar10;
+  lVar23 = lVar23 + uVar22;
+  lVar21 = lVar11 + 4;
+  lVar24 = lVar23 + 4;
   if (lbl_83232464 ==
-      (((int)lbl_83232464 >> 3) + (unsigned int)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
-    dataCacheBlockTouch(lVar10 + 0x84);
-    dataCacheBlockTouch(uVar18 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar18 + 0x40) * 2 + lVar20);
-    dataCacheBlockTouch(uVar18 * 3 + 0x80 + lVar20);
-    dataCacheBlockTouch((uVar18 + 0x20) * 4 + lVar20);
-    dataCacheBlockTouch(uVar18 * 5 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar18 * 6 + 0x80 + lVar20);
-    dataCacheBlockTouch(uVar18 * 7 + 0x80 + lVar20);
+      (((int)lbl_83232464 >> 3) + (uint)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
+    dataCacheBlockTouch(lVar11 + 0x84);
+    dataCacheBlockTouch(uVar19 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar19 + 0x40) * 2 + lVar21);
+    dataCacheBlockTouch(uVar19 * 3 + 0x80 + lVar21);
+    dataCacheBlockTouch((uVar19 + 0x20) * 4 + lVar21);
+    dataCacheBlockTouch(uVar19 * 5 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar19 * 6 + 0x80 + lVar21);
+    dataCacheBlockTouch(uVar19 * 7 + 0x80 + lVar21);
     lbl_83232464 = 0;
   }
   lbl_83232464 = lbl_83232464 + 1;
-  uVar15 = uStack_a0 & 3;
-  uVar16 = auStack_9c[0] & 3;
-  (**(int (***)())(((auStack_9c[0] & 3) * 4 + uVar15 + 0x101) * 4 + param_1))
-            (lVar20,uVar18,lVar19 + uVar17 + 4,uVar18,uVar16,uVar15,*(unsigned char *)(param_1 + 0x23),
-             0);
-  uVar18 = (unsigned __int64)*(unsigned short *)(param_1 + 0x4c);
+  uVar3 = uStack_a0 & 3;
+  uVar4 = uStack_9c & 3;
+  (**(code **)(((uStack_9c & 3) * 4 + uVar3 + 0x101) * 4 + param_1))
+            (lVar21,uVar19,lVar20 + uVar18 + 4,uVar19,uVar4,uVar3,*(undefined1 *)(param_1 + 0x23),0)
+  ;
+  uVar19 = (ulonglong)*(ushort *)(param_1 + 0x4c);
   if (lbl_83232464 ==
-      (((int)lbl_83232464 >> 3) + (unsigned int)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
-    dataCacheBlockTouch(lVar22 + 0x84);
-    dataCacheBlockTouch(uVar18 + 0x80 + lVar23);
-    dataCacheBlockTouch((uVar18 + 0x40) * 2 + lVar23);
-    dataCacheBlockTouch(uVar18 * 3 + 0x80 + lVar23);
-    dataCacheBlockTouch((uVar18 + 0x20) * 4 + lVar23);
-    dataCacheBlockTouch(uVar18 * 5 + 0x80 + lVar23);
-    dataCacheBlockTouch(uVar18 * 6 + 0x80 + lVar23);
-    dataCacheBlockTouch(uVar18 * 7 + 0x80 + lVar23);
+      (((int)lbl_83232464 >> 3) + (uint)((int)lbl_83232464 < 0 && (lbl_83232464 & 7) != 0)) * 8) {
+    dataCacheBlockTouch(lVar23 + 0x84);
+    dataCacheBlockTouch(uVar19 + 0x80 + lVar24);
+    dataCacheBlockTouch((uVar19 + 0x40) * 2 + lVar24);
+    dataCacheBlockTouch(uVar19 * 3 + 0x80 + lVar24);
+    dataCacheBlockTouch((uVar19 + 0x20) * 4 + lVar24);
+    dataCacheBlockTouch(uVar19 * 5 + 0x80 + lVar24);
+    dataCacheBlockTouch(uVar19 * 6 + 0x80 + lVar24);
+    dataCacheBlockTouch(uVar19 * 7 + 0x80 + lVar24);
     lbl_83232464 = 0;
   }
   lbl_83232464 = lbl_83232464 + 1;
-  (**(int (***)())(((uVar2 & 3) * 4 + uVar15 + 0x101) * 4 + param_1))
-            (lVar23,uVar18,lVar19 + uVar24 + 4,uVar18,uVar16,uVar15,*(unsigned char *)(param_1 + 0x23),
-             0);
+  (**(code **)(((uVar2 & 3) * 4 + uVar3 + 0x101) * 4 + param_1))
+            (lVar24,uVar19,lVar20 + uVar25 + 4,uVar19,uVar4,uVar3,*(undefined1 *)(param_1 + 0x23),0)
+  ;
   return;
 }
-

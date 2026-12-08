@@ -1,78 +1,63 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern int fn_82805520();
+#include "xdk/vectorintrinsics.h"
+
 extern int XMemSet();
-extern V16 loadVectorLeftIndexed128();
-extern V16 loadVectorRightIndexed128();
+extern __vector4 fn_82805520(__vector4);
 
-
-void fn_82801788(unsigned short *param_1,__int64 param_2,int param_3,unsigned int param_4,unsigned __int64 param_5)
-
+__vector4 fn_82801788(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned __int64 in_r0;
-  __int64 lVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  unsigned int in_register_00010000;
-  unsigned int in_ACC;
-  unsigned int in_register_00010008;
-  unsigned int in_vr0;
-  unsigned int in_register_00010010;
-  unsigned int in_register_00010014;
-  unsigned int in_register_00010018;
-  unsigned int in_vr1;
-  unsigned int in_register_000100d0;
-  unsigned int in_register_000100d4;
-  unsigned int in_register_000100d8;
-  unsigned int in_vr13;
-  
-  lVar3 = ((__int64)*(int *)(param_3 + 4) * (__int64)(int)(unsigned int)*param_1 & 0x3fffffffU) * 4;
-  lVar6 = lVar3 + (unsigned __int64)*(unsigned int *)(param_1 + 2);
-  dataCacheBlockTouch(lVar3 + (unsigned __int64)*(unsigned int *)(param_1 + 2));
-  dataCacheBlockTouch(lVar6 + 0x80);
-  param_4 = param_4 & 0xffff;
-  uVar5 = 0x80;
-  XMemSet(param_2,0,param_4 * 0x30);
-  uVar4 = 0;
-  if (param_4 != 0) {
-    lVar3 = (param_5 & 0xffff) * 4;
-    param_2 = param_2 + 0x20;
-    do {
-      if (0x7f < (uVar5 & 0xffffffff)) {
-        uVar5 = uVar5 - 0x80;
-        dataCacheBlockTouch(lVar6 + 0x100);
-      }
-      loadVectorLeftIndexed128(in_r0,lVar6);
-      loadVectorRightIndexed128(0x10,lVar6);
-      loadVectorLeftIndexed128(0x10,lVar6);
-      loadVectorRightIndexed128(0x20,lVar6);
-      loadVectorRightIndexed128(0x2c,lVar6);
-      loadVectorLeftIndexed128(0x1c,lVar6);
-      iVar2 = (int)param_2;
-      puVar1 = (unsigned int *)(iVar2 - 0x10U & 0xfffffff0);
-      *puVar1 = in_register_00010000;
-      puVar1[1] = in_ACC;
-      puVar1[2] = in_register_00010008;
-      puVar1[3] = in_vr0;
-      puVar1 = (unsigned int *)((int)in_r0 + iVar2 & 0xfffffff0);
-      *puVar1 = in_register_000100d0;
-      puVar1[1] = in_register_000100d4;
-      puVar1[2] = in_register_000100d8;
-      puVar1[3] = in_vr13;
-      fn_82805520();
-      uVar4 = uVar4 + 1;
-      uVar5 = lVar3 + uVar5;
-      lVar6 = lVar3 + lVar6;
-      puVar1 = (unsigned int *)(iVar2 - 0x20U & 0xfffffff0);
-      *puVar1 = in_register_00010010;
-      puVar1[1] = in_register_00010014;
-      puVar1[2] = in_register_00010018;
-      puVar1[3] = in_vr1;
-      param_2 = param_2 + 0x30;
-    } while (uVar4 < param_4);
-  }
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[400];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __vector4 v0, v1, v12, v13;
 
+    r10 = (unsigned int)(*(const unsigned short *)((r3)));
+    r30 = r4;
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (4))));
+    r26 = r7;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
+    r10 = (unsigned int)((int)r9 * (int)r10);
+    r10 = (r10 << 2);
+    r31 = r10 + r11;
+    r11 = 128;
+    r29 = (r6 & 0xFFFFu);
+    r4 = 0;
+    r5 = (unsigned int)((int)r29 * (48));
+    r3 = r30;
+    r28 = 128;
+    r3 = (unsigned int)XMemSet(r3, r4, r5);
+    r27 = 0;
+    if (((r29) == (0))) goto L_82801864;
+    r26 = ((r26 << 2) & 0x0003FFFCu);
+    r30 = r30 + (32);
+    r25 = 16;
+L_828017F0:
+    if (((r28) < (128))) goto L_82801804;
+    r28 = r28 + (-128);
+    r11 = 256;
+L_82801804:
+    r11 = 32;
+    v0 = __lvlx((const void *)(r31), (int)(0));
+    v13 = __lvrx((const void *)(r25), (int)(r31));
+    r10 = 44;
+    r9 = 28;
+    v1 = __vor(v0, v13);
+    v12 = __lvlx((const void *)(r25), (int)(r31));
+    r8 = -16;
+    v0 = __lvrx((const void *)(r11), (int)(r31));
+    v0 = __vor(v12, v0);
+    v13 = __lvrx((const void *)(r10), (int)(r31));
+    v12 = __lvlx((const void *)(r9), (int)(r31));
+    v13 = __vor(v12, v13);
+    *(__vector4 *)(((const char *)(r30) + (-16))) = v0;
+    *(__vector4 *)(r30) = v13;
+    v1 = fn_82805520(v1);
+    r11 = -32;
+    r27 = r27 + (1);
+    r28 = r26 + r28;
+    r31 = r26 + r31;
+    *(__vector4 *)(((const char *)(r30) + (-32))) = v1;
+    r30 = r30 + (48);
+    if (((r27) < (r29))) goto L_828017F0;
+L_82801864:
+    return v1;
+}

@@ -1,82 +1,124 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AD17B0();
-extern int fn_82AD1978();
+#include "xdk/vectorintrinsics.h"
+
+extern void fn_82AD17B0();
+extern unsigned int fn_82AD1978();
 extern int fn_82B10048();
 extern int fn_82B84290();
 
-
-int fn_82B10120(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int param_3,unsigned __int64 param_4,
-                 unsigned __int64 param_5,char param_6)
-
+void fn_82B10120(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int iVar5;
-  unsigned __int64 uVar4;
-  unsigned int *puVar6;
-  bool bVar8;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar9;
-  
-  if ((param_6 == '\0') || ((*(unsigned int *)(param_3 + 8) & 0x3f80) != 0x3700)) goto LAB_82b10234;
-  puVar6 = *(unsigned int **)((int)((param_4 + 0xb & 0xffffffff) << 2) + param_3);
-  uVar1 = *puVar6;
-  uVar9 = (unsigned __int64)uVar1 & 0x1f;
-  if (((uVar1 & 0x18) == 0) || ((param_5 & 0x18) == 0)) {
-    if (((uVar1 & 2) != 0) && ((param_5 & 1) != 0)) goto LAB_82b10178;
-    if ((uVar1 & 4) == 0) {
-LAB_82b101a4:
-      bVar8 = true;
-    }
-    else {
-      bVar8 = false;
-      if ((param_5 & 1) == 0) goto LAB_82b101a4;
-    }
-  }
-  else {
-LAB_82b10178:
-    bVar8 = false;
-  }
-  if (bVar8) {
-    if (((uVar1 & 4) != 0) && ((param_5 & 2) != 0)) {
-      uVar9 = uVar9 - 4;
-    }
-    uVar7 = param_5;
-    if ((uVar9 & param_5 & 4) != 0) {
-      uVar9 = uVar9 - 4;
-      uVar7 = param_5 - 4;
-    }
-    if (((uVar9 & 1) != 0) && ((uVar7 & 2) != 0)) {
-      uVar7 = uVar7 - 2;
-    }
-    if (((uVar9 | uVar7) & 0xfffffffe) == 0) {
-      uVar2 = puVar6[3];
-      uVar3 = *(unsigned int *)(uVar2 + 8) >> 7 & 0x7f;
-      if ((uVar3 == 0x7d) || (bVar8 = false, uVar3 == 0x7c)) {
-        bVar8 = true;
-      }
-      if (!bVar8) {
-        param_4 = (unsigned __int64)(uVar1 >> 5) & 3;
-        param_5 = uVar9 | uVar7;
-        param_3 = uVar2;
-      }
-    }
-  }
-LAB_82b10234:
-  iVar5 = fn_82B10048(param_1,param_2,param_3,param_4,param_5);
-  if (iVar5 == 0) {
-    iVar5 = fn_82B84290(param_1);
-    if (param_6 != '\0') {
-      *(unsigned int *)(iVar5 + 8) = *(unsigned int *)(iVar5 + 8) & 0xfeffffe1 | 0x1000002;
-    }
-    uVar4 = fn_82AD17B0(param_1,param_3);
-    puVar6 = (unsigned int *)fn_82AD1978(iVar5,uVar4);
-    *puVar6 = (unsigned int)((param_4 & 0xffffffff) << 5) & 0x360 | 0x2001c80 | *puVar6 & 0xf3fffc80 |
-              (unsigned int)param_5 & 0x1f;
-  }
-  return iVar5;
-}
+    __declspec(align(16)) unsigned char stack_buf[400];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r9 = 0, r10 = 0, r11 = 0, r12 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
 
+    r27 = r3;
+    r29 = r5;
+    r28 = r6;
+    r30 = r7;
+    r26 = (r8 & 0xFFu);
+    if (((r26) == (0))) goto L_82B10234;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (8))));
+    r11 = ((r11) & 0x00003F80u);
+    if (((r11) != (14080))) goto L_82B10234;
+    r11 = r6 + (11);
+    r11 = (r11 << 2);
+    r6 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r5))));
+    r7 = (unsigned int)(*(const unsigned int *)((r6)));
+    r10 = ((r7) & 0x00000018u);
+    r11 = (r7 & 0x1Fu);
+    if (((r10) == (0))) goto L_82B10180;
+    r10 = ((r30) & 0x00000018u);
+    if (((r10) == (0))) goto L_82B10180;
+L_82B10178:
+    r10 = 0;
+    goto L_82B101A8;
+L_82B10180:
+    r10 = ((r11) & 0x00000002u);
+    if (((r10) == (0))) goto L_82B10190;
+    r10 = (r30 & 0x1u);
+    if (((r10) != (0))) goto L_82B10178;
+L_82B10190:
+    r10 = ((r11) & 0x00000004u);
+    if (((r10) == (0))) goto L_82B101A4;
+    r10 = (r30 & 0x1u);
+    r10 = 0;
+    if (((r10) != (0))) goto L_82B101A8;
+L_82B101A4:
+    r10 = 1;
+L_82B101A8:
+    r10 = (r10 & 0xFFu);
+    if (((r10) == (0))) goto L_82B10234;
+    r9 = ((r11) & 0x00000004u);
+    r10 = r30;
+    if (((r9) == (0))) goto L_82B101C8;
+    r9 = ((r30) & 0x00000002u);
+    if (((r9) == (0))) goto L_82B101C8;
+    r11 = r11 + (-4);
+L_82B101C8:
+    r9 = (r11 & r30);
+    r9 = ((r9) & 0x00000004u);
+    if (((r9) == (0))) goto L_82B101DC;
+    r11 = r11 + (-4);
+    r10 = r30 + (-4);
+L_82B101DC:
+    r9 = (r11 & 0x1u);
+    if (((r9) == (0))) goto L_82B101F0;
+    r9 = ((r10) & 0x00000002u);
+    if (((r9) == (0))) goto L_82B101F0;
+    r10 = r10 + (-2);
+L_82B101F0:
+    r9 = (r11 | r10);
+    r11 = (r9 & 0xFFFFFFFEu);
+    if (((r11) != (0))) goto L_82B10234;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (12))));
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
+    if (((r10) == (125))) goto L_82B1021C;
+    r10 = 0;
+    if (((r10) != (124))) goto L_82B10220;
+L_82B1021C:
+    r10 = 1;
+L_82B10220:
+    r10 = (r10 & 0xFFu);
+    if (((r10) != (0))) goto L_82B10234;
+    r29 = r11;
+    r30 = r9;
+L_82B10234:
+    r7 = r30;
+    r6 = r28;
+    r5 = r29;
+    r3 = r27;
+    r3 = (unsigned int)fn_82B10048(r3, r5);
+    if (((r3) != (0))) goto L_82B102C8;
+    r3 = r27;
+    r3 = (unsigned int)fn_82B84290(r3, r5);
+    r31 = r3;
+    if (((r26) == (0))) goto L_82B10278;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
+    r10 = 513;
+    r11 = (r11 & 0xFFFFFFE1u) | ((((r10 << 24) | (r10 >> 8))) & 0x0000001Eu);
+    r11 = (r11 & 0xFEFFFFFFu) | ((((r10 << 24) | (r10 >> 8))) & 0x01000000u);
+    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r11);
+L_82B10278:
+    r4 = r29;
+    r3 = r27;
+    fn_82AD17B0(r3, r4);
+    r4 = r3;
+    r3 = r31;
+    r3 = (unsigned int)fn_82AD1978(r3, r4);
+    r11 = r3;
+    r10 = ((r28 << 5) & 0x000003E0u);
+    r12 = 0xF3FF0000u;
+    r10 = ((r10) & 0xFFFFFF7Fu);
+    r12 = r12 | 0xFC80u;
+    r8 = (unsigned int)(*(const unsigned int *)((r11)));
+    r10 = r10 | 0x2000000u;
+    r9 = (r30 & 0x1Fu);
+    r10 = r10 | 0x1C80u;
+    r8 = (r8 & r12);
+    r3 = r31;
+    r10 = (r10 | r8);
+    r10 = (r10 | r9);
+    *(unsigned int *)((r11)) = (unsigned int)(r10);
+L_82B102C8:
+    return;
+}

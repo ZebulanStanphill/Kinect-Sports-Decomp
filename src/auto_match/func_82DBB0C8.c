@@ -1,125 +1,114 @@
-#define TBLr 0
-extern int fn_82CE5410();
+#include "xdk/vectorintrinsics.h"
+
+extern int KeTlsGetValue();
+extern void fn_82CE5410();
 extern int fn_82DBBD28();
 extern int fn_82DBBF60();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82132BC4;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_8323B4A0;
+extern unsigned int lbl_8323B4A0[];
 
-
-void fn_82DBB0C8(int *param_1,int param_2,int *param_3,int param_4)
-
+void fn_82DBB0C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  unsigned int *puVar3;
-  int in_r0;
-  int iVar4;
-  int iVar5;
-  unsigned short *puVar6;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int in_register_000100c0;
-  unsigned int in_register_000100c4;
-  unsigned int in_register_000100c8;
-  unsigned int in_vr12;
-  unsigned int in_register_000100d0;
-  unsigned int in_register_000100d4;
-  unsigned int in_register_000100d8;
-  unsigned int in_vr13;
-  
-  iVar4 = (**(int (***)())(*param_1 + 0x40))();
-  if (iVar4 != 0) {
-    (**(int (***)())(*param_3 + 0x18))(param_3);
-    iVar5 = KeTlsGetValue(lbl_8323B4A0);
-    puVar1 = *(unsigned int **)(iVar5 + 4);
-    if (puVar1 < *(unsigned int **)(iVar5 + 0xc)) {
-      *puVar1 = "TtSetMassChang";
-      uVar2 = TBLr;
-      puVar1[1] = (int)uVar2;
-      *(unsigned int **)(iVar5 + 4) = puVar1 + 3;
-    }
-    iVar5 = fn_82DBBD28(iVar4,0x18);
-    if (iVar5 == 0) {
-      iVar5 = fn_82CE5410();
-      puVar6 = (unsigned short *)
-               (**(int (***)())(**(int **)(iVar5 + 0x10) + 4))(*(int **)(iVar5 + 0x10),0x40);
-      if (puVar6 == (unsigned short *)0x0) {
-        puVar6 = (unsigned short *)0x0;
-      }
-      else {
-        *puVar6 = 0x18;
-        puVar6[8] = 0x40;
-      }
-      fn_82DBBF60(iVar4,param_3,puVar6);
-      if (param_2 == *(int *)(iVar4 + 0x14)) {
-        puVar1 = (unsigned int *)(in_r0 + param_4 & 0xfffffff0);
-        uVar8 = puVar1[1];
-        uVar9 = puVar1[2];
-        uVar10 = puVar1[3];
-        puVar3 = (unsigned int *)((unsigned int)(puVar6 + 0x10) & 0xfffffff0);
-        *puVar3 = *puVar1;
-        puVar3[1] = uVar8;
-        puVar3[2] = uVar9;
-        puVar3[3] = uVar10;
-        *(unsigned int *)(puVar6 + 0x18) = lbl_82002AE0;
-        puVar1 = (unsigned int *)((int)puVar6 + in_r0 + 0x30 & 0xfffffff0);
-        *puVar1 = in_register_000100c0;
-        puVar1[1] = in_register_000100c4;
-        puVar1[2] = in_register_000100c8;
-        puVar1[3] = in_vr12;
-      }
-      else {
-        *(unsigned int *)(puVar6 + 0x10) = lbl_82002AE0;
-        puVar1 = (unsigned int *)((int)puVar6 + in_r0 + 0x20 & 0xfffffff0);
-        *puVar1 = in_register_000100d0;
-        puVar1[1] = in_register_000100d4;
-        puVar1[2] = in_register_000100d8;
-        puVar1[3] = in_vr13;
-        puVar1 = (unsigned int *)(in_r0 + param_4 & 0xfffffff0);
-        uVar8 = puVar1[1];
-        uVar9 = puVar1[2];
-        uVar10 = puVar1[3];
-        puVar3 = (unsigned int *)((unsigned int)(puVar6 + 0x18) & 0xfffffff0);
-        *puVar3 = *puVar1;
-        puVar3[1] = uVar8;
-        puVar3[2] = uVar9;
-        puVar3[3] = uVar10;
-      }
-    }
-    else {
-      puVar1 = (unsigned int *)(in_r0 + param_4 & 0xfffffff0);
-      uVar8 = puVar1[1];
-      uVar9 = puVar1[2];
-      uVar10 = puVar1[3];
-      iVar7 = 0x20;
-      if (param_2 != *(int *)(iVar4 + 0x14)) {
-        iVar7 = 0x30;
-      }
-      puVar3 = (unsigned int *)(iVar5 + iVar7 & 0xfffffff0);
-      *puVar3 = *puVar1;
-      puVar3[1] = uVar8;
-      puVar3[2] = uVar9;
-      puVar3[3] = uVar10;
-      uVar8 = lbl_82002AE0;
-      if ((*(float *)(iVar5 + 0x2c) == lbl_821AAD20) && (*(float *)(iVar5 + 0x3c) == lbl_821AAD20))
-      {
-        *(unsigned int *)(iVar5 + 0x2c) = lbl_82002AE0;
-        *(unsigned int *)(iVar5 + 0x3c) = uVar8;
-      }
-    }
-    iVar4 = KeTlsGetValue(lbl_8323B4A0);
-    puVar1 = *(unsigned int **)(iVar4 + 4);
-    if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-      *puVar1 = &lbl_82132BC4;
-      uVar2 = TBLr;
-      puVar1[1] = (int)uVar2;
-      *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-    }
-  }
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[400];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0, f13 = 0.0;
+    __vector4 v0, v12, v13;
+    unsigned int ctr = 0;
 
+    r11 = (unsigned int)(*(const unsigned int *)((r3)));
+    r28 = r4;
+    r30 = r5;
+    r27 = r6;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
+    ctr = r10;
+    r3 = ((unsigned int (*)())ctr)();
+    r29 = r3;
+    if (((r3) == (0))) goto L_82DBB290;
+    r11 = (unsigned int)(*(const unsigned int *)((r30)));
+    r3 = r30;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
+    ctr = r10;
+    r3 = ((unsigned int (*)())ctr)();
+    r26 = (unsigned int)&lbl_8323B4A0;
+    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8323B4A0)));
+    r3 = (unsigned int)KeTlsGetValue(r3);
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
+    if (((r11) >= (r9))) goto L_82DBB148;
+    *(unsigned int *)((r11)) = (unsigned int)(r9);
+    r6 = r11 + (12);
+    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
+    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
+L_82DBB148:
+    r4 = 24;
+    r3 = r29;
+    r3 = (unsigned int)fn_82DBBD28(r3, r4);
+    if (((r3) != (0))) goto L_82DBB210;
+    fn_82CE5410();
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
+    r4 = 64;
+    r11 = (unsigned int)(*(const unsigned int *)((r3)));
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
+    ctr = r10;
+    r3 = ((unsigned int (*)())ctr)();
+    if (((r3) == (0))) goto L_82DBB198;
+    r11 = 24;
+    r10 = 64;
+    *(unsigned short *)((r3)) = (unsigned short)(r11);
+    r31 = r3;
+    *(unsigned short *)(((char *)(r3) + (16))) = (unsigned short)(r10);
+    goto L_82DBB19C;
+L_82DBB198:
+    r31 = 0;
+L_82DBB19C:
+    r5 = r31;
+    r4 = r30;
+    r3 = r29;
+    r3 = (unsigned int)fn_82DBBF60(r3, r4, r5);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
+    if (((r28) != (r11))) goto L_82DBB1E4;
+    r10 = 32;
+    v0 = *(const __vector4 *)(r27);
+    r11 = r31 + (48);
+    *(__vector4 *)(((const char *)(r31) + (32))) = v0;
+    *(float *)(((char *)(r31) + (48))) = (float)(f0);
+    v13 = *(const __vector4 *)(r11);
+    v12 = __vspltw(v13, 0x0);
+    *(__vector4 *)(r11) = v12;
+    goto L_82DBB25C;
+L_82DBB1E4:
+    r11 = r31 + (32);
+    r9 = 48;
+    *(float *)(((char *)(r31) + (32))) = (float)(f0);
+    v0 = *(const __vector4 *)(r11);
+    v13 = __vspltw(v0, 0x0);
+    *(__vector4 *)(r11) = v13;
+    v12 = *(const __vector4 *)(r27);
+    *(__vector4 *)(((const char *)(r31) + (48))) = v12;
+    goto L_82DBB25C;
+L_82DBB210:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
+    v0 = *(const __vector4 *)(r27);
+    r11 = 32;
+    if (((r28) == (r11))) goto L_82DBB228;
+    r11 = 48;
+L_82DBB228:
+    *(__vector4 *)(((const char *)(r3) + (int)(r11))) = v0;
+    f13 = (double)(*(const float *)(((char *)(r3) + (44))));
+    if (((f13) != (f0))) goto L_82DBB25C;
+    f13 = (double)(*(const float *)(((char *)(r3) + (60))));
+    if (((f13) != (f0))) goto L_82DBB25C;
+    *(float *)(((char *)(r3) + (44))) = (float)(f0);
+    *(float *)(((char *)(r3) + (60))) = (float)(f0);
+L_82DBB25C:
+    r3 = (unsigned int)KeTlsGetValue(r3, r4, r5);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
+    if (((r11) >= (r10))) goto L_82DBB290;
+    *(unsigned int *)((r11)) = (unsigned int)(r9);
+    r6 = r11 + (12);
+    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
+    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
+L_82DBB290:
+    return;
+}

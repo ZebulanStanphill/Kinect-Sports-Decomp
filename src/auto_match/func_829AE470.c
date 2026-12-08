@@ -1,172 +1,187 @@
-extern unsigned int *auStack_40;
-extern int fn_829AB0F0();
-extern int png_sig_cmp();
-extern int fn_829AB2C8();
-extern int png_read_data();
-extern int png_crc_read();
-extern int fn_829B9AF0();
-extern int fn_829B9C58();
-extern int fn_829B9F20();
-extern int fn_829BA0D8();
-extern int fn_829BA158();
-extern int fn_829BA2F8();
-extern int fn_829BA468();
-extern int fn_829BA6A0();
-extern unsigned int lbl_82052408;
-extern unsigned int lbl_82052410;
-extern unsigned int lbl_82052418;
-extern unsigned int lbl_82052420;
-extern unsigned int lbl_82052428;
-extern unsigned int lbl_82052430;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern unsigned int DAT_82052408;
+extern unsigned int DAT_82052410;
+extern unsigned int DAT_82052418;
+extern unsigned int DAT_82052420;
+extern unsigned int DAT_82052428;
+extern unsigned int DAT_82052430;
+extern void fn_829AB0F0();
+extern int fn_829AB1D8();
+extern void fn_829AB2C8();
+extern unsigned int fn_829B9AF0();
+extern void fn_829B9C58();
+extern void fn_829B9F20();
+extern void fn_829BA0D8();
+extern void fn_829BA158();
+extern void fn_829BA2F8();
+extern void fn_829BA468();
+extern void fn_829BA6A0();
 extern unsigned int lbl_82052438;
+extern int png_crc_read();
+extern int png_read_data();
 
+/* WARNING: Inlined function: __savegprlr_27 */
 
-void fn_829AE470(int param_1,__int64 param_2)
+void fn_829AE470(ulonglong param_1,longlong param_2)
 
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned char *pbVar6;
-  unsigned char *pbVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  unsigned char *pbVar10;
-  unsigned char auStack_40 [64];
+  void *pvVar1;
+  int iVar2;
+  uint uVar3;
+  char *pcVar4;
+  uint uVar5;
+  longlong lVar6;
+  byte *pbVar7;
+  longlong lVar8;
+  longlong lVar9;
+  ulonglong uVar10;
+  undefined1 auStack_40 [16];
   
-  uVar9 = (unsigned __int64)*(unsigned char *)(param_1 + 0x61c);
-  if (uVar9 < 8) {
-    lVar8 = -uVar9 + 8;
-    png_read_data(param_1,uVar9 + param_2 + 0x20,lVar8);
-    *(unsigned char *)(param_1 + 0x61c) = 8;
-    iVar3 = png_sig_cmp(param_2 + 0x20,uVar9,lVar8);
-    if (iVar3 != 0) {
-      if (uVar9 < 4) {
-        iVar3 = png_sig_cmp(param_2 + 0x20,uVar9,-uVar9 + 4);
-        if (iVar3 == 0) goto LAB_829ae4f4;
-        uVar4 = 0xffffffff820524e4;
+  pvVar1 = (void *)param_1;
+  uVar10 = (ulonglong)*(byte *)((int)pvVar1 + 0x61c);
+  if (uVar10 < 8) {
+    lVar9 = -uVar10 + 8;
+    png_read_data(param_1,uVar10 + param_2 + 0x20,lVar9);
+    *(undefined1 *)((int)pvVar1 + 0x61c) = 8;
+    iVar2 = fn_829AB1D8(param_2 + 0x20,uVar10,lVar9);
+    if (iVar2 != 0) {
+      if (uVar10 < 4) {
+        iVar2 = fn_829AB1D8(param_2 + 0x20,uVar10,-uVar10 + 4);
+        if (iVar2 == 0) goto LAB_829ae4f4;
+        pcVar4 = "Not a PNG file";
       }
       else {
 LAB_829ae4f4:
-        uVar4 = 0xffffffff820524bc;
+        pcVar4 = "PNG file corrupted by ASCII conversion";
       }
-      fn_829AB0F0(param_1,uVar4);
+      fn_829AB0F0(pvVar1,pcVar4);
     }
   }
-  pbVar10 = (unsigned char *)(param_1 + 0x60c);
+  lVar9 = param_1 + 0x60c;
 LAB_829ae510:
   png_read_data(param_1,auStack_40,4);
-  uVar4 = fn_829B9AF0(param_1,auStack_40);
-  fn_829AB2C8(param_1);
-  png_crc_read(param_1,pbVar10,4);
-  pbVar6 = &lbl_82052408;
-  pbVar7 = pbVar10;
+  uVar3 = fn_829B9AF0(param_1,auStack_40);
+  fn_829AB2C8((int)pvVar1);
+  png_crc_read(param_1,lVar9,4);
+  pbVar7 = &DAT_82052408;
+  lVar8 = lVar9;
   do {
-    bVar1 = *pbVar7;
-    bVar2 = *pbVar6;
-    if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
+    lVar6 = (ulonglong)*(byte *)lVar8 - (ulonglong)*pbVar7;
+    if (lVar6 != 0) break;
+    lVar8 = lVar8 + 1;
     pbVar7 = pbVar7 + 1;
-    pbVar6 = pbVar6 + 1;
-  } while (pbVar7 != (unsigned char *)(param_1 + 0x610));
-  if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-    fn_829B9C58(param_1,param_2,uVar4);
+  } while ((int)lVar8 != (int)pvVar1 + 0x610);
+  uVar5 = (uint)param_2;
+  if ((int)lVar6 == 0) {
+    fn_829B9C58((int)pvVar1,uVar5,uVar3);
     goto LAB_829ae510;
   }
-  pbVar6 = &lbl_82052420;
-  pbVar7 = pbVar10;
+  pbVar7 = &DAT_82052420;
+  lVar8 = lVar9;
   do {
-    bVar1 = *pbVar7;
-    bVar2 = *pbVar6;
-    if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
+    lVar6 = (ulonglong)*(byte *)lVar8 - (ulonglong)*pbVar7;
+    if (lVar6 != 0) break;
+    lVar8 = lVar8 + 1;
     pbVar7 = pbVar7 + 1;
-    pbVar6 = pbVar6 + 1;
-  } while (pbVar7 != (unsigned char *)(param_1 + 0x610));
-  if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-    fn_829B9F20(param_1,param_2,uVar4);
+  } while ((int)lVar8 != (int)pvVar1 + 0x610);
+  if ((int)lVar6 == 0) {
+    fn_829B9F20((int)pvVar1,uVar5,uVar3);
     goto LAB_829ae510;
   }
-  pbVar6 = &lbl_82052418;
-  pbVar7 = pbVar10;
+  pbVar7 = &DAT_82052418;
+  lVar8 = lVar9;
   do {
-    bVar1 = *pbVar7;
-    bVar2 = *pbVar6;
-    if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
+    lVar6 = (ulonglong)*(byte *)lVar8 - (ulonglong)*pbVar7;
+    if (lVar6 != 0) break;
+    lVar8 = lVar8 + 1;
     pbVar7 = pbVar7 + 1;
-    pbVar6 = pbVar6 + 1;
-  } while (pbVar7 != (unsigned char *)(param_1 + 0x610));
-  if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-    fn_829BA0D8(param_1,param_2,uVar4);
+  } while ((int)lVar8 != (int)pvVar1 + 0x610);
+  if ((int)lVar6 == 0) {
+    fn_829BA0D8((int)pvVar1,uVar5,uVar3);
     goto LAB_829ae510;
   }
-  pbVar6 = &lbl_82052410;
-  pbVar7 = pbVar10;
+  pbVar7 = &DAT_82052410;
+  lVar8 = lVar9;
   do {
-    bVar1 = *pbVar7;
-    bVar2 = *pbVar6;
-    if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
+    lVar6 = (ulonglong)*(byte *)lVar8 - (ulonglong)*pbVar7;
+    if (lVar6 != 0) break;
+    lVar8 = lVar8 + 1;
     pbVar7 = pbVar7 + 1;
-    pbVar6 = pbVar6 + 1;
-  } while (pbVar7 != (unsigned char *)(param_1 + 0x610));
-  if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-    pbVar6 = &lbl_82052428;
-    pbVar7 = pbVar10;
+  } while ((int)lVar8 != (int)pvVar1 + 0x610);
+  if ((int)lVar6 != 0) {
+    pbVar7 = &DAT_82052428;
+    lVar8 = lVar9;
     do {
-      bVar1 = *pbVar7;
-      bVar2 = *pbVar6;
-      if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
+      lVar6 = (ulonglong)*(byte *)lVar8 - (ulonglong)*pbVar7;
+      if (lVar6 != 0) break;
+      lVar8 = lVar8 + 1;
       pbVar7 = pbVar7 + 1;
-      pbVar6 = pbVar6 + 1;
-    } while (pbVar7 != (unsigned char *)(param_1 + 0x610));
-    if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-      fn_829BA158(param_1,param_2,uVar4);
+    } while ((int)lVar8 != (int)pvVar1 + 0x610);
+    if ((int)lVar6 == 0) {
+      fn_829BA158((int)pvVar1,uVar5,uVar3);
     }
     else {
-      pbVar6 = &lbl_82052430;
-      pbVar7 = pbVar10;
+      pbVar7 = &DAT_82052430;
+      lVar8 = lVar9;
       do {
-        bVar1 = *pbVar7;
-        bVar2 = *pbVar6;
-        if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
+        lVar6 = (ulonglong)*(byte *)lVar8 - (ulonglong)*pbVar7;
+        if (lVar6 != 0) break;
+        lVar8 = lVar8 + 1;
         pbVar7 = pbVar7 + 1;
-        pbVar6 = pbVar6 + 1;
-      } while (pbVar7 != (unsigned char *)(param_1 + 0x610));
-      if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-        fn_829BA2F8(param_1,param_2,uVar4);
+      } while ((int)lVar8 != (int)pvVar1 + 0x610);
+      if ((int)lVar6 == 0) {
+        fn_829BA2F8((int)pvVar1,uVar5,uVar3);
       }
       else {
-        pbVar7 = pbVar10;
-        pbVar6 = &lbl_82052438;
+        lVar8 = lVar9;
+        pbVar7 = &lbl_82052438;
         do {
-          bVar1 = *pbVar7;
-          bVar2 = *pbVar6;
-          if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
+          lVar6 = (ulonglong)*(byte *)lVar8 - (ulonglong)*pbVar7;
+          if (lVar6 != 0) break;
+          lVar8 = lVar8 + 1;
           pbVar7 = pbVar7 + 1;
-          pbVar6 = pbVar6 + 1;
-        } while (pbVar7 != (unsigned char *)(param_1 + 0x610));
-        if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-          fn_829BA468();
+        } while ((int)lVar8 != (int)pvVar1 + 0x610);
+        if ((int)lVar6 == 0) {
+          fn_829BA468((int)pvVar1,uVar5,uVar3);
         }
         else {
-          fn_829BA6A0(param_1,param_2,uVar4);
+          fn_829BA6A0((int)pvVar1,uVar5,(longlong)(int)uVar3);
         }
       }
     }
     goto LAB_829ae510;
   }
-  if ((*(unsigned int *)(param_1 + 0x558) & 1) == 0) {
-    uVar5 = 0xffffffff820524a0;
+  if ((*(uint *)((int)pvVar1 + 0x558) & 1) == 0) {
+    pcVar4 = "Missing IHDR before IDAT";
   }
   else {
-    if ((*(char *)(param_1 + 0x616) != '\x03') || ((*(unsigned int *)(param_1 + 0x558) & 2) != 0))
+    if ((*(char *)((int)pvVar1 + 0x616) != '\x03') || ((*(uint *)((int)pvVar1 + 0x558) & 2) != 0))
     goto LAB_829ae770;
-    uVar5 = 0xffffffff82052484;
+    pcVar4 = "Missing PLTE before IDAT";
   }
-  fn_829AB0F0(param_1,uVar5);
+  fn_829AB0F0(pvVar1,pcVar4);
 LAB_829ae770:
-  *(int *)(param_1 + 0x5fc) = (int)uVar4;
-  *(unsigned int *)(param_1 + 0x558) = *(unsigned int *)(param_1 + 0x558) | 4;
+  *(uint *)((int)pvVar1 + 0x5fc) = uVar3;
+  *(uint *)((int)pvVar1 + 0x558) = *(uint *)((int)pvVar1 + 0x558) | 4;
   return;
 }
-

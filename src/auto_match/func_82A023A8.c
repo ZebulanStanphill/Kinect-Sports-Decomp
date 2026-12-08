@@ -1,31 +1,30 @@
-extern unsigned int lbl_821AAD20;
+#include "xdk/vectorintrinsics.h"
 
-
-void fn_82A023A8(int param_1,int param_2,int param_3)
-
+void fn_82A023A8(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned char in_vs42 [16];
-  unsigned char in_vs43 [16];
-  unsigned int in_register_000103f0;
-  unsigned int in_register_000103f4;
-  unsigned int in_register_000103f8;
-  unsigned int in_vr63;
-  
-  iVar2 = param_3 * 0x1f0 + param_1;
-  altv207_13(in_vs43,in_vs42);
-  puVar1 = (unsigned int *)(param_2 * 0x10 + param_1 & 0xfffffff0);
-  *puVar1 = in_register_000103f0;
-  puVar1[1] = in_register_000103f4;
-  puVar1[2] = in_register_000103f8;
-  puVar1[3] = in_vr63;
-  if (*(float *)(iVar2 + 0x49c) == lbl_821AAD20) {
-    *(unsigned int *)((param_2 + 0x103c) * 4 + param_1) = 0;
-    return;
-  }
-  *(unsigned int *)((param_2 + 0x103c) * 4 + param_1) =
-       ((unsigned int)LZCOUNT(*(unsigned int *)(iVar2 + 0x4f0) & 3) >> 5) + 1;
-  return;
-}
+    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    double f0 = 0.0, f13 = 0.0;
+    __vector4 v63;
 
+    r11 = (unsigned int)((int)r5 * (496));
+    r11 = r11 + r3;
+    r10 = 1168;
+    r9 = (r4 << 4);
+    v63 = *(const __vector4 *)(((const char *)(r11) + (1168)));
+    *(__vector4 *)(((const char *)(r9) + (int)(r3))) = v63;
+    f13 = (double)(*(const float *)(((char *)(r11) + (1180))));
+    if (((f13) != (f0))) goto L_82A023E8;
+    r11 = r4 + (4156);
+    r10 = 0;
+    r9 = (r11 << 2);
+    *(unsigned int *)(((const char *)(r9) + (int)(r3))) = (unsigned int)(r10);
+    return;
+L_82A023E8:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1264))));
+    r10 = r4 + (4156);
+    r9 = (r11 & 0x3u);
+    r8 = (r10 << 2);
+    r11 = r11 + (1);
+    *(unsigned int *)(((const char *)(r8) + (int)(r3))) = (unsigned int)(r11);
+    return;
+}

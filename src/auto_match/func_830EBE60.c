@@ -1,0 +1,127 @@
+#include "xdk/vectorintrinsics.h"
+
+extern int fn_830DC560();
+
+__vector4 fn_830EBE60(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+{
+    __declspec(align(16)) unsigned char stack_buf[432];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v59, v60, v61, v62, v63;
+    unsigned int ctr = 0;
+    unsigned int cr6 = 0;
+
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (1160))));
+    r27 = r10;
+    r10 = ((unsigned int)stack) + (96);
+    v0 = __vspltish(0x4);
+    r8 = ((unsigned int)stack) + (96);
+    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (1164))));
+    r9 = ((unsigned int)stack) + (112);
+    r28 = (unsigned int)(*(const unsigned int *)((stack + (260))));
+    r29 = r5;
+    *(unsigned int *)((stack + (96))) = (unsigned int)(r11);
+    r30 = r6;
+    v13 = *(const __vector4 *)(r10);
+    v12 = __vsplth(v13, 0x1);
+    r6 = r27;
+    *(__vector4 *)(r9) = v0;
+    r5 = r31;
+    *(__vector4 *)(r8) = v12;
+    r7 = r28;
+    r3 = r3 + (-1);
+    r3 = (unsigned int)fn_830DC560(r3, r5);
+    v10 = __vspltish(0x8);
+    r6 = 1;
+    v8 = __vspltish(-0x1);
+    v11 = __vspltisb(0x0);
+    r11 = r29;
+    r9 = (r5 & r27);
+    v9 = __vspltish(0x3);
+    v12 = __vspltish(0x0);
+    r10 = r31;
+    r4 = r9 + (3);
+    v8 = __vslh(v8, v10);
+    r9 = (r6 << (r4 & 31));
+    if (((r27) != (0))) goto L_830EBF84;
+    if (((int)(r9) <= (int)(0))) goto L_830EC030;
+    ctr = r9;
+    r9 = 16;
+    r8 = 4;
+L_830EBF10:
+    v0 = *(const __vector4 *)(r10);
+    r7 = ((unsigned int)stack) + (96);
+    v63 = *(const __vector4 *)(((const char *)(r10) + (int)(r9)));
+    r6 = ((unsigned int)stack) + (112);
+    r10 = r10 + (48);
+    v13 = __vsldoi(v0, v63, 4);
+    v10 = __vsldoi(v0, v63, 2);
+    v7 = __vsldoi(v0, v63, 6);
+    v6 = *(const __vector4 *)(r7);
+    v5 = *(const __vector4 *)(r6);
+    v13 = __vadduhm(v10, v13);
+    v4 = __vadduhm(v0, v7);
+    v3 = __vslh(v13, v9);
+    v2 = __vsubshs(v11, v4);
+    v1 = __vadduhm(v13, v3);
+    v31 = __vadduhm(v1, v6);
+    v30 = __vadduhm(v31, v2);
+    v29 = __vsrah(v30, v5);
+    v12 = __vor(v12, v29);
+    __stvewx(v62, (void *)(r11), (int)(0));
+    __stvewx(v62, (void *)(r11), (int)(r8));
+    r11 = r11 + r30;
+    if (--ctr != 0) goto L_830EBF10;
+    v0 = __vand(v12, v8);
+    r3 = 0;
+    v13 = __vcmpgtuhR(v0, v11, &cr6);
+    return v1;
+L_830EBF84:
+    if (((int)(r9) <= (int)(0))) goto L_830EC030;
+    ctr = r9;
+    r10 = r31 + (32);
+    r9 = -32;
+    r8 = -16;
+L_830EBF9C:
+    v0 = *(const __vector4 *)(((const char *)(r10) + (int)(r8)));
+    r7 = ((unsigned int)stack) + (96);
+    v61 = *(const __vector4 *)(r10);
+    r6 = ((unsigned int)stack) + (112);
+    v13 = *(const __vector4 *)(((const char *)(r10) + (int)(r9)));
+    r10 = r10 + (48);
+    v10 = __vsldoi(v0, v61, 4);
+    v7 = __vsldoi(v0, v61, 2);
+    v6 = __vsldoi(v0, v61, 6);
+    v5 = __vsldoi(v13, v0, 4);
+    v4 = __vsldoi(v13, v0, 2);
+    v3 = __vadduhm(v7, v10);
+    v2 = __vsldoi(v13, v0, 6);
+    v1 = __vadduhm(v0, v6);
+    v10 = __vadduhm(v4, v5);
+    v0 = v3;
+    v31 = __vadduhm(v13, v2);
+    v30 = __vsubshs(v11, v1);
+    v29 = __vslh(v10, v9);
+    v28 = __vslh(v0, v9);
+    v27 = __vsubshs(v11, v31);
+    v26 = __vadduhm(v10, v29);
+    v10 = *(const __vector4 *)(r7);
+    v25 = __vadduhm(v0, v28);
+    v0 = *(const __vector4 *)(r6);
+    v24 = __vadduhm(v26, v10);
+    v23 = __vadduhm(v25, v10);
+    v13 = __vadduhm(v24, v27);
+    v22 = __vadduhm(v23, v30);
+    v21 = __vsrah(v13, v0);
+    v20 = __vsrah(v22, v0);
+    v60 = __vor(v12, v21);
+    v12 = __vor(v60, v20);
+    *(__vector4 *)(r11) = v59;
+    r11 = r11 + r30;
+    if (--ctr != 0) goto L_830EBF9C;
+L_830EC030:
+    v0 = __vand(v12, v8);
+    r3 = 0;
+    v13 = __vcmpgtuhR(v0, v11, &cr6);
+    return v1;
+}

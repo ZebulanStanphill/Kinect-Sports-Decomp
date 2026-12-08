@@ -1,0 +1,116 @@
+#include "xdk/vectorintrinsics.h"
+
+void fn_8307E9F8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+{
+    __declspec(align(16)) unsigned char stack_buf[256];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13;
+    unsigned int ctr = 0;
+
+    r11 = ((unsigned int)stack) + (-96);
+    f0 = (double)(*(const float *)((r3)));
+    f13 = (double)(*(const float *)(((char *)(r3) + (4))));
+    r30 = 1;
+    f12 = (double)(*(const float *)(((char *)(r3) + (8))));
+    *(float *)((stack + (-96))) = (float)(f0);
+    *(float *)((stack + (-92))) = (float)(f13);
+    *(float *)((stack + (-88))) = (float)(f12);
+    v0 = *(const __vector4 *)(r11);
+    v13 = v0;
+    if (((int)(r4) <= (int)(1))) goto L_8307EB84;
+    r11 = r4 + (-1);
+    if (((int)(r11) < (int)(4))) goto L_8307EB38;
+    r11 = r4 + (-5);
+    r9 = (r5 << 2);
+    r11 = (r11 >> 2);
+    r10 = r3 - r9;
+    r11 = r11 + (1);
+    r8 = r5 + (2);
+    r31 = r5 + (4);
+    r10 = r10 + r5;
+    r7 = (r8 << 2);
+    r31 = (r31 << 1);
+    ctr = r11;
+    r30 = (r11 << 2);
+    r8 = r10 + (8);
+    r29 = (unsigned int)(-4 - (int)r5);
+    r10 = r7 + r3;
+    r11 = r31 + r3;
+    r7 = r5 + (-4);
+    r31 = r5 + (-8);
+    r28 = (unsigned int)(-8 - (int)r5);
+    r30 = r30 + (1);
+L_8307EA8C:
+    r27 = ((unsigned int)stack) + (-96);
+    f0 = (double)(*(const float *)(((const char *)(r28) + (int)(r11))));
+    r26 = ((unsigned int)stack) + (-96);
+    f13 = (double)(*(const float *)(((const char *)(r29) + (int)(r11))));
+    r25 = ((unsigned int)stack) + (-96);
+    r24 = ((unsigned int)stack) + (-96);
+    *(float *)((stack + (-96))) = (float)(f0);
+    *(float *)((stack + (-92))) = (float)(f13);
+    *(float *)((stack + (-88))) = (float)(f12);
+    v12 = *(const __vector4 *)(r27);
+    v11 = __vminfp(v0, v12);
+    v10 = __vmaxfp(v13, v12);
+    f11 = (double)(*(const float *)(((char *)(r11) + (-8))));
+    f10 = (double)(*(const float *)(((char *)(r11) + (-4))));
+    f9 = (double)(*(const float *)((r11)));
+    *(float *)((stack + (-96))) = (float)(f11);
+    *(float *)((stack + (-92))) = (float)(f10);
+    *(float *)((stack + (-88))) = (float)(f9);
+    v0 = *(const __vector4 *)(r26);
+    v9 = __vminfp(v11, v0);
+    v8 = __vmaxfp(v10, v0);
+    f8 = (double)(*(const float *)(((const char *)(r31) + (int)(r11))));
+    f7 = (double)(*(const float *)(((const char *)(r7) + (int)(r11))));
+    f6 = (double)(*(const float *)(((const char *)(r11) + (int)(r5))));
+    r11 = r9 + r11;
+    *(float *)((stack + (-96))) = (float)(f8);
+    *(float *)((stack + (-92))) = (float)(f7);
+    *(float *)((stack + (-88))) = (float)(f6);
+    v0 = *(const __vector4 *)(r25);
+    v7 = __vminfp(v9, v0);
+    v6 = __vmaxfp(v8, v0);
+    f5 = (double)(*(const float *)(((char *)(r10) + (-8))));
+    f4 = (double)(*(const float *)(((char *)(r10) + (-4))));
+    f3 = (double)(*(const float *)((r10)));
+    r10 = r9 + r10;
+    *(float *)((stack + (-96))) = (float)(f5);
+    *(float *)((stack + (-92))) = (float)(f4);
+    *(float *)((stack + (-88))) = (float)(f3);
+    v13 = *(const __vector4 *)(r24);
+    v0 = __vminfp(v7, v13);
+    v13 = __vmaxfp(v6, v13);
+    if (--ctr != 0) goto L_8307EA8C;
+L_8307EB38:
+    if (((int)(r30) >= (int)(r4))) goto L_8307EB84;
+    r11 = (unsigned int)((int)r30 * (int)r5);
+    r10 = r4 - r30;
+    r11 = r11 + r3;
+    r11 = r11 + (8);
+    ctr = r10;
+L_8307EB54:
+    r10 = ((unsigned int)stack) + (-96);
+    f13 = (double)(*(const float *)((r11)));
+    f12 = (double)(*(const float *)(((char *)(r11) + (-8))));
+    *(float *)((stack + (-88))) = (float)(f13);
+    *(float *)((stack + (-96))) = (float)(f12);
+    f0 = (double)(*(const float *)(((char *)(r11) + (-4))));
+    r11 = r11 + r5;
+    *(float *)((stack + (-92))) = (float)(f0);
+    v12 = *(const __vector4 *)(r10);
+    v0 = __vminfp(v0, v12);
+    v13 = __vmaxfp(v13, v12);
+    if (--ctr != 0) goto L_8307EB54;
+L_8307EB84:
+    v12 = __vspltisw(0x0);
+    r11 = 16;
+    v0 = __vrlimi(v0, v12, 0x1, 0);
+    v13 = __vrlimi(v13, v12, 0x1, 0);
+    *(__vector4 *)(r6) = v0;
+    *(__vector4 *)(((const char *)(r6) + (16))) = v13;
+    return;
+}

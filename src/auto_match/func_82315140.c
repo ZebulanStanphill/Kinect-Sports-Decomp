@@ -1,45 +1,34 @@
-extern unsigned int *auStack_30;
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_58;
-extern unsigned int *auStack_60;
-extern int fn_82368CD8();
-extern unsigned int lbl_821CA460;
-extern unsigned int uStack_14;
-extern unsigned int uStack_18;
-extern unsigned int uStack_1c;
-extern unsigned int uStack_20;
+#include "xdk/vectorintrinsics.h"
 
+extern int fn_82368CD8(unsigned int, __vector4, __vector4, unsigned int, unsigned int);
+extern unsigned int lbl_821CA45C[];
 
-void fn_82315140(int param_1)
-
+void fn_82315140(unsigned int r3)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int in_r0;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  unsigned char auStack_60 [8];
-  unsigned char auStack_58 [24];
-  unsigned char auStack_40 [16];
-  unsigned char auStack_30 [16];
-  unsigned int uStack_20;
-  unsigned char uStack_1c;
-  unsigned int uStack_18;
-  unsigned int uStack_14;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x10);
-  puVar2 = (unsigned int *)((unsigned int)(auStack_30 + in_r0) & 0xfffffff0);
-  *puVar2 = in_register_000104d0;
-  puVar2[1] = in_register_000104d4;
-  puVar2[2] = in_register_000104d8;
-  puVar2[3] = in_vr77;
-  uStack_18 = lbl_821CA460;
-  uStack_14 = 3;
-  uStack_20 = 6;
-  uStack_1c = 0x83;
-  fn_82368CD8(uVar1,auStack_40,auStack_30,auStack_60,auStack_58);
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[432];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
+    double f0 = 0.0;
+    __vector4 v1, v2, v77;
 
+    r11 = (unsigned int)&lbl_821CA45C;
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
+    r10 = ((unsigned int)stack) + (128);
+    r11 = (unsigned int)&lbl_821CA45C;
+    r9 = 3;
+    r8 = 6;
+    r31 = 131;
+    r7 = ((unsigned int)stack) + (88);
+    *(__vector4 *)(r10) = v77;
+    r6 = ((unsigned int)stack) + (80);
+    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
+    r5 = ((unsigned int)stack) + (128);
+    *(float *)((stack + (152))) = (float)(f0);
+    r4 = ((unsigned int)stack) + (112);
+    *(unsigned int *)((stack + (156))) = (unsigned int)(r9);
+    *(unsigned int *)((stack + (144))) = (unsigned int)(r8);
+    *(unsigned char *)((stack + (148))) = (unsigned char)(r31);
+    r3 = (unsigned int)fn_82368CD8(r3, v1, v2, r4, r5);
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
+    return;
+}

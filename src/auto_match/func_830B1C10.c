@@ -1,38 +1,55 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int stack0x00000000;
-extern unsigned int uStack_10;
-extern unsigned __int64 storeVectorElementWordIndexed();
-extern V16 vectorMaximumFloatingPoint();
-extern V16 vectorMergeHighWord();
-extern V16 vectorMultiplyAddFloatingPoint();
-extern V16 vectorNegativeMultiplySubtractFloatingPoint();
-extern V16 vectorReciprocalEstimateFloatingPoint();
-extern void *memcpy(void *, const void *, unsigned int);
+#include "xdk/vectorintrinsics.h"
 
+extern unsigned int lbl_82132D00[];
+extern unsigned int lbl_82132D10[];
+extern float lbl_82132DA0;
 
-double fn_830B1C10(void)
-
+__vector4 fn_830B1C10(unsigned int r3, unsigned int r4)
 {
-  unsigned int uVar1;
-  unsigned char in_vs32 [16];
-  unsigned char auVar2 [16];
-  unsigned char in_vs33 [16];
-  unsigned char in_vs35 [16];
-  unsigned char in_vs36 [16];
-  unsigned char in_vs39 [16];
-  unsigned char auVar3 [16];
-  unsigned char in_vs43 [16];
-  unsigned char auVar4 [16];
-  unsigned char in_vs45 [16];
-  unsigned char in_vs59 [16];
-  unsigned char auVar5 [16];
-  unsigned char auVar6 [16];
-  unsigned int uStack_10;{ V16 _vt0 = vectorMaximumFloatingPoint(in_vs39,in_vs32); memcpy(auVar4, &_vt0, 16); }{ V16 _vt1 = vectorReciprocalEstimateFloatingPoint(auVar4); memcpy(auVar2, &_vt1, 16); }{ V16 _vt2 = vectorMergeHighWord(in_vs36,in_vs45); memcpy(auVar6, &_vt2, 16); }{ V16 _vt3 = vectorMergeHighWord(in_vs35,in_vs33); memcpy(auVar5, &_vt3, 16); }{ V16 _vt4 = vectorNegativeMultiplySubtractFloatingPoint(auVar2,auVar4,in_vs43); memcpy(auVar3, &_vt4, 16); }
-  vectorMergeHighWord(auVar5,auVar6);{ V16 _vt5 = vectorMultiplyAddFloatingPoint(auVar3,auVar2,auVar2); memcpy(auVar2, &_vt5, 16); }
-  vectorMultiplyAddFloatingPoint(auVar2,auVar4,in_vs45);
-  uVar1 = storeVectorElementWordIndexed(in_vs59,0,ZEXT48(&stack0x00000000) - 0x10);
-  *(unsigned int *)(ZEXT48(&stack0x00000000) - 0x10) = uVar1;
-  return (double)uStack_10;
-}
+    __declspec(align(16)) unsigned char stack_buf[256];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    double f1 = 0.0;
+    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v27, v28, v29, v30, v31;
 
+    r11 = (unsigned int)&lbl_82132DA0;
+    v0 = *(const __vector4 *)(r4);
+    r9 = 96;
+    v9 = __vmulfp(v0, v0);
+    r8 = (unsigned int)&lbl_82132DA0;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (116))));
+    r11 = r4 + (16);
+    r5 = (unsigned int)&lbl_82132D10;
+    r7 = 16;
+    v7 = *(const __vector4 *)(((const char *)(r3) + (96)));
+    r3 = (unsigned int)&lbl_82132D10;
+    v0 = *(const __vector4 *)(r8);
+    r6 = (unsigned int)&lbl_82132D00;
+    v12 = __vmaxfp(v7, v0);
+    v6 = *(const __vector4 *)(r11);
+    r11 = 32;
+    v8 = *(const __vector4 *)(r10);
+    v5 = *(const __vector4 *)(((const char *)(r10) + (16)));
+    v3 = __vmsum3fp(v8, v6);
+    v11 = *(const __vector4 *)(r3);
+    v4 = __vmsum3fp(v5, v6);
+    r4 = (unsigned int)&lbl_82132D00;
+    r9 = ((unsigned int)stack) + (-16);
+    v2 = *(const __vector4 *)(((const char *)(r10) + (32)));
+    v1 = __vmsum3fp(v2, v6);
+    v13 = *(const __vector4 *)(r4);
+    v0 = __vrefp(v12);
+    v31 = __vmrghw(v4, v13);
+    v30 = __vmrghw(v3, v1);
+    v10 = __vnmsubfp(v0, v12, v11);
+    v29 = __vmrghw(v30, v31);
+    v12 = __vmulfp(v29, v29);
+    v0 = __vmaddfp(v10, v0, v0);
+    v28 = __vspltw(v0, 0x3);
+    v13 = __vmulfp(v9, v28);
+    v0 = __vmaddfp(v0, v12, v13);
+    v27 = __vmsum3fp(v0, v11);
+    __stvewx(v27, (void *)(r9), (int)(0));
+    f1 = (double)(*(const float *)((stack + (-16))));
+    return v1;
+}

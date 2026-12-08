@@ -1,110 +1,116 @@
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_94;
-extern unsigned int *auStack_b8;
-extern unsigned int *auStack_d4;
-extern unsigned int *auStack_f0;
-extern int fn_8263C700();
-extern int fn_8263C7D8();
-extern int fn_829F5000();
-extern unsigned int uStack_74;
-extern unsigned int uStack_d8;
-extern unsigned int uStack_dc;
-extern unsigned int uStack_e0;
-extern unsigned int uStack_e8;
-extern unsigned int uStack_ec;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
+extern void fn_8263C700();
+extern void fn_8263C7D8();
+extern unsigned int fn_829F5000();
 
-void fn_82A13AD0(__int64 param_1,unsigned __int64 param_2)
+/* WARNING: Inlined function: __savegprlr_23 */
+
+uint fn_82A13AD0(int param_1,int param_2)
 
 {
-  int iVar1;
-  unsigned __int64 *puVar2;
-  unsigned __int64 uVar3;
-  unsigned int *puVar4;
-  unsigned __int64 *puVar5;
-  unsigned int *puVar6;
-  __int64 lVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  unsigned char auStack_f0 [4];
-  unsigned int uStack_ec;
-  unsigned __int64 uStack_e8;
-  unsigned int uStack_e0;
-  unsigned int uStack_dc;
-  unsigned int uStack_d8;
-  unsigned int auStack_d4 [7];
-  unsigned int auStack_b8 [9];
-  unsigned int auStack_94 [8];
-  unsigned int uStack_74;
-  unsigned int auStack_70 [28];
+  undefined8 *puVar1;
+  int iVar2;
+  uint uVar3;
+  int *piVar4;
+  undefined4 *puVar5;
+  undefined8 *puVar6;
+  int *piVar7;
+  undefined4 *puVar8;
+  uint uVar9;
+  int iVar10;
+  longlong lVar11;
+  undefined1 auStack_f0 [4];
+  undefined4 uStack_ec;
+  undefined8 uStack_e8;
+  undefined4 uStack_e0;
+  int iStack_dc;
+  int aiStack_d8 [8];
+  undefined4 uStack_b8;
+  undefined4 auStack_b4 [8];
+  int aiStack_94 [8];
+  undefined4 uStack_74;
+  int aiStack_70 [8];
   
-  iVar1 = (int)param_1;
-  *(int *)(iVar1 + 0x1ab4) = (int)param_2;
-  lVar8 = (param_2 & 0x1fffffff) * 8;
-  lVar7 = 0;
-  uVar9 = 0;
+  *(int *)(param_1 + 0x1ab4) = param_2;
+  iVar10 = 0;
+  uVar3 = 0;
   do {
-    if ((uVar9 & 0xffffffff) == 0) {
-      lVar7 = param_2 * 0x38 + param_1 + 0xc28;
-      fn_8263C7D8(lVar7,0,auStack_f0,0,3);
-      *(unsigned int *)(iVar1 + 0x19d4) = 0;
-      *(unsigned int *)(iVar1 + 0x19d8) = 0;
-      *(unsigned int *)(iVar1 + 0x19dc) = 0;
-      *(unsigned int *)(iVar1 + 0x19d0) = uStack_ec;
+    if (uVar3 == 0) {
+      iVar10 = param_2 * 0x38 + param_1 + 0xc28;
+      fn_8263C7D8(iVar10,0,auStack_f0,(void *)0x0,3);
+      *(undefined4 *)(param_1 + 0x19d4) = 0;
+      *(undefined4 *)(param_1 + 0x19d8) = 0;
+      *(undefined4 *)(param_1 + 0x19dc) = 0;
+      *(undefined4 *)(param_1 + 0x19d0) = uStack_ec;
     }
     else {
-      uVar10 = 0;
-      lVar11 = (lVar8 + uVar9) * 0x38 + param_1 + 0xcd0;
+      uVar9 = 0;
       do {
-        fn_8263C700(lVar11,uVar10,0,auStack_f0,0,3);
-        uVar3 = (uVar9 + 0x19d & 0x3fffffff) * 4 + uVar10;
-        uVar10 = uVar10 + 1;
-        *(unsigned int *)((int)((uVar3 & 0xffffffff) << 2) + iVar1) = uStack_ec;
-      } while ((uVar10 & 0xffffffff) < 4);
-      *(int *)((int)auStack_94 + (int)((uVar9 & 0xffffffff) << 2)) = (int)lVar11;
+        fn_8263C700();
+        iVar2 = (uVar3 + 0x19d) * 4 + uVar9;
+        uVar9 = uVar9 + 1;
+        *(undefined4 *)(iVar2 * 4 + param_1) = uStack_ec;
+      } while (uVar9 < 4);
+      aiStack_94[uVar3] = (param_2 * 8 + uVar3) * 0x38 + param_1 + 0xcd0;
     }
-    lVar11 = (lVar8 + uVar9) * 0x38 + param_1 + 0x1290;
-    fn_8263C7D8(lVar11,0,auStack_f0,0,3);
-    uVar3 = uVar9 + 0x694;
-    uVar10 = uVar9 & 0xffffffff;
-    uVar9 = uVar9 + 1;
-    *(unsigned int *)((int)((uVar3 & 0xffffffff) << 2) + iVar1) = uStack_ec;
-    *(int *)((int)auStack_70 + (int)(uVar10 << 2)) = (int)lVar11;
-  } while ((uVar9 & 0xffffffff) < 8);
-  lVar8 = 9;
-  puVar2 = &uStack_e8;
+    iVar2 = (param_2 * 8 + uVar3) * 0x38 + param_1 + 0x1290;
+    fn_8263C7D8(iVar2,0,auStack_f0,(void *)0x0,3);
+    uVar9 = uVar3 + 1;
+    *(undefined4 *)((uVar3 + 0x694) * 4 + param_1) = uStack_ec;
+    aiStack_70[uVar3] = iVar2;
+    uVar3 = uVar9;
+  } while (uVar9 < 8);
+  lVar11 = 9;
+  puVar1 = &uStack_e8;
   do {
-    puVar5 = puVar2;
-    puVar2 = puVar5 + 1;
-    *puVar2 = 0;
-    lVar8 = lVar8 + -1;
-  } while (lVar8 != 0);
-  *(unsigned int *)(puVar5 + 2) = 0;
-  puVar6 = auStack_94;
+    puVar6 = puVar1;
+    puVar1 = puVar6 + 1;
+    *puVar1 = 0;
+    lVar11 = lVar11 + -1;
+  } while (lVar11 != 0);
+  *(undefined4 *)(puVar6 + 2) = 0;
+  piVar7 = aiStack_94;
   uStack_e0 = 0;
-  puVar4 = auStack_d4;
-  auStack_d4[0] = (unsigned int)lVar7;
-  uStack_d8 = 0xe;
-  lVar7 = 7;
+  piVar4 = aiStack_d8 + 1;
+  aiStack_d8[0] = 0xe;
+  lVar11 = 7;
   do {
-    puVar6 = puVar6 + 1;
-    puVar4 = puVar4 + 1;
-    *puVar4 = *puVar6;
-    lVar7 = lVar7 + -1;
-  } while (lVar7 != 0);
-  puVar6 = &uStack_74;
-  puVar4 = auStack_b8;
-  lVar7 = 8;
+    piVar7 = piVar7 + 1;
+    piVar4 = piVar4 + 1;
+    *piVar4 = *piVar7;
+    lVar11 = lVar11 + -1;
+  } while (lVar11 != 0);
+  puVar8 = &uStack_74;
+  puVar5 = &uStack_b8;
+  lVar11 = 8;
   do {
-    puVar6 = puVar6 + 1;
-    puVar4 = puVar4 + 1;
-    *puVar4 = *puVar6;
-    lVar7 = lVar7 + -1;
-  } while (lVar7 != 0);
-  uStack_dc = (int)param_2;
-  fn_829F5000(2,&uStack_e0,0x4c);
-  return;
+    puVar8 = puVar8 + 1;
+    puVar5 = puVar5 + 1;
+    *puVar5 = *puVar8;
+    lVar11 = lVar11 + -1;
+  } while (lVar11 != 0);
+  iStack_dc = param_2;
+  aiStack_d8[1] = iVar10;
+  uVar3 = fn_829F5000();
+  return uVar3;
 }
-

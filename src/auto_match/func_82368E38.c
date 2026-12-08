@@ -1,37 +1,36 @@
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_c0;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_824FECB8();
 extern int fn_824FFFC0();
-extern unsigned int lbl_8218E210;
-extern unsigned int uStack_a0;
+extern unsigned int lbl_8218E190[];
 
-
-int fn_82368E38(int param_1,int param_2)
-
+void fn_82368E38(unsigned int r3, unsigned int r4)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int in_r0;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned char auStack_c0 [32];
-  unsigned int uStack_a0;
-  unsigned char auStack_80 [112];
-  
-  uVar3 = fn_824FECB8(*(unsigned int *)(param_2 + 0xe10),auStack_80);
-  uStack_a0 = 0;
-  fn_824FFFC0(uVar3,(double)lbl_8218E210,auStack_80);
-  puVar1 = (unsigned int *)((unsigned int)(auStack_c0 + in_r0) & 0xfffffff0);
-  uVar4 = puVar1[1];
-  uVar5 = puVar1[2];
-  uVar6 = puVar1[3];
-  puVar2 = (unsigned int *)(in_r0 + param_1 & 0xfffffff0);
-  *puVar2 = *puVar1;
-  puVar2[1] = uVar4;
-  puVar2[2] = uVar5;
-  puVar2[3] = uVar6;
-  return param_1;
-}
+    __declspec(align(16)) unsigned char stack_buf[528];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r6 = 0, r7 = 0, r8 = 0, r10 = 0, r11 = 0, r31 = 0;
+    double f2 = 0.0;
+    __vector4 v0;
 
+    r11 = r4;
+    r4 = ((unsigned int)stack) + (144);
+    r31 = r3;
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3600))));
+    r3 = (unsigned int)fn_824FECB8(r3, r4);
+    r11 = 0;
+    r10 = (unsigned int)&lbl_8218E190;
+    *(unsigned int *)((stack + (112))) = (unsigned int)(r11);
+    r8 = ((unsigned int)stack) + (128);
+    r11 = (unsigned int)&lbl_8218E190;
+    r7 = ((unsigned int)stack) + (80);
+    r6 = ((unsigned int)stack) + (96);
+    r3 = ((unsigned int)stack) + (144);
+    f2 = (double)(*(const float *)(((char *)(r11) + (128))));
+    r3 = (unsigned int)fn_824FFFC0(r3, r4);
+    r11 = ((unsigned int)stack) + (80);
+    r3 = r31;
+    v0 = *(const __vector4 *)(r11);
+    *(__vector4 *)(r31) = v0;
+    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
+    return;
+}

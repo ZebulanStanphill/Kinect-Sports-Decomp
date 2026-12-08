@@ -1,40 +1,57 @@
-typedef unsigned char bool;
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
 #define true 1
 #define false 0
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_90;
-extern int fn_82A29A38();
-extern unsigned int stack0x00000000;
-extern unsigned int uStack_b0;
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
+extern void fn_82A29A38();
 
-void fn_82AA0958(unsigned __int64 param_1,unsigned __int64 param_2,int (**param_3)(),unsigned __int64 param_4,char param_5
-                  ,char param_6)
+/* WARNING: Inlined function: __savegprlr_17 */
+
+void fn_82AA0958(ulonglong param_1,ulonglong param_2,code *param_3,undefined8 param_4,char param_5,
+                char param_6)
 
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
+  unsigned int stack0x00000000 = 0;
+
+  undefined4 uVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  undefined4 uVar4;
   int iVar5;
   int iVar6;
-  unsigned int *puVar7;
-  unsigned int *puVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  unsigned int uVar11;
+  undefined4 *puVar7;
+  uint *puVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  uint uVar11;
   bool bVar12;
-  __int64 lVar13;
-  unsigned __int64 uVar14;
-  unsigned __int64 uVar15;
-  unsigned int uVar16;
-  unsigned __int64 uVar17;
-  unsigned __int64 uVar18;
-  unsigned __int64 uVar19;
-  unsigned __int64 uVar20;
-  unsigned __int64 uVar21;
-  unsigned int uStack_b0;
-  unsigned int auStack_90 [36];
+  longlong lVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  uint uVar16;
+  ulonglong uVar17;
+  ulonglong uVar18;
+  ulonglong uVar19;
+  ulonglong uVar20;
+  ulonglong uVar21;
+  uint uStack_b0;
+  uint auStack_90 [4];
   
   iVar6 = (int)param_1;
   if (param_5 != '\0') {
@@ -45,14 +62,14 @@ void fn_82AA0958(unsigned __int64 param_1,unsigned __int64 param_2,int (**param_
         if ((uVar18 & 0xffffffff) <= (uVar20 & 0xffffffff)) break;
         uVar14 = (uVar20 & 0xffffffff) / 6;
         iVar5 = (int)(uVar14 >> 1) * 0xc;
-        uVar4 = *(unsigned int *)(iVar5 + iVar6);
-        puVar7 = (unsigned int *)(iVar5 + iVar6);
+        uVar4 = *(undefined4 *)(iVar5 + iVar6);
+        puVar7 = (undefined4 *)(iVar5 + iVar6);
         lVar13 = (uVar14 & 1) * 8 + (ZEXT48(&stack0x00000000) - 0xa0);
         uVar1 = puVar7[1];
         uVar2 = puVar7[2];
-        puVar8 = (unsigned int *)lVar13;
+        puVar8 = (uint *)lVar13;
         if (((1 << (puVar8[1] >> 0xc & 0xf) & 0x607eU) != 0) && ((int)uVar18 == -1)) {
-          uVar18 = ((unsigned __int64)*puVar8 & 0xfff) * 0xc;
+          uVar18 = ((ulonglong)*puVar8 & 0xfff) * 0xc;
         }
         (*param_3)(lVar13,0,0,0,uVar14,param_4);
         uVar20 = uVar20 + 6;
@@ -63,7 +80,7 @@ void fn_82AA0958(unsigned __int64 param_1,unsigned __int64 param_2,int (**param_
     }
   }
   if (param_6 != '\0') {
-    uVar20 = (unsigned __int64)uStack_b0;
+    uVar20 = (ulonglong)uStack_b0;
     uVar18 = 0xffffffffffffffff;
     do {
       uVar16 = 0xffffffff;
@@ -74,28 +91,28 @@ void fn_82AA0958(unsigned __int64 param_1,unsigned __int64 param_2,int (**param_
       }
       do {
         uVar16 = uVar16 + 1;
-        uVar15 = (__int64)((int)uVar16 >> 1) + (unsigned __int64)((int)uVar16 < 0 && (uVar16 & 1) != 0);
+        uVar15 = (longlong)((int)uVar16 >> 1) + (ulonglong)((int)uVar16 < 0 && (uVar16 & 1) != 0);
         if ((uVar15 & 0xffffffff) == (uVar18 & 0xffffffff)) break;
-        puVar8 = (unsigned int *)((int)uVar15 * 0xc + iVar6);
+        puVar8 = (uint *)((int)uVar15 * 0xc + iVar6);
         uVar11 = uVar16 * 8 & 8;
         auStack_90[0] = *puVar8;
         auStack_90[1] = puVar8[1] & 0xffff;
         auStack_90[2] = puVar8[2] << 0x10 | puVar8[1] >> 0x10;
         auStack_90[3] = puVar8[2] >> 0x10;
-        uVar3 = *(unsigned int *)((int)auStack_90 + uVar11 + 4);
+        uVar3 = *(uint *)((int)auStack_90 + uVar11 + 4);
         if ((uVar3 & 0x800) != 0) {
           fn_82A29A38();
         }
         if ((1 << (uVar3 >> 0xc & 0xf) & 0x607eU) != 0) {
-          uVar11 = *(unsigned int *)((int)auStack_90 + uVar11);
-          uVar15 = (unsigned __int64)uVar11 & 0xfff;
+          uVar11 = *(uint *)((int)auStack_90 + uVar11);
+          uVar15 = (ulonglong)uVar11 & 0xfff;
           if ((int)uVar18 == -1) {
             uVar18 = uVar15;
             uVar20 = uVar15;
           }
-          uVar17 = (unsigned __int64)(uVar11 >> 0xc) & 7;
-          uVar19 = (unsigned __int64)(uVar11 >> 0x10) & 0xfff;
-          uVar21 = ((unsigned __int64)uVar3 & 3) << 4 | (unsigned __int64)(uVar11 >> 0x1c);
+          uVar17 = (ulonglong)(uVar11 >> 0xc) & 7;
+          uVar19 = (ulonglong)(uVar11 >> 0x10) & 0xfff;
+          uVar21 = ((ulonglong)uVar3 & 3) << 4 | (ulonglong)(uVar11 >> 0x1c);
           lVar13 = uVar15 * 0xc + param_1;
           if ((uVar11 >> 0xc & 7) != 0) {
             do {
@@ -122,4 +139,3 @@ void fn_82AA0958(unsigned __int64 param_1,unsigned __int64 param_2,int (**param_
   }
   return;
 }
-

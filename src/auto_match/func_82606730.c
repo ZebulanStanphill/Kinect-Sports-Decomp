@@ -1,72 +1,69 @@
-extern int fn_82606610();
-extern int fn_826066A0();
+#include "xdk/vectorintrinsics.h"
+
 extern int XMemSet();
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_821CE890;
-extern unsigned int lbl_831BF720;
-extern unsigned int lbl_831BF728;
+extern void fn_82606610();
+extern void fn_826066A0();
+extern unsigned int lbl_821CE890[];
+extern unsigned int lbl_831BF6F0[];
+extern float ltcg_pool_0_0f;
 
-
-void fn_82606730(int param_1)
-
+void fn_82606730(unsigned int r3)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int in_r0;
-  unsigned int *puVar4;
-  __int64 lVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  
-  *(unsigned int *)(param_1 + 0x40) = 0;
-  *(unsigned int *)(param_1 + 0x44) = 0;
-  *(unsigned int *)(param_1 + 0x48) = 1;
-  *(unsigned int *)(param_1 + 0x4c) = 0;
-  fn_82606610();
-  fn_826066A0(param_1);
-  *(unsigned int *)(param_1 + 0x88) = lbl_831BF720;
-  uVar3 = lbl_831BF728;
-  uVar2 = ltcg_pool_0_0f;
-  puVar4 = (unsigned int *)((unsigned int)(&lbl_821CE890 + in_r0) & 0xfffffff0);
-  uVar6 = *puVar4;
-  uVar7 = puVar4[1];
-  uVar8 = puVar4[2];
-  uVar9 = puVar4[3];
-  lVar5 = 6;
-  puVar4 = (unsigned int *)(param_1 + 0x144);
-  *(unsigned int *)(param_1 + 0xb4) = 0;
-  *(unsigned int *)(param_1 + 0x8c) = uVar3;
-  *(unsigned int *)(param_1 + 0x140) = 1;
-  *(unsigned int *)(param_1 + 0x114) = uVar2;
-  *(unsigned int *)(param_1 + 0x144) = 0xffffffff;
-  *(unsigned int *)(param_1 + 0x118) = uVar2;
-  *(unsigned int *)(param_1 + 0x11c) = uVar2;
-  *(unsigned int *)(param_1 + 0x124) = uVar2;
-  puVar1 = (unsigned int *)(param_1 + 0x90U & 0xfffffff0);
-  *puVar1 = uVar6;
-  puVar1[1] = uVar7;
-  puVar1[2] = uVar8;
-  puVar1[3] = uVar9;
-  puVar1 = (unsigned int *)(param_1 + 0x130U & 0xfffffff0);
-  *puVar1 = in_register_000104d0;
-  puVar1[1] = in_register_000104d4;
-  puVar1[2] = in_register_000104d8;
-  puVar1[3] = in_vr77;
-  do {
-    puVar4 = puVar4 + 1;
-    *puVar4 = 0;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
-  *(unsigned short *)(param_1 + 0xb0) = 0;
-  *(unsigned int *)(param_1 + 0xa4) = *(unsigned int *)(param_1 + 0xa0);
-  XMemSet(param_1 + 0x160,0,0x100);
-  return;
-}
+    __declspec(align(16)) unsigned char stack_buf[368];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0, f13 = 0.0;
+    __vector4 v0, v77;
+    unsigned int ctr = 0;
 
+    r30 = 0;
+    r29 = 1;
+    *(unsigned int *)(((char *)(r3) + (64))) = (unsigned int)(r30);
+    r31 = r3;
+    *(unsigned int *)(((char *)(r3) + (68))) = (unsigned int)(r30);
+    *(unsigned int *)(((char *)(r3) + (72))) = (unsigned int)(r29);
+    *(unsigned int *)(((char *)(r3) + (76))) = (unsigned int)(r30);
+    fn_82606610(r3);
+    r3 = r31;
+    fn_826066A0(r3);
+    r11 = (unsigned int)&lbl_831BF6F0;
+    r10 = (unsigned int)&lbl_821CE890;
+    r8 = (unsigned int)&lbl_831BF6F0;
+    r9 = (unsigned int)&lbl_821CE890;
+    r11 = 6;
+    r7 = (unsigned int)&ltcg_pool_0_0f;
+    r6 = 144;
+    r5 = 304;
+    f13 = (double)(*(const float *)(((char *)(r8) + (48))));
+    r4 = -1;
+    *(float *)(((char *)(r31) + (136))) = (float)(f13);
+    r10 = r31 + (328);
+    v0 = *(const __vector4 *)(r9);
+    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    ctr = r11;
+    r9 = r30;
+    r11 = r10 + (-4);
+    f13 = (double)(*(const float *)(((char *)(r8) + (56))));
+    *(unsigned int *)(((char *)(r31) + (180))) = (unsigned int)(r30);
+    *(float *)(((char *)(r31) + (140))) = (float)(f13);
+    *(unsigned int *)(((char *)(r31) + (320))) = (unsigned int)(r29);
+    *(float *)(((char *)(r31) + (276))) = (float)(f0);
+    *(unsigned int *)(((char *)(r31) + (324))) = (unsigned int)(r4);
+    *(float *)(((char *)(r31) + (280))) = (float)(f0);
+    *(float *)(((char *)(r31) + (284))) = (float)(f0);
+    *(float *)(((char *)(r31) + (292))) = (float)(f0);
+    *(__vector4 *)(((const char *)(r31) + (144))) = v0;
+    *(__vector4 *)(((const char *)(r31) + (304))) = v77;
+L_826067D4:
+    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r9);
+    r11 = (unsigned int)(((char *)(r11) + (4)));
+    if (--ctr != 0) goto L_826067D4;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (160))));
+    r5 = 256;
+    *(unsigned short *)(((char *)(r31) + (176))) = (unsigned short)(r30);
+    r4 = 0;
+    r3 = r31 + (352);
+    *(unsigned int *)(((char *)(r31) + (164))) = (unsigned int)(r11);
+    r3 = (unsigned int)XMemSet(r3, r4, r5);
+    return;
+}

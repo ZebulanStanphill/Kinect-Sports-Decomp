@@ -1,114 +1,113 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-#define TBLr 0
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_80;
+#include "xdk/vectorintrinsics.h"
+
+extern int KeTlsGetValue();
 extern int fn_82CE50D8();
-extern unsigned int lbl_82132BC4;
-extern unsigned int lbl_8323B4A0;
-extern unsigned int uStack_78;
-extern V16 vectorMergeHighWord();
-extern V16 vectorSubtractFloatingPoint();
-extern void *memcpy(void *, const void *, unsigned int);
+extern unsigned int lbl_82132D00[];
+extern unsigned int lbl_8323B4A0[];
 
-
-char * fn_82D3D350(char *param_1,int param_2,int param_3,int param_4)
-
+__vector4 fn_82D3D350(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
 {
-  unsigned int *puVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  unsigned int *puVar4;
-  int in_r0;
-  int iVar5;
-  unsigned __int64 *puVar6;
-  unsigned __int64 *puVar7;
-  __int64 lVar8;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs33 [16];
-  unsigned char in_vs34 [16];
-  unsigned char in_vs43 [16];
-  unsigned char in_vs44 [16];
-  unsigned char auVar9 [16];
-  unsigned char auVar10 [16];
-  unsigned char auVar11 [16];
-  unsigned char auVar12 [16];
-  unsigned char in_vs60 [16];
-  unsigned char in_vs61 [16];
-  unsigned char in_vs62 [16];
-  unsigned char in_vs63 [16];
-  unsigned int uVar13;
-  unsigned int uVar14;
-  unsigned int uVar15;
-  unsigned int in_register_00010160;
-  unsigned int in_register_00010164;
-  unsigned int in_register_00010168;
-  unsigned int in_vr22;
-  unsigned int in_register_00010170;
-  unsigned int in_register_00010174;
-  unsigned int in_register_00010178;
-  unsigned int in_vr23;
-  unsigned char auStack_80 [8];
-  unsigned __int64 uStack_78;
-  unsigned char auStack_70 [16];
-  unsigned char auStack_60 [96];
-  
-  iVar5 = KeTlsGetValue(lbl_8323B4A0);
-  puVar1 = *(unsigned int **)(iVar5 + 4);
-  if (puVar1 < *(unsigned int **)(iVar5 + 0xc)) {
-    *puVar1 = "TtrcConvTransl";
-    uVar3 = TBLr;
-    puVar1[1] = (int)uVar3;
-    *(unsigned int **)(iVar5 + 4) = puVar1 + 3;
-  }
-  puVar6 = &uStack_78;
-  puVar7 = (unsigned __int64 *)(param_3 + -8);
-  lVar8 = 6;
-  do {
-    puVar7 = puVar7 + 1;
-    puVar6 = puVar6 + 1;
-    *puVar6 = *puVar7;
-    lVar8 = lVar8 + -1;
-  } while (lVar8 != 0);
-  vectorSubtractFloatingPoint(in_vs32,in_vs43);
-  vectorSubtractFloatingPoint(in_vs44,in_vs43);
-  *(int *)(param_4 + 0x40) = *(int *)(param_4 + 0x40) + 1;
-  piVar2 = *(int **)(param_2 + 0x18);{ V16 _vt0 = vectorMergeHighWord(in_vs34,in_vs32); memcpy(auVar12, &_vt0, 16); }{ V16 _vt1 = vectorMergeHighWord(in_vs63,in_vs33); memcpy(auVar11, &_vt1, 16); }{ V16 _vt2 = vectorMergeHighWord(in_vs62,in_vs32); memcpy(auVar10, &_vt2, 16); }{ V16 _vt3 = vectorMergeHighWord(in_vs60,in_vs61); memcpy(auVar9, &_vt3, 16); }
-  vectorMergeHighWord(auVar11,auVar12);
-  vectorMergeHighWord(auVar9,auVar10);
-  puVar1 = (unsigned int *)((unsigned int)(auStack_70 + in_r0) & 0xfffffff0);
-  *puVar1 = in_register_00010170;
-  puVar1[1] = in_register_00010174;
-  puVar1[2] = in_register_00010178;
-  puVar1[3] = in_vr23;
-  puVar1 = (unsigned int *)((unsigned int)(auStack_60 + in_r0) & 0xfffffff0);
-  *puVar1 = in_register_00010160;
-  puVar1[1] = in_register_00010164;
-  puVar1[2] = in_register_00010168;
-  puVar1[3] = in_vr22;
-  (**(int (***)())(*piVar2 + 0x20))(param_1,piVar2,auStack_70,param_4);
-  *(int *)(param_4 + 0x40) = *(int *)(param_4 + 0x40) + -1;
-  if (*param_1 != '\0') {
-    puVar1 = (unsigned int *)(in_r0 + param_4 & 0xfffffff0);
-    uVar13 = puVar1[1];
-    uVar14 = puVar1[2];
-    uVar15 = puVar1[3];
-    puVar4 = (unsigned int *)((unsigned int)(auStack_80 + in_r0) & 0xfffffff0);
-    *puVar4 = *puVar1;
-    puVar4[1] = uVar13;
-    puVar4[2] = uVar14;
-    puVar4[3] = uVar15;
-    fn_82CE50D8(param_4,param_2 + 0x20,auStack_80);
-    *(unsigned int *)((*(int *)(param_4 + 0x40) + 8) * 4 + param_4) = 0;
-  }
-  iVar5 = KeTlsGetValue(lbl_8323B4A0);
-  puVar1 = *(unsigned int **)(iVar5 + 4);
-  if (puVar1 < *(unsigned int **)(iVar5 + 0xc)) {
-    *puVar1 = &lbl_82132BC4;
-    uVar3 = TBLr;
-    puVar1[1] = (int)uVar3;
-    *(unsigned int **)(iVar5 + 4) = puVar1 + 3;
-  }
-  return param_1;
-}
+    __declspec(align(16)) unsigned char stack_buf[464];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
+    unsigned int ctr = 0;
 
+    r26 = (unsigned int)&lbl_8323B4A0;
+    r27 = r3;
+    r28 = r4;
+    r29 = r5;
+    r30 = r6;
+    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8323B4A0)));
+    r3 = (unsigned int)KeTlsGetValue(r3);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
+    if (((r11) >= (r10))) goto L_82D3D3A4;
+    *(unsigned int *)((r11)) = (unsigned int)(r9);
+    r6 = r11 + (12);
+    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
+    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
+L_82D3D3A4:
+    r9 = 6;
+    r10 = ((unsigned int)stack) + (88);
+    r11 = r29 + (-8);
+    ctr = r9;
+L_82D3D3B4:
+    if (--ctr != 0) goto L_82D3D3B4;
+    r31 = r28 + (32);
+    v0 = *(const __vector4 *)(r29);
+    r9 = 48;
+    r11 = 16;
+    r10 = 32;
+    r8 = (unsigned int)&lbl_82132D00;
+    v13 = *(const __vector4 *)(r31);
+    r7 = ((unsigned int)stack) + (96);
+    v11 = *(const __vector4 *)(((const char *)(r31) + (48)));
+    v4 = v13;
+    v10 = v11;
+    v12 = *(const __vector4 *)(((const char *)(r29) + (16)));
+    v9 = __vsubfp(v0, v11);
+    v7 = *(const __vector4 *)(((const char *)(r31) + (16)));
+    v5 = *(const __vector4 *)(((const char *)(r31) + (32)));
+    v6 = v7;
+    v3 = v5;
+    r4 = (unsigned int)&lbl_82132D00;
+    v8 = __vsubfp(v12, v10);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
+    r8 = ((unsigned int)stack) + (112);
+    r3 = r11 + (1);
+    r6 = r30;
+    v0 = *(const __vector4 *)(r4);
+    *(unsigned int *)(((char *)(r30) + (64))) = (unsigned int)(r3);
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (24))));
+    r5 = ((unsigned int)stack) + (96);
+    r3 = r27;
+    v2 = __vmsum3fp(v7, v9);
+    v1 = __vmsum3fp(v5, v9);
+    v31 = __vmsum3fp(v13, v9);
+    v30 = __vmsum3fp(v6, v8);
+    v29 = __vmsum3fp(v3, v8);
+    v28 = __vmsum3fp(v4, v8);
+    v27 = __vmrghw(v2, v0);
+    v26 = __vmrghw(v31, v1);
+    v25 = __vmrghw(v30, v0);
+    v24 = __vmrghw(v28, v29);
+    v23 = __vmrghw(v26, v27);
+    v22 = __vmrghw(v24, v25);
+    *(__vector4 *)(r7) = v23;
+    *(__vector4 *)(r8) = v22;
+    r11 = (unsigned int)(*(const unsigned int *)((r4)));
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
+    ctr = r10;
+    r3 = ((unsigned int (*)())ctr)();
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
+    r9 = r11 + (-1);
+    *(unsigned int *)(((char *)(r30) + (64))) = (unsigned int)(r9);
+    r8 = (unsigned int)(*(const unsigned char *)((r27)));
+    if (((r8) == (0))) goto L_82D3D4C0;
+    r11 = ((unsigned int)stack) + (80);
+    v0 = *(const __vector4 *)(r30);
+    r5 = ((unsigned int)stack) + (80);
+    r4 = r31;
+    r3 = r30;
+    *(__vector4 *)(r11) = v0;
+    r3 = (unsigned int)fn_82CE50D8(r3, r4, r5);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
+    r10 = 0;
+    r9 = r11 + (8);
+    r8 = (r9 << 2);
+    *(unsigned int *)(((const char *)(r8) + (int)(r30))) = (unsigned int)(r10);
+L_82D3D4C0:
+    r3 = (unsigned int)KeTlsGetValue(r3, r4, r5);
+    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
+    r10 = r3;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
+    if (((r11) >= (r9))) goto L_82D3D4F8;
+    *(unsigned int *)((r11)) = (unsigned int)(r8);
+    r5 = r11 + (12);
+    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r7);
+    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r5);
+L_82D3D4F8:
+    r3 = r27;
+    return v1;
+}

@@ -1,27 +1,43 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
 extern int fn_8227CB30();
 extern int fn_824558D8();
 extern int fn_825521F0();
 extern unsigned int lbl_821BA96C;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int uStack_2c;
 
-
-void fn_82455740(float *param_1,unsigned __int64 param_2)
+int fn_82455740(float *param_1)
 
 {
-  unsigned __int64 uVar1;
-  unsigned char **ppuStack_30;
-  unsigned __int64 uStack_2c;
-  unsigned char ***pppuStack_20;
+  void *pvVar1;
+  int iVar2;
+  undefined *puStack_30;
+  undefined8 uStack_2c;
+  undefined **ppuStack_20;
   
-  uVar1 = fn_8227CB30(param_1 + 4);
-  pppuStack_20 = &ppuStack_30;
-  ppuStack_30 = &lbl_821BA96C;
-  param_1[2] = ltcg_pool_0_0f;
+  pvVar1 = (void *)fn_8227CB30(param_1 + 4);
+  ppuStack_20 = &puStack_30;
+  puStack_30 = &lbl_821BA96C;
+  param_1[2] = 0.0;
   uStack_2c = CONCAT44(fn_824558D8,param_1);
-  fn_825521F0((double)lbl_821CA460,(double)*param_1,uVar1,param_2,&ppuStack_30);
-  return;
+  iVar2 = fn_825521F0(1.0,*param_1,pvVar1);
+  return iVar2;
 }
-

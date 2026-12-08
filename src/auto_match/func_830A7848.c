@@ -1,0 +1,78 @@
+#include "xdk/vectorintrinsics.h"
+
+__vector4 fn_830A7848(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+{
+    __declspec(align(16)) unsigned char stack_buf[256];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    double f0 = 0.0;
+    __vector4 v0, v1, v2, v3, v4, v5, v8, v9, v10, v11, v12, v13, v29, v30, v31, v84, v85, v86, v87, v88, v89, v90, v91, v92;
+
+    r11 = (r3 << 1);
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (24))));
+    r9 = r5;
+    r11 = r3 + r11;
+    r7 = (r3 << 2);
+    r5 = (r4 << 2);
+    r30 = r11 + r4;
+    r11 = r7 + r8;
+    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (36))));
+    r8 = r4 + r5;
+    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (20))));
+    r28 = (r3 << 6);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (28))));
+    r30 = (r30 << 5);
+    r24 = (unsigned int)(*(const unsigned int *)((r9)));
+    r5 = (r8 << 2);
+    r7 = r28 + r29;
+    r8 = r30 + r31;
+    r31 = (unsigned int)(*(const unsigned int *)((r11)));
+    r7 = r5 + r7;
+    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
+    r11 = r10 + r31;
+    r10 = r5 + r10;
+    r25 = 32;
+    r27 = 80;
+    v84 = *(const __vector4 *)(r8);
+    r9 = 16;
+    v12 = v84;
+    v13 = v84;
+    r5 = 20;
+    r31 = 64;
+    v90 = *(const __vector4 *)(((const char *)(r10) + (32)));
+    r26 = 48;
+    v11 = *(const __vector4 *)(((const char *)(r10) + (80)));
+    r30 = ((unsigned int)stack) + (-80);
+    v10 = __vsubfp(v90, v11);
+    v85 = *(const __vector4 *)(((const char *)(r8) + (16)));
+    v0 = *(const __vector4 *)(((const char *)(r11) + (80)));
+    v8 = __vmulfp(v11, v85);
+    v87 = *(const __vector4 *)(((const char *)(r11) + (32)));
+    r8 = (r3 << 3);
+    v9 = __vsubfp(v87, v0);
+    v5 = __lvlx((const void *)(r7), (int)(20));
+    v3 = __lvlx((const void *)(r7), (int)(16));
+    v4 = __vspltw(v5, 0x0);
+    v2 = *(const __vector4 *)(((const char *)(r24) + (64)));
+    v1 = __vspltw(v3, 0x0);
+    v31 = __vspltw(v2, 0x0);
+    v86 = *(const __vector4 *)(((const char *)(r11) + (16)));
+    v88 = *(const __vector4 *)(((const char *)(r11) + (48)));
+    r11 = r8 + r4;
+    v89 = *(const __vector4 *)(((const char *)(r10) + (16)));
+    v30 = __vmulfp(v85, v1);
+    r4 = r11 + (4);
+    v11 = __vmulfp(v1, v31);
+    v91 = *(const __vector4 *)(((const char *)(r10) + (48)));
+    r3 = (r4 << 2);
+    v10 = __vmulfp(v10, v85);
+    v12 = __vmaddfp(v0, v12, v8);
+    v0 = __vmaddfp(v9, v13, v10);
+    v0 = __vmulfp(v0, v4);
+    v0 = __vrlimi(v0, v30, 0x1, 0);
+    v29 = __vmsum4fp(v92, v0);
+    __stvewx(v29, (void *)(r30), (int)(0));
+    f0 = (double)(*(const float *)((stack + (-80))));
+    *(float *)(((const char *)(r3) + (int)(r6))) = (float)(f0);
+    return v1;
+}

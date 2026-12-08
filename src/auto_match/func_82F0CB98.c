@@ -1,165 +1,155 @@
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
 #define true 1
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_108;
-extern unsigned int *auStack_c8;
-extern unsigned int *auStack_e8;
-extern unsigned int iStack_1f8;
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern unsigned int DAT_821613e0;
+extern unsigned int DAT_82161450;
+extern unsigned int DAT_82161460;
+extern unsigned int DAT_82161470;
+extern unsigned int DAT_82161480;
+extern unsigned int DAT_82161490;
+extern unsigned int DAT_821614c0;
+extern unsigned int DAT_821614d0;
+extern unsigned int DAT_821614e0;
+extern unsigned int DAT_821614f0;
+extern unsigned int DAT_82161500;
+extern unsigned int DAT_82161510;
+extern unsigned int DAT_82161520;
+extern unsigned int DAT_82161530;
+extern unsigned int DAT_82161540;
+extern unsigned int UNK_821613f0;
+extern unsigned int UNK_82161420;
 extern unsigned int lbl_821613D0;
-extern unsigned int lbl_821613E0;
-extern unsigned int lbl_821613F0;
-extern unsigned int lbl_82161420;
-extern unsigned int lbl_82161450;
-extern unsigned int lbl_82161460;
-extern unsigned int lbl_82161470;
-extern unsigned int lbl_82161480;
-extern unsigned int lbl_82161490;
-extern unsigned int lbl_821614C0;
-extern unsigned int lbl_821614D0;
-extern unsigned int lbl_821614E0;
-extern unsigned int lbl_821614F0;
-extern unsigned int lbl_82161500;
-extern unsigned int lbl_82161510;
-extern unsigned int lbl_82161520;
-extern unsigned int lbl_82161530;
-extern unsigned int lbl_82161540;
-extern unsigned int stack0x00000000;
-extern unsigned int uStack_162;
-extern unsigned int uStack_164;
-extern unsigned int uStack_166;
-extern unsigned int uStack_168;
-extern unsigned int uStack_16a;
-extern unsigned int uStack_16c;
-extern unsigned int uStack_16e;
-extern unsigned int uStack_170;
-extern unsigned int uStack_172;
-extern unsigned int uStack_174;
-extern unsigned int uStack_176;
-extern unsigned int uStack_178;
-extern unsigned int uStack_17a;
-extern unsigned int uStack_17c;
-extern unsigned int uStack_17e;
-extern unsigned int uStack_180;
-extern unsigned int uStack_182;
-extern unsigned int uStack_184;
-extern unsigned int uStack_186;
-extern unsigned int uStack_188;
-extern unsigned int uStack_192;
-extern unsigned int uStack_194;
-extern unsigned int uStack_196;
-extern unsigned int uStack_198;
-extern unsigned int uStack_1e8;
-extern unsigned int uStack_1ec;
-extern unsigned int uStack_1f0;
-extern unsigned int uStack_1f4;
 
+/* WARNING: Inlined function: __savegprlr_14 */
+/* WARNING: Inlined function: __restgprlr_14 */
 
-void fn_82F0CB98(__int64 param_1,unsigned __int64 param_2,int param_3)
+void fn_82F0CB98(longlong param_1,ulonglong param_2,int param_3)
 
 {
-  unsigned short uVar1;
-  unsigned short uVar2;
-  unsigned short uVar3;
-  unsigned short uVar4;
-  unsigned short uVar5;
-  unsigned short uVar6;
-  unsigned short uVar7;
+  unsigned int stack0x00000000 = 0;
+
+  undefined2 uVar1;
+  undefined2 uVar2;
+  undefined2 uVar3;
+  undefined2 uVar4;
+  undefined2 uVar5;
+  undefined2 uVar6;
+  undefined2 uVar7;
   int iVar8;
-  unsigned __int64 uVar9;
+  ulonglong uVar9;
   short sVar11;
-  unsigned __int64 uVar10;
-  unsigned __int64 uVar12;
+  ulonglong uVar10;
+  ulonglong uVar12;
   int iVar14;
-  unsigned __int64 uVar13;
-  unsigned __int64 uVar15;
-  __int64 lVar16;
-  __int64 lVar17;
+  ulonglong uVar13;
+  ulonglong uVar15;
+  longlong lVar16;
+  longlong lVar17;
   int iVar18;
-  unsigned short *puVar19;
-  __int64 lVar20;
-  unsigned __int64 uVar21;
-  __int64 lVar22;
-  unsigned __int64 uVar23;
+  undefined2 *puVar19;
+  longlong lVar20;
+  ulonglong uVar21;
+  longlong lVar22;
+  ulonglong uVar23;
   short sVar24;
-  unsigned __int64 uVar25;
-  unsigned __int64 uVar26;
+  ulonglong uVar25;
+  ulonglong uVar26;
   short sVar27;
-  unsigned __int64 uVar28;
-  unsigned __int64 uVar29;
+  ulonglong uVar28;
+  ulonglong uVar29;
   short sVar30;
-  unsigned __int64 uVar31;
-  unsigned __int64 uVar32;
+  ulonglong uVar31;
+  ulonglong uVar32;
   short sVar33;
-  __int64 lVar34;
-  unsigned __int64 uVar35;
-  __int64 lVar36;
+  longlong lVar34;
+  ulonglong uVar35;
+  longlong lVar36;
   short sVar37;
   short sVar38;
   short sVar39;
   short sVar40;
-  __int64 lVar41;
+  longlong lVar41;
   short sVar43;
   short sVar44;
   short sVar45;
   short sVar46;
   short *psVar42;
-  __int64 lVar47;
+  longlong lVar47;
   int iStack_1f8;
-  unsigned int uStack_1f4;
-  unsigned int uStack_1f0;
-  unsigned int uStack_1ec;
-  unsigned int uStack_1e8;
+  uint uStack_1f4;
+  uint uStack_1f0;
+  uint uStack_1ec;
+  uint uStack_1e8;
   short asStack_1a0 [4];
-  unsigned short uStack_198;
-  unsigned short uStack_196;
-  unsigned short uStack_194;
-  unsigned short uStack_192;
+  undefined2 uStack_198;
+  undefined2 uStack_196;
+  undefined2 uStack_194;
+  undefined2 uStack_192;
   short asStack_190 [4];
-  unsigned short uStack_188;
-  unsigned short uStack_186;
-  unsigned short uStack_184;
-  unsigned short uStack_182;
-  unsigned short uStack_180;
-  unsigned short uStack_17e;
-  unsigned short uStack_17c;
-  unsigned short uStack_17a;
-  unsigned short uStack_178;
-  unsigned short uStack_176;
-  unsigned short uStack_174;
-  unsigned short uStack_172;
-  unsigned short uStack_170;
-  unsigned short uStack_16e;
-  unsigned short uStack_16c;
-  unsigned short uStack_16a;
-  unsigned short uStack_168;
-  unsigned short uStack_166;
-  unsigned short uStack_164;
-  unsigned short uStack_162;
+  undefined2 uStack_188;
+  undefined2 uStack_186;
+  undefined2 uStack_184;
+  undefined2 uStack_182;
+  undefined2 uStack_180;
+  undefined2 uStack_17e;
+  undefined2 uStack_17c;
+  undefined2 uStack_17a;
+  undefined2 uStack_178;
+  undefined2 uStack_176;
+  undefined2 uStack_174;
+  undefined2 uStack_172;
+  undefined2 uStack_170;
+  undefined2 uStack_16e;
+  undefined2 uStack_16c;
+  undefined2 uStack_16a;
+  undefined2 uStack_168;
+  undefined2 uStack_166;
+  undefined2 uStack_164;
+  undefined2 uStack_162;
   short asStack_120 [8];
   short asStack_110 [4];
-  unsigned short auStack_108 [4];
+  undefined2 auStack_108 [4];
   short asStack_100 [8];
   short asStack_f0 [4];
-  unsigned short auStack_e8 [4];
+  undefined2 auStack_e8 [4];
   short asStack_e0 [8];
   short asStack_d0 [4];
-  unsigned short auStack_c8 [4];
+  undefined2 auStack_c8 [4];
   short asStack_c0 [8];
-  short asStack_b0 [88];
+  short asStack_b0 [12];
   
   uVar9 = ZEXT48(&stack0x00000000);
-  uStack_1f0 = (unsigned int)param_1;
+  uStack_1f0 = (uint)param_1;
   uVar35 = param_2 + (param_2 & 0x7fffffff) * 2;
   lVar36 = (param_2 & 0x7fffffff) * 2;
   iStack_1f8 = param_3 + 0x1c8;
   uVar28 = (param_2 + (param_2 & 0x3fffffff) * 4) - 4;
   lVar34 = param_1 - (uVar9 - 0x1a0);
   iVar14 = param_3 + 0x80;
-  uStack_1e8 = (unsigned int)lVar34;
+  uStack_1e8 = (uint)lVar34;
   uVar31 = (param_2 & 0x3fffffff) * 4 - 4;
   uVar25 = (param_2 + (param_2 & 0x7fffffff) * 2 & 0x7fffffff) * 2 - 4;
   uVar23 = ((param_2 & 0x1fffffff) * 8 - param_2) - 4;
   lVar22 = -(uVar9 - 0x120);
-  uStack_1ec = (unsigned int)lVar22;
+  uStack_1ec = (uint)lVar22;
   lVar17 = uVar9 - 0x11c;
   uStack_1f4 = 2;
   uVar21 = uVar23;
@@ -228,7 +218,7 @@ void fn_82F0CB98(__int64 param_1,unsigned __int64 param_2,int param_3)
     } while (lVar16 != 0);
     iVar8 = (int)lVar22;
     lVar22 = 8;
-    puVar19 = (unsigned short *)lVar17;
+    puVar19 = (undefined2 *)lVar17;
     puVar19[-2] = uStack_180;
     puVar19[-1] = asStack_190[0];
     *puVar19 = uStack_170;
@@ -265,9 +255,9 @@ void fn_82F0CB98(__int64 param_1,unsigned __int64 param_2,int param_3)
     puVar19[0x1d] = uStack_192;
     do {
       psVar42 = (short *)uVar21;
-      sVar37 = *(short *)(&lbl_821613F0 + iVar8 + (int)psVar42);
+      sVar37 = *(short *)(&UNK_821613f0 + iVar8 + (int)psVar42);
       sVar45 = psVar42[-0x10] - psVar42[8];
-      sVar39 = *(short *)(&lbl_821613E0 + iVar18);
+      sVar39 = *(short *)(&DAT_821613e0 + iVar18);
       sVar38 = psVar42[-0x10] + psVar42[8];
       sVar11 = *(short *)(&lbl_821613D0 + iVar18);
       sVar40 = psVar42[-8] - *psVar42;
@@ -277,33 +267,33 @@ void fn_82F0CB98(__int64 param_1,unsigned __int64 param_2,int param_3)
       sVar46 = sVar38 + sVar44;
       sVar38 = sVar38 - sVar44;
       sVar45 = sVar43 * 2 -
-               (short)((int)*(short *)(&lbl_82161420 + iVar8 + (int)psVar42) +
+               (short)((int)*(short *)(&UNK_82161420 + iVar8 + (int)psVar42) +
                        (int)sVar40 + sVar40 * 2 >> 2);
       sVar44 = (short)((int)sVar43 + sVar43 * 2 + 2 >> 2) + sVar40 * 2;
       *(short *)((int)asStack_1a0 + iVar18) =
-           (short)((unsigned int)((int)sVar39 * (int)sVar45) >> 0x10) + sVar45;
+           (short)((uint)((int)sVar39 * (int)sVar45) >> 0x10) + sVar45;
       sVar43 = (short)((int)sVar37 + (int)sVar46 >> 3) + sVar46 * 2;
       sVar37 = (short)(sVar38 + 3 >> 3) + sVar38 * 2;
       *(short *)((int)asStack_190 + iVar18) =
-           (short)((unsigned int)((int)sVar39 * (int)sVar44) >> 0x10) + sVar44;
+           (short)((uint)((int)sVar39 * (int)sVar44) >> 0x10) + sVar44;
       *(short *)((int)asStack_1a0 + iVar8 + (int)psVar42) =
-           (short)((unsigned int)((int)sVar11 * (int)sVar43) >> 0x10) + sVar43;
+           (short)((uint)((int)sVar11 * (int)sVar43) >> 0x10) + sVar43;
       iVar18 = iVar18 + 2;
       *(short *)((int)asStack_190 + iVar8 + (int)psVar42) =
-           (short)((unsigned int)((int)sVar11 * (int)sVar37) >> 0x10) + sVar37;
+           (short)((uint)((int)sVar11 * (int)sVar37) >> 0x10) + sVar37;
       uVar21 = uVar21 + 2;
       lVar22 = lVar22 + -1;
     } while (lVar22 != 0);
     lVar22 = uVar9 - 0x16a;
-    puVar19 = (unsigned short *)(iStack_1f8 + 6);
+    puVar19 = (undefined2 *)(iStack_1f8 + 6);
     lVar34 = 4;
     do {
       iVar18 = (int)lVar22;
-      uVar1 = *(unsigned short *)(iVar18 + -6);
-      uVar2 = *(unsigned short *)(iVar18 + -0xe);
+      uVar1 = *(undefined2 *)(iVar18 + -6);
+      uVar2 = *(undefined2 *)(iVar18 + -0xe);
       lVar22 = lVar22 + 2;
-      uVar3 = *(unsigned short *)lVar22;
-      puVar19[-0x27] = *(unsigned short *)(iVar18 + -0x16);
+      uVar3 = *(undefined2 *)lVar22;
+      puVar19[-0x27] = *(undefined2 *)(iVar18 + -0x16);
       puVar19[-0x1f] = uVar1;
       puVar19[-7] = uVar2;
       puVar19 = puVar19 + 1;
@@ -311,15 +301,15 @@ void fn_82F0CB98(__int64 param_1,unsigned __int64 param_2,int param_3)
       lVar34 = lVar34 + -1;
     } while (lVar34 != 0);
     lVar22 = uVar9 - 0x19a;
-    puVar19 = (unsigned short *)(iStack_1f8 + 0xe);
+    puVar19 = (undefined2 *)(iStack_1f8 + 0xe);
     lVar34 = 4;
     do {
       iVar18 = (int)lVar22;
-      uVar1 = *(unsigned short *)(iVar18 + -6);
-      uVar2 = *(unsigned short *)(iVar18 + 0x12);
+      uVar1 = *(undefined2 *)(iVar18 + -6);
+      uVar2 = *(undefined2 *)(iVar18 + 0x12);
       lVar22 = lVar22 + 2;
-      uVar3 = *(unsigned short *)lVar22;
-      puVar19[-0x27] = *(unsigned short *)(iVar18 + 10);
+      uVar3 = *(undefined2 *)lVar22;
+      puVar19[-0x27] = *(undefined2 *)(iVar18 + 10);
       puVar19[-0x1f] = uVar1;
       puVar19[-7] = uVar2;
       puVar19 = puVar19 + 1;
@@ -327,15 +317,15 @@ void fn_82F0CB98(__int64 param_1,unsigned __int64 param_2,int param_3)
       lVar34 = lVar34 + -1;
     } while (lVar34 != 0);
     iStack_1f8 = iStack_1f8 + 0x20;
-    uVar21 = (unsigned __int64)uStack_1f4;
+    uVar21 = (ulonglong)uStack_1f4;
     lVar17 = lVar17 + 0x40;
-    param_1 = (unsigned __int64)uStack_1f0 + 8;
-    lVar34 = (unsigned __int64)uStack_1e8 + 8;
-    uStack_1f4 = (unsigned int)(uVar21 - 1);
-    lVar22 = (unsigned __int64)uStack_1ec - 0x40;
-    uStack_1f0 = (unsigned int)param_1;
-    uStack_1e8 = (unsigned int)lVar34;
-    uStack_1ec = (unsigned int)lVar22;
+    param_1 = (ulonglong)uStack_1f0 + 8;
+    lVar34 = (ulonglong)uStack_1e8 + 8;
+    uStack_1f4 = (uint)(uVar21 - 1);
+    lVar22 = (ulonglong)uStack_1ec - 0x40;
+    uStack_1f0 = (uint)param_1;
+    uStack_1e8 = (uint)lVar34;
+    uStack_1ec = (uint)lVar22;
     if (uVar21 - 1 == 0) break;
     uVar21 = uVar23 & 0xffffffff;
     uVar26 = uVar25 & 0xffffffff;
@@ -364,59 +354,60 @@ void fn_82F0CB98(__int64 param_1,unsigned __int64 param_2,int param_3)
     sVar27 = sVar40 + sVar45;
     sVar40 = sVar40 - sVar45;
     sVar45 = ((short)(sVar37 + 2 >> 2) + sVar30 * -2) - sVar37;
-    sVar30 = ((short)((int)*(short *)(&lbl_821614C0 + iVar18) + (int)sVar30 >> 2) + sVar37 * 2) -
-             sVar30;
-    sVar24 = (sVar43 - (short)((int)*(short *)(&lbl_821614E0 + iVar18) + (int)sVar39 >> 2)) + sVar39
-    ;
-    sVar37 = *(short *)(&lbl_82161480 + iVar18);
-    sVar11 = (sVar38 - (short)((int)*(short *)(&lbl_82161500 + iVar18) + (int)sVar38 >> 2)) + sVar44
-    ;
-    sVar33 = (short)(((int)*(short *)(&lbl_821614D0 + iVar18) - ((int)sVar43 + sVar43 * 2)) +
+    sVar30 = ((short)((int)*(short *)((int)&DAT_821614c0 + iVar18) + (int)sVar30 >> 2) + sVar37 * 2)
+             - sVar30;
+    sVar24 = (sVar43 - (short)((int)*(short *)((int)&DAT_821614e0 + iVar18) + (int)sVar39 >> 2)) +
+             sVar39;
+    sVar37 = *(short *)((int)&DAT_82161480 + iVar18);
+    sVar11 = (sVar38 - (short)((int)*(short *)((int)&DAT_82161500 + iVar18) + (int)sVar38 >> 2)) +
+             sVar44;
+    sVar33 = (short)(((int)*(short *)((int)&DAT_821614d0 + iVar18) - ((int)sVar43 + sVar43 * 2)) +
                      sVar39 * 2 >> 2);
-    sVar38 = (short)((int)*(short *)(&lbl_821614F0 + iVar18) + sVar38 * -2 +
+    sVar38 = (short)((int)*(short *)((int)&DAT_821614f0 + iVar18) + sVar38 * -2 +
                      (int)sVar44 + sVar44 * 2 >> 2);
-    sVar46 = (short)((int)*(short *)(&lbl_82161520 + iVar18) + (int)sVar11 >> 1) + sVar24 * 2;
-    sVar24 = sVar11 * 2 - (short)((int)*(short *)(&lbl_82161510 + iVar18) + (int)sVar24 >> 1);
-    sVar39 = *(short *)(&lbl_82161450 + iVar18);
-    sVar11 = *(short *)(&lbl_82161460 + iVar18);
-    sVar44 = (short)((int)*(short *)(&lbl_82161530 + iVar18) + (int)sVar33 + (int)sVar38 >> 1) +
-             (short)(((__int64)sVar38 - (__int64)sVar33 & 0xffffffffU) << 1);
-    sVar43 = *(short *)(&lbl_82161470 + iVar18);
-    sVar38 = (short)(((__int64)sVar33 + (__int64)sVar38 & 0xffffffffU) << 1) -
-             (short)(((int)*(short *)(&lbl_82161540 + iVar18) - (int)sVar33) + (int)sVar38 >> 1);
+    sVar46 = (short)((int)*(short *)((int)&DAT_82161520 + iVar18) + (int)sVar11 >> 1) + sVar24 * 2;
+    sVar24 = sVar11 * 2 - (short)((int)*(short *)((int)&DAT_82161510 + iVar18) + (int)sVar24 >> 1);
+    sVar39 = *(short *)((int)&DAT_82161450 + iVar18);
+    sVar11 = *(short *)((int)&DAT_82161460 + iVar18);
+    sVar44 = (short)((int)*(short *)((int)&DAT_82161530 + iVar18) + (int)sVar33 + (int)sVar38 >> 1)
+             + (short)(((longlong)sVar38 - (longlong)sVar33 & 0xffffffffU) << 1);
+    sVar43 = *(short *)((int)&DAT_82161470 + iVar18);
+    sVar38 = (short)(((longlong)sVar33 + (longlong)sVar38 & 0xffffffffU) << 1) -
+             (short)(((int)*(short *)((int)&DAT_82161540 + iVar18) - (int)sVar33) + (int)sVar38 >> 1
+                    );
     *(short *)((int)asStack_110 + iVar18) =
-         (short)((unsigned int)(((int)*(short *)(&lbl_82161490 + iVar18) + (int)sVar27) * (int)sVar39) >>
-                0x10) + sVar27;
+         (short)((uint)(((int)*(short *)((int)&DAT_82161490 + iVar18) + (int)sVar27) * (int)sVar39)
+                >> 0x10) + sVar27;
     *(short *)((int)asStack_120 + iVar18) =
-         (short)((unsigned int)((int)sVar44 * (int)sVar37) >> 0x10) + sVar44;
+         (short)((uint)((int)sVar44 * (int)sVar37) >> 0x10) + sVar44;
     *(short *)((int)asStack_100 + iVar18) =
-         (short)((unsigned int)((int)sVar24 * (int)sVar11) >> 0x10) + sVar24;
+         (short)((uint)((int)sVar24 * (int)sVar11) >> 0x10) + sVar24;
     *(short *)((int)asStack_f0 + iVar18) =
-         (short)((unsigned int)((int)sVar30 * (int)sVar43) >> 0x10) + sVar30;
+         (short)((uint)((int)sVar30 * (int)sVar43) >> 0x10) + sVar30;
     *(short *)((int)asStack_e0 + iVar18) =
-         (short)((unsigned int)((int)sVar46 * (int)sVar37) >> 0x10) + sVar46;
+         (short)((uint)((int)sVar46 * (int)sVar37) >> 0x10) + sVar46;
     *(short *)((int)asStack_d0 + iVar18) =
-         (short)((unsigned int)((int)sVar45 * (int)sVar43) >> 0x10) + sVar45;
+         (short)((uint)((int)sVar45 * (int)sVar43) >> 0x10) + sVar45;
     *(short *)((int)asStack_c0 + iVar18) =
-         (short)((unsigned int)((int)sVar38 * (int)sVar11) >> 0x10) + sVar38;
+         (short)((uint)((int)sVar38 * (int)sVar11) >> 0x10) + sVar38;
     iVar18 = iVar18 + 2;
-    *psVar42 = (short)((unsigned int)((int)sVar40 * (int)sVar39) >> 0x10) + sVar40;
+    *psVar42 = (short)((uint)((int)sVar40 * (int)sVar39) >> 0x10) + sVar40;
     lVar17 = lVar17 + -1;
   } while (lVar17 != 0);
   lVar22 = 4;
   lVar17 = uVar9 - 0x10a;
-  puVar19 = (unsigned short *)(param_3 + 0xa0);
+  puVar19 = (undefined2 *)(param_3 + 0xa0);
   do {
     iVar18 = (int)lVar17;
-    uVar2 = *(unsigned short *)(((int)asStack_f0 - iVar14) + (int)puVar19);
-    uVar3 = *(unsigned short *)(((int)asStack_d0 - iVar14) + (int)puVar19);
-    uVar4 = *(unsigned short *)(((int)asStack_110 - iVar14) + (int)puVar19);
-    uVar5 = *(unsigned short *)(((int)auStack_e8 - iVar14) + (int)puVar19);
-    uVar6 = *(unsigned short *)(((int)auStack_c8 - iVar14) + (int)puVar19);
-    uVar7 = *(unsigned short *)(((int)auStack_108 - iVar14) + (int)puVar19);
+    uVar2 = *(undefined2 *)(((int)asStack_f0 - iVar14) + (int)puVar19);
+    uVar3 = *(undefined2 *)(((int)asStack_d0 - iVar14) + (int)puVar19);
+    uVar4 = *(undefined2 *)(((int)asStack_110 - iVar14) + (int)puVar19);
+    uVar5 = *(undefined2 *)(((int)auStack_e8 - iVar14) + (int)puVar19);
+    uVar6 = *(undefined2 *)(((int)auStack_c8 - iVar14) + (int)puVar19);
+    uVar7 = *(undefined2 *)(((int)auStack_108 - iVar14) + (int)puVar19);
     lVar17 = lVar17 + 2;
-    uVar1 = *(unsigned short *)lVar17;
-    puVar19[-0x10] = *(unsigned short *)(iVar18 + -6);
+    uVar1 = *(undefined2 *)lVar17;
+    puVar19[-0x10] = *(undefined2 *)(iVar18 + -6);
     puVar19[-8] = uVar2;
     *puVar19 = uVar3;
     puVar19[8] = uVar4;
@@ -429,18 +420,18 @@ void fn_82F0CB98(__int64 param_1,unsigned __int64 param_2,int param_3)
   } while (lVar22 != 0);
   lVar17 = uVar9 - 0x11a;
   lVar22 = 4;
-  puVar19 = (unsigned short *)(param_3 + 0xa8);
+  puVar19 = (undefined2 *)(param_3 + 0xa8);
   do {
     iVar18 = (int)lVar17;
-    uVar1 = *(unsigned short *)(iVar18 + -6);
-    uVar3 = *(unsigned short *)((int)puVar19 + ((int)auStack_e8 - iVar14));
-    uVar4 = *(unsigned short *)((int)puVar19 + ((int)auStack_108 - iVar14));
-    uVar5 = *(unsigned short *)((int)puVar19 + ((int)asStack_120 - iVar14));
-    uVar6 = *(unsigned short *)((int)puVar19 + ((int)asStack_e0 - iVar14));
-    uVar7 = *(unsigned short *)((int)puVar19 + ((int)asStack_100 - iVar14));
+    uVar1 = *(undefined2 *)(iVar18 + -6);
+    uVar3 = *(undefined2 *)((int)puVar19 + ((int)auStack_e8 - iVar14));
+    uVar4 = *(undefined2 *)((int)puVar19 + ((int)auStack_108 - iVar14));
+    uVar5 = *(undefined2 *)((int)puVar19 + ((int)asStack_120 - iVar14));
+    uVar6 = *(undefined2 *)((int)puVar19 + ((int)asStack_e0 - iVar14));
+    uVar7 = *(undefined2 *)((int)puVar19 + ((int)asStack_100 - iVar14));
     lVar17 = lVar17 + 2;
-    uVar2 = *(unsigned short *)lVar17;
-    puVar19[-0x10] = *(unsigned short *)(iVar18 + 0x1a);
+    uVar2 = *(undefined2 *)lVar17;
+    puVar19[-0x10] = *(undefined2 *)(iVar18 + 0x1a);
     puVar19[-8] = uVar1;
     *puVar19 = uVar3;
     puVar19[8] = uVar4;
@@ -453,4 +444,3 @@ void fn_82F0CB98(__int64 param_1,unsigned __int64 param_2,int param_3)
   } while (lVar22 != 0);
   return;
 }
-

@@ -1,110 +1,144 @@
-extern int XMemSet();
+typedef unsigned char undefined, undefined1, byte, bool, uchar;
+typedef signed char schar;
+#define true 1
+#define false 0
+typedef unsigned short undefined2, ushort, word;
+typedef unsigned int undefined4, uint, dword, ulong;
+typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef __int64 longlong;
+typedef int code();
+#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
+#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
+#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
+#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
+#define SEXT48(x) ((__int64)(int)(x))
+#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
+#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
+#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+
+extern int fn_82A1EFC0();
 extern int fn_82BD82D0();
-extern int fn_82BD8860();
-extern int fn_82F68CC0();
+extern void fn_82BD8860();
+extern int memcpy();
 
+/* WARNING: Inlined function: __savegprlr_27 */
 
-unsigned __int64 fn_82BD8970(int param_1)
+undefined8 fn_82BD8970(longlong param_1)
 
 {
   int *piVar1;
   int iVar2;
   int iVar3;
-  __int64 lVar4;
-  int *piVar5;
+  longlong lVar5;
+  int *piVar6;
+  void *pvVar4;
   
-  lVar4 = -0x7fffbffb;
-  iVar3 = fn_82BD82D0();
+  lVar5 = -0x7fffbffb;
+  pvVar4 = (void *)param_1;
+  iVar3 = fn_82BD82D0(pvVar4);
   if (iVar3 == 0) {
 LAB_82bd8ae4:
-    *(unsigned __int64 *)(param_1 + 0x38) = 0;
+    *(undefined8 *)((int)pvVar4 + 0x38) = 0;
   }
   else {
-    piVar1 = *(int **)(param_1 + 0x188);
-    piVar5 = (int *)(param_1 + 0x188);
+    piVar1 = *(int **)((int)pvVar4 + 0x188);
+    piVar6 = (int *)((int)pvVar4 + 0x188);
     if (piVar1 == (int *)0x0) {
-      *(unsigned int *)(param_1 + 0x4c) = 0;
+      *(undefined4 *)((int)pvVar4 + 0x4c) = 0;
       goto LAB_82bd8ae4;
     }
     iVar3 = *piVar1;
-    if (*(__int64 *)(iVar3 + 0x18) == *(__int64 *)(param_1 + 0x10)) {
-      iVar2 = *piVar5;
+    if (*(longlong *)(iVar3 + 0x18) == *(longlong *)((int)pvVar4 + 0x10)) {
+      iVar2 = *piVar6;
       if (iVar2 != 0) {
-        if (iVar2 == *(int *)(param_1 + 0x18c)) {
-          *(unsigned int *)(param_1 + 0x18c) = 0;
+        if (iVar2 == *(int *)((int)pvVar4 + 0x18c)) {
+          *(undefined4 *)((int)pvVar4 + 0x18c) = 0;
         }
-        *piVar5 = *(int *)(iVar2 + 4);
-        *(unsigned int *)(iVar2 + 4) = 0;
+        *piVar6 = *(int *)(iVar2 + 4);
+        *(undefined4 *)(iVar2 + 4) = 0;
       }
-      fn_82F68CC0(param_1 + 0x148,*(unsigned int *)(iVar3 + 8),*(unsigned int *)(iVar3 + 0xc));
-      *(unsigned int *)(param_1 + 0x174) = 1;
-      lVar4 = fn_82BD8860(param_1,piVar1);
-      if (lVar4 < 0) {
-        piVar1[1] = *piVar5;
-        *piVar5 = (int)piVar1;
-        if (*(int *)(param_1 + 0x18c) == 0) {
-          *(int **)(param_1 + 0x18c) = piVar1;
+      memcpy(param_1 + 0x148,*(undefined4 *)(iVar3 + 8),*(undefined4 *)(iVar3 + 0xc));
+      *(undefined4 *)((int)pvVar4 + 0x174) = 1;
+      fn_82BD8860((int)pvVar4,piVar1);
+      lVar5 = param_1;
+      if (param_1 < 0) {
+        piVar1[1] = *piVar6;
+        *piVar6 = (int)piVar1;
+        if (*(int *)((int)pvVar4 + 0x18c) == 0) {
+          *(int **)((int)pvVar4 + 0x18c) = piVar1;
         }
       }
       else {
-        *(__int64 *)(param_1 + 0x38) = *(__int64 *)(param_1 + 0x38) + 0x14;
+        *(longlong *)((int)pvVar4 + 0x38) = *(longlong *)((int)pvVar4 + 0x38) + 0x14;
       }
     }
     else {
-      *(int *)(param_1 + 0x13c) = *(int *)(param_1 + 0x13c) + 1;
-      if (*(int *)(param_1 + 0x174) == 0) {
-        lVar4 = 0;
+      *(int *)((int)pvVar4 + 0x13c) = *(int *)((int)pvVar4 + 0x13c) + 1;
+      if (*(int *)((int)pvVar4 + 0x174) == 0) {
+        lVar5 = 0;
       }
       else {
-        piVar1 = *(int **)(param_1 + 0x180);
-        piVar5 = (int *)(param_1 + 0x180);
+        piVar1 = *(int **)((int)pvVar4 + 0x180);
+        piVar6 = (int *)((int)pvVar4 + 0x180);
         if (piVar1 == (int *)0x0) goto LAB_82bd8b18;
-        if (piVar1 == *(int **)(param_1 + 0x184)) {
-          *(unsigned int *)(param_1 + 0x184) = 0;
+        if (piVar1 == *(int **)((int)pvVar4 + 0x184)) {
+          *(undefined4 *)((int)pvVar4 + 0x184) = 0;
         }
-        *piVar5 = piVar1[1];
+        *piVar6 = piVar1[1];
         piVar1[1] = 0;
-        fn_82F68CC0(*(unsigned int *)(*piVar1 + 8),param_1 + 0x148,0x2a);
-        *(unsigned int *)(*piVar1 + 4) = 0x2a;
-        lVar4 = fn_82BD8860(param_1,piVar1);
-        if (lVar4 < 0) {
-          *(unsigned int *)(*piVar1 + 4) = 0;
-          piVar1[1] = *piVar5;
-          *piVar5 = (int)piVar1;
-          if (*(int *)(param_1 + 0x184) == 0) {
-            *(int **)(param_1 + 0x184) = piVar1;
+        memcpy(*(undefined4 *)(*piVar1 + 8),param_1 + 0x148,0x2a);
+        *(undefined4 *)(*piVar1 + 4) = 0x2a;
+        fn_82BD8860((int)pvVar4,piVar1);
+        lVar5 = param_1;
+        if (param_1 < 0) {
+          *(undefined4 *)(*piVar1 + 4) = 0;
+          piVar1[1] = *piVar6;
+          *piVar6 = (int)piVar1;
+          if (*(int *)((int)pvVar4 + 0x184) == 0) {
+            *(int **)((int)pvVar4 + 0x184) = piVar1;
           }
         }
         else {
-          *(unsigned int *)(param_1 + 0x174) = 0;
+          *(undefined4 *)((int)pvVar4 + 0x174) = 0;
         }
       }
     }
   }
-  if (-1 < (int)lVar4) {
-    *(__int64 *)(param_1 + 0x10) = *(__int64 *)(param_1 + 0x10) + 0x14;
-    *(int *)(param_1 + 0x140) = *(int *)(param_1 + 0x140) + 1;
+  if (-1 < (int)lVar5) {
+    *(longlong *)((int)pvVar4 + 0x10) = *(longlong *)((int)pvVar4 + 0x10) + 0x14;
+    *(int *)((int)pvVar4 + 0x140) = *(int *)((int)pvVar4 + 0x140) + 1;
   }
 LAB_82bd8b18:
-  if (0 < *(__int64 *)(param_1 + 0x38)) {
-    *(__int64 *)(param_1 + 0x38) = *(__int64 *)(param_1 + 0x38) + -0x14;
+  if (0 < *(longlong *)((int)pvVar4 + 0x38)) {
+    *(longlong *)((int)pvVar4 + 0x38) = *(longlong *)((int)pvVar4 + 0x38) + -0x14;
   }
-  piVar1 = *(int **)(param_1 + 400);
-  if ((piVar1 != (int *)0x0) && (*(int *)*piVar1 != 0x103)) {
-    iVar3 = *(int *)(param_1 + 400);
+  piVar6 = (int *)((int)pvVar4 + 400);
+  piVar1 = *(int **)((int)pvVar4 + 400);
+  while ((piVar1 != (int *)0x0 && (*(int *)*piVar1 != 0x103))) {
+    iVar3 = *piVar6;
     if (iVar3 != 0) {
-      if (iVar3 == *(int *)(param_1 + 0x194)) {
-        *(unsigned int *)(param_1 + 0x194) = 0;
+      if (iVar3 == *(int *)((int)pvVar4 + 0x194)) {
+        *(undefined4 *)((int)pvVar4 + 0x194) = 0;
       }
-      *(int *)(param_1 + 400) = *(int *)(iVar3 + 4);
-      *(unsigned int *)(iVar3 + 4) = 0;
+      *piVar6 = *(int *)(iVar3 + 4);
+      *(undefined4 *)(iVar3 + 4) = 0;
     }
     *(int *)(*piVar1 + 8) = *(int *)(*piVar1 + 8) + -2;
     *(int *)(*piVar1 + 0xc) = *(int *)(*piVar1 + 0xc) + 2;
-    *(unsigned int *)(*piVar1 + 4) = 0;
-                    /* WARNING: Subroutine does not return */
-    XMemSet(*(unsigned int *)(*piVar1 + 8),0,*(unsigned int *)(*piVar1 + 0xc));
+    *(undefined4 *)(*piVar1 + 4) = 0;
+    fn_82A1EFC0(*(undefined4 *)(*piVar1 + 8),0,*(undefined4 *)(*piVar1 + 0xc));
+    piVar1[1] = 0;
+    if (*(int *)((int)pvVar4 + 0x184) == 0) {
+      *(int **)((int)pvVar4 + 0x180) = piVar1;
+    }
+    else {
+      *(int **)(*(int *)((int)pvVar4 + 0x184) + 4) = piVar1;
+    }
+    *(int **)((int)pvVar4 + 0x184) = piVar1;
+    piVar1 = (int *)*piVar6;
   }
   return 0;
 }
-
